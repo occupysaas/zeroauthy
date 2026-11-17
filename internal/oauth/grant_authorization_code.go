@@ -66,7 +66,7 @@ func (h *Handlers) authorizationCode(ctx context.Context, res tenant.Resolved, c
 	if !now.Before(ac.ExpiresAt) {
 		return nil, invalidGrant("authorization code expired")
 	}
-	if form.Get("redirect_uri") != ac.RedirectURI {
+	if withoutQuery(form.Get("redirect_uri")) != withoutQuery(ac.RedirectURI) {
 		return nil, invalidGrant("redirect_uri does not match the authorization request")
 	}
 	if ac.CodeChallenge != "" {
@@ -270,4 +270,14 @@ func (h *Handlers) claimAuthorizationCode(ctx context.Context, res tenant.Resolv
 		return ac, store.ErrAlreadyUsed
 	}
 	return ac, nil
+}
+
+func withoutQuery(raw string) string {
+	u, err := url.Parse(raw)
+	if err != nil {
+		return raw
+	}
+	u.RawQuery = ""
+	u.Fragment = ""
+	return u.String()
 }

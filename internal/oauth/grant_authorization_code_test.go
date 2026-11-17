@@ -112,6 +112,15 @@ func TestAuthorizationCodeNoOpenID(t *testing.T) {
 	}
 }
 
+func TestAuthorizationCodeRedirectURIWithCallbackQuery(t *testing.T) {
+	f := newFixture(t)
+	code := f.issueCode(t, "code-spa", "https://app.acme.test/cb", "", []string{"openid"}, pkceChallenge)
+	form := codeForm(code, "code-spa", "https://app.acme.test/cb?code="+code+"&state=st-1", pkceVerifier)
+	if rec, body := f.call(t, true, tokenCall{host: "acme.example.test", form: form}); rec.Code != 200 {
+		t.Fatalf("status %d: %v", rec.Code, body)
+	}
+}
+
 // Review focus 2.
 func TestAuthorizationCodeMisuse(t *testing.T) {
 	f := newFixture(t)
