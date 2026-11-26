@@ -89,6 +89,38 @@ fields. Identity lookup remains connection plus upstream subject, never email.
 Userinfo subject must match the signed ID token. Sensitive provider values are
 registered with request log scrubbing even when mapped into a profile field.
 
+## My Account API boundaries
+
+The My Account API (`/me/v1`, [guide](docs/my-account-api.md)) lets a
+user's access token change that user's sign-in methods and connected
+accounts ([Token Vault](docs/token-vault.md)). It accepts only
+tokens for the `/me/` audience of the host the request reaches, issued to a
+user through a user grant (`subject_type: user`); the API's client access
+policy is `deny_all`, so client-credentials tokens are refused. A token reaches
+only its own user's methods and accounts.
+
+The token itself is the proof of sign-in. Anyone holding a stolen My
+Account token can, within its scopes and lifetime:
+
+- change the user's password without knowing the current one (the change
+  ends the user's sessions and refresh tokens, but not other access tokens
+  already issued);
+- enroll their own passkey, security key or second factor;
+- delete the user's other methods, except the last way to sign in;
+- list and disconnect the user's connected accounts, and connect an
+  external account the holder controls to the user.
+
+It cannot read stored provider tokens: the connected-accounts routes never
+return them, and the Token Vault exchange refuses My Account access tokens
+as subject tokens.
+
+The API is created with a token lifetime of 86400 seconds. Tenants that
+activate it should shorten the lifetime, grant applications only the
+scopes they use, and keep My Account tokens out of places other code can
+read. Each enrollment needs a five-minute, single-use `auth_session` bound
+to the user, the application and the method type, which limits replaying a
+captured enrollment but not a stolen token.
+
 ## DPoP boundary
 
 Downstream DPoP validates bounded ES256/RS256 proofs against embedded public
