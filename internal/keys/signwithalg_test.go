@@ -48,10 +48,9 @@ func TestSignWithAlgPS256(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, k := range set.Keys {
-		// C19: a JWK marked alg RS256 is skipped by jose-based verifiers
-		// for a PS256 token, so the published key carries no alg.
-		if k.Algorithm != "" {
-			t.Fatalf("JWK alg = %q, want none (C19)", k.Algorithm)
+		// Auth0.Android requires alg on published signing JWKs.
+		if k.Algorithm != "RS256" {
+			t.Fatalf("JWK alg = %q, want RS256", k.Algorithm)
 		}
 	}
 }
@@ -95,10 +94,10 @@ func TestAPISigningSecretBinding(t *testing.T) {
 	}
 }
 
-// TestJWKSOmitsStoredAlg covers keys generated before C19 was resolved: their
-// stored JWK still says alg RS256, and the published set drops it while the
-// kid, use and modulus stay exactly as stored. New keys are stored without alg.
-func TestJWKSOmitsStoredAlg(t *testing.T) {
+// TestJWKSPublishesRS256Alg checks that new keys are stored without alg while
+// the published JWKS sets alg RS256 for Auth0.Android and preserves kid, use
+// and modulus.
+func TestJWKSPublishesRS256Alg(t *testing.T) {
 	m, st := newManager(t)
 	ctx := context.Background()
 	if err := m.Ensure(ctx, "ten_a"); err != nil {
@@ -145,8 +144,8 @@ func TestJWKSOmitsStoredAlg(t *testing.T) {
 	}
 	found := false
 	for _, k := range out.Keys {
-		if _, ok := k["alg"]; ok {
-			t.Fatalf("published JWK has alg: %v", k)
+		if k["alg"] != "RS256" {
+			t.Fatalf("published JWK alg = %v, want RS256", k["alg"])
 		}
 		if k["kid"] == legacy.KeyID {
 			found = true
