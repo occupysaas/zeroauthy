@@ -160,6 +160,17 @@ func sweep(ctx context.Context, st store.Store, now time.Time, notifications ...
 			}
 			return repo.DeleteExpiredCIBARequests(ctx, before)
 		}, now.Add(-store.CIBAPendingWindow)},
+		// Flow executions are kept 7 days (Plan 38b, LR38b-6).
+		{func(ctx context.Context, before time.Time) (int, error) {
+			repo, err := store.FormsFlows(ctx, st)
+			if errors.Is(err, store.ErrFormsFlowsUnavailable) {
+				return 0, nil // an old storage plugin: no executions exist
+			}
+			if err != nil {
+				return 0, err
+			}
+			return repo.DeleteExpiredFlowExecutions(ctx, before)
+		}, now.Add(-store.FlowExecutionRetention)},
 		{st.RefreshTokens().DeleteExpired, now},
 		{purgeRefreshII(st.TokenQuotas().PurgeBefore), now},
 		{purgeRefreshII(st.DPoP().PurgeBefore), now},

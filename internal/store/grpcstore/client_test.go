@@ -579,6 +579,20 @@ func TestOldPluginCIBAUnavailable(t *testing.T) {
 	}
 }
 
+// A plugin without forms_flows.v1 (Plan 38b) stores no forms or flows:
+// store.FormsFlows fails closed and the repository never reaches it.
+func TestOldPluginFormsFlowsUnavailable(t *testing.T) {
+	c := serveOldPlugin(t)
+	defer c.Close()
+	ctx := context.Background()
+	if _, err := store.FormsFlows(ctx, c); !errors.Is(err, store.ErrFormsFlowsUnavailable) {
+		t.Fatalf("store.FormsFlows: %v", err)
+	}
+	if err := c.FormsFlows().CreateForm(ctx, &store.Form{TenantID: "t", ID: "ap_1", Name: "x"}); !errors.Is(err, store.ErrFormsFlowsUnavailable) {
+		t.Fatalf("create: %v", err)
+	}
+}
+
 // A plugin without ad_hub.v1 (Plan 38a) has no AD/LDAP store: store.ADHub
 // fails closed and the methods never reach it.
 func TestOldPluginADHubUnavailable(t *testing.T) {

@@ -150,6 +150,11 @@ service StoreService {
   // invokes one store.CIBAStore method (see internal/store/grpcstore/ciba.go).
   rpc CIBACapabilities(PingRequest) returns (EventsCapabilitiesResult);
   rpc CIBACall(CIBACallRequest) returns (CIBACallResult);
+  // forms_flows.v1 (Plan 38b): forms, flows, vault connections and
+  // executions. FormsFlowsCall invokes one store.FormsFlowsRepo method by
+  // name with JSON arguments (see internal/store/grpcstore/formsflows.go).
+  rpc FormsFlowsCapabilities(PingRequest) returns (EventsCapabilitiesResult);
+  rpc FormsFlowsCall(CIBACallRequest) returns (CIBACallResult);
   // cimd.v1 (Plan 41b) gates client external_metadata (Client ID Metadata
   // Document URLs unique per tenant) and default client grants (default_for).
   rpc CIMDCapabilities(PingRequest) returns (EventsCapabilitiesResult);

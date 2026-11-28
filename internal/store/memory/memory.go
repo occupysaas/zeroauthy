@@ -130,6 +130,10 @@ type state struct {
 	adSessions             map[key]*store.ADHubSession         // by (tenant, connection\x00session)
 	myOrgConfigs           map[key]*store.MyOrgClientConfig    // by (tenant, client)
 	cibaRequests           map[key]*store.CIBARequest          // by (tenant, IDHash)
+	forms                  map[key]*store.Form                 // Plan 38b
+	flows                  map[key]*store.Flow                 // Plan 38b
+	flowVault              map[key]*store.FlowVaultConnection  // Plan 38b
+	flowExecutions         map[key]*store.FlowExecution        // Plan 38b, by (tenant, ID)
 	myOrgRoles             map[key]bool                        // visible roles by (tenant, role)
 	myOrgClaims            map[orgIIKey]time.Time              // domain claim times by (tenant, organization, domain)
 	assertionJTIs          map[key]time.Time                   // by (tenant, client\x00sha256(jti)); expiry
@@ -192,6 +196,10 @@ func New() *Store {
 		myOrgClaims:            map[orgIIKey]time.Time{},
 		myOrgConfigs:           map[key]*store.MyOrgClientConfig{},
 		cibaRequests:           map[key]*store.CIBARequest{},
+		forms:                  map[key]*store.Form{},
+		flows:                  map[key]*store.Flow{},
+		flowVault:              map[key]*store.FlowVaultConnection{},
+		flowExecutions:         map[key]*store.FlowExecution{},
 		myOrgRoles:             map[key]bool{},
 		exchangeProfiles:       map[key]*store.TokenExchangeProfile{},
 		deviceCodes:            map[key]*store.DeviceCode{},

@@ -45,6 +45,7 @@ var Suites = map[string]func(t *testing.T, newStore Factory){
 	"ClientAddons":                testClientAddons,
 	"ClientAliases":               testClientAliases,
 	"CIBA":                        testCIBA,
+	"FormsFlows":                  testFormsFlows,
 	"ExternalClients":             testExternalClients,
 	"DefaultClientGrants":         testDefaultClientGrants,
 	"Directory":                   testDirectory,
@@ -100,7 +101,7 @@ var suiteOrder = []string{
 	"Connections", "PasswordHistories", "Users", "UserDelete", "UserList", "UserQueryMetadataTypes", "Sessions", "SessionExpirySnapshots", "SAMLSessionParticipants", "AuthTransactions", "AuthCodes",
 	"PushedAuthRequests",
 	"RefreshTokens", "RefreshTokensII", "DPoP", "TokenQuotas", "PasswordResetTickets", "EmailVerificationTickets", "Tx",
-	"DeviceCodes", "CIBA", "Operators", "Jobs", "TenantsDelete", "EmptyLists",
+	"DeviceCodes", "CIBA", "FormsFlows", "Operators", "Jobs", "TenantsDelete", "EmptyLists",
 	"Email", "HostedLogin", "HostedTransition", "Federation", "ClientCredentials", "Actions", "ActionsII", "ADHub", "MyOrg",
 }
 
@@ -117,7 +118,7 @@ var Areas = map[string][]string{
 		"PushedAuthRequests", "RefreshTokens", "RefreshTokensII", "DPoP", "TokenQuotas", "DeviceCodes", "CIBA", "ClientCredentials",
 		"OIDCClientSettings", "GlobalRevocationState", "ClientAddons", "ClientAliases", "ExternalClients", "DefaultClientGrants", "SAMLReplay"},
 	"orgs":    {"RBAC", "Organizations", "OrganizationsII", "Directory", "SelfService", "DirectorySync", "MyOrg"},
-	"runtime": {"Events", "Logs", "Jobs", "Email", "Actions", "ActionsII"},
+	"runtime": {"Events", "Logs", "Jobs", "Email", "Actions", "ActionsII", "FormsFlows"},
 	"tenancy": {"CustomDomainAttemptLimits", "CustomDomainClaims", "CustomDomainCap", "CustomDomainCAS",
 		"CustomDomainDefaultRollback", "CustomDomainCascade", "TLSAssetCopies", "TLSLeaseFence", "OriginRoundTrip",
 		"Protection", "Tenants", "TenantsDelete", "Operators", "Tx", "EmptyLists"},

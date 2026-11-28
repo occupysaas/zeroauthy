@@ -92,6 +92,8 @@ const (
 	StoreService_MyOrgCall_FullMethodName                                     = "/zeroauthy.store.v1.StoreService/MyOrgCall"
 	StoreService_CIBACapabilities_FullMethodName                              = "/zeroauthy.store.v1.StoreService/CIBACapabilities"
 	StoreService_CIBACall_FullMethodName                                      = "/zeroauthy.store.v1.StoreService/CIBACall"
+	StoreService_FormsFlowsCapabilities_FullMethodName                        = "/zeroauthy.store.v1.StoreService/FormsFlowsCapabilities"
+	StoreService_FormsFlowsCall_FullMethodName                                = "/zeroauthy.store.v1.StoreService/FormsFlowsCall"
 	StoreService_CIMDCapabilities_FullMethodName                              = "/zeroauthy.store.v1.StoreService/CIMDCapabilities"
 	StoreService_SAMLSessionParticipant_FullMethodName                        = "/zeroauthy.store.v1.StoreService/SAMLSessionParticipant"
 	StoreService_SAMLReplayUse_FullMethodName                                 = "/zeroauthy.store.v1.StoreService/SAMLReplayUse"
@@ -652,6 +654,11 @@ type StoreServiceClient interface {
 	// invokes one store.CIBAStore method (see internal/store/grpcstore/ciba.go).
 	CIBACapabilities(ctx context.Context, in *PingRequest, opts ...grpc.CallOption) (*EventsCapabilitiesResult, error)
 	CIBACall(ctx context.Context, in *CIBACallRequest, opts ...grpc.CallOption) (*CIBACallResult, error)
+	// forms_flows.v1 (Plan 38b): forms, flows, vault connections and
+	// executions. FormsFlowsCall invokes one store.FormsFlowsRepo method by
+	// name with JSON arguments (see internal/store/grpcstore/formsflows.go).
+	FormsFlowsCapabilities(ctx context.Context, in *PingRequest, opts ...grpc.CallOption) (*EventsCapabilitiesResult, error)
+	FormsFlowsCall(ctx context.Context, in *CIBACallRequest, opts ...grpc.CallOption) (*CIBACallResult, error)
 	// cimd.v1 (Plan 41b) gates client external_metadata (Client ID Metadata
 	// Document URLs unique per tenant) and default client grants (default_for).
 	CIMDCapabilities(ctx context.Context, in *PingRequest, opts ...grpc.CallOption) (*EventsCapabilitiesResult, error)
@@ -1831,6 +1838,26 @@ func (c *storeServiceClient) CIBACall(ctx context.Context, in *CIBACallRequest, 
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(CIBACallResult)
 	err := c.cc.Invoke(ctx, StoreService_CIBACall_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *storeServiceClient) FormsFlowsCapabilities(ctx context.Context, in *PingRequest, opts ...grpc.CallOption) (*EventsCapabilitiesResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(EventsCapabilitiesResult)
+	err := c.cc.Invoke(ctx, StoreService_FormsFlowsCapabilities_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *storeServiceClient) FormsFlowsCall(ctx context.Context, in *CIBACallRequest, opts ...grpc.CallOption) (*CIBACallResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CIBACallResult)
+	err := c.cc.Invoke(ctx, StoreService_FormsFlowsCall_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -6070,6 +6097,11 @@ type StoreServiceServer interface {
 	// invokes one store.CIBAStore method (see internal/store/grpcstore/ciba.go).
 	CIBACapabilities(context.Context, *PingRequest) (*EventsCapabilitiesResult, error)
 	CIBACall(context.Context, *CIBACallRequest) (*CIBACallResult, error)
+	// forms_flows.v1 (Plan 38b): forms, flows, vault connections and
+	// executions. FormsFlowsCall invokes one store.FormsFlowsRepo method by
+	// name with JSON arguments (see internal/store/grpcstore/formsflows.go).
+	FormsFlowsCapabilities(context.Context, *PingRequest) (*EventsCapabilitiesResult, error)
+	FormsFlowsCall(context.Context, *CIBACallRequest) (*CIBACallResult, error)
 	// cimd.v1 (Plan 41b) gates client external_metadata (Client ID Metadata
 	// Document URLs unique per tenant) and default client grants (default_for).
 	CIMDCapabilities(context.Context, *PingRequest) (*EventsCapabilitiesResult, error)
@@ -6743,6 +6775,12 @@ func (UnimplementedStoreServiceServer) CIBACapabilities(context.Context, *PingRe
 }
 func (UnimplementedStoreServiceServer) CIBACall(context.Context, *CIBACallRequest) (*CIBACallResult, error) {
 	return nil, status.Error(codes.Unimplemented, "method CIBACall not implemented")
+}
+func (UnimplementedStoreServiceServer) FormsFlowsCapabilities(context.Context, *PingRequest) (*EventsCapabilitiesResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method FormsFlowsCapabilities not implemented")
+}
+func (UnimplementedStoreServiceServer) FormsFlowsCall(context.Context, *CIBACallRequest) (*CIBACallResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method FormsFlowsCall not implemented")
 }
 func (UnimplementedStoreServiceServer) CIMDCapabilities(context.Context, *PingRequest) (*EventsCapabilitiesResult, error) {
 	return nil, status.Error(codes.Unimplemented, "method CIMDCapabilities not implemented")
@@ -9293,6 +9331,42 @@ func _StoreService_CIBACall_Handler(srv interface{}, ctx context.Context, dec fu
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(StoreServiceServer).CIBACall(ctx, req.(*CIBACallRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _StoreService_FormsFlowsCapabilities_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PingRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(StoreServiceServer).FormsFlowsCapabilities(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: StoreService_FormsFlowsCapabilities_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(StoreServiceServer).FormsFlowsCapabilities(ctx, req.(*PingRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _StoreService_FormsFlowsCall_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CIBACallRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(StoreServiceServer).FormsFlowsCall(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: StoreService_FormsFlowsCall_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(StoreServiceServer).FormsFlowsCall(ctx, req.(*CIBACallRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -16878,6 +16952,14 @@ var StoreService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "CIBACall",
 			Handler:    _StoreService_CIBACall_Handler,
+		},
+		{
+			MethodName: "FormsFlowsCapabilities",
+			Handler:    _StoreService_FormsFlowsCapabilities_Handler,
+		},
+		{
+			MethodName: "FormsFlowsCall",
+			Handler:    _StoreService_FormsFlowsCall_Handler,
 		},
 		{
 			MethodName: "CIMDCapabilities",
