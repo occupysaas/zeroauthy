@@ -303,6 +303,7 @@ paths:
         | `http://auth0.com/oauth/grant-type/passwordless/otp` | Exchange a passwordless code: `realm` (`email` or `sms`), `username` (the email or E.164 number) and `otp`. The client must have the grant enabled. Same MFA decision as password grants. `redirect_uri` is validated when sent (D-0060 P11). |
         | `urn:openid:params:grant-type:ciba` | Poll for a backchannel authentication request with `auth_req_id` (Plan 41c, D-0100). Until the user decides: `400 authorization_pending`; polling within `interval`: `400 slow_down` with a longer `interval`; denied or expired: `400 access_denied`; already redeemed, unknown or another client's request: `400 invalid_grant`. After approval, tokens once: an ID token for `openid`, an access token for the request's `audience`, a refresh token with `offline_access`. |
         | `urn:ietf:params:oauth:grant-type:token-exchange` | Custom token exchange (RFC 8693): trade `subject_token` of a `subject_token_type` that a token exchange profile binds to a `custom-token-exchange` Action for tokens of the user the Action selects. Optional `audience`, `scope`, `organization`, `actor_token`, `actor_token_type` and `requested_token_type`. The application must be first-party, OIDC-conformant and allow `custom_authentication` in `token_exchange`. An unknown `subject_token_type` is `400 invalid_request`; a blocked source IP is `429 too_many_attempts` (D-0063). |
+        | `urn:auth0:params:oauth:grant-type:token-exchange:federated-connection-access-token` | Token Vault (Plan 43, D-0110): trade the user's zeroauthy token for a provider access token of a connected account. `subject_token_type` is `urn:ietf:params:oauth:token-type:refresh_token` (a non-rotating refresh token of the same client; a rotating one is `400 invalid_request` and is not consumed, LR43-3) or `urn:ietf:params:oauth:token-type:access_token` (an access token for one of the tenant's APIs, not the Management or My Account API), `requested_token_type` `http://auth0.com/oauth/token-type/federated-connection-access-token`, `connection`, optional `login_hint` (the upstream user ID or email when several accounts match) and optional `scope` (a subset of the granted scopes; anything else is `400 invalid_scope`, LR43-1). The client must list the grant type, be first-party (LR43-2) and authenticate. The connection must have `connected_accounts.active`. An expiring provider token is refreshed with the stored refresh token once, even under concurrent exchanges. No matching connected account, or a provider refresh that fails with `invalid_grant`, is `401 unauthorized`. The response is `{access_token, scope, expires_in, issued_token_type, token_type: Bearer}`; no zeroauthy token is issued. |
 
         **Native Apple exchange (D-0170).** The same token-exchange
         grant reserves `subject_token_type`
@@ -2639,6 +2640,12 @@ components:
           type: string
           writeOnly: true
           description: The external token to exchange, or an Apple authorization code for the native Apple type (D-0170). Never logged.
+        connection:
+          type: string
+          description: The connection whose provider token to return (federated connection access token grant).
+        login_hint:
+          type: string
+          description: Selects a connected account by upstream user ID or email when several match (federated connection access token grant).
         subject_token_type:
           type: string
           description: "Identifies the kind of subject_token. Custom types select a token exchange profile. The reserved http://auth0.com/oauth/token-type/apple-authz-code selects the native Apple exchange and never invokes a custom profile (D-0170)."

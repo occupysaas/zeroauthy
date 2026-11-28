@@ -1009,6 +1009,22 @@ Tier 2 social providers (D-0182).
 - **SD-6** VK legacy `oauth.vk.com` versus VK ID.
 - **SD-7** Whether Auth0 still lists Fitbit and Instagram and what its sign-in does now.
 
+## Plan 43 observation points
+
+Token Vault and connected accounts (D-0110). Check each against Auth0.
+
+- **T1** `cross_app_access` behaviour (zeroauthy: stored only).
+- **T2** The error for a rotating refresh token as subject (zeroauthy: `400 invalid_request`).
+- **T3** Access-token exchange details: which audiences and clients (zeroauthy: LR43-7).
+- **T4** `expires_in` of connect sessions and the connect URI (zeroauthy: 300 s, `/connect`).
+- **T5** Reconnecting the same upstream account (zeroauthy: tokens replaced, scopes unioned).
+- **T6** Connected accounts versus identities (zeroauthy: separate; no login).
+- **T7** The client setting for the grant (zeroauthy: `grant_types`).
+- **T8** The `401` body when no account matches.
+- **T9** Provider refresh failure handling (zeroauthy: `invalid_grant` marks the account unavailable).
+- **T10** Log event types for the exchange.
+- **T11** Existing accounts when `connected_accounts.active` turns false (zeroauthy: kept, exchanges refused).
+
 ## Plan 40 observation points
 
 Actions III (D-0190).

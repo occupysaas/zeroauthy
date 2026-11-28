@@ -27,7 +27,7 @@ per item; items without rulings can start as soon as their track allows.
 | P3 | 41a OIDC extras, logout (**merged** 2026-11-21, PRs #74, #76) | [spec](2026-11-16-zeroauthy-oidc-extras-logout-design.md) | none (ruled 2026-11-17: no front-channel logout; spec-compliant defaults; certify logout right after 41a merges) |
 | P4 | 41b DCR and CIMD (**merged** 2026-11-26, PR #102) | [spec](2026-11-16-zeroauthy-dynamic-client-registration-design.md) | none |
 | P5 | 41c CIBA (email channel; **merged** 2026-11-26, PR #103) | [spec](2026-11-16-zeroauthy-ciba-design.md) | none |
-| P6 | 43 Token Vault | [spec](2026-11-16-zeroauthy-token-vault-design.md) | which clients may exchange; upstream revocation; vault vs identities |
+| P6 | 43 Token Vault (in progress on `plan-43-token-vault`) | [spec](2026-11-16-zeroauthy-token-vault-design.md) | none (ruled 2026-11-28: first-party only; best-effort revocation; separate vault) |
 | F2 | 37a SAML (**merged** 2026-11-22, PR #81) | [spec](2026-11-16-zeroauthy-saml-design.md) | none (ruled 2026-11-21: vendor goxmldsig + etree; E2E `@node-saml/node-saml` and `samlify`; SHA-1/RSA-1_5 opt-in only) |
 | F3 | 37b WS-Fed and ADFS (**merged** 2026-11-23, PR #85) | [spec](2026-11-16-zeroauthy-ws-federation-design.md) | none (inherits F2's) |
 | F4 | 37c SCIM, groups, self-service (**merged** 2026-11-24, PR #87) | [spec](2026-11-16-zeroauthy-scim-self-service-design.md) | none (ruled 2026-11-22: phases A → B → C; Phase C with fixture Directory API coverage, live check later) |

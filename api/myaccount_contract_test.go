@@ -6,8 +6,8 @@ import (
 	"github.com/getkin/kin-openapi/openapi3"
 )
 
-// TestMyAccountContracts pins Plan 42a's contract (D-0210): the seven
-// My Account operations, their scopes and the error body.
+// TestMyAccountContracts pins Plan 42a's contract (D-0210) and Plan 43's
+// connected accounts (D-0110): the operations, their scopes and the error body.
 func TestMyAccountContracts(t *testing.T) {
 	doc, err := openapi3.NewLoader().LoadFromData(MyAccountYAML)
 	if err != nil {
@@ -24,6 +24,11 @@ func TestMyAccountContracts(t *testing.T) {
 		{"PATCH", "/authentication-methods/{authentication_method_id}", "update:me:authentication_methods"},
 		{"DELETE", "/authentication-methods/{authentication_method_id}", "delete:me:authentication_methods"},
 		{"POST", "/authentication-methods/{authentication_method_id}/verify", "create:me:authentication_methods"},
+		{"POST", "/connected-accounts/connect", "create:me:connected_accounts"},
+		{"POST", "/connected-accounts/complete", "create:me:connected_accounts"},
+		{"GET", "/connected-accounts/accounts", "read:me:connected_accounts"},
+		{"GET", "/connected-accounts/connections", "read:me:connected_accounts"},
+		{"DELETE", "/connected-accounts/accounts/{id}", "delete:me:connected_accounts"},
 	} {
 		item := doc.Paths.Value(c.path)
 		if item == nil || item.GetOperation(c.method) == nil {
@@ -35,8 +40,8 @@ func TestMyAccountContracts(t *testing.T) {
 			t.Errorf("%s %s: scope must be %s", c.method, c.path, c.scope)
 		}
 	}
-	if n := len(doc.Paths.Map()); n != 4 {
-		t.Errorf("%d paths; connected accounts, consents and profile are not served", n)
+	if n := len(doc.Paths.Map()); n != 9 {
+		t.Errorf("%d paths; consents and profile are not served", n)
 	}
 	e := doc.Components.Schemas["ErrorResponse"]
 	if e == nil {
