@@ -407,6 +407,11 @@ func (h *Handlers) resetOutcome(w http.ResponseWriter, r *http.Request, res tena
 	case result.Redirect != nil:
 		http.SetCookie(w, &http.Cookie{Name: resetContinueCookie, Value: raw + "." + page, Path: "/continue", MaxAge: 900,
 			HttpOnly: true, Secure: true, SameSite: http.SameSiteNoneMode})
+		if result.Redirect.FormID != "" {
+			// The rendered form's page needs the same binding (Plan 38b).
+			http.SetCookie(w, &http.Cookie{Name: resetContinueCookie, Value: raw + "." + page, Path: "/u/forms", MaxAge: 900,
+				HttpOnly: true, Secure: true, SameSite: http.SameSiteNoneMode})
+		}
 		// The page URL holds the ticket; it must not leak as a referrer.
 		w.Header().Set("Referrer-Policy", "no-referrer")
 		w.Header().Set("Cache-Control", "no-store")
@@ -948,4 +953,19 @@ func (h *Handlers) resetMFAPass(r *http.Request, res tenant.Resolved, st store.S
 		}
 	}
 	return h.Authz.ValidateMFAResetPass(r.Context(), r, res, st, tk, u)
+}
+
+// ResetPromptBinding reads a password-reset-post-challenge form page's
+// binding (Plan 38b): the reset ticket's hash and the page cookie.
+func (h *Handlers) ResetPromptBinding(r *http.Request) (ticketHash, pageCookie string, ok bool) {
+	c, err := r.Cookie(resetContinueCookie)
+	if err != nil {
+		return "", "", false
+	}
+	raw, page, found := strings.Cut(c.Value, ".")
+	if !found || raw == "" || page == "" {
+		return "", "", false
+	}
+	*r = *r.WithContext(logscrub.WithCredentials(r.Context(), raw))
+	return secrets.HashToken(raw), page, true
 }

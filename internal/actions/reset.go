@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"net/url"
 	"strings"
 	"time"
 
@@ -34,6 +35,7 @@ type resetContinuePayload struct {
 	MFA                     *MFAEffects
 	Position, RedirectCount int
 	Remaining               time.Duration
+	Prompt                  *PromptState `json:",omitempty"`
 }
 
 // ResetPostChallenge runs the blocking password-reset-post-challenge flow for
@@ -72,7 +74,11 @@ func (e *Engine) suspendReset(ctx context.Context, st store.Store, f *flow, inde
 	if err := suspendable(f); err != nil {
 		return nil, err
 	}
-	p := resetContinuePayload{Input: *in, MFA: f.acc.eff.MFA, ResultURL: f.acc.resultURL, Position: f.position + index, RedirectCount: f.redirectCount + 1, Remaining: f.remaining}
+	p := resetContinuePayload{Input: *in, MFA: f.acc.eff.MFA, ResultURL: f.acc.resultURL, Position: f.position + index, RedirectCount: f.redirectCount + 1, Remaining: f.remaining, Prompt: f.acc.prompt}
+	p.Input.Prompt = nil
+	if f.acc.prompt != nil {
+		f.acc.redirect.URL = in.Tenant.Origin() + "/u/forms/" + url.PathEscape(f.acc.prompt.FormID)
+	}
 	var err error
 	if p.Units, err = continueUnits(ctx, st, f, index); err != nil {
 		return nil, err

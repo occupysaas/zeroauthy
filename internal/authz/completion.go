@@ -142,10 +142,21 @@ func (h *Handlers) pendingLogin(ctx context.Context, r *http.Request, res tenant
 // FlowSession is scoped to hosted steps and Action continuations. Authorize and
 // all other SSO consumers deliberately use ActiveSession, which ignores it.
 func (h *Handlers) FlowSession(ctx context.Context, r *http.Request, res tenant.Resolved) (*store.LoginSession, error) {
+	return h.flowSession(ctx, r, res, r.URL.Path != "/continue")
+}
+
+// continueSession is FlowSession for pages whose state is an Actions
+// continuation (/continue and the form pages, Plan 38b): the state never
+// names a hosted transaction; only the selector cookie picks a pending login.
+func (h *Handlers) continueSession(ctx context.Context, r *http.Request, res tenant.Resolved) (*store.LoginSession, error) {
+	return h.flowSession(ctx, r, res, false)
+}
+
+func (h *Handlers) flowSession(ctx context.Context, r *http.Request, res tenant.Resolved, hostedState bool) (*store.LoginSession, error) {
 	// A hosted state selects only its own server-bound first-factor evidence.
 	// Ordinary SSO requests have no selector and ignore pending credentials.
 	var expected string
-	if _, ok := ctx.Value(pendingLoginKey{}).(*pendingLogin); !ok && r.URL.Path != "/continue" {
+	if _, ok := ctx.Value(pendingLoginKey{}).(*pendingLogin); !ok && hostedState {
 		state := r.FormValue("state")
 		if state != "" {
 			txn, e := h.Store.AuthTransactions().Get(ctx, res.Tenant.ID, state)

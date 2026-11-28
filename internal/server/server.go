@@ -4,6 +4,8 @@ package server
 import (
 	"context"
 	"github.com/zeroauthy/zeroauthy/internal/adhub"
+	"github.com/zeroauthy/zeroauthy/internal/flows"
+	"github.com/zeroauthy/zeroauthy/internal/forms"
 	"github.com/zeroauthy/zeroauthy/internal/samlidp"
 	"io/fs"
 	"log/slog"
@@ -350,6 +352,14 @@ func New(d Deps) http.Handler {
 		TrustProxyHeaders: d.TrustProxyHeaders, Log: d.Log,
 	}
 	az.ResetContinue = lg.ResetContinue
+	az.ResetPromptBinding = lg.ResetPromptBinding
+	// Forms and Flows (Plan 38b): the engine's Management access is set
+	// once the Management handlers exist (below).
+	flowEngine := &flows.Engine{Store: d.Store, Wrapper: d.Wrapper, Mailer: flowMailer{d.EmailService}, Log: d.Log}
+	if d.Phone != nil {
+		flowEngine.Texter = flowTexter{d.Phone}
+	}
+	az.Forms = &forms.Runner{Flows: flowEngine, Captcha: forms.RecaptchaVerifier("", nil)}
 	pwl := &passwordless.Service{Store: d.Store, Wrapper: d.Wrapper, Email: d.EmailService, Protection: sharedProtection,
 		Actions: d.Actions, Database: db, Recorder: d.Recorder, Log: d.Log}
 	if d.Phone != nil {
@@ -437,6 +447,9 @@ func New(d Deps) http.Handler {
 		tr.Options("/passkey/challenge", preflight)
 		tr.Get("/continue", az.Continue)
 		tr.Post("/continue", az.Continue)
+		formPage := func(w http.ResponseWriter, r *http.Request) { az.Form(w, r, chi.URLParam(r, "form")) }
+		tr.Get("/u/forms/{form}", formPage)
+		tr.Post("/u/forms/{form}", formPage)
 		for _, path := range []string{"/u/mfa-detect-browser-capabilities", "/u/mfa-webauthn-platform-enrollment", "/u/mfa-webauthn-platform-challenge", "/u/mfa-webauthn-roaming-enrollment", "/u/mfa-webauthn-roaming-challenge", "/u/mfa-webauthn-change-key-nickname", "/u/mfa-webauthn-enrollment-success", "/u/mfa-phone-enrollment", "/u/mfa-sms-challenge", "/u/mfa-voice-challenge", "/u/mfa", "/u/mfa-otp-enrollment", "/u/mfa-otp-challenge", "/u/mfa-email-challenge", "/u/mfa-recovery-code-enrollment", "/u/mfa-recovery-code-challenge"} {
 			tr.Get(path, lg.MFAPage)
 			tr.Post(path, lg.MFASubmit)
@@ -538,6 +551,7 @@ func New(d Deps) http.Handler {
 		RestrictSharedRPIDs:    d.RestrictSharedRPIDs,
 	}
 	scimDelete = mh.SCIMDeleteUser
+	flowEngine.Management = inProcessManagement(d.Store, mh)
 	assistant.Writes = mh
 	myOrg.Writes = mh
 	mr.Use(d.Resolver.Middleware, systemOnly, mgmtCORS(systemOrigin), auth, mh.LogMiddleware, operatorOnly)

@@ -25,6 +25,9 @@ type codeCounter struct {
 
 func (s codeCounter) AuthCodes() store.AuthCodes { return countedCodes{s.Store.AuthCodes(), s.n} }
 
+// FormsFlows forwards forms_flows.v1 (Plan 38b) from the wrapped store.
+func (s codeCounter) FormsFlows() store.FormsFlowsRepo { return store.FormsFlowsVia(s.Store) }
+
 type countedCodes struct {
 	store.AuthCodes
 	n *int

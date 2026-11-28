@@ -226,6 +226,9 @@ func (s CountingStore) WithTx(ctx context.Context, fn func(tx store.Store) error
 	return s.Store.WithTx(ctx, func(tx store.Store) error { return fn(CountingStore{tx, s.Counts}) })
 }
 
+// FormsFlows forwards forms_flows.v1 (Plan 38b).
+func (s CountingStore) FormsFlows() store.FormsFlowsRepo { return store.FormsFlowsVia(s.Store) }
+
 func (s CountingStore) Actions() store.Actions {
 	s.Counts.add("Actions")
 	return countingActions{s.Store.Actions(), s.Counts}

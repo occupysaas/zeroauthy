@@ -57,14 +57,18 @@ func TestTriggerAPIs(t *testing.T) {
 			}
 		})
 	}
-	for _, member := range []string{"prompt.render"} {
-		t.Run("caught_"+member, func(t *testing.T) {
-			_, out, err := triggerTestRun(t, e, buildID, "password-reset-post-challenge", "onExecutePostChallenge", `try { api.`+member+`({type:'otp'}); } catch(e) {}`)
-			if errorID(err) != "unsupported_api" || out == nil || len(out.commands) != 1 || out.commands[0].Op != "unsupported" {
-				t.Fatalf("out=%+v error=%v", out, err)
-			}
-		})
-	}
+	// Plan 38b: api.prompt.render is supported on password-reset-post-challenge;
+	// a misuse throws in the Action and records nothing.
+	t.Run("prompt.render", func(t *testing.T) {
+		_, out, err := triggerTestRun(t, e, buildID, "password-reset-post-challenge", "onExecutePostChallenge", `api.prompt.render('ap_reset', {vars: {a: 1}});`)
+		if err != nil || out == nil || len(out.commands) != 1 || out.commands[0].Op != "prompt.render" {
+			t.Fatalf("out=%+v error=%v", out, err)
+		}
+		_, out, _ = triggerTestRun(t, e, buildID, "password-reset-post-challenge", "onExecutePostChallenge", `try { api.prompt.render({type:'otp'}); } catch(e) {}`)
+		if out == nil || len(out.commands) != 0 {
+			t.Fatalf("misuse out=%+v", out)
+		}
+	})
 
 	t.Run("notification_last_wins_and_character_limit", func(t *testing.T) {
 		for _, calls := range []struct{ code, kind, reason string }{

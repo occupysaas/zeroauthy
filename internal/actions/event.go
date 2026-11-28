@@ -80,6 +80,8 @@ type PostChangePasswordInput struct {
 
 // ResetChallengeInput carries a valid, unspent reset ticket and its profile.
 type ResetChallengeInput struct {
+	// Prompt is event.prompt after a rendered form completed (Plan 38b).
+	Prompt       *PromptResult `json:",omitempty"`
 	Organization *store.Organization
 	Tenant       tenant.Resolved
 	Client       *store.Client
@@ -150,6 +152,8 @@ type PostLoginInput struct {
 	Prepare func(ctx context.Context, in *PostLoginInput) error `json:"-"`
 	// Continuation carries caller-owned flow parameters, sealed during suspension.
 	Continuation map[string]string
+	// Prompt is event.prompt after a rendered form completed (Plan 38b).
+	Prompt *PromptResult `json:",omitempty"`
 }
 
 // CredentialsInput is everything a credentials-exchange flow sees.
@@ -436,6 +440,9 @@ func postLoginEvent(in *PostLoginInput, roleNames []string, a *accum) map[string
 	if s := sessionEvent(in.Session); s != nil {
 		ev["session"] = s
 	}
+	if p := promptEvent(in.Prompt); p != nil {
+		ev["prompt"] = p
+	}
 	return ev
 }
 
@@ -612,6 +619,9 @@ func resetChallengeEvent(in *ResetChallengeInput, a *accum) map[string]any {
 		locale = in.Ticket.Lang
 	}
 	ev := map[string]any{"user": userEvent(in.User, &a.eff), "tenant": tenantEvent(in.Tenant), "request": signupRequest(in.Request, in.Tenant.Host, true), "transaction": map[string]any{"locale": locale, "correlation_id": ""}}
+	if p := promptEvent(in.Prompt); p != nil {
+		ev["prompt"] = p
+	}
 	if in.Client != nil {
 		ev["client"] = clientEvent(in.Client)
 	}
@@ -695,4 +705,19 @@ func sessionClients(ids []string) []map[string]any {
 		out = append(out, map[string]any{"client_id": id})
 	}
 	return out
+}
+
+// promptEvent is event.prompt: {id, fields, vars} (Plan 38b).
+func promptEvent(p *PromptResult) map[string]any {
+	if p == nil {
+		return nil
+	}
+	fields, vars := p.Fields, p.Vars
+	if fields == nil {
+		fields = map[string]any{}
+	}
+	if vars == nil {
+		vars = map[string]any{}
+	}
+	return map[string]any{"id": p.ID, "fields": fields, "vars": vars}
 }

@@ -218,7 +218,10 @@ type Journey struct {
 	State   map[string]any `json:"state,omitempty"`
 	Context map[string]any `json:"context,omitempty"`
 	Resends map[string]int `json:"resends,omitempty"`
-	Done    bool           `json:"done,omitempty"`
+	// Masked are fields whose values flow debug output hides (PASSWORD and
+	// sensitive fields).
+	Masked []string `json:"masked,omitempty"`
+	Done   bool     `json:"done,omitempty"`
 }
 
 // Encode serializes the journey, bounded.
@@ -291,7 +294,11 @@ type Runner struct {
 }
 
 func (j *Journey) scope() *flows.Scope {
-	return &flows.Scope{Fields: j.Fields, Vars: j.Vars, Context: j.Context}
+	s := &flows.Scope{Fields: j.Fields, Vars: j.Vars, Context: j.Context}
+	for _, id := range j.Masked {
+		s.Mask(j.Fields[id])
+	}
+	return s
 }
 
 // Begin starts a journey: hidden fields, prefilled fields and vars, then
@@ -521,6 +528,9 @@ func (r *Runner) collect(ctx context.Context, n *Node, j *Journey, values url.Va
 		}
 		if v != nil {
 			got[c.ID] = v
+			if (c.Type == "PASSWORD" || c.Sensitive) && !slices.Contains(j.Masked, c.ID) {
+				j.Masked = append(j.Masked, c.ID)
+			}
 		}
 	}
 	if len(errs) > 0 {

@@ -99,8 +99,9 @@ type accum struct {
 	notification *NotificationOutcome
 	denied       *Denial
 	redirect     *Redirect
-	cache        []cacheOp // of the current Action
-	cte          *cteAccum // custom-token-exchange only
+	prompt       *PromptState // api.prompt.render (Plan 38b)
+	cache        []cacheOp    // of the current Action
+	cte          *cteAccum    // custom-token-exchange only
 }
 
 func newAccum(trigger string, target []string, txnMeta map[string]any, canRedirect bool) *accum {
@@ -353,7 +354,12 @@ func (a *accum) apply(c command) error {
 		}
 		a.cache = append(a.cache, cacheOp{delete: true, key: k})
 	case "redirect.sendUserTo":
+		if a.prompt != nil {
+			return invalid(c.Op, "an Action cannot redirect and render a form")
+		}
 		return a.sendUserTo(c)
+	case "prompt.render":
+		return a.promptRender(c)
 	case "transaction.setResultUrl":
 		return a.setResultURL(c)
 	case "notification.retry", "notification.drop":
@@ -603,6 +609,57 @@ func (a *accum) sendUserTo(c command) error {
 		return ErrRedirectNotAllowed
 	}
 	a.redirect = r
+	return nil
+}
+
+// Bounds on api.prompt.render (Plan 38b): Auth0 limits fields to 24 KB.
+const (
+	maxPromptFields = 24 << 10
+	maxPromptVars   = 24 << 10
+)
+
+// promptRender records api.prompt.render(formId, {fields, vars}): one form
+// per Action, never with a redirect, only where the flow can redirect.
+func (a *accum) promptRender(c command) error {
+	if err := argCount(c, 1, 2); err != nil {
+		return err
+	}
+	id, err := argString(c, 0, "formId")
+	if err != nil {
+		return err
+	}
+	if id == "" || len(id) > 30 || strings.IndexFunc(id, func(r rune) bool {
+		return !(r == '_' || r == '-' || r >= '0' && r <= '9' || r >= 'a' && r <= 'z' || r >= 'A' && r <= 'Z')
+	}) >= 0 {
+		return invalid(c.Op, "formId must be a form ID")
+	}
+	p := &PromptState{FormID: id}
+	if len(c.Args) == 2 && string(c.Args[1]) != "null" {
+		var opts struct {
+			Fields map[string]any `json:"fields"`
+			Vars   map[string]any `json:"vars"`
+		}
+		if json.Unmarshal(c.Args[1], &opts) != nil {
+			return invalid(c.Op, "options must be an object with fields and vars objects")
+		}
+		if b, _ := json.Marshal(opts.Fields); len(b) > maxPromptFields {
+			return invalid(c.Op, "fields exceed %d bytes", maxPromptFields)
+		}
+		if b, _ := json.Marshal(opts.Vars); len(b) > maxPromptVars {
+			return invalid(c.Op, "vars exceed %d bytes", maxPromptVars)
+		}
+		p.Fields, p.Vars = opts.Fields, opts.Vars
+	}
+	switch {
+	case a.prompt != nil:
+		return invalid(c.Op, "an Action can render only one form")
+	case a.redirect != nil:
+		return invalid(c.Op, "an Action cannot redirect and render a form")
+	case !a.canRedirect:
+		return ErrRedirectNotAllowed
+	}
+	a.prompt = p
+	a.redirect = &Redirect{Query: map[string]string{}, FormID: id}
 	return nil
 }
 

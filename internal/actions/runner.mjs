@@ -435,6 +435,15 @@ function buildApi(req, commands, event, parse) {
   };
   api.rules = { wasExecuted: () => false };
   for (const name of unsupportedNamespaces) api[name] = unsupported(name);
+  // Plan 38b: api.prompt.render shows a form, then onContinue… runs with
+  // event.prompt. The server checks the arguments again.
+  api.prompt = {
+    render(formId, options) {
+      if (typeof formId !== 'string' || formId === '') throw new TypeError('api.prompt.render: formId must be a non-empty string');
+      if (options !== undefined && options !== null && (typeof options !== 'object' || Array.isArray(options))) throw new TypeError('api.prompt.render: options must be an object');
+      return record('prompt.render', [formId, options ?? null]);
+    },
+  };
   // Plan 40: api.session and api.refreshToken. Arguments are checked here so
   // misuse throws inside the Action; the server checks them again.
   const millis = (op, v) => { if (typeof v !== 'number' || !Number.isInteger(v) || v <= 0) throw new TypeError(`api.${op}: expects a positive time in milliseconds`); return v; };

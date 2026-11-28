@@ -833,9 +833,9 @@
         },
         {
           "name": "prompt.render",
-          "support": "unsupported",
-          "evidence": "local",
-          "note": "throws not supported by zeroauthy; fails closed"
+          "support": "supported",
+          "evidence": "documented",
+          "note": "Plan 38b (D-0200)"
         },
         {
           "name": "samlResponse.setAttribute",
@@ -1277,9 +1277,9 @@
         },
         {
           "name": "prompt.render",
-          "support": "unsupported",
-          "evidence": "local",
-          "note": "throws not supported by zeroauthy; fails closed (D-0054)"
+          "support": "supported",
+          "evidence": "documented",
+          "note": "Plan 38b (D-0200)"
         },
         {
           "name": "transaction.setResultUrl",
