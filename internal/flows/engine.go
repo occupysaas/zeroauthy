@@ -170,8 +170,7 @@ func (e *Engine) Execute(ctx context.Context, run Run) (*Result, error) {
 	if err := repo.UpdateFlowExecution(ctx, exec); err != nil {
 		return nil, err
 	}
-	fl.ExecutedAt = &end
-	if err := repo.UpdateFlow(ctx, fl); err != nil && !errors.Is(err, store.ErrNotFound) {
+	if err := repo.MarkFlowExecuted(ctx, fl.TenantID, fl.ID, end); err != nil && !errors.Is(err, store.ErrNotFound) {
 		return nil, err
 	}
 	if r.result.Status == StatusFailed {
@@ -181,6 +180,11 @@ func (e *Engine) Execute(ctx context.Context, run Run) (*Result, error) {
 }
 
 func (r *runner) debugJSON() json.RawMessage {
+	// Some secrets are discovered by a later action. Scrub every earlier
+	// snapshot again once all masks are known, before persisting debug.
+	for i, entry := range r.debug {
+		r.debug[i] = r.run.Scope.Scrub(entry).(map[string]any)
+	}
 	d := map[string]any{"actions": r.debug, "status": r.result.Status}
 	if r.result.Failure != "" {
 		d["error"] = r.run.Scope.Scrub(r.result.Failure)
@@ -315,6 +319,9 @@ func (r *runner) execute(typ, name string, raw map[string]any, entry map[string]
 	p, err := r.params(raw, entry)
 	if err != nil {
 		return nil, err
+	}
+	if typ == "OTP" && name == "VERIFY_CODE" {
+		r.run.Scope.Mask(p["code"])
 	}
 	switch typ {
 	case "FLOW":

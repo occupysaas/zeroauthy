@@ -128,6 +128,10 @@ func (r clientFormsFlows) GetFlow(ctx context.Context, tid, id string) (*store.F
 func (r clientFormsFlows) UpdateFlow(ctx context.Context, f *store.Flow) error {
 	return r.do(ctx, "UpdateFlow", ffArgs{Flow: f})
 }
+func (r clientFormsFlows) MarkFlowExecuted(ctx context.Context, tid, id string, at time.Time) error {
+	return r.do(ctx, "MarkFlowExecuted", ffArgs{TenantID: tid, ID: id, Before: at})
+}
+
 func (r clientFormsFlows) DeleteFlow(ctx context.Context, tid, id string) error {
 	return r.do(ctx, "DeleteFlow", ffArgs{TenantID: tid, ID: id})
 }
@@ -230,6 +234,8 @@ func (s *Server) FormsFlowsCall(ctx context.Context, q *storev1.CIBACallRequest)
 			if err = need(a.Flow != nil); err == nil {
 				err = repo.UpdateFlow(ctx, a.Flow)
 			}
+		case "MarkFlowExecuted":
+			err = repo.MarkFlowExecuted(ctx, a.TenantID, a.ID, a.Before)
 		case "DeleteFlow":
 			err = repo.DeleteFlow(ctx, a.TenantID, a.ID)
 		case "ListFlows":

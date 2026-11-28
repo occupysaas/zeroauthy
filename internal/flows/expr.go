@@ -627,10 +627,10 @@ var functions = map[string]function{
 	"toLowerCase": str1(func(s string) any { return strings.ToLower(s) }),
 	"toUpperCase": str1(func(s string) any { return strings.ToUpper(s) }),
 	"replaceAll": {3, 3, func(_ *Scope, a []any) (any, error) {
-		return bounded(strings.ReplaceAll(toString(a[0]), toString(a[1]), toString(a[2])))
+		return boundedReplace(toString(a[0]), toString(a[1]), toString(a[2]), -1)
 	}},
 	"replace": {3, 3, func(_ *Scope, a []any) (any, error) {
-		return bounded(strings.Replace(toString(a[0]), toString(a[1]), toString(a[2]), 1))
+		return boundedReplace(toString(a[0]), toString(a[1]), toString(a[2]), 1)
 	}},
 	"split": {2, 3, func(_ *Scope, a []any) (any, error) {
 		parts := strings.Split(toString(a[0]), toString(a[1]))
@@ -639,7 +639,7 @@ var functions = map[string]function{
 			if !ok || n < 0 {
 				return nil, exprErr("functions.split limit must be a number")
 			}
-			if int(n) < len(parts) {
+			if n < float64(len(parts)) {
 				parts = parts[:int(n)]
 			}
 		}
@@ -702,6 +702,19 @@ var functions = map[string]function{
 		h := hex.EncodeToString(b[:])
 		return h[0:8] + "-" + h[8:12] + "-" + h[12:16] + "-" + h[16:20] + "-" + h[20:], nil
 	}},
+}
+
+// boundedReplace checks expansion before strings.Replace allocates its result.
+func boundedReplace(s, old, replacement string, limit int) (any, error) {
+	count := strings.Count(s, old)
+	if limit >= 0 {
+		count = min(count, limit)
+	}
+	size := int64(len(s)) + int64(count)*(int64(len(replacement))-int64(len(old)))
+	if size > maxStringBytes {
+		return nil, exprErr("result too large")
+	}
+	return bounded(strings.Replace(s, old, replacement, limit))
 }
 
 func bounded(s string) (any, error) {

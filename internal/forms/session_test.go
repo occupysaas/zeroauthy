@@ -210,3 +210,20 @@ func TestJourneyRoundTripAndBounds(t *testing.T) {
 		t.Fatal("oversized journey decoded")
 	}
 }
+
+func TestSelectionBlankDuplicates(t *testing.T) {
+	for _, typ := range []string{"CHOICE", "DROPDOWN", "CARDS"} {
+		t.Run(typ, func(t *testing.T) {
+			e := newEnv(t)
+			d := e.def(map[string]any{"start": map[string]any{"next_node": "one"}, "nodes": []any{step("one", "$ending", field("pick", typ, true, map[string]any{"options": []any{map[string]any{"value": "red", "label": "Red"}}}))}})
+			j, _, err := e.r.Begin(context.Background(), "ten_a", d, Prefill{})
+			if err != nil {
+				t.Fatal(err)
+			}
+			out, err := e.r.Submit(context.Background(), "ten_a", d, j, Next(), url.Values{"pick": {"", " "}})
+			if err != nil || out.Errors["pick"] != ErrRequired {
+				t.Fatalf("blank selection: %+v %v", out, err)
+			}
+		})
+	}
+}

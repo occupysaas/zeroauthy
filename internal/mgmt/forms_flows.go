@@ -371,21 +371,46 @@ func (h *Handlers) UpdateFlow(w http.ResponseWriter, r *http.Request, id string)
 
 // formFlowIDs are the flow IDs a form's FLOW nodes run.
 func formFlowIDs(f *store.Form) []string {
+	type component struct {
+		Type   string `json:"type"`
+		Config struct {
+			FlowID string `json:"flow_id"`
+		} `json:"config"`
+	}
 	var doc struct {
 		Nodes []struct {
 			Type   string `json:"type"`
 			Config struct {
-				FlowID string `json:"flow_id"`
+				FlowID     string      `json:"flow_id"`
+				Components []component `json:"components"`
 			} `json:"config"`
 		} `json:"nodes"`
+		Ending struct {
+			AfterSubmit struct {
+				FlowID string `json:"flow_id"`
+			} `json:"after_submit"`
+		} `json:"ending"`
 	}
 	_ = json.Unmarshal(f.Body, &doc)
 	var out []string
-	for _, n := range doc.Nodes {
-		if n.Type == "FLOW" && n.Config.FlowID != "" {
-			out = append(out, n.Config.FlowID)
+	add := func(id string) {
+		if id != "" {
+			out = append(out, id)
 		}
 	}
+	for _, n := range doc.Nodes {
+		switch n.Type {
+		case "FLOW":
+			add(n.Config.FlowID)
+		case "STEP":
+			for _, c := range n.Config.Components {
+				if c.Type == "RESEND_BUTTON" {
+					add(c.Config.FlowID)
+				}
+			}
+		}
+	}
+	add(doc.Ending.AfterSubmit.FlowID)
 	return out
 }
 

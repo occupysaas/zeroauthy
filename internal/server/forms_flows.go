@@ -53,7 +53,10 @@ func inProcessManagement(st store.Store, mh *mgmt.Handlers) flows.ManagementAPI 
 		if len(body) > 0 {
 			req.Header.Set("Content-Type", "application/json")
 		}
-		c := mgmt.WithCaller(req.Context(), mgmt.Caller{Kind: mgmt.M2M, ClientID: clientID, Scopes: scopes})
+		// Flows run inside a routed hosted-page request; drop that router's
+		// route context so this router matches the Management path.
+		c := context.WithValue(req.Context(), chi.RouteCtxKey, (*chi.Context)(nil))
+		c = mgmt.WithCaller(c, mgmt.Caller{Kind: mgmt.M2M, ClientID: clientID, Scopes: scopes})
 		c = tenant.WithResolved(c, tenant.Resolved{Tenant: tn, Host: host})
 		w := &bufferWriter{header: http.Header{}, status: http.StatusOK}
 		r.ServeHTTP(w, req.WithContext(c))

@@ -174,6 +174,31 @@ func TestFlowDeleteInUse(t *testing.T) {
 	}
 }
 
+// TestFlowDeleteInUseByEndingAndResend: an ending's after_submit flow and a
+// RESEND_BUTTON's flow are references too.
+func TestFlowDeleteInUseByEndingAndResend(t *testing.T) {
+	e := newClientsEnv(t)
+	a := ff(t, e)
+	for _, ref := range []string{"after_submit", "resend"} {
+		_, out, _ := ffCall(t, e, "POST", "/api/v2/flows", map[string]any{"name": ref}, a.CreateFlow)
+		flowID := obj(out)["id"].(string)
+		step := map[string]any{"id": "s", "type": "STEP", "config": map[string]any{"next_node": "$ending", "components": []any{}}}
+		form := map[string]any{"name": ref, "start": map[string]any{"next_node": "s"}, "nodes": []any{step}}
+		if ref == "after_submit" {
+			form["ending"] = map[string]any{"after_submit": map[string]any{"flow_id": flowID}}
+		} else {
+			step["config"].(map[string]any)["components"] = []any{map[string]any{"id": "again", "category": "BLOCK", "type": "RESEND_BUTTON", "config": map[string]any{"active_text": "Resend", "button_text": "Resend", "waiting_text": "Wait", "flow_id": flowID}}}
+		}
+		if code, _, raw := ffCall(t, e, "POST", "/api/v2/forms", form, a.CreateForm); code != 201 {
+			t.Fatalf("%s form: %d %s", ref, code, raw)
+		}
+		del := func(w http.ResponseWriter, r *http.Request) { a.DeleteFlow(w, r, flowID) }
+		if code, _, raw := ffCall(t, e, "DELETE", "/api/v2/flows/"+flowID, nil, del); code != 409 {
+			t.Fatalf("%s delete in use: %d %s", ref, code, raw)
+		}
+	}
+}
+
 // TestVaultConnectionsWriteOnly: setups are sealed, never returned, and
 // identified by a fingerprint that changes with the setup.
 func TestVaultConnectionsWriteOnly(t *testing.T) {

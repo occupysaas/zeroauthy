@@ -6,20 +6,22 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"github.com/zeroauthy/zeroauthy/internal/flows"
-	"github.com/zeroauthy/zeroauthy/internal/forms"
-	"github.com/zeroauthy/zeroauthy/internal/logscrub"
+	"html"
 	"log/slog"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
+	"regexp"
 	"strings"
 	"testing"
 	"time"
 
 	"github.com/zeroauthy/zeroauthy/internal/actions"
 	"github.com/zeroauthy/zeroauthy/internal/actions/actionstest"
+	"github.com/zeroauthy/zeroauthy/internal/flows"
+	"github.com/zeroauthy/zeroauthy/internal/forms"
 	"github.com/zeroauthy/zeroauthy/internal/keys"
+	"github.com/zeroauthy/zeroauthy/internal/logscrub"
 	"github.com/zeroauthy/zeroauthy/internal/secrets"
 	"github.com/zeroauthy/zeroauthy/internal/store"
 	"github.com/zeroauthy/zeroauthy/internal/tenant"
@@ -954,11 +956,17 @@ exports.onContinuePostChallenge=(event,api)=>{if(event.prompt.fields.answer!=='b
 		t.Fatalf("form page %d %s", page.Code, page.Body)
 	}
 	done := b.do(t, "POST", "/u/forms/ap_reset", url.Values{"state": {state}, "answer": {"blue"}})
-	cont, _ := url.Parse(done.Header().Get("Location"))
-	if cont.Path != "/continue" || !strings.HasPrefix(cont.Query().Get("state"), "rst_") {
-		t.Fatalf("ending %d %s", done.Code, cont)
+	// The final submission ends on a same-origin navigation bridge, so the
+	// form page's form-action 'self' never meets the cross-origin redirect.
+	m := regexp.MustCompile(`href="(https://acme\.example\.test/continue\?state=[^"]+)"`).FindStringSubmatch(done.Body.String())
+	if done.Code != http.StatusOK || len(m) != 2 {
+		t.Fatalf("ending %d %s", done.Code, done.Body)
 	}
-	rec = b.do(t, "GET", cont.String(), nil)
+	cont, _ := url.Parse(html.UnescapeString(m[1]))
+	if cont.Path != "/continue" || !strings.HasPrefix(cont.Query().Get("state"), "rst_") {
+		t.Fatalf("ending %s", cont)
+	}
+	rec = b.do(t, "GET", cont.RequestURI(), nil)
 	if rec.Code != 200 || !csrfField.MatchString(rec.Body.String()) || re.ticket(t, ticket).ChallengePassedAt == nil {
 		t.Fatalf("resume %d %s", rec.Code, rec.Body)
 	}

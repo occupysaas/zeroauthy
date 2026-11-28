@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"net/url"
+	"regexp"
 	"strings"
 	"testing"
 
@@ -93,11 +94,14 @@ exports.onContinuePostLogin=(e,a)=>{if(e.prompt.id!=='ap_test')throw Error('id')
 		t.Fatalf("validation %d %s", rec.Code, rec.Body)
 	}
 	done := e.form(t, "POST", "ap_test", state, url.Values{"first": {"Jane"}}, ck)
-	cont := location(t, done)
-	next := cont.Query().Get("state")
-	if cont.Path != "/continue" || next == "" || next == state {
-		t.Fatalf("ending %d %s", done.Code, cont)
+	if done.Code != 200 || !strings.Contains(done.Body.String(), `href="https://acme.example.test/continue?state=`) {
+		t.Fatalf("ending bridge %d %s", done.Code, done.Body)
 	}
+	match := regexp.MustCompile(`href="https://acme.example.test/continue\?state=([A-Za-z0-9]+)"`).FindStringSubmatch(done.Body.String())
+	if len(match) != 2 || match[1] == state {
+		t.Fatalf("ending state missing or reused")
+	}
+	next := match[1]
 	// The form's state is spent once the form completed.
 	if rec := e.form(t, "POST", "ap_test", state, url.Values{"first": {"Eve"}}, ck); rec.Code != 400 {
 		t.Fatalf("replayed form state %d", rec.Code)

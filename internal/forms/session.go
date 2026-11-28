@@ -647,7 +647,16 @@ func fieldValue(c Component, raw []string) (any, string) {
 			picked = append(picked, s)
 		}
 		if multiple, _ := c.Config["multiple"].(bool); multiple {
+			if len(picked) == 0 && c.Required {
+				return nil, ErrRequired
+			}
 			return picked, ""
+		}
+		if len(picked) == 0 {
+			if c.Required {
+				return nil, ErrRequired
+			}
+			return nil, ""
 		}
 		if len(picked) > 1 {
 			return nil, ErrInvalidOption

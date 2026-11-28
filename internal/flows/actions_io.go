@@ -132,6 +132,12 @@ func (r *runner) httpAction(p map[string]any) (any, error) {
 			return nil, errors.New("HTTP connection setup type is not supported")
 		}
 	}
+	if auth := headers["Authorization"]; auth != "" {
+		r.run.Scope.Mask(auth)
+		if _, credential, ok := strings.Cut(auth, " "); ok {
+			r.run.Scope.Mask(credential)
+		}
+	}
 	u.RawQuery = q.Encode()
 	status, respHeaders, respBody, err := r.send(method, u.String(), headers, body)
 	if err != nil {

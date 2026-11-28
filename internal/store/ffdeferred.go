@@ -70,6 +70,13 @@ func (v ffVia) UpdateFlow(ctx context.Context, f *Flow) error {
 	}
 	return r.UpdateFlow(ctx, f)
 }
+func (v ffVia) MarkFlowExecuted(ctx context.Context, tid, id string, at time.Time) error {
+	r, err := v.r(ctx)
+	if err != nil {
+		return err
+	}
+	return r.MarkFlowExecuted(ctx, tid, id, at)
+}
 func (v ffVia) DeleteFlow(ctx context.Context, tid, id string) error {
 	r, err := v.r(ctx)
 	if err != nil {

@@ -76,8 +76,10 @@ func testFormsFlows(t *testing.T, factory Factory) {
 		t.Fatalf("flow %+v", fl)
 	}
 	ex := t0.Add(2 * time.Hour)
-	fl.ExecutedAt = &ex
-	mustNoErr(t, repo.UpdateFlow(ctx, fl))
+	mustNoErr(t, repo.MarkFlowExecuted(ctx, "ten_a", "af_1", ex))
+	if err := repo.MarkFlowExecuted(ctx, "ten_b", "af_1", ex); !errors.Is(err, store.ErrNotFound) {
+		t.Fatalf("cross tenant execution timestamp: %v", err)
+	}
 	if fl2, _ := repo.GetFlow(ctx, "ten_a", "af_1"); fl2.ExecutedAt == nil || !fl2.ExecutedAt.Equal(ex) {
 		t.Fatalf("executed_at %+v", fl2)
 	}

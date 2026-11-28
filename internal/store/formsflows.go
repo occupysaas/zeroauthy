@@ -116,6 +116,8 @@ type FormsFlowsRepo interface {
 	CreateFlow(ctx context.Context, f *Flow) error
 	GetFlow(ctx context.Context, tenantID, id string) (*Flow, error)
 	UpdateFlow(ctx context.Context, f *Flow) error
+	// MarkFlowExecuted changes only the execution timestamp, preserving concurrent edits.
+	MarkFlowExecuted(ctx context.Context, tenantID, id string, at time.Time) error
 	DeleteFlow(ctx context.Context, tenantID, id string) error
 	ListFlows(ctx context.Context, tenantID string, p Page) ([]*Flow, int, error)
 

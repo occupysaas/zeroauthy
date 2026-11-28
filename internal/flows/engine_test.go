@@ -346,3 +346,56 @@ func TestAuth0Actions(t *testing.T) {
 func obj(v any) map[string]any { m, _ := v.(map[string]any); return m }
 
 func itoa(i int) string { return toString(float64(i)) }
+
+func TestOTPVerificationDebugScrub(t *testing.T) {
+	f := newFixture(t)
+	id := f.flow(act("before", "FLOW", "STORE_VARS", map[string]any{"vars": map[string]any{"submitted": "{{fields.code}}"}}), act("check", "OTP", "VERIFY_CODE", map[string]any{"reference": "user", "code": "{{fields.code}}"}))
+	res, _, _ := f.run(id, map[string]any{"code": "492715"})
+	if bytes.Contains(f.execution(id, res.ExecutionID).Debug, []byte("492715")) {
+		t.Fatal("submitted OTP retained in debug")
+	}
+}
+
+func TestExecutionPreservesFlowEdit(t *testing.T) {
+	f := newFixture(t)
+	id := f.flow(act("wait", "FLOW", "DELAY_FLOW", map[string]any{"number": 1, "units": "SECONDS"}))
+	f.eng.Sleep = func(ctx context.Context, _ time.Duration) error {
+		edited, err := f.ff.GetFlow(ctx, "ten_a", id)
+		if err != nil {
+			return err
+		}
+		edited.Name = "Edited while running"
+		edited.Actions = []byte("[]")
+		return f.ff.UpdateFlow(ctx, edited)
+	}
+	res, _, _ := f.run(id, nil)
+	if res.Status != StatusCompleted {
+		t.Fatalf("execution %+v", res)
+	}
+	got, err := f.ff.GetFlow(context.Background(), "ten_a", id)
+	if err != nil || got.Name != "Edited while running" || string(got.Actions) != "[]" || got.ExecutedAt == nil {
+		t.Fatalf("concurrent edit lost: %+v %v", got, err)
+	}
+}
+
+func TestHTTPBasicDebugScrub(t *testing.T) {
+	for _, vault := range []bool{false, true} {
+		f := newFixture(t)
+		srv := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { _, _ = io.WriteString(w, r.Header.Get("Authorization")) }))
+		f.eng.HTTPClient = srv.Client()
+		pass := secrets.RandomString(24)
+		p := map[string]any{"url": srv.URL, "method": "GET"}
+		if vault {
+			p["connection_id"] = f.vault("HTTP", map[string]any{"type": "BASIC_AUTH", "username": "synthetic", "password": pass})
+		} else {
+			p["basic"] = map[string]any{"username": "synthetic", "password": pass}
+		}
+		id := f.flow(act("call", "HTTP", "SEND_REQUEST", p))
+		res, _, _ := f.run(id, nil)
+		debug := string(f.execution(id, res.ExecutionID).Debug)
+		if strings.Contains(debug, pass) || strings.Contains(debug, basicAuth("synthetic", pass)) {
+			t.Errorf("Basic credentials in debug (vault=%v)", vault)
+		}
+		srv.Close()
+	}
+}

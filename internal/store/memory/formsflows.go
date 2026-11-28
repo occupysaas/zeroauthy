@@ -113,6 +113,17 @@ func (r formsFlows) GetFlow(_ context.Context, tid, id string) (*store.Flow, err
 func (r formsFlows) UpdateFlow(_ context.Context, f *store.Flow) error {
 	return ffReplace(r.s, r.s.flows, key{f.TenantID, f.ID}, f.Clone())
 }
+func (r formsFlows) MarkFlowExecuted(_ context.Context, tid, id string, at time.Time) error {
+	r.s.lock()
+	defer r.s.unlock()
+	f, ok := r.s.flows[key{tid, id}]
+	if !ok {
+		return store.ErrNotFound
+	}
+	f.ExecutedAt = &at
+	return nil
+}
+
 func (r formsFlows) DeleteFlow(_ context.Context, tid, id string) error {
 	r.s.lock()
 	defer r.s.unlock()

@@ -138,6 +138,10 @@ func (r formsFlows) UpdateFlow(ctx context.Context, f *store.Flow) error {
 		f.Name, string(f.Actions), micros(f.UpdatedAt), nullMicros(f.ExecutedAt), f.TenantID, f.ID))
 }
 
+func (r formsFlows) MarkFlowExecuted(ctx context.Context, tid, id string, at time.Time) error {
+	return r.changed(r.s.write(ctx, nil, `UPDATE flows SET executed_at = ? WHERE tenant_id = ? AND id = ?`, micros(at), tid, id))
+}
+
 func (r formsFlows) DeleteFlow(ctx context.Context, tid, id string) error {
 	return r.s.atomic(ctx, nil, func(tx *Store) error {
 		if _, err := tx.exec(ctx, `DELETE FROM flow_executions WHERE tenant_id = ? AND flow_id = ?`, tid, id); err != nil {

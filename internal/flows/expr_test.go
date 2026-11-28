@@ -3,6 +3,7 @@ package flows
 import (
 	"encoding/json"
 	"regexp"
+	"runtime"
 	"strings"
 	"testing"
 	"time"
@@ -225,4 +226,31 @@ func jsonEq(a, b any) bool {
 	x, _ := json.Marshal(a)
 	y, _ := json.Marshal(b)
 	return string(x) == string(y)
+}
+
+func TestSplitHugeLimit(t *testing.T) {
+	got, err := testScope().Eval("{{functions.split('a,b', ',', 1e100)}}")
+	if err != nil {
+		t.Fatal(err)
+	}
+	b, _ := json.Marshal(got)
+	if string(b) != `["a","b"]` {
+		t.Fatalf("split %s", b)
+	}
+}
+
+func TestReplaceAllRejectsExpansionBeforeAllocation(t *testing.T) {
+	s := testScope()
+	s.Fields["source"] = strings.Repeat("x", 4096)
+	s.Fields["replacement"] = strings.Repeat("y", 4096)
+	var before, after runtime.MemStats
+	runtime.ReadMemStats(&before)
+	_, err := s.Eval("{{functions.replaceAll(fields.source, 'x', fields.replacement)}}")
+	runtime.ReadMemStats(&after)
+	if err == nil {
+		t.Fatal("oversize expansion accepted")
+	}
+	if after.TotalAlloc-before.TotalAlloc > 8<<20 {
+		t.Fatal("allocated oversized replacement before rejecting it")
+	}
 }

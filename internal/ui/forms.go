@@ -1,6 +1,7 @@
 package ui
 
 import (
+	"github.com/zeroauthy/zeroauthy/internal/i18n"
 	"html/template"
 	"net/http"
 )
@@ -17,6 +18,14 @@ type FormStepData struct {
 	CSS template.CSS
 	// Captcha is the RECAPTCHA widget's site key, if the step has one.
 	CaptchaSiteKey string
+}
+
+// RenderFormContinue ends the submission before navigating to the local
+// continuation endpoint, whose redirects may leave this origin.
+func RenderFormContinue(w http.ResponseWriter, l *i18n.Localizer, action string) {
+	nonce := newNonce()
+	setHeaders(w, nonce, "'none'", "'none'")
+	write(w, http.StatusOK, formGet, "form_get.html", map[string]any{"Action": action, "Navigate": true, "Nonce": nonce, "L": l})
 }
 
 // FormComponentView is one rendered block, field or widget.
@@ -44,5 +53,8 @@ type FormOption struct {
 
 // RenderFormStep renders a form step; it posts back to this origin only.
 func RenderFormStep(w http.ResponseWriter, status int, t Tenant, d FormStepData) {
+	if d.CaptchaSiteKey != "" {
+		t.Captcha = &Captcha{Provider: "recaptcha_v2", SiteKey: d.CaptchaSiteKey}
+	}
 	render(w, status, "form_step", t, d, "'self'")
 }

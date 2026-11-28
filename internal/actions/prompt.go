@@ -34,8 +34,7 @@ var ErrPromptFormMismatch = errors.New("actions: the form does not match the sus
 // suspended flow's sealed state is consumed, opened under its binding,
 // passed to step, then sealed again under the same state for the next
 // request, or, when step completes the form, replaced by a fresh
-// single-use continue state whose resume sees event.prompt. Everything
-// happens in one transaction, so a failed step changes nothing.
+// single-use continue state whose resume sees event.prompt.
 // formID must match the suspended Action's form.
 func (e *Engine) AdvancePrompt(ctx context.Context, tenantID, state, formID string, b PromptBinding, step PromptStep) (next string, err error) {
 	if state == "" || len(state) > 512 {
@@ -56,88 +55,93 @@ func (e *Engine) AdvancePrompt(ctx context.Context, tenantID, state, formID stri
 		binding = b.Session.ID
 		parts = func(hash string) []string { return []string{tenantID, hash, b.Session.ID, b.Origin} }
 	}
-	err = e.Store.WithTx(ctx, func(tx store.Store) error {
-		c, err := tx.Actions().ConsumeContinue(ctx, tenantID, secrets.HashToken(state), binding, e.now())
-		if err != nil || c.SessionID != binding {
-			return ErrInvalidContinue
+	// The state is consumed atomically, the step runs outside any
+	// transaction (its flows write executions and may call the Management
+	// API, which must not wait on a held lock), then the next state is
+	// stored. A failed step restores the consumed state, so the user can
+	// retry; a concurrent request for the same state finds it consumed.
+	c, err := e.Store.Actions().ConsumeContinue(ctx, tenantID, secrets.HashToken(state), binding, e.now())
+	if err != nil || c.SessionID != binding {
+		return "", ErrInvalidContinue
+	}
+	restore := func() {
+		if err := e.Store.Actions().CreateContinue(context.WithoutCancel(ctx), c); err != nil {
+			e.log().WarnContext(ctx, "restore form state", "tenant", tenantID)
 		}
-		plain, err := keys.OpenBound(e.Secrets, label, parts(c.StateHash), c.Sealed)
+	}
+	plain, err := keys.OpenBound(e.Secrets, label, parts(c.StateHash), c.Sealed)
+	if err != nil {
+		return "", ErrInvalidContinue
+	}
+	// Both payload kinds are decoded generically so the prompt can be
+	// replaced without knowing the rest of the payload.
+	var payload map[string]json.RawMessage
+	if json.Unmarshal(plain, &payload) != nil {
+		return "", ErrInvalidContinue
+	}
+	var prompt PromptState
+	if json.Unmarshal(payload["Prompt"], &prompt) != nil || prompt.FormID == "" {
+		return "", ErrInvalidContinue
+	}
+	if prompt.FormID != formID {
+		restore()
+		return "", ErrPromptFormMismatch
+	}
+	if !reset {
+		var in struct {
+			Session *store.LoginSession
+			User    *store.User
+		}
+		if json.Unmarshal(payload["Input"], &in) != nil || in.Session == nil || in.Session.ID != b.Session.ID || in.User == nil || in.User.UserID != b.Session.UserID {
+			return "", ErrInvalidContinue
+		}
+	}
+	result, err := step(ctx, &prompt, promptContext(payload["Input"]))
+	if err != nil {
+		restore()
+		return "", err
+	}
+	newState := state
+	if result != nil {
+		// The form is complete: a fresh state resumes the Action once.
+		delete(payload, "Prompt")
+		var in map[string]json.RawMessage
+		if json.Unmarshal(payload["Input"], &in) != nil {
+			return "", ErrInvalidContinue
+		}
+		raw, err := json.Marshal(result)
 		if err != nil {
-			return ErrInvalidContinue
+			return "", err
 		}
-		// Both payload kinds are decoded generically so the prompt can be
-		// replaced without knowing the rest of the payload.
-		var payload map[string]json.RawMessage
-		if json.Unmarshal(plain, &payload) != nil {
-			return ErrInvalidContinue
+		in["Prompt"] = raw
+		if payload["Input"], err = json.Marshal(in); err != nil {
+			return "", err
 		}
-		var prompt PromptState
-		if json.Unmarshal(payload["Prompt"], &prompt) != nil || prompt.FormID == "" {
-			return ErrInvalidContinue
+		newState = secrets.RandomString(43)
+		if reset {
+			newState = resetStatePrefix + newState
 		}
-		if prompt.FormID != formID {
-			return ErrPromptFormMismatch
-		}
-		if !reset {
-			var in struct {
-				Session *store.LoginSession
-				User    *store.User
-			}
-			if json.Unmarshal(payload["Input"], &in) != nil || in.Session == nil || in.Session.ID != b.Session.ID || in.User == nil || in.User.UserID != b.Session.UserID {
-				return ErrInvalidContinue
-			}
-		}
-		result, err := step(ctx, &prompt, promptContext(payload["Input"]))
+	} else {
+		raw, err := json.Marshal(prompt)
 		if err != nil {
-			return err
+			return "", err
 		}
-		newState := state
-		if result != nil {
-			// The form is complete: a fresh state resumes the Action once.
-			delete(payload, "Prompt")
-			var in map[string]json.RawMessage
-			if json.Unmarshal(payload["Input"], &in) != nil {
-				return ErrInvalidContinue
-			}
-			raw, err := json.Marshal(result)
-			if err != nil {
-				return err
-			}
-			in["Prompt"] = raw
-			if payload["Input"], err = json.Marshal(in); err != nil {
-				return err
-			}
-			newState = secrets.RandomString(43)
-			if reset {
-				newState = resetStatePrefix + newState
-			}
-		} else {
-			raw, err := json.Marshal(prompt)
-			if err != nil {
-				return err
-			}
-			payload["Prompt"] = raw
-		}
-		out, err := json.Marshal(payload)
-		if err != nil {
-			return err
-		}
-		hash := secrets.HashToken(newState)
-		sealed, err := keys.SealBound(e.Secrets, label, parts(hash), out)
-		if err != nil {
-			return err
-		}
-		now := e.now()
-		if err := tx.Actions().CreateContinue(ctx, &store.ContinueState{TenantID: tenantID, StateHash: hash, SessionID: binding, Sealed: sealed, CreatedAt: now, ExpiresAt: now.Add(continueLifetime)}); err != nil {
-			return err
-		}
-		next = newState
-		return nil
-	})
+		payload["Prompt"] = raw
+	}
+	out, err := json.Marshal(payload)
 	if err != nil {
 		return "", err
 	}
-	return next, nil
+	hash := secrets.HashToken(newState)
+	sealed, err := keys.SealBound(e.Secrets, label, parts(hash), out)
+	if err != nil {
+		return "", err
+	}
+	now := e.now()
+	if err := e.Store.Actions().CreateContinue(ctx, &store.ContinueState{TenantID: tenantID, StateHash: hash, SessionID: binding, Sealed: sealed, CreatedAt: now, ExpiresAt: now.Add(continueLifetime)}); err != nil {
+		return "", err
+	}
+	return newState, nil
 }
 
 // promptContext is the forms {{context.*}} data from the suspended flow's

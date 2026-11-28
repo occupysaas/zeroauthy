@@ -156,7 +156,11 @@ func (h *Handlers) Form(w http.ResponseWriter, r *http.Request, formID string) {
 				http.SetCookie(w, &http.Cookie{Name: c.Name, Path: strings.TrimSuffix(formsPath, "/"), MaxAge: -1, Secure: true, HttpOnly: true, SameSite: http.SameSiteNoneMode})
 			}
 		}
-		redirect(w, r, "/continue?"+url.Values{"state": {next}}.Encode())
+		if r.Method == http.MethodPost {
+			ui.RenderFormContinue(w, i18n.ForRequest(res.Tenant, r, ""), res.Origin()+"/continue?"+url.Values{"state": {next}}.Encode())
+		} else {
+			redirect(w, r, "/continue?"+url.Values{"state": {next}}.Encode())
+		}
 		return
 	}
 	l := i18n.ForRequest(res.Tenant, r, "")
