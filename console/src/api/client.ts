@@ -10,6 +10,14 @@ export type EventStream = components['schemas']['EventsEventStreamResponseConten
 export type EventStreamCreate = components['schemas']['EventsCreateEventStreamWebHookRequestContent'] | components['schemas']['EventsCreateEventStreamActionRequestContent'] | components['schemas']['EventsCreateEventStreamEventBridgeRequestContent']
 export type EventStreamPatch = components['schemas']['EventsUpdateEventStreamRequestContent']
 export type EventType = components['schemas']['EventsEventStreamEventTypeEnum']
+
+// Forms and Flows (Plan 38b): Auth0's JSON, edited as structured JSON.
+export interface FormSummary { id: string; name: string; created_at: string; updated_at: string; embedded_at?: string; submitted_at?: string }
+export type FormDoc = FormSummary & { messages?: unknown; languages?: unknown; translations?: unknown; nodes?: unknown[]; start?: unknown; ending?: unknown; style?: unknown }
+export interface FlowSummary { id: string; name: string; created_at: string; updated_at: string; executed_at?: string }
+export type FlowDoc = FlowSummary & { actions: unknown[] }
+export interface FlowExecution { id: string; trace_id: string; journey_id?: string; status: string; created_at: string; updated_at: string; started_at?: string; ended_at?: string; debug?: Record<string, unknown> }
+export interface VaultConnection { id: string; app_id: string; name: string; ready: boolean; fingerprint: string; created_at: string; updated_at: string; environment?: string; account_name?: string }
 export type EventDelivery = components['schemas']['EventsEventStreamDelivery']
 export type EventTestRequest = components['schemas']['EventsCreateEventStreamTestEventRequestContent']
 export type EventTestResult = components['schemas']['EventsCreateEventStreamTestEventResponseContent']
@@ -1120,6 +1128,54 @@ export class Api {
     return collect(page => this.listActionBindings(t, trigger, { page, per_page: ALL_PER_PAGE }).then(r => ({ items: r.bindings, total: r.total })))
   }
 
+  listForms(t: SystemTenant): Promise<FormSummary[]> {
+    return this.tenantRequest(t, 'GET', '/api/v2/forms', { query: { per_page: 100 } })
+  }
+  getForm(t: SystemTenant, id: string): Promise<FormDoc> {
+    return this.tenantRequest(t, 'GET', '/api/v2/forms/' + encodeURIComponent(id))
+  }
+  createForm(t: SystemTenant, body: Record<string, unknown>): Promise<FormDoc> {
+    return this.tenantRequest(t, 'POST', '/api/v2/forms', { body })
+  }
+  updateForm(t: SystemTenant, id: string, body: Record<string, unknown>): Promise<FormDoc> {
+    return this.tenantRequest(t, 'PATCH', '/api/v2/forms/' + encodeURIComponent(id), { body })
+  }
+  deleteForm(t: SystemTenant, id: string): Promise<void> {
+    return this.tenantRequest(t, 'DELETE', '/api/v2/forms/' + encodeURIComponent(id))
+  }
+  listFlows(t: SystemTenant): Promise<FlowSummary[]> {
+    return this.tenantRequest(t, 'GET', '/api/v2/flows', { query: { per_page: 100 } })
+  }
+  getFlow(t: SystemTenant, id: string): Promise<FlowDoc> {
+    return this.tenantRequest(t, 'GET', '/api/v2/flows/' + encodeURIComponent(id))
+  }
+  createFlow(t: SystemTenant, body: Record<string, unknown>): Promise<FlowDoc> {
+    return this.tenantRequest(t, 'POST', '/api/v2/flows', { body })
+  }
+  updateFlow(t: SystemTenant, id: string, body: Record<string, unknown>): Promise<FlowDoc> {
+    return this.tenantRequest(t, 'PATCH', '/api/v2/flows/' + encodeURIComponent(id), { body })
+  }
+  deleteFlow(t: SystemTenant, id: string): Promise<void> {
+    return this.tenantRequest(t, 'DELETE', '/api/v2/flows/' + encodeURIComponent(id))
+  }
+  listFlowExecutions(t: SystemTenant, flowId: string, from?: string): Promise<{ executions: FlowExecution[]; next?: string }> {
+    return this.tenantRequest(t, 'GET', '/api/v2/flows/' + encodeURIComponent(flowId) + '/executions', { query: { take: 50, ...(from ? { from } : {}) } })
+  }
+  getFlowExecution(t: SystemTenant, flowId: string, id: string): Promise<FlowExecution> {
+    return this.tenantRequest(t, 'GET', '/api/v2/flows/' + encodeURIComponent(flowId) + '/executions/' + encodeURIComponent(id), { query: { hydrate: 'debug' } })
+  }
+  listVaultConnections(t: SystemTenant): Promise<VaultConnection[]> {
+    return this.tenantRequest(t, 'GET', '/api/v2/flows/vault/connections', { query: { per_page: 100 } })
+  }
+  createVaultConnection(t: SystemTenant, body: Record<string, unknown>): Promise<VaultConnection> {
+    return this.tenantRequest(t, 'POST', '/api/v2/flows/vault/connections', { body })
+  }
+  updateVaultConnection(t: SystemTenant, id: string, body: Record<string, unknown>): Promise<VaultConnection> {
+    return this.tenantRequest(t, 'PATCH', '/api/v2/flows/vault/connections/' + encodeURIComponent(id), { body })
+  }
+  deleteVaultConnection(t: SystemTenant, id: string): Promise<void> {
+    return this.tenantRequest(t, 'DELETE', '/api/v2/flows/vault/connections/' + encodeURIComponent(id))
+  }
   listEventStreams(t: SystemTenant, q: { from?: string; take: number }): Promise<components['schemas']['EventsListEventStreamsResponseContent']> {
     return this.tenantRequest(t, 'GET', '/api/v2/event-streams', { query: q })
   }
