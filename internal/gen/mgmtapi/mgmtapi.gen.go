@@ -8874,6 +8874,90 @@ func (e GetClientGrantsParamsDefaultFor) Valid() bool {
 	}
 }
 
+// Defines values for ListFlowsParamsHydrate.
+const (
+	ListFlowsParamsHydrateFormCount ListFlowsParamsHydrate = "form_count"
+)
+
+// Valid indicates whether the value is a known member of the ListFlowsParamsHydrate enum.
+func (e ListFlowsParamsHydrate) Valid() bool {
+	switch e {
+	case ListFlowsParamsHydrateFormCount:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetFlowExecutionParamsHydrate.
+const (
+	Debug GetFlowExecutionParamsHydrate = "debug"
+)
+
+// Valid indicates whether the value is a known member of the GetFlowExecutionParamsHydrate enum.
+func (e GetFlowExecutionParamsHydrate) Valid() bool {
+	switch e {
+	case Debug:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetFlowParamsHydrate.
+const (
+	GetFlowParamsHydrateFormCount GetFlowParamsHydrate = "form_count"
+	GetFlowParamsHydrateForms     GetFlowParamsHydrate = "forms"
+)
+
+// Valid indicates whether the value is a known member of the GetFlowParamsHydrate enum.
+func (e GetFlowParamsHydrate) Valid() bool {
+	switch e {
+	case GetFlowParamsHydrateFormCount:
+		return true
+	case GetFlowParamsHydrateForms:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListFormsParamsHydrate.
+const (
+	ListFormsParamsHydrateFlowCount ListFormsParamsHydrate = "flow_count"
+	ListFormsParamsHydrateLinks     ListFormsParamsHydrate = "links"
+)
+
+// Valid indicates whether the value is a known member of the ListFormsParamsHydrate enum.
+func (e ListFormsParamsHydrate) Valid() bool {
+	switch e {
+	case ListFormsParamsHydrateFlowCount:
+		return true
+	case ListFormsParamsHydrateLinks:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetFormParamsHydrate.
+const (
+	GetFormParamsHydrateFlowCount GetFormParamsHydrate = "flow_count"
+	GetFormParamsHydrateLinks     GetFormParamsHydrate = "links"
+)
+
+// Valid indicates whether the value is a known member of the GetFormParamsHydrate enum.
+func (e GetFormParamsHydrate) Valid() bool {
+	switch e {
+	case GetFormParamsHydrateFlowCount:
+		return true
+	case GetFormParamsHydrateLinks:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for SetGuardianFactorParamsName.
 const (
 	SetGuardianFactorParamsNameDuo              SetGuardianFactorParamsName = "duo"
@@ -12463,6 +12547,24 @@ type CreateDirectorySynchronizationResponseContent struct {
 	SynchronizationId string `json:"synchronization_id"`
 }
 
+// CreateFlowRequestContent Auth0's CreateFlowRequestContent; the full schema (nodes, components, actions, vault setups) is frozen in internal/ffschema/catalog.json and validated there.
+type CreateFlowRequestContent map[string]interface{}
+
+// CreateFlowResponseContent Auth0's CreateFlowResponseContent; the full schema (nodes, components, actions, vault setups) is frozen in internal/ffschema/catalog.json and validated there.
+type CreateFlowResponseContent map[string]interface{}
+
+// CreateFlowsVaultConnectionRequestContent Auth0's CreateFlowsVaultConnectionRequestContent; the full schema (nodes, components, actions, vault setups) is frozen in internal/ffschema/catalog.json and validated there.
+type CreateFlowsVaultConnectionRequestContent map[string]interface{}
+
+// CreateFlowsVaultConnectionResponseContent Auth0's CreateFlowsVaultConnectionResponseContent; the full schema (nodes, components, actions, vault setups) is frozen in internal/ffschema/catalog.json and validated there.
+type CreateFlowsVaultConnectionResponseContent map[string]interface{}
+
+// CreateFormRequestContent Auth0's CreateFormRequestContent; the full schema (nodes, components, actions, vault setups) is frozen in internal/ffschema/catalog.json and validated there.
+type CreateFormRequestContent map[string]interface{}
+
+// CreateFormResponseContent Auth0's CreateFormResponseContent; the full schema (nodes, components, actions, vault setups) is frozen in internal/ffschema/catalog.json and validated there.
+type CreateFormResponseContent map[string]interface{}
+
 // CreateSelfServiceProfileRequestContent defines model for CreateSelfServiceProfileRequestContent.
 type CreateSelfServiceProfileRequestContent struct {
 	// AllowedStrategies List of IdP strategies that will be shown to users during the Self-Service Enterprise Configuration flow. Possible values: [`oidc`, `samlp`, `waad`, `google-apps`, `adfs`, `okta`, `auth0-samlp`, `okta-samlp`, `keycloak-samlp`, `pingfederate`]
@@ -13332,6 +13434,29 @@ type GetDirectoryProvisioningResponseContent struct {
 	UpdatedAt time.Time `json:"updated_at"`
 }
 
+// GetFlowExecutionResponseContent Auth0's GetFlowExecutionResponseContent; the full schema (nodes, components, actions, vault setups) is frozen in internal/ffschema/catalog.json and validated there.
+type GetFlowExecutionResponseContent map[string]interface{}
+
+// GetFlowResponseContent Auth0's GetFlowResponseContent; the full schema (nodes, components, actions, vault setups) is frozen in internal/ffschema/catalog.json and validated there.
+type GetFlowResponseContent map[string]interface{}
+
+// GetFlowsExecutionsResponseContent A page of results, as a bare array or with totals. Items follow the frozen Auth0 schema in internal/ffschema/catalog.json.
+type GetFlowsExecutionsResponseContent struct {
+	union json.RawMessage
+}
+
+// GetFlowsExecutionsResponseContent0 defines model for GetFlowsExecutionsResponseContent.0.
+type GetFlowsExecutionsResponseContent0 = []map[string]interface{}
+
+// GetFlowsExecutionsResponseContent1 defines model for GetFlowsExecutionsResponseContent.1.
+type GetFlowsExecutionsResponseContent1 map[string]interface{}
+
+// GetFlowsVaultConnectionResponseContent Auth0's GetFlowsVaultConnectionResponseContent; the full schema (nodes, components, actions, vault setups) is frozen in internal/ffschema/catalog.json and validated there.
+type GetFlowsVaultConnectionResponseContent map[string]interface{}
+
+// GetFormResponseContent Auth0's GetFormResponseContent; the full schema (nodes, components, actions, vault setups) is frozen in internal/ffschema/catalog.json and validated there.
+type GetFormResponseContent map[string]interface{}
+
 // GetSelfServiceProfileResponseContent defines model for GetSelfServiceProfileResponseContent.
 type GetSelfServiceProfileResponseContent struct {
 	// AllowedStrategies List of IdP strategies that will be shown to users during the Self-Service Enterprise Configuration flow. Possible values: [`oidc`, `samlp`, `waad`, `google-apps`, `adfs`, `okta`, `auth0-samlp`, `okta-samlp`, `keycloak-samlp`, `pingfederate`]
@@ -13957,6 +14082,39 @@ type ListDirectoryProvisioningsResponseContent struct {
 	// Next The cursor to be used as the "from" query parameter for the next page of results.
 	Next *string `json:"next,omitempty"`
 }
+
+// ListFlowsResponseContent A page of results, as a bare array or with totals. Items follow the frozen Auth0 schema in internal/ffschema/catalog.json.
+type ListFlowsResponseContent struct {
+	union json.RawMessage
+}
+
+// ListFlowsResponseContent0 defines model for ListFlowsResponseContent.0.
+type ListFlowsResponseContent0 = []map[string]interface{}
+
+// ListFlowsResponseContent1 defines model for ListFlowsResponseContent.1.
+type ListFlowsResponseContent1 map[string]interface{}
+
+// ListFlowsVaultConnectionsResponseContent A page of results, as a bare array or with totals. Items follow the frozen Auth0 schema in internal/ffschema/catalog.json.
+type ListFlowsVaultConnectionsResponseContent struct {
+	union json.RawMessage
+}
+
+// ListFlowsVaultConnectionsResponseContent0 defines model for ListFlowsVaultConnectionsResponseContent.0.
+type ListFlowsVaultConnectionsResponseContent0 = []map[string]interface{}
+
+// ListFlowsVaultConnectionsResponseContent1 defines model for ListFlowsVaultConnectionsResponseContent.1.
+type ListFlowsVaultConnectionsResponseContent1 map[string]interface{}
+
+// ListFormsResponseContent A page of results, as a bare array or with totals. Items follow the frozen Auth0 schema in internal/ffschema/catalog.json.
+type ListFormsResponseContent struct {
+	union json.RawMessage
+}
+
+// ListFormsResponseContent0 defines model for ListFormsResponseContent.0.
+type ListFormsResponseContent0 = []map[string]interface{}
+
+// ListFormsResponseContent1 defines model for ListFormsResponseContent.1.
+type ListFormsResponseContent1 map[string]interface{}
 
 // ListSelfServiceProfileCustomTextResponseContent The list of custom text keys and values.
 type ListSelfServiceProfileCustomTextResponseContent map[string]string
@@ -17692,6 +17850,24 @@ type UpdateDirectoryProvisioningResponseContent struct {
 	UpdatedAt time.Time `json:"updated_at"`
 }
 
+// UpdateFlowRequestContent Auth0's UpdateFlowRequestContent; the full schema (nodes, components, actions, vault setups) is frozen in internal/ffschema/catalog.json and validated there.
+type UpdateFlowRequestContent map[string]interface{}
+
+// UpdateFlowResponseContent Auth0's UpdateFlowResponseContent; the full schema (nodes, components, actions, vault setups) is frozen in internal/ffschema/catalog.json and validated there.
+type UpdateFlowResponseContent map[string]interface{}
+
+// UpdateFlowsVaultConnectionRequestContent Auth0's UpdateFlowsVaultConnectionRequestContent; the full schema (nodes, components, actions, vault setups) is frozen in internal/ffschema/catalog.json and validated there.
+type UpdateFlowsVaultConnectionRequestContent map[string]interface{}
+
+// UpdateFlowsVaultConnectionResponseContent Auth0's UpdateFlowsVaultConnectionResponseContent; the full schema (nodes, components, actions, vault setups) is frozen in internal/ffschema/catalog.json and validated there.
+type UpdateFlowsVaultConnectionResponseContent map[string]interface{}
+
+// UpdateFormRequestContent Auth0's UpdateFormRequestContent; the full schema (nodes, components, actions, vault setups) is frozen in internal/ffschema/catalog.json and validated there.
+type UpdateFormRequestContent map[string]interface{}
+
+// UpdateFormResponseContent Auth0's UpdateFormResponseContent; the full schema (nodes, components, actions, vault setups) is frozen in internal/ffschema/catalog.json and validated there.
+type UpdateFormResponseContent map[string]interface{}
+
 // UpdateSelfServiceProfileRequestContent defines model for UpdateSelfServiceProfileRequestContent.
 type UpdateSelfServiceProfileRequestContent struct {
 	// AllowedStrategies List of IdP strategies that will be shown to users during the Self-Service Enterprise Configuration flow. Possible values: [`oidc`, `samlp`, `waad`, `google-apps`, `adfs`, `okta`, `auth0-samlp`, `okta-samlp`, `keycloak-samlp`, `pingfederate`]
@@ -18541,6 +18717,69 @@ type SubscribeEventsParams struct {
 	EventType     *EventsEventStreamSubscribeEventsEventTypeParam `form:"event_type,omitempty" json:"event_type,omitempty"`
 	LastEventID   *string                                         `json:"Last-Event-ID,omitempty"`
 }
+
+// ListFlowsParams defines parameters for ListFlows.
+type ListFlowsParams struct {
+	Page          *int                      `form:"page,omitempty" json:"page,omitempty"`
+	PerPage       *int                      `form:"per_page,omitempty" json:"per_page,omitempty"`
+	IncludeTotals *bool                     `form:"include_totals,omitempty" json:"include_totals,omitempty"`
+	Hydrate       *[]ListFlowsParamsHydrate `form:"hydrate,omitempty" json:"hydrate,omitempty"`
+	Synchronous   *bool                     `form:"synchronous,omitempty" json:"synchronous,omitempty"`
+}
+
+// ListFlowsParamsHydrate defines parameters for ListFlows.
+type ListFlowsParamsHydrate string
+
+// ListFlowsVaultConnectionsParams defines parameters for ListFlowsVaultConnections.
+type ListFlowsVaultConnectionsParams struct {
+	Page          *int  `form:"page,omitempty" json:"page,omitempty"`
+	PerPage       *int  `form:"per_page,omitempty" json:"per_page,omitempty"`
+	IncludeTotals *bool `form:"include_totals,omitempty" json:"include_totals,omitempty"`
+}
+
+// ListFlowExecutionsParams defines parameters for ListFlowExecutions.
+type ListFlowExecutionsParams struct {
+	Page          *int    `form:"page,omitempty" json:"page,omitempty"`
+	PerPage       *int    `form:"per_page,omitempty" json:"per_page,omitempty"`
+	IncludeTotals *bool   `form:"include_totals,omitempty" json:"include_totals,omitempty"`
+	From          *string `form:"from,omitempty" json:"from,omitempty"`
+	Take          *int    `form:"take,omitempty" json:"take,omitempty"`
+}
+
+// GetFlowExecutionParams defines parameters for GetFlowExecution.
+type GetFlowExecutionParams struct {
+	Hydrate *[]GetFlowExecutionParamsHydrate `form:"hydrate,omitempty" json:"hydrate,omitempty"`
+}
+
+// GetFlowExecutionParamsHydrate defines parameters for GetFlowExecution.
+type GetFlowExecutionParamsHydrate string
+
+// GetFlowParams defines parameters for GetFlow.
+type GetFlowParams struct {
+	Hydrate *[]GetFlowParamsHydrate `form:"hydrate,omitempty" json:"hydrate,omitempty"`
+}
+
+// GetFlowParamsHydrate defines parameters for GetFlow.
+type GetFlowParamsHydrate string
+
+// ListFormsParams defines parameters for ListForms.
+type ListFormsParams struct {
+	Page          *int                      `form:"page,omitempty" json:"page,omitempty"`
+	PerPage       *int                      `form:"per_page,omitempty" json:"per_page,omitempty"`
+	IncludeTotals *bool                     `form:"include_totals,omitempty" json:"include_totals,omitempty"`
+	Hydrate       *[]ListFormsParamsHydrate `form:"hydrate,omitempty" json:"hydrate,omitempty"`
+}
+
+// ListFormsParamsHydrate defines parameters for ListForms.
+type ListFormsParamsHydrate string
+
+// GetFormParams defines parameters for GetForm.
+type GetFormParams struct {
+	Hydrate *[]GetFormParamsHydrate `form:"hydrate,omitempty" json:"hydrate,omitempty"`
+}
+
+// GetFormParamsHydrate defines parameters for GetForm.
+type GetFormParamsHydrate string
 
 // DeleteGrantsByUserParams defines parameters for DeleteGrantsByUser.
 type DeleteGrantsByUserParams struct {
@@ -19573,6 +19812,24 @@ type RedeliverEventsJSONRequestBody = EventsCreateEventStreamRedeliveryRequestCo
 
 // TestEventStreamJSONRequestBody defines body for TestEventStream for application/json ContentType.
 type TestEventStreamJSONRequestBody = EventsCreateEventStreamTestEventRequestContent
+
+// CreateFlowJSONRequestBody defines body for CreateFlow for application/json ContentType.
+type CreateFlowJSONRequestBody = CreateFlowRequestContent
+
+// CreateFlowsVaultConnectionJSONRequestBody defines body for CreateFlowsVaultConnection for application/json ContentType.
+type CreateFlowsVaultConnectionJSONRequestBody = CreateFlowsVaultConnectionRequestContent
+
+// UpdateFlowsVaultConnectionJSONRequestBody defines body for UpdateFlowsVaultConnection for application/json ContentType.
+type UpdateFlowsVaultConnectionJSONRequestBody = UpdateFlowsVaultConnectionRequestContent
+
+// UpdateFlowJSONRequestBody defines body for UpdateFlow for application/json ContentType.
+type UpdateFlowJSONRequestBody = UpdateFlowRequestContent
+
+// CreateFormJSONRequestBody defines body for CreateForm for application/json ContentType.
+type CreateFormJSONRequestBody = CreateFormRequestContent
+
+// UpdateFormJSONRequestBody defines body for UpdateForm for application/json ContentType.
+type UpdateFormJSONRequestBody = UpdateFormRequestContent
 
 // RemoveGroupRolesJSONRequestBody defines body for RemoveGroupRoles for application/json ContentType.
 type RemoveGroupRolesJSONRequestBody = RoleIDList
@@ -28632,6 +28889,68 @@ func (t *EventsUpdateEventStreamResponseContent) UnmarshalJSON(b []byte) error {
 	return err
 }
 
+// AsGetFlowsExecutionsResponseContent0 returns the union data inside the GetFlowsExecutionsResponseContent as a GetFlowsExecutionsResponseContent0
+func (t GetFlowsExecutionsResponseContent) AsGetFlowsExecutionsResponseContent0() (GetFlowsExecutionsResponseContent0, error) {
+	var body GetFlowsExecutionsResponseContent0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromGetFlowsExecutionsResponseContent0 overwrites any union data inside the GetFlowsExecutionsResponseContent as the provided GetFlowsExecutionsResponseContent0
+func (t *GetFlowsExecutionsResponseContent) FromGetFlowsExecutionsResponseContent0(v GetFlowsExecutionsResponseContent0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeGetFlowsExecutionsResponseContent0 performs a merge with any union data inside the GetFlowsExecutionsResponseContent, using the provided GetFlowsExecutionsResponseContent0
+func (t *GetFlowsExecutionsResponseContent) MergeGetFlowsExecutionsResponseContent0(v GetFlowsExecutionsResponseContent0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsGetFlowsExecutionsResponseContent1 returns the union data inside the GetFlowsExecutionsResponseContent as a GetFlowsExecutionsResponseContent1
+func (t GetFlowsExecutionsResponseContent) AsGetFlowsExecutionsResponseContent1() (GetFlowsExecutionsResponseContent1, error) {
+	var body GetFlowsExecutionsResponseContent1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromGetFlowsExecutionsResponseContent1 overwrites any union data inside the GetFlowsExecutionsResponseContent as the provided GetFlowsExecutionsResponseContent1
+func (t *GetFlowsExecutionsResponseContent) FromGetFlowsExecutionsResponseContent1(v GetFlowsExecutionsResponseContent1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeGetFlowsExecutionsResponseContent1 performs a merge with any union data inside the GetFlowsExecutionsResponseContent, using the provided GetFlowsExecutionsResponseContent1
+func (t *GetFlowsExecutionsResponseContent) MergeGetFlowsExecutionsResponseContent1(v GetFlowsExecutionsResponseContent1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t GetFlowsExecutionsResponseContent) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *GetFlowsExecutionsResponseContent) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsIIListClientGrantOrganizationsResponseContent0 returns the union data inside the IIListClientGrantOrganizationsResponseContent as a IIListClientGrantOrganizationsResponseContent0
 func (t IIListClientGrantOrganizationsResponseContent) AsIIListClientGrantOrganizationsResponseContent0() (IIListClientGrantOrganizationsResponseContent0, error) {
 	var body IIListClientGrantOrganizationsResponseContent0
@@ -28902,6 +29221,192 @@ func (t IIListOrganizationInvitationsResponseContent) MarshalJSON() ([]byte, err
 }
 
 func (t *IIListOrganizationInvitationsResponseContent) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsListFlowsResponseContent0 returns the union data inside the ListFlowsResponseContent as a ListFlowsResponseContent0
+func (t ListFlowsResponseContent) AsListFlowsResponseContent0() (ListFlowsResponseContent0, error) {
+	var body ListFlowsResponseContent0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromListFlowsResponseContent0 overwrites any union data inside the ListFlowsResponseContent as the provided ListFlowsResponseContent0
+func (t *ListFlowsResponseContent) FromListFlowsResponseContent0(v ListFlowsResponseContent0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeListFlowsResponseContent0 performs a merge with any union data inside the ListFlowsResponseContent, using the provided ListFlowsResponseContent0
+func (t *ListFlowsResponseContent) MergeListFlowsResponseContent0(v ListFlowsResponseContent0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsListFlowsResponseContent1 returns the union data inside the ListFlowsResponseContent as a ListFlowsResponseContent1
+func (t ListFlowsResponseContent) AsListFlowsResponseContent1() (ListFlowsResponseContent1, error) {
+	var body ListFlowsResponseContent1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromListFlowsResponseContent1 overwrites any union data inside the ListFlowsResponseContent as the provided ListFlowsResponseContent1
+func (t *ListFlowsResponseContent) FromListFlowsResponseContent1(v ListFlowsResponseContent1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeListFlowsResponseContent1 performs a merge with any union data inside the ListFlowsResponseContent, using the provided ListFlowsResponseContent1
+func (t *ListFlowsResponseContent) MergeListFlowsResponseContent1(v ListFlowsResponseContent1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ListFlowsResponseContent) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ListFlowsResponseContent) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsListFlowsVaultConnectionsResponseContent0 returns the union data inside the ListFlowsVaultConnectionsResponseContent as a ListFlowsVaultConnectionsResponseContent0
+func (t ListFlowsVaultConnectionsResponseContent) AsListFlowsVaultConnectionsResponseContent0() (ListFlowsVaultConnectionsResponseContent0, error) {
+	var body ListFlowsVaultConnectionsResponseContent0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromListFlowsVaultConnectionsResponseContent0 overwrites any union data inside the ListFlowsVaultConnectionsResponseContent as the provided ListFlowsVaultConnectionsResponseContent0
+func (t *ListFlowsVaultConnectionsResponseContent) FromListFlowsVaultConnectionsResponseContent0(v ListFlowsVaultConnectionsResponseContent0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeListFlowsVaultConnectionsResponseContent0 performs a merge with any union data inside the ListFlowsVaultConnectionsResponseContent, using the provided ListFlowsVaultConnectionsResponseContent0
+func (t *ListFlowsVaultConnectionsResponseContent) MergeListFlowsVaultConnectionsResponseContent0(v ListFlowsVaultConnectionsResponseContent0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsListFlowsVaultConnectionsResponseContent1 returns the union data inside the ListFlowsVaultConnectionsResponseContent as a ListFlowsVaultConnectionsResponseContent1
+func (t ListFlowsVaultConnectionsResponseContent) AsListFlowsVaultConnectionsResponseContent1() (ListFlowsVaultConnectionsResponseContent1, error) {
+	var body ListFlowsVaultConnectionsResponseContent1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromListFlowsVaultConnectionsResponseContent1 overwrites any union data inside the ListFlowsVaultConnectionsResponseContent as the provided ListFlowsVaultConnectionsResponseContent1
+func (t *ListFlowsVaultConnectionsResponseContent) FromListFlowsVaultConnectionsResponseContent1(v ListFlowsVaultConnectionsResponseContent1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeListFlowsVaultConnectionsResponseContent1 performs a merge with any union data inside the ListFlowsVaultConnectionsResponseContent, using the provided ListFlowsVaultConnectionsResponseContent1
+func (t *ListFlowsVaultConnectionsResponseContent) MergeListFlowsVaultConnectionsResponseContent1(v ListFlowsVaultConnectionsResponseContent1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ListFlowsVaultConnectionsResponseContent) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ListFlowsVaultConnectionsResponseContent) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsListFormsResponseContent0 returns the union data inside the ListFormsResponseContent as a ListFormsResponseContent0
+func (t ListFormsResponseContent) AsListFormsResponseContent0() (ListFormsResponseContent0, error) {
+	var body ListFormsResponseContent0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromListFormsResponseContent0 overwrites any union data inside the ListFormsResponseContent as the provided ListFormsResponseContent0
+func (t *ListFormsResponseContent) FromListFormsResponseContent0(v ListFormsResponseContent0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeListFormsResponseContent0 performs a merge with any union data inside the ListFormsResponseContent, using the provided ListFormsResponseContent0
+func (t *ListFormsResponseContent) MergeListFormsResponseContent0(v ListFormsResponseContent0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsListFormsResponseContent1 returns the union data inside the ListFormsResponseContent as a ListFormsResponseContent1
+func (t ListFormsResponseContent) AsListFormsResponseContent1() (ListFormsResponseContent1, error) {
+	var body ListFormsResponseContent1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromListFormsResponseContent1 overwrites any union data inside the ListFormsResponseContent as the provided ListFormsResponseContent1
+func (t *ListFormsResponseContent) FromListFormsResponseContent1(v ListFormsResponseContent1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeListFormsResponseContent1 performs a merge with any union data inside the ListFormsResponseContent, using the provided ListFormsResponseContent1
+func (t *ListFormsResponseContent) MergeListFormsResponseContent1(v ListFormsResponseContent1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ListFormsResponseContent) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ListFormsResponseContent) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -31847,6 +32352,60 @@ type ServerInterface interface {
 	// SubscribeEvents SubscribeEvents
 	// (GET /api/v2/events)
 	SubscribeEvents(w http.ResponseWriter, r *http.Request, params SubscribeEventsParams)
+	// ListFlows ListFlows
+	// (GET /api/v2/flows)
+	ListFlows(w http.ResponseWriter, r *http.Request, params ListFlowsParams)
+	// CreateFlow CreateFlow
+	// (POST /api/v2/flows)
+	CreateFlow(w http.ResponseWriter, r *http.Request)
+	// ListFlowsVaultConnections ListFlowsVaultConnections
+	// (GET /api/v2/flows/vault/connections)
+	ListFlowsVaultConnections(w http.ResponseWriter, r *http.Request, params ListFlowsVaultConnectionsParams)
+	// CreateFlowsVaultConnection CreateFlowsVaultConnection
+	// (POST /api/v2/flows/vault/connections)
+	CreateFlowsVaultConnection(w http.ResponseWriter, r *http.Request)
+	// DeleteFlowsVaultConnection DeleteFlowsVaultConnection
+	// (DELETE /api/v2/flows/vault/connections/{id})
+	DeleteFlowsVaultConnection(w http.ResponseWriter, r *http.Request, id string)
+	// GetFlowsVaultConnection GetFlowsVaultConnection
+	// (GET /api/v2/flows/vault/connections/{id})
+	GetFlowsVaultConnection(w http.ResponseWriter, r *http.Request, id string)
+	// UpdateFlowsVaultConnection UpdateFlowsVaultConnection
+	// (PATCH /api/v2/flows/vault/connections/{id})
+	UpdateFlowsVaultConnection(w http.ResponseWriter, r *http.Request, id string)
+	// ListFlowExecutions ListFlowExecutions
+	// (GET /api/v2/flows/{flow_id}/executions)
+	ListFlowExecutions(w http.ResponseWriter, r *http.Request, flowId string, params ListFlowExecutionsParams)
+	// DeleteFlowExecution DeleteFlowExecution
+	// (DELETE /api/v2/flows/{flow_id}/executions/{execution_id})
+	DeleteFlowExecution(w http.ResponseWriter, r *http.Request, flowId string, executionId string)
+	// GetFlowExecution GetFlowExecution
+	// (GET /api/v2/flows/{flow_id}/executions/{execution_id})
+	GetFlowExecution(w http.ResponseWriter, r *http.Request, flowId string, executionId string, params GetFlowExecutionParams)
+	// DeleteFlow DeleteFlow
+	// (DELETE /api/v2/flows/{id})
+	DeleteFlow(w http.ResponseWriter, r *http.Request, id string)
+	// GetFlow GetFlow
+	// (GET /api/v2/flows/{id})
+	GetFlow(w http.ResponseWriter, r *http.Request, id string, params GetFlowParams)
+	// UpdateFlow UpdateFlow
+	// (PATCH /api/v2/flows/{id})
+	UpdateFlow(w http.ResponseWriter, r *http.Request, id string)
+	// ListForms ListForms
+	// (GET /api/v2/forms)
+	ListForms(w http.ResponseWriter, r *http.Request, params ListFormsParams)
+	// CreateForm CreateForm
+	// (POST /api/v2/forms)
+	CreateForm(w http.ResponseWriter, r *http.Request)
+	// DeleteForm DeleteForm
+	// (DELETE /api/v2/forms/{id})
+	DeleteForm(w http.ResponseWriter, r *http.Request, id string)
+	// GetForm GetForm
+	// (GET /api/v2/forms/{id})
+	GetForm(w http.ResponseWriter, r *http.Request, id string, params GetFormParams)
+	// UpdateForm UpdateForm
+	// (PATCH /api/v2/forms/{id})
+	UpdateForm(w http.ResponseWriter, r *http.Request, id string)
 	// DeleteGrantsByUser Delete a user's grants
 	// (DELETE /api/v2/grants)
 	DeleteGrantsByUser(w http.ResponseWriter, r *http.Request, params DeleteGrantsByUserParams)
@@ -33527,6 +34086,114 @@ func (_ Unimplemented) TestEventStream(w http.ResponseWriter, r *http.Request, i
 // SubscribeEvents SubscribeEvents
 // (GET /api/v2/events)
 func (_ Unimplemented) SubscribeEvents(w http.ResponseWriter, r *http.Request, params SubscribeEventsParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// ListFlows ListFlows
+// (GET /api/v2/flows)
+func (_ Unimplemented) ListFlows(w http.ResponseWriter, r *http.Request, params ListFlowsParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// CreateFlow CreateFlow
+// (POST /api/v2/flows)
+func (_ Unimplemented) CreateFlow(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// ListFlowsVaultConnections ListFlowsVaultConnections
+// (GET /api/v2/flows/vault/connections)
+func (_ Unimplemented) ListFlowsVaultConnections(w http.ResponseWriter, r *http.Request, params ListFlowsVaultConnectionsParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// CreateFlowsVaultConnection CreateFlowsVaultConnection
+// (POST /api/v2/flows/vault/connections)
+func (_ Unimplemented) CreateFlowsVaultConnection(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// DeleteFlowsVaultConnection DeleteFlowsVaultConnection
+// (DELETE /api/v2/flows/vault/connections/{id})
+func (_ Unimplemented) DeleteFlowsVaultConnection(w http.ResponseWriter, r *http.Request, id string) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetFlowsVaultConnection GetFlowsVaultConnection
+// (GET /api/v2/flows/vault/connections/{id})
+func (_ Unimplemented) GetFlowsVaultConnection(w http.ResponseWriter, r *http.Request, id string) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// UpdateFlowsVaultConnection UpdateFlowsVaultConnection
+// (PATCH /api/v2/flows/vault/connections/{id})
+func (_ Unimplemented) UpdateFlowsVaultConnection(w http.ResponseWriter, r *http.Request, id string) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// ListFlowExecutions ListFlowExecutions
+// (GET /api/v2/flows/{flow_id}/executions)
+func (_ Unimplemented) ListFlowExecutions(w http.ResponseWriter, r *http.Request, flowId string, params ListFlowExecutionsParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// DeleteFlowExecution DeleteFlowExecution
+// (DELETE /api/v2/flows/{flow_id}/executions/{execution_id})
+func (_ Unimplemented) DeleteFlowExecution(w http.ResponseWriter, r *http.Request, flowId string, executionId string) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetFlowExecution GetFlowExecution
+// (GET /api/v2/flows/{flow_id}/executions/{execution_id})
+func (_ Unimplemented) GetFlowExecution(w http.ResponseWriter, r *http.Request, flowId string, executionId string, params GetFlowExecutionParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// DeleteFlow DeleteFlow
+// (DELETE /api/v2/flows/{id})
+func (_ Unimplemented) DeleteFlow(w http.ResponseWriter, r *http.Request, id string) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetFlow GetFlow
+// (GET /api/v2/flows/{id})
+func (_ Unimplemented) GetFlow(w http.ResponseWriter, r *http.Request, id string, params GetFlowParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// UpdateFlow UpdateFlow
+// (PATCH /api/v2/flows/{id})
+func (_ Unimplemented) UpdateFlow(w http.ResponseWriter, r *http.Request, id string) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// ListForms ListForms
+// (GET /api/v2/forms)
+func (_ Unimplemented) ListForms(w http.ResponseWriter, r *http.Request, params ListFormsParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// CreateForm CreateForm
+// (POST /api/v2/forms)
+func (_ Unimplemented) CreateForm(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// DeleteForm DeleteForm
+// (DELETE /api/v2/forms/{id})
+func (_ Unimplemented) DeleteForm(w http.ResponseWriter, r *http.Request, id string) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetForm GetForm
+// (GET /api/v2/forms/{id})
+func (_ Unimplemented) GetForm(w http.ResponseWriter, r *http.Request, id string, params GetFormParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// UpdateForm UpdateForm
+// (PATCH /api/v2/forms/{id})
+func (_ Unimplemented) UpdateForm(w http.ResponseWriter, r *http.Request, id string) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
@@ -40114,6 +40781,710 @@ func (siw *ServerInterfaceWrapper) SubscribeEvents(w http.ResponseWriter, r *htt
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.SubscribeEvents(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListFlows operation middleware
+func (siw *ServerInterfaceWrapper) ListFlows(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListFlowsParams
+
+	// ------------- Optional query parameter "page" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "page", r.URL.Query(), &params.Page, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "page"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "page", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "per_page" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "per_page", r.URL.Query(), &params.PerPage, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "per_page"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "per_page", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "include_totals" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "include_totals", r.URL.Query(), &params.IncludeTotals, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "include_totals"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "include_totals", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "hydrate" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "hydrate", r.URL.Query(), &params.Hydrate, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "hydrate"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "hydrate", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "synchronous" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "synchronous", r.URL.Query(), &params.Synchronous, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "synchronous"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "synchronous", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListFlows(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreateFlow operation middleware
+func (siw *ServerInterfaceWrapper) CreateFlow(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreateFlow(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListFlowsVaultConnections operation middleware
+func (siw *ServerInterfaceWrapper) ListFlowsVaultConnections(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListFlowsVaultConnectionsParams
+
+	// ------------- Optional query parameter "page" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "page", r.URL.Query(), &params.Page, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "page"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "page", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "per_page" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "per_page", r.URL.Query(), &params.PerPage, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "per_page"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "per_page", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "include_totals" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "include_totals", r.URL.Query(), &params.IncludeTotals, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "include_totals"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "include_totals", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListFlowsVaultConnections(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreateFlowsVaultConnection operation middleware
+func (siw *ServerInterfaceWrapper) CreateFlowsVaultConnection(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreateFlowsVaultConnection(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DeleteFlowsVaultConnection operation middleware
+func (siw *ServerInterfaceWrapper) DeleteFlowsVaultConnection(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", chi.URLParam(r, "id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DeleteFlowsVaultConnection(w, r, id)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetFlowsVaultConnection operation middleware
+func (siw *ServerInterfaceWrapper) GetFlowsVaultConnection(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", chi.URLParam(r, "id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetFlowsVaultConnection(w, r, id)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// UpdateFlowsVaultConnection operation middleware
+func (siw *ServerInterfaceWrapper) UpdateFlowsVaultConnection(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", chi.URLParam(r, "id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.UpdateFlowsVaultConnection(w, r, id)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListFlowExecutions operation middleware
+func (siw *ServerInterfaceWrapper) ListFlowExecutions(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "flow_id" -------------
+	var flowId string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "flow_id", chi.URLParam(r, "flow_id"), &flowId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "flow_id", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListFlowExecutionsParams
+
+	// ------------- Optional query parameter "page" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "page", r.URL.Query(), &params.Page, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "page"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "page", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "per_page" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "per_page", r.URL.Query(), &params.PerPage, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "per_page"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "per_page", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "include_totals" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "include_totals", r.URL.Query(), &params.IncludeTotals, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "include_totals"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "include_totals", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "from" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "from", r.URL.Query(), &params.From, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "from"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "from", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "take" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "take", r.URL.Query(), &params.Take, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "take"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "take", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListFlowExecutions(w, r, flowId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DeleteFlowExecution operation middleware
+func (siw *ServerInterfaceWrapper) DeleteFlowExecution(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "flow_id" -------------
+	var flowId string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "flow_id", chi.URLParam(r, "flow_id"), &flowId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "flow_id", Err: err})
+		return
+	}
+
+	// ------------- Path parameter "execution_id" -------------
+	var executionId string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "execution_id", chi.URLParam(r, "execution_id"), &executionId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "execution_id", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DeleteFlowExecution(w, r, flowId, executionId)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetFlowExecution operation middleware
+func (siw *ServerInterfaceWrapper) GetFlowExecution(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "flow_id" -------------
+	var flowId string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "flow_id", chi.URLParam(r, "flow_id"), &flowId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "flow_id", Err: err})
+		return
+	}
+
+	// ------------- Path parameter "execution_id" -------------
+	var executionId string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "execution_id", chi.URLParam(r, "execution_id"), &executionId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "execution_id", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetFlowExecutionParams
+
+	// ------------- Optional query parameter "hydrate" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "hydrate", r.URL.Query(), &params.Hydrate, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "hydrate"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "hydrate", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetFlowExecution(w, r, flowId, executionId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DeleteFlow operation middleware
+func (siw *ServerInterfaceWrapper) DeleteFlow(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", chi.URLParam(r, "id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DeleteFlow(w, r, id)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetFlow operation middleware
+func (siw *ServerInterfaceWrapper) GetFlow(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", chi.URLParam(r, "id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetFlowParams
+
+	// ------------- Optional query parameter "hydrate" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "hydrate", r.URL.Query(), &params.Hydrate, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "hydrate"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "hydrate", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetFlow(w, r, id, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// UpdateFlow operation middleware
+func (siw *ServerInterfaceWrapper) UpdateFlow(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", chi.URLParam(r, "id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.UpdateFlow(w, r, id)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListForms operation middleware
+func (siw *ServerInterfaceWrapper) ListForms(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListFormsParams
+
+	// ------------- Optional query parameter "page" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "page", r.URL.Query(), &params.Page, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "page"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "page", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "per_page" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "per_page", r.URL.Query(), &params.PerPage, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "per_page"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "per_page", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "include_totals" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "include_totals", r.URL.Query(), &params.IncludeTotals, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "include_totals"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "include_totals", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "hydrate" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "hydrate", r.URL.Query(), &params.Hydrate, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "hydrate"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "hydrate", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListForms(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreateForm operation middleware
+func (siw *ServerInterfaceWrapper) CreateForm(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreateForm(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DeleteForm operation middleware
+func (siw *ServerInterfaceWrapper) DeleteForm(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", chi.URLParam(r, "id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DeleteForm(w, r, id)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetForm operation middleware
+func (siw *ServerInterfaceWrapper) GetForm(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", chi.URLParam(r, "id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetFormParams
+
+	// ------------- Optional query parameter "hydrate" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "hydrate", r.URL.Query(), &params.Hydrate, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "hydrate"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "hydrate", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetForm(w, r, id, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// UpdateForm operation middleware
+func (siw *ServerInterfaceWrapper) UpdateForm(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", chi.URLParam(r, "id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.UpdateForm(w, r, id)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -49136,6 +50507,60 @@ func HandlerWithOptions(si ServerInterface, options ChiServerOptions) http.Handl
 	})
 	r.Group(func(r chi.Router) {
 		r.Get(options.BaseURL+"/api/v2/organizations/{id}/members/{user_id}/effective-roles/sources/groups", wrapper.ListOrganizationMemberRoleSourceGroups)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/api/v2/forms", wrapper.ListForms)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/api/v2/forms", wrapper.CreateForm)
+	})
+	r.Group(func(r chi.Router) {
+		r.Delete(options.BaseURL+"/api/v2/forms/{id}", wrapper.DeleteForm)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/api/v2/forms/{id}", wrapper.GetForm)
+	})
+	r.Group(func(r chi.Router) {
+		r.Patch(options.BaseURL+"/api/v2/forms/{id}", wrapper.UpdateForm)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/api/v2/flows", wrapper.ListFlows)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/api/v2/flows", wrapper.CreateFlow)
+	})
+	r.Group(func(r chi.Router) {
+		r.Delete(options.BaseURL+"/api/v2/flows/{id}", wrapper.DeleteFlow)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/api/v2/flows/{id}", wrapper.GetFlow)
+	})
+	r.Group(func(r chi.Router) {
+		r.Patch(options.BaseURL+"/api/v2/flows/{id}", wrapper.UpdateFlow)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/api/v2/flows/{flow_id}/executions", wrapper.ListFlowExecutions)
+	})
+	r.Group(func(r chi.Router) {
+		r.Delete(options.BaseURL+"/api/v2/flows/{flow_id}/executions/{execution_id}", wrapper.DeleteFlowExecution)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/api/v2/flows/{flow_id}/executions/{execution_id}", wrapper.GetFlowExecution)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/api/v2/flows/vault/connections", wrapper.ListFlowsVaultConnections)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/api/v2/flows/vault/connections", wrapper.CreateFlowsVaultConnection)
+	})
+	r.Group(func(r chi.Router) {
+		r.Delete(options.BaseURL+"/api/v2/flows/vault/connections/{id}", wrapper.DeleteFlowsVaultConnection)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/api/v2/flows/vault/connections/{id}", wrapper.GetFlowsVaultConnection)
+	})
+	r.Group(func(r chi.Router) {
+		r.Patch(options.BaseURL+"/api/v2/flows/vault/connections/{id}", wrapper.UpdateFlowsVaultConnection)
 	})
 
 	return r

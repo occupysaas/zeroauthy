@@ -35,7 +35,7 @@ per item; items without rulings can start as soon as their track allows.
 | S1 | 39a Apple | [spec](2026-11-16-zeroauthy-apple-design.md) | **done** (merged 2026-11-17, [record](../2026-11-16-plan-39a-implementation-record.md)) |
 | S2 | 39b social providers (GitHub split out as 39c, **merged** 2026-11-19, PR #71; Tier 1, `oauth1` and native Google/Facebook **merged** 2026-11-27, PR #105; Tier 2 (Plan 39d) **merged** 2026-11-28, PR #107; S2 complete; GitHub stays on its adapter, ruled 2026-11-28) | [spec](2026-11-16-zeroauthy-social-providers-design.md) | ruled 2026-11-27: Tier 1 order as listed, Tier 2 later, fixtures only; Tier 2 (Plan 39d): retired providers stored and refused, GitHub not ported |
 | A1 | 40 Actions III | [spec](2026-11-16-zeroauthy-actions-iii-design.md) | none |
-| A2 | 38b Forms and Flows | [spec](2026-11-16-zeroauthy-forms-flows-design.md) | console builder scope; vendor order |
+| A2 | 38b Forms and Flows (in progress on `plan-38b-forms-flows`) | [spec](2026-11-16-zeroauthy-forms-flows-design.md) | none (ruled 2026-11-28: JSON editors with preview; Phase 1 only, vendors deferred) |
 | U1 | 42a My Account API (**merged** 2026-11-26, PR #98) | [spec](2026-11-16-zeroauthy-my-account-api-design.md) | none (seed shorthand optional) |
 | U2 | 42b My Organization API (**merged** 2026-11-26: Phase A PR #99, Phase B PR #100) | [spec](2026-11-16-zeroauthy-my-organization-api-design.md) | none (ruled 2026-11-25: build while Early Access; Phase B requested 2026-11-26) |
 | H1 | 44 ACUL | [spec](2026-11-16-zeroauthy-acul-design.md) | Classic Login; security boundary; canonical host; ACUL SDK pin |

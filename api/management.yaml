@@ -16366,6 +16366,1197 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/Forbidden'
+  /api/v2/forms:
+    get:
+      operationId: ListForms
+      tags:
+      - forms
+      summary: ListForms
+      x-source:
+      - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+      - https://auth0.com/docs/customize/forms
+      security:
+      - managementToken:
+        - read:forms
+      - operatorToken: []
+      parameters:
+      - name: page
+        in: query
+        schema:
+          type: integer
+          minimum: 0
+          maximum: 1000
+      - name: per_page
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      - name: include_totals
+        in: query
+        schema:
+          type: boolean
+      - name: hydrate
+        in: query
+        style: form
+        explode: true
+        schema:
+          type: array
+          items:
+            type: string
+            enum: [flow_count, links]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListFormsResponseContent'
+        '400':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '401':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '403':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '404':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '429':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+    post:
+      operationId: CreateForm
+      tags:
+      - forms
+      summary: CreateForm
+      x-source:
+      - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+      - https://auth0.com/docs/customize/forms
+      security:
+      - managementToken:
+        - create:forms
+      - operatorToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateFormRequestContent'
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateFormResponseContent'
+        '400':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '401':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '403':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '404':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '409':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '429':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+  /api/v2/forms/{id}:
+    get:
+      operationId: GetForm
+      tags:
+      - forms
+      summary: GetForm
+      x-source:
+      - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+      - https://auth0.com/docs/customize/forms
+      security:
+      - managementToken:
+        - read:forms
+      - operatorToken: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          maxLength: 30
+      - name: hydrate
+        in: query
+        style: form
+        explode: true
+        schema:
+          type: array
+          items:
+            type: string
+            enum: [flow_count, links]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetFormResponseContent'
+        '400':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '401':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '403':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '404':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '429':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+    patch:
+      operationId: UpdateForm
+      tags:
+      - forms
+      summary: UpdateForm
+      x-source:
+      - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+      - https://auth0.com/docs/customize/forms
+      security:
+      - managementToken:
+        - update:forms
+      - operatorToken: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          maxLength: 30
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateFormRequestContent'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateFormResponseContent'
+        '400':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '401':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '403':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '404':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '409':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '429':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+    delete:
+      operationId: DeleteForm
+      tags:
+      - forms
+      summary: DeleteForm
+      x-source:
+      - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+      - https://auth0.com/docs/customize/forms
+      security:
+      - managementToken:
+        - delete:forms
+      - operatorToken: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          maxLength: 30
+      responses:
+        '204':
+          description: Success
+        '400':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '401':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '403':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '404':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '409':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '429':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+  /api/v2/flows:
+    get:
+      operationId: ListFlows
+      tags:
+      - flows
+      summary: ListFlows
+      x-source:
+      - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+      - https://auth0.com/docs/customize/forms/flows
+      security:
+      - managementToken:
+        - read:flows
+      - operatorToken: []
+      parameters:
+      - name: page
+        in: query
+        schema:
+          type: integer
+          minimum: 0
+          maximum: 1000
+      - name: per_page
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      - name: include_totals
+        in: query
+        schema:
+          type: boolean
+      - name: hydrate
+        in: query
+        style: form
+        explode: true
+        schema:
+          type: array
+          items:
+            type: string
+            enum: [form_count]
+      - name: synchronous
+        in: query
+        schema:
+          type: boolean
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListFlowsResponseContent'
+        '400':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '401':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '403':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '404':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '429':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+    post:
+      operationId: CreateFlow
+      tags:
+      - flows
+      summary: CreateFlow
+      x-source:
+      - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+      - https://auth0.com/docs/customize/forms/flows
+      security:
+      - managementToken:
+        - create:flows
+      - operatorToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateFlowRequestContent'
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateFlowResponseContent'
+        '400':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '401':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '403':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '404':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '409':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '429':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+  /api/v2/flows/{id}:
+    get:
+      operationId: GetFlow
+      tags:
+      - flows
+      summary: GetFlow
+      x-source:
+      - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+      - https://auth0.com/docs/customize/forms/flows
+      security:
+      - managementToken:
+        - read:flows
+      - operatorToken: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          maxLength: 30
+      - name: hydrate
+        in: query
+        style: form
+        explode: true
+        schema:
+          type: array
+          items:
+            type: string
+            enum: [form_count, forms]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetFlowResponseContent'
+        '400':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '401':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '403':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '404':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '429':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+    patch:
+      operationId: UpdateFlow
+      tags:
+      - flows
+      summary: UpdateFlow
+      x-source:
+      - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+      - https://auth0.com/docs/customize/forms/flows
+      security:
+      - managementToken:
+        - update:flows
+      - operatorToken: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          maxLength: 30
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateFlowRequestContent'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateFlowResponseContent'
+        '400':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '401':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '403':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '404':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '409':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '429':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+    delete:
+      operationId: DeleteFlow
+      tags:
+      - flows
+      summary: DeleteFlow
+      x-source:
+      - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+      - https://auth0.com/docs/customize/forms/flows
+      security:
+      - managementToken:
+        - delete:flows
+      - operatorToken: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          maxLength: 30
+      responses:
+        '204':
+          description: Success
+        '400':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '401':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '403':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '404':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '409':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '429':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+  /api/v2/flows/{flow_id}/executions:
+    get:
+      operationId: ListFlowExecutions
+      tags:
+      - flows
+      summary: ListFlowExecutions
+      x-source:
+      - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+      - https://auth0.com/docs/customize/forms/flows
+      security:
+      - managementToken:
+        - read:flows_executions
+      - operatorToken: []
+      parameters:
+      - name: flow_id
+        in: path
+        required: true
+        schema:
+          type: string
+          maxLength: 30
+      - name: page
+        in: query
+        schema:
+          type: integer
+          minimum: 0
+      - name: per_page
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      - name: include_totals
+        in: query
+        schema:
+          type: boolean
+      - name: from
+        in: query
+        schema:
+          type: string
+      - name: take
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetFlowsExecutionsResponseContent'
+        '400':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '401':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '403':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '404':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '429':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+  /api/v2/flows/{flow_id}/executions/{execution_id}:
+    get:
+      operationId: GetFlowExecution
+      tags:
+      - flows
+      summary: GetFlowExecution
+      x-source:
+      - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+      - https://auth0.com/docs/customize/forms/flows
+      security:
+      - managementToken:
+        - read:flows_executions
+      - operatorToken: []
+      parameters:
+      - name: flow_id
+        in: path
+        required: true
+        schema:
+          type: string
+          maxLength: 30
+      - name: execution_id
+        in: path
+        required: true
+        schema:
+          type: string
+          maxLength: 30
+      - name: hydrate
+        in: query
+        style: form
+        explode: true
+        schema:
+          type: array
+          items:
+            type: string
+            enum: [debug]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetFlowExecutionResponseContent'
+        '400':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '401':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '403':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '404':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '429':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+    delete:
+      operationId: DeleteFlowExecution
+      tags:
+      - flows
+      summary: DeleteFlowExecution
+      x-source:
+      - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+      - https://auth0.com/docs/customize/forms/flows
+      security:
+      - managementToken:
+        - delete:flows_executions
+      - operatorToken: []
+      parameters:
+      - name: flow_id
+        in: path
+        required: true
+        schema:
+          type: string
+          maxLength: 30
+      - name: execution_id
+        in: path
+        required: true
+        schema:
+          type: string
+          maxLength: 30
+      responses:
+        '204':
+          description: Success
+        '400':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '401':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '403':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '404':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '409':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '429':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+  /api/v2/flows/vault/connections:
+    get:
+      operationId: ListFlowsVaultConnections
+      tags:
+      - flows
+      summary: ListFlowsVaultConnections
+      x-source:
+      - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+      - https://auth0.com/docs/customize/forms/flows
+      security:
+      - managementToken:
+        - read:flows_vault_connections
+      - operatorToken: []
+      parameters:
+      - name: page
+        in: query
+        schema:
+          type: integer
+          minimum: 0
+          maximum: 1000
+      - name: per_page
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      - name: include_totals
+        in: query
+        schema:
+          type: boolean
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListFlowsVaultConnectionsResponseContent'
+        '400':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '401':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '403':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '404':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '429':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+    post:
+      operationId: CreateFlowsVaultConnection
+      tags:
+      - flows
+      summary: CreateFlowsVaultConnection
+      x-source:
+      - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+      - https://auth0.com/docs/customize/forms/flows
+      security:
+      - managementToken:
+        - create:flows_vault_connections
+      - operatorToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateFlowsVaultConnectionRequestContent'
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateFlowsVaultConnectionResponseContent'
+        '400':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '401':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '403':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '404':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '409':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '429':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+  /api/v2/flows/vault/connections/{id}:
+    get:
+      operationId: GetFlowsVaultConnection
+      tags:
+      - flows
+      summary: GetFlowsVaultConnection
+      x-source:
+      - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+      - https://auth0.com/docs/customize/forms/flows
+      security:
+      - managementToken:
+        - read:flows_vault_connections
+      - operatorToken: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          maxLength: 30
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetFlowsVaultConnectionResponseContent'
+        '400':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '401':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '403':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '404':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '429':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+    patch:
+      operationId: UpdateFlowsVaultConnection
+      tags:
+      - flows
+      summary: UpdateFlowsVaultConnection
+      x-source:
+      - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+      - https://auth0.com/docs/customize/forms/flows
+      security:
+      - managementToken:
+        - update:flows_vault_connections
+      - operatorToken: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          maxLength: 30
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateFlowsVaultConnectionRequestContent'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateFlowsVaultConnectionResponseContent'
+        '400':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '401':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '403':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '404':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '409':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '429':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+    delete:
+      operationId: DeleteFlowsVaultConnection
+      tags:
+      - flows
+      summary: DeleteFlowsVaultConnection
+      x-source:
+      - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+      - https://auth0.com/docs/customize/forms/flows
+      security:
+      - managementToken:
+        - delete:flows_vault_connections
+      - operatorToken: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          maxLength: 30
+      responses:
+        '204':
+          description: Success
+        '400':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '401':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '403':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '404':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '409':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
+        '429':
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementError'
 components:
   securitySchemes:
     managementToken:
@@ -28717,6 +29908,210 @@ components:
             clients:
               type: array
               items: {$ref: "#/components/schemas/Client"}
+    CreateFlowRequestContent:
+      type: object
+      description: Auth0's CreateFlowRequestContent; the full schema (nodes, components, actions, vault setups) is frozen in internal/ffschema/catalog.json and validated there.
+      x-source:
+      - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+      additionalProperties: true
+      required:
+      - name
+    CreateFlowResponseContent:
+      type: object
+      description: Auth0's CreateFlowResponseContent; the full schema (nodes, components, actions, vault setups) is frozen in internal/ffschema/catalog.json and validated there.
+      x-source:
+      - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+      additionalProperties: true
+      required:
+      - id
+      - name
+      - created_at
+      - updated_at
+    CreateFlowsVaultConnectionRequestContent:
+      type: object
+      description: Auth0's CreateFlowsVaultConnectionRequestContent; the full schema (nodes, components, actions, vault setups) is frozen in internal/ffschema/catalog.json and validated there.
+      x-source:
+      - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+      additionalProperties: true
+    CreateFlowsVaultConnectionResponseContent:
+      type: object
+      description: Auth0's CreateFlowsVaultConnectionResponseContent; the full schema (nodes, components, actions, vault setups) is frozen in internal/ffschema/catalog.json and validated there.
+      x-source:
+      - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+      additionalProperties: true
+      required:
+      - id
+      - app_id
+      - name
+      - ready
+      - created_at
+      - updated_at
+      - fingerprint
+    CreateFormRequestContent:
+      type: object
+      description: Auth0's CreateFormRequestContent; the full schema (nodes, components, actions, vault setups) is frozen in internal/ffschema/catalog.json and validated there.
+      x-source:
+      - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+      additionalProperties: true
+      required:
+      - name
+    CreateFormResponseContent:
+      type: object
+      description: Auth0's CreateFormResponseContent; the full schema (nodes, components, actions, vault setups) is frozen in internal/ffschema/catalog.json and validated there.
+      x-source:
+      - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+      additionalProperties: true
+      required:
+      - id
+      - name
+      - created_at
+      - updated_at
+    GetFlowExecutionResponseContent:
+      type: object
+      description: Auth0's GetFlowExecutionResponseContent; the full schema (nodes, components, actions, vault setups) is frozen in internal/ffschema/catalog.json and validated there.
+      x-source:
+      - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+      additionalProperties: true
+      required:
+      - id
+      - trace_id
+      - status
+      - created_at
+      - updated_at
+    GetFlowResponseContent:
+      type: object
+      description: Auth0's GetFlowResponseContent; the full schema (nodes, components, actions, vault setups) is frozen in internal/ffschema/catalog.json and validated there.
+      x-source:
+      - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+      additionalProperties: true
+      required:
+      - id
+      - name
+      - created_at
+      - updated_at
+    GetFlowsExecutionsResponseContent:
+      description: A page of results, as a bare array or with totals. Items follow the frozen Auth0 schema in internal/ffschema/catalog.json.
+      x-source:
+      - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+      oneOf:
+      - type: array
+        items:
+          type: object
+          additionalProperties: true
+      - type: object
+        additionalProperties: true
+    GetFlowsVaultConnectionResponseContent:
+      type: object
+      description: Auth0's GetFlowsVaultConnectionResponseContent; the full schema (nodes, components, actions, vault setups) is frozen in internal/ffschema/catalog.json and validated there.
+      x-source:
+      - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+      additionalProperties: true
+      required:
+      - id
+      - app_id
+      - name
+      - ready
+      - created_at
+      - updated_at
+      - fingerprint
+    GetFormResponseContent:
+      type: object
+      description: Auth0's GetFormResponseContent; the full schema (nodes, components, actions, vault setups) is frozen in internal/ffschema/catalog.json and validated there.
+      x-source:
+      - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+      additionalProperties: true
+      required:
+      - id
+      - name
+      - created_at
+      - updated_at
+    ListFlowsResponseContent:
+      description: A page of results, as a bare array or with totals. Items follow the frozen Auth0 schema in internal/ffschema/catalog.json.
+      x-source:
+      - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+      oneOf:
+      - type: array
+        items:
+          type: object
+          additionalProperties: true
+      - type: object
+        additionalProperties: true
+    ListFlowsVaultConnectionsResponseContent:
+      description: A page of results, as a bare array or with totals. Items follow the frozen Auth0 schema in internal/ffschema/catalog.json.
+      x-source:
+      - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+      oneOf:
+      - type: array
+        items:
+          type: object
+          additionalProperties: true
+      - type: object
+        additionalProperties: true
+    ListFormsResponseContent:
+      description: A page of results, as a bare array or with totals. Items follow the frozen Auth0 schema in internal/ffschema/catalog.json.
+      x-source:
+      - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+      oneOf:
+      - type: array
+        items:
+          type: object
+          additionalProperties: true
+      - type: object
+        additionalProperties: true
+    UpdateFlowRequestContent:
+      type: object
+      description: Auth0's UpdateFlowRequestContent; the full schema (nodes, components, actions, vault setups) is frozen in internal/ffschema/catalog.json and validated there.
+      x-source:
+      - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+      additionalProperties: true
+    UpdateFlowResponseContent:
+      type: object
+      description: Auth0's UpdateFlowResponseContent; the full schema (nodes, components, actions, vault setups) is frozen in internal/ffschema/catalog.json and validated there.
+      x-source:
+      - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+      additionalProperties: true
+      required:
+      - id
+      - name
+      - created_at
+      - updated_at
+    UpdateFlowsVaultConnectionRequestContent:
+      type: object
+      description: Auth0's UpdateFlowsVaultConnectionRequestContent; the full schema (nodes, components, actions, vault setups) is frozen in internal/ffschema/catalog.json and validated there.
+      x-source:
+      - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+      additionalProperties: true
+    UpdateFlowsVaultConnectionResponseContent:
+      type: object
+      description: Auth0's UpdateFlowsVaultConnectionResponseContent; the full schema (nodes, components, actions, vault setups) is frozen in internal/ffschema/catalog.json and validated there.
+      x-source:
+      - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+      additionalProperties: true
+      required:
+      - id
+      - app_id
+      - name
+      - ready
+      - created_at
+      - updated_at
+      - fingerprint
+    UpdateFormRequestContent:
+      type: object
+      description: Auth0's UpdateFormRequestContent; the full schema (nodes, components, actions, vault setups) is frozen in internal/ffschema/catalog.json and validated there.
+      x-source:
+      - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+      additionalProperties: true
+    UpdateFormResponseContent:
+      type: object
+      description: Auth0's UpdateFormResponseContent; the full schema (nodes, components, actions, vault setups) is frozen in internal/ffschema/catalog.json and validated there.
+      x-source:
+      - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+      additionalProperties: true
+      required:
+      - id
+      - name
+      - created_at
+      - updated_at
     ManagementError:
       type: object
       description: Auth0's Management API error shape.

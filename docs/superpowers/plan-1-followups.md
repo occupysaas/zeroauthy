@@ -1009,6 +1009,19 @@ Tier 2 social providers (D-0182).
 - **SD-6** VK legacy `oauth.vk.com` versus VK ID.
 - **SD-7** Whether Auth0 still lists Fitbit and Instagram and what its sign-in does now.
 
+## Plan 38b observation points
+
+Forms and Flows, Phase 1 (D-0200).
+
+- **FF-1** Node type names and the semantics of `FLOW` and `ROUTER` nodes.
+- **FF-2** What `VERIFY_EMAIL` checks (syntax, disposable lists, MX).
+- **FF-3** The expression helper functions and their coercions.
+- **FF-4** The hosted form page path.
+- **FF-5** The `DELAY_FLOW` cap.
+- **FF-6** Execution retention.
+- **FF-7** ID prefixes (`ap_`, `af_`, `ac_`, `afe_` assumed).
+- **FF-8** The grammars of the OpenAPI's custom formats (`forms-custom-identifier` taken as 1–100 of `[A-Za-z0-9_-]`).
+
 ## Plan 40 observation points
 
 Actions III (D-0190).

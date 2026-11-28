@@ -1,7 +1,8 @@
 # Plan 38b — Forms and Flows (and `api.prompt.render`)
 
-**Date:** 2026-11-16. **Status:** design; not implemented; console scope
-(§9.1) and vendor integrations (§9.2) need maintainer rulings.
+**Date:** 2026-11-16. **Status:** being implemented on `plan-38b-forms-flows`
+(2026-11-28). Ruled 2026-11-28: structured JSON editors with preview (§6.1);
+Phase 1 only, vendor integrations deferred to a later plan (§6.2). See D-0200.
 
 **Roadmap entry:** [management roadmap, Plan 38](2026-10-19-zeroauthy-management-roadmap-design.md)
 ("Forms and Flows: `/api/v2/forms`, `/api/v2/flows`,
