@@ -29,8 +29,10 @@ var CoreActions = map[string][]string{
 var CoreVaultApps = []string{"HTTP", "JWT", "AUTH0"}
 
 // UnavailableComponents render as unavailable (LR38b-3): they need
-// third-party scripts in hosted pages or the verifiable credentials runtime.
-var UnavailableComponents = map[string]bool{"PAYMENT": true, "GMAPS_ADDRESS": true, "AUTH0_VERIFIABLE_CREDENTIALS": true}
+// third-party scripts in hosted pages (PAYMENT, GMAPS_ADDRESS), tenant code
+// in the browser (CUSTOM), file storage (FILE), social sign-in inside a form
+// (SOCIAL) or the verifiable credentials runtime.
+var UnavailableComponents = map[string]bool{"PAYMENT": true, "GMAPS_ADDRESS": true, "AUTH0_VERIFIABLE_CREDENTIALS": true, "CUSTOM": true, "FILE": true, "SOCIAL": true}
 
 // ActionSupport reports how zeroauthy handles a flow action.
 func ActionSupport(typ, action string) Support {
