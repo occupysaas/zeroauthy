@@ -290,6 +290,23 @@
       "deniedText": "The application was told that you denied the request.",
       "expiredText": "This request has expired, was already answered or does not exist.",
       "wrongUserText": "Sign in as the user this request is for."
+    },
+    "forms": {
+      "title": "Tell us more",
+      "required": "This field is required.",
+      "too_long": "This value is too long.",
+      "too_short": "This value is too short.",
+      "too_small": "This value is too small.",
+      "too_large": "This value is too large.",
+      "invalid_email": "Enter a valid email address.",
+      "invalid_number": "Enter a number.",
+      "invalid_url": "Enter a valid URL.",
+      "invalid_date": "Enter a valid date.",
+      "invalid_option": "Choose one of the options.",
+      "invalid_phone": "Enter a valid phone number.",
+      "captcha": "Complete the verification.",
+      "unavailable": "This field is not available.",
+      "too_many_attempts": "Too many attempts. Please wait and try again."
     }
   },
   "login-id": {

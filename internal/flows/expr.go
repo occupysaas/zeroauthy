@@ -129,7 +129,19 @@ func (s *Scope) Eval(v any) (any, error) {
 	}
 }
 
-func (s *Scope) evalString(str string) (any, error) {
+func (s *Scope) evalString(str string) (any, error) { return s.interpolate(str, nil) }
+
+// Interpolate resolves every template in str as text, passing each value
+// through esc (for example HTML escaping) before it joins the string.
+func (s *Scope) Interpolate(str string, esc func(string) string) (string, error) {
+	v, err := s.interpolate(str, esc)
+	if err != nil {
+		return "", err
+	}
+	return toString(v), nil
+}
+
+func (s *Scope) interpolate(str string, esc func(string) string) (any, error) {
 	if !strings.Contains(str, "{{") {
 		return str, nil
 	}
@@ -155,10 +167,14 @@ func (s *Scope) evalString(str string) (any, error) {
 			return nil, exprErr("expression too long")
 		}
 		after := rest[i+2+p.pos+2:]
-		if i == 0 && after == "" && b.Len() == 0 {
+		if i == 0 && after == "" && b.Len() == 0 && esc == nil {
 			return v, nil // exactly one expression: keep its type
 		}
-		b.WriteString(toString(v))
+		if esc != nil {
+			b.WriteString(esc(toString(v)))
+		} else {
+			b.WriteString(toString(v))
+		}
 		if b.Len() > maxStringBytes {
 			return nil, exprErr("result too large")
 		}
