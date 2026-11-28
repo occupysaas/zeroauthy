@@ -37,6 +37,9 @@ const (
 	GrantPasskey = "urn:okta:params:oauth:grant-type:webauthn"
 	// GrantCIBA polls for a backchannel authentication request (Plan 41c).
 	GrantCIBA = "urn:openid:params:grant-type:ciba"
+	// GrantFederatedConnection exchanges a user's token for a Token Vault
+	// provider access token (Plan 43).
+	GrantFederatedConnection = "urn:auth0:params:oauth:grant-type:token-exchange:federated-connection-access-token"
 )
 
 // AsyncApprovalChannels are the values of
@@ -50,7 +53,7 @@ const ChannelEmail = "email"
 var GrantTypes = []string{
 	GrantAuthorizationCode, GrantImplicit, GrantRefreshToken, GrantClientCredentials,
 	GrantPassword, GrantPasswordRealm, GrantDeviceCode,
-	GrantMFAOOB, GrantMFAOTP, GrantMFARecoveryCode, GrantPasswordlessOTP, GrantPasskey, GrantCIBA,
+	GrantMFAOOB, GrantMFAOTP, GrantMFARecoveryCode, GrantPasswordlessOTP, GrantPasskey, GrantCIBA, GrantFederatedConnection,
 }
 
 // AppTypes lists the application types.
@@ -311,6 +314,10 @@ func Normalize(s *Spec, parSupported bool) []error {
 			// LR41c-2: zeroauthy delivers CIBA requests by email only.
 			fail("the CIBA grant needs email in async_approval_notification_channels: guardian-push is not available")
 		}
+	}
+	if slices.Contains(s.GrantTypes, GrantFederatedConnection) && !firstParty {
+		// LR43-2 (ruled 2026-11-28): first-party applications only.
+		fail("the federated connection access token grant is not available to third-party applications")
 	}
 	if slices.Contains(s.GrantTypes, GrantDeviceCode) {
 		// Observed on Auth0: the Management API accepts the device grant

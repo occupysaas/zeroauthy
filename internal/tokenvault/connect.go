@@ -61,6 +61,10 @@ type Service struct {
 	Wrapper    keys.Wrapper
 	Now        func() time.Time
 	Log        *slog.Logger
+
+	locks accountLocks
+	// beforeWrite runs before a refreshed token is stored (tests).
+	beforeWrite func()
 }
 
 func (s *Service) now() time.Time {

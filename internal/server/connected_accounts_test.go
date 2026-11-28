@@ -77,7 +77,10 @@ func (vaultLoopback) LookupNetIP(context.Context, string, string) ([]netip.Addr,
 // TestConnectedAccountsHTTP drives the Connected Accounts flow through the
 // server: My Account connect, GET /connect, the provider, /login/callback,
 // complete, the listings and delete (Plan 43).
-func TestConnectedAccountsHTTP(t *testing.T) {
+// newVaultEnv is the My Account env with a fixture OIDC provider and an
+// oidc connection "corp" with connected accounts, enabled for ropg.
+func newVaultEnv(t *testing.T) (*myAccountEnv, *vaultIDP) {
+	t.Helper()
 	idp := &vaultIDP{codes: map[string][3]string{}}
 	idp.key, _ = rsa.GenerateKey(rand.Reader, 2048)
 	idp.srv = httptest.NewTLSServer(http.HandlerFunc(idp.serve))
@@ -111,6 +114,11 @@ func TestConnectedAccountsHTTP(t *testing.T) {
 		Scopes: append(append([]string{}, allMyAccountScopes...), "create:me:connected_accounts", "read:me:connected_accounts", "delete:me:connected_accounts"), CreatedAt: time.Now()}); err != nil {
 		t.Fatal(err)
 	}
+	return e, idp
+}
+
+func TestConnectedAccountsHTTP(t *testing.T) {
+	e, idp := newVaultEnv(t)
 	host := e.canonical
 	tok := e.token(t, host, "create:me:connected_accounts", "read:me:connected_accounts", "delete:me:connected_accounts")
 	readOnly := e.token(t, host, "read:me:connected_accounts")
@@ -195,5 +203,145 @@ func TestConnectedAccountsHTTP(t *testing.T) {
 	// A spent ticket renders an error page, never a redirect.
 	if rec := e.on(host, "GET", "/connect?ticket="+url.QueryEscape(ticket), "", nil, nil); rec.Code != 400 || rec.Header().Get("Location") != "" {
 		t.Fatalf("spent ticket: %d", rec.Code)
+	}
+}
+
+// connectVia connects upstream subject sub for alice through the server
+// and returns the account ID.
+func connectVia(t *testing.T, e *myAccountEnv, idp *vaultIDP, tok, sub string) string {
+	t.Helper()
+	host := e.canonical
+	rec := e.on(host, "POST", "/me/v1/connected-accounts/connect", tok, map[string]any{"connection": "corp", "redirect_uri": "https://app.test/cb", "scopes": []string{"calendar"}}, nil)
+	started := decodeJSON(rec)
+	if rec.Code != 201 {
+		t.Fatalf("connect: %d %s", rec.Code, rec.Body)
+	}
+	rec = e.on(host, "GET", "/connect?ticket="+url.QueryEscape(started["connect_params"].(map[string]any)["ticket"].(string)), "", nil, nil)
+	loc, _ := url.Parse(rec.Header().Get("Location"))
+	code := "code-" + sub
+	idp.mu.Lock()
+	idp.codes[code] = [3]string{sub, loc.Query().Get("nonce"), loc.Query().Get("redirect_uri")}
+	idp.mu.Unlock()
+	cb := httptest.NewRequest("GET", "https://"+host+"/login/callback?"+url.Values{"code": {code}, "state": {loc.Query().Get("state")}}.Encode(), nil)
+	for _, c := range rec.Result().Cookies() {
+		cb.AddCookie(c)
+	}
+	crec := httptest.NewRecorder()
+	e.srv.Config.Handler.ServeHTTP(crec, cb)
+	app, _ := url.Parse(crec.Header().Get("Location"))
+	rec = e.on(host, "POST", "/me/v1/connected-accounts/complete", tok, map[string]any{"auth_session": started["auth_session"], "connect_code": app.Query().Get("connect_code"), "redirect_uri": "https://app.test/cb"}, nil)
+	if rec.Code != 201 {
+		t.Fatalf("complete: %d %s", rec.Code, rec.Body)
+	}
+	return decodeJSON(rec)["id"].(string)
+}
+
+// tokenRequest posts a token request on the canonical host.
+func (e *myAccountEnv) tokenRequest(form url.Values) *httptest.ResponseRecorder {
+	r := httptest.NewRequest("POST", "https://"+e.canonical+"/oauth/token", strings.NewReader(form.Encode()))
+	r.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+	rec := httptest.NewRecorder()
+	e.srv.Config.Handler.ServeHTTP(rec, r)
+	return rec
+}
+
+// TestFederatedExchangeGrant covers the Token Vault grant at /oauth/token:
+// refresh-token and access-token subjects, a rotating subject refused
+// without being consumed (Review Focus 5), the first-party and grant-type
+// rules, a missing account and a scope outside the granted ones.
+func TestFederatedExchangeGrant(t *testing.T) {
+	e, idp := newVaultEnv(t)
+	ctx := context.Background()
+	api := &store.ResourceServer{TenantID: e.tn.ID, ID: "rs_vault", Identifier: "https://api.flow.test/", Name: "Agent API", SigningAlg: "RS256", AllowOfflineAccess: true, TokenLifetime: 3600, CreatedAt: time.Now()}
+	if err := e.st.ResourceServers().Create(ctx, api); err != nil {
+		t.Fatal(err)
+	}
+	if err := e.st.ClientGrants().Create(ctx, &store.ClientGrant{TenantID: e.tn.ID, ID: "cgr_api", ClientID: "ropg", Audience: api.Identifier, SubjectType: store.SubjectTypeUser, CreatedAt: time.Now()}); err != nil {
+		t.Fatal(err)
+	}
+	connectVia(t, e, idp, e.token(t, e.canonical, "create:me:connected_accounts"), "up-9")
+	issue := func() map[string]any {
+		t.Helper()
+		rec := e.tokenFor(e.canonical, api.Identifier, "openid", "offline_access")
+		out := decodeJSON(rec)
+		if rec.Code != 200 || out["refresh_token"] == nil {
+			t.Fatalf("issue: %d %s", rec.Code, rec.Body)
+		}
+		return out
+	}
+	exchange := func(subject, subjectType string, extra url.Values) *httptest.ResponseRecorder {
+		form := url.Values{"grant_type": {"urn:auth0:params:oauth:grant-type:token-exchange:federated-connection-access-token"}, "client_id": {"ropg"}, "client_secret": {"ropg-s3cret"},
+			"subject_token": {subject}, "subject_token_type": {subjectType}, "requested_token_type": {"http://auth0.com/oauth/token-type/federated-connection-access-token"}, "connection": {"corp"}}
+		for k, v := range extra {
+			form[k] = v
+		}
+		return e.tokenRequest(form)
+	}
+	setRopg := func(f func(*store.Client)) {
+		c, _ := e.st.Clients().Get(ctx, e.tn.ID, "ropg")
+		f(c)
+		if err := e.st.Clients().Update(ctx, c); err != nil {
+			t.Fatal(err)
+		}
+	}
+	toks := issue()
+	rt, at := toks["refresh_token"].(string), toks["access_token"].(string)
+
+	// The grant must be in grant_types.
+	if rec := exchange(rt, "urn:ietf:params:oauth:token-type:refresh_token", nil); rec.Code != 403 || decodeJSON(rec)["error"] != "unauthorized_client" {
+		t.Fatalf("grant not allowed: %d %s", rec.Code, rec.Body)
+	}
+	setRopg(func(c *store.Client) {
+		c.GrantTypes = append(c.GrantTypes, "urn:auth0:params:oauth:grant-type:token-exchange:federated-connection-access-token")
+	})
+
+	rec := exchange(rt, "urn:ietf:params:oauth:token-type:refresh_token", nil)
+	out := decodeJSON(rec)
+	if rec.Code != 200 || out["access_token"] != "vault-at" || out["token_type"] != "Bearer" || out["issued_token_type"] != "http://auth0.com/oauth/token-type/federated-connection-access-token" ||
+		out["refresh_token"] != nil || out["id_token"] != nil || out["expires_in"] == nil {
+		t.Fatalf("refresh subject: %d %s", rec.Code, rec.Body)
+	}
+	if rec := exchange(at, "urn:ietf:params:oauth:token-type:access_token", nil); rec.Code != 200 || decodeJSON(rec)["access_token"] != "vault-at" {
+		t.Fatalf("access subject: %d %s", rec.Code, rec.Body)
+	}
+	// A My Account token (a system API) is not a subject.
+	if rec := exchange(e.token(t, e.canonical, "read:me:factors"), "urn:ietf:params:oauth:token-type:access_token", nil); rec.Code != 400 || decodeJSON(rec)["error"] != "invalid_grant" {
+		t.Fatalf("My Account token as subject: %d %s", rec.Code, rec.Body)
+	}
+	if rec := exchange(rt, "urn:ietf:params:oauth:token-type:refresh_token", url.Values{"scope": {"calendar"}}); rec.Code != 200 || decodeJSON(rec)["scope"] != "calendar" {
+		t.Fatalf("scope subset: %d %s", rec.Code, rec.Body)
+	}
+	if rec := exchange(rt, "urn:ietf:params:oauth:token-type:refresh_token", url.Values{"scope": {"calendar admin"}}); rec.Code != 400 || decodeJSON(rec)["error"] != "invalid_scope" {
+		t.Fatalf("scope superset: %d %s", rec.Code, rec.Body)
+	}
+	if rec := exchange(rt, "urn:ietf:params:oauth:token-type:refresh_token", url.Values{"connection": {"nope"}}); rec.Code != 401 || decodeJSON(rec)["error"] != "unauthorized" {
+		t.Fatalf("no account: %d %s", rec.Code, rec.Body)
+	}
+	if rec := exchange(rt, "urn:ietf:params:oauth:token-type:refresh_token", url.Values{"requested_token_type": {"urn:ietf:params:oauth:token-type:access_token"}}); rec.Code != 400 {
+		t.Fatalf("wrong requested_token_type: %d %s", rec.Code, rec.Body)
+	}
+	if rec := exchange("garbage", "urn:ietf:params:oauth:token-type:refresh_token", nil); rec.Code != 400 || decodeJSON(rec)["error"] != "invalid_grant" {
+		t.Fatalf("unknown subject: %d %s", rec.Code, rec.Body)
+	}
+
+	// Review Focus 5: a rotating refresh token is refused and still works.
+	setRopg(func(c *store.Client) { c.RefreshToken.Rotating = true })
+	rotating := issue()["refresh_token"].(string)
+	if rec := exchange(rotating, "urn:ietf:params:oauth:token-type:refresh_token", nil); rec.Code != 400 || decodeJSON(rec)["error"] != "invalid_request" {
+		t.Fatalf("rotating subject: %d %s", rec.Code, rec.Body)
+	}
+	if rec := e.tokenRequest(url.Values{"grant_type": {"refresh_token"}, "client_id": {"ropg"}, "client_secret": {"ropg-s3cret"}, "refresh_token": {rotating}}); rec.Code != 200 {
+		t.Fatalf("the refused rotating token was consumed: %d %s", rec.Code, rec.Body)
+	}
+
+	// Third-party applications cannot exchange (LR43-2).
+	setRopg(func(c *store.Client) { c.RefreshToken.Rotating, c.IsFirstParty = false, false })
+	if rec := exchange(rt, "urn:ietf:params:oauth:token-type:refresh_token", nil); rec.Code != 403 {
+		t.Fatalf("third-party exchange: %d %s", rec.Code, rec.Body)
+	}
+	// No provider token or subject token reaches a response body or the logs
+	// in the clear (the secret scan covers logs; here the error bodies).
+	if strings.Contains(rec.Body.String(), rt) {
+		t.Fatal("subject token echoed")
 	}
 }
