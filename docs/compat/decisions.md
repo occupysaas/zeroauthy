@@ -1137,7 +1137,9 @@ bodies and points at the catalog, which validates every request body.
 **Maintainer rulings (2026-11-28):** the console edits forms and flows as
 structured JSON with schema validation, a form preview and an execution
 list (no visual builder in this plan); vendor integrations are deferred to
-a later plan, with no vendor chosen yet.
+a later plan, with no vendor chosen yet. LR38b-4 (`MAKE_CALL` fails), LR38b-8 (`CUSTOM`,
+`FILE` and `SOCIAL` unavailable) and LR38b-9 (the ending always resumes the
+Action) were confirmed by the maintainer the same day.
 
 | Ruling | Contract |
 |---|---|

@@ -1,7 +1,7 @@
 # Plan 38b implementation record
 
-Status: **pushed for CI** on `plan-38b-forms-flows`, based on `main` after
-PR #108. Not merged.
+Status: **in review** (PR #111) on `plan-38b-forms-flows`, with `main` after
+PR #110 merged in. Not merged.
 
 Plan: [Plan 38b](plans/2026-11-16-zeroauthy-plan-38b-forms-flows.md). Spec:
 [Forms and Flows](specs/2026-11-16-zeroauthy-forms-flows-design.md).
@@ -54,7 +54,7 @@ The browser lane found two more defects, fixed with regression tests:
 Flows referenced by a `RESEND_BUTTON` or an ending's `after_submit` are now
 in use too (`TestFlowDeleteInUseByEndingAndResend`).
 
-## Rulings to confirm
+## Rulings confirmed by the maintainer (2026-11-28)
 
 - LR38b-4: `AUTH0` `MAKE_CALL` fails like a vendor action (the design
   listed it via Plan 34 voice).
