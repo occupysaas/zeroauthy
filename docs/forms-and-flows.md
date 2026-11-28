@@ -173,7 +173,8 @@ exported, so imported connections need their setup entered again.
   not available"; vendor vault connections are stored with `ready: false`.
 - `PAYMENT`, `GMAPS_ADDRESS`, `AUTH0_VERIFIABLE_CREDENTIALS`, `CUSTOM`
   (tenant JavaScript in the browser), `FILE` and `SOCIAL` components are
-  stored and render as unavailable; a required one blocks its step.
+  stored and render as unavailable; a required one blocks its step
+  (LR38b-3, LR38b-8).
 - A form shown by `api.prompt.render` always resumes the Action when it
   ends: the ending's `redirection` and `resume_flow: false` are stored and
   exported but have no effect.
@@ -181,4 +182,4 @@ exported, so imported connections need their setup entered again.
   `hydrate=debug` on an execution has an effect.
 - Auth0 does not publish the stored condition shape, the action output
   shapes, the form page path or the custom identifier grammar; zeroauthy's
-  choices are recorded as observation points FF-1…FF-13.
+  choices are recorded as observation points FF-1…FF-8 (D-0200).
