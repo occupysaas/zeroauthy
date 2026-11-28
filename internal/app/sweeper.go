@@ -160,6 +160,17 @@ func sweep(ctx context.Context, st store.Store, now time.Time, notifications ...
 			}
 			return repo.DeleteExpiredCIBARequests(ctx, before)
 		}, now.Add(-store.CIBAPendingWindow)},
+		// Token Vault connect sessions (Plan 43).
+		{func(ctx context.Context, before time.Time) (int, error) {
+			repo, err := store.TokenVault(ctx, st)
+			if errors.Is(err, store.ErrTokenVaultUnavailable) {
+				return 0, nil
+			}
+			if err != nil {
+				return 0, err
+			}
+			return repo.DeleteExpiredConnectSessions(ctx, before)
+		}, now},
 		{st.RefreshTokens().DeleteExpired, now},
 		{purgeRefreshII(st.TokenQuotas().PurgeBefore), now},
 		{purgeRefreshII(st.DPoP().PurgeBefore), now},
