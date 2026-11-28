@@ -439,6 +439,7 @@ func normalizeFederated(s *Spec) []error {
 	}
 	errs = append(errs, normalizeExtra(o)...)
 	errs = append(errs, normalizePhoneAttributes(o)...)
+	errs = append(errs, rules.ConnectedAccountsErrors(s.Strategy, s.ConnectedAccounts)...)
 	settings, ruleErrs := rules.Parse(s.FederationInput())
 	if len(ruleErrs) == 0 && settings.SAML != nil {
 		// Thumbprints are computed from the certificates (read-only on the API).

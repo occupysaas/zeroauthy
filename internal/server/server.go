@@ -53,6 +53,7 @@ import (
 	"github.com/zeroauthy/zeroauthy/internal/session"
 	"github.com/zeroauthy/zeroauthy/internal/store"
 	"github.com/zeroauthy/zeroauthy/internal/tenant"
+	"github.com/zeroauthy/zeroauthy/internal/tokenvault"
 )
 
 type Deps struct {
@@ -333,7 +334,12 @@ func New(d Deps) http.Handler {
 		Email:        d.EmailService,
 		Verification: verification,
 	}
+	var vault *tokenvault.Service
+	if d.Federation != nil && d.Federation.Providers != nil {
+		vault = &tokenvault.Service{Store: d.Store, Federation: d.Federation, Wrapper: d.Wrapper, Log: d.Log}
+	}
 	lg := &login.Handlers{
+		Connect:  vault,
 		Logout:   d.Logout,
 		MFA:      d.MFA,
 		Passkeys: d.Passkeys,
@@ -458,8 +464,9 @@ func New(d Deps) http.Handler {
 		tr.Post("/u/passkey-enrollment-local", lg.PasskeyEnrollmentPost)
 		tr.Post("/u/login/social", lg.SocialStart)
 		tr.Get("/login/callback", lg.SocialCallback)
+		tr.Get(tokenvault.ConnectPath, lg.ConnectStart)
 		tr.Mount("/scim/v2/connections/{connection_id}", scimHandler.Routes())
-		tr.Mount(myaccount.Path, (&myaccount.Handlers{Store: d.Store, Keys: d.Keys, Wrapper: d.Wrapper, MFA: d.MFA, Passkeys: d.Passkeys, Protection: sharedProtection, Logout: d.Logout, Actions: d.Actions, TrustProxyHeaders: d.TrustProxyHeaders, Log: d.Log}).Routes())
+		tr.Mount(myaccount.Path, (&myaccount.Handlers{Store: d.Store, Keys: d.Keys, Wrapper: d.Wrapper, MFA: d.MFA, Passkeys: d.Passkeys, Protection: sharedProtection, Logout: d.Logout, Actions: d.Actions, TokenVault: vault, TrustProxyHeaders: d.TrustProxyHeaders, Log: d.Log}).Routes())
 		tr.Mount(myorg.Path, myOrg.Routes())
 		// The assistant answers GET and POST only.
 		tr.Get(selfservice.Path, assistant.ServeHTTP)

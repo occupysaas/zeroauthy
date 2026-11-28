@@ -20,6 +20,9 @@ var MyAccountAPIScopes = []store.Scope{
 	{Value: "update:me:authentication_methods", Description: "Update the user's authentication methods"},
 	{Value: "delete:me:authentication_methods", Description: "Delete the user's authentication methods"},
 	{Value: "read:me:factors", Description: "Read the factors available to the user"},
+	{Value: "create:me:connected_accounts", Description: "Connect external accounts for the user"},
+	{Value: "read:me:connected_accounts", Description: "Read the user's connected accounts"},
+	{Value: "delete:me:connected_accounts", Description: "Disconnect the user's connected accounts"},
 }
 
 // ApplyMyAccountAPI gives rs the My Account API's fixed settings

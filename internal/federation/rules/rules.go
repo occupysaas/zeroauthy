@@ -130,7 +130,7 @@ type Input struct {
 	// Authentication is the top-level purpose object; nil means not named.
 	Authentication map[string]any
 	// ConnectedAccounts is the top-level connected_accounts object; nil
-	// means not named. Only GitHub validates it (never active).
+	// means not named; ConnectedAccountsErrors validates it (Plan 43).
 	ConnectedAccounts map[string]any
 	// HasSealedSecret reports that a sealed client secret is already stored.
 	HasSealedSecret bool

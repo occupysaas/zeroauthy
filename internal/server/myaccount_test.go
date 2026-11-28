@@ -40,10 +40,13 @@ type myAccountEnv struct {
 
 // newMyAccountEnv serves the flow tenant on its canonical host and a second
 // alias, with the My Account API active and a user grant for ropg.
-func newMyAccountEnv(t *testing.T) *myAccountEnv {
+func newMyAccountEnv(t *testing.T) *myAccountEnv { return newMyAccountEnvWith(t, nil) }
+
+// newMyAccountEnvWith is newMyAccountEnv with adjusted server dependencies.
+func newMyAccountEnvWith(t *testing.T, adjust func(*Deps)) *myAccountEnv {
 	t.Helper()
 	ctx := context.Background()
-	e := newFlowEnvSeed(t, myAccountSeed, nil)
+	e := newFlowEnvSeed(t, myAccountSeed, adjust)
 	tn, _ := e.st.Tenants().GetByName(ctx, "flow")
 	alias := "localhost:" + strconv.Itoa(e.srv.Listener.Addr().(*net.TCPAddr).Port)
 	tn.Domains = append(tn.Domains, alias)

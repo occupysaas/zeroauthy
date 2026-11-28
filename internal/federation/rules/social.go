@@ -64,9 +64,6 @@ func parseSocial(strategy string, o, connectedAccounts map[string]any, out *Sett
 			fail("options.%s is not supported on %s connections", k, strategy)
 		}
 	}
-	if v, ok := connectedAccounts["active"]; ok && v != nil && v != false {
-		fail("connected_accounts.active is not supported on %s connections", strategy)
-	}
 	enabled := func(option string, def bool) bool {
 		v, ok := o[option]
 		if !ok || v == nil {

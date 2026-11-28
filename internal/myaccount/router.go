@@ -14,6 +14,7 @@ import (
 	"github.com/zeroauthy/zeroauthy/internal/passkey"
 	"github.com/zeroauthy/zeroauthy/internal/protection"
 	"github.com/zeroauthy/zeroauthy/internal/store"
+	"github.com/zeroauthy/zeroauthy/internal/tokenvault"
 )
 
 // Path is where the API is mounted on tenant hosts.
@@ -37,7 +38,9 @@ type Handlers struct {
 	// Logout ends the user's sessions after a password change.
 	Logout *logout.Service
 	// Actions runs post-change-password Actions.
-	Actions           *actions.Engine
+	Actions *actions.Engine
+	// TokenVault serves connected accounts (Plan 43); nil answers 404.
+	TokenVault        *tokenvault.Service
 	TrustProxyHeaders bool
 	Now               func() time.Time
 	Log               *slog.Logger
@@ -87,6 +90,11 @@ func (h *Handlers) Routes() http.Handler {
 	r.Patch("/authentication-methods/{id}", h.with("update:me:authentication_methods", h.patchMethod))
 	r.Delete("/authentication-methods/{id}", h.with("delete:me:authentication_methods", h.deleteMethod))
 	r.Post("/authentication-methods/{id}/verify", h.with("create:me:authentication_methods", h.verifyMethod))
+	r.Post("/connected-accounts/connect", h.with("create:me:connected_accounts", h.connectAccount))
+	r.Post("/connected-accounts/complete", h.with("create:me:connected_accounts", h.completeAccount))
+	r.Get("/connected-accounts/accounts", h.with("read:me:connected_accounts", h.listAccounts))
+	r.Get("/connected-accounts/connections", h.with("read:me:connected_accounts", h.listConnections))
+	r.Delete("/connected-accounts/accounts/{id}", h.with("delete:me:connected_accounts", h.deleteAccount))
 	r.NotFound(func(w http.ResponseWriter, r *http.Request) { writeProblem(w, r, notFound("Not found.")) })
 	r.MethodNotAllowed(func(w http.ResponseWriter, r *http.Request) {
 		writeProblem(w, r, problem(http.StatusMethodNotAllowed, "method_not_allowed", "Method Not Allowed", "Method not allowed."))
