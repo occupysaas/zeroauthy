@@ -255,22 +255,22 @@
     {
       "name": "forms",
       "status": "excluded",
-      "owner": "roadmap: forms milestone",
-      "reason": "Forms are outside Plan 20",
+      "owner": "Plan 38b",
+      "reason": "Round-tripped by the Plan 38b lane (make e2e-forms-deploy): YAML and directory, fresh and existing targets, references by name, vault setups never exported",
       "fixture": null
     },
     {
       "name": "flows",
       "status": "excluded",
-      "owner": "roadmap: flows milestone",
-      "reason": "Flows are outside Plan 20",
+      "owner": "Plan 38b",
+      "reason": "Round-tripped by the Plan 38b lane (make e2e-forms-deploy): YAML and directory, fresh and existing targets, references by name, vault setups never exported",
       "fixture": null
     },
     {
       "name": "flowVaultConnections",
       "status": "excluded",
-      "owner": "roadmap: flows milestone",
-      "reason": "Flow Vault connections are outside Plan 20",
+      "owner": "Plan 38b",
+      "reason": "Round-tripped by the Plan 38b lane (make e2e-forms-deploy): YAML and directory, fresh and existing targets, references by name, vault setups never exported",
       "fixture": null
     },
     {
