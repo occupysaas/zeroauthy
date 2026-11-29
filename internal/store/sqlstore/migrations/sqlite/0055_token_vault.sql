@@ -1,11 +1,13 @@
 -- Plan 43: Token Vault connected accounts and connect sessions.
 -- Provisional number: renamed to main's latest + 1 at merge.
+-- account_key is the SHA-256 (hex) of store.ConnectedAccountKey: subjects
+-- are unbounded and MySQL limits index keys to 3072 bytes.
 CREATE TABLE connected_accounts (
   tenant_id VARCHAR(255) NOT NULL,
   id VARCHAR(64) NOT NULL,
   user_id VARCHAR(255) NOT NULL,
   connection_id VARCHAR(64) NOT NULL,
-  account_key VARCHAR(512) NOT NULL,
+  account_key VARCHAR(64) NOT NULL,
   subject TEXT NOT NULL,
   email TEXT NOT NULL,
   scopes TEXT NOT NULL,

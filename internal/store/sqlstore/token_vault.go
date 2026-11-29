@@ -2,7 +2,9 @@ package sqlstore
 
 import (
 	"context"
+	"crypto/sha256"
 	"database/sql"
+	"encoding/hex"
 	"errors"
 	"strings"
 	"time"
@@ -59,7 +61,9 @@ func (s *Store) SaveConnectedAccount(ctx context.Context, a *store.ConnectedAcco
 	if err != nil {
 		return nil, err
 	}
-	accountKey := store.ConnectedAccountKey(a.Subject, a.UserID)
+	// The column holds the key's digest: subjects are unbounded (migration 0055).
+	sum := sha256.Sum256([]byte(store.ConnectedAccountKey(a.Subject, a.UserID)))
+	accountKey := hex.EncodeToString(sum[:])
 	var out *store.ConnectedAccount
 	err = s.atomicRetry(ctx, nil, func(tx *Store) error {
 		cur, err := tx.connectedAccountWhere(ctx, tx.d.forUpdate, `tenant_id = ? AND connection_id = ? AND account_key = ?`, a.TenantID, a.ConnectionID, accountKey)

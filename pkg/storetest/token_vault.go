@@ -2,6 +2,7 @@ package storetest
 
 import (
 	"context"
+	"strings"
 	"sync"
 	"testing"
 	"time"
@@ -68,6 +69,20 @@ func testTokenVault(t *testing.T, factory Factory) {
 	mustEqual(t, got, a1b)
 	// The same subject on another connection is another account.
 	_, err = repo.SaveConnectedAccount(ctx, acct("cac_2", "u2", "con_other", "g-1", 2*time.Hour))
+	mustNoErr(t, err)
+
+	// Upstream subjects have no length limit; a long one is still unique.
+	long := strings.Repeat("s", 2000)
+	l1, err := repo.SaveConnectedAccount(ctx, acct("cac_l1", "u1", "con_other", long, 2*time.Hour))
+	mustNoErr(t, err)
+	l2, err := repo.SaveConnectedAccount(ctx, acct("cac_l2", "u1", "con_other", long, 3*time.Hour))
+	mustNoErr(t, err)
+	if l2.ID != l1.ID || l1.Subject != long {
+		t.Fatalf("long subject: %s %s %d", l1.ID, l2.ID, len(l1.Subject))
+	}
+	_, err = repo.SaveConnectedAccount(ctx, acct("cac_l3", "u2", "con_other", long, 4*time.Hour))
+	mustErrIs(t, err, store.ErrConflict)
+	_, err = repo.DeleteConnectedAccount(ctx, "ten_a", l1.ID)
 	mustNoErr(t, err)
 
 	// A missing subject is unique per user and connection.
