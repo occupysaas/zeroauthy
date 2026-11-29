@@ -157,11 +157,18 @@ func (r logs) SearchLogs(ctx context.Context, tid string, q *store.LogQuery, p s
 	if p.Page < 0 || p.PerPage < 1 || p.PerPage > 100 || p.Page > 1000/p.PerPage-1 {
 		return nil, 0, store.ErrInvalid
 	}
+	sortField, err := logsearch.SortSQL(p.SortField, r.s.d.name)
+	if err != nil {
+		return nil, 0, err
+	}
 	where, args, err := logsearch.SQL(q, r.s.d.name)
 	if err != nil {
 		return nil, 0, err
 	}
 	args = append([]any{tid}, args...)
+	if sortField == "" {
+		return r.searchLogsByBody(ctx, where, args, p)
+	}
 	total := 0
 	if p.IncludeTotals {
 		if err := r.s.queryRow(ctx, `SELECT COUNT(*) FROM tenant_logs WHERE tenant_id=? AND (`+where+`)`, args...).Scan(&total); err != nil {
@@ -173,7 +180,7 @@ func (r logs) SearchLogs(ctx context.Context, tid string, q *store.LogQuery, p s
 		order = " ASC"
 	}
 	args = append(args, p.PerPage, p.Page*p.PerPage)
-	rows, err := r.readLogs(ctx, `SELECT `+logCols+` FROM tenant_logs WHERE tenant_id=? AND (`+where+`) ORDER BY date`+order+`,seq`+order+` LIMIT ? OFFSET ?`, args...)
+	rows, err := r.readLogs(ctx, `SELECT `+logCols+` FROM tenant_logs WHERE tenant_id=? AND (`+where+`) ORDER BY `+sortField+order+`,seq`+order+` LIMIT ? OFFSET ?`, args...)
 	return rows, total, err
 }
 func (r logs) checkpoint(ctx context.Context, tid string, after int64, q *store.LogQuery, take int, settled time.Time, latest bool) ([]store.LogEvent, error) {

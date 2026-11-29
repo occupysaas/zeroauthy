@@ -9261,24 +9261,6 @@ func (e GetHooksParamsTriggerId) Valid() bool {
 	}
 }
 
-// Defines values for GetLogsParamsSort.
-const (
-	GetLogsParamsSortDate1  GetLogsParamsSort = "date:1"
-	GetLogsParamsSortDate11 GetLogsParamsSort = "date:-1"
-)
-
-// Valid indicates whether the value is a known member of the GetLogsParamsSort enum.
-func (e GetLogsParamsSort) Valid() bool {
-	switch e {
-	case GetLogsParamsSortDate1:
-		return true
-	case GetLogsParamsSortDate11:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for GetLogsParamsSearchEngine.
 const (
 	V3 GetLogsParamsSearchEngine = "v3"
@@ -9288,24 +9270,6 @@ const (
 func (e GetLogsParamsSearchEngine) Valid() bool {
 	switch e {
 	case V3:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for GetUserLogsParamsSort.
-const (
-	GetUserLogsParamsSortDate1  GetUserLogsParamsSort = "date:1"
-	GetUserLogsParamsSortDate11 GetUserLogsParamsSort = "date:-1"
-)
-
-// Valid indicates whether the value is a known member of the GetUserLogsParamsSort enum.
-func (e GetUserLogsParamsSort) Valid() bool {
-	switch e {
-	case GetUserLogsParamsSortDate1:
-		return true
-	case GetUserLogsParamsSortDate11:
 		return true
 	default:
 		return false
@@ -10223,6 +10187,14 @@ type ClientAuthenticationMethods struct {
 	PrivateKeyJwt *struct {
 		Credentials *[]ClientCredentialRef `json:"credentials,omitempty"`
 	} `json:"private_key_jwt,omitempty"`
+}
+
+// ClientCheckpointPage defines model for ClientCheckpointPage.
+type ClientCheckpointPage struct {
+	Clients []Client `json:"clients"`
+
+	// Next Exclusive cursor for the next page; omitted when there are no more results.
+	Next *string `json:"next,omitempty"`
 }
 
 // ClientConnectionPage defines model for ClientConnectionPage.
@@ -12987,6 +12959,14 @@ type CustomDomainTlsPolicy string
 
 // CustomDomainType defines model for CustomDomain.Type.
 type CustomDomainType string
+
+// CustomDomainCheckpointPage defines model for CustomDomainCheckpointPage.
+type CustomDomainCheckpointPage struct {
+	CustomDomains []CustomDomain `json:"custom_domains"`
+
+	// Next Exclusive cursor for the next page; omitted when there are no more results.
+	Next *string `json:"next,omitempty"`
+}
 
 // CustomDomainCreate defines model for CustomDomainCreate.
 type CustomDomainCreate struct {
@@ -17117,6 +17097,13 @@ type Role struct {
 	Name                  string `json:"name"`
 }
 
+// RoleCheckpointPage defines model for RoleCheckpointPage.
+type RoleCheckpointPage struct {
+	// Next Exclusive cursor for the next page; omitted when there are no more results.
+	Next  *string `json:"next,omitempty"`
+	Roles []Role  `json:"roles"`
+}
+
 // RoleCreate defines model for RoleCreate.
 type RoleCreate struct {
 	Description *string         `json:"description,omitempty"`
@@ -18675,6 +18662,9 @@ type UserRefreshTokenPage struct {
 	// Next Pass as `from` for the next page; absent when the page is empty.
 	Next   *string            `json:"next,omitempty"`
 	Tokens []UserRefreshToken `json:"tokens"`
+
+	// Total Number of live results before checkpoint filtering; present only with include_totals=true.
+	Total *int `json:"total,omitempty"`
 }
 
 // UserRoleBatch defines model for UserRoleBatch.
@@ -18722,6 +18712,9 @@ type UserSessionPage struct {
 	// Next Pass as `from` for the next page; absent when the page is empty.
 	Next     *string       `json:"next,omitempty"`
 	Sessions []UserSession `json:"sessions"`
+
+	// Total Number of live results before checkpoint filtering; present only with include_totals=true.
+	Total *int `json:"total,omitempty"`
 }
 
 // UserUpdate Fields to change; unknown properties are `400 invalid_body`.
@@ -19060,6 +19053,13 @@ type ListClientGrantOrganizationsParams struct {
 
 // GetClientsParams defines parameters for GetClients.
 type GetClientsParams struct {
+	// Q Bounded Lucene subset over name, client_id, app_type and is_first_party; exact or suffix-wildcard terms joined with AND/OR. Requires checkpoint paging and cannot be combined with other filters.
+	Q                *string `form:"q,omitempty" json:"q,omitempty"`
+	IsGlobal         *bool   `form:"is_global,omitempty" json:"is_global,omitempty"`
+	ExternalClientId *string `form:"external_client_id,omitempty" json:"external_client_id,omitempty"`
+	From             *string `form:"from,omitempty" json:"from,omitempty"`
+	Take             *int    `form:"take,omitempty" json:"take,omitempty"`
+
 	// Page Page index of the results, from 0.
 	Page *Page `form:"page,omitempty" json:"page,omitempty"`
 
@@ -19225,7 +19225,9 @@ type DeleteConnectionUsersByEmailParams struct {
 
 // GetCustomDomainsParams defines parameters for GetCustomDomains.
 type GetCustomDomainsParams struct {
-	Q *string `form:"q,omitempty" json:"q,omitempty"`
+	From *string `form:"from,omitempty" json:"from,omitempty"`
+	Take *int    `form:"take,omitempty" json:"take,omitempty"`
+	Q    *string `form:"q,omitempty" json:"q,omitempty"`
 
 	// Fields Comma-separated fields to include or, with `include_fields=false`, to leave out. `tenant` is always returned.
 	Fields *Fields `form:"fields,omitempty" json:"fields,omitempty"`
@@ -19233,6 +19235,14 @@ type GetCustomDomainsParams struct {
 	// IncludeFields Whether `fields` lists the fields to include (true) or to leave out (false).
 	IncludeFields *IncludeFields `form:"include_fields,omitempty" json:"include_fields,omitempty"`
 	Sort          *string        `form:"sort,omitempty" json:"sort,omitempty"`
+}
+
+// GetCustomDomains200JSONResponseBody0 defines parameters for GetCustomDomains.
+type GetCustomDomains200JSONResponseBody0 = []CustomDomain
+
+// GetCustomDomains200JSONResponseBody defines parameters for GetCustomDomains.
+type GetCustomDomains200JSONResponseBody struct {
+	union json.RawMessage
 }
 
 // GetDeviceCredentialsParams defines parameters for GetDeviceCredentials.
@@ -19518,14 +19528,16 @@ type GetJobErrors200JSONResponseBody struct {
 
 // GetLogsParams defines parameters for GetLogs.
 type GetLogsParams struct {
+	Search *string `form:"search,omitempty" json:"search,omitempty"`
+
 	// Page 0-based; default 0; nonnegative; (page+1)*per_page <= 1000
 	Page *int `form:"page,omitempty" json:"page,omitempty"`
 
 	// PerPage 1..100; default 50 (local consistent lower bound)
 	PerPage *int `form:"per_page,omitempty" json:"per_page,omitempty"`
 
-	// Sort date:1 or date:-1; default date:-1
-	Sort *GetLogsParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
+	// Sort Public scalar log field followed by :1 (ascending) or :-1 (descending); default date:-1.
+	Sort *string `form:"sort,omitempty" json:"sort,omitempty"`
 
 	// Fields Comma-separated log object fields; empty means all; unknown fields rejected locally
 	Fields *string `form:"fields,omitempty" json:"fields,omitempty"`
@@ -19548,9 +19560,6 @@ type GetLogsParams struct {
 	// Take 1..100; default 50; from or presence of take selects checkpoint mode; take alone returns latest settled events ascending
 	Take *int `form:"take,omitempty" json:"take,omitempty"`
 }
-
-// GetLogsParamsSort defines parameters for GetLogs.
-type GetLogsParamsSort string
 
 // GetLogsParamsSearchEngine defines parameters for GetLogs.
 type GetLogsParamsSearchEngine string
@@ -19872,6 +19881,8 @@ type GetResourceServerParams struct {
 
 // GetRolesParams defines parameters for GetRoles.
 type GetRolesParams struct {
+	From          *string `form:"from,omitempty" json:"from,omitempty"`
+	Take          *int    `form:"take,omitempty" json:"take,omitempty"`
 	Page          *int    `form:"page,omitempty" json:"page,omitempty"`
 	PerPage       *int    `form:"per_page,omitempty" json:"per_page,omitempty"`
 	IncludeTotals *bool   `form:"include_totals,omitempty" json:"include_totals,omitempty"`
@@ -20025,6 +20036,8 @@ type GetUserBlocksParams struct {
 
 // GetUsersParams defines parameters for GetUsers.
 type GetUsersParams struct {
+	PrimaryOrder *bool `form:"primary_order,omitempty" json:"primary_order,omitempty"`
+
 	// Page Page index of the results, from 0.
 	Page *Page `form:"page,omitempty" json:"page,omitempty"`
 
@@ -20177,15 +20190,12 @@ type GetUserLogsParams struct {
 	// PerPage 1..100; default 50 (local consistent lower bound)
 	PerPage *int `form:"per_page,omitempty" json:"per_page,omitempty"`
 
-	// Sort date:1 or date:-1; default date:-1
-	Sort *GetUserLogsParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
+	// Sort Public scalar log field followed by :1 (ascending) or :-1 (descending); default date:-1.
+	Sort *string `form:"sort,omitempty" json:"sort,omitempty"`
 
 	// IncludeTotals default false; true returns {logs,start,limit,length,total}; total is matching count capped at 1000 locally
 	IncludeTotals *bool `form:"include_totals,omitempty" json:"include_totals,omitempty"`
 }
-
-// GetUserLogsParamsSort defines parameters for GetUserLogs.
-type GetUserLogsParamsSort string
 
 // DeleteUserMultifactorParamsProvider defines parameters for DeleteUserMultifactor.
 type DeleteUserMultifactorParamsProvider string
@@ -20233,6 +20243,8 @@ type GetUserPermissions200JSONResponseBody struct {
 
 // GetUserRefreshTokensParams defines parameters for GetUserRefreshTokens.
 type GetUserRefreshTokensParams struct {
+	IncludeTotals *bool `form:"include_totals,omitempty" json:"include_totals,omitempty"`
+
 	// Take Page size, 1 to 100 (50 by default).
 	Take *int `form:"take,omitempty" json:"take,omitempty"`
 
@@ -20257,6 +20269,8 @@ type GetUserRoles200JSONResponseBody struct {
 
 // GetUserSessionsParams defines parameters for GetUserSessions.
 type GetUserSessionsParams struct {
+	IncludeTotals *bool `form:"include_totals,omitempty" json:"include_totals,omitempty"`
+
 	// Take Page size, 1 to 100 (50 by default).
 	Take *int `form:"take,omitempty" json:"take,omitempty"`
 
@@ -31282,6 +31296,32 @@ func (t *GetClients200JSONResponseBody) MergeClientPage(v ClientPage) error {
 	return err
 }
 
+// AsClientCheckpointPage returns the union data inside the GetClients200JSONResponseBody as a ClientCheckpointPage
+func (t GetClients200JSONResponseBody) AsClientCheckpointPage() (ClientCheckpointPage, error) {
+	var body ClientCheckpointPage
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromClientCheckpointPage overwrites any union data inside the GetClients200JSONResponseBody as the provided ClientCheckpointPage
+func (t *GetClients200JSONResponseBody) FromClientCheckpointPage(v ClientCheckpointPage) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeClientCheckpointPage performs a merge with any union data inside the GetClients200JSONResponseBody, using the provided ClientCheckpointPage
+func (t *GetClients200JSONResponseBody) MergeClientCheckpointPage(v ClientCheckpointPage) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 func (t GetClients200JSONResponseBody) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
@@ -31376,6 +31416,68 @@ func (t GetConnections200JSONResponseBody) MarshalJSON() ([]byte, error) {
 }
 
 func (t *GetConnections200JSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsGetCustomDomains200JSONResponseBody0 returns the union data inside the GetCustomDomains200JSONResponseBody as a GetCustomDomains200JSONResponseBody0
+func (t GetCustomDomains200JSONResponseBody) AsGetCustomDomains200JSONResponseBody0() (GetCustomDomains200JSONResponseBody0, error) {
+	var body GetCustomDomains200JSONResponseBody0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromGetCustomDomains200JSONResponseBody0 overwrites any union data inside the GetCustomDomains200JSONResponseBody as the provided GetCustomDomains200JSONResponseBody0
+func (t *GetCustomDomains200JSONResponseBody) FromGetCustomDomains200JSONResponseBody0(v GetCustomDomains200JSONResponseBody0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeGetCustomDomains200JSONResponseBody0 performs a merge with any union data inside the GetCustomDomains200JSONResponseBody, using the provided GetCustomDomains200JSONResponseBody0
+func (t *GetCustomDomains200JSONResponseBody) MergeGetCustomDomains200JSONResponseBody0(v GetCustomDomains200JSONResponseBody0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCustomDomainCheckpointPage returns the union data inside the GetCustomDomains200JSONResponseBody as a CustomDomainCheckpointPage
+func (t GetCustomDomains200JSONResponseBody) AsCustomDomainCheckpointPage() (CustomDomainCheckpointPage, error) {
+	var body CustomDomainCheckpointPage
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCustomDomainCheckpointPage overwrites any union data inside the GetCustomDomains200JSONResponseBody as the provided CustomDomainCheckpointPage
+func (t *GetCustomDomains200JSONResponseBody) FromCustomDomainCheckpointPage(v CustomDomainCheckpointPage) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCustomDomainCheckpointPage performs a merge with any union data inside the GetCustomDomains200JSONResponseBody, using the provided CustomDomainCheckpointPage
+func (t *GetCustomDomains200JSONResponseBody) MergeCustomDomainCheckpointPage(v CustomDomainCheckpointPage) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t GetCustomDomains200JSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *GetCustomDomains200JSONResponseBody) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -32182,6 +32284,32 @@ func (t *GetRoles200JSONResponseBody) FromRolePage(v RolePage) error {
 
 // MergeRolePage performs a merge with any union data inside the GetRoles200JSONResponseBody, using the provided RolePage
 func (t *GetRoles200JSONResponseBody) MergeRolePage(v RolePage) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRoleCheckpointPage returns the union data inside the GetRoles200JSONResponseBody as a RoleCheckpointPage
+func (t GetRoles200JSONResponseBody) AsRoleCheckpointPage() (RoleCheckpointPage, error) {
+	var body RoleCheckpointPage
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRoleCheckpointPage overwrites any union data inside the GetRoles200JSONResponseBody as the provided RoleCheckpointPage
+func (t *GetRoles200JSONResponseBody) FromRoleCheckpointPage(v RoleCheckpointPage) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRoleCheckpointPage performs a merge with any union data inside the GetRoles200JSONResponseBody, using the provided RoleCheckpointPage
+func (t *GetRoles200JSONResponseBody) MergeRoleCheckpointPage(v RoleCheckpointPage) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -39356,6 +39484,71 @@ func (siw *ServerInterfaceWrapper) GetClients(w http.ResponseWriter, r *http.Req
 	// Parameter object where we will unmarshal all parameters from the context
 	var params GetClientsParams
 
+	// ------------- Optional query parameter "q" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "q", r.URL.Query(), &params.Q, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "q"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "q", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "is_global" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "is_global", r.URL.Query(), &params.IsGlobal, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "is_global"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "is_global", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "external_client_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "external_client_id", r.URL.Query(), &params.ExternalClientId, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "external_client_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "external_client_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "from" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "from", r.URL.Query(), &params.From, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "from"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "from", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "take" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "take", r.URL.Query(), &params.Take, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "take"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "take", Err: err})
+		}
+		return
+	}
+
 	// ------------- Optional query parameter "page" -------------
 
 	err = runtime.BindQueryParameterWithOptions("form", true, false, "page", r.URL.Query(), &params.Page, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
@@ -41166,6 +41359,32 @@ func (siw *ServerInterfaceWrapper) GetCustomDomains(w http.ResponseWriter, r *ht
 
 	// Parameter object where we will unmarshal all parameters from the context
 	var params GetCustomDomainsParams
+
+	// ------------- Optional query parameter "from" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "from", r.URL.Query(), &params.From, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "from"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "from", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "take" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "take", r.URL.Query(), &params.Take, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "take"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "take", Err: err})
+		}
+		return
+	}
 
 	// ------------- Optional query parameter "q" -------------
 
@@ -44748,6 +44967,19 @@ func (siw *ServerInterfaceWrapper) GetLogs(w http.ResponseWriter, r *http.Reques
 	// Parameter object where we will unmarshal all parameters from the context
 	var params GetLogsParams
 
+	// ------------- Optional query parameter "search" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "search", r.URL.Query(), &params.Search, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "search"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "search", Err: err})
+		}
+		return
+	}
+
 	// ------------- Optional query parameter "page" -------------
 
 	err = runtime.BindQueryParameterWithOptions("form", true, false, "page", r.URL.Query(), &params.Page, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
@@ -48041,6 +48273,32 @@ func (siw *ServerInterfaceWrapper) GetRoles(w http.ResponseWriter, r *http.Reque
 	// Parameter object where we will unmarshal all parameters from the context
 	var params GetRolesParams
 
+	// ------------- Optional query parameter "from" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "from", r.URL.Query(), &params.From, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "from"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "from", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "take" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "take", r.URL.Query(), &params.Take, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "take"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "take", Err: err})
+		}
+		return
+	}
+
 	// ------------- Optional query parameter "page" -------------
 
 	err = runtime.BindQueryParameterWithOptions("form", true, false, "page", r.URL.Query(), &params.Page, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
@@ -49697,6 +49955,19 @@ func (siw *ServerInterfaceWrapper) GetUsers(w http.ResponseWriter, r *http.Reque
 	// Parameter object where we will unmarshal all parameters from the context
 	var params GetUsersParams
 
+	// ------------- Optional query parameter "primary_order" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "primary_order", r.URL.Query(), &params.PrimaryOrder, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "primary_order"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "primary_order", Err: err})
+		}
+		return
+	}
+
 	// ------------- Optional query parameter "page" -------------
 
 	err = runtime.BindQueryParameterWithOptions("form", true, false, "page", r.URL.Query(), &params.Page, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
@@ -51251,6 +51522,19 @@ func (siw *ServerInterfaceWrapper) GetUserRefreshTokens(w http.ResponseWriter, r
 	// Parameter object where we will unmarshal all parameters from the context
 	var params GetUserRefreshTokensParams
 
+	// ------------- Optional query parameter "include_totals" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "include_totals", r.URL.Query(), &params.IncludeTotals, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "include_totals"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "include_totals", Err: err})
+		}
+		return
+	}
+
 	// ------------- Optional query parameter "take" -------------
 
 	err = runtime.BindQueryParameterWithOptions("form", true, false, "take", r.URL.Query(), &params.Take, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
@@ -51503,6 +51787,19 @@ func (siw *ServerInterfaceWrapper) GetUserSessions(w http.ResponseWriter, r *htt
 
 	// Parameter object where we will unmarshal all parameters from the context
 	var params GetUserSessionsParams
+
+	// ------------- Optional query parameter "include_totals" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "include_totals", r.URL.Query(), &params.IncludeTotals, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "include_totals"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "include_totals", Err: err})
+		}
+		return
+	}
 
 	// ------------- Optional query parameter "take" -------------
 

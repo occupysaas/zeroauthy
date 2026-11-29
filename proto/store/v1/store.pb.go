@@ -19473,6 +19473,7 @@ type LogPageMsg struct {
 	PerPage       int64                  `protobuf:"varint,2,opt,name=per_page,json=perPage,proto3" json:"per_page,omitempty"`
 	Ascending     bool                   `protobuf:"varint,3,opt,name=ascending,proto3" json:"ascending,omitempty"`
 	IncludeTotals bool                   `protobuf:"varint,4,opt,name=include_totals,json=includeTotals,proto3" json:"include_totals,omitempty"`
+	SortField     string                 `protobuf:"bytes,5,opt,name=sort_field,json=sortField,proto3" json:"sort_field,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -19533,6 +19534,13 @@ func (x *LogPageMsg) GetIncludeTotals() bool {
 		return x.IncludeTotals
 	}
 	return false
+}
+
+func (x *LogPageMsg) GetSortField() string {
+	if x != nil {
+		return x.SortField
+	}
+	return ""
 }
 
 type LogStreamFilterMsg struct {
@@ -33160,13 +33168,15 @@ const file_store_proto_rawDesc = "" +
 	"\x04left\x18\x05 \x01(\v2\x1f.zeroauthy.store.v1.LogQueryMsgR\x04left\x125\n" +
 	"\x05right\x18\x06 \x01(\v2\x1f.zeroauthy.store.v1.LogQueryMsgR\x05right\x12'\n" +
 	"\x0flower_exclusive\x18\a \x01(\bR\x0elowerExclusive\x12'\n" +
-	"\x0fupper_exclusive\x18\b \x01(\bR\x0eupperExclusive\"\x80\x01\n" +
+	"\x0fupper_exclusive\x18\b \x01(\bR\x0eupperExclusive\"\x9f\x01\n" +
 	"\n" +
 	"LogPageMsg\x12\x12\n" +
 	"\x04page\x18\x01 \x01(\x03R\x04page\x12\x19\n" +
 	"\bper_page\x18\x02 \x01(\x03R\aperPage\x12\x1c\n" +
 	"\tascending\x18\x03 \x01(\bR\tascending\x12%\n" +
-	"\x0einclude_totals\x18\x04 \x01(\bR\rincludeTotals\"<\n" +
+	"\x0einclude_totals\x18\x04 \x01(\bR\rincludeTotals\x12\x1d\n" +
+	"\n" +
+	"sort_field\x18\x05 \x01(\tR\tsortField\"<\n" +
 	"\x12LogStreamFilterMsg\x12\x12\n" +
 	"\x04type\x18\x01 \x01(\tR\x04type\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\"U\n" +

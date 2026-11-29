@@ -182,6 +182,10 @@ func fieldError(err error) error {
 
 // GetUsers lists or searches the tenant's users (U4).
 func (h *Handlers) GetUsers(w http.ResponseWriter, r *http.Request, _ mgmtapi.GetUsersParams) {
+	if _, err := boolParam(r, "primary_order", true); err != nil {
+		Fail(w, err)
+		return
+	}
 	const consoleConnection = "console_connection"
 	q := r.URL.Query()
 	// connection is a v1-only filter. Validate its text even for v2 and v3.

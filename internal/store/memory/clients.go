@@ -118,13 +118,18 @@ func (r clients) Delete(_ context.Context, tenantID, clientID string) error {
 }
 
 func (r clients) List(_ context.Context, tenantID string, f store.ClientFilter, p store.Page) ([]*store.Client, int, error) {
+	query, err := store.ParseClientQuery(f.Query)
+	if err != nil {
+		return nil, 0, err
+	}
 	r.s.readLock()
 	defer r.s.readUnlock()
 	var all []*store.Client
 	for k, c := range r.s.clients {
 		if k.tenant == tenantID && (len(f.AppTypes) == 0 || slices.Contains(f.AppTypes, string(c.AppType))) &&
 			(f.IsFirstParty == nil || c.IsFirstParty == *f.IsFirstParty) && (f.Alias == "" || slices.Contains(c.ClientAliases, f.Alias)) &&
-			(f.ExternalClientID == "" || c.ExternalClientID() == f.ExternalClientID) {
+			(f.ExternalClientID == "" || c.ExternalClientID() == f.ExternalClientID) && query.Matches(c) &&
+			(f.After == nil || c.CreatedAt.After(f.After.CreatedAt) || c.CreatedAt.Equal(f.After.CreatedAt) && c.ClientID > f.After.ClientID) {
 			all = append(all, c)
 		}
 	}

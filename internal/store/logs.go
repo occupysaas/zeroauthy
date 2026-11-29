@@ -51,6 +51,8 @@ type DailyStat struct {
 	CreatedAt, UpdatedAt             time.Time
 }
 type LogPage struct {
+	// SortField defaults to date; only documented scalar fields are accepted.
+	SortField                string
 	Page, PerPage            int
 	Ascending, IncludeTotals bool
 }

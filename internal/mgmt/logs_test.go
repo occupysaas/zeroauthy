@@ -21,7 +21,7 @@ func TestLogsAPIPaging(t *testing.T) {
 	if err := e.st.Logs().AppendLogs(ctx, []store.LogEvent{{TenantID: e.tn.ID, Type: "f", Date: time.Now(), Body: []byte(`{"type":"f","description":"failure","password":"secret"}`)}}, nil); err != nil {
 		t.Fatal(err)
 	}
-	for _, s := range []string{"per_page=101", "page=10&per_page=100", "fields=unknown", "wat=x", "q=" + url.QueryEscape(`type:*f`), "sort=type:1", "include_totals=x", "per_page=0"} {
+	for _, s := range []string{"per_page=101", "page=10&per_page=100", "fields=unknown", "wat=x", "q=" + url.QueryEscape(`type:*f`), "sort=unknown:1", "include_totals=x", "per_page=0"} {
 		r, o := e.call(t, e.tn, m2mCaller("read:logs"), "GET", "/api/v2/logs?"+s, nil, e.h.ListLogs)
 		if r.Code != 400 || o.(map[string]any)["errorCode"] != "invalid_query_string" {
 			t.Fatalf("%s %d %s", s, r.Code, r.Body)

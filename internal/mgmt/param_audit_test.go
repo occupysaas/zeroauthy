@@ -20,20 +20,6 @@ var listParamGaps = map[string]string{
 	// Early Access; tracked, not built (Plan 38d §1).
 	"/clients?agent_id": "early access",
 	"/roles?owner_id":   "early access",
-	// Plan 38d Task 8.
-	"/clients?external_client_id": "38d task 8",
-	"/clients?from":               "38d task 8",
-	"/clients?is_global":          "38d task 8",
-	"/clients?q":                  "38d task 8",
-	"/clients?take":               "38d task 8",
-	"/custom-domains?from":        "38d task 8",
-	"/custom-domains?take":        "38d task 8",
-	"/logs?search":                "38d task 8",
-	"/roles?from":                 "38d task 8",
-	"/roles?take":                 "38d task 8",
-	"/users/{}/refresh-tokens?include_totals": "38d task 8",
-	"/users/{}/sessions?include_totals":       "38d task 8",
-	"/users?primary_order":                    "38d task 8",
 }
 
 type contractParam struct {

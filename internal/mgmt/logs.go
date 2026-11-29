@@ -59,7 +59,7 @@ func logParams(r *http.Request, user bool) (store.LogPage, *store.LogQuery, []st
 	include := true
 	allowed := []string{"page", "per_page", "sort", "include_totals"}
 	if !user {
-		allowed = append(allowed, "q", "fields", "include_fields", "from", "take", "search_engine")
+		allowed = append(allowed, "q", "search", "fields", "include_fields", "from", "take", "search_engine")
 	}
 	checkpoint := !user && (q.Has("from") || q.Has("take"))
 	for k, v := range q {
@@ -98,12 +98,13 @@ func logParams(r *http.Request, user bool) (store.LogPage, *store.LogQuery, []st
 	if p.Page > logLimits["page_results_max"]/p.PerPage-1 {
 		return p, nil, nil, include, badQuery("Pagination exceeds 1000 records")
 	}
-	switch q.Get("sort") {
-	case "", "date:-1":
-	case "date:1":
-		p.Ascending = true
-	default:
-		return p, nil, nil, include, badQuery("Invalid sort")
+	if raw := q.Get("sort"); raw != "" {
+		field, dir, ok := strings.Cut(raw, ":")
+		if !ok || !logsearch.Sortable(field) || dir != "1" && dir != "-1" {
+			return p, nil, nil, include, badQuery("Invalid sort")
+		}
+		p.SortField = field
+		p.Ascending = dir == "1"
 	}
 	if p.IncludeTotals, err = boolParam(r, "include_totals", false); err != nil {
 		return p, nil, nil, include, err
@@ -127,6 +128,20 @@ func logParams(r *http.Request, user bool) (store.LogPage, *store.LogQuery, []st
 		ast, err = logsearch.Parse(q.Get("q"))
 		if err != nil {
 			return p, nil, nil, include, badQuery("Invalid log search")
+		}
+		if q.Has("search") {
+			search, e := logsearch.Parse(q.Get("search"))
+			if e != nil {
+				return p, nil, nil, include, badQuery("Invalid log search")
+			}
+			if ast == nil {
+				ast = search
+			} else if search != nil {
+				ast = &store.LogQuery{Op: "and", Left: ast, Right: search}
+			}
+			if logsearch.Validate(ast) != nil {
+				return p, nil, nil, include, badQuery("Invalid log search")
+			}
 		}
 	}
 	return p, ast, fields, include, nil

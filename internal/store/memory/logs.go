@@ -127,6 +127,9 @@ func (r logs) SearchLogs(ctx context.Context, tid string, q *store.LogQuery, p s
 	if p.Page < 0 || p.PerPage < 1 || p.PerPage > 100 || p.Page > 1000/p.PerPage-1 {
 		return nil, 0, store.ErrInvalid
 	}
+	if !logsearch.Sortable(p.SortField) {
+		return nil, 0, store.ErrInvalid
+	}
 	if err := logsearch.Validate(q); err != nil {
 		return nil, 0, err
 	}
@@ -142,10 +145,7 @@ func (r logs) SearchLogs(ctx context.Context, tid string, q *store.LogQuery, p s
 		}
 	})
 	sort.Slice(rows, func(i, j int) bool {
-		cmp := rows[i].Date.Compare(rows[j].Date)
-		if cmp == 0 {
-			cmp = compareSeq(rows[i].Seq, rows[j].Seq)
-		}
+		cmp := logsearch.CompareLogs(rows[i], rows[j], p.SortField)
 		if p.Ascending {
 			return cmp < 0
 		}

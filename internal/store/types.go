@@ -1253,10 +1253,19 @@ type UserGrantFilter struct {
 	Audience string
 }
 
+// ClientCursor is an exclusive position in creation-time/client-ID order.
+type ClientCursor struct {
+	CreatedAt time.Time
+	ClientID  string
+}
+
 // ClientFilter narrows Clients.List. AppTypes, when not empty, keeps the
 // clients whose AppType is any of them; IsFirstParty, when not nil, keeps
 // the clients with that IsFirstParty.
 type ClientFilter struct {
+	After *ClientCursor
+	// Query is the bounded client Lucene query.
+	Query        string
 	AppTypes     []string
 	IsFirstParty *bool
 	// Alias keeps the client whose client_aliases contain it (Plan 37b).

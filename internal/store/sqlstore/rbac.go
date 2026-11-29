@@ -123,7 +123,7 @@ func (r rbac) ListRoles(ctx context.Context, tenant string, p store.RBACPage) (s
 	if err := rows.Err(); err != nil {
 		return store.RBACResult[store.Role]{}, err
 	}
-	return pageRBAC(out, p)
+	return store.PageRoles(out, p)
 }
 func (r rbac) permission(ctx context.Context, tenant string, key store.PermissionKey) (*store.ResourceServer, error) {
 	api, err := r.s.ResourceServers().GetByIdentifier(ctx, tenant, key.ResourceServerIdentifier)

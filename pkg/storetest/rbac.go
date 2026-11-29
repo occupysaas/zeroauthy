@@ -45,6 +45,17 @@ func testRBAC(t *testing.T, factory Factory) {
 		t.Fatalf("duplicate: %v", err)
 	}
 	must(r.CreateRole(ctx, &store.Role{TenantID: "rbac-a", ID: "rol_b", Name: "reader"}))
+	listed, err := r.ListRoles(ctx, "rbac-a", store.RBACPage{Take: 1, NameFilter: "READ"})
+	must(err)
+	if len(listed.Items) != 1 || listed.Items[0].ID != "rol_a" || listed.Next != "rol_a" || listed.Total != 2 {
+		t.Fatalf("role checkpoint: %+v", listed)
+	}
+	listed, err = r.ListRoles(ctx, "rbac-a", store.RBACPage{Take: 1, From: listed.Next, NameFilter: "READ"})
+	must(err)
+	if len(listed.Items) != 1 || listed.Items[0].ID != "rol_b" || listed.Next != "" {
+		t.Fatalf("role checkpoint next: %+v", listed)
+	}
+
 	key := store.PermissionKey{ResourceServerIdentifier: "https://rbac.test", PermissionName: "read:things"}
 	must(r.ChangeRolePermissions(ctx, "rbac-a", "rol_a", true, []store.PermissionKey{key, key}))
 	must(r.ChangeUserRoles(ctx, "rbac-a", "u1", true, []string{"rol_a"}))

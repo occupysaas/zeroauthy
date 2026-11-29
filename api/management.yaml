@@ -3877,6 +3877,22 @@ paths:
       x-source:
         - https://auth0.com/docs/api/management/v2/clients/get-clients
       parameters:
+        - name: q
+          in: query
+          description: Bounded Lucene subset over name, client_id, app_type and is_first_party; exact or suffix-wildcard terms joined with AND/OR. Requires checkpoint paging and cannot be combined with other filters.
+          schema: {type: string, maxLength: 1000}
+        - name: is_global
+          in: query
+          schema: {type: boolean}
+        - name: external_client_id
+          in: query
+          schema: {type: string, minLength: 1, maxLength: 200}
+        - name: from
+          in: query
+          schema: {type: string, maxLength: 1000}
+        - name: take
+          in: query
+          schema: {type: integer, minimum: 1, maximum: 100}
         - $ref: "#/components/parameters/page"
         - $ref: "#/components/parameters/per_page"
         - $ref: "#/components/parameters/include_totals"
@@ -3900,6 +3916,7 @@ paths:
                   - type: array
                     items: {$ref: "#/components/schemas/Client"}
                   - $ref: "#/components/schemas/ClientPage"
+                  - $ref: "#/components/schemas/ClientCheckpointPage"
         "400": {$ref: "#/components/responses/BadRequest"}
         "401": {$ref: "#/components/responses/Unauthorized"}
         "403": {$ref: "#/components/responses/Forbidden"}
@@ -5064,6 +5081,9 @@ paths:
         - https://auth0.com/docs/api/management/v2/users/get-users
         - https://auth0.com/docs/manage-users/user-search/user-search-query-syntax
       parameters:
+        - name: primary_order
+          in: query
+          schema: {type: boolean}
         - $ref: "#/components/parameters/page"
         - $ref: "#/components/parameters/per_page"
         - $ref: "#/components/parameters/include_totals"
@@ -5359,12 +5379,16 @@ paths:
         by checkpoint paging only: `take` is 1 to 100 (50 by default) and
         `from` the opaque `next` of the previous page. `next` is present
         whenever the page is not empty, the last page included; an empty list
-        has none. `page`, `per_page` and `include_totals` are ignored. A bad
+        has none. `include_totals=true` adds the live result count; `page`
+        and `per_page` are ignored. A bad
         `from` is `400 invalid_query_string`; an unknown user is
         `404 inexistent_user`.
       x-source:
         - https://auth0.com/docs/api/management/v2/users/get-sessions-for-user
       parameters:
+        - name: include_totals
+          in: query
+          schema: {type: boolean}
         - name: take
           in: query
           description: Page size, 1 to 100 (50 by default).
@@ -5462,6 +5486,9 @@ paths:
         - https://auth0.com/docs/api/management/v2/users/get-refresh-tokens-for-user
         - https://auth0.com/docs/secure/tokens/refresh-tokens/online-refresh-tokens/online-refresh-tokens
       parameters:
+        - name: include_totals
+          in: query
+          schema: {type: boolean}
         - name: take
           in: query
           description: Page size, 1 to 100 (50 by default).
@@ -5976,6 +6003,12 @@ paths:
   /api/v2/custom-domains:
     get:
       parameters:
+        - name: from
+          in: query
+          schema: {type: string, maxLength: 1000}
+        - name: take
+          in: query
+          schema: {type: integer, minimum: 1, maximum: 100}
         - {name: q, in: query, schema: {type: string}}
         - {$ref: "#/components/parameters/fields"}
         - {$ref: "#/components/parameters/include_fields"}
@@ -5998,8 +6031,10 @@ paths:
           content:
             application/json:
               schema:
-                type: array
-                items: {$ref: "#/components/schemas/CustomDomain"}
+                oneOf:
+                  - type: array
+                    items: {$ref: "#/components/schemas/CustomDomain"}
+                  - $ref: "#/components/schemas/CustomDomainCheckpointPage"
         "400": {$ref: "#/components/responses/BadRequest"}
         "401": {$ref: "#/components/responses/Unauthorized"}
         "403": {$ref: "#/components/responses/Forbidden"}
@@ -7480,6 +7515,12 @@ paths:
         - read:roles
       - operatorToken: []
       parameters:
+      - name: from
+        in: query
+        schema: {type: string, maxLength: 1000}
+      - name: take
+        in: query
+        schema: {type: integer, minimum: 1, maximum: 100}
       - name: page
         in: query
         schema:
@@ -7510,6 +7551,7 @@ paths:
                   items:
                     $ref: '#/components/schemas/Role'
                 - $ref: '#/components/schemas/RolePage'
+                - $ref: '#/components/schemas/RoleCheckpointPage'
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -10904,6 +10946,9 @@ paths:
         - read:logs
       - operatorToken: []
       parameters:
+      - name: search
+        in: query
+        schema: {type: string, maxLength: 1000}
       - name: page
         in: query
         description: 0-based; default 0; nonnegative; (page+1)*per_page <= 1000
@@ -10921,12 +10966,10 @@ paths:
           maximum: 100
       - name: sort
         in: query
-        description: date:1 or date:-1; default date:-1
+        description: Public scalar log field followed by :1 (ascending) or :-1 (descending); default date:-1.
         schema:
           type: string
-          enum:
-          - date:1
-          - date:-1
+          pattern: '^(log_id|_id|date|type|description|client_id|client_name|connection|connection_id|strategy|strategy_type|user_id|user_name|audience|scope|ip|hostname|user_agent|isMobile|organization_id|organization_name|tenant_name):(1|-1)$'
           default: date:-1
       - name: fields
         in: query
@@ -11119,12 +11162,10 @@ paths:
           maximum: 100
       - name: sort
         in: query
-        description: date:1 or date:-1; default date:-1
+        description: Public scalar log field followed by :1 (ascending) or :-1 (descending); default date:-1.
         schema:
           type: string
-          enum:
-          - date:1
-          - date:-1
+          pattern: '^(log_id|_id|date|type|description|client_id|client_name|connection|connection_id|strategy|strategy_type|user_id|user_name|audience|scope|ip|hostname|user_agent|isMobile|organization_id|organization_name|tenant_name):(1|-1)$'
           default: date:-1
       - name: include_totals
         in: query
@@ -30295,6 +30336,7 @@ components:
           type: array
           items: {$ref: "#/components/schemas/UserSession"}
         next: {type: string, description: Pass as `from` for the next page; absent when the page is empty.}
+        total: {type: integer, description: Number of live results before checkpoint filtering; present only with include_totals=true.}
     RefreshTokenDevice:
       type: object
       description: Device details recorded when the refresh token was issued and last exchanged.
@@ -30364,6 +30406,7 @@ components:
           type: array
           items: {$ref: "#/components/schemas/UserRefreshToken"}
         next: {type: string, description: Pass as `from` for the next page; absent when the page is empty.}
+        total: {type: integer, description: Number of live results before checkpoint filtering; present only with include_totals=true.}
     RefreshTokenRevocation:
       type: object
       additionalProperties: false
@@ -31396,6 +31439,36 @@ components:
       required: [remember_for]
       properties:
         remember_for: {type: integer, minimum: 1, maximum: 365}
+    ClientCheckpointPage:
+      type: object
+      additionalProperties: false
+      required: [clients]
+      properties:
+        clients:
+          type: array
+          items: {$ref: "#/components/schemas/Client"}
+        next: {type: string, description: Exclusive cursor for the next page; omitted when there are no more results.}
+
+    RoleCheckpointPage:
+      type: object
+      additionalProperties: false
+      required: [roles]
+      properties:
+        roles:
+          type: array
+          items: {$ref: "#/components/schemas/Role"}
+        next: {type: string, description: Exclusive cursor for the next page; omitted when there are no more results.}
+
+    CustomDomainCheckpointPage:
+      type: object
+      additionalProperties: false
+      required: [custom_domains]
+      properties:
+        custom_domains:
+          type: array
+          items: {$ref: "#/components/schemas/CustomDomain"}
+        next: {type: string, description: Exclusive cursor for the next page; omitted when there are no more results.}
+
   responses:
     OrganizationsUnavailable:
       description: The storage plugin lacks the Organizations capability (`organizations_unavailable`).

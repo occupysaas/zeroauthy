@@ -2,8 +2,10 @@ package storetest
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
+	"github.com/zeroauthy/zeroauthy/internal/logrules"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -50,6 +52,87 @@ func testLogs(t *testing.T, f Factory) {
 			t.Fatalf("page date ordering/total: %+v %d", page, total)
 		}
 	})
+	t.Run("LogsDocumentedSortFields", func(t *testing.T) {
+		s, ctx, at := logsFixture(t, f)
+		for _, val := range []string{"z", "a"} {
+			body := map[string]any{}
+			for _, field := range logrules.Inventory().LogFields {
+				if field.Type == "string" {
+					body[field.Name] = val
+				}
+			}
+			body["isMobile"] = val == "z"
+			raw, err := json.Marshal(body)
+			mustNoErr(t, err)
+			mustNoErr(t, s.Logs().AppendLogs(ctx, []store.LogEvent{{TenantID: "ten_logs", Date: at, Type: val, UserID: val, ClientID: val, ConnectionID: val, OrganizationID: val, IP: val, Body: raw}}, nil))
+		}
+		for _, field := range logrules.Inventory().LogFields {
+			if field.Type != "string" && field.Type != "boolean" {
+				continue
+			}
+			for _, asc := range []bool{true, false} {
+				rows, total, err := s.Logs().SearchLogs(ctx, "ten_logs", nil, store.LogPage{SortField: field.Name, Ascending: asc, PerPage: 1, IncludeTotals: true})
+				mustNoErr(t, err)
+				want := "a"
+				if !asc {
+					want = "z"
+				}
+				if field.Name == "date" || field.Name == "log_id" || field.Name == "_id" {
+					want = "z"
+					if !asc {
+						want = "a"
+					}
+				}
+				if total != 2 || len(rows) != 1 || rows[0].Type != want {
+					t.Fatalf("%s ascending=%v: %+v total=%d want %s", field.Name, asc, rows, total, want)
+				}
+				rows, _, err = s.Logs().SearchLogs(ctx, "ten_logs", nil, store.LogPage{SortField: field.Name, Ascending: asc, PerPage: 1, Page: 1})
+				mustNoErr(t, err)
+				if len(rows) != 1 || rows[0].Type == want {
+					t.Fatalf("second page %s ascending=%v: %+v", field.Name, asc, rows)
+				}
+			}
+		}
+		_, _, err := s.Logs().SearchLogs(ctx, "ten_logs", nil, store.LogPage{SortField: "type;DROP TABLE tenants"})
+		mustErrIs(t, err, store.ErrInvalid)
+	})
+
+	t.Run("LogsSortWrongBodyTypes", func(t *testing.T) {
+		for _, field := range []string{"description", "isMobile"} {
+			t.Run(field, func(t *testing.T) {
+				s, ctx, at := logsFixture(t, f)
+				invalid, valid := `true`, `"Alpha"`
+				if field == "isMobile" {
+					invalid, valid = `"text"`, `false`
+				}
+				for _, v := range []struct{ typ, raw string }{{"z", invalid}, {"a", valid}} {
+					mustNoErr(t, s.Logs().AppendLogs(ctx, []store.LogEvent{{TenantID: "ten_logs", Type: v.typ, Date: at, Body: []byte(`{"` + field + `":` + v.raw + `}`)}}, nil))
+				}
+				rows, _, err := s.Logs().SearchLogs(ctx, "ten_logs", nil, store.LogPage{SortField: field, Ascending: true, PerPage: 1})
+				mustNoErr(t, err)
+				if len(rows) != 1 || rows[0].Type != "z" {
+					t.Fatalf("non-%s field must sort as missing: %+v", field, rows)
+				}
+			})
+		}
+	})
+
+	t.Run("LogsSortUnicodeAndNumbers", func(t *testing.T) {
+		for _, field := range []string{"client_name", "audience"} {
+			t.Run(field, func(t *testing.T) {
+				s, ctx, at := logsFixture(t, f)
+				for _, v := range []struct{ typ, body string }{{"z", `{"` + field + `":"\ud800","details":{"n":1e1000000}}`}, {"a", `{"` + field + `":"\ue000"}`}} {
+					mustNoErr(t, s.Logs().AppendLogs(ctx, []store.LogEvent{{TenantID: "ten_logs", Type: v.typ, Date: at, Body: []byte(v.body)}}, nil))
+				}
+				rows, _, err := s.Logs().SearchLogs(ctx, "ten_logs", nil, store.LogPage{SortField: field, Ascending: true, PerPage: 1})
+				mustNoErr(t, err)
+				if len(rows) != 1 || rows[0].Type != "a" {
+					t.Fatalf("body sorting must use Go JSON string semantics: %+v", rows)
+				}
+			})
+		}
+	})
+
 	t.Run("LogsTenantIsolation", func(t *testing.T) {
 		s, ctx, at := logsFixture(t, f)
 		appendLog(t, s, ctx, "ten_logs", at)
