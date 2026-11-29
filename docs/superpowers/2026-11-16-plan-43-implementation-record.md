@@ -87,3 +87,15 @@ or the other-user check fails `TestCompleteBindings` and
 ## Verification
 
 Local toolchain: Go `1.27.4-X:nodwarf5`; Node 26.8.1; Chromium.
+
+- Fast tier: `TMPDIR=/dev/shm/za43 GOTMPDIR=/dev/shm/za43 go test -p 4 ./...`
+  at `ae855a74` → exit 0, 125 packages ok, no failures (SQL databases other
+  than SQLite and `-race` run in CI).
+- Conformance: the `TokenVault` suite on memory, SQLite, gRPC and the
+  plugin process → ok.
+- E2E: `make e2e-token-vault`, `e2e-social`, `e2e-enterprise-oidc` and
+  `e2e-github` → pass.
+- Console: lint, typecheck and Vitest (103 files, 782 tests) → pass; two
+  clean-clone `make console` builds identical, committed as `console/dist`.
+- `gofmt -l .` → clean.
+- Final review: self-review by the implementer (no separate reviewer).
