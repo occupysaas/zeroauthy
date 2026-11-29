@@ -211,6 +211,9 @@ func (w *Worker) Reconcile(ctx context.Context, key string) error {
 		if d.Generation != gen || !w.due(d) {
 			return nil
 		}
+		if err := w.reserveDomainAttempt(ctx, lease, d); err != nil {
+			return err
+		}
 		if err := w.issue(ctx, lease, d); err != nil {
 			if !errors.Is(err, errStale) {
 				w.fail(context.WithoutCancel(ctx), lease, d, err)
@@ -392,10 +395,11 @@ func (w *Worker) fail(ctx context.Context, lease store.TLSLease, d *store.Custom
 			return errStale
 		}
 		now := w.m.clock()
-		cur.AttemptCount++
 		cur.LastFailure, cur.UpdatedAt = safeMessage(cause), now
 		next := now.Add(backoff(cur.AttemptCount, cause))
-		cur.NextAttemptAt = &next
+		if cur.NextAttemptAt == nil || next.After(*cur.NextAttemptAt) {
+			cur.NextAttemptAt = &next
+		}
 		switch cur.Lifecycle {
 		case customdomain.LifecycleActive, customdomain.LifecycleRenewalError:
 			cur.Lifecycle = customdomain.LifecycleRenewalError
@@ -638,4 +642,27 @@ func sleep(ctx context.Context, d time.Duration) error {
 	case <-t.C:
 		return nil
 	}
+}
+
+// reserveDomainAttempt advances the durable schedule before any CA/proof I/O.
+// A successor after a crash or takeover must wait for the next due timestamp.
+func (w *Worker) reserveDomainAttempt(ctx context.Context, lease store.TLSLease, d *store.CustomDomain) error {
+	return w.fenced(ctx, lease, func(tx store.Store) error {
+		cur, err := tx.CustomDomains().Get(ctx, d.TenantID, d.ID)
+		if err != nil {
+			return err
+		}
+		if cur.Generation != d.Generation || !w.due(cur) {
+			return errStale
+		}
+		cur.AttemptCount++
+		next := w.m.clock().Add(backoff(cur.AttemptCount, nil))
+		cur.NextAttemptAt = &next
+		cur.UpdatedAt = w.m.clock()
+		if err = tx.CustomDomains().Update(ctx, cur, cur.Revision); err != nil {
+			return err
+		}
+		*d = *cur
+		return nil
+	})
 }

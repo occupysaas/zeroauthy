@@ -144,10 +144,9 @@ func (r *BoundedResolver) resolve(ctx context.Context, name string, qtype dnsmes
 		if err != nil {
 			return nil, final, err
 		}
-		if msg.RCode == dnsmessage.RCodeNameError {
-			return nil, final, ErrDNSNotFound
-		}
-		if msg.RCode != dnsmessage.RCodeSuccess {
+		// A recursive NXDOMAIN can carry the CNAME chain to the absent
+		// target. Preserve that chain before interpreting the final result.
+		if msg.RCode != dnsmessage.RCodeSuccess && msg.RCode != dnsmessage.RCodeNameError {
 			return nil, final, fmt.Errorf("customdomain: DNS server answered %v", msg.RCode)
 		}
 		// Follow the chain within this response before asking again.
@@ -165,7 +164,7 @@ func (r *BoundedResolver) resolve(ctx context.Context, name string, qtype dnsmes
 					next = strings.ToLower(c.CNAME.String())
 				}
 			}
-			if len(found) > 0 {
+			if len(found) > 0 && msg.RCode == dnsmessage.RCodeSuccess {
 				return found, final, nil
 			}
 			if next == "" {
@@ -176,7 +175,7 @@ func (r *BoundedResolver) resolve(ctx context.Context, name string, qtype dnsmes
 			}
 			target, final, followed = next, strings.TrimSuffix(next, "."), true
 		}
-		if !followed {
+		if !followed || msg.RCode == dnsmessage.RCodeNameError {
 			return nil, final, ErrDNSNotFound
 		}
 	}

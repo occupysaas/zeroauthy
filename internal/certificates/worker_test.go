@@ -580,3 +580,23 @@ func TestChallengeRouting(t *testing.T) {
 		t.Fatal("challenge certificate for another name")
 	}
 }
+
+func TestCustomCertificateRetryReservedBeforeIO(t *testing.T) {
+	w := newACMEWorld(t, "http-01")
+	ctx := context.Background()
+	w.fake.acceptErr = func() error {
+		d := w.current(t)
+		if d.AttemptCount != 1 || d.NextAttemptAt == nil || !d.NextAttemptAt.After(w.clock.now()) {
+			t.Errorf("attempt not reserved before CA I/O: count=%d next=%v", d.AttemptCount, d.NextAttemptAt)
+		}
+		return errors.New("CA unavailable")
+	}
+	_ = w.workers[0].Reconcile(ctx, w.key())
+	d := w.current(t)
+	if d.AttemptCount != 1 {
+		t.Fatalf("attempt counted twice: %d", d.AttemptCount)
+	}
+	if err := w.workers[1].Reconcile(ctx, w.key()); err != nil {
+		t.Fatalf("replica attempted before due: %v", err)
+	}
+}

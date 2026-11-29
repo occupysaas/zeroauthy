@@ -166,15 +166,46 @@ server:
       token_file: /run/secrets/digitalocean-token
 ```
 
-This requires ACME plus a portless `base_domain` contained in that DigitalOcean
-zone. The worker issues the apex and `*.base_domain` through DNS-01. It does not
-cover arbitrary-depth or unrelated customer names. The token is deployment-owned;
-it is never stored in tenant settings or exported. Provider calls use the fixed
-DigitalOcean API host with ten-second deadlines. Propagation has a ten-minute
-budget; CNAME/NS challenge delegation is unsupported. Cleanup deletes only owned
-record IDs/values and preserves unrelated simultaneous TXT records. Hosted retry
-backoff is per worker in memory, so restart can retry earlier; leases still
-serialize replicas and the certificate controls renewal eligibility.
+This requires ACME plus a portless `base_domain`. The worker issues that
+name and `*.base_domain` through DNS-01; it does not cover arbitrary-depth
+or unrelated customer names. `provider` defaults to `digitalocean`; its
+`token_file` contains the deployment-owned API token. Other providers:
+
+| `provider` | Additional keys under `server.acme.hosted_wildcard` |
+| --- | --- |
+| `cloudflare` | `zone_id`, `token_file` (API token with DNS edit/read access for this zone). |
+| `route53` | `zone_id`, `access_key_id_file`, `secret_access_key_file` (AWS keys with list/change record-set permissions). |
+| `rfc2136` | `dns_update_server` (IP:port), `tsig_key_name`, `tsig_secret_file` (base64 HMAC-SHA256); optional `dns_update_transport: udp` or `tcp`. |
+
+All providers require `zone`. Credential files are deployment-owned and read
+at startup, at most 4096 bytes each; credentials are never stored in tenant
+settings or exported. Route 53 uses SigV4 in `us-east-1` for the global API;
+AWS session tokens are unsupported. RFC 2136 requires TSIG-authenticated
+query and update responses and uses exact-value TXT additions/deletions.
+HTTP provider calls use fixed HTTPS hosts, guarded public-address dialing,
+no proxy or redirects, and ten-second deadlines. RFC 2136 uses the configured
+authoritative server with a ten-second budget and UDP-to-TCP fallback on
+truncation. See the [configuration keys](deployment.md#configuration-deployment-dns-01).
+
+Optional `delegation_zone` permits a CNAME at `_acme-challenge.<base_domain>`
+into that controlled suffix, which must lie inside `zone`. For example,
+set `zone: acme.example.net` and `delegation_zone: acme.example.net`, then
+point `_acme-challenge.auth.example.com` at `hosted.acme.example.net`.
+The worker follows the bounded CNAME chain, publishes and checks TXT at the
+final target, and removes its owned values there. Targets outside either
+configured suffix are refused. Without delegation, `zone` must contain
+`base_domain`. NS challenge delegation remains unsupported.
+
+Propagation has a ten-minute budget. Cleanup deletes only owned record
+IDs/values and preserves unrelated TXT records. Route 53 updates use an
+atomic delete/create batch against the observed record set; a concurrent
+external change fails rather than overwriting its values. Hosted and
+custom-domain certificate retry schedules survive restarts and are shared
+by replicas. Failures back off exponentially from one minute to six hours,
+with ±10% jitter (the local delay never exceeds six hours). A CA
+`Retry-After` can extend that limit and is never shortened. Certificate attempts
+reserve their next retry before network I/O so an interrupted worker cannot
+retry early after restart; fencing serializes attempts at each due time.
 
 ## API, tools and limits
 

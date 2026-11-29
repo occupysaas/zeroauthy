@@ -6,6 +6,7 @@ import (
 	"errors"
 	"net/http"
 	"net/http/httptest"
+	"path/filepath"
 	"slices"
 	"strings"
 	"sync/atomic"
@@ -15,6 +16,7 @@ import (
 	"github.com/zeroauthy/zeroauthy/internal/certificates"
 	"github.com/zeroauthy/zeroauthy/internal/customdomain"
 	"github.com/zeroauthy/zeroauthy/internal/store"
+	"github.com/zeroauthy/zeroauthy/internal/store/sqlstore"
 	"github.com/zeroauthy/zeroauthy/tests/e2e/domains/dns"
 	"github.com/zeroauthy/zeroauthy/tests/e2e/domains/provider"
 )
@@ -434,5 +436,160 @@ func TestCertificateRetryOneAttempt(t *testing.T) {
 	run()
 	if got := attempts.Load(); got != 2 {
 		t.Fatalf("second due time: %d attempts", got)
+	}
+}
+
+func TestDNS01ConfiguredDelegation(t *testing.T) {
+	for _, target := range []string{"hosted.delegation.example.test", "_acme-challenge.hosted.delegation.example.test", "outside.example.test", "delegation.example.test.attacker.test"} {
+		t.Run(target, func(t *testing.T) {
+			hw := newHostedWorld(t)
+			hw.cfg.DelegationZone = "delegation.example.test"
+			hw.dns.Set(func(d *dns.Server) {
+				d.CNAME = func(n string) string {
+					if n == "_acme-challenge.auth.example.test" {
+						return target
+					}
+					return ""
+				}
+			})
+			hw.fake.validator = func(typ, identifier, token string) bool { return slices.Contains(hw.srv.TXT(target), token+".dns") }
+			err := hw.host[0].Reconcile(context.Background(), hw.key())
+			allowed := strings.HasSuffix(target, ".delegation.example.test")
+			if allowed && err != nil {
+				t.Fatal(err)
+			}
+			if !allowed && (err == nil || len(hw.srv.Calls) > 0) {
+				t.Fatalf("unsafe delegation attempted: %v %v", err, hw.srv.Calls)
+			}
+			if len(hw.srv.Records()) != 0 {
+				t.Fatal("delegated records left after cleanup")
+			}
+		})
+	}
+}
+
+type loseLeaseOnExisting struct {
+	certificates.DNSProvider
+	clock *clk
+	lost  bool
+}
+
+func (p *loseLeaseOnExisting) Present(ctx context.Context, zone, name, value string) (certificates.DNSRecord, error) {
+	rec, err := p.DNSProvider.Present(ctx, zone, name, value)
+	if err == nil && !rec.Created && !p.lost {
+		p.lost = true
+		p.clock.add(121 * time.Second)
+	}
+	return rec, err
+}
+
+func TestDNS01PreexistingValueCrash(t *testing.T) {
+	hw := newHostedWorld(t)
+	value := "tok-1-0-d.dns"
+	hw.srv.Add("_acme-challenge.auth", value)
+	hw.cfg.Provider = &loseLeaseOnExisting{DNSProvider: hw.cfg.Provider, clock: hw.clock}
+	_ = hw.host[0].Reconcile(context.Background(), hw.key())
+	hw.clock.add(10 * time.Minute)
+	_ = hw.host[1].Reconcile(context.Background(), hw.key())
+	if !slices.Contains(hw.srv.TXT("_acme-challenge.auth.example.test"), value) {
+		t.Fatal("pre-existing TXT was adopted and deleted after interrupted receipt")
+	}
+}
+
+func TestDNS01DelegationChangedAfterCrash(t *testing.T) {
+	hw := newHostedWorld(t)
+	hw.cfg.DelegationZone = "delegation.example.test"
+	setTarget := func(target string) {
+		hw.dns.Set(func(d *dns.Server) {
+			d.CNAME = func(name string) string {
+				if name == "_acme-challenge.auth.example.test" {
+					return target
+				}
+				return ""
+			}
+		})
+		hw.fake.validator = func(typ, identifier, token string) bool { return slices.Contains(hw.srv.TXT(target), token+".dns") }
+	}
+	setTarget("first.delegation.example.test")
+	lost := false
+	hw.srv.AfterCreate = func(provider.Record) bool {
+		if !lost {
+			lost = true
+			return true
+		}
+		return false
+	}
+	if err := hw.host[0].Reconcile(context.Background(), hw.key()); err == nil {
+		t.Fatal("lost provider response accepted")
+	}
+	setTarget("second.delegation.example.test")
+	hw.clock.add(10 * time.Minute)
+	if err := hw.host[1].Reconcile(context.Background(), hw.key()); err != nil {
+		t.Fatal(err)
+	}
+	if len(hw.srv.Records()) != 0 {
+		t.Fatalf("old target's owned record left after recovery: %v", hw.srv.Records())
+	}
+}
+
+type retryFailDNS struct{ calls atomic.Int32 }
+
+func (r *retryFailDNS) LookupCNAME(context.Context, string) (string, error) {
+	r.calls.Add(1)
+	return "", context.DeadlineExceeded
+}
+func (*retryFailDNS) LookupTXT(context.Context, string) ([]string, error) {
+	return nil, context.DeadlineExceeded
+}
+func (*retryFailDNS) LookupNS(context.Context, string) ([]string, error) {
+	return nil, context.DeadlineExceeded
+}
+
+func TestCertificateRetryRestartSQLite(t *testing.T) {
+	ctx := context.Background()
+	dsn := "sqlite://" + filepath.Join(t.TempDir(), "retry.db")
+	clock := &clk{t: time.Now().UTC()}
+	resolver := &retryFailDNS{}
+	key := certificates.HostedResource("prod-1", "auth.example.test")
+	open := func() (*sqlstore.Store, *certificates.Worker) {
+		st, err := sqlstore.Open(ctx, dsn)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err = st.Migrate(ctx); err != nil {
+			t.Fatal(err)
+		}
+		m, err := certificates.NewManager(st, wrapper(t, 1), certificates.Config{DeploymentID: "prod-1", DirectoryURL: "https://ca.test/directory"}, clock.now)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return st, certificates.NewWorker(m, nil, nil, certificates.WorkerConfig{Owner: "restart", Hosted: &certificates.HostedConfig{BaseDomain: "auth.example.test", Zone: "example.test", Resolver: resolver}})
+	}
+	st, w := open()
+	if err := w.Reconcile(ctx, key); err == nil {
+		t.Fatal("expected DNS failure")
+	}
+	before, err := st.TLSAssets().Get(ctx, "retry/"+key)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err = st.Close(); err != nil {
+		t.Fatal(err)
+	}
+	st, w = open()
+	defer st.Close()
+	if err = w.Reconcile(ctx, key); err != nil {
+		t.Fatal(err)
+	}
+	after, err := st.TLSAssets().Get(ctx, "retry/"+key)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if resolver.calls.Load() != 1 || after.PublicData.RetryAttempts != 1 || !after.PublicData.RetryNext.Equal(before.PublicData.RetryNext) || after.PublicData.RetryErrorClass != before.PublicData.RetryErrorClass {
+		t.Fatalf("restart lost retry state: before=%+v after=%+v calls=%d", before.PublicData, after.PublicData, resolver.calls.Load())
+	}
+	clock.add(2 * time.Minute)
+	if err = w.Reconcile(ctx, key); err == nil || resolver.calls.Load() != 2 {
+		t.Fatalf("next due attempt: %v calls=%d", err, resolver.calls.Load())
 	}
 }
