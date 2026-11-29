@@ -18,8 +18,9 @@ profiles (commit `38b4229`, October 2026). See [docs/conformance.md](docs/confor
 
 > **Status: 1.0 early preview.** zeroauthy covers what most Auth0 tenants
 > use, but not everything yet. Try it, and check the
-> [compatibility page](docs/compatibility.md) for the gaps (WebAuthn and
-> passkeys, SAML, enterprise directories and more) before relying on it.
+> [compatibility page](docs/compatibility.md) for the gaps (Advanced
+> Customizations for Universal Login, network ACLs, Forms and Flows vendor
+> integrations and more) before relying on it.
 
 **Use it for testing.** zeroauthy also makes a disposable, Auth0-compatible
 login server for end-to-end tests: one container seeded with known tenants,
@@ -157,24 +158,43 @@ each with its console screens; the full breakdown is in the
   See [client authentication](docs/client-authentication.md) and
   [custom token exchange](docs/token-exchange.md).
 
-**Later** (Plans 33b, 36–48)
+**Merged since 1.0** (Plans 33b–48, through 2026-11-29)
 
-| Plan | Area | Depth | Needs |
-|---|---|---|---|
-| 33b | WebAuthn MFA and passkeys | full | 33 |
-| 36 | Remaining enterprise OIDC: `oidc`, `okta`, Entra extras, connection keys (`waad` sign-in moves to 25) | short | 24, 25 |
-| 37 | SAML and WS-Federation (sub-project 4), SCIM, self-service SSO profiles | full | 36 |
-| 38 | AD/LDAP connector, Forms and Flows, network ACLs, remaining resources | full | 27, 37 |
-| 39 | Apple web/native merged in 39a; remaining social providers (Facebook, GitHub, …) in 39b | short (Apple full) | 24 |
-| 40 | Actions III: newer triggers, Early Access members, `/userinfo` claims | short | 28, 22 |
-| 41 | OIDC protocol extras, CIBA, formal OIDF certification | full | 33, 35 |
-| 42 | My Account API and My Organization API | full | 30, 33 |
-| 43 | Token Vault and connected accounts | full | 24, 35 |
-| 44 | ACUL and the remaining Universal Login modes | full | 22, 29, 33 |
-| 45 | Flow and API fixes in [45b](docs/superpowers/2026-11-16-plan-45b-implementation-record.md); security and infrastructure hardening in 45a/45c | short | — |
-| 46 | Release pipeline, packaging, samples | short | 45 |
-| 47 | Hosted zeroauthy (multi-tenant SaaS) | full | 29, 31, 46 |
-| 48 | Refresh tokens II: rotation conversion, strict leeway, grant-revocation cascade, multi-resource and session-bound tokens | short | 17, 3 |
+- [Passkeys and WebAuthn MFA](docs/passkeys.md) (33b);
+  [enterprise OIDC and Okta](docs/enterprise-connections.md) (36)
+- [SAML](docs/saml.md), [WS-Federation and ADFS](docs/ws-federation.md),
+  [SCIM](docs/scim.md), [self-service SSO](docs/self-service-sso.md) and
+  [directory provisioning](docs/directory-provisioning.md) (37a–c);
+  [AD/LDAP](docs/ad-ldap.md) (38a)
+- [Forms and Flows](docs/forms-and-flows.md), Phase 1: forms, flows,
+  executions, Flows Vault, hosted forms and `api.prompt.render` (38b)
+- [Social providers](docs/social-connections.md): Apple, GitHub, Facebook,
+  LinkedIn, X and the rest of Auth0's list, `oauth1`, native Google and
+  Facebook exchanges (39a–d)
+- [Actions](docs/actions.md) III: session and refresh-token effects, account
+  linking, external authentication methods, `/userinfo` claims (40)
+- [Logout](docs/logout.md) extras, [Dynamic Client Registration](docs/dynamic-client-registration.md)
+  and [CIBA](docs/ciba.md) (41a–c)
+- [My Account API](docs/my-account-api.md) and
+  [My Organization API](docs/my-organization-api.md) (42a–b)
+- [Token Vault](docs/token-vault.md) and connected accounts (43)
+- Flow and API fixes (45b); [refresh tokens II](docs/refresh-tokens.md) (48)
+
+**What is left**
+
+| Plan | Area | Waiting for |
+|---|---|---|
+| 44 | ACUL and the remaining Universal Login modes | maintainer rulings |
+| 38c | Network ACLs | maintainer rulings |
+| 38d | Remaining Management API gaps | maintainer rulings |
+| 45a | Security hardening (key hierarchy, sandbox policy, DB TLS, KMS) | maintainer rulings |
+| 45c | Infrastructure hardening | maintainer rulings |
+| 46 | Release leftovers (languages, samples) | maintainer rulings |
+| 47 | Hosted zeroauthy (multi-tenant SaaS) | design |
+| 38b Phase 2 | Forms and Flows vendor integrations, visual builder | design; no vendor chosen |
+
+Each item's open rulings are in the roadmap's
+[status table](docs/superpowers/specs/2026-10-19-zeroauthy-management-roadmap-design.md#0-where-we-are-2026-11-29).
 
 The roadmap tracks 42 resource groupings; its [coverage table](docs/superpowers/specs/2026-10-19-zeroauthy-management-roadmap-design.md#management-api-coverage-by-resource) records completed and remaining work. Four groups are not planned (Rules, Hooks and
 rules-configs, which Auth0 is retiring, and customer-managed encryption keys).
@@ -444,7 +464,7 @@ make conformance    # OpenID conformance suite against zeroauthy (podman or dock
 
 ## OpenID conformance
 
-zeroauthy is [OpenID Certified](https://openid.net/certification/certified-openid-providers-profiles/) for the Basic OP, Config OP and Form Post OP profiles (commit `38b4229`, approved 2026-10-30). It is also tested against the RP-Initiated Logout OP profile, which OIDF certifies only alongside a session, front-channel or back-channel logout profile; back-channel logout is planned (Plan 41). `make conformance` runs all four plans locally in containers (Linux, podman or docker). Local results pass, with a few accepted warnings and skips. See [docs/conformance.md](docs/conformance.md).
+zeroauthy is [OpenID Certified](https://openid.net/certification/certified-openid-providers-profiles/) for the Basic OP, Config OP and Form Post OP profiles (commit `38b4229`, approved 2026-10-30). It is also tested against the RP-Initiated Logout OP and Back-Channel OP profiles (back-channel logout shipped in Plan 41a). `make conformance` runs all five plans locally in containers (Linux, podman or docker). Local results pass, with a few accepted warnings and skips. See [docs/conformance.md](docs/conformance.md).
 
 ## License
 
