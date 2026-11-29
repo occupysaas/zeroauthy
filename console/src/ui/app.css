@@ -34,6 +34,8 @@
   --tag: #f1f1f1;
   --header: #111111;
   --header-text: #ffffff;
+  /* The brand accent sits on the dark header in either colour scheme. */
+  --header-accent: #ff3b40;
   --header-chip: #262626;
   --danger: #b42318;
   --danger-soft: #fdecea;
@@ -111,6 +113,7 @@
   --color-tag: var(--tag);
   --color-header: var(--header);
   --color-header-text: var(--header-text);
+  --color-header-accent: var(--header-accent);
   --color-header-chip: var(--header-chip);
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);

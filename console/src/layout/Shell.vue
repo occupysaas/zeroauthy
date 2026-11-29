@@ -82,7 +82,7 @@ watch(() => route.fullPath, close)
     >
       {{ t('menu') }}
     </button>
-    <RouterLink class="text-lg font-bold tracking-widest text-header-text uppercase no-underline hover:text-header-text" to="/">{{ productParts[0] }}<span class="text-accent">{{ productParts[1] }}</span></RouterLink>
+    <RouterLink class="text-lg font-bold tracking-widest text-header-text uppercase no-underline hover:text-header-text" to="/">{{ productParts[0] }}<span class="text-header-accent">{{ productParts[1] }}</span></RouterLink>
     <TenantSwitcher />
     <span class="flex-1" />
     <nav class="flex gap-4 max-md:hidden" :aria-label="t('navProject')">
