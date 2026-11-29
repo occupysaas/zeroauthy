@@ -39,6 +39,9 @@ type (
 	TokenVaultSupporter            = store.TokenVaultSupporter
 	TokenVaultStore                = store.TokenVaultStore
 	NetworkACLsSupporter           = store.NetworkACLsSupporter
+	DeviceCredentialStore          = store.DeviceCredentialStore
+	DeviceCredential               = store.DeviceCredential
+	DeviceCredentialsSupporter     = store.DeviceCredentialsSupporter
 	NetworkACLStore                = store.NetworkACLStore
 	NetworkACL                     = store.NetworkACL
 	ConnectedAccount               = store.ConnectedAccount
@@ -568,3 +571,5 @@ var ErrNetworkACLLimit = store.ErrNetworkACLLimit
 
 // CIBA returns s's CIBA store after checking ciba.v1.
 func CIBA(ctx context.Context, s Store) (CIBAStore, error) { return store.CIBA(ctx, s) }
+
+var ErrDeviceCredentialsUnavailable = store.ErrDeviceCredentialsUnavailable

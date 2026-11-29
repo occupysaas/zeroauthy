@@ -28,6 +28,34 @@ func MFA(t *testing.T, factory Factory) {
 		mustNoErr(t, s.Clients().Create(ctx, newClient("a", "c")))
 		return s
 	}
+	t.Run("KnownDevicesClear", func(t *testing.T) {
+		s := setup(t)
+		for _, b := range []*store.MFABrowser{{TenantID: "a", Hash: "target", UserID: "u", Kind: "device", Connection: "db"}, {TenantID: "a", Hash: "legacy", UserID: "u", Kind: "device"}, {TenantID: "a", Hash: "other", UserID: "u", Kind: "device", Connection: "social"}, {TenantID: "a", Hash: "remember", UserID: "u", Kind: "remember", Connection: "db"}, {TenantID: "b", Hash: "target", UserID: "u", Kind: "device", Connection: "db"}} {
+			b.ExpiresAt = now.Add(time.Hour)
+			mustNoErr(t, s.MFA().PutBrowser(ctx, b))
+		}
+		err := s.WithTx(ctx, func(tx store.Store) error {
+			if err := tx.MFA().ClearKnownDevices(ctx, "a", "u", "db"); err != nil {
+				return err
+			}
+			return store.ErrInvalid
+		})
+		mustErrIs(t, err, store.ErrInvalid)
+		b, err := s.MFA().GetBrowser(ctx, "a", "target", now)
+		mustNoErr(t, err)
+		mustEqual(t, b.Connection, "db")
+		mustNoErr(t, s.MFA().ClearKnownDevices(ctx, "a", "u", "db"))
+		for _, hash := range []string{"target", "legacy"} {
+			_, err := s.MFA().GetBrowser(ctx, "a", hash, now)
+			mustErrIs(t, err, store.ErrNotFound)
+		}
+		for _, hash := range []string{"other", "remember"} {
+			_, err := s.MFA().GetBrowser(ctx, "a", hash, now)
+			mustNoErr(t, err)
+		}
+		_, err = s.MFA().GetBrowser(ctx, "b", "target", now)
+		mustNoErr(t, err)
+	})
 	t.Run("MFAPhoneMethod", func(t *testing.T) {
 		s := setup(t)
 		a := &store.Authenticator{TenantID: "a", UserID: "u", ID: "phone", Type: "phone", Preferred: true, LastStep: 17, SignCount: 8, PublicData: []byte(`{"transports":["usb"]}`)}

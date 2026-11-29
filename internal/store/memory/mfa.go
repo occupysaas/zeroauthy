@@ -490,3 +490,14 @@ func (s *Store) deleteTenantMFA(tid string) {
 	purge(s.tickets, tid)
 	purge(s.browsers, tid)
 }
+
+func (r mfa) ClearKnownDevices(_ context.Context, tid, uid, connection string) error {
+	r.s.lock()
+	defer r.s.unlock()
+	for k, b := range r.s.browsers {
+		if k.tenant == tid && b.UserID == uid && b.Kind == "device" && (b.Connection == connection || b.Connection == "") {
+			delete(r.s.browsers, k)
+		}
+	}
+	return nil
+}

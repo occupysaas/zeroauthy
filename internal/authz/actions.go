@@ -5,6 +5,7 @@ import (
 	"encoding/base64"
 	"errors"
 	"github.com/zeroauthy/zeroauthy/internal/secrets"
+	"github.com/zeroauthy/zeroauthy/internal/tenantrules"
 	"net/http"
 	"net/url"
 	"slices"
@@ -83,8 +84,8 @@ func (h *Handlers) postLogin(w http.ResponseWriter, r *http.Request, res tenant.
 				in.PendingMembership = !member
 			}
 			in.User, in.Connection = h.prospectiveUser(r, res, sess, user), conn
-			if h.Sessions != nil {
-				in.Risk.KnownDevice, err = h.Sessions.MFABrowserValid(ctx, r, user, "device")
+			if h.Sessions != nil && tenantrules.RiskAssessments(res.Tenant).Enabled {
+				in.Risk.KnownDevice, err = h.Sessions.KnownDeviceValid(ctx, r, user, sess.Connection)
 				if err != nil {
 					return err
 				}

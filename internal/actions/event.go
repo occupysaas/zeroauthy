@@ -11,6 +11,7 @@ import (
 	"github.com/zeroauthy/zeroauthy/internal/customdomain"
 	"github.com/zeroauthy/zeroauthy/internal/store"
 	"github.com/zeroauthy/zeroauthy/internal/tenant"
+	"github.com/zeroauthy/zeroauthy/internal/tenantrules"
 	"github.com/zeroauthy/zeroauthy/internal/userrules"
 )
 
@@ -381,7 +382,11 @@ func postLoginEvent(in *PostLoginInput, roleNames []string, a *accum) map[string
 	if in.Session != nil && !in.Session.MFAAt.IsZero() {
 		methods = append(methods, map[string]any{"name": "mfa", "timestamp": rfc3339(in.Session.MFAAt)})
 	}
-	ev["authentication"] = map[string]any{"methods": methods, "riskAssessment": AssessRisk(in.Risk)}
+	authentication := map[string]any{"methods": methods}
+	if tenantrules.RiskAssessments(in.Tenant.Tenant).Enabled {
+		authentication["riskAssessment"] = AssessRisk(in.Risk)
+	}
+	ev["authentication"] = authentication
 	ev["security_context"] = in.Request.SecurityContext
 	if in.Request.SecurityContext == nil {
 		ev["security_context"] = map[string]any{"ja3": nil, "ja4": nil}

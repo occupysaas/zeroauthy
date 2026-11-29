@@ -39,6 +39,17 @@ func TestPasskeyMFAConfidenceRP(t *testing.T) {
 			}
 			g, _ := f.st.MFA().GetGuardian(ctx, tid)
 			g.Factors = map[string]bool{"otp": true, "recovery-code": tc.fallback == "recovery-code", "webauthn-roaming": true, "webauthn-platform": true}
+			riskTenant, err := f.st.Tenants().Get(ctx, tid)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if riskTenant.SettingsExtra == nil {
+				riskTenant.SettingsExtra = map[string]any{}
+			}
+			riskTenant.SettingsExtra["risk_assessments"] = map[string]any{"enabled": true}
+			if err = f.st.Tenants().Update(ctx, riskTenant); err != nil {
+				t.Fatal(err)
+			}
 			g.Policies = []string{"confidence-score"}
 			if err = f.st.MFA().PutGuardian(ctx, g, g.Version); err != nil {
 				t.Fatal(err)

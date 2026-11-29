@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"github.com/zeroauthy/zeroauthy/internal/actions"
 	"github.com/zeroauthy/zeroauthy/internal/actions/actionstest"
+	"github.com/zeroauthy/zeroauthy/internal/authz"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
@@ -385,5 +386,39 @@ func TestHostedWebAuthnForeignKeyOffersOnlySecurityKey(t *testing.T) {
 		if a.Type == "totp" {
 			t.Fatalf("OTP authenticator staged: %+v", a)
 		}
+	}
+}
+
+func TestRiskEnabledConfidenceSurvivesWebAuthnDetection(t *testing.T) {
+	f := newRoamingMFAFixture(t)
+	ctx := t.Context()
+	tn, err := f.st.Tenants().Get(ctx, f.tn.ID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if tn.SettingsExtra == nil {
+		tn.SettingsExtra = map[string]any{}
+	}
+	tn.SettingsExtra["risk_assessments"] = map[string]any{"enabled": true}
+	if err = f.st.Tenants().Update(ctx, tn); err != nil {
+		t.Fatal(err)
+	}
+	g, err := f.st.MFA().GetGuardian(ctx, tn.ID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	g.Policies = []string{"confidence-score"}
+	if err = f.st.MFA().PutGuardian(ctx, g, g.Version); err != nil {
+		t.Fatal(err)
+	}
+	if err = f.st.MFA().CreateAuthenticator(ctx, &store.Authenticator{TenantID: tn.ID, UserID: f.uid, ID: "key", Type: "webauthn-roaming", Confirmed: true, RPID: "acme.example.test", PublicKey: []byte{1}, CredentialID: []byte{2}}); err != nil {
+		t.Fatal(err)
+	}
+	flow := &mfaFlow{flow: &flow{res: tenant.Resolved{Tenant: tn, Host: "acme.example.test"}}, pending: &authz.MFAPending{UserID: f.uid, Requirement: mfa.Requirement{Required: true, Reason: "confidence"}}, page: mfaPageState{WebAuthn: mfa.WebAuthnCapabilities{Available: true, RPID: "acme.example.test"}}}
+	if err = f.h.detectMFARequirement(httptest.NewRequest("POST", "https://acme.example.test/u/mfa-detect-browser-capabilities", nil), flow, nil); err != nil {
+		t.Fatal(err)
+	}
+	if !flow.pending.Requirement.Required || len(flow.pending.Requirement.Factors) == 0 {
+		t.Fatalf("confidence challenge lost: %+v", flow.pending.Requirement)
 	}
 }

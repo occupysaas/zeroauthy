@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"github.com/zeroauthy/zeroauthy/internal/tenantrules"
 	"net/http"
 	"net/url"
 	"slices"
@@ -98,7 +99,7 @@ func (h *Handlers) passwordMFA(ctx context.Context, res tenant.Resolved, c *stor
 	}
 	// Native cannot offer WebAuthn MFA, but an enrolled key at its valid RP
 	// still requires another existing proof. Availability must not erase ownership.
-	req, err := mfa.Decide(mfa.DecideInput{WebAuthn: mfa.WebAuthnCapabilities{RPID: flow.RPID}, PhoneEnroll: phoneEnroll, Settings: g, Effects: effect, User: u, Authenticators: list, CustomizeInActions: customize, MFAAPI: aud != "" && h.isMFAAudience(ctx, res.Tenant.ID, aud)})
+	req, err := mfa.Decide(mfa.DecideInput{RiskAssessmentEnabled: tenantrules.RiskAssessments(res.Tenant).Enabled, WebAuthn: mfa.WebAuthnCapabilities{RPID: flow.RPID}, PhoneEnroll: phoneEnroll, Settings: g, Effects: effect, User: u, Authenticators: list, CustomizeInActions: customize, MFAAPI: aud != "" && h.isMFAAudience(ctx, res.Tenant.ID, aud)})
 	if err != nil {
 		return accessDenied("multifactor authentication is unavailable")
 	}

@@ -40,7 +40,7 @@ func TestDecide(t *testing.T) {
 			if enabled == nil {
 				enabled = map[string]bool{"otp": true, "email": true, "recovery-code": true}
 			}
-			in := DecideInput{Settings: &store.GuardianSettings{Factors: enabled}, Effects: tc.effects, Authenticators: confirmed, RememberValid: tc.remember, KnownDevice: tc.known, CustomizeInActions: true}
+			in := DecideInput{RiskAssessmentEnabled: true, Settings: &store.GuardianSettings{Factors: enabled}, Effects: tc.effects, Authenticators: confirmed, RememberValid: tc.remember, KnownDevice: tc.known, CustomizeInActions: true}
 			if tc.policy != "" {
 				in.Settings.Policies = []string{tc.policy}
 			}
@@ -92,7 +92,7 @@ func TestDecideActionChallengeNeverEnrolls(t *testing.T) {
 	}
 }
 func TestDecideActionEnrollExcludesEnrolledType(t *testing.T) {
-	in := DecideInput{Settings: &store.GuardianSettings{Factors: map[string]bool{"otp": true, "email": true}}, Effects: &actionresult.MFAEffects{Mode: "enroll", Factors: [][]string{{"otp", "email"}}}, Authenticators: []store.Authenticator{{Type: "totp", Confirmed: true}}, CustomizeInActions: true}
+	in := DecideInput{RiskAssessmentEnabled: true, Settings: &store.GuardianSettings{Factors: map[string]bool{"otp": true, "email": true}}, Effects: &actionresult.MFAEffects{Mode: "enroll", Factors: [][]string{{"otp", "email"}}}, Authenticators: []store.Authenticator{{Type: "totp", Confirmed: true}}, CustomizeInActions: true}
 	got, err := Decide(in)
 	if err != nil || !reflect.DeepEqual(got.Factors, []string{"email"}) {
 		t.Fatalf("already enrolled type eligible: %+v %v", got, err)
@@ -123,7 +123,7 @@ func TestDecideMFAAPIAudience(t *testing.T) {
 		{name: "pending method is not enrolled", list: []store.Authenticator{{Type: "totp"}}},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			in := DecideInput{Settings: &store.GuardianSettings{Factors: enabled, Policies: tc.policy}, Effects: tc.effects, Authenticators: tc.list, RememberValid: tc.remember, MFAAPI: true}
+			in := DecideInput{RiskAssessmentEnabled: true, Settings: &store.GuardianSettings{Factors: enabled, Policies: tc.policy}, Effects: tc.effects, Authenticators: tc.list, RememberValid: tc.remember, MFAAPI: true}
 			if tc.session {
 				in.SessionMFAAt = time.Now()
 			}
@@ -173,5 +173,12 @@ func TestExplicitStepUpOverridesConfidenceEnrollmentExemption(t *testing.T) {
 	got, err := Decide(DecideInput{StepUp: true, Settings: &store.GuardianSettings{Policies: []string{"confidence-score"}, Factors: map[string]bool{"otp": true}}})
 	if err != nil || !got.Required || !got.Enroll {
 		t.Fatalf("explicit adaptive step-up: %+v %v", got, err)
+	}
+}
+
+func TestConfidenceRiskAssessmentDisabled(t *testing.T) {
+	got, err := Decide(DecideInput{Settings: &store.GuardianSettings{Policies: []string{"confidence-score"}, Factors: map[string]bool{"otp": true}}, Authenticators: []store.Authenticator{{Type: "totp", Confirmed: true}}})
+	if err != nil || got.Required {
+		t.Fatalf("disabled risk assessment challenged unknown device: %+v %v", got, err)
 	}
 }
