@@ -1,15 +1,16 @@
 package server
 
 import (
-	"github.com/zeroauthy/zeroauthy/internal/gen/mgmtapi"
-	"github.com/zeroauthy/zeroauthy/internal/mgmt"
 	"net/http/httptest"
 	"testing"
+
+	"github.com/zeroauthy/zeroauthy/internal/gen/mgmtapi"
+	"github.com/zeroauthy/zeroauthy/internal/mgmt"
 )
 
 func TestDeviceCredentialRouteScopes(t *testing.T) {
 	h := mgmtapi.Handler(mgmtAPI{h: &mgmt.Handlers{}})
-	for _, op := range []struct{ method, path string }{{"GET", "/api/v2/device-credentials"}, {"POST", "/api/v2/device-credentials"}, {"DELETE", "/api/v2/device-credentials/id"}} {
+	for _, op := range []struct{ method, path string }{{"GET", "/api/v2/device-credentials"}, {"POST", "/api/v2/device-credentials"}, {"DELETE", "/api/v2/device-credentials/id"}, {"GET", "/api/v2/risk-assessments/settings"}, {"PATCH", "/api/v2/risk-assessments/settings"}, {"GET", "/api/v2/risk-assessments/settings/new-device"}, {"PATCH", "/api/v2/risk-assessments/settings/new-device"}, {"POST", "/api/v2/users/u/risk-assessments/clear"}} {
 		for _, auth := range []bool{false, true} {
 			r := httptest.NewRequest(op.method, op.path, nil)
 			want := 401

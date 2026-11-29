@@ -557,3 +557,39 @@ func (r mfa) DeleteTenantMFA(ctx context.Context, tid string) error {
 		return nil
 	})
 }
+
+func (r mfa) ClearKnownDevices(ctx context.Context, tid, uid, connection string) error {
+	return r.s.atomicRetry(ctx, nil, func(s *Store) error {
+		rows, err := s.query(ctx, `SELECT data FROM mfa_browsers WHERE tenant_id=? AND user_id=?`, tid, uid)
+		if err != nil {
+			return err
+		}
+		hashes := []string{}
+		for rows.Next() {
+			var raw string
+			if err = rows.Scan(&raw); err != nil {
+				rows.Close()
+				return err
+			}
+			var b store.MFABrowser
+			if err = fromJSON(raw, &b); err != nil {
+				rows.Close()
+				return err
+			}
+			if b.Kind == "device" && (b.Connection == connection || b.Connection == "") {
+				hashes = append(hashes, b.Hash)
+			}
+		}
+		err = rows.Err()
+		rows.Close()
+		if err != nil {
+			return err
+		}
+		for _, hash := range hashes {
+			if _, err = s.exec(ctx, `DELETE FROM mfa_browsers WHERE tenant_id=? AND user_id=? AND hash=?`, tid, uid, hash); err != nil {
+				return err
+			}
+		}
+		return nil
+	})
+}

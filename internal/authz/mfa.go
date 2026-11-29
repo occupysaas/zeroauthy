@@ -5,6 +5,7 @@ import (
 	"encoding/base64"
 	"encoding/json"
 	"errors"
+	"github.com/zeroauthy/zeroauthy/internal/tenantrules"
 	"net/http"
 	"net/url"
 	"slices"
@@ -89,12 +90,15 @@ func (h *Handlers) mfaDecision(r *http.Request, res tenant.Resolved, fr flowReq,
 	if err != nil {
 		return mfa.Requirement{}, err
 	}
-	known, err := h.Sessions.MFABrowserValid(r.Context(), r, u, "device")
+	known := true
+	if tenantrules.RiskAssessments(res.Tenant).Enabled {
+		known, err = h.Sessions.KnownDeviceValid(r.Context(), r, u, sess.Connection)
+	}
 	if err != nil {
 		return mfa.Requirement{}, err
 	}
 	customize, _ := res.Tenant.SettingsExtra["customize_mfa_in_postlogin_action"].(bool)
-	in := mfa.DecideInput{StepUp: stepUp, Settings: g, Effects: effects, User: u, Authenticators: aa, SessionMFAAt: sess.MFAAt, RememberValid: remember, KnownDevice: known, CustomizeInActions: customize}
+	in := mfa.DecideInput{RiskAssessmentEnabled: tenantrules.RiskAssessments(res.Tenant).Enabled, StepUp: stepUp, Settings: g, Effects: effects, User: u, Authenticators: aa, SessionMFAAt: sess.MFAAt, RememberValid: remember, KnownDevice: known, CustomizeInActions: customize}
 	if h.MFA != nil {
 		methods, e := h.MFA.WithStore(h.Store).PhoneMethods(r.Context(), res.Tenant.ID)
 		if e != nil {

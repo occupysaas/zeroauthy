@@ -328,6 +328,13 @@ func TestGateCompletedLoginRecordsKnownDevice(t *testing.T) {
 	ck := e.login(t, fixedNow())
 	gatePolicy(t, e, map[string]bool{"otp": true})
 	g, _ := e.st.MFA().GetGuardian(context.Background(), e.tenant.ID)
+	if e.tenant.SettingsExtra == nil {
+		e.tenant.SettingsExtra = map[string]any{}
+	}
+	e.tenant.SettingsExtra["risk_assessments"] = map[string]any{"enabled": true}
+	if err := e.st.Tenants().Update(context.Background(), e.tenant); err != nil {
+		t.Fatal(err)
+	}
 	g.Policies = []string{"confidence-score"}
 	if err := e.st.MFA().PutGuardian(context.Background(), g, g.Version); err != nil {
 		t.Fatal(err)
@@ -376,6 +383,13 @@ func TestGateRememberAndConfidenceCookies(t *testing.T) {
 			}
 			if kind == "device" {
 				g, _ := e.st.MFA().GetGuardian(context.Background(), e.tenant.ID)
+				if e.tenant.SettingsExtra == nil {
+					e.tenant.SettingsExtra = map[string]any{}
+				}
+				e.tenant.SettingsExtra["risk_assessments"] = map[string]any{"enabled": true}
+				if err := e.st.Tenants().Update(context.Background(), e.tenant); err != nil {
+					t.Fatal(err)
+				}
 				g.Policies = []string{"confidence-score"}
 				if err := e.st.MFA().PutGuardian(context.Background(), g, g.Version); err != nil {
 					t.Fatal(err)
@@ -472,6 +486,13 @@ func TestGateKnownDeviceOnlyForConfidenceAndReused(t *testing.T) {
 	}
 	gatePolicy(t, e, map[string]bool{"otp": true})
 	g, _ := e.st.MFA().GetGuardian(context.Background(), e.tenant.ID)
+	if e.tenant.SettingsExtra == nil {
+		e.tenant.SettingsExtra = map[string]any{}
+	}
+	e.tenant.SettingsExtra["risk_assessments"] = map[string]any{"enabled": true}
+	if err := e.st.Tenants().Update(context.Background(), e.tenant); err != nil {
+		t.Fatal(err)
+	}
 	g.Policies = []string{"confidence-score"}
 	if err := e.st.MFA().PutGuardian(context.Background(), g, g.Version); err != nil {
 		t.Fatal(err)
@@ -512,6 +533,13 @@ func TestGateWebAuthnUnavailableConfidenceRequiresExistingProof(t *testing.T) {
 			gatePolicy(t, e, map[string]bool{"otp": true, "webauthn-roaming": true, "recovery-code": true})
 			g, err := e.st.MFA().GetGuardian(ctx, e.tenant.ID)
 			if err != nil {
+				t.Fatal(err)
+			}
+			if e.tenant.SettingsExtra == nil {
+				e.tenant.SettingsExtra = map[string]any{}
+			}
+			e.tenant.SettingsExtra["risk_assessments"] = map[string]any{"enabled": true}
+			if err := e.st.Tenants().Update(context.Background(), e.tenant); err != nil {
 				t.Fatal(err)
 			}
 			g.Policies = []string{"confidence-score"}

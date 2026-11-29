@@ -10,6 +10,7 @@ import (
 	"github.com/zeroauthy/zeroauthy/internal/passkey"
 	"github.com/zeroauthy/zeroauthy/internal/rpid"
 	"github.com/zeroauthy/zeroauthy/internal/store"
+	"github.com/zeroauthy/zeroauthy/internal/tenantrules"
 	"github.com/zeroauthy/zeroauthy/internal/ui"
 	"github.com/zeroauthy/zeroauthy/internal/webauthn"
 )
@@ -78,7 +79,7 @@ func (h *Handlers) detectMFARequirement(r *http.Request, f *mfaFlow, effects *ac
 		return err
 	}
 	customize, _ := f.res.Tenant.SettingsExtra["customize_mfa_in_postlogin_action"].(bool)
-	req, err := mfa.Decide(mfa.DecideInput{Settings: g, User: u, Authenticators: aa, Effects: effects, CustomizeInActions: customize, PhoneEnroll: len(methods) > 0, WebAuthn: f.page.WebAuthn, MFAAPI: f.pending.Requirement.Reason == "mfa-api"})
+	req, err := mfa.Decide(mfa.DecideInput{RiskAssessmentEnabled: tenantrules.RiskAssessments(f.res.Tenant).Enabled, Settings: g, User: u, Authenticators: aa, Effects: effects, CustomizeInActions: customize, PhoneEnroll: len(methods) > 0, WebAuthn: f.page.WebAuthn, MFAAPI: f.pending.Requirement.Reason == "mfa-api"})
 	if f.pending.Requirement.Reason == "ticket" || f.pending.Requirement.Reason == "reset" {
 		req = f.pending.Requirement
 		req.DetectWebAuthn = false

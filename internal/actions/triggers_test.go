@@ -277,7 +277,7 @@ func TestTriggerEvents(t *testing.T) {
 	}
 	for _, tc := range cases {
 		if tc.name == "post-login" {
-			tc.want = strings.Replace(tc.want, `{"authorization":`, `{"authentication":{"methods":[],"riskAssessment":{"confidence":"low","assessments":{"NewDevice":{"code":"unknown_device","confidence":"low"},"UntrustedIP":{"code":"not_found_on_deny_list","confidence":"high"},"ImpossibleTravel":{"code":"missing_geoip","confidence":"neutral"},"AgentDetection":{"code":"unknown","confidence":"neutral"}}}},"security_context":{"ja3":null,"ja4":null},"authorization":`, 1)
+			tc.want = strings.Replace(tc.want, `{"authorization":`, `{"authentication":{"methods":[]},"security_context":{"ja3":null,"ja4":null},"authorization":`, 1)
 			tc.want = strings.Replace(tc.want, `"transaction":{"id":""`, `"transaction":{"id":"","linking_id":""`, 1)
 			tc.want = strings.Replace(tc.want, `"user":{`, `"user":{"enrolledFactors":[],"multifactor":[],"last_password_reset":"2026-10-28T12:00:00Z",`, 1)
 		}

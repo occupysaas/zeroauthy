@@ -123,3 +123,15 @@ func TestEventTransactionIDs(t *testing.T) {
 		}
 	}
 }
+
+func TestRiskAssessmentDisabled(t *testing.T) {
+	in := eventInput()
+	for _, enabled := range []bool{false, true} {
+		in.Tenant.Tenant.SettingsExtra = map[string]any{"risk_assessments": map[string]any{"enabled": enabled}}
+		auth := eventFor(in)["authentication"].(map[string]any)
+		_, ok := auth["riskAssessment"]
+		if ok != enabled {
+			t.Fatalf("enabled=%v: %v", enabled, auth)
+		}
+	}
+}

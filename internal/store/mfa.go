@@ -63,6 +63,7 @@ type EnrollmentTicket struct {
 	ExpiresAt                      time.Time
 }
 type MFABrowser struct {
+	Connection                   string // Known-device connection; empty for legacy records.
 	TenantID, Hash, UserID, Kind string // Kind: remember|device
 	Epoch                        int
 	ExpiresAt                    time.Time
@@ -137,6 +138,8 @@ type MFA interface {
 	// ErrNotFound if missing, expired or consumed.
 	PeekTicket(ctx context.Context, tid, hash string, now time.Time) (*EnrollmentTicket, error)
 
+	// ClearKnownDevices removes only device records on a connection, preserving MFA remember cookies.
+	ClearKnownDevices(ctx context.Context, tid, uid, connection string) error
 	PutBrowser(ctx context.Context, b *MFABrowser) error
 	GetBrowser(ctx context.Context, tid, hash string, now time.Time) (*MFABrowser, error)
 	BumpRememberEpoch(ctx context.Context, tid, uid string) error // also on store.User.RememberBrowserEpoch
@@ -233,5 +236,9 @@ func (UnimplementedMFA) DeleteUserMFA(ctx context.Context, tid, uid string) erro
 	return ErrMFAUnavailable
 }
 func (UnimplementedMFA) DeleteTenantMFA(ctx context.Context, tid string) error {
+	return ErrMFAUnavailable
+}
+
+func (UnimplementedMFA) ClearKnownDevices(context.Context, string, string, string) error {
 	return ErrMFAUnavailable
 }

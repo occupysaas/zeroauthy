@@ -3,6 +3,7 @@ package authz
 import (
 	"context"
 	"errors"
+	"github.com/zeroauthy/zeroauthy/internal/tenantrules"
 	"net/http"
 	"net/url"
 	"slices"
@@ -349,6 +350,9 @@ func (h *Handlers) loginSucceeded(w http.ResponseWriter, r *http.Request, res te
 }
 
 func (h *Handlers) recordKnownDevice(w http.ResponseWriter, r *http.Request, res tenant.Resolved, sess *store.LoginSession) error {
+	if !tenantrules.RiskAssessments(res.Tenant).Enabled {
+		return nil
+	}
 	g, err := h.Store.MFA().GetGuardian(r.Context(), res.Tenant.ID)
 	if err != nil {
 		return err
@@ -360,11 +364,11 @@ func (h *Handlers) recordKnownDevice(w http.ResponseWriter, r *http.Request, res
 	if err != nil {
 		return err
 	}
-	known, err := h.Sessions.MFABrowserValid(r.Context(), r, u, "device")
+	known, err := h.Sessions.KnownDeviceValid(r.Context(), r, u, sess.Connection)
 	if err != nil || known {
 		return err
 	}
-	return h.Sessions.SetMFABrowser(r.Context(), w, u, "device")
+	return h.Sessions.SetKnownDevice(r.Context(), w, u, sess.Connection)
 }
 
 // Only cookie headers are staged until the enclosing store commit succeeds.
