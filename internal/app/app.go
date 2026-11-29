@@ -43,6 +43,7 @@ import (
 	"github.com/zeroauthy/zeroauthy/internal/mfa"
 	"github.com/zeroauthy/zeroauthy/internal/mgmt"
 	"github.com/zeroauthy/zeroauthy/internal/myorg"
+	"github.com/zeroauthy/zeroauthy/internal/netacl"
 	"github.com/zeroauthy/zeroauthy/internal/noderunner"
 	"github.com/zeroauthy/zeroauthy/internal/passkey"
 	"github.com/zeroauthy/zeroauthy/internal/phone"
@@ -74,6 +75,7 @@ type App struct {
 	dirSync      *dirsync.Syncer // Plan 37c Phase C directory provisioning
 	jobs         *jobs.Runner
 	logs         *logs.AsyncRecorder
+	aclSummary   *netacl.Summary // Plan 38c acls_summary windows
 	mfa          *mfa.Service
 	passkeys     *passkey.Service
 	logPurge     *logs.Purger
@@ -420,6 +422,10 @@ func build(ctx context.Context, cfg *config.Config, log *slog.Logger, st store.S
 	tenantEmail.Actions = engine
 	engine.InvitationEmail = tenantEmail
 	flows := &federation.FlowService{Service: federation.Service{Wrapper: wrapper}, Store: st, Providers: providers, Log: log}
+	// Tenant network ACLs (Plan 38c): one enforcer for every router, its
+	// matches counted into 10-minute acls_summary logs.
+	aclSummary := &netacl.Summary{Store: st, Recorder: recorder}
+	aclEnforcer := &netacl.Enforcer{Store: st, TrustProxy: cfg.Server.TrustProxyHeaders, JA3Header: cfg.TrustedJA3Header, JA4Header: cfg.TrustedJA4Header, Count: aclSummary.Count, Log: log}
 	adService := &adhub.Service{Store: st, Wrapper: wrapper, Log: log, TrustProxyHeaders: cfg.Server.TrustProxyHeaders}
 	adService.Hub = &adhub.Hub{Service: adService, ReplicaID: adhub.NewReplicaID(), ReplicaURL: cfg.Server.ReplicaURL}
 	replicaClient, err := adhub.ReplicaClient(cfg.Server.ReplicaCAFile)
@@ -458,7 +464,9 @@ func build(ctx context.Context, cfg *config.Config, log *slog.Logger, st store.S
 		eventPurge:   events.NewPurger(st, events.Config{Retention: cfg.Events.Retention}, log),
 		eventStreams: eventDeliveryWorker,
 		breachFile:   breachFile,
+		aclSummary:   aclSummary,
 		handler: server.New(server.Deps{
+			NetworkACLs:    aclEnforcer,
 			Logout:         logoutService,
 			Compat:         cfg.Compat,
 			MFA:            mfaService,
@@ -881,6 +889,7 @@ func (a *App) Serve(ctx context.Context) error {
 		}()
 	}
 	go a.sweepLoop(ctx, sweepInterval)
+	go a.aclSummary.Run(ctx)
 	if a.builds != nil {
 		// Pre-extract deployed Action builds in the background.
 		go func() {
