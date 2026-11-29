@@ -5,19 +5,35 @@
 - **Scope:** every Auth0 Management API v2 resource not covered by slices 1–4 (applications, APIs, client grants, database connections, users and jobs), broken into plans with an order, dependencies and a short design each.
 - **Inputs:** the management design (`2026-10-18-zeroauthy-management-design.md`), the users design (`2026-10-19-zeroauthy-users-design.md`), the compatibility matrix, the follow-ups file, and the maintainer's 2026-10-19 rulings.
 
-## 0. Where we are (2026-11-03)
+## 0. Where we are (2026-11-29)
 
-**Plans done:** 1–34 (merged to `main`). **Next:** the 1.0 preview: the
-fix-before-1.0 items from the [pre-1.0 review](../reviews/2026-11-03-pre-1.0/)
-(the Plan 45 subset below) and the Plan 46 core release pipeline. 1.0 is an
-early preview to give people something to try (maintainer, 2026-11-03);
-Plans 35–48 continue after it. Review findings that can wait were moved into
-the plans below, marked "(pre-1.0 review)".
+**Merged to `main`:** Plans 1–35 and 33b, 36, 37a–c, 38a, 38b, 39a–d, 40,
+41a–c, 42a, 42b, 43, 45b and 48, plus the 1.0 preview's core release
+pipeline (Plan 46 core, [RELEASING.md](../../../RELEASING.md)). Every
+parallel-paths track that needed no further ruling is done.
+
+**What is left** (each has a merged spec and plan unless noted; the open
+rulings are in the table below):
+
+| Item | Plan | Blocked on |
+|---|---|---|
+| H1 | 44 ACUL and the remaining Universal Login modes | rulings: Classic Login, security boundary, canonical host, ACUL SDK pin |
+| M1 | 38d Management API gaps | rulings: verifiable-credential templates, `/keys/encryption` owner |
+| O1 | 38c network ACLs | rulings: geo/ASN signals, system-tenant exemption |
+| O2 | 45a security hardening | rulings: key hierarchy, sandbox failure policy, DB TLS default, external KMS |
+| O4 | 45c infrastructure hardening | rulings: DNS providers, backoff values, axe-core pin |
+| O5 | 46 release leftovers | rulings: next languages, French reviewer, TV sample CI |
+| X1 | maintainer-only item | maintainer |
+| — | 47 hosted zeroauthy | not designed yet |
+| — | Forms and Flows Phase 2 (vendor integrations, visual builder) | not designed; no vendor chosen (D-0200) |
+
+Open follow-ups from the merged plans are in their implementation records
+and in [plan-1-followups.md](../plan-1-followups.md) (observation points).
 
 ### Designed 2026-11-16 (spec and plan merged; implementation status below)
 
 Every remaining parallel-paths item except X1 (maintainer-only) has a spec and
-an implementation plan. S1 / Plan 39a (Apple) is implemented and merged into `main` (2026-11-17, plan-branch CI green at `74752598`). O3 / Plan 45b is [implemented](../2026-11-16-plan-45b-implementation-record.md) (all 14 tasks). As of 2026-11-27, F1–F5, P2–P5, U1, U2, S2's GitHub connection and S2 Tier 1 are merged too; the rows below say which. Rulings the maintainer still has to give are listed
+an implementation plan. S1 / Plan 39a (Apple) is implemented and merged into `main` (2026-11-17, plan-branch CI green at `74752598`). O3 / Plan 45b is [implemented](../2026-11-16-plan-45b-implementation-record.md) (all 14 tasks). As of 2026-11-29, F1–F5, P2–P6, S2, A1, A2, U1, U2 and O3 are merged too; the rows below say which. Rulings the maintainer still has to give are listed
 per item; items without rulings can start as soon as their track allows.
 
 | Item | Plan | Spec | Rulings needed before (parts of) implementation |
@@ -27,7 +43,7 @@ per item; items without rulings can start as soon as their track allows.
 | P3 | 41a OIDC extras, logout (**merged** 2026-11-21, PRs #74, #76) | [spec](2026-11-16-zeroauthy-oidc-extras-logout-design.md) | none (ruled 2026-11-17: no front-channel logout; spec-compliant defaults; certify logout right after 41a merges) |
 | P4 | 41b DCR and CIMD (**merged** 2026-11-26, PR #102) | [spec](2026-11-16-zeroauthy-dynamic-client-registration-design.md) | none |
 | P5 | 41c CIBA (email channel; **merged** 2026-11-26, PR #103) | [spec](2026-11-16-zeroauthy-ciba-design.md) | none |
-| P6 | 43 Token Vault (implemented on `plan-43-token-vault`, PR pending) | [spec](2026-11-16-zeroauthy-token-vault-design.md) | none (ruled 2026-11-28: first-party only; best-effort revocation; separate vault) |
+| P6 | 43 Token Vault (**merged** 2026-11-29, PR #112) | [spec](2026-11-16-zeroauthy-token-vault-design.md) | none (ruled 2026-11-28: first-party only; best-effort revocation; separate vault) |
 | F2 | 37a SAML (**merged** 2026-11-22, PR #81) | [spec](2026-11-16-zeroauthy-saml-design.md) | none (ruled 2026-11-21: vendor goxmldsig + etree; E2E `@node-saml/node-saml` and `samlify`; SHA-1/RSA-1_5 opt-in only) |
 | F3 | 37b WS-Fed and ADFS (**merged** 2026-11-23, PR #85) | [spec](2026-11-16-zeroauthy-ws-federation-design.md) | none (inherits F2's) |
 | F4 | 37c SCIM, groups, self-service (**merged** 2026-11-24, PR #87) | [spec](2026-11-16-zeroauthy-scim-self-service-design.md) | none (ruled 2026-11-22: phases A → B → C; Phase C with fixture Directory API coverage, live check later) |
@@ -35,7 +51,7 @@ per item; items without rulings can start as soon as their track allows.
 | S1 | 39a Apple | [spec](2026-11-16-zeroauthy-apple-design.md) | **done** (merged 2026-11-17, [record](../2026-11-16-plan-39a-implementation-record.md)) |
 | S2 | 39b social providers (GitHub split out as 39c, **merged** 2026-11-19, PR #71; Tier 1, `oauth1` and native Google/Facebook **merged** 2026-11-27, PR #105; Tier 2 (Plan 39d) **merged** 2026-11-28, PR #107; S2 complete; GitHub stays on its adapter, ruled 2026-11-28) | [spec](2026-11-16-zeroauthy-social-providers-design.md) | ruled 2026-11-27: Tier 1 order as listed, Tier 2 later, fixtures only; Tier 2 (Plan 39d): retired providers stored and refused, GitHub not ported |
 | A1 | 40 Actions III (**merged** 2026-11-28, PR #109) | [spec](2026-11-16-zeroauthy-actions-iii-design.md) | none |
-| A2 | 38b Forms and Flows (in review, PR #111) | [spec](2026-11-16-zeroauthy-forms-flows-design.md) | none (ruled 2026-11-28: JSON editors with preview; Phase 1 only, vendors deferred; LR38b-4, -8, -9 confirmed) |
+| A2 | 38b Forms and Flows, Phase 1 (**merged** 2026-11-29, PR #111) | [spec](2026-11-16-zeroauthy-forms-flows-design.md) | none (ruled 2026-11-28: structured JSON console, no visual builder; vendor integrations deferred, no vendor chosen; LR38b-4, -8, -9 confirmed) |
 | U1 | 42a My Account API (**merged** 2026-11-26, PR #98) | [spec](2026-11-16-zeroauthy-my-account-api-design.md) | none (seed shorthand optional) |
 | U2 | 42b My Organization API (**merged** 2026-11-26: Phase A PR #99, Phase B PR #100) | [spec](2026-11-16-zeroauthy-my-organization-api-design.md) | none (ruled 2026-11-25: build while Early Access; Phase B requested 2026-11-26) |
 | H1 | 44 ACUL | [spec](2026-11-16-zeroauthy-acul-design.md) | Classic Login; security boundary; canonical host; ACUL SDK pin |
@@ -76,6 +92,18 @@ carry provisional numbers (0037 onward) and are renumbered at merge.
 | 34 | Passwordless and phone: email/SMS connections, magic links, OTP grant, Twilio/SNS/custom providers, SMS and voice MFA, phone identifiers and reset |
 | 35 | Client credentials: `private_key_jwt`, JAR, token exchange profiles (merged 2026-11-15, PR #17) |
 | 39a | Sign in with Apple: web and native login, ES256 client secrets, console, seed and Deploy CLI (merged 2026-11-17) |
+| 36 | Enterprise OIDC: `oidc`, `okta`, Entra extras, connection keys (PR #70) |
+| 37a–c | SAML (PR #81), WS-Federation and ADFS (PR #85), SCIM, groups, self-service SSO and Google Workspace provisioning (PR #87) |
+| 38a | AD/LDAP through the Auth0 AD/LDAP Connector protocol (PR #88) |
+| 38b | Forms and Flows, Phase 1: forms, flows, executions, Flows Vault, hosted forms, `api.prompt.render`, core flow actions (PR #111) |
+| 39b–d | Social providers: GitHub (PR #71), Tier 1 with `oauth1` and native Google/Facebook (PR #105), Tier 2 (PR #107) |
+| 40 | Actions III: session and refresh-token effects, account linking, external authentication methods, `/userinfo` claims (PR #109) |
+| 41a–c | OIDC extras and logout (PRs #74, #76), Dynamic Client Registration and CIMD (PR #102), CIBA with the email channel (PR #103) |
+| 42a–b | My Account API (PR #98) and My Organization API (PRs #99, #100) |
+| 43 | Token Vault and connected accounts (PR #112) |
+| 45b | Flow and API fixes (PR #64) |
+| 46 core | Release pipeline: tagged releases, GHCR images (1.0 early preview) |
+| 48 | Refresh tokens II (PR #73) |
 
 ### Management API coverage by resource
 
@@ -83,14 +111,13 @@ Auth0's Management API reference has about 40 resource groups. Status of each:
 
 | Status | Count | Resources |
 |---|---|---|
-| **Done / implemented locally** | 29 | signing keys (custom public-key publication deferred); clients, resource-servers, client-grants, connections (database strategy); users, users-by-email, tickets, grants, sessions and refresh tokens (Plan 17); jobs (Plan 18); tenant settings, attack protection, user blocks (Plan 19); email provider and templates (Plan 21); branding, themes, prompts/custom text (Plan 22); custom domains (Plan 23); social strategies I (Plan 24), Microsoft/Google email-account connections (Plan 25), roles and permissions (Plan 26), Actions I and II (Plans 27–28), Organizations I (Plan 29); logs, log streams and stats (Plan 31) |
-| **Planned, short design** | 4 | organizations II, event streams, client credentials / token exchange, enterprise OIDC |
-| **Planned, full design** | 5 | guardian (MFA), passwordless and phone branding, SAML/WS-Fed/SCIM/self-service, AD/LDAP, forms and flows |
+| **Done / implemented locally** | 38 | signing keys (custom public-key publication deferred); clients, resource-servers, client-grants, connections (database strategy); users, users-by-email, tickets, grants, sessions and refresh tokens (Plan 17); jobs (Plan 18); tenant settings, attack protection, user blocks (Plan 19); email provider and templates (Plan 21); branding, themes, prompts/custom text (Plan 22); custom domains (Plan 23); social strategies I (Plan 24), Microsoft/Google email-account connections (Plan 25), roles and permissions (Plan 26), Actions I and II (Plans 27–28), Organizations I (Plan 29); logs, log streams and stats (Plan 31); and, merged by 2026-11-29, organizations II, event streams, client credentials / token exchange, enterprise OIDC, guardian (MFA, passkeys), passwordless and phone branding, SAML/WS-Fed/SCIM/self-service, AD/LDAP, forms and flows (Phase 1) |
+| **Remaining** | — | network ACLs (Plan 38c) and the smaller Management gaps (Plan 38d) inside the groups above |
 | **Not planned** | 4 | rules, rules-configs, hooks (end-of-life on Auth0), customer-managed encryption keys |
 
 The future Additional social providers plan is deferred without an assigned number and is not an extra counted resource group here.
 
-Read as the roadmap's resource groupings, about 70% is implemented. Read as work, the remaining plans are larger than the finished Management API ones, because most carry a runtime feature (MFA, Actions, organizations, social login) rather than only endpoints. The Authentication API side (sub-project 1) is complete apart from what those features add.
+Read as the roadmap's resource groupings, the nine groups that were still planned on 2026-11-03 (about 70% done then) are implemented as of 2026-11-29; network ACLs and the Plan 38d gaps remain. Read as work, the remaining plans are larger than the finished Management API ones, because most carry a runtime feature (MFA, Actions, organizations, social login) rather than only endpoints. The Authentication API side (sub-project 1) is complete apart from what those features add.
 
 ## 1. Goal and ground rules
 
@@ -462,7 +489,7 @@ Auth0's end-user-facing APIs outside `/api/v2`: the My Account API (users manage
 
 `federated-connections-tokensets` and the token-exchange path that lets an application obtain a user's upstream provider tokens (Auth0's Token Vault, used by its AI-agent features), which Plan 24 explicitly left out. Needs Plan 24's sealed upstream-token storage and Plan 35's token exchange. **Full**, because refresh, revocation and consent policy are product decisions.
 
-**Designed 2026-11-16 (paths item P6):** [spec](2026-11-16-zeroauthy-token-vault-design.md), [plan](../plans/2026-11-16-zeroauthy-plan-43-token-vault.md) (6 tasks, D-0110): the My Account Connected Accounts flow, the vault with provider refresh, and Auth0's federated-connection access-token exchange (refresh-token and access-token subjects). Proposed policy for the maintainer: first-party clients only, best-effort upstream revocation, vault separate from login identities. The privileged worker exchange is Early Access and is tracked only. **Implemented 2026-11-28** on `plan-43-token-vault` ([record](../2026-11-16-plan-43-implementation-record.md), [guide](../../token-vault.md)); policy ruled as proposed.
+**Designed 2026-11-16 (paths item P6):** [spec](2026-11-16-zeroauthy-token-vault-design.md), [plan](../plans/2026-11-16-zeroauthy-plan-43-token-vault.md) (6 tasks, D-0110): the My Account Connected Accounts flow, the vault with provider refresh, and Auth0's federated-connection access-token exchange (refresh-token and access-token subjects). Proposed policy for the maintainer: first-party clients only, best-effort upstream revocation, vault separate from login identities. The privileged worker exchange is Early Access and is tracked only. **Merged 2026-11-29** (PR #112, [record](../2026-11-16-plan-43-implementation-record.md), [guide](../../token-vault.md)); policy ruled as proposed.
 
 ### Plan 44 — ACUL and the remaining Universal Login modes
 
