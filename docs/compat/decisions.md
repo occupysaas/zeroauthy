@@ -1122,7 +1122,7 @@ a single classic scope on the reads, such a client gets 403 here.
 
 ## D-0110 — Plan 43 Token Vault and connected accounts (2026-11-28)
 
-**Status:** contracts frozen on `plan-43-token-vault`; implementation in progress.
+**Status:** implemented on `plan-43-token-vault` (2026-11-28); [record](../superpowers/2026-11-16-plan-43-implementation-record.md), [guide](../token-vault.md).
 
 **Authority:** [Plan 43 design](../superpowers/specs/2026-11-16-zeroauthy-token-vault-design.md),
 Auth0's [My Account OpenAPI](https://auth0.com/docs/oas/myaccount/myaccount-api-oas.json)

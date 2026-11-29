@@ -229,7 +229,7 @@ secret reinjection and post-import logins; see
 Microsoft accounts (see [email-account-connections.md](email-account-connections.md)),
 One Tap, automatic linking,
 provider-initiated login, federated logout or revocation, organizations, MFA,
-Actions, Token Vault, development keys, arbitrary upstream parameter
+Actions, development keys, arbitrary upstream parameter
 forwarding, front-channel OIDC and the remaining enterprise OIDC features (Plan
 36).
 
@@ -440,7 +440,9 @@ when a login returns none. Users sign in again to get a new token.
 ### Not supported
 
 GitHub Enterprise Server and GHE.com, the device flow, token refresh and
-revocation, `connected_accounts`, and an application-supplied `redirect_uri`.
+revocation of login tokens, and an application-supplied `redirect_uri`.
+[Token Vault](token-vault.md) (`connected_accounts`) is supported; GitHub has
+no revocation endpoint, so disconnecting removes the stored token only.
 
 `make e2e-github` runs the local acceptance lane against a fixture provider:
 Chromium logins through a real code exchange, the email-required refusals,

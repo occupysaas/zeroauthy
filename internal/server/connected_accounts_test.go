@@ -8,6 +8,7 @@ import (
 	"crypto/x509"
 	"encoding/base64"
 	"encoding/json"
+	"log/slog"
 	"net/http"
 	"net/http/httptest"
 	"net/netip"
@@ -21,6 +22,7 @@ import (
 
 	"github.com/zeroauthy/zeroauthy/internal/connrules"
 	"github.com/zeroauthy/zeroauthy/internal/federation"
+	"github.com/zeroauthy/zeroauthy/internal/logs"
 	"github.com/zeroauthy/zeroauthy/internal/mgmt"
 	"github.com/zeroauthy/zeroauthy/internal/store"
 	"github.com/zeroauthy/zeroauthy/internal/tenant"
@@ -88,7 +90,7 @@ func newVaultEnv(t *testing.T) (*myAccountEnv, *vaultIDP) {
 }
 
 // newVaultEnvFed is newVaultEnv that also returns the server's federation.
-func newVaultEnvFed(t *testing.T) (*myAccountEnv, *vaultIDP, *federation.FlowService) {
+func newVaultEnvFed(t *testing.T, adjust ...func(*Deps)) (*myAccountEnv, *vaultIDP, *federation.FlowService) {
 	t.Helper()
 	idp := &vaultIDP{codes: map[string][3]string{}}
 	idp.key, _ = rsa.GenerateKey(rand.Reader, 2048)
@@ -103,6 +105,9 @@ func newVaultEnvFed(t *testing.T) (*myAccountEnv, *vaultIDP, *federation.FlowSer
 	e := newMyAccountEnvWith(t, func(d *Deps) {
 		fs = &federation.FlowService{Service: federation.Service{Wrapper: d.Wrapper}, Store: d.Store, Providers: federation.NewProviders(policy, time.Now)}
 		d.Federation = fs
+		for _, f := range adjust {
+			f(d)
+		}
 	})
 	ctx := context.Background()
 	ropg, _ := e.st.Clients().Get(ctx, e.tn.ID, "ropg")
@@ -391,5 +396,72 @@ func TestConnectedAccountsLifecycle(t *testing.T) {
 				t.Fatalf("revoked %v", idp.revoked)
 			}
 		})
+	}
+}
+
+// TestFederatedExchangeLogs (spec §4, T10): exchanges are logged as seta and
+// feta with the connection and client, and no token reaches the log.
+func TestFederatedExchangeLogs(t *testing.T) {
+	var recorder *logs.AsyncRecorder
+	e, idp, _ := newVaultEnvFed(t, func(d *Deps) {
+		recorder = logs.NewRecorder(d.Store, logs.Config{}, slog.New(slog.DiscardHandler))
+		d.Recorder = recorder
+	})
+	ctx := context.Background()
+	connectVia(t, e, idp, e.token(t, e.canonical, "create:me:connected_accounts"), "up-9")
+	ropg, _ := e.st.Clients().Get(ctx, e.tn.ID, "ropg")
+	ropg.GrantTypes = append(ropg.GrantTypes, "urn:auth0:params:oauth:grant-type:token-exchange:federated-connection-access-token")
+	if err := e.st.Clients().Update(ctx, ropg); err != nil {
+		t.Fatal(err)
+	}
+	api := &store.ResourceServer{TenantID: e.tn.ID, ID: "rs_vault", Identifier: "https://api.flow.test/", Name: "Agent API", SigningAlg: "RS256", AllowOfflineAccess: true, TokenLifetime: 3600, CreatedAt: time.Now()}
+	if err := e.st.ResourceServers().Create(ctx, api); err != nil {
+		t.Fatal(err)
+	}
+	if err := e.st.ClientGrants().Create(ctx, &store.ClientGrant{TenantID: e.tn.ID, ID: "cgr_api", ClientID: "ropg", Audience: api.Identifier, SubjectType: store.SubjectTypeUser, CreatedAt: time.Now()}); err != nil {
+		t.Fatal(err)
+	}
+	rec := e.tokenFor(e.canonical, api.Identifier, "openid", "offline_access")
+	rt, _ := decodeJSON(rec)["refresh_token"].(string)
+	if rt == "" {
+		t.Fatalf("issue: %d %s", rec.Code, rec.Body)
+	}
+	exchange := func(connection string) int {
+		return e.tokenRequest(url.Values{"grant_type": {"urn:auth0:params:oauth:grant-type:token-exchange:federated-connection-access-token"}, "client_id": {"ropg"}, "client_secret": {"ropg-s3cret"},
+			"subject_token": {rt}, "subject_token_type": {"urn:ietf:params:oauth:token-type:refresh_token"},
+			"requested_token_type": {"http://auth0.com/oauth/token-type/federated-connection-access-token"}, "connection": {connection}}).Code
+	}
+	if a, b := exchange("corp"), exchange("nope"); a != 200 || b != 401 {
+		t.Fatalf("exchanges %d %d", a, b)
+	}
+	if err := recorder.Flush(ctx); err != nil {
+		t.Fatal(err)
+	}
+	events, _, err := e.st.Logs().SearchLogs(ctx, e.tn.ID, nil, store.LogPage{PerPage: 100, Ascending: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	got := map[string]store.LogEvent{}
+	for _, ev := range events {
+		got[ev.Type] = ev
+		if body := string(ev.Body); strings.Contains(body, rt) || strings.Contains(body, "vault-at") || strings.Contains(body, "vault-rt") {
+			t.Fatalf("%s carries a token: %s", ev.Type, body)
+		}
+	}
+	for _, code := range []string{"seta", "feta"} {
+		ev, ok := got[code]
+		if !ok {
+			t.Fatalf("no %s event among %d", code, len(events))
+		}
+		var doc map[string]any
+		_ = json.Unmarshal(ev.Body, &doc)
+		if doc["client_id"] != "ropg" {
+			t.Fatalf("%s body %s", code, ev.Body)
+		}
+	}
+	var doc map[string]any
+	_ = json.Unmarshal(got["seta"].Body, &doc)
+	if doc["connection"] != "corp" || doc["user_id"] == nil {
+		t.Fatalf("seta body %s", got["seta"].Body)
 	}
 }

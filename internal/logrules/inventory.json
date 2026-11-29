@@ -976,13 +976,19 @@
       "type": "feta",
       "description": "Token Vault could not exchange the supplied credential.",
       "category": "auth.token_exchange.success",
-      "emitted": false,
+      "emitted": true,
       "plan": 43,
       "stats_kind": "",
       "source": "https://auth0.com/docs/tenant-logs/auth-token-exchange-success/feta",
       "origin": "public-catalog",
-      "note": "No corresponding runtime subsystem; deferred owner must recheck public semantics before enabling.",
-      "triggers": []
+      "note": "Plan 43 implementation (D-0110).",
+      "triggers": [
+        {
+          "file": "internal/oauth/grant_federated_access.go",
+          "function": "federatedConnectionAccess",
+          "when": "Refused federated connection access token exchange (any error after client authentication)."
+        }
+      ]
     },
     {
       "type": "fi",
@@ -2719,13 +2725,19 @@
       "type": "seta",
       "description": "Token Vault exchanged the supplied credential.",
       "category": "auth.token_exchange.success",
-      "emitted": false,
+      "emitted": true,
       "plan": 43,
       "stats_kind": "",
       "source": "https://auth0.com/docs/tenant-logs/auth-token-exchange-success/seta",
       "origin": "public-catalog",
-      "note": "No corresponding runtime subsystem; deferred owner must recheck public semantics before enabling.",
-      "triggers": []
+      "note": "Plan 43 implementation (D-0110).",
+      "triggers": [
+        {
+          "file": "internal/oauth/grant_federated_access.go",
+          "function": "federatedConnectionAccess",
+          "when": "Successful federated connection access token exchange."
+        }
+      ]
     },
     {
       "type": "si",

@@ -32,9 +32,22 @@ func unauthorizedVault(desc string) *Error {
 // token for the provider access token of a connected account. The grant is
 // in the client's grant_types (checked by token()); the client must be
 // first-party (LR43-2).
-func (h *Handlers) federatedConnectionAccess(ctx context.Context, res tenant.Resolved, c *store.Client, form url.Values) (*authapi.TokenResponse, *Error) {
+func (h *Handlers) federatedConnectionAccess(ctx context.Context, res tenant.Resolved, c *store.Client, form url.Values) (response *authapi.TokenResponse, failure *Error) {
 	subject := form.Get("subject_token")
 	ctx = logscrub.WithCredentials(logscrub.WithValues(ctx, subject), subject)
+	var userID string
+	// seta/feta carry the client, connection and user only (spec §4, T10).
+	defer func() {
+		code := "seta"
+		if failure != nil {
+			code = "feta"
+		}
+		var conn *store.Connection
+		if name := form.Get("connection"); name != "" && len(name) <= 128 {
+			conn, _ = h.Store.Connections().GetByName(ctx, res.Tenant.ID, name)
+		}
+		h.event(ctx, res, c, code, conn, userID)
+	}()
 	if h.TokenVault == nil {
 		return nil, unsupportedGrantType("the Token Vault is not available")
 	}
@@ -49,7 +62,6 @@ func (h *Handlers) federatedConnectionAccess(ctx context.Context, res tenant.Res
 	case form.Get("requested_token_type") != TokenTypeFederatedToken:
 		return nil, invalidRequest("requested_token_type must be " + TokenTypeFederatedToken)
 	}
-	var userID string
 	switch form.Get("subject_token_type") {
 	case TokenTypeRefresh:
 		rt, err := h.Store.RefreshTokens().GetByTokenHash(ctx, res.Tenant.ID, secrets.HashToken(subject))
