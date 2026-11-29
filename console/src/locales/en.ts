@@ -1159,6 +1159,13 @@ const en = {
     revokeToken: 'Revoke refresh token {id}',
     revokeAll: 'Revoke all',
     revokeAllSessions: 'Revoke all sessions',
+    revokeAllAccess: 'Revoke all access',
+    revokeAllAccessBody: 'Ends every sign-in session of this user and revokes all of their refresh tokens.',
+    effective: {
+      title: 'Effective roles and permissions', hint: 'Everything the user holds: direct assignments, roles through groups, and the permissions a token for an API carries.',
+      roles: 'Roles', role: 'Role', sources: 'Granted by', api: 'API', permission: 'Permission', noRoles: 'No roles.', noPermissions: 'No permissions for this API.',
+      source: { direct: 'Direct', groups: 'Groups', roles: 'Roles' },
+    },
     revokeAllSessionsBody: 'Ends every sign-in session of this user. Refresh tokens are not revoked.',
     revokeAllTokens: 'Revoke all refresh tokens',
     revokeAllTokensBody: 'Revokes every refresh token of this user. Applications holding one can no longer renew access.',
