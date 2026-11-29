@@ -159,7 +159,17 @@ func (h *Handlers) GetCustomDomains(w http.ResponseWriter, r *http.Request) {
 	if !h.domainsOn(w) {
 		return
 	}
-	q, err := customdomain.ValidateListQuery(r.URL.Query())
+	values := r.URL.Query()
+	checkpoint := values.Has("from") || values.Has("take")
+	if checkpoint {
+		if _, _, err := ascendingCheckpoint(r, []string{}, func(s string) string { return s }); err != nil {
+			Fail(w, err)
+			return
+		}
+	}
+	values.Del("from")
+	values.Del("take")
+	q, err := customdomain.ValidateListQuery(values)
 	if err != nil {
 		Fail(w, badQuery("Query validation error: %s", strings.TrimPrefix(strings.TrimSuffix(err.Error(), ": "+store.ErrInvalid.Error()), "customdomain: ")))
 		return
@@ -175,12 +185,29 @@ func (h *Handlers) GetCustomDomains(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	slices.SortFunc(rows, func(a, b *store.CustomDomain) int { return strings.Compare(a.Domain, b.Domain) })
+	next := ""
+	if checkpoint {
+		rows = slices.DeleteFunc(rows, func(d *store.CustomDomain) bool { return !q.Query.Matches(d) })
+		rows, next, err = ascendingCheckpoint(r, rows, func(d *store.CustomDomain) string { return d.Domain })
+		if err != nil {
+			Fail(w, err)
+			return
+		}
+	}
 	out := []any{}
 	for _, d := range rows {
 		if !q.Query.Matches(d) {
 			continue
 		}
 		out = append(out, project(h.customDomainJSON(r, d, def), q.Fields, q.IncludeFields))
+	}
+	if checkpoint {
+		result := map[string]any{"custom_domains": out}
+		if next != "" {
+			result["next"] = next
+		}
+		writeJSON(w, 200, result)
+		return
 	}
 	writeJSON(w, http.StatusOK, out)
 }

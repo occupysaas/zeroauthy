@@ -17,6 +17,7 @@ import (
 	"strings"
 	"sync"
 	"time"
+	"unicode/utf8"
 
 	"github.com/zeroauthy/zeroauthy/internal/actions"
 	"github.com/zeroauthy/zeroauthy/internal/cimd"
@@ -185,6 +186,25 @@ func (h *Handlers) GetClients(w http.ResponseWriter, r *http.Request, _ mgmtapi.
 		return
 	}
 	q := r.URL.Query()
+	for _, name := range []string{"q", "is_global", "external_client_id", "from", "take", "app_type", "is_first_party"} {
+		if len(q[name]) > 1 {
+			Fail(w, badQuery("Repeated parameter %s", name))
+			return
+		}
+	}
+	if q.Get("q") != "" {
+		if !q.Has("from") && !q.Has("take") {
+			Fail(w, badQuery("Client queries require checkpoint pagination"))
+			return
+		}
+		for _, name := range []string{"app_type", "is_first_party", "is_global", "external_client_id"} {
+			if q.Has(name) {
+				Fail(w, badQuery("Client queries cannot be combined with other filters"))
+				return
+			}
+		}
+	}
+
 	var types []string
 	for _, t := range strings.Split(q.Get("app_type"), ",") {
 		if t = strings.TrimSpace(t); t == "" {
@@ -206,18 +226,66 @@ func (h *Handlers) GetClients(w http.ResponseWriter, r *http.Request, _ mgmtapi.
 		firstParty = &v
 	}
 	tn := resolved(r)
-	// The store filters, orders and pages; Page already bounds both numbers.
+	global, err := boolParam(r, "is_global", false)
+	if err != nil {
+		Fail(w, err)
+		return
+	}
+	external := q.Get("external_client_id")
+	if q.Has("external_client_id") && (len(external) < 1 || utf8.RuneCountInString(external) > 200 || !utf8.ValidString(external) || strings.ContainsRune(external, 0)) {
+		Fail(w, badQuery("Invalid external_client_id"))
+		return
+	}
+	if _, err := store.ParseClientQuery(q.Get("q")); err != nil {
+		Fail(w, badQuery("Invalid client query"))
+		return
+	}
+	checkpoint := q.Has("from") || q.Has("take")
+	filter := store.ClientFilter{AppTypes: types, IsFirstParty: firstParty, ExternalClientID: external, Query: q.Get("q")}
+	paging := store.Page{Offset: page * perPage, Limit: perPage}
+	if checkpoint {
+		take, _ := checkpointTake(r)
+		paging = store.Page{Limit: take + 1}
+		if _, _, err := ascendingClientCheckpoint(r, nil); err != nil {
+			Fail(w, err)
+			return
+		}
+		if from := q.Get("from"); from != "" {
+			c := decodeTimeCursor(from)
+			filter.After = &store.ClientCursor{CreatedAt: time.Unix(0, c.T), ClientID: c.ID}
+		}
+	}
+	// The store filters before offset paging.
 	got, total, err := h.Store.Clients().List(r.Context(), tn.ID,
-		store.ClientFilter{AppTypes: types, IsFirstParty: firstParty},
-		store.Page{Offset: page * perPage, Limit: perPage})
+		filter, paging)
 	if err != nil {
 		Fail(w, internalError(h, r, "list clients", err))
 		return
+	}
+	if global {
+		got = nil
+		total = 0
+	}
+	next := ""
+	if checkpoint {
+		got, next, err = ascendingClientCheckpoint(r, got)
+		if err != nil {
+			Fail(w, err)
+			return
+		}
 	}
 	reveal := callerHas(r, "read:client_keys")
 	out := make([]map[string]any, 0, len(got))
 	for _, c := range got {
 		out = append(out, Project(h.clientView(r.Context(), tn, c, reveal), fields, include))
+	}
+	if checkpoint {
+		result := map[string]any{"clients": out}
+		if next != "" {
+			result["next"] = next
+		}
+		writeJSON(w, 200, result)
+		return
 	}
 	WritePage(w, "clients", out, page, perPage, total, totals)
 }

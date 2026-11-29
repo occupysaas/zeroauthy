@@ -228,6 +228,7 @@ func TestManagementContract(t *testing.T) {
 	c.do(h, "POST", base, "not-a-token", map[string]any{"name": "x"})
 	c.do(h, "GET", base, admin, nil)
 	c.do(h, "GET", base+"?include_totals=true&per_page=1", admin, nil)
+	c.do(h, "GET", base+"?take=1", admin, nil)
 	c.do(h, "GET", base+"?per_page=500", admin, nil)
 	c.do(h, "GET", base+"/"+id, reader, nil)
 	c.do(h, "GET", base+"/nope", reader, nil)

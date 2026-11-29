@@ -110,7 +110,7 @@ func (r rbac) ListRoles(_ context.Context, tid string, p store.RBACPage) (store.
 		}
 	}
 	slices.SortFunc(items, func(a, b store.Role) int { return strings.Compare(a.ID, b.ID) })
-	return pageRBAC(items, p)
+	return store.PageRoles(items, p)
 }
 func (r rbac) permission(tid string, k store.PermissionKey) (store.PermissionGrant, error) {
 	for _, api := range r.s.resourceServers {

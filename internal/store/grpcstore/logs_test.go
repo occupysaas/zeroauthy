@@ -299,3 +299,15 @@ func TestLogsUnavailableBackend(t *testing.T) {
 		t.Fatalf("stub advertised support: %v", err)
 	}
 }
+
+func TestLogsSortRequiresVersionTwo(t *testing.T) {
+	p := &logsCapabilityPlugin{Server: NewServer(memory.New())}
+	defer p.Close()
+	p.version.Store(1)
+	c := serveWith(t, p)
+	defer c.Close()
+	_, _, err := c.Logs().SearchLogs(t.Context(), "t", nil, store.LogPage{SortField: "type"})
+	if !errors.Is(err, store.ErrLogsUnavailable) {
+		t.Fatalf("old plugin silently accepts sort: %v", err)
+	}
+}

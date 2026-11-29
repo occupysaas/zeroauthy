@@ -316,6 +316,15 @@ func testClients(t *testing.T, newStore Factory) {
 		check("Last page", store.ClientFilter{}, store.Page{Offset: 5, Limit: 2}, []string{"c6"}, 6)
 		check("Past the end", store.ClientFilter{}, store.Page{Offset: 9, Limit: 2}, nil, 6)
 		check("Filter and page", store.ClientFilter{AppTypes: []string{spa}}, store.Page{Offset: 1, Limit: 1}, []string{"c4"}, 3)
+		check("Checkpoint", store.ClientFilter{After: &store.ClientCursor{CreatedAt: ts(time.Minute), ClientID: "c2"}}, store.Page{Limit: 2}, []string{"c3", "c4"}, 4)
+		check("Query exact", store.ClientFilter{Query: `name:"App c4"`}, store.Page{}, []string{"c4"}, 1)
+		check("Query prefix", store.ClientFilter{Query: `client_id:c* AND is_first_party:false`}, store.Page{Offset: 1, Limit: 1}, []string{"c4"}, 2)
+		check("Query OR", store.ClientFilter{Query: `client_id:c2 OR client_id:c5 AND is_first_party:true`}, store.Page{}, []string{"c2", "c5"}, 2)
+		check("Query case sensitive", store.ClientFilter{Query: `name:app*`}, store.Page{}, nil, 0)
+		check("Query SQL metacharacters", store.ClientFilter{Query: `name:"App c%"`}, store.Page{}, nil, 0)
+		_, _, err := s.Clients().List(ctx, "ten_a", store.ClientFilter{Query: `unknown:x`}, store.Page{})
+		mustErrIs(t, err, store.ErrInvalid)
+
 		check("Offset only", store.ClientFilter{}, store.Page{Offset: 4}, []string{"c5", "c6"}, 6)
 	})
 }

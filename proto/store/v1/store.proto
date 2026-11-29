@@ -1662,7 +1662,7 @@ message LogQueryMsg {
  LogQueryMsg left = 5; LogQueryMsg right = 6;
  bool lower_exclusive = 7; bool upper_exclusive = 8;
 }
-message LogPageMsg { int64 page = 1; int64 per_page = 2; bool ascending = 3; bool include_totals = 4; }
+message LogPageMsg { int64 page = 1; int64 per_page = 2; bool ascending = 3; bool include_totals = 4; string sort_field = 5; }
 message LogStreamFilterMsg { string type = 1; string name = 2; }
 message LogStreamFiltersMsg { repeated LogStreamFilterMsg values = 1; }
 message LogStreamPIIMsg { StringList log_fields = 1; string method = 2; string algorithm = 3; }
