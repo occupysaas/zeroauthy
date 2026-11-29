@@ -76,3 +76,22 @@ func TestClientConnectionsRouteScopes(t *testing.T) {
 		{"GET", "/api/v2/clients/app1/connections", []string{"read:connections"}, []string{"read:clients", "read:client_summary"}},
 	})
 }
+
+func TestRetiredRouteScopes(t *testing.T) {
+	checkGapRoutes(t, []gapRoute{
+		{"POST", "/api/v2/rules", []string{"create:rules"}, nil},
+		{"GET", "/api/v2/rules/rul_1", []string{"read:rules"}, nil},
+		{"PATCH", "/api/v2/rules/rul_1", []string{"update:rules"}, nil},
+		{"DELETE", "/api/v2/rules/rul_1", []string{"delete:rules"}, nil},
+		{"PUT", "/api/v2/rules-configs/KEY", []string{"update:rules_configs"}, nil},
+		{"DELETE", "/api/v2/rules-configs/KEY", []string{"delete:rules_configs"}, nil},
+		{"POST", "/api/v2/hooks", []string{"create:hooks"}, nil},
+		{"GET", "/api/v2/hooks/h1", []string{"read:hooks"}, nil},
+		{"PATCH", "/api/v2/hooks/h1", []string{"update:hooks"}, nil},
+		{"DELETE", "/api/v2/hooks/h1", []string{"delete:hooks"}, nil},
+		{"GET", "/api/v2/hooks/h1/secrets", []string{"read:hooks"}, nil},
+		{"POST", "/api/v2/hooks/h1/secrets", []string{"update:hooks"}, nil},
+		{"PATCH", "/api/v2/hooks/h1/secrets", []string{"update:hooks"}, nil},
+		{"DELETE", "/api/v2/hooks/h1/secrets", []string{"delete:hooks"}, nil},
+	})
+}

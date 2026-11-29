@@ -228,6 +228,14 @@ var ManagementAPIScopes = []store.Scope{
 	{Value: "update:signing_keys", Description: "Revoke signing keys"},
 	{Value: "read:rules", Description: "Read retired Rules compatibility collections"},
 	{Value: "read:hooks", Description: "Read retired Hooks compatibility collections"},
+	{Value: "create:rules", Description: "Refused: Rules are retired"},
+	{Value: "update:rules", Description: "Refused: Rules are retired"},
+	{Value: "delete:rules", Description: "Delete retired Rules (none exist)"},
+	{Value: "update:rules_configs", Description: "Refused: Rules are retired"},
+	{Value: "delete:rules_configs", Description: "Delete retired Rules configuration (none exists)"},
+	{Value: "create:hooks", Description: "Refused: Hooks are retired"},
+	{Value: "update:hooks", Description: "Refused: Hooks are retired"},
+	{Value: "delete:hooks", Description: "Delete retired Hooks (none exist)"},
 }
 
 // ManagementAPI creates or repairs the tenant's Management API resource

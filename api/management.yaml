@@ -7323,6 +7323,25 @@ paths:
         "200": {description: Empty list; rule scripts are not supported., content: {application/json: {schema: {type: array, items: {type: object}}}}}
         "401": {$ref: "#/components/responses/Unauthorized"}
         "403": {$ref: "#/components/responses/Forbidden"}
+    post:
+      operationId: PostRule
+      tags: [retired-resources]
+      summary: PostRule (retired)
+      description: |
+        Rules and Hooks are retired (Auth0 ended them); creating one is refused with 403 naming Actions (Plan 38d, LR38d-7). Requires `create:rules`.
+      x-source:
+        - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+        - https://auth0.com/docs/customize/rules
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object}
+      responses:
+        "201": {description: Never answered., content: {application/json: {schema: {type: object}}}}
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
   /api/v2/rules-configs:
     get:
       operationId: GetRulesConfigs
@@ -7358,6 +7377,25 @@ paths:
         "401": {$ref: "#/components/responses/Unauthorized"}
         "403": {$ref: "#/components/responses/Forbidden"}
 
+    post:
+      operationId: PostHook
+      tags: [retired-resources]
+      summary: PostHook (retired)
+      description: |
+        Rules and Hooks are retired (Auth0 ended them); creating one is refused with 403 naming Actions (Plan 38d, LR38d-7). Requires `create:hooks`.
+      x-source:
+        - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+        - https://auth0.com/docs/customize/hooks
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object}
+      responses:
+        "201": {description: Never answered., content: {application/json: {schema: {type: object}}}}
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
   /api/v2/emails/provider:
     get:
       operationId: GetEmailProvider

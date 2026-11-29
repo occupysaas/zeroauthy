@@ -19490,6 +19490,9 @@ type GetHooksParams struct {
 // GetHooksParamsTriggerId defines parameters for GetHooks.
 type GetHooksParamsTriggerId string
 
+// PostHookJSONBody defines parameters for PostHook.
+type PostHookJSONBody = map[string]interface{}
+
 // GetHookParams defines parameters for GetHook.
 type GetHookParams struct {
 	// Fields Comma-separated fields to include or, with `include_fields=false`, to leave out. `tenant` is always returned.
@@ -19946,6 +19949,9 @@ type GetRulesParams struct {
 	// IncludeFields Whether `fields` lists the fields to include (true) or to leave out (false).
 	IncludeFields *IncludeFields `form:"include_fields,omitempty" json:"include_fields,omitempty"`
 }
+
+// PostRuleJSONBody defines parameters for PostRule.
+type PostRuleJSONBody = map[string]interface{}
 
 // PutRulesConfigJSONBody defines parameters for PutRulesConfig.
 type PutRulesConfigJSONBody = map[string]interface{}
@@ -20603,6 +20609,9 @@ type SetGuardianPoliciesJSONRequestBody = MFASetGuardianPoliciesRequest
 // SetGuardianSettingsJSONRequestBody defines body for SetGuardianSettings for application/json ContentType.
 type SetGuardianSettingsJSONRequestBody = MFASetGuardianSettingsRequest
 
+// PostHookJSONRequestBody defines body for PostHook for application/json ContentType.
+type PostHookJSONRequestBody = PostHookJSONBody
+
 // PatchHookJSONRequestBody defines body for PatchHook for application/json ContentType.
 type PatchHookJSONRequestBody = PatchHookJSONBody
 
@@ -20746,6 +20755,9 @@ type PostRolePermissionsJSONRequestBody = RBACPermissionBatch
 
 // PostRoleUsersJSONRequestBody defines body for PostRoleUsers for application/json ContentType.
 type PostRoleUsersJSONRequestBody = RoleUserBatch
+
+// PostRuleJSONRequestBody defines body for PostRule for application/json ContentType.
+type PostRuleJSONRequestBody = PostRuleJSONBody
 
 // PutRulesConfigJSONRequestBody defines body for PutRulesConfig for application/json ContentType.
 type PutRulesConfigJSONRequestBody = PutRulesConfigJSONBody
@@ -33434,6 +33446,9 @@ type ServerInterface interface {
 	// GetHooks Return an empty compatibility list for retired Hooks.
 	// (GET /api/v2/hooks)
 	GetHooks(w http.ResponseWriter, r *http.Request, params GetHooksParams)
+	// PostHook PostHook (retired)
+	// (POST /api/v2/hooks)
+	PostHook(w http.ResponseWriter, r *http.Request)
 	// DeleteHook DeleteHook (retired)
 	// (DELETE /api/v2/hooks/{id})
 	DeleteHook(w http.ResponseWriter, r *http.Request, id string)
@@ -33776,6 +33791,9 @@ type ServerInterface interface {
 	// GetRules Return an empty compatibility list for retired Rules.
 	// (GET /api/v2/rules)
 	GetRules(w http.ResponseWriter, r *http.Request, params GetRulesParams)
+	// PostRule PostRule (retired)
+	// (POST /api/v2/rules)
+	PostRule(w http.ResponseWriter, r *http.Request)
 	// GetRulesConfigs Return no retired Rules configuration keys.
 	// (GET /api/v2/rules-configs)
 	GetRulesConfigs(w http.ResponseWriter, r *http.Request)
@@ -35492,6 +35510,12 @@ func (_ Unimplemented) GetHooks(w http.ResponseWriter, r *http.Request, params G
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
+// PostHook PostHook (retired)
+// (POST /api/v2/hooks)
+func (_ Unimplemented) PostHook(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
 // DeleteHook DeleteHook (retired)
 // (DELETE /api/v2/hooks/{id})
 func (_ Unimplemented) DeleteHook(w http.ResponseWriter, r *http.Request, id string) {
@@ -36173,6 +36197,12 @@ func (_ Unimplemented) PostRoleUsers(w http.ResponseWriter, r *http.Request, id 
 // GetRules Return an empty compatibility list for retired Rules.
 // (GET /api/v2/rules)
 func (_ Unimplemented) GetRules(w http.ResponseWriter, r *http.Request, params GetRulesParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// PostRule PostRule (retired)
+// (POST /api/v2/rules)
+func (_ Unimplemented) PostRule(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
@@ -44219,6 +44249,20 @@ func (siw *ServerInterfaceWrapper) GetHooks(w http.ResponseWriter, r *http.Reque
 	handler.ServeHTTP(w, r)
 }
 
+// PostHook operation middleware
+func (siw *ServerInterfaceWrapper) PostHook(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.PostHook(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // DeleteHook operation middleware
 func (siw *ServerInterfaceWrapper) DeleteHook(w http.ResponseWriter, r *http.Request) {
 
@@ -48654,6 +48698,20 @@ func (siw *ServerInterfaceWrapper) GetRules(w http.ResponseWriter, r *http.Reque
 	handler.ServeHTTP(w, r)
 }
 
+// PostRule operation middleware
+func (siw *ServerInterfaceWrapper) PostRule(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.PostRule(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // GetRulesConfigs operation middleware
 func (siw *ServerInterfaceWrapper) GetRulesConfigs(w http.ResponseWriter, r *http.Request) {
 
@@ -52252,10 +52310,16 @@ func HandlerWithOptions(si ServerInterface, options ChiServerOptions) http.Handl
 		r.Get(options.BaseURL+"/api/v2/rules", wrapper.GetRules)
 	})
 	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/api/v2/rules", wrapper.PostRule)
+	})
+	r.Group(func(r chi.Router) {
 		r.Get(options.BaseURL+"/api/v2/rules-configs", wrapper.GetRulesConfigs)
 	})
 	r.Group(func(r chi.Router) {
 		r.Get(options.BaseURL+"/api/v2/hooks", wrapper.GetHooks)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/api/v2/hooks", wrapper.PostHook)
 	})
 	r.Group(func(r chi.Router) {
 		r.Delete(options.BaseURL+"/api/v2/emails/provider", wrapper.DeleteEmailProvider)
