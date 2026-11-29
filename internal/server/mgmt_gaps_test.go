@@ -70,3 +70,9 @@ func TestRevokeAccessRouteScopes(t *testing.T) {
 		{"POST", "/api/v2/users/auth0%7C000000000000000000000000/revoke-access", []string{"delete:sessions", "delete:refresh_tokens"}, nil},
 	})
 }
+
+func TestClientConnectionsRouteScopes(t *testing.T) {
+	checkGapRoutes(t, []gapRoute{
+		{"GET", "/api/v2/clients/app1/connections", []string{"read:connections"}, []string{"read:clients", "read:client_summary"}},
+	})
+}

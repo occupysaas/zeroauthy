@@ -56,6 +56,7 @@ var ManagementAPIScopes = []store.Scope{
 	{Value: "update:flows_vault_connections", Description: "Update Flows Vault connections"},
 	{Value: "delete:flows_vault_connections", Description: "Delete Flows Vault connections"},
 	{Value: "read:flows_executions", Description: "Read flow executions"},
+	{Value: "read:client_summary", Description: "Read application summaries"},
 	{Value: "read:user_effective_roles", Description: "Read users' effective roles"},
 	{Value: "read:user_effective_permissions", Description: "Read users' effective permissions"},
 	{Value: "read:user_permission_source_roles", Description: "Read the roles granting users' permissions"},
