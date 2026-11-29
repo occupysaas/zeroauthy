@@ -130,7 +130,7 @@ func (r clients) Delete(ctx context.Context, tenantID, clientID string) error {
 		if err := expectRow(res); err != nil {
 			return err
 		}
-		for _, table := range []string{"client_grants", "user_grants", "refresh_tokens", "mfa_tokens", "client_credentials", "client_assertion_jtis", "client_aliases", "client_external_ids", "my_org_client_configs", "ciba_requests"} {
+		for _, table := range []string{"device_credentials", "client_grants", "user_grants", "refresh_tokens", "mfa_tokens", "client_credentials", "client_assertion_jtis", "client_aliases", "client_external_ids", "my_org_client_configs", "ciba_requests"} {
 			if _, err := tx.exec(ctx, `DELETE FROM `+table+` WHERE tenant_id = ? AND client_id = ?`, tenantID, clientID); err != nil {
 				return err
 			}

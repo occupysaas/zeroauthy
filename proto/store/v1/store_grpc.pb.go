@@ -98,6 +98,8 @@ const (
 	StoreService_TokenVaultCall_FullMethodName                                = "/zeroauthy.store.v1.StoreService/TokenVaultCall"
 	StoreService_NetworkACLsCapabilities_FullMethodName                       = "/zeroauthy.store.v1.StoreService/NetworkACLsCapabilities"
 	StoreService_NetworkACLsCall_FullMethodName                               = "/zeroauthy.store.v1.StoreService/NetworkACLsCall"
+	StoreService_DeviceCredentialsCapabilities_FullMethodName                 = "/zeroauthy.store.v1.StoreService/DeviceCredentialsCapabilities"
+	StoreService_DeviceCredentialsCall_FullMethodName                         = "/zeroauthy.store.v1.StoreService/DeviceCredentialsCall"
 	StoreService_CIMDCapabilities_FullMethodName                              = "/zeroauthy.store.v1.StoreService/CIMDCapabilities"
 	StoreService_SAMLSessionParticipant_FullMethodName                        = "/zeroauthy.store.v1.StoreService/SAMLSessionParticipant"
 	StoreService_SAMLReplayUse_FullMethodName                                 = "/zeroauthy.store.v1.StoreService/SAMLReplayUse"
@@ -673,6 +675,9 @@ type StoreServiceClient interface {
 	// CIBACall messages (see internal/store/grpcstore/network_acls.go).
 	NetworkACLsCapabilities(ctx context.Context, in *PingRequest, opts ...grpc.CallOption) (*EventsCapabilitiesResult, error)
 	NetworkACLsCall(ctx context.Context, in *CIBACallRequest, opts ...grpc.CallOption) (*CIBACallResult, error)
+	// device_credentials.v1: public key storage only.
+	DeviceCredentialsCapabilities(ctx context.Context, in *PingRequest, opts ...grpc.CallOption) (*EventsCapabilitiesResult, error)
+	DeviceCredentialsCall(ctx context.Context, in *CIBACallRequest, opts ...grpc.CallOption) (*CIBACallResult, error)
 	// cimd.v1 (Plan 41b) gates client external_metadata (Client ID Metadata
 	// Document URLs unique per tenant) and default client grants (default_for).
 	CIMDCapabilities(ctx context.Context, in *PingRequest, opts ...grpc.CallOption) (*EventsCapabilitiesResult, error)
@@ -1912,6 +1917,26 @@ func (c *storeServiceClient) NetworkACLsCall(ctx context.Context, in *CIBACallRe
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(CIBACallResult)
 	err := c.cc.Invoke(ctx, StoreService_NetworkACLsCall_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *storeServiceClient) DeviceCredentialsCapabilities(ctx context.Context, in *PingRequest, opts ...grpc.CallOption) (*EventsCapabilitiesResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(EventsCapabilitiesResult)
+	err := c.cc.Invoke(ctx, StoreService_DeviceCredentialsCapabilities_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *storeServiceClient) DeviceCredentialsCall(ctx context.Context, in *CIBACallRequest, opts ...grpc.CallOption) (*CIBACallResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CIBACallResult)
+	err := c.cc.Invoke(ctx, StoreService_DeviceCredentialsCall_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -6166,6 +6191,9 @@ type StoreServiceServer interface {
 	// CIBACall messages (see internal/store/grpcstore/network_acls.go).
 	NetworkACLsCapabilities(context.Context, *PingRequest) (*EventsCapabilitiesResult, error)
 	NetworkACLsCall(context.Context, *CIBACallRequest) (*CIBACallResult, error)
+	// device_credentials.v1: public key storage only.
+	DeviceCredentialsCapabilities(context.Context, *PingRequest) (*EventsCapabilitiesResult, error)
+	DeviceCredentialsCall(context.Context, *CIBACallRequest) (*CIBACallResult, error)
 	// cimd.v1 (Plan 41b) gates client external_metadata (Client ID Metadata
 	// Document URLs unique per tenant) and default client grants (default_for).
 	CIMDCapabilities(context.Context, *PingRequest) (*EventsCapabilitiesResult, error)
@@ -6857,6 +6885,12 @@ func (UnimplementedStoreServiceServer) NetworkACLsCapabilities(context.Context, 
 }
 func (UnimplementedStoreServiceServer) NetworkACLsCall(context.Context, *CIBACallRequest) (*CIBACallResult, error) {
 	return nil, status.Error(codes.Unimplemented, "method NetworkACLsCall not implemented")
+}
+func (UnimplementedStoreServiceServer) DeviceCredentialsCapabilities(context.Context, *PingRequest) (*EventsCapabilitiesResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method DeviceCredentialsCapabilities not implemented")
+}
+func (UnimplementedStoreServiceServer) DeviceCredentialsCall(context.Context, *CIBACallRequest) (*CIBACallResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method DeviceCredentialsCall not implemented")
 }
 func (UnimplementedStoreServiceServer) CIMDCapabilities(context.Context, *PingRequest) (*EventsCapabilitiesResult, error) {
 	return nil, status.Error(codes.Unimplemented, "method CIMDCapabilities not implemented")
@@ -9515,6 +9549,42 @@ func _StoreService_NetworkACLsCall_Handler(srv interface{}, ctx context.Context,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(StoreServiceServer).NetworkACLsCall(ctx, req.(*CIBACallRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _StoreService_DeviceCredentialsCapabilities_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PingRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(StoreServiceServer).DeviceCredentialsCapabilities(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: StoreService_DeviceCredentialsCapabilities_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(StoreServiceServer).DeviceCredentialsCapabilities(ctx, req.(*PingRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _StoreService_DeviceCredentialsCall_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CIBACallRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(StoreServiceServer).DeviceCredentialsCall(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: StoreService_DeviceCredentialsCall_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(StoreServiceServer).DeviceCredentialsCall(ctx, req.(*CIBACallRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -17124,6 +17194,14 @@ var StoreService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "NetworkACLsCall",
 			Handler:    _StoreService_NetworkACLsCall_Handler,
+		},
+		{
+			MethodName: "DeviceCredentialsCapabilities",
+			Handler:    _StoreService_DeviceCredentialsCapabilities_Handler,
+		},
+		{
+			MethodName: "DeviceCredentialsCall",
+			Handler:    _StoreService_DeviceCredentialsCall_Handler,
 		},
 		{
 			MethodName: "CIMDCapabilities",

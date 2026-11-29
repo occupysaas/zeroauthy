@@ -85,6 +85,11 @@ func (r clients) Delete(_ context.Context, tenantID, clientID string) error {
 		return store.ErrNotFound
 	}
 	r.s.cleanupOrgII(tenantID, orgIICleanup{client: clientID})
+	for dk, v := range r.s.deviceCredentials {
+		if dk.tenant == tenantID && v.ClientID == clientID {
+			delete(r.s.deviceCredentials, dk)
+		}
+	}
 	delete(r.s.clients, k)
 	delete(r.s.myOrgConfigs, k)
 	for ck, c := range r.s.cibaRequests {

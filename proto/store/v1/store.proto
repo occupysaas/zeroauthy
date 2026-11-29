@@ -165,6 +165,9 @@ service StoreService {
   // CIBACall messages (see internal/store/grpcstore/network_acls.go).
   rpc NetworkACLsCapabilities(PingRequest) returns (EventsCapabilitiesResult);
   rpc NetworkACLsCall(CIBACallRequest) returns (CIBACallResult);
+  // device_credentials.v1: public key storage only.
+  rpc DeviceCredentialsCapabilities(PingRequest) returns (EventsCapabilitiesResult);
+  rpc DeviceCredentialsCall(CIBACallRequest) returns (CIBACallResult);
   // cimd.v1 (Plan 41b) gates client external_metadata (Client ID Metadata
   // Document URLs unique per tenant) and default client grants (default_for).
   rpc CIMDCapabilities(PingRequest) returns (EventsCapabilitiesResult);

@@ -229,6 +229,11 @@ func (s *Store) deleteUsers(tenantID string, gone map[string]bool) {
 		delete(s.users, key{tenantID, id})
 		delete(s.passwordHistories, key{tenantID, id})
 	}
+	for k, v := range s.deviceCredentials {
+		if k.tenant == tenantID && gone[v.UserID] {
+			delete(s.deviceCredentials, k)
+		}
+	}
 	for k, v := range s.sessions {
 		if k.tenant == tenantID && gone[v.UserID] {
 			delete(s.sessions, k)
