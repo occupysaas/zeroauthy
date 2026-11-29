@@ -59,6 +59,8 @@ export type UserUpdate = components['schemas']['UserProfileSettings']
 export type UserIdentity = components['schemas']['UserIdentity']
 export type UserSession = components['schemas']['UserSession']
 export type UserSessionPage = components['schemas']['UserSessionPage']
+export type UserConnectedAccountPage = components['schemas']['UserConnectedAccountPage']
+export type UserConnectedAccount = components['schemas']['UserConnectedAccount']
 // openapi-typescript renders the required-only allOf branch as Record<string, never>.
 // Keep the wire schema's required properties while deriving their types from the generated base.
 type RefreshTokenView = components['schemas']['RefreshToken']
@@ -796,6 +798,10 @@ export class Api {
 
   listUserSessions(t: SystemTenant, id: string, q: { take: number; from?: string }): Promise<UserSessionPage> {
     return this.tenantRequest(t, 'GET', userPath(id) + '/sessions', { query: q })
+  }
+
+  listUserConnectedAccounts(t: SystemTenant, id: string, q: { take: number; from?: string }): Promise<UserConnectedAccountPage> {
+    return this.tenantRequest(t, 'GET', userPath(id) + '/connected-accounts', { query: q })
   }
 
   deleteUserSessions(t: SystemTenant, id: string): Promise<void> {

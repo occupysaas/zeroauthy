@@ -363,6 +363,8 @@ func normalize(s *Spec, api bool) []error {
 		}
 	}
 
+	// Plan 43 (LR43-5): every strategy validates connected_accounts.
+	errs = append(errs, rules.ConnectedAccountsErrors(s.Strategy, s.ConnectedAccounts)...)
 	o := &s.Options
 	if s.Passwordless() {
 		errs = append(errs, normalizePasswordless(s)...)
@@ -439,7 +441,6 @@ func normalizeFederated(s *Spec) []error {
 	}
 	errs = append(errs, normalizeExtra(o)...)
 	errs = append(errs, normalizePhoneAttributes(o)...)
-	errs = append(errs, rules.ConnectedAccountsErrors(s.Strategy, s.ConnectedAccounts)...)
 	settings, ruleErrs := rules.Parse(s.FederationInput())
 	if len(ruleErrs) == 0 && settings.SAML != nil {
 		// Thumbprints are computed from the certificates (read-only on the API).
