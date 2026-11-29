@@ -304,6 +304,10 @@ location.replace('https://sdk.e2e.test/authorize?'+p);
 		}()
 	}
 	control := http.NewServeMux()
+	control.HandleFunc("GET /oidc/vault-audit", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Cache-Control", "no-store")
+		_ = json.NewEncoder(w).Encode(idp.VaultAudit())
+	})
 	if os.Getenv("E2E_M36") == "1" {
 		control.HandleFunc("POST /enterprise/register", func(w http.ResponseWriter, r *http.Request) {
 			var registration provider.EnterpriseRegistration

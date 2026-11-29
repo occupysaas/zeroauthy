@@ -168,6 +168,8 @@ func testTokenVault(t *testing.T, factory Factory) {
 	mustEqual(t, gs, sess)
 	started := sess.Clone()
 	started.Status, started.StateHash, started.CookieHash, started.SealedProof = store.ConnectStarted, "st1", "ck1", []byte("proof")
+	// Resolving the connection at start may pin its issuer, bumping the revision.
+	started.Revision = sess.Revision + 1
 	var advanced int
 	errs = parallel(4, func(int) error {
 		err := repo.AdvanceConnectSession(ctx, store.ConnectPending, started)

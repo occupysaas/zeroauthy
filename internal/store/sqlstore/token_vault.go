@@ -251,9 +251,9 @@ func (s *Store) AdvanceConnectSession(ctx context.Context, from store.ConnectSes
 		return err
 	}
 	return s.atomicRetry(ctx, nil, func(tx *Store) error {
-		res, err := tx.exec(ctx, `UPDATE connect_sessions SET state_hash = ?, cookie_hash = ?, code_hash = ?, scopes = ?, authorization_params = ?, sealed_proof = ?, sealed_result = ?, status = ?, expires_at = ? WHERE tenant_id = ? AND session_hash = ? AND status = ?`,
+		res, err := tx.exec(ctx, `UPDATE connect_sessions SET state_hash = ?, cookie_hash = ?, code_hash = ?, scopes = ?, authorization_params = ?, sealed_proof = ?, sealed_result = ?, status = ?, revision = ?, expires_at = ? WHERE tenant_id = ? AND session_hash = ? AND status = ?`,
 			nullString(c.StateHash), c.CookieHash, nullString(c.CodeHash), scopes, nullBytes(c.AuthorizationParams), nullBytes(c.SealedProof), nullBytes(c.SealedResult),
-			string(c.Status), micros(c.ExpiresAt), c.TenantID, c.SessionHash, string(from))
+			string(c.Status), c.Revision, micros(c.ExpiresAt), c.TenantID, c.SessionHash, string(from))
 		if err != nil {
 			return tx.conflict(err)
 		}

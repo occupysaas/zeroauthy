@@ -63,6 +63,10 @@ type Provider struct {
 	socialTokens    map[string]socialToken
 	oauth1Requests  map[string]string     // request token → callback (Plan 39d)
 	oauth1Verifiers map[string]socialCode // request token → verifier and account
+	// Token Vault (Plan 43): refreshes and RFC 7009 revocations of the oidc
+	// flavor, for the control endpoint.
+	vaultRefreshes int
+	vaultRevoked   []string
 }
 
 // New returns a provider for base.
@@ -154,7 +158,26 @@ func (p *Provider) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	case rest == ".well-known/openid-configuration" && flavor == "oidc":
 		writeJSON(w, map[string]any{"issuer": p.Base + "/oidc", "authorization_endpoint": p.Base + "/oidc/authorize", "token_endpoint": p.Base + "/oidc/token",
 			"jwks_uri": p.Base + "/oidc/jwks", "code_challenge_methods_supported": []string{"S256"}, "id_token_signing_alg_values_supported": []string{"RS256"},
-			"token_endpoint_auth_methods_supported": []string{"client_secret_basic", "client_secret_post"}})
+			"token_endpoint_auth_methods_supported": []string{"client_secret_basic", "client_secret_post"}, "revocation_endpoint": p.Base + "/oidc/revoke", "userinfo_endpoint": p.Base + "/oidc/userinfo"})
+	case rest == "revoke" && flavor == "oidc" && r.Method == http.MethodPost:
+		_ = r.ParseForm()
+		if user, pass, ok := r.BasicAuth(); !ok || user != ClientID || pass != ClientSecret {
+			w.WriteHeader(http.StatusUnauthorized)
+			return
+		}
+		p.mu.Lock()
+		p.vaultRevoked = append(p.vaultRevoked, r.PostForm.Get("token"))
+		p.mu.Unlock()
+	case rest == "userinfo" && flavor == "oidc":
+		// The provider API a Token Vault backend calls (Plan 43).
+		p.mu.Lock()
+		sub, ok := p.tokens[strings.TrimPrefix(r.Header.Get("Authorization"), "Bearer ")]
+		p.mu.Unlock()
+		if !ok {
+			w.WriteHeader(http.StatusUnauthorized)
+			return
+		}
+		writeJSON(w, map[string]any{"sub": sub})
 	case rest == "jwks" && flavor != "oauth2":
 		writeJSON(w, jose.JSONWebKeySet{Keys: []jose.JSONWebKey{{Key: &p.key.PublicKey, KeyID: "m24", Algorithm: "RS256", Use: "sig"}}})
 	case rest == "authorize" && r.Method == http.MethodGet:
@@ -231,6 +254,23 @@ func (p *Provider) token(w http.ResponseWriter, r *http.Request, flavor string) 
 	wantBasic := flavor == "oidc"
 	authOK := basic != post && basic == wantBasic &&
 		((basic && user == ClientID && pass == ClientSecret) || (post && validClient(flavor, r.PostForm.Get("client_id")) && r.PostForm.Get("client_secret") == ClientSecret))
+	if flavor == "oidc" && r.PostForm.Get("grant_type") == "refresh_token" {
+		// Token Vault refresh (Plan 43): refresh-<subject> for a vault- subject.
+		sub, isRefresh := strings.CutPrefix(r.PostForm.Get("refresh_token"), "refresh-")
+		if !authOK || !isRefresh || !strings.HasPrefix(sub, "vault-") {
+			w.Header().Set("Content-Type", "application/json")
+			w.WriteHeader(http.StatusBadRequest)
+			_, _ = w.Write([]byte(`{"error":"invalid_grant"}`))
+			return
+		}
+		access := random()
+		p.mu.Lock()
+		p.tokens[access] = sub
+		p.vaultRefreshes++
+		p.mu.Unlock()
+		writeJSON(w, map[string]any{"access_token": access, "token_type": "Bearer", "expires_in": 3600})
+		return
+	}
 	sum := sha256.Sum256([]byte(r.PostForm.Get("code_verifier")))
 	if !ok || c.flavor != flavor || !authOK || r.PostForm.Get("grant_type") != "authorization_code" ||
 		base64.RawURLEncoding.EncodeToString(sum[:]) != c.challenge || r.PostForm.Get("redirect_uri") != c.redirect {
@@ -244,6 +284,10 @@ func (p *Provider) token(w http.ResponseWriter, r *http.Request, flavor string) 
 	p.tokens[access] = c.sub
 	p.mu.Unlock()
 	out := map[string]any{"access_token": access, "token_type": "Bearer", "expires_in": 3600, "refresh_token": "refresh-" + c.sub}
+	if strings.HasPrefix(c.sub, "vault-") {
+		// Short-lived, so the first Token Vault exchange refreshes (Plan 43).
+		out["expires_in"] = 30
+	}
 	if flavor != "oauth2" {
 		now := time.Now()
 		claimsMap := map[string]any{"iss": p.Base + "/" + flavor, "aud": ClientID, "sub": c.sub, "nonce": c.nonce,
@@ -304,6 +348,14 @@ func (p *Provider) token(w http.ResponseWriter, r *http.Request, flavor string) 
 func writeJSON(w http.ResponseWriter, v any) {
 	w.Header().Set("Content-Type", "application/json")
 	_ = json.NewEncoder(w).Encode(v)
+}
+
+// VaultAudit returns the oidc flavor's Token Vault refresh count and
+// revoked tokens (Plan 43).
+func (p *Provider) VaultAudit() map[string]any {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	return map[string]any{"refreshes": p.vaultRefreshes, "revoked": append([]string{}, p.vaultRevoked...)}
 }
 
 // ExchangeCounts returns a copy of the token request counts per flavor.
