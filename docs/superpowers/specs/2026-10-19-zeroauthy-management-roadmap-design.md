@@ -18,7 +18,6 @@ rulings are in the table below):
 | Item | Plan | Blocked on |
 |---|---|---|
 | H1 | 44 ACUL and the remaining Universal Login modes | rulings: Classic Login, security boundary, canonical host, ACUL SDK pin |
-| M1 | 38d Management API gaps | rulings: verifiable-credential templates, `/keys/encryption` owner |
 | O2 | 45a security hardening | rulings: key hierarchy, sandbox failure policy, DB TLS default, external KMS |
 | O4 | 45c infrastructure hardening | rulings: DNS providers, backoff values, axe-core pin |
 | O5 | 46 release leftovers | rulings: next languages, French reviewer, TV sample CI |
@@ -54,7 +53,7 @@ per item; items without rulings can start as soon as their track allows.
 | U1 | 42a My Account API (**merged** 2026-11-26, PR #98) | [spec](2026-11-16-zeroauthy-my-account-api-design.md) | none (seed shorthand optional) |
 | U2 | 42b My Organization API (**merged** 2026-11-26: Phase A PR #99, Phase B PR #100) | [spec](2026-11-16-zeroauthy-my-organization-api-design.md) | none (ruled 2026-11-25: build while Early Access; Phase B requested 2026-11-26) |
 | H1 | 44 ACUL | [spec](2026-11-16-zeroauthy-acul-design.md) | Classic Login; security boundary; canonical host; ACUL SDK pin |
-| M1 | 38d Management gaps | [spec](2026-11-16-zeroauthy-management-gaps-design.md) | verifiable-credential templates; `/keys/encryption` owner |
+| M1 | 38d Management gaps (implemented on `plan-38d-management-gaps`, PR pending) | [spec](2026-11-16-zeroauthy-management-gaps-design.md) | none (ruled by delegation 2026-11-29: verifiable-credential templates not planned; `/keys/encryption` is Plan 45a's) |
 | O1 | 38c network ACLs (implemented on `plan-38c-network-acls`, PR pending) | [spec](2026-11-16-zeroauthy-network-acls-design.md) | none (ruled by delegation 2026-11-29: geo/ASN stored, never match; system tenant exempt) |
 | O2 | 45a security hardening | [spec](2026-11-16-zeroauthy-security-hardening-design.md) | key hierarchy; sandbox failure policy; DB TLS default; external KMS |
 | O3 | 45b flow and API fixes (**merged** 2026-11-18, PR #64) | [spec](2026-11-16-zeroauthy-flow-api-fixes-design.md) | none |
@@ -111,12 +110,12 @@ Auth0's Management API reference has about 40 resource groups. Status of each:
 | Status | Count | Resources |
 |---|---|---|
 | **Done / implemented locally** | 38 | signing keys (custom public-key publication deferred); clients, resource-servers, client-grants, connections (database strategy); users, users-by-email, tickets, grants, sessions and refresh tokens (Plan 17); jobs (Plan 18); tenant settings, attack protection, user blocks (Plan 19); email provider and templates (Plan 21); branding, themes, prompts/custom text (Plan 22); custom domains (Plan 23); social strategies I (Plan 24), Microsoft/Google email-account connections (Plan 25), roles and permissions (Plan 26), Actions I and II (Plans 27–28), Organizations I (Plan 29); logs, log streams and stats (Plan 31); and, merged by 2026-11-29, organizations II, event streams, client credentials / token exchange, enterprise OIDC, guardian (MFA, passkeys), passwordless and phone branding, SAML/WS-Fed/SCIM/self-service, AD/LDAP, forms and flows (Phase 1) |
-| **Remaining** | — | the smaller Management gaps (Plan 38d) inside the groups above |
+| **Remaining** | — | `/keys/encryption*` (Plan 45a), `/prompts/rendering` (Plan 44); verifiable-credential templates not planned; Early Access routes tracked |
 | **Not planned** | 4 | rules, rules-configs, hooks (end-of-life on Auth0), customer-managed encryption keys |
 
 The future Additional social providers plan is deferred without an assigned number and is not an extra counted resource group here.
 
-Read as the roadmap's resource groupings, the nine groups that were still planned on 2026-11-03 (about 70% done then) are implemented as of 2026-11-29, network ACLs (Plan 38c) too; the Plan 38d gaps remain. Read as work, the remaining plans are larger than the finished Management API ones, because most carry a runtime feature (MFA, Actions, organizations, social login) rather than only endpoints. The Authentication API side (sub-project 1) is complete apart from what those features add.
+Read as the roadmap's resource groupings, the nine groups that were still planned on 2026-11-03 (about 70% done then) are implemented as of 2026-11-29, network ACLs (Plan 38c) and the Plan 38d gaps too. Read as work, the remaining plans are larger than the finished Management API ones, because most carry a runtime feature (MFA, Actions, organizations, social login) rather than only endpoints. The Authentication API side (sub-project 1) is complete apart from what those features add.
 
 ## 1. Goal and ground rules
 

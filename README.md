@@ -178,7 +178,7 @@ each with its console screens; the full breakdown is in the
 - [My Account API](docs/my-account-api.md) and
   [My Organization API](docs/my-organization-api.md) (42a–b)
 - [Token Vault](docs/token-vault.md) and connected accounts (43);
-  [network ACLs](docs/network-acls.md) (38c)
+  [network ACLs](docs/network-acls.md) (38c); [Management API gaps](docs/management-api.md) (38d)
 - Flow and API fixes (45b); [refresh tokens II](docs/refresh-tokens.md) (48)
 
 **What is left**
@@ -186,7 +186,6 @@ each with its console screens; the full breakdown is in the
 | Plan | Area | Waiting for |
 |---|---|---|
 | 44 | ACUL and the remaining Universal Login modes | maintainer rulings |
-| 38d | Remaining Management API gaps | maintainer rulings |
 | 45a | Security hardening (key hierarchy, sandbox policy, DB TLS, KMS) | maintainer rulings |
 | 45c | Infrastructure hardening | maintainer rulings |
 | 46 | Release leftovers (languages, samples) | maintainer rulings |
