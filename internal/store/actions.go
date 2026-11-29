@@ -3,10 +3,13 @@ package store
 import (
 	"context"
 	"errors"
+	"fmt"
 	"time"
 )
 
 var (
+	// ErrActionVersionConflict reports a colliding immutable version number.
+	ErrActionVersionConflict = fmt.Errorf("store: action version number conflict: %w", ErrConflict)
 	// ErrActionsUnavailable is returned by stores without an Actions repository.
 	ErrActionsUnavailable = errors.New("store: Actions capability unavailable")
 	// ErrBuildNotReady is returned by Deploy when the draft has no built artifact.

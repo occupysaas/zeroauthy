@@ -51,6 +51,7 @@ const (
 	Error_KIND_ORGANIZATIONS_UNAVAILABLE      Error_Kind = 12 // store.ErrOrganizationsUnavailable
 	Error_KIND_DIRECTORY_UNAVAILABLE          Error_Kind = 23 // store.ErrDirectoryUnavailable (scim.v1, Plan 37c)
 	Error_KIND_SCIM_TOKEN_LIMIT               Error_Kind = 24 // store.ErrSCIMTokenLimit (Plan 37c)
+	Error_KIND_ACTION_VERSION_CONFLICT        Error_Kind = 26 // store.ErrActionVersionConflict (Plan 45c)
 	Error_KIND_NETWORK_ACL_LIMIT              Error_Kind = 25 // store.ErrNetworkACLLimit (Plan 38c)
 )
 
@@ -82,6 +83,7 @@ var (
 		12: "KIND_ORGANIZATIONS_UNAVAILABLE",
 		23: "KIND_DIRECTORY_UNAVAILABLE",
 		24: "KIND_SCIM_TOKEN_LIMIT",
+		26: "KIND_ACTION_VERSION_CONFLICT",
 		25: "KIND_NETWORK_ACL_LIMIT",
 	}
 	Error_Kind_value = map[string]int32{
@@ -110,6 +112,7 @@ var (
 		"KIND_ORGANIZATIONS_UNAVAILABLE":      12,
 		"KIND_DIRECTORY_UNAVAILABLE":          23,
 		"KIND_SCIM_TOKEN_LIMIT":               24,
+		"KIND_ACTION_VERSION_CONFLICT":        26,
 		"KIND_NETWORK_ACL_LIMIT":              25,
 	}
 )
@@ -31268,10 +31271,10 @@ var File_store_proto protoreflect.FileDescriptor
 
 const file_store_proto_rawDesc = "" +
 	"\n" +
-	"\vstore.proto\x12\x12zeroauthy.store.v1\x1a\x1egoogle/protobuf/duration.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xe2\x06\n" +
+	"\vstore.proto\x12\x12zeroauthy.store.v1\x1a\x1egoogle/protobuf/duration.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x84\a\n" +
 	"\x05Error\x122\n" +
 	"\x04kind\x18\x01 \x01(\x0e2\x1e.zeroauthy.store.v1.Error.KindR\x04kind\x12\x18\n" +
-	"\amessage\x18\x02 \x01(\tR\amessage\"\x8a\x06\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\"\xac\x06\n" +
 	"\x04Kind\x12\x14\n" +
 	"\x10KIND_UNSPECIFIED\x10\x00\x12\x12\n" +
 	"\x0eKIND_NOT_FOUND\x10\x01\x12\x11\n" +
@@ -31298,7 +31301,8 @@ const file_store_proto_rawDesc = "" +
 	"\x15KIND_LOGS_UNAVAILABLE\x10\x0e\x12\"\n" +
 	"\x1eKIND_ORGANIZATIONS_UNAVAILABLE\x10\f\x12\x1e\n" +
 	"\x1aKIND_DIRECTORY_UNAVAILABLE\x10\x17\x12\x19\n" +
-	"\x15KIND_SCIM_TOKEN_LIMIT\x10\x18\x12\x1a\n" +
+	"\x15KIND_SCIM_TOKEN_LIMIT\x10\x18\x12 \n" +
+	"\x1cKIND_ACTION_VERSION_CONFLICT\x10\x1a\x12\x1a\n" +
 	"\x16KIND_NETWORK_ACL_LIMIT\x10\x19\"9\n" +
 	"\x06Result\x12/\n" +
 	"\x05error\x18\x01 \x01(\v2\x19.zeroauthy.store.v1.ErrorR\x05error\"\xc3\x01\n" +

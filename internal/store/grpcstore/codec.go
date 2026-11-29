@@ -123,6 +123,8 @@ func errToPB(err error) *storev1.Error {
 	switch {
 	case err == nil:
 		return nil
+	case errors.Is(err, store.ErrActionVersionConflict):
+		return &storev1.Error{Kind: storev1.Error_KIND_ACTION_VERSION_CONFLICT, Message: err.Error()}
 	case errors.Is(err, store.ErrPhoneUnavailable):
 		return &storev1.Error{Kind: storev1.Error_KIND_PHONE_UNAVAILABLE, Message: err.Error()}
 	case errors.Is(err, store.ErrDirectoryUnavailable):
@@ -185,6 +187,8 @@ func errFromPB(e *storev1.Error) error {
 		return nil
 	}
 	switch e.Kind {
+	case storev1.Error_KIND_ACTION_VERSION_CONFLICT:
+		return store.ErrActionVersionConflict
 	case storev1.Error_KIND_PHONE_UNAVAILABLE:
 		return store.ErrPhoneUnavailable
 	case storev1.Error_KIND_DIRECTORY_UNAVAILABLE:
