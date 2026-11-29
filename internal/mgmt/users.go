@@ -1170,6 +1170,9 @@ func (h *Handlers) deleteUser(r *http.Request, id string) error {
 			return h.scriptFail(r, conn, store.ScriptDelete, err)
 		}
 	}
+	vaulted := h.connectedAccounts(ctx, tn.ID, func(repo store.TokenVaultStore) ([]*store.ConnectedAccount, error) {
+		return repo.ListConnectedAccounts(ctx, tn.ID, store.ConnectedAccountFilter{UserID: id})
+	})
 	err = h.Store.WithTx(ctx, func(tx store.Store) error {
 		if err := lockSystemOperators(ctx, tx, tn); err != nil {
 			return err
@@ -1211,6 +1214,7 @@ func (h *Handlers) deleteUser(r *http.Request, id string) error {
 	}
 	if err == nil {
 		removed = true
+		h.revokeConnectedAccounts(ctx, vaulted, nil)
 	} else {
 		recordDeletion = false
 	}

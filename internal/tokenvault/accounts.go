@@ -155,14 +155,21 @@ func (s *Service) Delete(ctx context.Context, tenantID, userID, id string) error
 // refresh token when there is one, else the access token. Failures are
 // logged without token values.
 func (s *Service) Revoke(ctx context.Context, a *store.ConnectedAccount) {
+	s.revoke(ctx, a, nil)
+}
+
+// revoke uses conn, a snapshot taken before the connection was deleted,
+// or the stored connection when conn is nil.
+func (s *Service) revoke(ctx context.Context, a *store.ConnectedAccount, conn *store.Connection) {
 	tokens, err := s.OpenTokens(a)
 	if err != nil {
 		return
 	}
 	ctx = logscrub.WithCredentials(logscrub.WithValues(ctx, tokens.values()...), tokens.values()...)
-	conn, err := s.Store.Connections().Get(ctx, a.TenantID, a.ConnectionID)
-	if err != nil {
-		return
+	if conn == nil {
+		if conn, err = s.Store.Connections().Get(ctx, a.TenantID, a.ConnectionID); err != nil {
+			return
+		}
 	}
 	t, err := s.Federation.ResolveRevoke(ctx, conn)
 	if err != nil {
@@ -177,11 +184,12 @@ func (s *Service) Revoke(ctx context.Context, a *store.ConnectedAccount) {
 	}
 }
 
-// RevokeAll revokes the provider tokens of accounts about to be deleted
-// with their user or connection.
-func (s *Service) RevokeAll(ctx context.Context, accounts []*store.ConnectedAccount) {
+// RevokeAll revokes the provider tokens of accounts deleted with their user
+// or connection. conns holds connection snapshots taken before a
+// connection was deleted; others are read from the store.
+func (s *Service) RevokeAll(ctx context.Context, accounts []*store.ConnectedAccount, conns map[string]*store.Connection) {
 	for _, a := range accounts {
-		s.Revoke(ctx, a)
+		s.revoke(ctx, a, conns[a.ConnectionID])
 	}
 }
 

@@ -525,6 +525,7 @@ func New(d Deps) http.Handler {
 		samlMetadata = d.Federation.Providers.FetchSAMLMetadata
 	}
 	mh := &mgmt.Handlers{
+		TokenVault:     vault,
 		CIMD:           cimdRegistrar,
 		Logout:         d.Logout,
 		AD:             adConnections(d.AD),

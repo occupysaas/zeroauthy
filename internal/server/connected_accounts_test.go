@@ -21,7 +21,10 @@ import (
 
 	"github.com/zeroauthy/zeroauthy/internal/connrules"
 	"github.com/zeroauthy/zeroauthy/internal/federation"
+	"github.com/zeroauthy/zeroauthy/internal/mgmt"
 	"github.com/zeroauthy/zeroauthy/internal/store"
+	"github.com/zeroauthy/zeroauthy/internal/tenant"
+	"github.com/zeroauthy/zeroauthy/internal/tokenvault"
 )
 
 // vaultIDP is an OIDC provider for the Connected Accounts HTTP test.
@@ -80,6 +83,12 @@ func (vaultLoopback) LookupNetIP(context.Context, string, string) ([]netip.Addr,
 // newVaultEnv is the My Account env with a fixture OIDC provider and an
 // oidc connection "corp" with connected accounts, enabled for ropg.
 func newVaultEnv(t *testing.T) (*myAccountEnv, *vaultIDP) {
+	e, idp, _ := newVaultEnvFed(t)
+	return e, idp
+}
+
+// newVaultEnvFed is newVaultEnv that also returns the server's federation.
+func newVaultEnvFed(t *testing.T) (*myAccountEnv, *vaultIDP, *federation.FlowService) {
 	t.Helper()
 	idp := &vaultIDP{codes: map[string][3]string{}}
 	idp.key, _ = rsa.GenerateKey(rand.Reader, 2048)
@@ -90,8 +99,10 @@ func newVaultEnv(t *testing.T) (*myAccountEnv, *vaultIDP) {
 	policy := federation.FixturePolicy(pool)
 	policy.Resolver = vaultLoopback{}
 
+	var fs *federation.FlowService
 	e := newMyAccountEnvWith(t, func(d *Deps) {
-		d.Federation = &federation.FlowService{Service: federation.Service{Wrapper: d.Wrapper}, Store: d.Store, Providers: federation.NewProviders(policy, time.Now)}
+		fs = &federation.FlowService{Service: federation.Service{Wrapper: d.Wrapper}, Store: d.Store, Providers: federation.NewProviders(policy, time.Now)}
+		d.Federation = fs
 	})
 	ctx := context.Background()
 	ropg, _ := e.st.Clients().Get(ctx, e.tn.ID, "ropg")
@@ -114,7 +125,7 @@ func newVaultEnv(t *testing.T) (*myAccountEnv, *vaultIDP) {
 		Scopes: append(append([]string{}, allMyAccountScopes...), "create:me:connected_accounts", "read:me:connected_accounts", "delete:me:connected_accounts"), CreatedAt: time.Now()}); err != nil {
 		t.Fatal(err)
 	}
-	return e, idp
+	return e, idp, fs
 }
 
 func TestConnectedAccountsHTTP(t *testing.T) {
@@ -343,5 +354,42 @@ func TestFederatedExchangeGrant(t *testing.T) {
 	// in the clear (the secret scan covers logs; here the error bodies).
 	if strings.Contains(rec.Body.String(), rt) {
 		t.Fatal("subject token echoed")
+	}
+}
+
+// TestConnectedAccountsLifecycle: deleting the user or the connection
+// through the Management API deletes the connected accounts and revokes the
+// provider tokens (best effort).
+func TestConnectedAccountsLifecycle(t *testing.T) {
+	for _, what := range []string{"user", "connection"} {
+		t.Run(what, func(t *testing.T) {
+			e, idp, fs := newVaultEnvFed(t)
+			ctx := context.Background()
+			connectVia(t, e, idp, e.token(t, e.canonical, "create:me:connected_accounts"), "up-1")
+			found, _ := e.st.Users().FindByEmail(ctx, e.tn.ID, "alice@flow.test")
+			alice := found[0]
+			h := &mgmt.Handlers{Store: e.st, Wrapper: e.w, TokenVault: &tokenvault.Service{Store: e.st, Federation: fs, Wrapper: e.w}}
+			r := httptest.NewRequest("DELETE", "https://"+e.canonical+"/api/v2/x", nil)
+			rctx := tenant.WithResolved(r.Context(), tenant.Resolved{Tenant: e.tn, Host: e.canonical})
+			r = r.WithContext(mgmt.WithCaller(rctx, mgmt.Caller{Kind: mgmt.M2M, ClientID: "m2m", Scopes: []string{"delete:users", "delete:connections"}}))
+			w := httptest.NewRecorder()
+			if what == "user" {
+				h.DeleteUser(w, r, alice.UserID)
+			} else {
+				h.DeleteConnection(w, r, "con_corp")
+			}
+			if w.Code != 204 && w.Code != 202 {
+				t.Fatalf("delete %s: %d %s", what, w.Code, w.Body)
+			}
+			repo, _ := store.TokenVault(ctx, e.st)
+			if left, _ := repo.ListConnectedAccounts(ctx, e.tn.ID, store.ConnectedAccountFilter{UserID: alice.UserID}); len(left) != 0 {
+				t.Fatalf("accounts kept: %d", len(left))
+			}
+			idp.mu.Lock()
+			defer idp.mu.Unlock()
+			if len(idp.revoked) != 1 || idp.revoked[0] != "vault-rt" {
+				t.Fatalf("revoked %v", idp.revoked)
+			}
+		})
 	}
 }
