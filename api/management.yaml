@@ -39,6 +39,10 @@ servers:
         default: tenant.example.com
         description: Any domain of the tenant.
 tags:
+  - name: device-credentials
+    description: Public keys and refresh tokens per device (Plan 38d).
+  - name: risk-assessments
+    description: Risk assessment settings (Plan 38d).
   - name: network-acls
     description: Tenant network access control lists (Plan 38c).
   - name: logs
@@ -17772,6 +17776,591 @@ paths:
         "404": {$ref: "#/components/responses/NotFound"}
         "429": {$ref: "#/components/responses/TooManyRequests"}
         "501": {$ref: "#/components/responses/NotImplemented"}
+  /api/v2/users/{id}/effective-roles:
+    get:
+      operationId: GetUserEffectiveRoles
+      tags: [users]
+      summary: List a user's effective roles
+      description: |
+        The tenant roles assigned to the user directly or through groups, by role ID. Requires `read:user_effective_roles` (Plan 38d).
+      x-source:
+        - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+      parameters:
+        - {name: id, in: path, required: true, description: "The user ID.", schema: {type: string}}
+        - {name: from, in: query, description: "Checkpoint cursor (the previous page's next).", schema: {type: string, maxLength: 1000}}
+        - {name: take, in: query, description: "Page size, 1 to 100 (50 by default).", schema: {type: integer, minimum: 1, maximum: 100}}
+      responses:
+        "200":
+          description: The page of roles.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/UserEffectiveRolePage"}
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/NotFound"}
+        "429": {$ref: "#/components/responses/TooManyRequests"}
+  /api/v2/users/{id}/effective-permissions:
+    get:
+      operationId: GetUserEffectivePermissions
+      tags: [users]
+      summary: List a user's effective permissions
+      description: |
+        The permissions of one API the user holds directly or through roles (direct or by group). Requires `read:user_effective_permissions`.
+      x-source:
+        - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+      parameters:
+        - {name: id, in: path, required: true, description: "The user ID.", schema: {type: string}}
+        - {name: from, in: query, description: "Checkpoint cursor (the previous page's next).", schema: {type: string, maxLength: 1000}}
+        - {name: take, in: query, description: "Page size, 1 to 100 (50 by default).", schema: {type: integer, minimum: 1, maximum: 100}}
+        - {name: resource_server_identifier, in: query, required: true, description: "The API identifier.", schema: {type: string, minLength: 1, maxLength: 600}}
+      responses:
+        "200":
+          description: The page of permissions.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/UserEffectivePermissionPage"}
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/NotFound"}
+        "429": {$ref: "#/components/responses/TooManyRequests"}
+  /api/v2/users/{id}/effective-permissions/sources/effective-roles:
+    get:
+      operationId: GetUserEffectivePermissionRoleSources
+      tags: [users]
+      summary: List the roles granting a user a permission
+      description: |
+        The user's effective roles that hold the permission. Requires `read:user_permission_source_roles`.
+      x-source:
+        - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+      parameters:
+        - {name: id, in: path, required: true, description: "The user ID.", schema: {type: string}}
+        - {name: from, in: query, description: "Checkpoint cursor (the previous page's next).", schema: {type: string, maxLength: 1000}}
+        - {name: take, in: query, description: "Page size, 1 to 100 (50 by default).", schema: {type: integer, minimum: 1, maximum: 100}}
+        - {name: resource_server_identifier, in: query, required: true, description: "The API identifier.", schema: {type: string, minLength: 1, maxLength: 600}}
+        - {name: permission_name, in: query, required: true, description: "The permission name.", schema: {type: string, minLength: 1, maxLength: 280}}
+      responses:
+        "200":
+          description: The page of roles.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/UserEffectivePermissionRolePage"}
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/NotFound"}
+        "429": {$ref: "#/components/responses/TooManyRequests"}
+  /api/v2/users/{id}/revoke-access:
+    post:
+      operationId: PostUserRevokeAccess
+      tags: [users]
+      summary: Revoke a user's sessions and refresh tokens
+      description: |
+        Ends one of the user's sessions (`session_id`) or all of them, and revokes their refresh tokens unless `preserve_refresh_tokens`. Requires `delete:sessions` and `delete:refresh_tokens`.
+      x-source:
+        - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+      parameters:
+        - {name: id, in: path, required: true, description: "The user ID.", schema: {type: string}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/RevokeUserAccessRequest"}
+      responses:
+        "202": {description: Accepted; the sessions are already ended.}
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/NotFound"}
+        "429": {$ref: "#/components/responses/TooManyRequests"}
+  /api/v2/users/{id}/risk-assessments/clear:
+    post:
+      operationId: PostUserRiskAssessmentsClear
+      tags: [users]
+      summary: Clear a user's risk assessors
+      description: |
+        Forgets the user's known devices on a connection (`new-device`). Requires `update:users`.
+      x-source:
+        - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+      parameters:
+        - {name: id, in: path, required: true, description: "The user ID.", schema: {type: string}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/ClearAssessorsRequest"}
+      responses:
+        "204": {description: Cleared.}
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/NotFound"}
+        "429": {$ref: "#/components/responses/TooManyRequests"}
+  /api/v2/clients/{id}/connections:
+    get:
+      operationId: GetClientConnections
+      tags: [clients]
+      summary: List a client's enabled connections
+      description: |
+        Connections enabled for the application, by connection ID, with checkpoint paging. Requires `read:connections` and one of `read:clients` or `read:client_summary`.
+      x-source:
+        - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+      parameters:
+        - {name: id, in: path, required: true, description: "The client ID.", schema: {type: string}}
+        - {name: strategy, in: query, description: "Only these strategies (repeatable).", schema: {type: array, items: {type: string}}, style: form, explode: true}
+        - {name: from, in: query, description: "Checkpoint cursor (the previous page's next).", schema: {type: string, maxLength: 1000}}
+        - {name: take, in: query, description: "Page size, 1 to 100 (50 by default).", schema: {type: integer, minimum: 1, maximum: 100}}
+        - {$ref: "#/components/parameters/fields"}
+        - {$ref: "#/components/parameters/include_fields"}
+      responses:
+        "200":
+          description: The page of connections.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/ClientConnectionPage"}
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/NotFound"}
+        "429": {$ref: "#/components/responses/TooManyRequests"}
+  /api/v2/device-credentials:
+    get:
+      operationId: GetDeviceCredentials
+      tags: [device-credentials]
+      summary: List device credentials
+      description: |
+        A user's public keys and refresh tokens. Requires `read:device_credentials`; a user-scoped token may only read its own subject.
+      x-source:
+        - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+      parameters:
+        - {$ref: "#/components/parameters/page"}
+        - {$ref: "#/components/parameters/per_page"}
+        - {$ref: "#/components/parameters/include_totals"}
+        - {$ref: "#/components/parameters/fields"}
+        - {$ref: "#/components/parameters/include_fields"}
+        - {name: user_id, in: query, required: false, description: "The user.", schema: {type: string}}
+        - {name: client_id, in: query, required: false, description: "Only this application.", schema: {type: string}}
+        - {name: type, in: query, required: false, description: "Only this type.", schema: {type: string, enum: [public_key, refresh_token, rotating_refresh_token]}}
+      responses:
+        "200":
+          description: The credentials.
+          content:
+            application/json:
+              schema: {oneOf: [{type: array, items: {$ref: "#/components/schemas/DeviceCredential"}}, {$ref: "#/components/schemas/DeviceCredentialPage"}]}
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "429": {$ref: "#/components/responses/TooManyRequests"}
+    post:
+      operationId: PostDeviceCredentials
+      tags: [device-credentials]
+      summary: Create a public key device credential
+      description: |
+        Stores a public key for the token's user. It is data only: no grant uses it (LR38d-3). Requires `create:current_user_device_credentials`.
+      x-source:
+        - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/DeviceCredentialCreate"}
+      responses:
+        "201":
+          description: Created.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/DeviceCredentialCreated"}
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "409": {$ref: "#/components/responses/Conflict"}
+        "429": {$ref: "#/components/responses/TooManyRequests"}
+  /api/v2/device-credentials/{id}:
+    delete:
+      operationId: DeleteDeviceCredential
+      tags: [device-credentials]
+      summary: Delete a device credential
+      description: |
+        Deletes a public key, or revokes the refresh token the entry stands for (its grant is kept). Requires `delete:device_credentials` or `delete:current_user_device_credentials`.
+      x-source:
+        - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+      parameters:
+        - {name: id, in: path, required: true, description: "The credential ID.", schema: {type: string}}
+      responses:
+        "204": {description: Deleted.}
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/NotFound"}
+        "429": {$ref: "#/components/responses/TooManyRequests"}
+  /api/v2/risk-assessments/settings:
+    get:
+      operationId: GetRiskAssessmentsSettings
+      tags: [risk-assessments]
+      summary: Get risk assessment settings
+      description: |
+        Requires `read:attack_protection`.
+      x-source:
+        - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+      responses:
+        "200":
+          description: The settings.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/RiskAssessmentsSettings"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "429": {$ref: "#/components/responses/TooManyRequests"}
+    patch:
+      operationId: PatchRiskAssessmentsSettings
+      tags: [risk-assessments]
+      summary: Update risk assessment settings
+      description: |
+        Requires `update:attack_protection`.
+      x-source:
+        - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/RiskAssessmentsSettings"}
+      responses:
+        "200":
+          description: The settings.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/RiskAssessmentsSettings"}
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "429": {$ref: "#/components/responses/TooManyRequests"}
+  /api/v2/risk-assessments/settings/new-device:
+    get:
+      operationId: GetRiskAssessmentsNewDevice
+      tags: [risk-assessments]
+      summary: Get new-device assessor settings
+      description: |
+        How long known devices are remembered. Requires `read:attack_protection`.
+      x-source:
+        - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+      responses:
+        "200":
+          description: The settings.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/RiskAssessmentsNewDevice"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "429": {$ref: "#/components/responses/TooManyRequests"}
+    patch:
+      operationId: PatchRiskAssessmentsNewDevice
+      tags: [risk-assessments]
+      summary: Update new-device assessor settings
+      description: |
+        Requires `update:attack_protection`.
+      x-source:
+        - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/RiskAssessmentsNewDevice"}
+      responses:
+        "200":
+          description: The settings.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/RiskAssessmentsNewDevice"}
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "429": {$ref: "#/components/responses/TooManyRequests"}
+  /api/v2/rules/{id}:
+    get:
+      operationId: GetRule
+      tags: [retired-resources]
+      summary: GetRule (retired)
+      description: |
+        Rules and Hooks are retired (Auth0 ended them); zeroauthy never runs them. Writes are refused and nothing can be read (Plan 38d, G8).
+      x-source:
+        - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+        - https://auth0.com/docs/customize/rules
+      parameters:
+        - {name: id, in: path, required: true, description: "The rule ID.", schema: {type: string}}
+        - {$ref: "#/components/parameters/fields"}
+        - {$ref: "#/components/parameters/include_fields"}
+      responses:
+        "200":
+          description: Never answered.
+          content:
+            application/json:
+              schema: {type: object}
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/NotFound"}
+        "429": {$ref: "#/components/responses/TooManyRequests"}
+    patch:
+      operationId: PatchRule
+      tags: [retired-resources]
+      summary: PatchRule (retired)
+      description: |
+        Rules and Hooks are retired (Auth0 ended them); zeroauthy never runs them. Writes are refused and nothing can be read (Plan 38d, G8).
+      x-source:
+        - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+        - https://auth0.com/docs/customize/rules
+      parameters:
+        - {name: id, in: path, required: true, description: "The rule ID.", schema: {type: string}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object}
+      responses:
+        "200":
+          description: Never answered.
+          content:
+            application/json:
+              schema: {type: object}
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/NotFound"}
+        "429": {$ref: "#/components/responses/TooManyRequests"}
+    delete:
+      operationId: DeleteRule
+      tags: [retired-resources]
+      summary: DeleteRule (retired)
+      description: |
+        Rules and Hooks are retired (Auth0 ended them); zeroauthy never runs them. Writes are refused and nothing can be read (Plan 38d, G8).
+      x-source:
+        - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+        - https://auth0.com/docs/customize/rules
+      parameters:
+        - {name: id, in: path, required: true, description: "The rule ID.", schema: {type: string}}
+      responses:
+        "204": {description: Never answered.}
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/NotFound"}
+        "429": {$ref: "#/components/responses/TooManyRequests"}
+  /api/v2/rules-configs/{key}:
+    put:
+      operationId: PutRulesConfig
+      tags: [retired-resources]
+      summary: PutRulesConfig (retired)
+      description: |
+        Rules and Hooks are retired (Auth0 ended them); zeroauthy never runs them. Writes are refused and nothing can be read (Plan 38d, G8).
+      x-source:
+        - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+        - https://auth0.com/docs/customize/rules
+      parameters:
+        - {name: key, in: path, required: true, description: "The configuration key.", schema: {type: string}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object}
+      responses:
+        "200":
+          description: Never answered.
+          content:
+            application/json:
+              schema: {type: object}
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/NotFound"}
+        "429": {$ref: "#/components/responses/TooManyRequests"}
+    delete:
+      operationId: DeleteRulesConfig
+      tags: [retired-resources]
+      summary: DeleteRulesConfig (retired)
+      description: |
+        Rules and Hooks are retired (Auth0 ended them); zeroauthy never runs them. Writes are refused and nothing can be read (Plan 38d, G8).
+      x-source:
+        - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+        - https://auth0.com/docs/customize/rules
+      parameters:
+        - {name: key, in: path, required: true, description: "The configuration key.", schema: {type: string}}
+      responses:
+        "204": {description: Never answered.}
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/NotFound"}
+        "429": {$ref: "#/components/responses/TooManyRequests"}
+  /api/v2/hooks/{id}:
+    get:
+      operationId: GetHook
+      tags: [retired-resources]
+      summary: GetHook (retired)
+      description: |
+        Rules and Hooks are retired (Auth0 ended them); zeroauthy never runs them. Writes are refused and nothing can be read (Plan 38d, G8).
+      x-source:
+        - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+        - https://auth0.com/docs/customize/hooks
+      parameters:
+        - {name: id, in: path, required: true, description: "The hook ID.", schema: {type: string}}
+        - {$ref: "#/components/parameters/fields"}
+      responses:
+        "200":
+          description: Never answered.
+          content:
+            application/json:
+              schema: {type: object}
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/NotFound"}
+        "429": {$ref: "#/components/responses/TooManyRequests"}
+    patch:
+      operationId: PatchHook
+      tags: [retired-resources]
+      summary: PatchHook (retired)
+      description: |
+        Rules and Hooks are retired (Auth0 ended them); zeroauthy never runs them. Writes are refused and nothing can be read (Plan 38d, G8).
+      x-source:
+        - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+        - https://auth0.com/docs/customize/hooks
+      parameters:
+        - {name: id, in: path, required: true, description: "The hook ID.", schema: {type: string}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object}
+      responses:
+        "200":
+          description: Never answered.
+          content:
+            application/json:
+              schema: {type: object}
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/NotFound"}
+        "429": {$ref: "#/components/responses/TooManyRequests"}
+    delete:
+      operationId: DeleteHook
+      tags: [retired-resources]
+      summary: DeleteHook (retired)
+      description: |
+        Rules and Hooks are retired (Auth0 ended them); zeroauthy never runs them. Writes are refused and nothing can be read (Plan 38d, G8).
+      x-source:
+        - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+        - https://auth0.com/docs/customize/hooks
+      parameters:
+        - {name: id, in: path, required: true, description: "The hook ID.", schema: {type: string}}
+      responses:
+        "204": {description: Never answered.}
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/NotFound"}
+        "429": {$ref: "#/components/responses/TooManyRequests"}
+  /api/v2/hooks/{id}/secrets:
+    get:
+      operationId: GetHookSecrets
+      tags: [retired-resources]
+      summary: GetHookSecrets (retired)
+      description: |
+        Rules and Hooks are retired (Auth0 ended them); zeroauthy never runs them. Writes are refused and nothing can be read (Plan 38d, G8).
+      x-source:
+        - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+        - https://auth0.com/docs/customize/hooks
+      parameters:
+        - {name: id, in: path, required: true, description: "The hook ID.", schema: {type: string}}
+      responses:
+        "200":
+          description: Never answered.
+          content:
+            application/json:
+              schema: {type: object}
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/NotFound"}
+        "429": {$ref: "#/components/responses/TooManyRequests"}
+    post:
+      operationId: PostHookSecrets
+      tags: [retired-resources]
+      summary: PostHookSecrets (retired)
+      description: |
+        Rules and Hooks are retired (Auth0 ended them); zeroauthy never runs them. Writes are refused and nothing can be read (Plan 38d, G8).
+      x-source:
+        - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+        - https://auth0.com/docs/customize/hooks
+      parameters:
+        - {name: id, in: path, required: true, description: "The hook ID.", schema: {type: string}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object}
+      responses:
+        "200":
+          description: Never answered.
+          content:
+            application/json:
+              schema: {type: object}
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/NotFound"}
+        "429": {$ref: "#/components/responses/TooManyRequests"}
+    patch:
+      operationId: PatchHookSecrets
+      tags: [retired-resources]
+      summary: PatchHookSecrets (retired)
+      description: |
+        Rules and Hooks are retired (Auth0 ended them); zeroauthy never runs them. Writes are refused and nothing can be read (Plan 38d, G8).
+      x-source:
+        - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+        - https://auth0.com/docs/customize/hooks
+      parameters:
+        - {name: id, in: path, required: true, description: "The hook ID.", schema: {type: string}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object}
+      responses:
+        "200":
+          description: Never answered.
+          content:
+            application/json:
+              schema: {type: object}
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/NotFound"}
+        "429": {$ref: "#/components/responses/TooManyRequests"}
+    delete:
+      operationId: DeleteHookSecrets
+      tags: [retired-resources]
+      summary: DeleteHookSecrets (retired)
+      description: |
+        Rules and Hooks are retired (Auth0 ended them); zeroauthy never runs them. Writes are refused and nothing can be read (Plan 38d, G8).
+      x-source:
+        - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+        - https://auth0.com/docs/customize/hooks
+      parameters:
+        - {name: id, in: path, required: true, description: "The hook ID.", schema: {type: string}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: array, items: {type: string}}
+      responses:
+        "204": {description: Never answered.}
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/NotFound"}
+        "429": {$ref: "#/components/responses/TooManyRequests"}
 components:
   securitySchemes:
     managementToken:
@@ -30705,6 +31294,108 @@ components:
         start: {type: number}
         limit: {type: number}
         total: {type: number}
+    UserEffectiveRole:
+      type: object
+      required: [id, name, description, sources]
+      properties:
+        id: {type: string}
+        name: {type: string}
+        description: {type: string}
+        sources: {type: array, items: {type: string, enum: [direct, groups]}}
+    UserEffectiveRolePage:
+      type: object
+      required: [roles]
+      properties:
+        roles: {type: array, items: {$ref: "#/components/schemas/UserEffectiveRole"}}
+        next: {type: string}
+    UserEffectivePermission:
+      type: object
+      properties:
+        resource_server_identifier: {type: string}
+        permission_name: {type: string}
+        resource_server_name: {type: string}
+        description: {type: string}
+        sources: {type: array, items: {type: string, enum: [direct, roles]}}
+    UserEffectivePermissionPage:
+      type: object
+      required: [permissions]
+      properties:
+        permissions: {type: array, items: {$ref: "#/components/schemas/UserEffectivePermission"}}
+        next: {type: string}
+    UserEffectivePermissionRole:
+      type: object
+      properties:
+        id: {type: string}
+        name: {type: string}
+        description: {type: string}
+        sources: {type: array, items: {type: string, enum: [direct, groups]}}
+    UserEffectivePermissionRolePage:
+      type: object
+      required: [roles]
+      properties:
+        roles: {type: array, items: {$ref: "#/components/schemas/UserEffectivePermissionRole"}}
+        next: {type: string}
+    RevokeUserAccessRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        session_id: {type: string, maxLength: 50}
+        preserve_refresh_tokens: {type: boolean, default: false}
+    ClearAssessorsRequest:
+      type: object
+      additionalProperties: false
+      required: [connection, assessors]
+      properties:
+        connection: {type: string, minLength: 1, maxLength: 128}
+        assessors: {type: array, minItems: 1, items: {type: string, enum: [new-device]}}
+    ClientConnectionPage:
+      type: object
+      required: [connections]
+      properties:
+        connections: {type: array, items: {type: object}}
+        next: {type: string}
+    DeviceCredential:
+      type: object
+      properties:
+        id: {type: string}
+        device_name: {type: string}
+        device_id: {type: string}
+        type: {type: string, enum: [public_key, refresh_token, rotating_refresh_token]}
+        user_id: {type: string}
+        client_id: {type: string}
+    DeviceCredentialPage:
+      type: object
+      properties:
+        start: {type: number}
+        limit: {type: number}
+        total: {type: number}
+        device_credentials: {type: array, items: {$ref: "#/components/schemas/DeviceCredential"}}
+    DeviceCredentialCreate:
+      type: object
+      required: [device_name, type, value, device_id]
+      properties:
+        device_name: {type: string, minLength: 1}
+        type: {type: string, enum: [public_key]}
+        value: {type: string, minLength: 1, description: "The public key (PEM or JWK), at most 4 KiB."}
+        device_id: {type: string, maxLength: 36, pattern: "^[-A-Fa-f0-9]+$"}
+        client_id: {type: string}
+    DeviceCredentialCreated:
+      type: object
+      required: [id]
+      properties:
+        id: {type: string}
+    RiskAssessmentsSettings:
+      type: object
+      additionalProperties: false
+      required: [enabled]
+      properties:
+        enabled: {type: boolean}
+    RiskAssessmentsNewDevice:
+      type: object
+      additionalProperties: false
+      required: [remember_for]
+      properties:
+        remember_for: {type: integer, minimum: 1, maximum: 365}
   responses:
     OrganizationsUnavailable:
       description: The storage plugin lacks the Organizations capability (`organizations_unavailable`).
