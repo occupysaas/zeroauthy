@@ -19,3 +19,7 @@ func (a mgmtAPI) GetUserEffectivePermissions(w http.ResponseWriter, r *http.Requ
 func (a mgmtAPI) GetUserEffectivePermissionRoleSources(w http.ResponseWriter, r *http.Request, id string, p mgmtapi.GetUserEffectivePermissionRoleSourcesParams) {
 	scopedAll(w, r, func(w http.ResponseWriter, r *http.Request) { a.h.GetUserEffectivePermissionRoleSources(w, r, id, p) }, "read:user_permission_source_roles")
 }
+
+func (a mgmtAPI) PostUserRevokeAccess(w http.ResponseWriter, r *http.Request, id string) {
+	scopedAll(w, r, func(w http.ResponseWriter, r *http.Request) { a.h.PostUserRevokeAccess(w, r, id) }, "delete:sessions", "delete:refresh_tokens")
+}

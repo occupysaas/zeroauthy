@@ -64,3 +64,9 @@ func TestEffectiveRouteScopes(t *testing.T) {
 		{"GET", u + "/effective-permissions/sources/effective-roles?resource_server_identifier=x&permission_name=y", []string{"read:user_permission_source_roles"}, nil},
 	})
 }
+
+func TestRevokeAccessRouteScopes(t *testing.T) {
+	checkGapRoutes(t, []gapRoute{
+		{"POST", "/api/v2/users/auth0%7C000000000000000000000000/revoke-access", []string{"delete:sessions", "delete:refresh_tokens"}, nil},
+	})
+}
