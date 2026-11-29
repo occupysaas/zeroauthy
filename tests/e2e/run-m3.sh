@@ -112,6 +112,7 @@ npm_log="$work/npm-ci.log"
   NODE_ENV=test NODE_EXTRA_CA_CERTS="$work/cert.pem" node m18-node-auth0.mjs && \
   NODE_ENV=test NODE_EXTRA_CA_CERTS="$work/cert.pem" node m19-node-auth0.mjs && \
   NODE_ENV=test NODE_EXTRA_CA_CERTS="$work/cert.pem" node m20-node-auth0.mjs && \
+  NODE_ENV=test NODE_EXTRA_CA_CERTS="$work/cert.pem" node m38d-node-auth0.mjs && \
   AUTH0_BIN="$work/bin/auth0" E2E_CERT="$work/cert.pem" node m13-mgmt-cli.mjs && \
   AUTH0_BIN="$work/bin/auth0" E2E_CERT="$work/cert.pem" node m14-mgmt-cli.mjs && \
   AUTH0_BIN="$work/bin/auth0" E2E_CERT="$work/cert.pem" node m15-mgmt-cli.mjs && \
