@@ -13,6 +13,7 @@ import (
 	"encoding/pem"
 	"errors"
 	"fmt"
+	mathrand "math/rand/v2"
 	"strconv"
 	"strings"
 	"sync"
@@ -58,10 +59,6 @@ type Worker struct {
 	ca     CA
 	prover Prover
 	cfg    WorkerConfig
-
-	mu             sync.Mutex
-	hostedFailures int       // consecutive hosted wildcard failures
-	hostedNext     time.Time // hosted backoff (per process; leases serialize)
 }
 
 func NewWorker(m *Manager, ca CA, prover Prover, cfg WorkerConfig) *Worker {
@@ -211,7 +208,7 @@ func (w *Worker) Reconcile(ctx context.Context, key string) error {
 		if err != nil {
 			return err
 		}
-		if d.Generation != gen || !w.due(d) && d.Lifecycle != customdomain.LifecycleIssuing {
+		if d.Generation != gen || !w.due(d) {
 			return nil
 		}
 		if err := w.issue(ctx, lease, d); err != nil {
@@ -419,14 +416,15 @@ func (w *Worker) certificateValid(ctx context.Context, tx store.Store, d *store.
 	return err == nil && now.Before(row.PublicData.NotAfter)
 }
 
-// backoff doubles from one minute to six hours; a CA Retry-After is honored
-// within the same cap.
+// backoff doubles from one minute to six hours with ±10% jitter. The
+// local cap never shortens a CA's Retry-After.
 func backoff(attempt int, cause error) time.Duration {
-	d := time.Minute << min(attempt-1, 10)
+	base := min(time.Minute<<min(max(attempt-1, 0), 10), maxBackoff)
+	d := min(time.Duration(float64(base)*(0.9+mathrand.Float64()*0.2)), maxBackoff)
 	if ra, ok := acme.RateLimit(cause); ok && ra > d {
 		d = ra
 	}
-	return min(d, maxBackoff)
+	return d
 }
 
 // safeMessage never includes CA response bodies or internal errors.

@@ -406,3 +406,33 @@ func (p *cleanupHookProvider) CleanUp(ctx context.Context, r certificates.DNSRec
 	p.before()
 	return p.DNSProvider.CleanUp(ctx, r)
 }
+
+func TestCertificateRetryOneAttempt(t *testing.T) {
+	hw := newHostedWorld(t)
+	ctx := context.Background()
+	var attempts atomic.Int32
+	hw.fake.acceptErr = func() error { attempts.Add(1); return errors.New("CA unavailable") }
+	run := func() {
+		done := make(chan struct{}, 2)
+		for _, worker := range hw.host {
+			go func(w *certificates.Worker) { _ = w.Reconcile(ctx, hw.key()); done <- struct{}{} }(worker)
+		}
+		<-done
+		<-done
+	}
+	run()
+	if got := attempts.Load(); got != 1 {
+		t.Fatalf("first due time: %d attempts", got)
+	}
+	// A newly constructed worker has no process-local memory of the failure.
+	hw.host[1] = certificates.NewWorker(hw.nodes[1], hw.fake, hw.domains, certificates.WorkerConfig{Owner: "restart", Roots: hw.ca.pool, Hosted: &hw.cfg})
+	run()
+	if got := attempts.Load(); got != 1 {
+		t.Fatalf("restart ignored durable schedule: %d attempts", got)
+	}
+	hw.clock.add(2 * time.Minute)
+	run()
+	if got := attempts.Load(); got != 2 {
+		t.Fatalf("second due time: %d attempts", got)
+	}
+}

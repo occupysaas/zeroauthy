@@ -15,6 +15,7 @@ const (
 	TLSAssetCertificate = "certificate"
 	TLSAssetChallenge   = "challenge"
 	TLSAssetDNSIntent   = "dns-intent"
+	TLSAssetRetry       = "retry"
 )
 
 // TLSPublicData is versioned non-secret TLS metadata. Private keys and provider
@@ -22,6 +23,9 @@ const (
 // challenge values, and owned DNS record identifiers are public information.
 type TLSPublicData struct {
 	Version                                            int
+	RetryAttempts                                      int
+	RetryNext                                          time.Time
+	RetryErrorClass                                    string
 	DirectoryURL, AccountURL, OrderURL, Status         string
 	ChallengeType, Identifier, Token, KeyAuthorization string
 	RecordName, RecordValue, DNSRecordID               string

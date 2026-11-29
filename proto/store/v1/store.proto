@@ -1400,6 +1400,7 @@ message TLSPublicData {
   string key_authorization = 9; string record_name = 10; string record_value = 11;
   string dns_record_id = 12; optional bytes certificate_chain_pem = 13; StringList sans = 14;
   google.protobuf.Timestamp not_before = 15; google.protobuf.Timestamp not_after = 16;
+  int64 retry_attempts = 17; google.protobuf.Timestamp retry_next = 18; string retry_error_class = 19;
 }
 message TLSAsset {
   string key = 1; string kind = 2; string tenant_id = 3; string domain_id = 4;

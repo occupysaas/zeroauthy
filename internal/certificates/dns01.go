@@ -70,14 +70,26 @@ func (w *Worker) reconcileHosted(ctx context.Context, key string) error {
 		if !w.hostedDue(ctx, key) {
 			return nil
 		}
-		err := w.issueHosted(ctx, lease, key)
-		w.mu.Lock()
-		defer w.mu.Unlock()
+		// Reserve the next due time before network I/O. A crash or lost lease
+		// therefore cannot erase an attempt and retry immediately on restart.
+		row, err := w.reserveRetry(ctx, lease)
+		if err != nil {
+			return err
+		}
+		err = w.issueHosted(ctx, lease, key)
 		if err != nil && !errors.Is(err, errStale) {
-			w.hostedFailures++
-			w.hostedNext = w.m.clock().Add(backoff(w.hostedFailures, err))
+			if saveErr := w.fenced(context.WithoutCancel(ctx), lease, func(tx store.Store) error {
+				row.PublicData.RetryErrorClass = safeMessage(err)
+				next := w.m.clock().Add(backoff(row.PublicData.RetryAttempts, err))
+				if next.After(row.PublicData.RetryNext) {
+					row.PublicData.RetryNext = next
+				}
+				return tx.TLSAssets().Put(context.WithoutCancel(ctx), row, row.Revision)
+			}); saveErr != nil {
+				return saveErr
+			}
 		} else if err == nil {
-			w.hostedFailures, w.hostedNext = 0, time.Time{}
+			return w.fenced(ctx, lease, func(tx store.Store) error { return deleteIfPresent(ctx, tx, "retry/"+key) })
 		}
 		return err
 	})
@@ -86,10 +98,11 @@ func (w *Worker) reconcileHosted(ctx context.Context, key string) error {
 // hostedDue: no certificate yet or renewal time reached, and not backing off.
 func (w *Worker) hostedDue(ctx context.Context, key string) bool {
 	now := w.m.clock()
-	w.mu.Lock()
-	next := w.hostedNext
-	w.mu.Unlock()
-	if now.Before(next) {
+	retry, err := w.m.st.TLSAssets().Get(ctx, "retry/"+key)
+	if err == nil && now.Before(retry.PublicData.RetryNext) {
+		return false
+	}
+	if err != nil && !errors.Is(err, store.ErrNotFound) {
 		return false
 	}
 	row, err := w.m.st.TLSAssets().Get(ctx, HostedWildcardKey)
@@ -402,4 +415,27 @@ func (w *Worker) cleanDNSIntent(ctx context.Context, lease store.TLSLease, key s
 		}
 	}
 	return w.fenced(ctx, lease, func(tx store.Store) error { return tx.TLSAssets().Delete(ctx, key, row.Revision) })
+}
+
+// reserveRetry uses the same portable, CAS-protected TLS metadata repository as
+// orders and leases. SQL payloads and plugin wire records are versioned JSON.
+func (w *Worker) reserveRetry(ctx context.Context, lease store.TLSLease) (*store.TLSAsset, error) {
+	var row *store.TLSAsset
+	err := w.fenced(ctx, lease, func(tx store.Store) error {
+		var err error
+		row, err = tx.TLSAssets().Get(ctx, "retry/"+lease.Key)
+		if errors.Is(err, store.ErrNotFound) {
+			row = &store.TLSAsset{Key: "retry/" + lease.Key, Kind: store.TLSAssetRetry, PublicData: store.TLSPublicData{Version: PublicDataVersion}}
+		} else if err != nil {
+			return err
+		}
+		if w.m.clock().Before(row.PublicData.RetryNext) {
+			return errStale
+		}
+		row.PublicData.RetryAttempts++
+		row.PublicData.RetryErrorClass = "interrupted"
+		row.PublicData.RetryNext = w.m.clock().Add(backoff(row.PublicData.RetryAttempts, nil))
+		return tx.TLSAssets().Put(ctx, row, row.Revision)
+	})
+	return row, err
 }
