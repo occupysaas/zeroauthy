@@ -51,6 +51,12 @@ type Effects = actionresult.Effects
 type Denial = actionresult.Denial
 type NotificationOutcome = actionresult.NotificationOutcome
 type Redirect = actionresult.Redirect
+
+// PromptState and PromptResult are api.prompt.render (Plan 38b).
+type (
+	PromptState  = actionresult.PromptState
+	PromptResult = actionresult.PromptResult
+)
 type Result = actionresult.Result
 type MetadataOp = actionresult.MetadataOp
 type Revocation = actionresult.Revocation

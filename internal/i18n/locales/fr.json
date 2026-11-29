@@ -243,6 +243,23 @@
       "deniedText": "L’application a été informée que vous avez refusé la demande.",
       "expiredText": "Cette demande a expiré, a déjà reçu une réponse ou n’existe pas.",
       "wrongUserText": "Connectez-vous avec l’utilisateur concerné par cette demande."
+    },
+    "forms": {
+      "title": "Dites-nous en plus",
+      "required": "Ce champ est obligatoire.",
+      "too_long": "Cette valeur est trop longue.",
+      "too_short": "Cette valeur est trop courte.",
+      "too_small": "Cette valeur est trop petite.",
+      "too_large": "Cette valeur est trop grande.",
+      "invalid_email": "Saisissez une adresse e-mail valide.",
+      "invalid_number": "Saisissez un nombre.",
+      "invalid_url": "Saisissez une URL valide.",
+      "invalid_date": "Saisissez une date valide.",
+      "invalid_option": "Choisissez l’une des options.",
+      "invalid_phone": "Saisissez un numéro de téléphone valide.",
+      "captcha": "Effectuez la vérification.",
+      "unavailable": "Ce champ n’est pas disponible.",
+      "too_many_attempts": "Trop de tentatives. Patientez puis réessayez."
     }
   },
   "login-passwordless": {

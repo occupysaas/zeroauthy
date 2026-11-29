@@ -68,6 +68,7 @@ var (
 		"ciba_confirm":             parsePage("templates/layout.html", "templates/ciba_confirm.html"),
 		"ciba_result":              parsePage("templates/layout.html", "templates/ciba_result.html"),
 		"passwordless_link":        parsePage("templates/layout.html", "templates/passwordless_link.html"),
+		"form_step":                parsePage("templates/layout.html", "templates/form_step.html"),
 	}
 	formPost   = parsePage("templates/form_post.html")
 	formGet    = parsePage("templates/form_get.html")

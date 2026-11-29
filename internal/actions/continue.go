@@ -39,6 +39,8 @@ type continuePayload struct {
 	Target                  []string
 	Position, RedirectCount int
 	Remaining               time.Duration
+	// Prompt is the form an Action rendered (Plan 38b), until it completes.
+	Prompt *PromptState `json:",omitempty"`
 }
 
 func continuationOf(f *flow) map[string]string {
@@ -58,7 +60,11 @@ func (e *Engine) suspend(ctx context.Context, st store.Store, f *flow, index int
 	if err := suspendable(f); err != nil {
 		return nil, err
 	}
-	p := continuePayload{Input: *f.input, Roles: f.roles, Effects: f.acc.eff, Target: f.acc.target, Position: f.position + index, RedirectCount: f.redirectCount + 1, Remaining: f.remaining}
+	p := continuePayload{Input: *f.input, Roles: f.roles, Effects: f.acc.eff, Target: f.acc.target, Position: f.position + index, RedirectCount: f.redirectCount + 1, Remaining: f.remaining, Prompt: f.acc.prompt}
+	p.Input.Prompt = nil
+	if f.acc.prompt != nil {
+		f.acc.redirect.URL = f.input.Tenant.Origin() + "/u/forms/" + url.PathEscape(f.acc.prompt.FormID)
+	}
 	var err error
 	if p.Units, err = continueUnits(ctx, st, f, index); err != nil {
 		return nil, err
@@ -114,7 +120,7 @@ func (e *Engine) storeContinue(ctx context.Context, st store.Store, f *flow, sta
 	}
 	q.Set("state", state)
 	u.RawQuery = q.Encode()
-	return &Redirect{URL: u.String(), Query: map[string]string{"state": state}}, nil
+	return &Redirect{URL: u.String(), Query: map[string]string{"state": state}, FormID: f.acc.redirect.FormID}, nil
 }
 
 // requestOrigin is the origin a continuation must be resumed on.

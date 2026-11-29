@@ -8,6 +8,15 @@ All notable changes to zeroauthy are recorded here. The format follows
 
 ### Added
 
+- Forms and Flows, Phase 1 (Plan 38b): the forms, flows, executions and
+  Flows Vault connection Management APIs in Auth0's JSON (validated against
+  the frozen OpenAPI schemas; vault setups sealed and write-only), hosted
+  forms with steps, flow and router nodes, `api.prompt.render` in post-login
+  and password-reset-post-challenge with `event.prompt`, the `{{ }}`
+  expression helpers and the core flow actions (FLOW, JSON, XML, JWT, OTP,
+  EMAIL, HTTP and AUTH0). Vendor integrations are stored but not run.
+  Console editors, seed and Deploy CLI round trips. Storage plugins need
+  `forms_flows.v1`; migration 0056. See [Forms and Flows](docs/forms-and-flows.md).
 - Token Vault (Plan 43): users connect accounts at Google, Microsoft,
   GitHub, OIDC/Okta, generic OAuth 2.0 and the OAuth 2.0 social providers
   through the My Account connected-accounts routes, and first-party

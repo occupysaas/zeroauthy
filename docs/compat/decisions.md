@@ -1120,6 +1120,41 @@ classic scope would expose the other resource (`read:roles` alone would list
 users and their emails). Auth0's runtime rule was not observed; if it accepts
 a single classic scope on the reads, such a client gets 403 here.
 
+## D-0200 — Plan 38b Forms and Flows, Phase 1 (2026-11-28)
+
+**Status:** implemented on `plan-38b-forms-flows`; see the [record](../superpowers/2026-11-16-plan-38b-implementation-record.md).
+
+**Authority:** [Plan 38b design](../superpowers/specs/2026-11-16-zeroauthy-forms-flows-design.md),
+Auth0's [Management OpenAPI](https://auth0.com/docs/oas/management/v2/management-api-oas.json)
+(read 2026-11-28; its SHA-256 is recorded in the catalog), the Forms and
+Flows documentation and the post-login `api.prompt.render` reference. No
+live Auth0 call was made. `internal/ffschema/catalog.json` freezes the 18
+operations and the 522 schemas they reach (every node, component, flow
+action and vault connection shape); `scripts/freeze-forms-flows-catalog.py`
+regenerates it. `api/management.yaml` lists the operations with free-form
+bodies and points at the catalog, which validates every request body.
+
+**Maintainer rulings (2026-11-28):** the console edits forms and flows as
+structured JSON with schema validation, a form preview and an execution
+list (no visual builder in this plan); vendor integrations are deferred to
+a later plan, with no vendor chosen yet. LR38b-4 (`MAKE_CALL` fails), LR38b-8 (`CUSTOM`,
+`FILE` and `SOCIAL` unavailable) and LR38b-9 (the ending always resumes the
+Action) were confirmed by the maintainer the same day.
+
+| Ruling | Contract |
+|---|---|
+| LR38b-1 | Phase 1 vault apps: `HTTP`, `JWT`, `AUTH0`. Every other app's connection is accepted, stored (setup sealed) and exported, with `ready: false`. |
+| LR38b-2 | Vendor flow actions are accepted, stored and exported; at run time they fail the execution with "integration not available". |
+| LR38b-3 | `PAYMENT`, `GMAPS_ADDRESS` and `AUTH0_VERIFIABLE_CREDENTIALS` components are accepted and stored, and render as unavailable. |
+| LR38b-4 | Core actions: `FLOW` (7), `JSON` (3), `XML` (`PARSE_XML`, `SERIALIZE_XML`, present in the current OpenAPI though not in the design, needing no vendor), `JWT` (3), `OTP` (2), `EMAIL` `VERIFY_EMAIL`, `HTTP` `SEND_REQUEST`, `AUTH0` (`CREATE_USER`, `GET_USER`, `UPDATE_USER`, `SEND_REQUEST`, `SEND_EMAIL`, `SEND_SMS`). `AUTH0` `MAKE_CALL` (voice) is stored and fails like a vendor action. |
+| LR38b-5 | Request bodies are validated against the frozen schemas; a failure is a 400 naming the failing location, never echoing values. |
+| LR38b-6 | Per execution: 50 actions, 30 s wall time, 1 MiB of variables; retained 7 days. |
+| LR38b-7 | Conditions (`BOOLEAN_CONDITION.if`, router rules) are a boolean, an expression, or `{operator, operands}` trees with `AND`, `OR` and the router comparison operators; any other shape fails the execution. Auth0 does not publish the stored shape. |
+| LR38b-8 | `CUSTOM` (tenant JavaScript in the browser), `FILE` (upload storage) and `SOCIAL` (a nested connection login) components are accepted and stored and render as unavailable, like LR38b-3; a required one blocks its step. The design listed them as supported; they need a later plan. |
+| LR38b-9 | A form shown by `api.prompt.render` resumes the Action when it ends; the ending's `redirection` and `resume_flow: false` are stored and exported without effect. The final submission ends on a same-origin page that navigates to `/continue`, because the form page's `form-action 'self'` would block the cross-origin callback redirect. |
+
+Observation points FF-1…FF-8 are listed in `docs/superpowers/plan-1-followups.md`.
+
 ## D-0110 — Plan 43 Token Vault and connected accounts (2026-11-28)
 
 **Status:** implemented on `plan-43-token-vault` (2026-11-28); [record](../superpowers/2026-11-16-plan-43-implementation-record.md), [guide](../token-vault.md).
@@ -1152,7 +1187,7 @@ Observation points T1–T11 are listed in `docs/superpowers/plan-1-followups.md`
 
 ## D-0190 — Plan 40 Actions III (2026-11-28)
 
-**Status:** implementation complete on `plan-40-actions-iii`; final verification and CI are tracked in the [record](../superpowers/2026-11-16-plan-40-implementation-record.md).
+**Status:** merged 2026-11-28 (PR #109); see the [record](../superpowers/2026-11-16-plan-40-implementation-record.md).
 
 **Authority:** [Plan 40 design](../superpowers/specs/2026-11-16-zeroauthy-actions-iii-design.md),
 Auth0's post-login event and API object references, the custom user ID page

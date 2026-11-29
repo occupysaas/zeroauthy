@@ -306,6 +306,9 @@ func wantSupport(trigger, name string) string {
 		"authentication.recordMethod", "authentication.setPrimaryUser", "user.setUserId":
 		return "supported" // Plan 40 (D-0190)
 	}
+	if name == "prompt.render" {
+		return "supported" // Plan 38b (D-0200)
+	}
 	for _, ns := range []string{"session.", "refreshToken.", "authentication.", "multifactor.", "prompt.", "samlResponse."} {
 		if strings.HasPrefix(name, ns) {
 			return "unsupported"

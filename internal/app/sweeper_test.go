@@ -431,3 +431,28 @@ func TestSweepCIBARequests(t *testing.T) {
 		}
 	}
 }
+
+// TestSweepFlowExecutions: executions are retained 7 days (LR38b-6).
+func TestSweepFlowExecutions(t *testing.T) {
+	st := memory.New()
+	ctx := context.Background()
+	now := time.Date(2026, 11, 28, 12, 0, 0, 0, time.UTC)
+	repo, err := store.FormsFlows(ctx, st)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for id, age := range map[string]time.Duration{"afe_old": 8 * 24 * time.Hour, "afe_new": 6 * 24 * time.Hour} {
+		if err := repo.CreateFlowExecution(ctx, &store.FlowExecution{TenantID: "t", ID: id, FlowID: "af_1", TraceID: "x", Status: "success", CreatedAt: now.Add(-age), UpdatedAt: now}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if _, err := sweep(ctx, st, now); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := repo.GetFlowExecution(ctx, "t", "af_1", "afe_old"); !errors.Is(err, store.ErrNotFound) {
+		t.Fatalf("old execution: %v", err)
+	}
+	if _, err := repo.GetFlowExecution(ctx, "t", "af_1", "afe_new"); err != nil {
+		t.Fatalf("recent execution: %v", err)
+	}
+}

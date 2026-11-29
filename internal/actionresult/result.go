@@ -98,6 +98,26 @@ type NotificationOutcome struct{ Kind, Reason string }
 type Redirect struct {
 	URL   string
 	Query map[string]string
+	// FormID is set for api.prompt.render (Plan 38b): the redirect goes to
+	// the hosted form page.
+	FormID string `json:",omitempty"`
+}
+
+// PromptState is a suspended flow's api.prompt.render while its form runs
+// (Plan 38b): the requested form and options, and the encoded journey.
+type PromptState struct {
+	FormID  string
+	Fields  map[string]any `json:",omitempty"`
+	Vars    map[string]any `json:",omitempty"`
+	Journey []byte         `json:",omitempty"`
+}
+
+// PromptResult is event.prompt in the continue handler: the form's ID and
+// its collected fields and shared variables.
+type PromptResult struct {
+	ID     string
+	Fields map[string]any
+	Vars   map[string]any
 }
 
 // Result is the outcome of a flow that did not fail.

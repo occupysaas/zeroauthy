@@ -150,6 +150,11 @@ service StoreService {
   // invokes one store.CIBAStore method (see internal/store/grpcstore/ciba.go).
   rpc CIBACapabilities(PingRequest) returns (EventsCapabilitiesResult);
   rpc CIBACall(CIBACallRequest) returns (CIBACallResult);
+  // forms_flows.v1 (Plan 38b): forms, flows, vault connections and
+  // executions. FormsFlowsCall invokes one store.FormsFlowsRepo method by
+  // name with JSON arguments (see internal/store/grpcstore/formsflows.go).
+  rpc FormsFlowsCapabilities(PingRequest) returns (EventsCapabilitiesResult);
+  rpc FormsFlowsCall(CIBACallRequest) returns (CIBACallResult);
   // token_vault.v1 (Plan 43): connected accounts and connect sessions.
   // TokenVaultCall invokes one store.TokenVaultStore method with JSON
   // arguments in the CIBACall messages (see internal/store/grpcstore/token_vault.go).

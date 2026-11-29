@@ -165,6 +165,15 @@ continuation query/form, verifies HS256 and expiry, and requires a `state`
 claim equal to the current continuation state. Include that state in the
 signed payload returned by the redirect service.
 
+## Forms (`api.prompt.render`)
+
+`api.prompt.render(formId, {fields, vars})` (Plan 38b) suspends the flow like
+`api.redirect.sendUserTo` and shows the hosted form at `/u/forms/{form_id}`.
+When the form ends, `onContinuePostLogin` runs with `event.prompt` =
+`{id, fields, vars}`. One form per Action, never with a redirect in the same
+Action, and only in interactive logins (`prompt=none` fails with
+`interaction_required`). See [Forms and Flows](forms-and-flows.md).
+
 ## Metadata, failures and execution references
 
 User/app metadata merges once at flow end on success, deny or
@@ -386,8 +395,10 @@ Reset redirects resume through `/continue` on the original origin. State is
 single-use and bound to tenant, ticket hash, page-cookie hash and origin rather
 than a login session. `transaction.setResultUrl(url, {query})` overrides the
 post-reset destination; only absolute HTTPS or HTTP localhost is accepted.
-`authentication.challengeWith`, `challengeWithAny` and `prompt.render` remain
-unsupported and fail the reset closed. A passing challenge does not consume the
+`authentication.challengeWith` and `challengeWithAny` remain unsupported and
+fail the reset closed. `api.prompt.render` shows a form, then the Action
+resumes in `onContinuePostChallenge` with `event.prompt` (Plan 38b, see
+[Forms and Flows](forms-and-flows.md)). A passing challenge does not consume the
 ticket; a later reset attempt retains the existing ticket-consumption rules.
 
 ## Durable jobs and custom email

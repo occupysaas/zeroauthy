@@ -3,6 +3,10 @@ import PhoneTemplates from './pages/branding/PhoneTemplates.vue'
 import PasswordlessEmail from './pages/connections/PasswordlessEmail.vue'
 import PasswordlessSMS from './pages/connections/PasswordlessSMS.vue'
 import EventStreamsList from './pages/event-streams/StreamsList.vue'
+import FormsHome from './pages/forms/FormsHome.vue'
+import FormEdit from './pages/forms/FormEdit.vue'
+import FlowEdit from './pages/forms/FlowEdit.vue'
+import VaultEdit from './pages/forms/VaultEdit.vue'
 import EventStreamEdit from './pages/event-streams/StreamEdit.vue'
 import EventDeliveries from './pages/event-streams/Deliveries.vue'
 import LogsList from './pages/logs/LogsList.vue'
@@ -156,6 +160,13 @@ export const routes: RouteRecordRaw[] = [
   { path: '/t/:tenant/log-streams/new', name: 'stream-new', component: StreamEdit },
   { path: '/t/:tenant/log-streams/:id', name: 'stream-edit', component: StreamEdit },
   { path: '/t/:tenant/event-streams', name: 'event-streams', component: EventStreamsList },
+  { path: '/t/:tenant/forms', name: 'forms', component: FormsHome },
+  { path: '/t/:tenant/forms/new', name: 'form-new', component: FormEdit },
+  { path: '/t/:tenant/forms/:id', name: 'form-edit', component: FormEdit },
+  { path: '/t/:tenant/flows/new', name: 'flow-new', component: FlowEdit },
+  { path: '/t/:tenant/flows/vault/new', name: 'vault-new', component: VaultEdit },
+  { path: '/t/:tenant/flows/vault/:id', name: 'vault-edit', component: VaultEdit },
+  { path: '/t/:tenant/flows/:id', name: 'flow-edit', component: FlowEdit },
   { path: '/t/:tenant/event-streams/new', name: 'event-stream-new', component: EventStreamEdit },
   { path: '/t/:tenant/event-streams/:id', name: 'event-stream-edit', component: EventStreamEdit },
   { path: '/t/:tenant/event-streams/:id/deliveries', name: 'event-deliveries', component: EventDeliveries },

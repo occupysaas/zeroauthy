@@ -5,6 +5,7 @@ import (
 	"context"
 	"errors"
 	"github.com/zeroauthy/zeroauthy/internal/claims"
+	"github.com/zeroauthy/zeroauthy/internal/forms"
 	"log/slog"
 	"mime"
 	"net/http"
@@ -74,6 +75,10 @@ type Handlers struct {
 	// ResetContinue resumes a suspended password-reset-post-challenge flow
 	// (the hosted reset page); nil refuses reset states.
 	ResetContinue func(w http.ResponseWriter, r *http.Request, state string, req actions.RequestInfo)
+	// Forms runs the forms api.prompt.render shows (Plan 38b); nil refuses
+	// form pages. ResetPromptBinding identifies a reset flow's form page.
+	Forms              *forms.Runner
+	ResetPromptBinding ResetPromptBinding
 }
 
 func (h *Handlers) now() time.Time {

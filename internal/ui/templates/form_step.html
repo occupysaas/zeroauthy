@@ -1,0 +1,28 @@
+{{define "title"}}{{if .Data.Title}}{{.Data.Title}}{{else}}{{t .Tenant.L "zeroauthy.forms.title"}}{{end}}{{end}}
+{{define "description"}}{{end}}
+{{define "content"}}
+{{if .Data.CSS}}<style nonce="{{.Nonce}}">{{.Data.CSS}}</style>{{end}}
+{{if .Data.FormError}}<p class="alert" role="alert">{{.Data.FormError}}</p>{{end}}
+<form method="post" action="{{.Data.Action}}" novalidate class="za-form">
+<input type="hidden" name="state" value="{{.Data.State}}">
+<input type="hidden" name="csrf" value="{{.Data.CSRF}}">
+{{range .Data.Components}}<div class="za-component" data-component="{{.ID}}">
+{{if .Unavailable}}<p class="alert" role="note">{{t $.Tenant.L "zeroauthy.forms.unavailable"}}</p>
+{{else if eq .Kind "DIVIDER"}}<hr>
+{{else if or (eq .Kind "RICH_TEXT") (eq .Kind "HTML")}}<div class="za-rich">{{.HTML}}</div>
+{{else if eq .Kind "IMAGE"}}{{if .Src}}<img src="{{.Src}}" alt="">{{end}}
+{{else if eq .Kind "NEXT_BUTTON"}}<button type="submit" name="nav" value="next">{{.ButtonText}}</button>
+{{else if eq .Kind "PREVIOUS_BUTTON"}}<button type="submit" class="secondary" name="nav" value="previous" formnovalidate>{{.ButtonText}}</button>
+{{else if eq .Kind "JUMP_BUTTON"}}<button type="submit" class="secondary" name="nav" value="{{.Nav}}">{{.ButtonText}}</button>
+{{else if eq .Kind "RESEND_BUTTON"}}<button type="submit" class="secondary" name="nav" value="{{.Nav}}" formnovalidate>{{.ButtonText}}</button>
+{{else if eq .Kind "RECAPTCHA"}}<div class="g-recaptcha" data-sitekey="{{$.Data.CaptchaSiteKey}}"></div><script nonce="{{$.Nonce}}" src="https://www.google.com/recaptcha/api.js" async defer></script>
+{{else if or (eq .Kind "LEGAL") (eq .Kind "BOOLEAN")}}<label for="{{.ID}}"><input id="{{.ID}}" type="checkbox" name="{{.ID}}" value="true"{{if .Value}} checked{{end}}{{if .Required}} required{{end}}> {{if .HTML}}{{.HTML}}{{else}}{{.Label}}{{end}}</label>
+{{else if or (eq .Kind "CHOICE") (eq .Kind "CARDS")}}<fieldset><legend>{{.Label}}</legend>{{$c := .}}{{range .Options}}<label><input type="{{if $c.Multiple}}checkbox{{else}}radio{{end}}" name="{{$c.ID}}" value="{{.Value}}"{{if .Selected}} checked{{end}}> {{.Label}}</label>{{end}}</fieldset>
+{{else if eq .Kind "DROPDOWN"}}<label for="{{.ID}}">{{.Label}}</label><select id="{{.ID}}" name="{{.ID}}"{{if .Multiple}} multiple{{end}}{{if .Required}} required{{end}}>{{if .Placeholder}}<option value="">{{.Placeholder}}</option>{{end}}{{range .Options}}<option value="{{.Value}}"{{if .Selected}} selected{{end}}>{{.Label}}</option>{{end}}</select>
+{{else if .Multiline}}<label for="{{.ID}}">{{.Label}}</label><textarea id="{{.ID}}" name="{{.ID}}" placeholder="{{.Placeholder}}"{{if .MaxLength}} maxlength="{{.MaxLength}}"{{end}}{{if .Required}} required{{end}}>{{.Value}}</textarea>
+{{else if .InputType}}<label for="{{.ID}}">{{.Label}}</label><input id="{{.ID}}" type="{{.InputType}}" name="{{.ID}}"{{if ne .InputType "password"}} value="{{.Value}}"{{end}} placeholder="{{.Placeholder}}"{{if .MinLength}} minlength="{{.MinLength}}"{{end}}{{if .MaxLength}} maxlength="{{.MaxLength}}"{{end}}{{if .Min}} min="{{.Min}}"{{end}}{{if .Max}} max="{{.Max}}"{{end}}{{if .Required}} required{{end}}>
+{{end}}{{if .Hint}}<p class="sub">{{.Hint}}</p>{{end}}{{if .Error}}<p class="alert" role="alert" id="{{.ID}}-error">{{.Error}}</p>{{end}}
+</div>
+{{end}}
+</form>
+{{end}}

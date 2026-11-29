@@ -43,6 +43,9 @@ func (f *File) validate() error {
 		if err := validateEventStreams(t); err != nil {
 			errs = append(errs, fmt.Errorf("seed: tenant %q: %w", t.Name, err))
 		}
+		if err := validateFormsFlows(t); err != nil {
+			errs = append(errs, fmt.Errorf("seed: tenant %q: %w", t.Name, err))
+		}
 		if err := validateLogStreams(t); err != nil {
 			errs = append(errs, fmt.Errorf("seed: tenant %q: %w", t.Name, err))
 		}

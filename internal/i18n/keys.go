@@ -132,3 +132,23 @@ const (
 	KeyPhoneUnableEnroll      = "zeroauthy.phone.unableEnroll"
 	KeyPhoneFactor            = "zeroauthy.phone.factorLabel"
 )
+
+// Forms for Actions (Plan 38b): the page title and the field and form
+// error messages; FormErrorKey maps an error code (forms.Err*) to its key.
+const (
+	KeyFormTitle           = "zeroauthy.forms.title"
+	KeyFormRequired        = "zeroauthy.forms.required"
+	KeyFormTooLong         = "zeroauthy.forms.too_long"
+	KeyFormTooShort        = "zeroauthy.forms.too_short"
+	KeyFormTooSmall        = "zeroauthy.forms.too_small"
+	KeyFormTooLarge        = "zeroauthy.forms.too_large"
+	KeyFormInvalidEmail    = "zeroauthy.forms.invalid_email"
+	KeyFormInvalidNumber   = "zeroauthy.forms.invalid_number"
+	KeyFormInvalidUrl      = "zeroauthy.forms.invalid_url"
+	KeyFormInvalidDate     = "zeroauthy.forms.invalid_date"
+	KeyFormInvalidOption   = "zeroauthy.forms.invalid_option"
+	KeyFormInvalidPhone    = "zeroauthy.forms.invalid_phone"
+	KeyFormCaptcha         = "zeroauthy.forms.captcha"
+	KeyFormUnavailable     = "zeroauthy.forms.unavailable"
+	KeyFormTooManyAttempts = "zeroauthy.forms.too_many_attempts"
+)

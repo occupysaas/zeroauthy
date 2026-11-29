@@ -307,6 +307,9 @@ func applyTenant(ctx context.Context, st store.Store, f *File, in Tenant, now ti
 			return err
 		}
 	}
+	if err := applyFormsFlows(ctx, st, tn.ID, &in, now, w); err != nil {
+		return err
+	}
 	if err := applyLogStreams(ctx, st, tn.ID, in.LogStreams, now, w); err != nil {
 		return err
 	}

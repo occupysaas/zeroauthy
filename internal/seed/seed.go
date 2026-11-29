@@ -58,8 +58,13 @@ type Tenant struct {
 	MyOrganizationAPI *MyAccountAPI    `yaml:"my_organization_api"`
 	EventStreams      []map[string]any `yaml:"event_streams"`
 	LogStreams        []map[string]any `yaml:"log_streams"`
-	Modules           []ActionModule   `yaml:"modules"`
-	Actions           []Action         `yaml:"actions"`
+	// Forms, Flows and FlowsVaultConnections are Plan 38b resources in Auth0's
+	// create shape plus an optional id; create-only.
+	Forms                 []map[string]any `yaml:"forms"`
+	Flows                 []map[string]any `yaml:"flows"`
+	FlowsVaultConnections []map[string]any `yaml:"flows_vault_connections"`
+	Modules               []ActionModule   `yaml:"modules"`
+	Actions               []Action         `yaml:"actions"`
 	// TokenExchangeProfiles bind a subject_token_type to a custom token
 	// exchange Action by name. They are applied after the Actions, so they
 	// need ApplyWithActions.

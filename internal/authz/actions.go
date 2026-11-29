@@ -192,6 +192,10 @@ func (h *Handlers) postLoginResult(w http.ResponseWriter, r *http.Request, res t
 			// This is only a selector. The original pending credential and the sealed
 			// Action state's session/tenant/origin binding still authorize continuation.
 			http.SetCookie(w, &http.Cookie{Name: continueSelectorCookie(state), Value: p.Transaction.ID, Path: "/continue", MaxAge: int(p.Transaction.ExpiresAt.Sub(h.now()).Seconds()), Secure: true, HttpOnly: true, SameSite: http.SameSiteNoneMode})
+			if result.Redirect.FormID != "" {
+				// The form page selects the same pending login (Plan 38b).
+				http.SetCookie(w, &http.Cookie{Name: continueSelectorCookie(state), Value: p.Transaction.ID, Path: "/u/forms", MaxAge: int(p.Transaction.ExpiresAt.Sub(h.now()).Seconds()), Secure: true, HttpOnly: true, SameSite: http.SameSiteNoneMode})
+			}
 		}
 		redirect(w, r, result.Redirect.URL)
 		return nil, false

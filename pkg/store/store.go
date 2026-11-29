@@ -24,6 +24,13 @@ type (
 	MyOrgStore                     = store.MyOrgStore
 	MyOrgClientConfig              = store.MyOrgClientConfig
 	CIBASupporter                  = store.CIBASupporter
+	FormsFlowsRepo                 = store.FormsFlowsRepo
+	FormsFlowsProvider             = store.FormsFlowsProvider
+	FormsFlowsSupporter            = store.FormsFlowsSupporter
+	Form                           = store.Form
+	Flow                           = store.Flow
+	FlowVaultConnection            = store.FlowVaultConnection
+	FlowExecution                  = store.FlowExecution
 	CIBAStore                      = store.CIBAStore
 	CIBARequest                    = store.CIBARequest
 	CIBADecision                   = store.CIBADecision
@@ -535,6 +542,17 @@ func MyOrg(ctx context.Context, s Store) (MyOrgStore, error) { return store.MyOr
 
 // ErrCIBAUnavailable reports a plugin without ciba.v1 (Plan 41c).
 var ErrCIBAUnavailable = store.ErrCIBAUnavailable
+
+// ErrFormsFlowsUnavailable reports a plugin without forms_flows.v1 (Plan 38b).
+var ErrFormsFlowsUnavailable = store.ErrFormsFlowsUnavailable
+
+// FormsFlows returns s's forms and flows repository after checking forms_flows.v1.
+func FormsFlows(ctx context.Context, s Store) (FormsFlowsRepo, error) {
+	return store.FormsFlows(ctx, s)
+}
+
+// FormsFlowsVia forwards forms_flows.v1 from s, for store wrappers.
+func FormsFlowsVia(s Store) FormsFlowsRepo { return store.FormsFlowsVia(s) }
 
 // ErrTokenVaultUnavailable reports a plugin without token_vault.v1 (Plan 43).
 var ErrTokenVaultUnavailable = store.ErrTokenVaultUnavailable

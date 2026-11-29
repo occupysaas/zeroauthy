@@ -3,20 +3,25 @@ package login
 import (
 	"bytes"
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
-	"github.com/zeroauthy/zeroauthy/internal/logscrub"
+	"html"
 	"log/slog"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
+	"regexp"
 	"strings"
 	"testing"
 	"time"
 
 	"github.com/zeroauthy/zeroauthy/internal/actions"
 	"github.com/zeroauthy/zeroauthy/internal/actions/actionstest"
+	"github.com/zeroauthy/zeroauthy/internal/flows"
+	"github.com/zeroauthy/zeroauthy/internal/forms"
 	"github.com/zeroauthy/zeroauthy/internal/keys"
+	"github.com/zeroauthy/zeroauthy/internal/logscrub"
 	"github.com/zeroauthy/zeroauthy/internal/secrets"
 	"github.com/zeroauthy/zeroauthy/internal/store"
 	"github.com/zeroauthy/zeroauthy/internal/tenant"
@@ -910,5 +915,59 @@ func TestResetMFAPassCookieIngressPrivacy(t *testing.T) {
 				t.Fatalf("pass ingress leaked %s", output.String())
 			}
 		})
+	}
+}
+
+// TestResetPromptRender: password-reset-post-challenge renders a form; its
+// page is bound to the reset ticket and page, and the Action resumes with
+// event.prompt.
+func TestResetPromptRender(t *testing.T) {
+	re := newResetActionsEnv(t)
+	body, _ := json.Marshal(map[string]any{"start": map[string]any{"next_node": "one"}, "nodes": []any{map[string]any{"id": "one", "type": "STEP", "config": map[string]any{"next_node": "$ending",
+		"components": []any{map[string]any{"id": "answer", "category": "FIELD", "type": "TEXT", "required": true}}}}}})
+	repo, _ := store.FormsFlows(context.Background(), re.st)
+	if err := repo.CreateForm(context.Background(), &store.Form{TenantID: re.tn.ID, ID: "ap_reset", Name: "q", Body: body, CreatedAt: fixedNow(), UpdatedAt: fixedNow()}); err != nil {
+		t.Fatal(err)
+	}
+	re.h.Authz.Forms = &forms.Runner{Flows: &flows.Engine{Store: re.st, Wrapper: re.h.Authz.Wrapper}}
+	re.h.Authz.ResetPromptBinding = re.h.ResetPromptBinding
+	formPage := tenant.NewResolver(re.st.Tenants(), "", false).Middleware(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		re.h.Authz.Form(w, r, strings.TrimPrefix(r.URL.Path, "/u/forms/"))
+	}))
+	inner := re.srv
+	re.srv = http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if strings.HasPrefix(r.URL.Path, "/u/forms/") {
+			formPage.ServeHTTP(w, r)
+			return
+		}
+		inner.ServeHTTP(w, r)
+	})
+	re.bind(t, `exports.onExecutePostChallenge=(event,api)=>{api.prompt.render('ap_reset')};
+exports.onContinuePostChallenge=(event,api)=>{if(event.prompt.fields.answer!=='blue')api.access.deny('wrong answer');};`)
+	ticket := re.issueTicket(t, "alice@acme.test", time.Hour)
+	b := re.browser("acme.example.test")
+	rec := b.do(t, "GET", "/u/reset-password?ticket="+ticket, nil)
+	loc, _ := url.Parse(rec.Header().Get("Location"))
+	state := loc.Query().Get("state")
+	if rec.Code != http.StatusFound || loc.Path != "/u/forms/ap_reset" || !strings.HasPrefix(state, "rst_") {
+		t.Fatalf("render %d %s", rec.Code, loc)
+	}
+	if page := b.do(t, "GET", "/u/forms/ap_reset?state="+url.QueryEscape(state), nil); page.Code != 200 {
+		t.Fatalf("form page %d %s", page.Code, page.Body)
+	}
+	done := b.do(t, "POST", "/u/forms/ap_reset", url.Values{"state": {state}, "answer": {"blue"}})
+	// The final submission ends on a same-origin navigation bridge, so the
+	// form page's form-action 'self' never meets the cross-origin redirect.
+	m := regexp.MustCompile(`href="(https://acme\.example\.test/continue\?state=[^"]+)"`).FindStringSubmatch(done.Body.String())
+	if done.Code != http.StatusOK || len(m) != 2 {
+		t.Fatalf("ending %d %s", done.Code, done.Body)
+	}
+	cont, _ := url.Parse(html.UnescapeString(m[1]))
+	if cont.Path != "/continue" || !strings.HasPrefix(cont.Query().Get("state"), "rst_") {
+		t.Fatalf("ending %s", cont)
+	}
+	rec = b.do(t, "GET", cont.RequestURI(), nil)
+	if rec.Code != 200 || !csrfField.MatchString(rec.Body.String()) || re.ticket(t, ticket).ChallengePassedAt == nil {
+		t.Fatalf("resume %d %s", rec.Code, rec.Body)
 	}
 }
