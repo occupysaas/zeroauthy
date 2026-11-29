@@ -2,10 +2,15 @@
 package oidc
 
 import (
+	"context"
+	"encoding/json"
+	"errors"
 	"log/slog"
 	"net/http"
 	"strings"
 	"time"
+
+	"github.com/go-jose/go-jose/v4"
 
 	"github.com/zeroauthy/zeroauthy/internal/compat"
 	"github.com/zeroauthy/zeroauthy/internal/dpop"
@@ -179,6 +184,13 @@ func (h *Handlers) Jwks(w http.ResponseWriter, r *http.Request) {
 		httpx.WriteError(w, http.StatusInternalServerError, "server_error", "internal error")
 		return
 	}
+	if custom, err := h.publishedCustomKeys(r.Context(), res); err != nil {
+		h.log().ErrorContext(r.Context(), "load custom JWKS", "tenant", res.Tenant.ID, "err", err)
+		httpx.WriteError(w, http.StatusInternalServerError, "server_error", "internal error")
+		return
+	} else {
+		set.Keys = append(set.Keys, custom...)
+	}
 	w.Header().Set("Cache-Control", metadataCacheControl)
 	httpx.WriteJSON(w, http.StatusOK, set)
 }
@@ -188,4 +200,51 @@ func (h *Handlers) log() *slog.Logger {
 		return h.Log
 	}
 	return slog.Default()
+}
+
+// PublishCustomJWKSMetadata is the custom-domain domain_metadata key that
+// publishes the tenant's custom public signing keys on that host (Plan 45c
+// item 3, LR45c-2).
+const PublishCustomJWKSMetadata = "zeroauthy_publish_custom_jwks"
+
+// publishedCustomKeys returns the tenant's custom public signing keys when
+// the request's host is one of its custom domains marked to publish them.
+// They are listed after the managed keys and only published: zeroauthy
+// never verifies tokens with them.
+func (h *Handlers) publishedCustomKeys(ctx context.Context, res tenant.Resolved) ([]jose.JSONWebKey, error) {
+	if h.Store == nil {
+		return nil, nil
+	}
+	domains, err := h.Store.CustomDomains().List(ctx, res.Tenant.ID)
+	if err != nil {
+		return nil, err
+	}
+	marked := false
+	for _, d := range domains {
+		if strings.EqualFold(d.Domain, res.Host) && d.DomainMetadata[PublishCustomJWKSMetadata] == "true" {
+			marked = true
+			break
+		}
+	}
+	if !marked {
+		return nil, nil
+	}
+	set, err := h.Store.CustomSigningKeys().Get(ctx, res.Tenant.ID)
+	if errors.Is(err, store.ErrNotFound) {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	var custom jose.JSONWebKeySet
+	if err := json.Unmarshal(set.JWKS, &custom); err != nil {
+		return nil, err
+	}
+	out := make([]jose.JSONWebKey, 0, len(custom.Keys))
+	for _, k := range custom.Keys {
+		if k.IsPublic() && k.Valid() {
+			out = append(out, k)
+		}
+	}
+	return out, nil
 }
