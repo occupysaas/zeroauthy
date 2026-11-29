@@ -188,6 +188,7 @@ func (r tenants) Delete(_ context.Context, id string) error {
 	purge(s.deviceCredentials, id)
 	purge(s.networkACLs, id)
 	delete(s.networkACLRevisions, id)
+	delete(s.clientRevisions, id)
 	purge(s.connectSessions, id)
 	purge(s.myOrgRoles, id)
 	purge(s.adSessions, id)

@@ -45,6 +45,10 @@ func (r clients) Create(ctx context.Context, c *store.Client) error {
 
 // syncClientIndexes replaces c's alias and external client ID index rows.
 func (s *Store) syncClientIndexes(ctx context.Context, c *store.Client) error {
+	// Every client write passes here inside its transaction (Plan 45c).
+	if err := s.bumpClientRevision(ctx, c.TenantID); err != nil {
+		return err
+	}
 	if err := s.syncClientAliases(ctx, c); err != nil {
 		return err
 	}
@@ -128,6 +132,9 @@ func (r clients) Delete(ctx context.Context, tenantID, clientID string) error {
 			return err
 		}
 		if err := expectRow(res); err != nil {
+			return err
+		}
+		if err := tx.bumpClientRevision(ctx, tenantID); err != nil {
 			return err
 		}
 		for _, table := range []string{"device_credentials", "client_grants", "user_grants", "refresh_tokens", "mfa_tokens", "client_credentials", "client_assertion_jtis", "client_aliases", "client_external_ids", "my_org_client_configs", "ciba_requests"} {

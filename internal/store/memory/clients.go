@@ -19,6 +19,7 @@ func (r clients) Create(_ context.Context, c *store.Client) error {
 		return store.ErrConflict
 	}
 	r.s.clients[k] = cloneClient(c)
+	r.s.clientRevisions[c.TenantID]++
 	return nil
 }
 
@@ -74,6 +75,7 @@ func (r clients) Update(_ context.Context, c *store.Client) error {
 		return store.ErrConflict
 	}
 	r.s.clients[k] = cloneClient(c)
+	r.s.clientRevisions[c.TenantID]++
 	return nil
 }
 
@@ -91,6 +93,7 @@ func (r clients) Delete(_ context.Context, tenantID, clientID string) error {
 		}
 	}
 	delete(r.s.clients, k)
+	r.s.clientRevisions[tenantID]++
 	delete(r.s.myOrgConfigs, k)
 	for ck, c := range r.s.cibaRequests {
 		if ck.tenant == tenantID && c.ClientID == clientID {

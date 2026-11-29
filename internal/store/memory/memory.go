@@ -138,6 +138,7 @@ type state struct {
 	deviceCredentials      map[key]*store.DeviceCredential
 	networkACLs            map[key]*store.NetworkACL           // Plan 38c, by (tenant, ID)
 	networkACLRevisions    map[string]int64                    // Plan 38c, by tenant
+	clientRevisions        map[string]int64                    // Plan 45c, by tenant
 	connectSessions        map[key]*store.ConnectSession       // by (tenant, SessionHash)
 	myOrgRoles             map[key]bool                        // visible roles by (tenant, role)
 	myOrgClaims            map[orgIIKey]time.Time              // domain claim times by (tenant, organization, domain)
@@ -209,6 +210,7 @@ func New() *Store {
 		deviceCredentials:      map[key]*store.DeviceCredential{},
 		networkACLs:            map[key]*store.NetworkACL{},
 		networkACLRevisions:    map[string]int64{},
+		clientRevisions:        map[string]int64{},
 		connectSessions:        map[key]*store.ConnectSession{},
 		myOrgRoles:             map[key]bool{},
 		exchangeProfiles:       map[key]*store.TokenExchangeProfile{},
