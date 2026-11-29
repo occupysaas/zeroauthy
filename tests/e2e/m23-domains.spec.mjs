@@ -51,7 +51,7 @@ test('domain console: keyboard, narrow/wide, one-time secret, lost reply and sta
   } else await route.continue();
  });
  await page.goto(list);await seen;
- await page.getByRole('button',{name:'Switch tenant',exact:true}).click();
+ await page.getByRole('button',{name:/^Switch tenant:/}).click();
  await page.getByRole('menuitem').filter({hasText:'Secondary domains'}).click();
  await page.getByRole('link',{name:'Custom domains',exact:true}).click();
  await expect(page).toHaveURL(/t\/secondary\/custom-domains/);

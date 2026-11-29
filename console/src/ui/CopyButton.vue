@@ -21,7 +21,7 @@ async function copy() {
 </script>
 
 <template>
-  <Button variant="ghost" :aria-label="done ? t('copyDone', { what }) : what" @click="copy">
+  <Button variant="ghost" :aria-label="done ? t('copyDone', { what }) : label ? t('copy') + ': ' + label : t('copy')" @click="copy">
     {{ done ? t('copied') : t('copy') }}
   </Button>
 </template>
