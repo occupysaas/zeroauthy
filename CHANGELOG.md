@@ -8,6 +8,18 @@ All notable changes to zeroauthy are recorded here. The format follows
 
 ### Added
 
+- Management API gaps (Plan 38d): users' effective roles and permissions
+  (direct and through groups, always equal to what a token carries),
+  `revoke-access`, device credentials (public keys and refresh-token
+  entries, with users' own current-user tokens), risk assessment settings
+  with connection-bound known devices and `clear`, a client's enabled
+  connections, the remaining retired Rules and Hooks routes, and every
+  documented list parameter on the routes zeroauthy serves (`/clients` `q`
+  and checkpoints, `/roles` and `/custom-domains` checkpoints, `/logs`
+  `search` and `sort`, …). Console: effective access on the user page,
+  Revoke all access, Risk assessment settings. Storage plugins need
+  `device_credentials.v1`; migration 0058. See
+  [Management API](docs/management-api.md).
 - Network ACLs (Plan 38c): `/api/v2/network-acls` with first-match
   enforcement on every tenant request (block, allow, redirect and
   monitoring rules on client and connecting IPs, hostnames, user agents

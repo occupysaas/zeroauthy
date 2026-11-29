@@ -2,6 +2,7 @@ package grpcstore
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"github.com/zeroauthy/zeroauthy/internal/store"
@@ -1566,4 +1567,30 @@ func (s *Server) MFADeleteTenantMFA(ctx context.Context, q *storev1.MFADeleteTen
 		return st.MFA().DeleteTenantMFA(ctx, tid)
 	}))
 	return out, nil
+}
+
+// MFAClearKnownDevices extends MFA browser storage with connection-specific clearing.
+func (o clientMFA) ClearKnownDevices(ctx context.Context, tid, uid, connection string) error {
+	if err := o.c.CheckMFASupport(ctx); err != nil {
+		return err
+	}
+	raw, err := json.Marshal([]string{tid, uid, connection})
+	if err != nil {
+		return err
+	}
+	result, err := o.c.rpc.MFAClearKnownDevices(ctx, &storev1.CIBACallRequest{TxId: o.c.txID, Args: raw})
+	// Clearing is an optional extension of MFA v1. Its absence must never
+	// invalidate Guardian policy or other MFA operations on an older plugin.
+	if err != nil {
+		return rpcErr("MFAClearKnownDevices", capabilityError(err, store.ErrMFAUnavailable))
+	}
+	return errFromPB(result.GetError())
+}
+func (s *Server) MFAClearKnownDevices(ctx context.Context, q *storev1.CIBACallRequest) (*storev1.CIBACallResult, error) {
+	var args []string
+	if q == nil || json.Unmarshal(q.Args, &args) != nil || len(args) != 3 {
+		return &storev1.CIBACallResult{Error: errToPB(store.ErrInvalid)}, nil
+	}
+	err := s.with(q.TxId, func(st store.Store) error { return st.MFA().ClearKnownDevices(ctx, args[0], args[1], args[2]) })
+	return &storev1.CIBACallResult{Error: errToPB(err)}, nil
 }

@@ -313,7 +313,7 @@ func (a clientClients) Delete(ctx context.Context, tenantID, clientID string) er
 }
 
 func (a clientClients) List(ctx context.Context, tenantID string, f store.ClientFilter, p store.Page) ([]*store.Client, int, error) {
-	if f.Alias != "" || f.ExternalClientID != "" {
+	if f.Alias != "" || f.ExternalClientID != "" || f.Query != "" || f.After != nil {
 		// Plan 37b: the page RPC has no alias filter; every wsfed.v1 plugin
 		// returns client_aliases, so list everything and filter here.
 		all, _, err := a.List(ctx, tenantID, store.ClientFilter{}, store.Page{})
@@ -361,11 +361,16 @@ func sortClients(cs []*store.Client) {
 
 // filterClients applies f and p to all, which sortClients has ordered.
 func filterClients(all []*store.Client, f store.ClientFilter, p store.Page) ([]*store.Client, int, error) {
+	query, err := store.ParseClientQuery(f.Query)
+	if err != nil {
+		return nil, 0, err
+	}
 	var kept []*store.Client
 	for _, c := range all {
 		if (len(f.AppTypes) == 0 || slices.Contains(f.AppTypes, string(c.AppType))) &&
 			(f.IsFirstParty == nil || c.IsFirstParty == *f.IsFirstParty) && (f.Alias == "" || slices.Contains(c.ClientAliases, f.Alias)) &&
-			(f.ExternalClientID == "" || c.ExternalClientID() == f.ExternalClientID) {
+			(f.ExternalClientID == "" || c.ExternalClientID() == f.ExternalClientID) && query.Matches(c) &&
+			(f.After == nil || c.CreatedAt.After(f.After.CreatedAt) || c.CreatedAt.Equal(f.After.CreatedAt) && c.ClientID > f.After.ClientID) {
 			kept = append(kept, c)
 		}
 	}

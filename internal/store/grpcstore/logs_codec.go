@@ -274,13 +274,13 @@ func logQueryFromPB(v *storev1.LogQueryMsg) *store.LogQuery {
 	return &store.LogQuery{Op: v.Op, Field: v.Field, Value: v.Value, Upper: v.Upper, Left: logQueryFromPB(v.Left), Right: logQueryFromPB(v.Right), LowerExclusive: v.LowerExclusive, UpperExclusive: v.UpperExclusive}
 }
 func logPageToPB(v store.LogPage) *storev1.LogPageMsg {
-	return &storev1.LogPageMsg{Page: int64(v.Page), PerPage: int64(v.PerPage), Ascending: v.Ascending, IncludeTotals: v.IncludeTotals}
+	return &storev1.LogPageMsg{Page: int64(v.Page), PerPage: int64(v.PerPage), Ascending: v.Ascending, IncludeTotals: v.IncludeTotals, SortField: v.SortField}
 }
 func logPageFromPB(v *storev1.LogPageMsg) store.LogPage {
 	if v == nil {
 		return store.LogPage{}
 	}
-	return store.LogPage{Page: int(v.Page), PerPage: int(v.PerPage), Ascending: v.Ascending, IncludeTotals: v.IncludeTotals}
+	return store.LogPage{Page: int(v.Page), PerPage: int(v.PerPage), Ascending: v.Ascending, IncludeTotals: v.IncludeTotals, SortField: v.SortField}
 }
 
 func logsEncodeMany[T, P any](vs []T, enc func(*T) (*P, error)) ([]*P, error) {

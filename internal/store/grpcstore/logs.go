@@ -11,6 +11,7 @@ import (
 )
 
 const logsCapability = 1
+const logsSortCapability = 2
 
 var _ store.LogsSupporter = (*Client)(nil)
 
@@ -60,7 +61,7 @@ func (s *Server) LogsCapabilities(ctx context.Context, _ *storev1.PingRequest) (
 	case store.UnimplementedLogs, *store.UnimplementedLogs:
 		return &storev1.LogsCapabilitiesResult{}, nil
 	}
-	return &storev1.LogsCapabilitiesResult{Version: logsCapability}, nil
+	return &storev1.LogsCapabilitiesResult{Version: logsSortCapability}, nil
 }
 func logsCall(c *Client, ctx context.Context, q *storev1.LogsRequest, rpc func(context.Context, *storev1.LogsRequest, ...grpc.CallOption) (*storev1.LogsResponse, error)) (*storev1.LogsResponse, error) {
 	if err := c.CheckLogsSupport(ctx); err != nil {
@@ -134,6 +135,21 @@ func (s *Server) GetLog(ctx context.Context, q *storev1.LogsRequest) (*storev1.L
 }
 
 func (o clientLogs) SearchLogs(ctx context.Context, tid string, query *store.LogQuery, p store.LogPage) ([]store.LogEvent, int, error) {
+	if !logsearch.Sortable(p.SortField) {
+		return nil, 0, store.ErrInvalid
+	}
+	if p.SortField != "" && p.SortField != "date" {
+		caps, err := o.c.rpc.LogsCapabilities(ctx, &storev1.PingRequest{})
+		if err != nil {
+			return nil, 0, rpcErr("Logs sort capability", capabilityError(err, store.ErrLogsUnavailable))
+		}
+		if err := errFromPB(caps.GetError()); err != nil {
+			return nil, 0, err
+		}
+		if caps.GetVersion() < logsSortCapability {
+			return nil, 0, store.ErrLogsUnavailable
+		}
+	}
 	if err := logsearch.Validate(query); err != nil {
 		return nil, 0, err
 	}

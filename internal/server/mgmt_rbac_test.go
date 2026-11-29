@@ -112,12 +112,21 @@ func TestRBACManagementValidationAndScopes(t *testing.T) {
 			t.Errorf("invalid=%d %s", rec.Code, rec.Body)
 		}
 	}
-	for _, q := range []string{"?per_page=101", "?page=-1", "?take=1", "?type=organization", "?owner_id=org_a", "?unknown=true"} {
+	for _, q := range []string{"?per_page=101", "?page=-1", "?take=101", "?type=organization", "?owner_id=org_a", "?unknown=true"} {
 		rec, _ := sendJSON(h, "GET", base+"/roles"+q, admin, nil)
 		if rec.Code != 400 {
 			t.Errorf("query %s=%d %s", q, rec.Code, rec.Body)
 		}
 	}
+	rec, page := sendJSON(h, "GET", base+"/roles?take=1", admin, nil)
+	if rec.Code != 200 {
+		t.Fatalf("checkpoint=%d %s", rec.Code, rec.Body)
+	}
+	roles, ok := page["roles"].([]any)
+	if !ok || len(roles) != 1 || roles[0].(map[string]any)["id"] != id {
+		t.Fatalf("checkpoint=%v", page)
+	}
+
 	for _, body := range []any{map[string]any{"description": nil}, map[string]any{"owner_id": "org_a"}} {
 		rec, _ := sendJSON(h, "PATCH", base+"/roles/"+id, admin, body)
 		if rec.Code != 400 {

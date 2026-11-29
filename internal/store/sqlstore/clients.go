@@ -130,7 +130,7 @@ func (r clients) Delete(ctx context.Context, tenantID, clientID string) error {
 		if err := expectRow(res); err != nil {
 			return err
 		}
-		for _, table := range []string{"client_grants", "user_grants", "refresh_tokens", "mfa_tokens", "client_credentials", "client_assertion_jtis", "client_aliases", "client_external_ids", "my_org_client_configs", "ciba_requests"} {
+		for _, table := range []string{"device_credentials", "client_grants", "user_grants", "refresh_tokens", "mfa_tokens", "client_credentials", "client_assertion_jtis", "client_aliases", "client_external_ids", "my_org_client_configs", "ciba_requests"} {
 			if _, err := tx.exec(ctx, `DELETE FROM `+table+` WHERE tenant_id = ? AND client_id = ?`, tenantID, clientID); err != nil {
 				return err
 			}
@@ -140,6 +140,10 @@ func (r clients) Delete(ctx context.Context, tenantID, clientID string) error {
 }
 
 func (r clients) List(ctx context.Context, tenantID string, f store.ClientFilter, p store.Page) ([]*store.Client, int, error) {
+	query, err := store.ParseClientQuery(f.Query)
+	if err != nil {
+		return nil, 0, err
+	}
 	where, args := []string{"tenant_id = ?"}, []any{tenantID}
 	if len(f.AppTypes) > 0 {
 		where = append(where, "app_type IN ("+strings.TrimSuffix(strings.Repeat("?,", len(f.AppTypes)), ",")+")")
@@ -159,6 +163,13 @@ func (r clients) List(ctx context.Context, tenantID string, f store.ClientFilter
 		where = append(where, "client_id IN (SELECT client_id FROM client_external_ids WHERE tenant_id = ? AND id_hash = ? AND external_client_id = ?)")
 		args = append(args, tenantID, aliasHash(f.ExternalClientID), f.ExternalClientID)
 	}
+	if f.After != nil {
+		where = append(where, "(created_at > ? OR (created_at = ? AND client_id"+r.s.d.byteOrder+" > ?))")
+		args = append(args, micros(f.After.CreatedAt), micros(f.After.CreatedAt), f.After.ClientID)
+	}
+	querySQL, queryArgs := clientQuerySQL(query, r.s.d.name)
+	where = append(where, querySQL)
+	args = append(args, queryArgs...)
 	cond := strings.Join(where, " AND ")
 	var total int
 	if err := r.s.queryRow(ctx, `SELECT COUNT(*) FROM clients WHERE `+cond, args...).Scan(&total); err != nil {

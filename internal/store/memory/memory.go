@@ -126,15 +126,16 @@ type state struct {
 	credentials            map[key]*store.ClientCredential  // by (tenant, ID)
 	globalRevocationJTIs   map[key]time.Time
 	samlAssertions         map[key]time.Time
-	adProvisionings        map[key]*store.ADProvisioning       // by (tenant, connection)
-	adSessions             map[key]*store.ADHubSession         // by (tenant, connection\x00session)
-	myOrgConfigs           map[key]*store.MyOrgClientConfig    // by (tenant, client)
-	cibaRequests           map[key]*store.CIBARequest          // by (tenant, IDHash)
-	forms                  map[key]*store.Form                 // Plan 38b
-	flows                  map[key]*store.Flow                 // Plan 38b
-	flowVault              map[key]*store.FlowVaultConnection  // Plan 38b
-	flowExecutions         map[key]*store.FlowExecution        // Plan 38b, by (tenant, ID)
-	connectedAccounts      map[key]*store.ConnectedAccount     // by (tenant, ID)
+	adProvisionings        map[key]*store.ADProvisioning      // by (tenant, connection)
+	adSessions             map[key]*store.ADHubSession        // by (tenant, connection\x00session)
+	myOrgConfigs           map[key]*store.MyOrgClientConfig   // by (tenant, client)
+	cibaRequests           map[key]*store.CIBARequest         // by (tenant, IDHash)
+	forms                  map[key]*store.Form                // Plan 38b
+	flows                  map[key]*store.Flow                // Plan 38b
+	flowVault              map[key]*store.FlowVaultConnection // Plan 38b
+	flowExecutions         map[key]*store.FlowExecution       // Plan 38b, by (tenant, ID)
+	connectedAccounts      map[key]*store.ConnectedAccount    // by (tenant, ID)
+	deviceCredentials      map[key]*store.DeviceCredential
 	networkACLs            map[key]*store.NetworkACL           // Plan 38c, by (tenant, ID)
 	networkACLRevisions    map[string]int64                    // Plan 38c, by tenant
 	connectSessions        map[key]*store.ConnectSession       // by (tenant, SessionHash)
@@ -205,6 +206,7 @@ func New() *Store {
 		flowVault:              map[key]*store.FlowVaultConnection{},
 		flowExecutions:         map[key]*store.FlowExecution{},
 		connectedAccounts:      map[key]*store.ConnectedAccount{},
+		deviceCredentials:      map[key]*store.DeviceCredential{},
 		networkACLs:            map[key]*store.NetworkACL{},
 		networkACLRevisions:    map[string]int64{},
 		connectSessions:        map[key]*store.ConnectSession{},

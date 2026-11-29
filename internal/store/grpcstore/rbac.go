@@ -132,6 +132,26 @@ func (srv *Server) RBACDeleteRole(ctx context.Context, q *storev1.RBACRequest) (
 	return out, nil
 }
 func (r clientRBAC) ListRoles(ctx context.Context, tid string, p store.RBACPage) (store.RBACResult[store.Role], error) {
+	if p.Take > 0 || p.From != "" {
+		// Existing RBAC plugins support offset pages but may ignore role
+		// checkpoints. Apply the new checkpoint semantics here as well.
+		if _, err := store.PageRoles(nil, p); err != nil {
+			return store.RBACResult[store.Role]{}, err
+		}
+		all := []store.Role{}
+		for page := 0; ; page++ {
+			batch, err := r.ListRoles(ctx, tid, store.RBACPage{Page: page, PerPage: 100, NameFilter: p.NameFilter})
+			if err != nil {
+				return store.RBACResult[store.Role]{}, err
+			}
+			all = append(all, batch.Items...)
+			if len(batch.Items) < 100 {
+				break
+			}
+		}
+		return store.PageRoles(all, p)
+	}
+
 	v, err := r.c.rpc.RBACListRoles(ctx, &storev1.RBACRequest{TxId: r.c.txID, TenantId: tid, Page: pageToPB(p)})
 	out := store.RBACResult[store.Role]{Items: []store.Role{}}
 	if err := rbacRPCError(v, err); err != nil {

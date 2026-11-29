@@ -7,6 +7,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"time"
 
 	"github.com/zeroauthy/zeroauthy/internal/rbacrules"
 	"github.com/zeroauthy/zeroauthy/internal/secrets"
@@ -56,7 +57,7 @@ func rbacPaging(r *http.Request, kind string) (store.RBACPage, bool, error) {
 	p := store.RBACPage{}
 	allowed := []string{"page", "per_page", "include_totals"}
 	if kind == "roles" {
-		allowed = append(allowed, "name_filter", "type")
+		allowed = append(allowed, "name_filter", "type", "from", "take")
 	}
 	if kind == "users" {
 		allowed = append(allowed, "from", "take")
@@ -78,7 +79,7 @@ func rbacPaging(r *http.Request, kind string) (store.RBACPage, bool, error) {
 			return p, false, badQuery("only tenant roles are supported")
 		}
 	}
-	if kind == "users" && (q.Has("from") || q.Has("take")) {
+	if (kind == "users" || kind == "roles") && (q.Has("from") || q.Has("take")) {
 		if q.Has("page") || q.Has("per_page") {
 			return p, false, badQuery("checkpoint and offset pagination cannot be combined")
 		}
@@ -118,10 +119,29 @@ func (h *Handlers) GetRoles(w http.ResponseWriter, r *http.Request) {
 		Fail(w, err)
 		return
 	}
+	if p.Take > 0 {
+		after := ""
+		if len(p.From) > 1000 {
+			Fail(w, errBadCheckpoint)
+			return
+		}
+		if p.From != "" {
+			c := decodeTimeCursor(p.From)
+			if c == nil || c.T != 0 {
+				Fail(w, errBadCheckpoint)
+				return
+			}
+			after = c.ID
+		}
+		p.From = after
+	}
 	result, err := h.Store.RBAC().ListRoles(r.Context(), resolved(r).ID, p)
 	if err != nil {
 		h.rbacError(w, r, err)
 		return
+	}
+	if result.Next != "" {
+		result.Next = encodeTimeCursor(time.Unix(0, 0), result.Next)
 	}
 	writeRBACList(w, "roles", result, p, totals, roleView)
 }

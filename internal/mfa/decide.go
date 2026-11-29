@@ -21,6 +21,7 @@ type Requirement struct {
 	PlatformAfterProof bool
 }
 type DecideInput struct {
+	RiskAssessmentEnabled      bool
 	StepUp                     bool
 	Settings                   *store.GuardianSettings
 	Effects                    *actionresult.MFAEffects
@@ -96,7 +97,7 @@ func Decide(in DecideInput) (Requirement, error) {
 		switch {
 		case slices.Contains(in.Settings.Policies, "all-applications"):
 			r.Required, r.Reason = true, "policy"
-		case slices.Contains(in.Settings.Policies, "confidence-score") && !in.KnownDevice:
+		case slices.Contains(in.Settings.Policies, "confidence-score") && in.RiskAssessmentEnabled && !in.KnownDevice:
 			r.Required, r.Reason = true, "confidence"
 		}
 	}

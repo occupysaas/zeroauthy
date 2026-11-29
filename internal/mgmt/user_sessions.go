@@ -81,6 +81,12 @@ func decodeTimeCursor(from string) *timeCursor {
 // next}: next is the cursor of the last item whenever the page is not empty
 // (U8) and absent otherwise.
 func checkpointList[T any](w http.ResponseWriter, r *http.Request, plural string, items []T, key func(T) (time.Time, string), view func(T) any) {
+	totals, err := boolParam(r, "include_totals", false)
+	if err != nil {
+		Fail(w, err)
+		return
+	}
+	total := len(items)
 	take, err := checkpointTake(r)
 	if err != nil {
 		Fail(w, err)
@@ -106,6 +112,9 @@ func checkpointList[T any](w http.ResponseWriter, r *http.Request, plural string
 		views[i] = view(it)
 	}
 	out := map[string]any{plural: views}
+	if totals {
+		out["total"] = total
+	}
 	if len(items) > 0 {
 		t, id := key(items[len(items)-1])
 		out["next"] = encodeTimeCursor(t, id)

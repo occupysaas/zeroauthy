@@ -43,7 +43,7 @@ function pager<T>(fetch: (from?: string) => Promise<{ items: T[]; next?: string 
   return { items, loading, error, next, load }
 }
 
-const all = ref<'sessions' | 'tokens' | null>(null), open = ref(false), busy = ref(false), allError = ref(''), actionError = ref('')
+const all = ref<'sessions' | 'tokens' | 'access' | null>(null), open = ref(false), busy = ref(false), allError = ref(''), actionError = ref('')
 const selectedSession = ref<UserSession | null>(null), sessionOpen = ref(false), sessionBusy = ref(false), sessionError = ref('')
 const sessions = pager<UserSession>(async (from) => {
   const r = await api.listUserSessions(props.tenant, uid(), { take: TAKE, from })
@@ -102,7 +102,7 @@ async function revokeToken(k: UserRefreshToken) {
   }
 }
 
-function askAll(w: 'sessions' | 'tokens') {
+function askAll(w: 'sessions' | 'tokens' | 'access') {
   all.value = w
   allError.value = ''
   open.value = true
@@ -113,7 +113,14 @@ async function revokeAll() {
   busy.value = true
   allError.value = ''
   try {
-    if (kind === 'sessions') {
+    if (kind === 'access') {
+      await api.revokeUserAccess(tenant, id)
+      if (mine !== epoch) return
+      sessions.items.value = []
+      sessions.next.value = undefined
+      tokens.items.value = []
+      tokens.next.value = undefined
+    } else if (kind === 'sessions') {
       await api.deleteUserSessions(tenant, id)
       if (mine !== epoch) return
       sessions.items.value = []
@@ -144,6 +151,7 @@ const when = (iso: string | null) => (iso ? formatTime(iso, locale.value) : t('u
         <h2 id="sessions-title" class="m-0">{{ t('userd.sessions') }}</h2>
         <span class="flex-1" />
         <Button v-if="sessions.items.value.length > 0" variant="danger" @click="askAll('sessions')">{{ t('userd.revokeAllSessions') }}</Button>
+        <Button v-if="sessions.items.value.length > 0 || tokens.items.value.length > 0" variant="danger" data-testid="revoke-access" @click="askAll('access')">{{ t('userd.revokeAllAccess') }}</Button>
       </div>
       <Banner v-if="sessions.error.value" kind="error">
         {{ sessions.error.value }}
@@ -225,8 +233,8 @@ const when = (iso: string | null) => (iso ? formatTime(iso, locale.value) : t('u
     <ConfirmDialog v-model:open="sessionOpen" :title="t('rt48.sessionRevoke')" :description="t('rt48.sessionRevokeBody')" :confirm-label="t('rt48.sessionRevoke')" :busy="sessionBusy" :error="sessionError" @confirm="revokeSessionAndTokens" />
     <ConfirmDialog
       v-model:open="open"
-      :title="all === 'sessions' ? t('userd.revokeAllSessions') : t('userd.revokeAllTokens')"
-      :description="all === 'sessions' ? t('userd.revokeAllSessionsBody') : t('userd.revokeAllTokensBody')"
+      :title="all === 'access' ? t('userd.revokeAllAccess') : all === 'sessions' ? t('userd.revokeAllSessions') : t('userd.revokeAllTokens')"
+      :description="all === 'access' ? t('userd.revokeAllAccessBody') : all === 'sessions' ? t('userd.revokeAllSessionsBody') : t('userd.revokeAllTokensBody')"
       :confirm-label="t('userd.revokeAll')"
       :busy="busy"
       :error="allError"

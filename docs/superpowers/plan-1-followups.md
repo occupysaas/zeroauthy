@@ -1078,3 +1078,16 @@ Tenant network ACLs (D-0250). Check each against Auth0.
 - **N7** The `acls_summary` fields (zeroauthy: one log per rule per replica per 10-minute window).
 - **N8** How `user_agents` and `hostnames` compare (zeroauthy: LR38c-13).
 - **N9** The status for creating an 11th ACL (zeroauthy: `400 too_many_network_acls`).
+
+## Plan 38d observation points
+
+Management API gaps (D-0240). Check each against Auth0.
+
+- **G2** Organization roles in a user's effective roles (zeroauthy: not included).
+- **G3** `revoke-access` with another user's session ID (zeroauthy: `404`, nothing changes).
+- **G4** Repeating `strategy` on `/clients/{id}/connections`.
+- **G5** Risk assessment defaults (zeroauthy: `enabled` false, `remember_for` 30).
+- **G6** Known devices when risk assessment is disabled.
+- **G7** Assessor names `clear` accepts (the OpenAPI lists only `new-device`).
+- **G8** Rules and hooks writes, reads and deletes on a tenant without them.
+- **G9** The `/clients` `q` syntax Auth0 supports.

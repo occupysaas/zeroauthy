@@ -19,6 +19,8 @@ export interface FlowSummary { id: string; name: string; created_at: string; upd
 export type FlowDoc = FlowSummary & { actions: unknown[] }
 export interface FlowExecution { id: string; trace_id: string; journey_id?: string; status: string; created_at: string; updated_at: string; started_at?: string; ended_at?: string; debug?: Record<string, unknown> }
 export type { NetworkAcl } from './networkAcls'
+export interface EffectiveRole { id: string; name: string; description: string; sources: ('direct' | 'groups')[] }
+export interface EffectivePermission { resource_server_identifier: string; permission_name: string; resource_server_name?: string; description?: string; sources: ('direct' | 'roles')[] }
 export interface VaultConnection { id: string; app_id: string; name: string; ready: boolean; fingerprint: string; created_at: string; updated_at: string; environment?: string; account_name?: string }
 export type EventDelivery = components['schemas']['EventsEventStreamDelivery']
 export type EventTestRequest = components['schemas']['EventsCreateEventStreamTestEventRequestContent']
@@ -814,6 +816,29 @@ export class Api {
     return this.tenantRequest(t, 'GET', userPath(id) + '/connected-accounts', { query: q })
   }
 
+  // Plan 38d: end the user's sessions and revoke their refresh tokens in one call.
+  revokeUserAccess(t: SystemTenant, id: string, body: { session_id?: string; preserve_refresh_tokens?: boolean } = {}): Promise<void> {
+    return this.tenantRequest(t, 'POST', '/api/v2/users/' + encodeURIComponent(id) + '/revoke-access', { body })
+  }
+  listUserEffectiveRoles(t: SystemTenant, id: string, from?: string): Promise<{ roles: EffectiveRole[]; next?: string }> {
+    return this.tenantRequest(t, 'GET', '/api/v2/users/' + encodeURIComponent(id) + '/effective-roles', { query: { take: 100, ...(from ? { from } : {}) } })
+  }
+  listUserEffectivePermissions(t: SystemTenant, id: string, api: string, from?: string): Promise<{ permissions: EffectivePermission[]; next?: string }> {
+    return this.tenantRequest(t, 'GET', '/api/v2/users/' + encodeURIComponent(id) + '/effective-permissions', { query: { take: 100, resource_server_identifier: api, ...(from ? { from } : {}) } })
+  }
+  // Risk assessment settings (Plan 38d).
+  getRiskAssessmentSettings(t: SystemTenant): Promise<{ enabled: boolean }> {
+    return this.tenantRequest(t, 'GET', '/api/v2/risk-assessments/settings')
+  }
+  updateRiskAssessmentSettings(t: SystemTenant, body: { enabled: boolean }): Promise<{ enabled: boolean }> {
+    return this.tenantRequest(t, 'PATCH', '/api/v2/risk-assessments/settings', { body })
+  }
+  getRiskNewDevice(t: SystemTenant): Promise<{ remember_for: number }> {
+    return this.tenantRequest(t, 'GET', '/api/v2/risk-assessments/settings/new-device')
+  }
+  updateRiskNewDevice(t: SystemTenant, body: { remember_for: number }): Promise<{ remember_for: number }> {
+    return this.tenantRequest(t, 'PATCH', '/api/v2/risk-assessments/settings/new-device', { body })
+  }
   deleteUserSessions(t: SystemTenant, id: string): Promise<void> {
     return this.tenantRequest(t, 'DELETE', userPath(id) + '/sessions')
   }

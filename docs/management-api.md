@@ -103,6 +103,16 @@ operators manage it.
 | `GET /api/v2/grants` | `read:grants` |
 | `DELETE /api/v2/grants`, `DELETE /api/v2/grants/{id}` | `delete:grants` |
 | `POST /api/v2/tickets/password-change`, `POST /api/v2/tickets/email-verification` | `create:user_tickets` |
+| `GET /api/v2/users/{id}/effective-roles` | `read:user_effective_roles` |
+| `GET /api/v2/users/{id}/effective-permissions` | `read:user_effective_permissions` |
+| `GET /api/v2/users/{id}/effective-permissions/sources/effective-roles` | `read:user_permission_source_roles` |
+| `POST /api/v2/users/{id}/revoke-access` | `delete:sessions` and `delete:refresh_tokens` |
+| `POST /api/v2/users/{id}/risk-assessments/clear` | `update:users` |
+| `GET /api/v2/clients/{id}/connections` | `read:connections` and one of `read:clients`, `read:client_summary` |
+| `GET /api/v2/device-credentials` | `read:device_credentials` (a user's own token may list its own) |
+| `POST /api/v2/device-credentials` | `create:current_user_device_credentials` (a user's own token) |
+| `DELETE /api/v2/device-credentials/{id}` | `delete:device_credentials` or `delete:current_user_device_credentials` (own) |
+| `GET`, `PATCH /api/v2/risk-assessments/settings[/new-device]` | `read:attack_protection`, `update:attack_protection` |
 | `POST /api/v2/jobs/users-imports` | `create:users` |
 | `POST /api/v2/jobs/users-exports` | `read:users` |
 | `POST /api/v2/jobs/verification-email` | `update:users` |
@@ -640,3 +650,51 @@ local console extension. Failed deliveries remain until successful redelivery or
 retention expiry. EventBridge configuration is stored disabled. See
 [Event streams](event-streams.md) for scopes, payload/privacy, retry semantics,
 Actions, retention, local differences and client examples.
+
+## Users: effective access, revoking access, device credentials (Plan 38d)
+
+- **Effective roles and permissions.** `GET /users/{id}/effective-roles` lists the
+  user's tenant roles assigned directly or through groups; each has `sources`
+  (`direct`, `groups`). `GET /users/{id}/effective-permissions?resource_server_identifier=`
+  lists one API's permissions held directly or through those roles (`sources`
+  `direct`, `roles`), exactly the permissions a token for that API carries: grants
+  the API no longer declares are left out. `.../sources/effective-roles?permission_name=`
+  lists the roles granting one permission. All three page with `from`/`take`
+  (1–100, 50 by default).
+- **`POST /users/{id}/revoke-access`** ends one session (`session_id`, which must be
+  the user's; another user's is `404` and nothing changes) or all of them and, unless
+  `preserve_refresh_tokens`, revokes their refresh tokens. It answers `202` after the
+  work is done; back-channel logout runs as for session deletion.
+- **Device credentials.** `GET /device-credentials?user_id=` lists a user's refresh
+  tokens (`refresh_token`, `rotating_refresh_token`, IDs as in `/refresh-tokens`) and
+  stored public keys (`public_key`). A user's own Management token (scopes
+  `create:current_user_device_credentials`, `delete:current_user_device_credentials`)
+  may read, add and delete only its own. Public keys are data only: no grant uses
+  them. Deleting a refresh-token entry revokes that token and keeps the user's grant.
+- **Risk assessments.** `/risk-assessments/settings` (`enabled`, `false` by default)
+  and `/settings/new-device` (`remember_for`, 1–365 days, 30 by default). When
+  disabled, Actions see no `event.authentication.riskAssessment` and the
+  `confidence-score` MFA policy treats every device as known. Known devices are bound
+  to the sign-in connection; `POST /users/{id}/risk-assessments/clear` with
+  `assessors: ["new-device"]` forgets them on one connection.
+
+## Applications: enabled connections (Plan 38d)
+
+`GET /clients/{id}/connections` lists the connections enabled for an application by
+connection ID, with a repeatable `strategy` filter, `from`/`take` paging and `fields`.
+
+## List parameters (Plan 38d)
+
+Every documented query parameter of a list route zeroauthy serves is honoured; a
+test compares the contract with Auth0's OpenAPI. Notable ones: `/clients` `q` (a
+subset of Lucene: `field:value`, quoted values, a trailing `*`, `AND`/`OR`, over
+`name`, `client_id`, `app_type` and `is_first_party`; with `from`/`take` only),
+`is_global`, `external_client_id` and `from`/`take`; `/roles` and `/custom-domains`
+`from`/`take`; `/logs` `search` and `sort` on any scalar log field;
+`include_totals` on a user's sessions and refresh tokens.
+
+## Retired Rules and Hooks (Plan 38d)
+
+Rules, rules-configs and Hooks are retired: the lists stay empty for the Deploy CLI,
+creating one is `403 feature_retired` (use Actions), reading or updating one by ID is
+`404`, and deleting succeeds (`204`).

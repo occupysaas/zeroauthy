@@ -849,6 +849,21 @@ func (e CimdPreviewExternalMetadataCreatedBy) Valid() bool {
 	}
 }
 
+// Defines values for ClearAssessorsRequestAssessors.
+const (
+	NewDevice ClearAssessorsRequestAssessors = "new-device"
+)
+
+// Valid indicates whether the value is a known member of the ClearAssessorsRequestAssessors enum.
+func (e ClearAssessorsRequestAssessors) Valid() bool {
+	switch e {
+	case NewDevice:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ClientAsyncApprovalNotificationChannels.
 const (
 	ClientAsyncApprovalNotificationChannelsEmail        ClientAsyncApprovalNotificationChannels = "email"
@@ -3474,6 +3489,42 @@ func (e DPoPPolicyRequiredFor) Valid() bool {
 	case AllClients:
 		return true
 	case PublicClients:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DeviceCredentialType.
+const (
+	DeviceCredentialTypePublicKey            DeviceCredentialType = "public_key"
+	DeviceCredentialTypeRefreshToken         DeviceCredentialType = "refresh_token"
+	DeviceCredentialTypeRotatingRefreshToken DeviceCredentialType = "rotating_refresh_token"
+)
+
+// Valid indicates whether the value is a known member of the DeviceCredentialType enum.
+func (e DeviceCredentialType) Valid() bool {
+	switch e {
+	case DeviceCredentialTypePublicKey:
+		return true
+	case DeviceCredentialTypeRefreshToken:
+		return true
+	case DeviceCredentialTypeRotatingRefreshToken:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DeviceCredentialCreateType.
+const (
+	DeviceCredentialCreateTypePublicKey DeviceCredentialCreateType = "public_key"
+)
+
+// Valid indicates whether the value is a known member of the DeviceCredentialCreateType enum.
+func (e DeviceCredentialCreateType) Valid() bool {
+	switch e {
+	case DeviceCredentialCreateTypePublicKey:
 		return true
 	default:
 		return false
@@ -8916,6 +8967,60 @@ func (e UserConnectedAccountAccessType) Valid() bool {
 	}
 }
 
+// Defines values for UserEffectivePermissionSources.
+const (
+	UserEffectivePermissionSourcesDirect UserEffectivePermissionSources = "direct"
+	UserEffectivePermissionSourcesRoles  UserEffectivePermissionSources = "roles"
+)
+
+// Valid indicates whether the value is a known member of the UserEffectivePermissionSources enum.
+func (e UserEffectivePermissionSources) Valid() bool {
+	switch e {
+	case UserEffectivePermissionSourcesDirect:
+		return true
+	case UserEffectivePermissionSourcesRoles:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UserEffectivePermissionRoleSources.
+const (
+	UserEffectivePermissionRoleSourcesDirect UserEffectivePermissionRoleSources = "direct"
+	UserEffectivePermissionRoleSourcesGroups UserEffectivePermissionRoleSources = "groups"
+)
+
+// Valid indicates whether the value is a known member of the UserEffectivePermissionRoleSources enum.
+func (e UserEffectivePermissionRoleSources) Valid() bool {
+	switch e {
+	case UserEffectivePermissionRoleSourcesDirect:
+		return true
+	case UserEffectivePermissionRoleSourcesGroups:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UserEffectiveRoleSources.
+const (
+	UserEffectiveRoleSourcesDirect UserEffectiveRoleSources = "direct"
+	UserEffectiveRoleSourcesGroups UserEffectiveRoleSources = "groups"
+)
+
+// Valid indicates whether the value is a known member of the UserEffectiveRoleSources enum.
+func (e UserEffectiveRoleSources) Valid() bool {
+	switch e {
+	case UserEffectiveRoleSourcesDirect:
+		return true
+	case UserEffectiveRoleSourcesGroups:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for UserSessionCookieMode.
 const (
 	UserSessionCookieModePersistent UserSessionCookieMode = "persistent"
@@ -8982,6 +9087,27 @@ const (
 func (e GetClientGrantsParamsDefaultFor) Valid() bool {
 	switch e {
 	case GetClientGrantsParamsDefaultForThirdPartyClients:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetDeviceCredentialsParamsType.
+const (
+	GetDeviceCredentialsParamsTypePublicKey            GetDeviceCredentialsParamsType = "public_key"
+	GetDeviceCredentialsParamsTypeRefreshToken         GetDeviceCredentialsParamsType = "refresh_token"
+	GetDeviceCredentialsParamsTypeRotatingRefreshToken GetDeviceCredentialsParamsType = "rotating_refresh_token"
+)
+
+// Valid indicates whether the value is a known member of the GetDeviceCredentialsParamsType enum.
+func (e GetDeviceCredentialsParamsType) Valid() bool {
+	switch e {
+	case GetDeviceCredentialsParamsTypePublicKey:
+		return true
+	case GetDeviceCredentialsParamsTypeRefreshToken:
+		return true
+	case GetDeviceCredentialsParamsTypeRotatingRefreshToken:
 		return true
 	default:
 		return false
@@ -9135,24 +9261,6 @@ func (e GetHooksParamsTriggerId) Valid() bool {
 	}
 }
 
-// Defines values for GetLogsParamsSort.
-const (
-	GetLogsParamsSortDate1  GetLogsParamsSort = "date:1"
-	GetLogsParamsSortDate11 GetLogsParamsSort = "date:-1"
-)
-
-// Valid indicates whether the value is a known member of the GetLogsParamsSort enum.
-func (e GetLogsParamsSort) Valid() bool {
-	switch e {
-	case GetLogsParamsSortDate1:
-		return true
-	case GetLogsParamsSortDate11:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for GetLogsParamsSearchEngine.
 const (
 	V3 GetLogsParamsSearchEngine = "v3"
@@ -9162,24 +9270,6 @@ const (
 func (e GetLogsParamsSearchEngine) Valid() bool {
 	switch e {
 	case V3:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for GetUserLogsParamsSort.
-const (
-	GetUserLogsParamsSortDate1  GetUserLogsParamsSort = "date:1"
-	GetUserLogsParamsSortDate11 GetUserLogsParamsSort = "date:-1"
-)
-
-// Valid indicates whether the value is a known member of the GetUserLogsParamsSort enum.
-func (e GetUserLogsParamsSort) Valid() bool {
-	switch e {
-	case GetUserLogsParamsSortDate1:
-		return true
-	case GetUserLogsParamsSortDate11:
 		return true
 	default:
 		return false
@@ -9811,6 +9901,15 @@ type CimdValidation struct {
 	Warnings   []string `json:"warnings"`
 }
 
+// ClearAssessorsRequest defines model for ClearAssessorsRequest.
+type ClearAssessorsRequest struct {
+	Assessors  []ClearAssessorsRequestAssessors `json:"assessors"`
+	Connection string                           `json:"connection"`
+}
+
+// ClearAssessorsRequestAssessors defines model for ClearAssessorsRequest.Assessors.
+type ClearAssessorsRequestAssessors string
+
 // Client An application.
 type Client struct {
 	// Addons Application add-ons. `samlp` (SAML2 Web App, Plan 37a) and `wsfed`
@@ -10088,6 +10187,20 @@ type ClientAuthenticationMethods struct {
 	PrivateKeyJwt *struct {
 		Credentials *[]ClientCredentialRef `json:"credentials,omitempty"`
 	} `json:"private_key_jwt,omitempty"`
+}
+
+// ClientCheckpointPage defines model for ClientCheckpointPage.
+type ClientCheckpointPage struct {
+	Clients []Client `json:"clients"`
+
+	// Next Exclusive cursor for the next page; omitted when there are no more results.
+	Next *string `json:"next,omitempty"`
+}
+
+// ClientConnectionPage defines model for ClientConnectionPage.
+type ClientConnectionPage struct {
+	Connections []map[string]interface{} `json:"connections"`
+	Next        *string                  `json:"next,omitempty"`
 }
 
 // ClientCreate A new application. Unknown fields are refused (`invalid_body`).
@@ -12847,6 +12960,14 @@ type CustomDomainTlsPolicy string
 // CustomDomainType defines model for CustomDomain.Type.
 type CustomDomainType string
 
+// CustomDomainCheckpointPage defines model for CustomDomainCheckpointPage.
+type CustomDomainCheckpointPage struct {
+	CustomDomains []CustomDomain `json:"custom_domains"`
+
+	// Next Exclusive cursor for the next page; omitted when there are no more results.
+	Next *string `json:"next,omitempty"`
+}
+
 // CustomDomainCreate defines model for CustomDomainCreate.
 type CustomDomainCreate struct {
 	CustomClientIpHeader   *string                               `json:"custom_client_ip_header,omitempty"`
@@ -12985,6 +13106,46 @@ type DefaultTokenQuotaSubject struct {
 type DeleteSynchronizedGroupsRequestContent struct {
 	// Groups Array of groups to remove from the selection set.
 	Groups []SynchronizedGroupSelectionId `json:"groups"`
+}
+
+// DeviceCredential defines model for DeviceCredential.
+type DeviceCredential struct {
+	ClientId   *string               `json:"client_id,omitempty"`
+	DeviceId   *string               `json:"device_id,omitempty"`
+	DeviceName *string               `json:"device_name,omitempty"`
+	Id         *string               `json:"id,omitempty"`
+	Type       *DeviceCredentialType `json:"type,omitempty"`
+	UserId     *string               `json:"user_id,omitempty"`
+}
+
+// DeviceCredentialType defines model for DeviceCredential.Type.
+type DeviceCredentialType string
+
+// DeviceCredentialCreate defines model for DeviceCredentialCreate.
+type DeviceCredentialCreate struct {
+	ClientId   *string                    `json:"client_id,omitempty"`
+	DeviceId   string                     `json:"device_id"`
+	DeviceName string                     `json:"device_name"`
+	Type       DeviceCredentialCreateType `json:"type"`
+
+	// Value The public key (PEM or JWK), at most 4 KiB.
+	Value string `json:"value"`
+}
+
+// DeviceCredentialCreateType defines model for DeviceCredentialCreate.Type.
+type DeviceCredentialCreateType string
+
+// DeviceCredentialCreated defines model for DeviceCredentialCreated.
+type DeviceCredentialCreated struct {
+	Id string `json:"id"`
+}
+
+// DeviceCredentialPage defines model for DeviceCredentialPage.
+type DeviceCredentialPage struct {
+	DeviceCredentials *[]DeviceCredential `json:"device_credentials,omitempty"`
+	Limit             *float32            `json:"limit,omitempty"`
+	Start             *float32            `json:"start,omitempty"`
+	Total             *float32            `json:"total,omitempty"`
 }
 
 // DirectoryProvisioning defines model for DirectoryProvisioning.
@@ -16902,6 +17063,22 @@ type ResourceServerSettingsTokenDialect string
 // among them. An empty body changes nothing.
 type ResourceServerUpdate = ResourceServerSettings
 
+// RevokeUserAccessRequest defines model for RevokeUserAccessRequest.
+type RevokeUserAccessRequest struct {
+	PreserveRefreshTokens *bool   `json:"preserve_refresh_tokens,omitempty"`
+	SessionId             *string `json:"session_id,omitempty"`
+}
+
+// RiskAssessmentsNewDevice defines model for RiskAssessmentsNewDevice.
+type RiskAssessmentsNewDevice struct {
+	RememberFor int `json:"remember_for"`
+}
+
+// RiskAssessmentsSettings defines model for RiskAssessmentsSettings.
+type RiskAssessmentsSettings struct {
+	Enabled bool `json:"enabled"`
+}
+
 // RoamingUVSettings defines model for RoamingUVSettings.
 type RoamingUVSettings struct {
 	UserVerification RoamingUVSettingsUserVerification `json:"user_verification"`
@@ -16918,6 +17095,13 @@ type Role struct {
 	// MyOrganizationVisible Local extension (Plan 42b, LR42b-2), on GET and PATCH /roles/{id} only, when the My Organization API's storage is available. Organization administrators may list and assign the role through the My Organization API.
 	MyOrganizationVisible *bool  `json:"my_organization_visible,omitempty"`
 	Name                  string `json:"name"`
+}
+
+// RoleCheckpointPage defines model for RoleCheckpointPage.
+type RoleCheckpointPage struct {
+	// Next Exclusive cursor for the next page; omitted when there are no more results.
+	Next  *string `json:"next,omitempty"`
+	Roles []Role  `json:"roles"`
 }
 
 // RoleCreate defines model for RoleCreate.
@@ -18270,6 +18454,58 @@ type UserCreate struct {
 	VerifyEmail *bool `json:"verify_email,omitempty"`
 }
 
+// UserEffectivePermission defines model for UserEffectivePermission.
+type UserEffectivePermission struct {
+	Description              *string                           `json:"description,omitempty"`
+	PermissionName           *string                           `json:"permission_name,omitempty"`
+	ResourceServerIdentifier *string                           `json:"resource_server_identifier,omitempty"`
+	ResourceServerName       *string                           `json:"resource_server_name,omitempty"`
+	Sources                  *[]UserEffectivePermissionSources `json:"sources,omitempty"`
+}
+
+// UserEffectivePermissionSources defines model for UserEffectivePermission.Sources.
+type UserEffectivePermissionSources string
+
+// UserEffectivePermissionPage defines model for UserEffectivePermissionPage.
+type UserEffectivePermissionPage struct {
+	Next        *string                   `json:"next,omitempty"`
+	Permissions []UserEffectivePermission `json:"permissions"`
+}
+
+// UserEffectivePermissionRole defines model for UserEffectivePermissionRole.
+type UserEffectivePermissionRole struct {
+	Description *string                               `json:"description,omitempty"`
+	Id          *string                               `json:"id,omitempty"`
+	Name        *string                               `json:"name,omitempty"`
+	Sources     *[]UserEffectivePermissionRoleSources `json:"sources,omitempty"`
+}
+
+// UserEffectivePermissionRoleSources defines model for UserEffectivePermissionRole.Sources.
+type UserEffectivePermissionRoleSources string
+
+// UserEffectivePermissionRolePage defines model for UserEffectivePermissionRolePage.
+type UserEffectivePermissionRolePage struct {
+	Next  *string                       `json:"next,omitempty"`
+	Roles []UserEffectivePermissionRole `json:"roles"`
+}
+
+// UserEffectiveRole defines model for UserEffectiveRole.
+type UserEffectiveRole struct {
+	Description string                     `json:"description"`
+	Id          string                     `json:"id"`
+	Name        string                     `json:"name"`
+	Sources     []UserEffectiveRoleSources `json:"sources"`
+}
+
+// UserEffectiveRoleSources defines model for UserEffectiveRole.Sources.
+type UserEffectiveRoleSources string
+
+// UserEffectiveRolePage defines model for UserEffectiveRolePage.
+type UserEffectiveRolePage struct {
+	Next  *string             `json:"next,omitempty"`
+	Roles []UserEffectiveRole `json:"roles"`
+}
+
 // UserGrant defines model for UserGrant.
 type UserGrant struct {
 	Audience string `json:"audience"`
@@ -18426,6 +18662,9 @@ type UserRefreshTokenPage struct {
 	// Next Pass as `from` for the next page; absent when the page is empty.
 	Next   *string            `json:"next,omitempty"`
 	Tokens []UserRefreshToken `json:"tokens"`
+
+	// Total Number of live results before checkpoint filtering; present only with include_totals=true.
+	Total *int `json:"total,omitempty"`
 }
 
 // UserRoleBatch defines model for UserRoleBatch.
@@ -18473,6 +18712,9 @@ type UserSessionPage struct {
 	// Next Pass as `from` for the next page; absent when the page is empty.
 	Next     *string       `json:"next,omitempty"`
 	Sessions []UserSession `json:"sessions"`
+
+	// Total Number of live results before checkpoint filtering; present only with include_totals=true.
+	Total *int `json:"total,omitempty"`
 }
 
 // UserUpdate Fields to change; unknown properties are `400 invalid_body`.
@@ -18811,6 +19053,13 @@ type ListClientGrantOrganizationsParams struct {
 
 // GetClientsParams defines parameters for GetClients.
 type GetClientsParams struct {
+	// Q Bounded Lucene subset over name, client_id, app_type and is_first_party; exact or suffix-wildcard terms joined with AND/OR. Requires checkpoint paging and cannot be combined with other filters.
+	Q                *string `form:"q,omitempty" json:"q,omitempty"`
+	IsGlobal         *bool   `form:"is_global,omitempty" json:"is_global,omitempty"`
+	ExternalClientId *string `form:"external_client_id,omitempty" json:"external_client_id,omitempty"`
+	From             *string `form:"from,omitempty" json:"from,omitempty"`
+	Take             *int    `form:"take,omitempty" json:"take,omitempty"`
+
 	// Page Page index of the results, from 0.
 	Page *Page `form:"page,omitempty" json:"page,omitempty"`
 
@@ -18843,6 +19092,24 @@ type GetClients200JSONResponseBody struct {
 
 // GetClientParams defines parameters for GetClient.
 type GetClientParams struct {
+	// Fields Comma-separated fields to include or, with `include_fields=false`, to leave out. `tenant` is always returned.
+	Fields *Fields `form:"fields,omitempty" json:"fields,omitempty"`
+
+	// IncludeFields Whether `fields` lists the fields to include (true) or to leave out (false).
+	IncludeFields *IncludeFields `form:"include_fields,omitempty" json:"include_fields,omitempty"`
+}
+
+// GetClientConnectionsParams defines parameters for GetClientConnections.
+type GetClientConnectionsParams struct {
+	// Strategy Only these strategies (repeatable).
+	Strategy *[]string `form:"strategy,omitempty" json:"strategy,omitempty"`
+
+	// From Checkpoint cursor (the previous page's next).
+	From *string `form:"from,omitempty" json:"from,omitempty"`
+
+	// Take Page size, 1 to 100 (50 by default).
+	Take *int `form:"take,omitempty" json:"take,omitempty"`
+
 	// Fields Comma-separated fields to include or, with `include_fields=false`, to leave out. `tenant` is always returned.
 	Fields *Fields `form:"fields,omitempty" json:"fields,omitempty"`
 
@@ -18958,7 +19225,9 @@ type DeleteConnectionUsersByEmailParams struct {
 
 // GetCustomDomainsParams defines parameters for GetCustomDomains.
 type GetCustomDomainsParams struct {
-	Q *string `form:"q,omitempty" json:"q,omitempty"`
+	From *string `form:"from,omitempty" json:"from,omitempty"`
+	Take *int    `form:"take,omitempty" json:"take,omitempty"`
+	Q    *string `form:"q,omitempty" json:"q,omitempty"`
 
 	// Fields Comma-separated fields to include or, with `include_fields=false`, to leave out. `tenant` is always returned.
 	Fields *Fields `form:"fields,omitempty" json:"fields,omitempty"`
@@ -18966,6 +19235,52 @@ type GetCustomDomainsParams struct {
 	// IncludeFields Whether `fields` lists the fields to include (true) or to leave out (false).
 	IncludeFields *IncludeFields `form:"include_fields,omitempty" json:"include_fields,omitempty"`
 	Sort          *string        `form:"sort,omitempty" json:"sort,omitempty"`
+}
+
+// GetCustomDomains200JSONResponseBody0 defines parameters for GetCustomDomains.
+type GetCustomDomains200JSONResponseBody0 = []CustomDomain
+
+// GetCustomDomains200JSONResponseBody defines parameters for GetCustomDomains.
+type GetCustomDomains200JSONResponseBody struct {
+	union json.RawMessage
+}
+
+// GetDeviceCredentialsParams defines parameters for GetDeviceCredentials.
+type GetDeviceCredentialsParams struct {
+	// Page Page index of the results, from 0.
+	Page *Page `form:"page,omitempty" json:"page,omitempty"`
+
+	// PerPage Number of results per page; more than 100 is refused (`invalid_query_string`).
+	PerPage *PerPage `form:"per_page,omitempty" json:"per_page,omitempty"`
+
+	// IncludeTotals Return an object with the list and `start`, `limit` and `total` instead of a bare array.
+	IncludeTotals *IncludeTotals `form:"include_totals,omitempty" json:"include_totals,omitempty"`
+
+	// Fields Comma-separated fields to include or, with `include_fields=false`, to leave out. `tenant` is always returned.
+	Fields *Fields `form:"fields,omitempty" json:"fields,omitempty"`
+
+	// IncludeFields Whether `fields` lists the fields to include (true) or to leave out (false).
+	IncludeFields *IncludeFields `form:"include_fields,omitempty" json:"include_fields,omitempty"`
+
+	// UserId The user.
+	UserId *string `form:"user_id,omitempty" json:"user_id,omitempty"`
+
+	// ClientId Only this application.
+	ClientId *string `form:"client_id,omitempty" json:"client_id,omitempty"`
+
+	// Type Only this type.
+	Type *GetDeviceCredentialsParamsType `form:"type,omitempty" json:"type,omitempty"`
+}
+
+// GetDeviceCredentialsParamsType defines parameters for GetDeviceCredentials.
+type GetDeviceCredentialsParamsType string
+
+// GetDeviceCredentials200JSONResponseBody0 defines parameters for GetDeviceCredentials.
+type GetDeviceCredentials200JSONResponseBody0 = []DeviceCredential
+
+// GetDeviceCredentials200JSONResponseBody defines parameters for GetDeviceCredentials.
+type GetDeviceCredentials200JSONResponseBody struct {
+	union json.RawMessage
 }
 
 // GetEmailProviderParams defines parameters for GetEmailProvider.
@@ -19185,6 +19500,27 @@ type GetHooksParams struct {
 // GetHooksParamsTriggerId defines parameters for GetHooks.
 type GetHooksParamsTriggerId string
 
+// PostHookJSONBody defines parameters for PostHook.
+type PostHookJSONBody = map[string]interface{}
+
+// GetHookParams defines parameters for GetHook.
+type GetHookParams struct {
+	// Fields Comma-separated fields to include or, with `include_fields=false`, to leave out. `tenant` is always returned.
+	Fields *Fields `form:"fields,omitempty" json:"fields,omitempty"`
+}
+
+// PatchHookJSONBody defines parameters for PatchHook.
+type PatchHookJSONBody = map[string]interface{}
+
+// DeleteHookSecretsJSONBody defines parameters for DeleteHookSecrets.
+type DeleteHookSecretsJSONBody = []string
+
+// PatchHookSecretsJSONBody defines parameters for PatchHookSecrets.
+type PatchHookSecretsJSONBody = map[string]interface{}
+
+// PostHookSecretsJSONBody defines parameters for PostHookSecrets.
+type PostHookSecretsJSONBody = map[string]interface{}
+
 // GetJobErrors200JSONResponseBody0 defines parameters for GetJobErrors.
 type GetJobErrors200JSONResponseBody0 = []JobError
 
@@ -19195,14 +19531,16 @@ type GetJobErrors200JSONResponseBody struct {
 
 // GetLogsParams defines parameters for GetLogs.
 type GetLogsParams struct {
+	Search *string `form:"search,omitempty" json:"search,omitempty"`
+
 	// Page 0-based; default 0; nonnegative; (page+1)*per_page <= 1000
 	Page *int `form:"page,omitempty" json:"page,omitempty"`
 
 	// PerPage 1..100; default 50 (local consistent lower bound)
 	PerPage *int `form:"per_page,omitempty" json:"per_page,omitempty"`
 
-	// Sort date:1 or date:-1; default date:-1
-	Sort *GetLogsParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
+	// Sort Public scalar log field followed by :1 (ascending) or :-1 (descending); default date:-1.
+	Sort *string `form:"sort,omitempty" json:"sort,omitempty"`
 
 	// Fields Comma-separated log object fields; empty means all; unknown fields rejected locally
 	Fields *string `form:"fields,omitempty" json:"fields,omitempty"`
@@ -19225,9 +19563,6 @@ type GetLogsParams struct {
 	// Take 1..100; default 50; from or presence of take selects checkpoint mode; take alone returns latest settled events ascending
 	Take *int `form:"take,omitempty" json:"take,omitempty"`
 }
-
-// GetLogsParamsSort defines parameters for GetLogs.
-type GetLogsParamsSort string
 
 // GetLogsParamsSearchEngine defines parameters for GetLogs.
 type GetLogsParamsSearchEngine string
@@ -19549,6 +19884,8 @@ type GetResourceServerParams struct {
 
 // GetRolesParams defines parameters for GetRoles.
 type GetRolesParams struct {
+	From          *string `form:"from,omitempty" json:"from,omitempty"`
+	Take          *int    `form:"take,omitempty" json:"take,omitempty"`
 	Page          *int    `form:"page,omitempty" json:"page,omitempty"`
 	PerPage       *int    `form:"per_page,omitempty" json:"per_page,omitempty"`
 	IncludeTotals *bool   `form:"include_totals,omitempty" json:"include_totals,omitempty"`
@@ -19624,6 +19961,24 @@ type GetRulesParams struct {
 	IncludeFields *IncludeFields `form:"include_fields,omitempty" json:"include_fields,omitempty"`
 }
 
+// PostRuleJSONBody defines parameters for PostRule.
+type PostRuleJSONBody = map[string]interface{}
+
+// PutRulesConfigJSONBody defines parameters for PutRulesConfig.
+type PutRulesConfigJSONBody = map[string]interface{}
+
+// GetRuleParams defines parameters for GetRule.
+type GetRuleParams struct {
+	// Fields Comma-separated fields to include or, with `include_fields=false`, to leave out. `tenant` is always returned.
+	Fields *Fields `form:"fields,omitempty" json:"fields,omitempty"`
+
+	// IncludeFields Whether `fields` lists the fields to include (true) or to leave out (false).
+	IncludeFields *IncludeFields `form:"include_fields,omitempty" json:"include_fields,omitempty"`
+}
+
+// PatchRuleJSONBody defines parameters for PatchRule.
+type PatchRuleJSONBody = map[string]interface{}
+
 // ListSelfServiceProfilesParams defines parameters for ListSelfServiceProfiles.
 type ListSelfServiceProfilesParams struct {
 	// Page Page index of the results to return. First page is 0.
@@ -19687,6 +20042,8 @@ type GetUserBlocksParams struct {
 
 // GetUsersParams defines parameters for GetUsers.
 type GetUsersParams struct {
+	PrimaryOrder *bool `form:"primary_order,omitempty" json:"primary_order,omitempty"`
+
 	// Page Page index of the results, from 0.
 	Page *Page `form:"page,omitempty" json:"page,omitempty"`
 
@@ -19761,6 +20118,42 @@ type GetUserConnectedAccountsParams struct {
 	From *string `form:"from,omitempty" json:"from,omitempty"`
 }
 
+// GetUserEffectivePermissionsParams defines parameters for GetUserEffectivePermissions.
+type GetUserEffectivePermissionsParams struct {
+	// From Checkpoint cursor (the previous page's next).
+	From *string `form:"from,omitempty" json:"from,omitempty"`
+
+	// Take Page size, 1 to 100 (50 by default).
+	Take *int `form:"take,omitempty" json:"take,omitempty"`
+
+	// ResourceServerIdentifier The API identifier.
+	ResourceServerIdentifier string `form:"resource_server_identifier" json:"resource_server_identifier"`
+}
+
+// GetUserEffectivePermissionRoleSourcesParams defines parameters for GetUserEffectivePermissionRoleSources.
+type GetUserEffectivePermissionRoleSourcesParams struct {
+	// From Checkpoint cursor (the previous page's next).
+	From *string `form:"from,omitempty" json:"from,omitempty"`
+
+	// Take Page size, 1 to 100 (50 by default).
+	Take *int `form:"take,omitempty" json:"take,omitempty"`
+
+	// ResourceServerIdentifier The API identifier.
+	ResourceServerIdentifier string `form:"resource_server_identifier" json:"resource_server_identifier"`
+
+	// PermissionName The permission name.
+	PermissionName string `form:"permission_name" json:"permission_name"`
+}
+
+// GetUserEffectiveRolesParams defines parameters for GetUserEffectiveRoles.
+type GetUserEffectiveRolesParams struct {
+	// From Checkpoint cursor (the previous page's next).
+	From *string `form:"from,omitempty" json:"from,omitempty"`
+
+	// Take Page size, 1 to 100 (50 by default).
+	Take *int `form:"take,omitempty" json:"take,omitempty"`
+}
+
 // ListUserRoleSourceGroupsParams defines parameters for ListUserRoleSourceGroups.
 type ListUserRoleSourceGroupsParams struct {
 	RoleId string `form:"role_id" json:"role_id"`
@@ -19803,15 +20196,12 @@ type GetUserLogsParams struct {
 	// PerPage 1..100; default 50 (local consistent lower bound)
 	PerPage *int `form:"per_page,omitempty" json:"per_page,omitempty"`
 
-	// Sort date:1 or date:-1; default date:-1
-	Sort *GetUserLogsParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
+	// Sort Public scalar log field followed by :1 (ascending) or :-1 (descending); default date:-1.
+	Sort *string `form:"sort,omitempty" json:"sort,omitempty"`
 
 	// IncludeTotals default false; true returns {logs,start,limit,length,total}; total is matching count capped at 1000 locally
 	IncludeTotals *bool `form:"include_totals,omitempty" json:"include_totals,omitempty"`
 }
-
-// GetUserLogsParamsSort defines parameters for GetUserLogs.
-type GetUserLogsParamsSort string
 
 // DeleteUserMultifactorParamsProvider defines parameters for DeleteUserMultifactor.
 type DeleteUserMultifactorParamsProvider string
@@ -19859,6 +20249,8 @@ type GetUserPermissions200JSONResponseBody struct {
 
 // GetUserRefreshTokensParams defines parameters for GetUserRefreshTokens.
 type GetUserRefreshTokensParams struct {
+	IncludeTotals *bool `form:"include_totals,omitempty" json:"include_totals,omitempty"`
+
 	// Take Page size, 1 to 100 (50 by default).
 	Take *int `form:"take,omitempty" json:"take,omitempty"`
 
@@ -19883,6 +20275,8 @@ type GetUserRoles200JSONResponseBody struct {
 
 // GetUserSessionsParams defines parameters for GetUserSessions.
 type GetUserSessionsParams struct {
+	IncludeTotals *bool `form:"include_totals,omitempty" json:"include_totals,omitempty"`
+
 	// Take Page size, 1 to 100 (50 by default).
 	Take *int `form:"take,omitempty" json:"take,omitempty"`
 
@@ -20103,6 +20497,9 @@ type SetDefaultCustomDomainJSONRequestBody = CustomDomainDefaultUpdate
 // UpdateCustomDomainJSONRequestBody defines body for UpdateCustomDomain for application/json ContentType.
 type UpdateCustomDomainJSONRequestBody = CustomDomainUpdate
 
+// PostDeviceCredentialsJSONRequestBody defines body for PostDeviceCredentials for application/json ContentType.
+type PostDeviceCredentialsJSONRequestBody = DeviceCredentialCreate
+
 // CreateEmailTemplateJSONRequestBody defines body for CreateEmailTemplate for application/json ContentType.
 type CreateEmailTemplateJSONRequestBody = EmailTemplate
 
@@ -20226,6 +20623,21 @@ type SetGuardianPoliciesJSONRequestBody = MFASetGuardianPoliciesRequest
 // SetGuardianSettingsJSONRequestBody defines body for SetGuardianSettings for application/json ContentType.
 type SetGuardianSettingsJSONRequestBody = MFASetGuardianSettingsRequest
 
+// PostHookJSONRequestBody defines body for PostHook for application/json ContentType.
+type PostHookJSONRequestBody = PostHookJSONBody
+
+// PatchHookJSONRequestBody defines body for PatchHook for application/json ContentType.
+type PatchHookJSONRequestBody = PatchHookJSONBody
+
+// DeleteHookSecretsJSONRequestBody defines body for DeleteHookSecrets for application/json ContentType.
+type DeleteHookSecretsJSONRequestBody = DeleteHookSecretsJSONBody
+
+// PatchHookSecretsJSONRequestBody defines body for PatchHookSecrets for application/json ContentType.
+type PatchHookSecretsJSONRequestBody = PatchHookSecretsJSONBody
+
+// PostHookSecretsJSONRequestBody defines body for PostHookSecrets for application/json ContentType.
+type PostHookSecretsJSONRequestBody = PostHookSecretsJSONBody
+
 // CreateUsersExportJobJSONRequestBody defines body for CreateUsersExportJob for application/json ContentType.
 type CreateUsersExportJobJSONRequestBody = UsersExportJobCreate
 
@@ -20331,6 +20743,12 @@ type CreateResourceServerJSONRequestBody = ResourceServerCreate
 // UpdateResourceServerJSONRequestBody defines body for UpdateResourceServer for application/json ContentType.
 type UpdateResourceServerJSONRequestBody = ResourceServerUpdate
 
+// PatchRiskAssessmentsSettingsJSONRequestBody defines body for PatchRiskAssessmentsSettings for application/json ContentType.
+type PatchRiskAssessmentsSettingsJSONRequestBody = RiskAssessmentsSettings
+
+// PatchRiskAssessmentsNewDeviceJSONRequestBody defines body for PatchRiskAssessmentsNewDevice for application/json ContentType.
+type PatchRiskAssessmentsNewDeviceJSONRequestBody = RiskAssessmentsNewDevice
+
 // PostRolesJSONRequestBody defines body for PostRoles for application/json ContentType.
 type PostRolesJSONRequestBody = RoleCreate
 
@@ -20351,6 +20769,15 @@ type PostRolePermissionsJSONRequestBody = RBACPermissionBatch
 
 // PostRoleUsersJSONRequestBody defines body for PostRoleUsers for application/json ContentType.
 type PostRoleUsersJSONRequestBody = RoleUserBatch
+
+// PostRuleJSONRequestBody defines body for PostRule for application/json ContentType.
+type PostRuleJSONRequestBody = PostRuleJSONBody
+
+// PutRulesConfigJSONRequestBody defines body for PutRulesConfig for application/json ContentType.
+type PutRulesConfigJSONRequestBody = PutRulesConfigJSONBody
+
+// PatchRuleJSONRequestBody defines body for PatchRule for application/json ContentType.
+type PatchRuleJSONRequestBody = PatchRuleJSONBody
 
 // CreateSelfServiceProfileJSONRequestBody defines body for CreateSelfServiceProfile for application/json ContentType.
 type CreateSelfServiceProfileJSONRequestBody = CreateSelfServiceProfileRequestContent
@@ -20417,6 +20844,12 @@ type DeleteUserPermissionsJSONRequestBody = RBACPermissionBatch
 
 // PostUserPermissionsJSONRequestBody defines body for PostUserPermissions for application/json ContentType.
 type PostUserPermissionsJSONRequestBody = RBACPermissionBatch
+
+// PostUserRevokeAccessJSONRequestBody defines body for PostUserRevokeAccess for application/json ContentType.
+type PostUserRevokeAccessJSONRequestBody = RevokeUserAccessRequest
+
+// PostUserRiskAssessmentsClearJSONRequestBody defines body for PostUserRiskAssessmentsClear for application/json ContentType.
+type PostUserRiskAssessmentsClearJSONRequestBody = ClearAssessorsRequest
 
 // DeleteUserRolesJSONRequestBody defines body for DeleteUserRoles for application/json ContentType.
 type DeleteUserRolesJSONRequestBody = UserRoleBatch
@@ -30875,6 +31308,32 @@ func (t *GetClients200JSONResponseBody) MergeClientPage(v ClientPage) error {
 	return err
 }
 
+// AsClientCheckpointPage returns the union data inside the GetClients200JSONResponseBody as a ClientCheckpointPage
+func (t GetClients200JSONResponseBody) AsClientCheckpointPage() (ClientCheckpointPage, error) {
+	var body ClientCheckpointPage
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromClientCheckpointPage overwrites any union data inside the GetClients200JSONResponseBody as the provided ClientCheckpointPage
+func (t *GetClients200JSONResponseBody) FromClientCheckpointPage(v ClientCheckpointPage) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeClientCheckpointPage performs a merge with any union data inside the GetClients200JSONResponseBody, using the provided ClientCheckpointPage
+func (t *GetClients200JSONResponseBody) MergeClientCheckpointPage(v ClientCheckpointPage) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 func (t GetClients200JSONResponseBody) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
@@ -30969,6 +31428,130 @@ func (t GetConnections200JSONResponseBody) MarshalJSON() ([]byte, error) {
 }
 
 func (t *GetConnections200JSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsGetCustomDomains200JSONResponseBody0 returns the union data inside the GetCustomDomains200JSONResponseBody as a GetCustomDomains200JSONResponseBody0
+func (t GetCustomDomains200JSONResponseBody) AsGetCustomDomains200JSONResponseBody0() (GetCustomDomains200JSONResponseBody0, error) {
+	var body GetCustomDomains200JSONResponseBody0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromGetCustomDomains200JSONResponseBody0 overwrites any union data inside the GetCustomDomains200JSONResponseBody as the provided GetCustomDomains200JSONResponseBody0
+func (t *GetCustomDomains200JSONResponseBody) FromGetCustomDomains200JSONResponseBody0(v GetCustomDomains200JSONResponseBody0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeGetCustomDomains200JSONResponseBody0 performs a merge with any union data inside the GetCustomDomains200JSONResponseBody, using the provided GetCustomDomains200JSONResponseBody0
+func (t *GetCustomDomains200JSONResponseBody) MergeGetCustomDomains200JSONResponseBody0(v GetCustomDomains200JSONResponseBody0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCustomDomainCheckpointPage returns the union data inside the GetCustomDomains200JSONResponseBody as a CustomDomainCheckpointPage
+func (t GetCustomDomains200JSONResponseBody) AsCustomDomainCheckpointPage() (CustomDomainCheckpointPage, error) {
+	var body CustomDomainCheckpointPage
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCustomDomainCheckpointPage overwrites any union data inside the GetCustomDomains200JSONResponseBody as the provided CustomDomainCheckpointPage
+func (t *GetCustomDomains200JSONResponseBody) FromCustomDomainCheckpointPage(v CustomDomainCheckpointPage) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCustomDomainCheckpointPage performs a merge with any union data inside the GetCustomDomains200JSONResponseBody, using the provided CustomDomainCheckpointPage
+func (t *GetCustomDomains200JSONResponseBody) MergeCustomDomainCheckpointPage(v CustomDomainCheckpointPage) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t GetCustomDomains200JSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *GetCustomDomains200JSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsGetDeviceCredentials200JSONResponseBody0 returns the union data inside the GetDeviceCredentials200JSONResponseBody as a GetDeviceCredentials200JSONResponseBody0
+func (t GetDeviceCredentials200JSONResponseBody) AsGetDeviceCredentials200JSONResponseBody0() (GetDeviceCredentials200JSONResponseBody0, error) {
+	var body GetDeviceCredentials200JSONResponseBody0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromGetDeviceCredentials200JSONResponseBody0 overwrites any union data inside the GetDeviceCredentials200JSONResponseBody as the provided GetDeviceCredentials200JSONResponseBody0
+func (t *GetDeviceCredentials200JSONResponseBody) FromGetDeviceCredentials200JSONResponseBody0(v GetDeviceCredentials200JSONResponseBody0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeGetDeviceCredentials200JSONResponseBody0 performs a merge with any union data inside the GetDeviceCredentials200JSONResponseBody, using the provided GetDeviceCredentials200JSONResponseBody0
+func (t *GetDeviceCredentials200JSONResponseBody) MergeGetDeviceCredentials200JSONResponseBody0(v GetDeviceCredentials200JSONResponseBody0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsDeviceCredentialPage returns the union data inside the GetDeviceCredentials200JSONResponseBody as a DeviceCredentialPage
+func (t GetDeviceCredentials200JSONResponseBody) AsDeviceCredentialPage() (DeviceCredentialPage, error) {
+	var body DeviceCredentialPage
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromDeviceCredentialPage overwrites any union data inside the GetDeviceCredentials200JSONResponseBody as the provided DeviceCredentialPage
+func (t *GetDeviceCredentials200JSONResponseBody) FromDeviceCredentialPage(v DeviceCredentialPage) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeDeviceCredentialPage performs a merge with any union data inside the GetDeviceCredentials200JSONResponseBody, using the provided DeviceCredentialPage
+func (t *GetDeviceCredentials200JSONResponseBody) MergeDeviceCredentialPage(v DeviceCredentialPage) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t GetDeviceCredentials200JSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *GetDeviceCredentials200JSONResponseBody) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -31713,6 +32296,32 @@ func (t *GetRoles200JSONResponseBody) FromRolePage(v RolePage) error {
 
 // MergeRolePage performs a merge with any union data inside the GetRoles200JSONResponseBody, using the provided RolePage
 func (t *GetRoles200JSONResponseBody) MergeRolePage(v RolePage) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRoleCheckpointPage returns the union data inside the GetRoles200JSONResponseBody as a RoleCheckpointPage
+func (t GetRoles200JSONResponseBody) AsRoleCheckpointPage() (RoleCheckpointPage, error) {
+	var body RoleCheckpointPage
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRoleCheckpointPage overwrites any union data inside the GetRoles200JSONResponseBody as the provided RoleCheckpointPage
+func (t *GetRoles200JSONResponseBody) FromRoleCheckpointPage(v RoleCheckpointPage) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRoleCheckpointPage performs a merge with any union data inside the GetRoles200JSONResponseBody, using the provided RoleCheckpointPage
+func (t *GetRoles200JSONResponseBody) MergeRoleCheckpointPage(v RoleCheckpointPage) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -32521,6 +33130,9 @@ type ServerInterface interface {
 	// UpdateClient Update an application
 	// (PATCH /api/v2/clients/{id})
 	UpdateClient(w http.ResponseWriter, r *http.Request, id string)
+	// GetClientConnections List a client's enabled connections
+	// (GET /api/v2/clients/{id}/connections)
+	GetClientConnections(w http.ResponseWriter, r *http.Request, id string, params GetClientConnectionsParams)
 	// GetClientCredentials List an application's credentials
 	// (GET /api/v2/clients/{id}/credentials)
 	GetClientCredentials(w http.ResponseWriter, r *http.Request, id string)
@@ -32683,6 +33295,15 @@ type ServerInterface interface {
 	// VerifyCustomDomain Verify a custom domain
 	// (POST /api/v2/custom-domains/{id}/verify)
 	VerifyCustomDomain(w http.ResponseWriter, r *http.Request, id string)
+	// GetDeviceCredentials List device credentials
+	// (GET /api/v2/device-credentials)
+	GetDeviceCredentials(w http.ResponseWriter, r *http.Request, params GetDeviceCredentialsParams)
+	// PostDeviceCredentials Create a public key device credential
+	// (POST /api/v2/device-credentials)
+	PostDeviceCredentials(w http.ResponseWriter, r *http.Request)
+	// DeleteDeviceCredential Delete a device credential
+	// (DELETE /api/v2/device-credentials/{id})
+	DeleteDeviceCredential(w http.ResponseWriter, r *http.Request, id string)
 	// CreateEmailTemplate Create a named email template.
 	// (POST /api/v2/email-templates)
 	CreateEmailTemplate(w http.ResponseWriter, r *http.Request)
@@ -32953,6 +33574,30 @@ type ServerInterface interface {
 	// GetHooks Return an empty compatibility list for retired Hooks.
 	// (GET /api/v2/hooks)
 	GetHooks(w http.ResponseWriter, r *http.Request, params GetHooksParams)
+	// PostHook PostHook (retired)
+	// (POST /api/v2/hooks)
+	PostHook(w http.ResponseWriter, r *http.Request)
+	// DeleteHook DeleteHook (retired)
+	// (DELETE /api/v2/hooks/{id})
+	DeleteHook(w http.ResponseWriter, r *http.Request, id string)
+	// GetHook GetHook (retired)
+	// (GET /api/v2/hooks/{id})
+	GetHook(w http.ResponseWriter, r *http.Request, id string, params GetHookParams)
+	// PatchHook PatchHook (retired)
+	// (PATCH /api/v2/hooks/{id})
+	PatchHook(w http.ResponseWriter, r *http.Request, id string)
+	// DeleteHookSecrets DeleteHookSecrets (retired)
+	// (DELETE /api/v2/hooks/{id}/secrets)
+	DeleteHookSecrets(w http.ResponseWriter, r *http.Request, id string)
+	// GetHookSecrets GetHookSecrets (retired)
+	// (GET /api/v2/hooks/{id}/secrets)
+	GetHookSecrets(w http.ResponseWriter, r *http.Request, id string)
+	// PatchHookSecrets PatchHookSecrets (retired)
+	// (PATCH /api/v2/hooks/{id}/secrets)
+	PatchHookSecrets(w http.ResponseWriter, r *http.Request, id string)
+	// PostHookSecrets PostHookSecrets (retired)
+	// (POST /api/v2/hooks/{id}/secrets)
+	PostHookSecrets(w http.ResponseWriter, r *http.Request, id string)
 	// CreateUsersExportJob Export users to a file
 	// (POST /api/v2/jobs/users-exports)
 	CreateUsersExportJob(w http.ResponseWriter, r *http.Request)
@@ -33220,6 +33865,18 @@ type ServerInterface interface {
 	// UpdateResourceServer Update an API
 	// (PATCH /api/v2/resource-servers/{id})
 	UpdateResourceServer(w http.ResponseWriter, r *http.Request, id string)
+	// GetRiskAssessmentsSettings Get risk assessment settings
+	// (GET /api/v2/risk-assessments/settings)
+	GetRiskAssessmentsSettings(w http.ResponseWriter, r *http.Request)
+	// PatchRiskAssessmentsSettings Update risk assessment settings
+	// (PATCH /api/v2/risk-assessments/settings)
+	PatchRiskAssessmentsSettings(w http.ResponseWriter, r *http.Request)
+	// GetRiskAssessmentsNewDevice Get new-device assessor settings
+	// (GET /api/v2/risk-assessments/settings/new-device)
+	GetRiskAssessmentsNewDevice(w http.ResponseWriter, r *http.Request)
+	// PatchRiskAssessmentsNewDevice Update new-device assessor settings
+	// (PATCH /api/v2/risk-assessments/settings/new-device)
+	PatchRiskAssessmentsNewDevice(w http.ResponseWriter, r *http.Request)
 	// GetRoles GetRoles in the current tenant
 	// (GET /api/v2/roles)
 	GetRoles(w http.ResponseWriter, r *http.Request, params GetRolesParams)
@@ -33262,9 +33919,27 @@ type ServerInterface interface {
 	// GetRules Return an empty compatibility list for retired Rules.
 	// (GET /api/v2/rules)
 	GetRules(w http.ResponseWriter, r *http.Request, params GetRulesParams)
+	// PostRule PostRule (retired)
+	// (POST /api/v2/rules)
+	PostRule(w http.ResponseWriter, r *http.Request)
 	// GetRulesConfigs Return no retired Rules configuration keys.
 	// (GET /api/v2/rules-configs)
 	GetRulesConfigs(w http.ResponseWriter, r *http.Request)
+	// DeleteRulesConfig DeleteRulesConfig (retired)
+	// (DELETE /api/v2/rules-configs/{key})
+	DeleteRulesConfig(w http.ResponseWriter, r *http.Request, key string)
+	// PutRulesConfig PutRulesConfig (retired)
+	// (PUT /api/v2/rules-configs/{key})
+	PutRulesConfig(w http.ResponseWriter, r *http.Request, key string)
+	// DeleteRule DeleteRule (retired)
+	// (DELETE /api/v2/rules/{id})
+	DeleteRule(w http.ResponseWriter, r *http.Request, id string)
+	// GetRule GetRule (retired)
+	// (GET /api/v2/rules/{id})
+	GetRule(w http.ResponseWriter, r *http.Request, id string, params GetRuleParams)
+	// PatchRule PatchRule (retired)
+	// (PATCH /api/v2/rules/{id})
+	PatchRule(w http.ResponseWriter, r *http.Request, id string)
 	// ListSelfServiceProfiles Get self-service profiles
 	// (GET /api/v2/self-service-profiles)
 	ListSelfServiceProfiles(w http.ResponseWriter, r *http.Request, params ListSelfServiceProfilesParams)
@@ -33394,6 +34069,15 @@ type ServerInterface interface {
 	// GetUserConnectedAccounts List a user's connected accounts
 	// (GET /api/v2/users/{id}/connected-accounts)
 	GetUserConnectedAccounts(w http.ResponseWriter, r *http.Request, id string, params GetUserConnectedAccountsParams)
+	// GetUserEffectivePermissions List a user's effective permissions
+	// (GET /api/v2/users/{id}/effective-permissions)
+	GetUserEffectivePermissions(w http.ResponseWriter, r *http.Request, id string, params GetUserEffectivePermissionsParams)
+	// GetUserEffectivePermissionRoleSources List the roles granting a user a permission
+	// (GET /api/v2/users/{id}/effective-permissions/sources/effective-roles)
+	GetUserEffectivePermissionRoleSources(w http.ResponseWriter, r *http.Request, id string, params GetUserEffectivePermissionRoleSourcesParams)
+	// GetUserEffectiveRoles List a user's effective roles
+	// (GET /api/v2/users/{id}/effective-roles)
+	GetUserEffectiveRoles(w http.ResponseWriter, r *http.Request, id string, params GetUserEffectiveRolesParams)
 	// ListUserRoleSourceGroups List the groups that grant a user a role
 	// (GET /api/v2/users/{id}/effective-roles/sources/groups)
 	ListUserRoleSourceGroups(w http.ResponseWriter, r *http.Request, id string, params ListUserRoleSourceGroupsParams)
@@ -33439,6 +34123,12 @@ type ServerInterface interface {
 	// GetUserRefreshTokens List a user's refresh tokens
 	// (GET /api/v2/users/{id}/refresh-tokens)
 	GetUserRefreshTokens(w http.ResponseWriter, r *http.Request, id string, params GetUserRefreshTokensParams)
+	// PostUserRevokeAccess Revoke a user's sessions and refresh tokens
+	// (POST /api/v2/users/{id}/revoke-access)
+	PostUserRevokeAccess(w http.ResponseWriter, r *http.Request, id string)
+	// PostUserRiskAssessmentsClear Clear a user's risk assessors
+	// (POST /api/v2/users/{id}/risk-assessments/clear)
+	PostUserRiskAssessmentsClear(w http.ResponseWriter, r *http.Request, id string)
 	// DeleteUserRoles DeleteUserRoles in the current tenant
 	// (DELETE /api/v2/users/{id}/roles)
 	DeleteUserRoles(w http.ResponseWriter, r *http.Request, id string)
@@ -34060,6 +34750,12 @@ func (_ Unimplemented) UpdateClient(w http.ResponseWriter, r *http.Request, id s
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
+// GetClientConnections List a client's enabled connections
+// (GET /api/v2/clients/{id}/connections)
+func (_ Unimplemented) GetClientConnections(w http.ResponseWriter, r *http.Request, id string, params GetClientConnectionsParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
 // GetClientCredentials List an application's credentials
 // (GET /api/v2/clients/{id}/credentials)
 func (_ Unimplemented) GetClientCredentials(w http.ResponseWriter, r *http.Request, id string) {
@@ -34381,6 +35077,24 @@ func (_ Unimplemented) TestCustomDomain(w http.ResponseWriter, r *http.Request, 
 // VerifyCustomDomain Verify a custom domain
 // (POST /api/v2/custom-domains/{id}/verify)
 func (_ Unimplemented) VerifyCustomDomain(w http.ResponseWriter, r *http.Request, id string) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetDeviceCredentials List device credentials
+// (GET /api/v2/device-credentials)
+func (_ Unimplemented) GetDeviceCredentials(w http.ResponseWriter, r *http.Request, params GetDeviceCredentialsParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// PostDeviceCredentials Create a public key device credential
+// (POST /api/v2/device-credentials)
+func (_ Unimplemented) PostDeviceCredentials(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// DeleteDeviceCredential Delete a device credential
+// (DELETE /api/v2/device-credentials/{id})
+func (_ Unimplemented) DeleteDeviceCredential(w http.ResponseWriter, r *http.Request, id string) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
@@ -34924,6 +35638,54 @@ func (_ Unimplemented) GetHooks(w http.ResponseWriter, r *http.Request, params G
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
+// PostHook PostHook (retired)
+// (POST /api/v2/hooks)
+func (_ Unimplemented) PostHook(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// DeleteHook DeleteHook (retired)
+// (DELETE /api/v2/hooks/{id})
+func (_ Unimplemented) DeleteHook(w http.ResponseWriter, r *http.Request, id string) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetHook GetHook (retired)
+// (GET /api/v2/hooks/{id})
+func (_ Unimplemented) GetHook(w http.ResponseWriter, r *http.Request, id string, params GetHookParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// PatchHook PatchHook (retired)
+// (PATCH /api/v2/hooks/{id})
+func (_ Unimplemented) PatchHook(w http.ResponseWriter, r *http.Request, id string) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// DeleteHookSecrets DeleteHookSecrets (retired)
+// (DELETE /api/v2/hooks/{id}/secrets)
+func (_ Unimplemented) DeleteHookSecrets(w http.ResponseWriter, r *http.Request, id string) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetHookSecrets GetHookSecrets (retired)
+// (GET /api/v2/hooks/{id}/secrets)
+func (_ Unimplemented) GetHookSecrets(w http.ResponseWriter, r *http.Request, id string) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// PatchHookSecrets PatchHookSecrets (retired)
+// (PATCH /api/v2/hooks/{id}/secrets)
+func (_ Unimplemented) PatchHookSecrets(w http.ResponseWriter, r *http.Request, id string) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// PostHookSecrets PostHookSecrets (retired)
+// (POST /api/v2/hooks/{id}/secrets)
+func (_ Unimplemented) PostHookSecrets(w http.ResponseWriter, r *http.Request, id string) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
 // CreateUsersExportJob Export users to a file
 // (POST /api/v2/jobs/users-exports)
 func (_ Unimplemented) CreateUsersExportJob(w http.ResponseWriter, r *http.Request) {
@@ -35458,6 +36220,30 @@ func (_ Unimplemented) UpdateResourceServer(w http.ResponseWriter, r *http.Reque
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
+// GetRiskAssessmentsSettings Get risk assessment settings
+// (GET /api/v2/risk-assessments/settings)
+func (_ Unimplemented) GetRiskAssessmentsSettings(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// PatchRiskAssessmentsSettings Update risk assessment settings
+// (PATCH /api/v2/risk-assessments/settings)
+func (_ Unimplemented) PatchRiskAssessmentsSettings(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetRiskAssessmentsNewDevice Get new-device assessor settings
+// (GET /api/v2/risk-assessments/settings/new-device)
+func (_ Unimplemented) GetRiskAssessmentsNewDevice(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// PatchRiskAssessmentsNewDevice Update new-device assessor settings
+// (PATCH /api/v2/risk-assessments/settings/new-device)
+func (_ Unimplemented) PatchRiskAssessmentsNewDevice(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
 // GetRoles GetRoles in the current tenant
 // (GET /api/v2/roles)
 func (_ Unimplemented) GetRoles(w http.ResponseWriter, r *http.Request, params GetRolesParams) {
@@ -35542,9 +36328,45 @@ func (_ Unimplemented) GetRules(w http.ResponseWriter, r *http.Request, params G
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
+// PostRule PostRule (retired)
+// (POST /api/v2/rules)
+func (_ Unimplemented) PostRule(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
 // GetRulesConfigs Return no retired Rules configuration keys.
 // (GET /api/v2/rules-configs)
 func (_ Unimplemented) GetRulesConfigs(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// DeleteRulesConfig DeleteRulesConfig (retired)
+// (DELETE /api/v2/rules-configs/{key})
+func (_ Unimplemented) DeleteRulesConfig(w http.ResponseWriter, r *http.Request, key string) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// PutRulesConfig PutRulesConfig (retired)
+// (PUT /api/v2/rules-configs/{key})
+func (_ Unimplemented) PutRulesConfig(w http.ResponseWriter, r *http.Request, key string) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// DeleteRule DeleteRule (retired)
+// (DELETE /api/v2/rules/{id})
+func (_ Unimplemented) DeleteRule(w http.ResponseWriter, r *http.Request, id string) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetRule GetRule (retired)
+// (GET /api/v2/rules/{id})
+func (_ Unimplemented) GetRule(w http.ResponseWriter, r *http.Request, id string, params GetRuleParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// PatchRule PatchRule (retired)
+// (PATCH /api/v2/rules/{id})
+func (_ Unimplemented) PatchRule(w http.ResponseWriter, r *http.Request, id string) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
@@ -35806,6 +36628,24 @@ func (_ Unimplemented) GetUserConnectedAccounts(w http.ResponseWriter, r *http.R
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
+// GetUserEffectivePermissions List a user's effective permissions
+// (GET /api/v2/users/{id}/effective-permissions)
+func (_ Unimplemented) GetUserEffectivePermissions(w http.ResponseWriter, r *http.Request, id string, params GetUserEffectivePermissionsParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetUserEffectivePermissionRoleSources List the roles granting a user a permission
+// (GET /api/v2/users/{id}/effective-permissions/sources/effective-roles)
+func (_ Unimplemented) GetUserEffectivePermissionRoleSources(w http.ResponseWriter, r *http.Request, id string, params GetUserEffectivePermissionRoleSourcesParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetUserEffectiveRoles List a user's effective roles
+// (GET /api/v2/users/{id}/effective-roles)
+func (_ Unimplemented) GetUserEffectiveRoles(w http.ResponseWriter, r *http.Request, id string, params GetUserEffectiveRolesParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
 // ListUserRoleSourceGroups List the groups that grant a user a role
 // (GET /api/v2/users/{id}/effective-roles/sources/groups)
 func (_ Unimplemented) ListUserRoleSourceGroups(w http.ResponseWriter, r *http.Request, id string, params ListUserRoleSourceGroupsParams) {
@@ -35893,6 +36733,18 @@ func (_ Unimplemented) DeleteUserRefreshTokens(w http.ResponseWriter, r *http.Re
 // GetUserRefreshTokens List a user's refresh tokens
 // (GET /api/v2/users/{id}/refresh-tokens)
 func (_ Unimplemented) GetUserRefreshTokens(w http.ResponseWriter, r *http.Request, id string, params GetUserRefreshTokensParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// PostUserRevokeAccess Revoke a user's sessions and refresh tokens
+// (POST /api/v2/users/{id}/revoke-access)
+func (_ Unimplemented) PostUserRevokeAccess(w http.ResponseWriter, r *http.Request, id string) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// PostUserRiskAssessmentsClear Clear a user's risk assessors
+// (POST /api/v2/users/{id}/risk-assessments/clear)
+func (_ Unimplemented) PostUserRiskAssessmentsClear(w http.ResponseWriter, r *http.Request, id string) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
@@ -38662,6 +39514,71 @@ func (siw *ServerInterfaceWrapper) GetClients(w http.ResponseWriter, r *http.Req
 	// Parameter object where we will unmarshal all parameters from the context
 	var params GetClientsParams
 
+	// ------------- Optional query parameter "q" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "q", r.URL.Query(), &params.Q, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "q"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "q", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "is_global" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "is_global", r.URL.Query(), &params.IsGlobal, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "is_global"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "is_global", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "external_client_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "external_client_id", r.URL.Query(), &params.ExternalClientId, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "external_client_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "external_client_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "from" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "from", r.URL.Query(), &params.From, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "from"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "from", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "take" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "take", r.URL.Query(), &params.Take, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "take"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "take", Err: err})
+		}
+		return
+	}
+
 	// ------------- Optional query parameter "page" -------------
 
 	err = runtime.BindQueryParameterWithOptions("form", true, false, "page", r.URL.Query(), &params.Page, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
@@ -38904,6 +39821,100 @@ func (siw *ServerInterfaceWrapper) UpdateClient(w http.ResponseWriter, r *http.R
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.UpdateClient(w, r, id)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetClientConnections operation middleware
+func (siw *ServerInterfaceWrapper) GetClientConnections(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", chi.URLParam(r, "id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetClientConnectionsParams
+
+	// ------------- Optional query parameter "strategy" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "strategy", r.URL.Query(), &params.Strategy, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "strategy"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "strategy", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "from" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "from", r.URL.Query(), &params.From, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "from"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "from", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "take" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "take", r.URL.Query(), &params.Take, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "take"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "take", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "fields" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "fields", r.URL.Query(), &params.Fields, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "fields"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "fields", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "include_fields" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "include_fields", r.URL.Query(), &params.IncludeFields, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "include_fields"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "include_fields", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetClientConnections(w, r, id, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -40379,6 +41390,32 @@ func (siw *ServerInterfaceWrapper) GetCustomDomains(w http.ResponseWriter, r *ht
 	// Parameter object where we will unmarshal all parameters from the context
 	var params GetCustomDomainsParams
 
+	// ------------- Optional query parameter "from" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "from", r.URL.Query(), &params.From, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "from"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "from", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "take" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "take", r.URL.Query(), &params.Take, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "take"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "take", Err: err})
+		}
+		return
+	}
+
 	// ------------- Optional query parameter "q" -------------
 
 	err = runtime.BindQueryParameterWithOptions("form", true, false, "q", r.URL.Query(), &params.Q, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
@@ -40605,6 +41642,170 @@ func (siw *ServerInterfaceWrapper) VerifyCustomDomain(w http.ResponseWriter, r *
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.VerifyCustomDomain(w, r, id)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetDeviceCredentials operation middleware
+func (siw *ServerInterfaceWrapper) GetDeviceCredentials(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetDeviceCredentialsParams
+
+	// ------------- Optional query parameter "page" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "page", r.URL.Query(), &params.Page, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "page"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "page", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "per_page" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "per_page", r.URL.Query(), &params.PerPage, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "per_page"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "per_page", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "include_totals" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "include_totals", r.URL.Query(), &params.IncludeTotals, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "include_totals"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "include_totals", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "fields" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "fields", r.URL.Query(), &params.Fields, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "fields"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "fields", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "include_fields" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "include_fields", r.URL.Query(), &params.IncludeFields, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "include_fields"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "include_fields", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "user_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "user_id", r.URL.Query(), &params.UserId, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "user_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "user_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "client_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "client_id", r.URL.Query(), &params.ClientId, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "client_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "client_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "type" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "type", r.URL.Query(), &params.Type, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "type"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "type", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetDeviceCredentials(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// PostDeviceCredentials operation middleware
+func (siw *ServerInterfaceWrapper) PostDeviceCredentials(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.PostDeviceCredentials(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DeleteDeviceCredential operation middleware
+func (siw *ServerInterfaceWrapper) DeleteDeviceCredential(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", chi.URLParam(r, "id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DeleteDeviceCredential(w, r, id)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -43267,6 +44468,218 @@ func (siw *ServerInterfaceWrapper) GetHooks(w http.ResponseWriter, r *http.Reque
 	handler.ServeHTTP(w, r)
 }
 
+// PostHook operation middleware
+func (siw *ServerInterfaceWrapper) PostHook(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.PostHook(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DeleteHook operation middleware
+func (siw *ServerInterfaceWrapper) DeleteHook(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", chi.URLParam(r, "id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DeleteHook(w, r, id)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetHook operation middleware
+func (siw *ServerInterfaceWrapper) GetHook(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", chi.URLParam(r, "id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetHookParams
+
+	// ------------- Optional query parameter "fields" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "fields", r.URL.Query(), &params.Fields, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "fields"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "fields", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetHook(w, r, id, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// PatchHook operation middleware
+func (siw *ServerInterfaceWrapper) PatchHook(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", chi.URLParam(r, "id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.PatchHook(w, r, id)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DeleteHookSecrets operation middleware
+func (siw *ServerInterfaceWrapper) DeleteHookSecrets(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", chi.URLParam(r, "id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DeleteHookSecrets(w, r, id)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetHookSecrets operation middleware
+func (siw *ServerInterfaceWrapper) GetHookSecrets(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", chi.URLParam(r, "id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetHookSecrets(w, r, id)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// PatchHookSecrets operation middleware
+func (siw *ServerInterfaceWrapper) PatchHookSecrets(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", chi.URLParam(r, "id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.PatchHookSecrets(w, r, id)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// PostHookSecrets operation middleware
+func (siw *ServerInterfaceWrapper) PostHookSecrets(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", chi.URLParam(r, "id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.PostHookSecrets(w, r, id)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // CreateUsersExportJob operation middleware
 func (siw *ServerInterfaceWrapper) CreateUsersExportJob(w http.ResponseWriter, r *http.Request) {
 
@@ -43597,6 +45010,19 @@ func (siw *ServerInterfaceWrapper) GetLogs(w http.ResponseWriter, r *http.Reques
 
 	// Parameter object where we will unmarshal all parameters from the context
 	var params GetLogsParams
+
+	// ------------- Optional query parameter "search" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "search", r.URL.Query(), &params.Search, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "search"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "search", Err: err})
+		}
+		return
+	}
 
 	// ------------- Optional query parameter "page" -------------
 
@@ -46826,6 +48252,62 @@ func (siw *ServerInterfaceWrapper) UpdateResourceServer(w http.ResponseWriter, r
 	handler.ServeHTTP(w, r)
 }
 
+// GetRiskAssessmentsSettings operation middleware
+func (siw *ServerInterfaceWrapper) GetRiskAssessmentsSettings(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetRiskAssessmentsSettings(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// PatchRiskAssessmentsSettings operation middleware
+func (siw *ServerInterfaceWrapper) PatchRiskAssessmentsSettings(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.PatchRiskAssessmentsSettings(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetRiskAssessmentsNewDevice operation middleware
+func (siw *ServerInterfaceWrapper) GetRiskAssessmentsNewDevice(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetRiskAssessmentsNewDevice(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// PatchRiskAssessmentsNewDevice operation middleware
+func (siw *ServerInterfaceWrapper) PatchRiskAssessmentsNewDevice(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.PatchRiskAssessmentsNewDevice(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // GetRoles operation middleware
 func (siw *ServerInterfaceWrapper) GetRoles(w http.ResponseWriter, r *http.Request) {
 
@@ -46834,6 +48316,32 @@ func (siw *ServerInterfaceWrapper) GetRoles(w http.ResponseWriter, r *http.Reque
 
 	// Parameter object where we will unmarshal all parameters from the context
 	var params GetRolesParams
+
+	// ------------- Optional query parameter "from" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "from", r.URL.Query(), &params.From, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "from"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "from", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "take" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "take", r.URL.Query(), &params.Take, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "take"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "take", Err: err})
+		}
+		return
+	}
 
 	// ------------- Optional query parameter "page" -------------
 
@@ -47448,11 +48956,184 @@ func (siw *ServerInterfaceWrapper) GetRules(w http.ResponseWriter, r *http.Reque
 	handler.ServeHTTP(w, r)
 }
 
+// PostRule operation middleware
+func (siw *ServerInterfaceWrapper) PostRule(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.PostRule(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // GetRulesConfigs operation middleware
 func (siw *ServerInterfaceWrapper) GetRulesConfigs(w http.ResponseWriter, r *http.Request) {
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.GetRulesConfigs(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DeleteRulesConfig operation middleware
+func (siw *ServerInterfaceWrapper) DeleteRulesConfig(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "key" -------------
+	var key string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "key", chi.URLParam(r, "key"), &key, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "key", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DeleteRulesConfig(w, r, key)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// PutRulesConfig operation middleware
+func (siw *ServerInterfaceWrapper) PutRulesConfig(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "key" -------------
+	var key string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "key", chi.URLParam(r, "key"), &key, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "key", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.PutRulesConfig(w, r, key)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DeleteRule operation middleware
+func (siw *ServerInterfaceWrapper) DeleteRule(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", chi.URLParam(r, "id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DeleteRule(w, r, id)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetRule operation middleware
+func (siw *ServerInterfaceWrapper) GetRule(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", chi.URLParam(r, "id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetRuleParams
+
+	// ------------- Optional query parameter "fields" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "fields", r.URL.Query(), &params.Fields, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "fields"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "fields", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "include_fields" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "include_fields", r.URL.Query(), &params.IncludeFields, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "include_fields"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "include_fields", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetRule(w, r, id, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// PatchRule operation middleware
+func (siw *ServerInterfaceWrapper) PatchRule(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", chi.URLParam(r, "id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.PatchRule(w, r, id)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -48332,6 +50013,19 @@ func (siw *ServerInterfaceWrapper) GetUsers(w http.ResponseWriter, r *http.Reque
 	// Parameter object where we will unmarshal all parameters from the context
 	var params GetUsersParams
 
+	// ------------- Optional query parameter "primary_order" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "primary_order", r.URL.Query(), &params.PrimaryOrder, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "primary_order"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "primary_order", Err: err})
+		}
+		return
+	}
+
 	// ------------- Optional query parameter "page" -------------
 
 	err = runtime.BindQueryParameterWithOptions("form", true, false, "page", r.URL.Query(), &params.Page, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
@@ -48963,6 +50657,210 @@ func (siw *ServerInterfaceWrapper) GetUserConnectedAccounts(w http.ResponseWrite
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.GetUserConnectedAccounts(w, r, id, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetUserEffectivePermissions operation middleware
+func (siw *ServerInterfaceWrapper) GetUserEffectivePermissions(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", chi.URLParam(r, "id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetUserEffectivePermissionsParams
+
+	// ------------- Optional query parameter "from" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "from", r.URL.Query(), &params.From, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "from"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "from", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "take" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "take", r.URL.Query(), &params.Take, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "take"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "take", Err: err})
+		}
+		return
+	}
+
+	// ------------- Required query parameter "resource_server_identifier" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "resource_server_identifier", r.URL.Query(), &params.ResourceServerIdentifier, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "resource_server_identifier"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "resource_server_identifier", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetUserEffectivePermissions(w, r, id, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetUserEffectivePermissionRoleSources operation middleware
+func (siw *ServerInterfaceWrapper) GetUserEffectivePermissionRoleSources(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", chi.URLParam(r, "id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetUserEffectivePermissionRoleSourcesParams
+
+	// ------------- Optional query parameter "from" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "from", r.URL.Query(), &params.From, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "from"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "from", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "take" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "take", r.URL.Query(), &params.Take, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "take"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "take", Err: err})
+		}
+		return
+	}
+
+	// ------------- Required query parameter "resource_server_identifier" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "resource_server_identifier", r.URL.Query(), &params.ResourceServerIdentifier, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "resource_server_identifier"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "resource_server_identifier", Err: err})
+		}
+		return
+	}
+
+	// ------------- Required query parameter "permission_name" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "permission_name", r.URL.Query(), &params.PermissionName, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "permission_name"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "permission_name", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetUserEffectivePermissionRoleSources(w, r, id, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetUserEffectiveRoles operation middleware
+func (siw *ServerInterfaceWrapper) GetUserEffectiveRoles(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", chi.URLParam(r, "id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetUserEffectiveRolesParams
+
+	// ------------- Optional query parameter "from" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "from", r.URL.Query(), &params.From, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "from"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "from", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "take" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "take", r.URL.Query(), &params.Take, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "take"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "take", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetUserEffectiveRoles(w, r, id, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -49682,6 +51580,19 @@ func (siw *ServerInterfaceWrapper) GetUserRefreshTokens(w http.ResponseWriter, r
 	// Parameter object where we will unmarshal all parameters from the context
 	var params GetUserRefreshTokensParams
 
+	// ------------- Optional query parameter "include_totals" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "include_totals", r.URL.Query(), &params.IncludeTotals, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "include_totals"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "include_totals", Err: err})
+		}
+		return
+	}
+
 	// ------------- Optional query parameter "take" -------------
 
 	err = runtime.BindQueryParameterWithOptions("form", true, false, "take", r.URL.Query(), &params.Take, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
@@ -49710,6 +51621,58 @@ func (siw *ServerInterfaceWrapper) GetUserRefreshTokens(w http.ResponseWriter, r
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.GetUserRefreshTokens(w, r, id, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// PostUserRevokeAccess operation middleware
+func (siw *ServerInterfaceWrapper) PostUserRevokeAccess(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", chi.URLParam(r, "id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.PostUserRevokeAccess(w, r, id)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// PostUserRiskAssessmentsClear operation middleware
+func (siw *ServerInterfaceWrapper) PostUserRiskAssessmentsClear(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", chi.URLParam(r, "id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.PostUserRiskAssessmentsClear(w, r, id)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -49882,6 +51845,19 @@ func (siw *ServerInterfaceWrapper) GetUserSessions(w http.ResponseWriter, r *htt
 
 	// Parameter object where we will unmarshal all parameters from the context
 	var params GetUserSessionsParams
+
+	// ------------- Optional query parameter "include_totals" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "include_totals", r.URL.Query(), &params.IncludeTotals, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "include_totals"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "include_totals", Err: err})
+		}
+		return
+	}
 
 	// ------------- Optional query parameter "take" -------------
 
@@ -50631,10 +52607,16 @@ func HandlerWithOptions(si ServerInterface, options ChiServerOptions) http.Handl
 		r.Get(options.BaseURL+"/api/v2/rules", wrapper.GetRules)
 	})
 	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/api/v2/rules", wrapper.PostRule)
+	})
+	r.Group(func(r chi.Router) {
 		r.Get(options.BaseURL+"/api/v2/rules-configs", wrapper.GetRulesConfigs)
 	})
 	r.Group(func(r chi.Router) {
 		r.Get(options.BaseURL+"/api/v2/hooks", wrapper.GetHooks)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/api/v2/hooks", wrapper.PostHook)
 	})
 	r.Group(func(r chi.Router) {
 		r.Delete(options.BaseURL+"/api/v2/emails/provider", wrapper.DeleteEmailProvider)
@@ -51265,6 +53247,81 @@ func HandlerWithOptions(si ServerInterface, options ChiServerOptions) http.Handl
 	})
 	r.Group(func(r chi.Router) {
 		r.Put(options.BaseURL+"/api/v2/network-acls/{id}", wrapper.PutNetworkAcl)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/api/v2/users/{id}/effective-roles", wrapper.GetUserEffectiveRoles)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/api/v2/users/{id}/effective-permissions", wrapper.GetUserEffectivePermissions)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/api/v2/users/{id}/effective-permissions/sources/effective-roles", wrapper.GetUserEffectivePermissionRoleSources)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/api/v2/users/{id}/revoke-access", wrapper.PostUserRevokeAccess)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/api/v2/users/{id}/risk-assessments/clear", wrapper.PostUserRiskAssessmentsClear)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/api/v2/clients/{id}/connections", wrapper.GetClientConnections)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/api/v2/device-credentials", wrapper.GetDeviceCredentials)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/api/v2/device-credentials", wrapper.PostDeviceCredentials)
+	})
+	r.Group(func(r chi.Router) {
+		r.Delete(options.BaseURL+"/api/v2/device-credentials/{id}", wrapper.DeleteDeviceCredential)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/api/v2/risk-assessments/settings", wrapper.GetRiskAssessmentsSettings)
+	})
+	r.Group(func(r chi.Router) {
+		r.Patch(options.BaseURL+"/api/v2/risk-assessments/settings", wrapper.PatchRiskAssessmentsSettings)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/api/v2/risk-assessments/settings/new-device", wrapper.GetRiskAssessmentsNewDevice)
+	})
+	r.Group(func(r chi.Router) {
+		r.Patch(options.BaseURL+"/api/v2/risk-assessments/settings/new-device", wrapper.PatchRiskAssessmentsNewDevice)
+	})
+	r.Group(func(r chi.Router) {
+		r.Delete(options.BaseURL+"/api/v2/rules/{id}", wrapper.DeleteRule)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/api/v2/rules/{id}", wrapper.GetRule)
+	})
+	r.Group(func(r chi.Router) {
+		r.Patch(options.BaseURL+"/api/v2/rules/{id}", wrapper.PatchRule)
+	})
+	r.Group(func(r chi.Router) {
+		r.Delete(options.BaseURL+"/api/v2/rules-configs/{key}", wrapper.DeleteRulesConfig)
+	})
+	r.Group(func(r chi.Router) {
+		r.Put(options.BaseURL+"/api/v2/rules-configs/{key}", wrapper.PutRulesConfig)
+	})
+	r.Group(func(r chi.Router) {
+		r.Delete(options.BaseURL+"/api/v2/hooks/{id}", wrapper.DeleteHook)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/api/v2/hooks/{id}", wrapper.GetHook)
+	})
+	r.Group(func(r chi.Router) {
+		r.Patch(options.BaseURL+"/api/v2/hooks/{id}", wrapper.PatchHook)
+	})
+	r.Group(func(r chi.Router) {
+		r.Delete(options.BaseURL+"/api/v2/hooks/{id}/secrets", wrapper.DeleteHookSecrets)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/api/v2/hooks/{id}/secrets", wrapper.GetHookSecrets)
+	})
+	r.Group(func(r chi.Router) {
+		r.Patch(options.BaseURL+"/api/v2/hooks/{id}/secrets", wrapper.PatchHookSecrets)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/api/v2/hooks/{id}/secrets", wrapper.PostHookSecrets)
 	})
 
 	return r

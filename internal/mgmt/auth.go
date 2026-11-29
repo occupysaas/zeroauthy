@@ -29,6 +29,8 @@ const (
 	// Operator is a console operator, with a system-tenant token for
 	// tenant.OperatorAudience. Operators hold every scope.
 	Operator
+	// User is a subject-bound caller for current-user device routes.
+	User
 )
 
 // Caller is the authenticated caller of a Management API request.
@@ -37,7 +39,7 @@ type Caller struct {
 	// ClientID is the token's azp: the M2M client, or the operator's
 	// console client.
 	ClientID string
-	// UserID is the operator's user ID in the system tenant; empty for M2M.
+	// UserID is the bearer subject: a tenant user, or the operator in the system tenant; empty for M2M.
 	UserID string
 	// Scopes are the token's scopes (M2M), or every Management API scope
 	// (Operator).
@@ -93,6 +95,7 @@ const leeway = time.Minute
 //     tenant.OperatorClaim, from a user who is still an operator of the
 //     resolved tenant.
 //
+// Subject-bound user tokens may hold only current-user device scopes (plus OIDC scopes).
 // Anything else is 401 (403 for an operator outside its tenants).
 // The console's Management proxy accepts only an operator token for the
 // path tenant and passes that tenant to the existing Management handlers.
@@ -253,6 +256,26 @@ func (cfg Config) m2m(ctx context.Context, res tenant.Resolved, raw string) (Cal
 	}
 	// Only client credentials tokens; tenant users do not manage tenants.
 	if extra.GrantType != "client-credentials" || extra.AZP == "" || std.Subject != extra.AZP+"@clients" {
+		scopes := strings.Fields(extra.Scope)
+		if !res.Tenant.Reserved && extra.GrantType != "client-credentials" && extra.AZP != "" && std.Subject != "" && !strings.HasSuffix(std.Subject, "@clients") && len(scopes) > 0 {
+			deviceScopes := []string{}
+			for _, scope := range scopes {
+				switch scope {
+				case "create:current_user_device_credentials", "delete:current_user_device_credentials":
+					deviceScopes = append(deviceScopes, scope)
+				case "openid", "profile", "email", "offline_access":
+				default:
+					return Caller{}, invalidToken("Invalid token: only current-user device scopes are accepted")
+				}
+			}
+			if len(deviceScopes) == 0 {
+				return Caller{}, invalidToken("Invalid token: current-user device scope required")
+			}
+			if _, err := cfg.Store.Users().Get(ctx, res.Tenant.ID, std.Subject); err != nil {
+				return Caller{}, invalidToken("Invalid token: user does not exist")
+			}
+			return Caller{Kind: User, ClientID: extra.AZP, UserID: std.Subject, Scopes: deviceScopes}, nil
+		}
 		return Caller{}, invalidToken("Invalid token: only client credentials tokens are accepted")
 	}
 	// Only operators manage the system tenant (it defines no M2M

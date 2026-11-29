@@ -1,0 +1,592 @@
+{
+ "source": "https://auth0.com/docs/oas/management/v2/management-api-oas.json",
+ "sha256": "59b333c466a71ab769a67791d946a3618bb07e8be7dbdf51f4b26ba566f0bffe",
+ "routes": {
+  "/actions/actions": [
+   "actionName",
+   "deployed",
+   "installed",
+   "page",
+   "per_page",
+   "triggerId"
+  ],
+  "/actions/actions/{}/versions": [
+   "page",
+   "per_page"
+  ],
+  "/actions/modules": [
+   "page",
+   "per_page"
+  ],
+  "/actions/modules/{}/actions": [
+   "page",
+   "per_page"
+  ],
+  "/actions/modules/{}/versions": [
+   "page",
+   "per_page"
+  ],
+  "/actions/triggers/{}/bindings": [
+   "page",
+   "per_page"
+  ],
+  "/agents": [
+   "from",
+   "take"
+  ],
+  "/branding/phone/providers": [
+   "disabled"
+  ],
+  "/branding/phone/templates": [
+   "disabled"
+  ],
+  "/client-grants": [
+   "allow_any_organization",
+   "audience",
+   "client_id",
+   "default_for",
+   "from",
+   "include_totals",
+   "page",
+   "per_page",
+   "subject_type",
+   "take"
+  ],
+  "/client-grants/search": [
+   "fields",
+   "from",
+   "include_fields",
+   "parser",
+   "q",
+   "sort",
+   "take"
+  ],
+  "/client-grants/{}/organizations": [
+   "from",
+   "include_totals",
+   "page",
+   "per_page",
+   "take"
+  ],
+  "/clients": [
+   "agent_id",
+   "app_type",
+   "external_client_id",
+   "fields",
+   "from",
+   "include_fields",
+   "include_totals",
+   "is_first_party",
+   "is_global",
+   "page",
+   "per_page",
+   "q",
+   "take"
+  ],
+  "/clients/search": [
+   "fields",
+   "from",
+   "include_fields",
+   "parser",
+   "q",
+   "sort",
+   "take"
+  ],
+  "/clients/{}": [
+   "fields",
+   "include_fields"
+  ],
+  "/clients/{}/connections": [
+   "fields",
+   "from",
+   "include_fields",
+   "strategy",
+   "take"
+  ],
+  "/connection-profiles": [
+   "from",
+   "take"
+  ],
+  "/connections": [
+   "fields",
+   "from",
+   "include_fields",
+   "include_totals",
+   "name",
+   "page",
+   "per_page",
+   "strategy",
+   "take"
+  ],
+  "/connections-directory-provisionings": [
+   "from",
+   "take"
+  ],
+  "/connections-scim-configurations": [
+   "from",
+   "take"
+  ],
+  "/connections/{}": [
+   "fields",
+   "include_fields"
+  ],
+  "/connections/{}/clients": [
+   "from",
+   "take"
+  ],
+  "/connections/{}/directory-provisioning/synchronized-groups": [
+   "from",
+   "q",
+   "take"
+  ],
+  "/custom-domains": [
+   "fields",
+   "from",
+   "include_fields",
+   "q",
+   "sort",
+   "take"
+  ],
+  "/device-credentials": [
+   "client_id",
+   "fields",
+   "include_fields",
+   "include_totals",
+   "page",
+   "per_page",
+   "type",
+   "user_id"
+  ],
+  "/emails/provider": [
+   "fields",
+   "include_fields"
+  ],
+  "/event-streams": [
+   "from",
+   "take"
+  ],
+  "/event-streams/{}/deliveries": [
+   "date_from",
+   "date_to",
+   "event_types",
+   "from",
+   "statuses",
+   "take"
+  ],
+  "/events": [
+   "event_type",
+   "from",
+   "from_timestamp"
+  ],
+  "/experimentation/experiments": [
+   "authentication_flow",
+   "feature_flag_id",
+   "from",
+   "status",
+   "take"
+  ],
+  "/experimentation/feature-flags": [
+   "from",
+   "status",
+   "take",
+   "type"
+  ],
+  "/experimentation/segments": [
+   "from",
+   "status",
+   "take",
+   "type"
+  ],
+  "/flows": [
+   "hydrate",
+   "include_totals",
+   "page",
+   "per_page",
+   "synchronous"
+  ],
+  "/flows/vault/connections": [
+   "include_totals",
+   "page",
+   "per_page"
+  ],
+  "/flows/{}": [
+   "hydrate"
+  ],
+  "/flows/{}/executions": [
+   "from",
+   "include_totals",
+   "page",
+   "per_page",
+   "take"
+  ],
+  "/flows/{}/executions/{}": [
+   "hydrate"
+  ],
+  "/forms": [
+   "hydrate",
+   "include_totals",
+   "page",
+   "per_page"
+  ],
+  "/forms/{}": [
+   "hydrate"
+  ],
+  "/grants": [
+   "audience",
+   "client_id",
+   "include_totals",
+   "page",
+   "per_page",
+   "user_id"
+  ],
+  "/groups": [
+   "connection_id",
+   "external_id",
+   "fields",
+   "from",
+   "include_fields",
+   "include_totals",
+   "name",
+   "page",
+   "per_page",
+   "search",
+   "take"
+  ],
+  "/groups/{}/members": [
+   "fields",
+   "from",
+   "include_fields",
+   "take"
+  ],
+  "/groups/{}/roles": [
+   "from",
+   "take"
+  ],
+  "/hooks": [
+   "enabled",
+   "fields",
+   "include_totals",
+   "page",
+   "per_page",
+   "triggerId"
+  ],
+  "/hooks/{}": [
+   "fields"
+  ],
+  "/keys/encryption": [
+   "include_totals",
+   "page",
+   "per_page"
+  ],
+  "/logs": [
+   "fields",
+   "from",
+   "include_fields",
+   "include_totals",
+   "page",
+   "per_page",
+   "search",
+   "sort",
+   "take"
+  ],
+  "/network-acls": [
+   "include_totals",
+   "page",
+   "per_page"
+  ],
+  "/organizations": [
+   "from",
+   "include_client_association_for",
+   "include_totals",
+   "page",
+   "per_page",
+   "sort",
+   "take"
+  ],
+  "/organizations/search": [
+   "from",
+   "parser",
+   "q",
+   "sort",
+   "take"
+  ],
+  "/organizations/{}/client-grants": [
+   "audience",
+   "client_id",
+   "grant_ids",
+   "include_totals",
+   "page",
+   "per_page"
+  ],
+  "/organizations/{}/connections": [
+   "include_totals",
+   "is_enabled",
+   "page",
+   "per_page"
+  ],
+  "/organizations/{}/discovery-domains": [
+   "from",
+   "take"
+  ],
+  "/organizations/{}/enabled_connections": [
+   "include_totals",
+   "page",
+   "per_page"
+  ],
+  "/organizations/{}/groups": [
+   "from",
+   "take"
+  ],
+  "/organizations/{}/groups/{}/roles": [
+   "from",
+   "take"
+  ],
+  "/organizations/{}/invitations": [
+   "fields",
+   "include_fields",
+   "include_totals",
+   "page",
+   "per_page",
+   "sort"
+  ],
+  "/organizations/{}/invitations/{}": [
+   "fields",
+   "include_fields"
+  ],
+  "/organizations/{}/members": [
+   "fields",
+   "from",
+   "include_fields",
+   "include_totals",
+   "page",
+   "per_page",
+   "take"
+  ],
+  "/organizations/{}/members/{}/effective-roles": [
+   "from",
+   "take"
+  ],
+  "/organizations/{}/members/{}/effective-roles/sources/groups": [
+   "from",
+   "role_id",
+   "take"
+  ],
+  "/organizations/{}/members/{}/roles": [
+   "include_totals",
+   "page",
+   "per_page"
+  ],
+  "/organizations/{}/roles/{}/members": [
+   "fields",
+   "from",
+   "include_fields",
+   "take"
+  ],
+  "/prompts/rendering": [
+   "fields",
+   "include_fields",
+   "include_totals",
+   "page",
+   "per_page",
+   "prompt",
+   "rendering_mode",
+   "screen"
+  ],
+  "/rate-limit-policies": [
+   "consumer",
+   "consumer_selector",
+   "from",
+   "resource",
+   "take"
+  ],
+  "/refresh-tokens": [
+   "client_id",
+   "fields",
+   "from",
+   "include_fields",
+   "take",
+   "user_id"
+  ],
+  "/resource-servers": [
+   "identifiers",
+   "include_fields",
+   "include_totals",
+   "page",
+   "per_page"
+  ],
+  "/resource-servers/search": [
+   "fields",
+   "from",
+   "include_fields",
+   "parser",
+   "q",
+   "sort",
+   "take"
+  ],
+  "/resource-servers/{}": [
+   "include_fields"
+  ],
+  "/roles": [
+   "from",
+   "include_totals",
+   "name_filter",
+   "owner_id",
+   "page",
+   "per_page",
+   "take",
+   "type"
+  ],
+  "/roles/{}/groups": [
+   "from",
+   "take"
+  ],
+  "/roles/{}/permissions": [
+   "include_totals",
+   "page",
+   "per_page"
+  ],
+  "/roles/{}/users": [
+   "from",
+   "include_totals",
+   "page",
+   "per_page",
+   "take"
+  ],
+  "/rules": [
+   "enabled",
+   "fields",
+   "include_fields",
+   "include_totals",
+   "page",
+   "per_page"
+  ],
+  "/rules/{}": [
+   "fields",
+   "include_fields"
+  ],
+  "/self-service-profiles": [
+   "include_totals",
+   "page",
+   "per_page"
+  ],
+  "/stats/daily": [
+   "from",
+   "to"
+  ],
+  "/tenants/settings": [
+   "fields",
+   "include_fields"
+  ],
+  "/token-exchange-profiles": [
+   "from",
+   "take"
+  ],
+  "/user-attribute-profiles": [
+   "from",
+   "take"
+  ],
+  "/user-blocks": [
+   "consider_brute_force_enablement",
+   "identifier"
+  ],
+  "/user-blocks/{}": [
+   "consider_brute_force_enablement"
+  ],
+  "/users": [
+   "connection",
+   "fields",
+   "include_fields",
+   "include_totals",
+   "page",
+   "per_page",
+   "primary_order",
+   "q",
+   "search_engine",
+   "sort"
+  ],
+  "/users-by-email": [
+   "email",
+   "fields",
+   "include_fields"
+  ],
+  "/users/{}": [
+   "fields",
+   "include_fields"
+  ],
+  "/users/{}/authentication-methods": [
+   "include_totals",
+   "page",
+   "per_page"
+  ],
+  "/users/{}/connected-accounts": [
+   "from",
+   "take"
+  ],
+  "/users/{}/effective-permissions": [
+   "from",
+   "resource_server_identifier",
+   "take"
+  ],
+  "/users/{}/effective-permissions/sources/effective-roles": [
+   "from",
+   "permission_name",
+   "resource_server_identifier",
+   "take"
+  ],
+  "/users/{}/effective-roles": [
+   "from",
+   "take"
+  ],
+  "/users/{}/effective-roles/sources/groups": [
+   "from",
+   "role_id",
+   "take"
+  ],
+  "/users/{}/groups": [
+   "fields",
+   "from",
+   "include_fields",
+   "include_totals",
+   "page",
+   "per_page",
+   "take"
+  ],
+  "/users/{}/logs": [
+   "include_totals",
+   "page",
+   "per_page",
+   "sort"
+  ],
+  "/users/{}/organizations": [
+   "from",
+   "include_totals",
+   "page",
+   "per_page",
+   "take"
+  ],
+  "/users/{}/permissions": [
+   "include_totals",
+   "page",
+   "per_page"
+  ],
+  "/users/{}/refresh-tokens": [
+   "from",
+   "include_totals",
+   "take"
+  ],
+  "/users/{}/roles": [
+   "include_totals",
+   "page",
+   "per_page"
+  ],
+  "/users/{}/sessions": [
+   "from",
+   "include_totals",
+   "take"
+  ],
+  "/verifiable-credentials/verification/templates": [
+   "from",
+   "take"
+  ]
+ }
+}

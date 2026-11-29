@@ -4487,3 +4487,38 @@ the system tenant is exempt (§8.2).
 | LR38c-15 | A replica that cannot read the store keeps its last rules (none if it never loaded them). |
 
 Observation points N1–N9 are listed in `docs/superpowers/plan-1-followups.md`.
+
+## D-0240 — Plan 38d Management API gaps (2026-11-29)
+
+**Status:** implemented on `plan-38d-management-gaps` (2026-11-29); [record](../superpowers/2026-11-16-plan-38d-implementation-record.md).
+
+**Authority:** [Plan 38d design](../superpowers/specs/2026-11-16-zeroauthy-management-gaps-design.md)
+and Auth0's [Management OpenAPI](https://auth0.com/docs/oas/management/v2/management-api-oas.json)
+(read 2026-11-29, SHA-256 `59b333c466a71ab769a67791d946a3618bb07e8be7dbdf51f4b26ba566f0bffe`).
+No live Auth0 call was made. The OpenAPI lists 490 operations; on
+2026-11-29 zeroauthy lacked 111 (6 of them Plan 38c's, in review). This
+plan adds the GA operations no other plan owns; the remaining gaps are
+`/keys/encryption*` (Plan 45a), `/prompts/rendering` (Plan 44), the
+verifiable-credential templates (not planned) and the Early Access
+routes (tracked).
+
+**Rulings (2026-11-29, delegated by the maintainer to the design's
+recommendations):** verifiable-credential verification templates are
+"not planned" until a user asks (§8.1); `/keys/encryption*` belongs to
+Plan 45a (§8.2).
+
+| Ruling | Contract |
+|---|---|
+| LR38d-1 | `/keys/encryption*` is Plan 45a's (master-key rotation). |
+| LR38d-2 | Effective roles and permissions include group sources (Plan 37c's groups are on `main`). Role `sources` are `direct` and `groups`; permission `sources` are `direct` and `roles` (the OpenAPI's enums, which settle G1). |
+| LR38d-3 | `public_key` device credentials are data only: no grant reads them. |
+| LR38d-4 | `revoke-access` runs synchronously and answers `202`. |
+| LR38d-5 | Risk assessments never answer the subscription `403`. |
+| LR38d-7 | Retired Rules, rules-configs and Hooks: creates `403 feature_retired` naming Actions, reads and updates of an ID `404`, deletes `204` (the OpenAPI lists no `404` for these deletes). |
+| LR38d-8 | A user's own token for the Management API (not client credentials) is accepted only with the current-user device scopes (plus `openid`, `profile`, `email`, `offline_access`) and only for its own subject; any other scope is `401`. |
+| LR38d-9 | Known devices are bound to the sign-in connection; `remember_for` applies to newly recorded devices; records without a connection no longer count. |
+| LR38d-10 | `/clients` `q` is a bounded Lucene subset (fields `name`, `client_id`, `app_type`, `is_first_party`; `field:value`, quotes, trailing `*`, `AND`/`OR`; at most 1000 bytes and 16 terms), only with checkpoint paging and without the other client filters; `/logs` `search` and `q` combine with AND; non-date log sorts need `logs` capability version 2 on storage plugins. |
+| LR38d-11 | Effective permissions skip grants the API no longer declares (as tokens do); an unknown `resource_server_identifier` returns an empty list. |
+| LR38d-6 | `testdata/auth0-list-params.json` freezes the OpenAPI's GET query parameters; `TestListParameterAudit` fails when a documented parameter of a served route is not declared and not a named gap. |
+
+Observation points G2–G9 are listed in `docs/superpowers/plan-1-followups.md`.

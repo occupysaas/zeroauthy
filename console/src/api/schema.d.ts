@@ -1781,7 +1781,8 @@ export interface paths {
          *     by checkpoint paging only: `take` is 1 to 100 (50 by default) and
          *     `from` the opaque `next` of the previous page. `next` is present
          *     whenever the page is not empty, the last page included; an empty list
-         *     has none. `page`, `per_page` and `include_totals` are ignored. A bad
+         *     has none. `include_totals=true` adds the live result count; `page`
+         *     and `per_page` are ignored. A bad
          *     `from` is `400 invalid_query_string`; an unknown user is
          *     `404 inexistent_user`.
          */
@@ -3143,7 +3144,11 @@ export interface paths {
         /** Return an empty compatibility list for retired Rules. */
         get: operations["GetRules"];
         put?: never;
-        post?: never;
+        /**
+         * PostRule (retired)
+         * @description Rules and Hooks are retired (Auth0 ended them); creating one is refused with 403 naming Actions (Plan 38d, LR38d-7). Requires `create:rules`.
+         */
+        post: operations["PostRule"];
         delete?: never;
         options?: never;
         head?: never;
@@ -3177,7 +3182,11 @@ export interface paths {
         /** Return an empty compatibility list for retired Hooks. */
         get: operations["GetHooks"];
         put?: never;
-        post?: never;
+        /**
+         * PostHook (retired)
+         * @description Rules and Hooks are retired (Auth0 ended them); creating one is refused with 403 naming Actions (Plan 38d, LR38d-7). Requires `create:hooks`.
+         */
+        post: operations["PostHook"];
         delete?: never;
         options?: never;
         head?: never;
@@ -5477,6 +5486,330 @@ export interface paths {
          * @description Requires `update:network_acls`. Changes only the fields sent; `rule` is replaced as a whole.
          */
         patch: operations["patchNetworkAcl"];
+        trace?: never;
+    };
+    "/api/v2/users/{id}/effective-roles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List a user's effective roles
+         * @description The tenant roles assigned to the user directly or through groups, by role ID. Requires `read:user_effective_roles` (Plan 38d).
+         */
+        get: operations["GetUserEffectiveRoles"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/users/{id}/effective-permissions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List a user's effective permissions
+         * @description The permissions of one API the user holds directly or through roles (direct or by group). Requires `read:user_effective_permissions`.
+         */
+        get: operations["GetUserEffectivePermissions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/users/{id}/effective-permissions/sources/effective-roles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List the roles granting a user a permission
+         * @description The user's effective roles that hold the permission. Requires `read:user_permission_source_roles`.
+         */
+        get: operations["GetUserEffectivePermissionRoleSources"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/users/{id}/revoke-access": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Revoke a user's sessions and refresh tokens
+         * @description Ends one of the user's sessions (`session_id`) or all of them, and revokes their refresh tokens unless `preserve_refresh_tokens`. Requires `delete:sessions` and `delete:refresh_tokens`.
+         */
+        post: operations["PostUserRevokeAccess"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/users/{id}/risk-assessments/clear": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Clear a user's risk assessors
+         * @description Forgets the user's known devices on a connection (`new-device`). Requires `update:users`.
+         */
+        post: operations["PostUserRiskAssessmentsClear"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/clients/{id}/connections": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List a client's enabled connections
+         * @description Connections enabled for the application, by connection ID, with checkpoint paging. Requires `read:connections` and one of `read:clients` or `read:client_summary`.
+         */
+        get: operations["GetClientConnections"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/device-credentials": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List device credentials
+         * @description A user's public keys and refresh tokens. Requires `read:device_credentials`; a user-scoped token may only read its own subject.
+         */
+        get: operations["GetDeviceCredentials"];
+        put?: never;
+        /**
+         * Create a public key device credential
+         * @description Stores a public key for the token's user. It is data only: no grant uses it (LR38d-3). Requires `create:current_user_device_credentials`.
+         */
+        post: operations["PostDeviceCredentials"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/device-credentials/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Delete a device credential
+         * @description Deletes a public key, or revokes the refresh token the entry stands for (its grant is kept). Requires `delete:device_credentials` or `delete:current_user_device_credentials`.
+         */
+        delete: operations["DeleteDeviceCredential"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/risk-assessments/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get risk assessment settings
+         * @description Requires `read:attack_protection`.
+         */
+        get: operations["GetRiskAssessmentsSettings"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Update risk assessment settings
+         * @description Requires `update:attack_protection`.
+         */
+        patch: operations["PatchRiskAssessmentsSettings"];
+        trace?: never;
+    };
+    "/api/v2/risk-assessments/settings/new-device": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get new-device assessor settings
+         * @description How long known devices are remembered. Requires `read:attack_protection`.
+         */
+        get: operations["GetRiskAssessmentsNewDevice"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Update new-device assessor settings
+         * @description Requires `update:attack_protection`.
+         */
+        patch: operations["PatchRiskAssessmentsNewDevice"];
+        trace?: never;
+    };
+    "/api/v2/rules/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * GetRule (retired)
+         * @description Rules and Hooks are retired (Auth0 ended them); zeroauthy never runs them. Writes are refused and nothing can be read (Plan 38d, G8).
+         */
+        get: operations["GetRule"];
+        put?: never;
+        post?: never;
+        /**
+         * DeleteRule (retired)
+         * @description Rules and Hooks are retired (Auth0 ended them); zeroauthy never runs them. Writes are refused and nothing can be read (Plan 38d, G8).
+         */
+        delete: operations["DeleteRule"];
+        options?: never;
+        head?: never;
+        /**
+         * PatchRule (retired)
+         * @description Rules and Hooks are retired (Auth0 ended them); zeroauthy never runs them. Writes are refused and nothing can be read (Plan 38d, G8).
+         */
+        patch: operations["PatchRule"];
+        trace?: never;
+    };
+    "/api/v2/rules-configs/{key}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * PutRulesConfig (retired)
+         * @description Rules and Hooks are retired (Auth0 ended them); zeroauthy never runs them. Writes are refused and nothing can be read (Plan 38d, G8).
+         */
+        put: operations["PutRulesConfig"];
+        post?: never;
+        /**
+         * DeleteRulesConfig (retired)
+         * @description Rules and Hooks are retired (Auth0 ended them); zeroauthy never runs them. Writes are refused and nothing can be read (Plan 38d, G8).
+         */
+        delete: operations["DeleteRulesConfig"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/hooks/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * GetHook (retired)
+         * @description Rules and Hooks are retired (Auth0 ended them); zeroauthy never runs them. Writes are refused and nothing can be read (Plan 38d, G8).
+         */
+        get: operations["GetHook"];
+        put?: never;
+        post?: never;
+        /**
+         * DeleteHook (retired)
+         * @description Rules and Hooks are retired (Auth0 ended them); zeroauthy never runs them. Writes are refused and nothing can be read (Plan 38d, G8).
+         */
+        delete: operations["DeleteHook"];
+        options?: never;
+        head?: never;
+        /**
+         * PatchHook (retired)
+         * @description Rules and Hooks are retired (Auth0 ended them); zeroauthy never runs them. Writes are refused and nothing can be read (Plan 38d, G8).
+         */
+        patch: operations["PatchHook"];
+        trace?: never;
+    };
+    "/api/v2/hooks/{id}/secrets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * GetHookSecrets (retired)
+         * @description Rules and Hooks are retired (Auth0 ended them); zeroauthy never runs them. Writes are refused and nothing can be read (Plan 38d, G8).
+         */
+        get: operations["GetHookSecrets"];
+        put?: never;
+        /**
+         * PostHookSecrets (retired)
+         * @description Rules and Hooks are retired (Auth0 ended them); zeroauthy never runs them. Writes are refused and nothing can be read (Plan 38d, G8).
+         */
+        post: operations["PostHookSecrets"];
+        /**
+         * DeleteHookSecrets (retired)
+         * @description Rules and Hooks are retired (Auth0 ended them); zeroauthy never runs them. Writes are refused and nothing can be read (Plan 38d, G8).
+         */
+        delete: operations["DeleteHookSecrets"];
+        options?: never;
+        head?: never;
+        /**
+         * PatchHookSecrets (retired)
+         * @description Rules and Hooks are retired (Auth0 ended them); zeroauthy never runs them. Writes are refused and nothing can be read (Plan 38d, G8).
+         */
+        patch: operations["PatchHookSecrets"];
         trace?: never;
     };
 }
@@ -11836,6 +12169,8 @@ export interface components {
             sessions: components["schemas"]["UserSession"][];
             /** @description Pass as `from` for the next page; absent when the page is empty. */
             next?: string;
+            /** @description Number of live results before checkpoint filtering; present only with include_totals=true. */
+            total?: number;
         };
         /** @description Device details recorded when the refresh token was issued and last exchanged. */
         RefreshTokenDevice: {
@@ -11889,6 +12224,8 @@ export interface components {
             tokens: components["schemas"]["UserRefreshToken"][];
             /** @description Pass as `from` for the next page; absent when the page is empty. */
             next?: string;
+            /** @description Number of live results before checkpoint filtering; present only with include_totals=true. */
+            total?: number;
         };
         RefreshTokenRevocation: {
             ids?: string[];
@@ -12535,6 +12872,98 @@ export interface components {
             start?: number;
             limit?: number;
             total?: number;
+        };
+        UserEffectiveRole: {
+            id: string;
+            name: string;
+            description: string;
+            sources: ("direct" | "groups")[];
+        };
+        UserEffectiveRolePage: {
+            roles: components["schemas"]["UserEffectiveRole"][];
+            next?: string;
+        };
+        UserEffectivePermission: {
+            resource_server_identifier?: string;
+            permission_name?: string;
+            resource_server_name?: string;
+            description?: string;
+            sources?: ("direct" | "roles")[];
+        };
+        UserEffectivePermissionPage: {
+            permissions: components["schemas"]["UserEffectivePermission"][];
+            next?: string;
+        };
+        UserEffectivePermissionRole: {
+            id?: string;
+            name?: string;
+            description?: string;
+            sources?: ("direct" | "groups")[];
+        };
+        UserEffectivePermissionRolePage: {
+            roles: components["schemas"]["UserEffectivePermissionRole"][];
+            next?: string;
+        };
+        RevokeUserAccessRequest: {
+            session_id?: string;
+            /** @default false */
+            preserve_refresh_tokens?: boolean;
+        };
+        ClearAssessorsRequest: {
+            connection: string;
+            assessors: "new-device"[];
+        };
+        ClientConnectionPage: {
+            connections: Record<string, never>[];
+            next?: string;
+        };
+        DeviceCredential: {
+            id?: string;
+            device_name?: string;
+            device_id?: string;
+            /** @enum {string} */
+            type?: "public_key" | "refresh_token" | "rotating_refresh_token";
+            user_id?: string;
+            client_id?: string;
+        };
+        DeviceCredentialPage: {
+            start?: number;
+            limit?: number;
+            total?: number;
+            device_credentials?: components["schemas"]["DeviceCredential"][];
+        };
+        DeviceCredentialCreate: {
+            device_name: string;
+            /** @enum {string} */
+            type: "public_key";
+            /** @description The public key (PEM or JWK), at most 4 KiB. */
+            value: string;
+            device_id: string;
+            client_id?: string;
+        };
+        DeviceCredentialCreated: {
+            id: string;
+        };
+        RiskAssessmentsSettings: {
+            enabled: boolean;
+        };
+        RiskAssessmentsNewDevice: {
+            remember_for: number;
+        };
+        ClientCheckpointPage: {
+            clients: components["schemas"]["Client"][];
+            /** @description Exclusive cursor for the next page; omitted when there are no more results. */
+            next?: string;
+        };
+        RoleCheckpointPage: {
+            roles: components["schemas"]["Role"][];
+            /** @description Exclusive cursor for the next page; omitted when there are no more results. */
+            next?: string;
+        };
+        CustomDomainCheckpointPage: {
+            custom_domains: components["schemas"]["CustomDomain"][];
+            /** @description Exclusive cursor for the next page; omitted when there are no more results. */
+            next?: string;
         };
     };
     responses: {
@@ -16740,6 +17169,12 @@ export interface operations {
     getClients: {
         parameters: {
             query?: {
+                /** @description Bounded Lucene subset over name, client_id, app_type and is_first_party; exact or suffix-wildcard terms joined with AND/OR. Requires checkpoint paging and cannot be combined with other filters. */
+                q?: string;
+                is_global?: boolean;
+                external_client_id?: string;
+                from?: string;
+                take?: number;
                 /** @description Page index of the results, from 0. */
                 page?: components["parameters"]["page"];
                 /** @description Number of results per page; more than 100 is refused (`invalid_query_string`). */
@@ -16767,7 +17202,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Client"][] | components["schemas"]["ClientPage"];
+                    "application/json": components["schemas"]["Client"][] | components["schemas"]["ClientPage"] | components["schemas"]["ClientCheckpointPage"];
                 };
             };
             400: components["responses"]["BadRequest"];
@@ -17958,6 +18393,7 @@ export interface operations {
     getUsers: {
         parameters: {
             query?: {
+                primary_order?: boolean;
                 /** @description Page index of the results, from 0. */
                 page?: components["parameters"]["page"];
                 /** @description Number of results per page; more than 100 is refused (`invalid_query_string`). */
@@ -18212,6 +18648,7 @@ export interface operations {
     getUserSessions: {
         parameters: {
             query?: {
+                include_totals?: boolean;
                 /** @description Page size, 1 to 100 (50 by default). */
                 take?: number;
                 /** @description The `next` of the previous page. */
@@ -18295,6 +18732,7 @@ export interface operations {
     getUserRefreshTokens: {
         parameters: {
             query?: {
+                include_totals?: boolean;
                 /** @description Page size, 1 to 100 (50 by default). */
                 take?: number;
                 /** @description The `next` of the previous page. */
@@ -18783,6 +19221,8 @@ export interface operations {
     getCustomDomains: {
         parameters: {
             query?: {
+                from?: string;
+                take?: number;
                 q?: string;
                 /** @description Comma-separated fields to include or, with `include_fields=false`, to leave out. `tenant` is always returned. */
                 fields?: components["parameters"]["fields"];
@@ -18802,7 +19242,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["CustomDomain"][];
+                    "application/json": components["schemas"]["CustomDomain"][] | components["schemas"]["CustomDomainCheckpointPage"];
                 };
             };
             400: components["responses"]["BadRequest"];
@@ -20303,6 +20743,33 @@ export interface operations {
             403: components["responses"]["Forbidden"];
         };
     };
+    PostRule: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": Record<string, never>;
+            };
+        };
+        responses: {
+            /** @description Never answered. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
     GetRulesConfigs: {
         parameters: {
             query?: never;
@@ -20356,6 +20823,33 @@ export interface operations {
                     "application/json": Record<string, never>[];
                 };
             };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    PostHook: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": Record<string, never>;
+            };
+        };
+        responses: {
+            /** @description Never answered. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            400: components["responses"]["BadRequest"];
             401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
         };
@@ -20580,6 +21074,8 @@ export interface operations {
     GetRoles: {
         parameters: {
             query?: {
+                from?: string;
+                take?: number;
                 page?: number;
                 per_page?: number;
                 include_totals?: boolean;
@@ -20598,7 +21094,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Role"][] | components["schemas"]["RolePage"];
+                    "application/json": components["schemas"]["Role"][] | components["schemas"]["RolePage"] | components["schemas"]["RoleCheckpointPage"];
                 };
             };
             400: components["responses"]["BadRequest"];
@@ -23925,12 +24421,13 @@ export interface operations {
     GetLogs: {
         parameters: {
             query?: {
+                search?: string;
                 /** @description 0-based; default 0; nonnegative; (page+1)*per_page <= 1000 */
                 page?: number;
                 /** @description 1..100; default 50 (local consistent lower bound) */
                 per_page?: number;
-                /** @description date:1 or date:-1; default date:-1 */
-                sort?: "date:1" | "date:-1";
+                /** @description Public scalar log field followed by :1 (ascending) or :-1 (descending); default date:-1. */
+                sort?: string;
                 /** @description Comma-separated log object fields; empty means all; unknown fields rejected locally */
                 fields?: string;
                 /** @description default true; fields projection applies in page mode */
@@ -24092,8 +24589,8 @@ export interface operations {
                 page?: number;
                 /** @description 1..100; default 50 (local consistent lower bound) */
                 per_page?: number;
-                /** @description date:1 or date:-1; default date:-1 */
-                sort?: "date:1" | "date:-1";
+                /** @description Public scalar log field followed by :1 (ascending) or :-1 (descending); default date:-1. */
+                sort?: string;
                 /** @description default false; true returns {logs,start,limit,length,total}; total is matching count capped at 1000 locally */
                 include_totals?: boolean;
             };
@@ -30969,6 +31466,768 @@ export interface operations {
             409: components["responses"]["Conflict"];
             429: components["responses"]["TooManyRequests"];
             501: components["responses"]["NotImplemented"];
+        };
+    };
+    GetUserEffectiveRoles: {
+        parameters: {
+            query?: {
+                /** @description Checkpoint cursor (the previous page's next). */
+                from?: string;
+                /** @description Page size, 1 to 100 (50 by default). */
+                take?: number;
+            };
+            header?: never;
+            path: {
+                /** @description The user ID. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The page of roles. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UserEffectiveRolePage"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
+    GetUserEffectivePermissions: {
+        parameters: {
+            query: {
+                /** @description Checkpoint cursor (the previous page's next). */
+                from?: string;
+                /** @description Page size, 1 to 100 (50 by default). */
+                take?: number;
+                /** @description The API identifier. */
+                resource_server_identifier: string;
+            };
+            header?: never;
+            path: {
+                /** @description The user ID. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The page of permissions. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UserEffectivePermissionPage"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
+    GetUserEffectivePermissionRoleSources: {
+        parameters: {
+            query: {
+                /** @description Checkpoint cursor (the previous page's next). */
+                from?: string;
+                /** @description Page size, 1 to 100 (50 by default). */
+                take?: number;
+                /** @description The API identifier. */
+                resource_server_identifier: string;
+                /** @description The permission name. */
+                permission_name: string;
+            };
+            header?: never;
+            path: {
+                /** @description The user ID. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The page of roles. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UserEffectivePermissionRolePage"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
+    PostUserRevokeAccess: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The user ID. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RevokeUserAccessRequest"];
+            };
+        };
+        responses: {
+            /** @description Accepted; the sessions are already ended. */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
+    PostUserRiskAssessmentsClear: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The user ID. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ClearAssessorsRequest"];
+            };
+        };
+        responses: {
+            /** @description Cleared. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
+    GetClientConnections: {
+        parameters: {
+            query?: {
+                /** @description Only these strategies (repeatable). */
+                strategy?: string[];
+                /** @description Checkpoint cursor (the previous page's next). */
+                from?: string;
+                /** @description Page size, 1 to 100 (50 by default). */
+                take?: number;
+                /** @description Comma-separated fields to include or, with `include_fields=false`, to leave out. `tenant` is always returned. */
+                fields?: components["parameters"]["fields"];
+                /** @description Whether `fields` lists the fields to include (true) or to leave out (false). */
+                include_fields?: components["parameters"]["include_fields"];
+            };
+            header?: never;
+            path: {
+                /** @description The client ID. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The page of connections. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClientConnectionPage"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
+    GetDeviceCredentials: {
+        parameters: {
+            query?: {
+                /** @description Page index of the results, from 0. */
+                page?: components["parameters"]["page"];
+                /** @description Number of results per page; more than 100 is refused (`invalid_query_string`). */
+                per_page?: components["parameters"]["per_page"];
+                /** @description Return an object with the list and `start`, `limit` and `total` instead of a bare array. */
+                include_totals?: components["parameters"]["include_totals"];
+                /** @description Comma-separated fields to include or, with `include_fields=false`, to leave out. `tenant` is always returned. */
+                fields?: components["parameters"]["fields"];
+                /** @description Whether `fields` lists the fields to include (true) or to leave out (false). */
+                include_fields?: components["parameters"]["include_fields"];
+                /** @description The user. */
+                user_id?: string;
+                /** @description Only this application. */
+                client_id?: string;
+                /** @description Only this type. */
+                type?: "public_key" | "refresh_token" | "rotating_refresh_token";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The credentials. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeviceCredential"][] | components["schemas"]["DeviceCredentialPage"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
+    PostDeviceCredentials: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeviceCredentialCreate"];
+            };
+        };
+        responses: {
+            /** @description Created. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeviceCredentialCreated"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            409: components["responses"]["Conflict"];
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
+    DeleteDeviceCredential: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The credential ID. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Deleted. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
+    GetRiskAssessmentsSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The settings. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RiskAssessmentsSettings"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
+    PatchRiskAssessmentsSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RiskAssessmentsSettings"];
+            };
+        };
+        responses: {
+            /** @description The settings. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RiskAssessmentsSettings"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
+    GetRiskAssessmentsNewDevice: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The settings. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RiskAssessmentsNewDevice"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
+    PatchRiskAssessmentsNewDevice: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RiskAssessmentsNewDevice"];
+            };
+        };
+        responses: {
+            /** @description The settings. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RiskAssessmentsNewDevice"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
+    GetRule: {
+        parameters: {
+            query?: {
+                /** @description Comma-separated fields to include or, with `include_fields=false`, to leave out. `tenant` is always returned. */
+                fields?: components["parameters"]["fields"];
+                /** @description Whether `fields` lists the fields to include (true) or to leave out (false). */
+                include_fields?: components["parameters"]["include_fields"];
+            };
+            header?: never;
+            path: {
+                /** @description The rule ID. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Never answered. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
+    DeleteRule: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The rule ID. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Never answered. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
+    PatchRule: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The rule ID. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": Record<string, never>;
+            };
+        };
+        responses: {
+            /** @description Never answered. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
+    PutRulesConfig: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The configuration key. */
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": Record<string, never>;
+            };
+        };
+        responses: {
+            /** @description Never answered. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
+    DeleteRulesConfig: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The configuration key. */
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Never answered. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
+    GetHook: {
+        parameters: {
+            query?: {
+                /** @description Comma-separated fields to include or, with `include_fields=false`, to leave out. `tenant` is always returned. */
+                fields?: components["parameters"]["fields"];
+            };
+            header?: never;
+            path: {
+                /** @description The hook ID. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Never answered. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
+    DeleteHook: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The hook ID. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Never answered. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
+    PatchHook: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The hook ID. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": Record<string, never>;
+            };
+        };
+        responses: {
+            /** @description Never answered. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
+    GetHookSecrets: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The hook ID. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Never answered. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
+    PostHookSecrets: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The hook ID. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": Record<string, never>;
+            };
+        };
+        responses: {
+            /** @description Never answered. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
+    DeleteHookSecrets: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The hook ID. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": string[];
+            };
+        };
+        responses: {
+            /** @description Never answered. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
+    PatchHookSecrets: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The hook ID. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": Record<string, never>;
+            };
+        };
+        responses: {
+            /** @description Never answered. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            429: components["responses"]["TooManyRequests"];
         };
     };
 }

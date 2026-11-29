@@ -171,6 +171,7 @@ func (s *Store) snapshot() *state {
 		flowVault:              cloneMap(s.flowVault, (*store.FlowVaultConnection).Clone),
 		flowExecutions:         cloneMap(s.flowExecutions, (*store.FlowExecution).Clone),
 		connectedAccounts:      cloneMap(s.connectedAccounts, (*store.ConnectedAccount).Clone),
+		deviceCredentials:      cloneMap(s.deviceCredentials, (*store.DeviceCredential).Clone),
 		networkACLs:            cloneMap(s.networkACLs, (*store.NetworkACL).Clone),
 		networkACLRevisions:    maps.Clone(s.networkACLRevisions),
 		connectSessions:        cloneMap(s.connectSessions, (*store.ConnectSession).Clone),
@@ -226,6 +227,7 @@ func (s *Store) restore(snap *state) {
 	s.cibaRequests = snap.cibaRequests
 	s.forms, s.flows, s.flowVault, s.flowExecutions = snap.forms, snap.flows, snap.flowVault, snap.flowExecutions
 	s.connectedAccounts, s.connectSessions = snap.connectedAccounts, snap.connectSessions
+	s.deviceCredentials = snap.deviceCredentials
 	s.networkACLs, s.networkACLRevisions = snap.networkACLs, snap.networkACLRevisions
 	s.credentials, s.assertionJTIs, s.exchangeProfiles = snap.credentials, snap.assertionJTIs, snap.exchangeProfiles
 }
