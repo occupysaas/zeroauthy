@@ -17,15 +17,13 @@ import (
 	"golang.org/x/crypto/acme"
 
 	"github.com/zeroauthy/zeroauthy/internal/customdomain"
+	"github.com/zeroauthy/zeroauthy/internal/dnsprovider"
 	"github.com/zeroauthy/zeroauthy/internal/store"
 )
 
 // DNSRecord is a provider TXT record. Created is true only when this
 // deployment created it; only such records are ever deleted.
-type DNSRecord struct {
-	ID, Zone, Name, Value string
-	Created               bool
-}
+type DNSRecord = dnsprovider.Record
 
 // DNSProvider manages exact TXT records. Present never replaces other
 // values at the name; CleanUp deletes only a created record by ID; Find
@@ -47,6 +45,7 @@ type ChallengeResolver interface {
 // HostedConfig enables the hosted wildcard: base_domain and *.base_domain
 // through DNS-01 in Zone.
 type HostedConfig struct {
+	DelegationZone     string // optional deployment-controlled CNAME target suffix
 	BaseDomain, Zone   string
 	Provider           DNSProvider
 	Resolver           ChallengeResolver
@@ -59,7 +58,7 @@ func HostedResource(deploymentID, baseDomain string) string {
 	return "hosted/" + deploymentID + "/" + strings.ToLower(baseDomain)
 }
 
-var errDelegated = errors.New("certificates: the DNS-01 challenge name is delegated (CNAME or NS); delegation is unsupported")
+var errDelegated = errors.New("certificates: DNS-01 delegation is outside the configured controlled zone or uses unsupported NS delegation")
 
 func (w *Worker) reconcileHosted(ctx context.Context, key string) error {
 	h := w.cfg.Hosted
@@ -70,14 +69,26 @@ func (w *Worker) reconcileHosted(ctx context.Context, key string) error {
 		if !w.hostedDue(ctx, key) {
 			return nil
 		}
-		err := w.issueHosted(ctx, lease, key)
-		w.mu.Lock()
-		defer w.mu.Unlock()
+		// Reserve the next due time before network I/O. A crash or lost lease
+		// therefore cannot erase an attempt and retry immediately on restart.
+		row, err := w.reserveRetry(ctx, lease)
+		if err != nil {
+			return err
+		}
+		err = w.issueHosted(ctx, lease, key)
 		if err != nil && !errors.Is(err, errStale) {
-			w.hostedFailures++
-			w.hostedNext = w.m.clock().Add(backoff(w.hostedFailures, err))
+			if saveErr := w.fenced(context.WithoutCancel(ctx), lease, func(tx store.Store) error {
+				row.PublicData.RetryErrorClass = safeMessage(err)
+				next := w.m.clock().Add(backoff(row.PublicData.RetryAttempts, err))
+				if next.After(row.PublicData.RetryNext) {
+					row.PublicData.RetryNext = next
+				}
+				return tx.TLSAssets().Put(context.WithoutCancel(ctx), row, row.Revision)
+			}); saveErr != nil {
+				return saveErr
+			}
 		} else if err == nil {
-			w.hostedFailures, w.hostedNext = 0, time.Time{}
+			return w.fenced(ctx, lease, func(tx store.Store) error { return deleteIfPresent(ctx, tx, "retry/"+key) })
 		}
 		return err
 	})
@@ -86,10 +97,11 @@ func (w *Worker) reconcileHosted(ctx context.Context, key string) error {
 // hostedDue: no certificate yet or renewal time reached, and not backing off.
 func (w *Worker) hostedDue(ctx context.Context, key string) bool {
 	now := w.m.clock()
-	w.mu.Lock()
-	next := w.hostedNext
-	w.mu.Unlock()
-	if now.Before(next) {
+	retry, err := w.m.st.TLSAssets().Get(ctx, "retry/"+key)
+	if err == nil && now.Before(retry.PublicData.RetryNext) {
+		return false
+	}
+	if err != nil && !errors.Is(err, store.ErrNotFound) {
 		return false
 	}
 	row, err := w.m.st.TLSAssets().Get(ctx, HostedWildcardKey)
@@ -187,10 +199,10 @@ func encodePair(der [][]byte, key crypto.Signer) (chainPEM, keyPEM []byte, err e
 func (w *Worker) checkDelegation(ctx context.Context, base string) error {
 	h := w.cfg.Hosted
 	name := "_acme-challenge." + base
-	if _, err := h.Resolver.LookupCNAME(ctx, name); err == nil {
-		return errDelegated
-	} else if !errors.Is(err, customdomain.ErrDNSNotFound) {
+	if target, err := w.challengeName(ctx, name); err != nil {
 		return err
+	} else if target != name {
+		return nil
 	}
 	cuts := []string{name}
 	if base != strings.ToLower(h.Zone) {
@@ -249,7 +261,11 @@ func (w *Worker) authorizeDNS(ctx context.Context, lease store.TLSLease, t targe
 		if err != nil {
 			return err
 		}
-		p := pending{url: url, chal: a.Challenges[i], name: "_acme-challenge." + a.Identifier.Value, val: val}
+		name, err := w.challengeName(ctx, "_acme-challenge."+a.Identifier.Value)
+		if err != nil {
+			return err
+		}
+		p := pending{url: url, chal: a.Challenges[i], name: name, val: val}
 		rec, ikey, err := w.presentOwned(ctx, lease, t, p.name, p.val)
 		if err != nil {
 			// The intent stays: a lost reply is recovered by exact inspection.
@@ -283,6 +299,18 @@ func (w *Worker) presentOwned(ctx context.Context, lease store.TLSLease, t targe
 	h := w.cfg.Hosted
 	key := intentKey(t.resource, value)
 	row, err := w.m.st.TLSAssets().Get(ctx, key)
+	if err == nil && row.PublicData.RecordName != name {
+		// A CNAME can change between attempts. Recover and clean the saved
+		// destination first; never associate its ID with the new owner name.
+		old, oldKey, recoverErr := w.presentOwned(ctx, lease, t, row.PublicData.RecordName, value)
+		if recoverErr != nil {
+			return DNSRecord{}, key, recoverErr
+		}
+		if cleanErr := w.cleanDNSIntent(ctx, lease, oldKey, old); cleanErr != nil {
+			return DNSRecord{}, key, cleanErr
+		}
+		return w.presentOwned(ctx, lease, t, name, value)
+	}
 	switch {
 	case err == nil && row.PublicData.DNSRecordID != "":
 		return DNSRecord{ID: row.PublicData.DNSRecordID, Zone: h.Zone, Name: name, Value: value, Created: row.PublicData.Status == "created"}, key, nil
@@ -300,6 +328,23 @@ func (w *Worker) presentOwned(ctx context.Context, lease store.TLSLease, t targe
 			return rec, key, w.recordIntent(ctx, lease, row, DNSRecord{ID: "ambiguous", Zone: h.Zone, Name: name, Value: value})
 		}
 	case errors.Is(err, store.ErrNotFound):
+		// Inspect before writing a create intent. A pre-existing value gets
+		// its non-owned receipt persisted before any Present call, so a crash
+		// cannot turn an observed existing value into a recoverable creation.
+		rec, n, lookupErr := h.Provider.Find(ctx, h.Zone, name, value)
+		if lookupErr != nil {
+			return DNSRecord{}, key, lookupErr
+		}
+		if n > 0 {
+			rec.Created = false
+			if n > 1 {
+				rec.ID = "ambiguous"
+			}
+			row = &store.TLSAsset{Key: key, Kind: store.TLSAssetDNSIntent, ExpiresAt: w.m.clock().Add(recordTTL),
+				PublicData: store.TLSPublicData{Version: PublicDataVersion, Identifier: t.resource, RecordName: name, RecordValue: value, DNSRecordID: rec.ID, Status: "existing"}}
+			err = w.fenced(ctx, lease, func(tx store.Store) error { return tx.TLSAssets().Put(ctx, row, 0) })
+			return rec, key, err
+		}
 		row = &store.TLSAsset{Key: key, Kind: store.TLSAssetDNSIntent, ExpiresAt: w.m.clock().Add(recordTTL),
 			PublicData: store.TLSPublicData{Version: PublicDataVersion, Identifier: t.resource, RecordName: name, RecordValue: value, Status: "creating"}}
 		if err := w.fenced(ctx, lease, func(tx store.Store) error { return tx.TLSAssets().Put(ctx, row, 0) }); err != nil {
@@ -402,4 +447,54 @@ func (w *Worker) cleanDNSIntent(ctx context.Context, lease store.TLSLease, key s
 		}
 	}
 	return w.fenced(ctx, lease, func(tx store.Store) error { return tx.TLSAssets().Delete(ctx, key, row.Revision) })
+}
+
+// reserveRetry uses the same portable, CAS-protected TLS metadata repository as
+// orders and leases. SQL payloads and plugin wire records are versioned JSON.
+func (w *Worker) reserveRetry(ctx context.Context, lease store.TLSLease) (*store.TLSAsset, error) {
+	var row *store.TLSAsset
+	err := w.fenced(ctx, lease, func(tx store.Store) error {
+		var err error
+		row, err = tx.TLSAssets().Get(ctx, "retry/"+lease.Key)
+		if errors.Is(err, store.ErrNotFound) {
+			row = &store.TLSAsset{Key: "retry/" + lease.Key, Kind: store.TLSAssetRetry, PublicData: store.TLSPublicData{Version: PublicDataVersion}}
+		} else if err != nil {
+			return err
+		}
+		if w.m.clock().Before(row.PublicData.RetryNext) {
+			return errStale
+		}
+		row.PublicData.RetryAttempts++
+		row.PublicData.RetryErrorClass = "interrupted"
+		row.PublicData.RetryNext = w.m.clock().Add(backoff(row.PublicData.RetryAttempts, nil))
+		return tx.TLSAssets().Put(ctx, row, row.Revision)
+	})
+	return row, err
+}
+
+// challengeName follows the bounded deployment resolver's CNAME chain. Only
+// the explicitly controlled suffix and provider zone can receive TXT writes.
+func (w *Worker) challengeName(ctx context.Context, name string) (string, error) {
+	h := w.cfg.Hosted
+	target, err := h.Resolver.LookupCNAME(ctx, name)
+	if errors.Is(err, customdomain.ErrDNSNotFound) {
+		if !dnsprovider.InZone(name, h.Zone) {
+			return "", errDelegated
+		}
+		return name, nil
+	}
+	if err != nil {
+		return "", err
+	}
+	target = strings.TrimSuffix(strings.ToLower(target), ".")
+	if target == strings.TrimSuffix(strings.ToLower(name), ".") {
+		if !dnsprovider.InZone(name, h.Zone) {
+			return "", errDelegated
+		}
+		return name, nil
+	}
+	if h.DelegationZone == "" || !dnsprovider.InZone(target, h.DelegationZone) || !dnsprovider.InZone(target, h.Zone) {
+		return "", errDelegated
+	}
+	return target, nil
 }

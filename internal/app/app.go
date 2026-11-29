@@ -767,14 +767,13 @@ func certificateWorker(cfg *config.Config, m *certificates.Manager, domains *cus
 	}
 	var hosted *certificates.HostedConfig
 	if w := a.HostedWildcard; w.Enabled {
-		// The token stays in its deployment file: never tenant state or logs.
-		raw, err := os.ReadFile(w.TokenFile)
-		token := strings.TrimSpace(string(raw))
-		if err != nil || token == "" {
-			return nil, fmt.Errorf("app: server.acme.hosted_wildcard.token_file %q is unreadable or empty", w.TokenFile)
+		provider, err := deploymentDNSProvider(w)
+		if err != nil {
+			return nil, err
 		}
 		hosted = &certificates.HostedConfig{
-			BaseDomain: cfg.Server.BaseDomain, Zone: w.Zone, Provider: certificates.NewDigitalOcean(token),
+			BaseDomain: cfg.Server.BaseDomain, Zone: w.Zone, DelegationZone: w.DelegationZone,
+			Provider: &certificates.ProviderAdapter{Provider: provider},
 			Resolver: &customdomain.BoundedResolver{Server: resolver},
 		}
 	}

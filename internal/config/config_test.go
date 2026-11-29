@@ -699,3 +699,52 @@ func TestReplicaURL(t *testing.T) {
 		}
 	}
 }
+
+func TestDNSProviderConfig(t *testing.T) {
+	base := []string{"ZEROAUTHY_STORAGE__DSN=memory://", "ZEROAUTHY_SERVER__BASE_DOMAIN=auth.example.test", "ZEROAUTHY_SERVER__ACME__ENABLED=true", "ZEROAUTHY_SERVER__ACME__EMAIL=ops@example.test", "ZEROAUTHY_SERVER__ACME__TERMS_ACCEPTED=true", "ZEROAUTHY_SERVER__ACME__DEPLOYMENT_ID=prod-1", "ZEROAUTHY_SERVER__ACME__CHALLENGE=http-01", "ZEROAUTHY_SERVER__ACME__HOSTED_WILDCARD__ENABLED=true", "ZEROAUTHY_SERVER__ACME__HOSTED_WILDCARD__ZONE=example.test"}
+	for _, provider := range []string{"digitalocean", "cloudflare", "route53", "rfc2136"} {
+		t.Run(provider, func(t *testing.T) {
+			env := append(slices.Clone(base), "ZEROAUTHY_SERVER__ACME__HOSTED_WILDCARD__PROVIDER="+provider)
+			fields := map[string]string{}
+			switch provider {
+			case "digitalocean":
+				fields["TOKEN_FILE"] = "/run/secrets/dns"
+			case "cloudflare":
+				fields["TOKEN_FILE"] = "/run/secrets/dns"
+				fields["ZONE_ID"] = "test-zone"
+			case "route53":
+				fields["ACCESS_KEY_ID_FILE"] = "/run/secrets/id"
+				fields["SECRET_ACCESS_KEY_FILE"] = "/run/secrets/key"
+				fields["ZONE_ID"] = "test-zone"
+			case "rfc2136":
+				fields["TSIG_SECRET_FILE"] = "/run/secrets/tsig"
+				fields["TSIG_KEY_NAME"] = "key.example.test"
+				fields["DNS_UPDATE_SERVER"] = "127.0.0.1:53"
+			}
+			for k, v := range fields {
+				env = append(env, "ZEROAUTHY_SERVER__ACME__HOSTED_WILDCARD__"+k+"="+v)
+			}
+			if _, err := Load("", env); err != nil {
+				t.Fatal(err)
+			}
+			for k := range fields {
+				if _, err := Load("", drop(env, k)); err == nil {
+					t.Errorf("missing %s accepted", k)
+				}
+			}
+		})
+	}
+}
+
+func TestDNSProviderDelegationConfig(t *testing.T) {
+	base := []string{"ZEROAUTHY_STORAGE__DSN=memory://", "ZEROAUTHY_SERVER__BASE_DOMAIN=auth.example.test", "ZEROAUTHY_SERVER__ACME__ENABLED=true", "ZEROAUTHY_SERVER__ACME__EMAIL=ops@example.test", "ZEROAUTHY_SERVER__ACME__TERMS_ACCEPTED=true", "ZEROAUTHY_SERVER__ACME__DEPLOYMENT_ID=prod-1", "ZEROAUTHY_SERVER__ACME__CHALLENGE=http-01", "ZEROAUTHY_SERVER__ACME__HOSTED_WILDCARD__ENABLED=true", "ZEROAUTHY_SERVER__ACME__HOSTED_WILDCARD__ZONE=acme.other.test", "ZEROAUTHY_SERVER__ACME__HOSTED_WILDCARD__TOKEN_FILE=/run/secrets/dns", "ZEROAUTHY_SERVER__ACME__HOSTED_WILDCARD__DELEGATION_ZONE=acme.other.test"}
+	if _, err := Load("", base); err != nil {
+		t.Fatal(err)
+	}
+	for _, target := range []string{"", "acme.other.test.attacker.test", "https://acme.other.test", "other.test"} {
+		env := append(drop(base, "DELEGATION_ZONE"), "ZEROAUTHY_SERVER__ACME__HOSTED_WILDCARD__DELEGATION_ZONE="+target)
+		if _, err := Load("", env); err == nil {
+			t.Errorf("delegation zone %q accepted", target)
+		}
+	}
+}

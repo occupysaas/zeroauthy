@@ -11,7 +11,7 @@ import (
 func testTLSAssetCopies(t *testing.T, newStore Factory) {
 	ctx := context.Background()
 	s := open(t, newStore)
-	a := &store.TLSAsset{Key: "cert", Kind: store.TLSAssetCertificate, Ciphertext: []byte("sealed"), TenantID: "tenant", DomainID: "domain", Generation: 7, PublicData: store.TLSPublicData{Version: 1,
+	a := &store.TLSAsset{Key: "cert", Kind: store.TLSAssetCertificate, Ciphertext: []byte("sealed"), TenantID: "tenant", DomainID: "domain", Generation: 7, PublicData: store.TLSPublicData{Version: 1, RetryAttempts: 4, RetryNext: time.Unix(1800000000, 0).UTC(), RetryErrorClass: "rate_limited",
 		DirectoryURL: "https://ca.example/directory", AccountURL: "https://ca.example/accounts/1", OrderURL: "https://ca.example/orders/2", Status: "valid",
 		ChallengeType: "http-01", Identifier: "login.example", Token: "token", KeyAuthorization: "authorization", RecordName: "_acme-challenge.login.example", RecordValue: "dns-value", DNSRecordID: "owned-record-id",
 		CertificateChainPEM: []byte("chain"), SANs: []string{"login.example"}, NotBefore: ts(-time.Hour), NotAfter: ts(time.Hour)}, ExpiresAt: ts(0)}

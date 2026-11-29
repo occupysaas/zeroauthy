@@ -13,6 +13,9 @@
 //     calls in the addressed transaction. Missing new RPCs fail with the exact
 //     repository-unavailable error; never return fake empty registry data.
 //     TLSAsset.Ciphertext is opaque sealed material, never plaintext private keys.
+//     Persist and echo TLSPublicData.RetryAttempts/RetryNext/RetryErrorClass
+//     for retry assets; older plugins that drop these fields fail closed.
+//     Retry reservations and their lease checks commit atomically before I/O.
 //   - Implement Protection atomically in the shared backing store, including
 //     transaction views. New hosts fail closed with a plugin-too-old diagnostic
 //     if any protection RPC is missing; there is no local counter fallback.

@@ -7,6 +7,36 @@ Every key can also be set as a `ZEROAUTHY_*` environment variable (`__`
 between levels); unknown keys stop the server at startup. The
 [configuration reference](configuration.md) lists every key, its variable and default.
 
+## Configuration: deployment DNS-01
+
+All DNS provider keys are below `server.acme.hosted_wildcard` (environment
+prefix `ZEROAUTHY_SERVER__ACME__HOSTED_WILDCARD__`). Enable ACME and the
+hosted wildcard first; see [custom domains](custom-domains.md#deployment-owned-wildcard).
+
+| Key | Meaning |
+| --- | --- |
+| `provider` | `digitalocean` (default), `cloudflare`, `route53`, or `rfc2136`. |
+| `zone` | DNS zone managed by the selected provider. Contains `base_domain`, or the configured delegation zone. |
+| `token_file` | DigitalOcean or Cloudflare API bearer-token file. Required for those providers. |
+| `zone_id` | Cloudflare zone ID or Route 53 hosted-zone ID. Required for those providers. |
+| `access_key_id_file` | Route 53 AWS access-key ID file. Required for Route 53. |
+| `secret_access_key_file` | Route 53 AWS secret access-key file. Required for Route 53. |
+| `dns_update_server` | RFC 2136 authoritative server IP address and port, such as `192.0.2.53:53`. Required for RFC 2136. |
+| `dns_update_transport` | RFC 2136 `udp` (default, TCP fallback on truncation) or `tcp`. |
+| `tsig_key_name` | RFC 2136 TSIG key DNS name. Required for RFC 2136. |
+| `tsig_secret_file` | Base64 HMAC-SHA256 TSIG secret file. Required for RFC 2136; decoded length 16–512 bytes. |
+| `delegation_zone` | Optional controlled suffix for `_acme-challenge` CNAME targets; must be inside `zone`. Empty disables delegation. |
+
+Credential files are read at startup, limited to 4096 bytes and trimmed of
+surrounding whitespace. Use one credential per file and restrict file access
+to the server. Credentials never enter tenant settings or exports. AWS keys
+must authorize the selected hosted zone; temporary session credentials are
+not supported. HTTP APIs use fixed HTTPS origins, checked public addresses,
+no environment proxy, no redirects and ten-second deadlines. RFC 2136 uses
+the configured authoritative server, which can be private; requests and
+responses require HMAC-SHA256 TSIG. Configure the authoritative server to
+allow this key to query TXT records and update only the challenge names.
+
 ## Checklist
 
 1. A DNS name for zeroauthy, with a wildcard below it (see [DNS and hosts](#dns-and-hosts)).
@@ -43,7 +73,7 @@ SDKs require HTTPS. Choose one:
   `server.system_host` if it is outside the base domain). The files are read
   at startup, so restart after renewing them. Get a wildcard certificate from
   any ACME client that supports DNS-01 (certbot, lego, acme.sh).
-- **zeroauthy issues the wildcard itself.** With DNS hosted at DigitalOcean,
+- **zeroauthy issues the wildcard itself.** With a supported deployment DNS provider,
   `server.acme` plus `server.acme.hosted_wildcard` issues and renews
   `base_domain` and `*.base_domain` through DNS-01. See
   [custom domains](custom-domains.md#deployment-owned-wildcard).

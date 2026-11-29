@@ -101,13 +101,22 @@ mount a certificate. The [quickstart](quickstart.md) shows a full `docker run`.
 
 ##### `server.acme.hosted_wildcard`
 
-`server.acme.hosted_wildcard` issues base_domain and \*.base_domain through DigitalOcean DNS-01. The token stays in a deployment file, never in tenant state.
+`server.acme.hosted_wildcard` issues base_domain and \*.base_domain through deployment DNS-01. Provider credentials stay in deployment files, never tenant state.
 
 | Key | Environment variable | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `server.acme.hosted_wildcard.enabled` | `ZEROAUTHY_SERVER__ACME__HOSTED_WILDCARD__ENABLED` | bool | `false` | `server.acme.hosted_wildcard.enabled` issues the hosted wildcard; it needs server.acme.enabled and server.base_domain. |
-| `server.acme.hosted_wildcard.zone` | `ZEROAUTHY_SERVER__ACME__HOSTED_WILDCARD__ZONE` | string | — | `server.acme.hosted_wildcard.zone` is the DigitalOcean DNS zone containing base_domain. |
-| `server.acme.hosted_wildcard.token_file` | `ZEROAUTHY_SERVER__ACME__HOSTED_WILDCARD__TOKEN_FILE` | string | — | `server.acme.hosted_wildcard.token_file` is the path of a file holding the DigitalOcean API token; required when enabled. |
+| `server.acme.hosted_wildcard.enabled` | `ZEROAUTHY_SERVER__ACME__HOSTED_WILDCARD__ENABLED` | bool | `false` | `server.acme.hosted_wildcard.enabled` requires server.acme.enabled and server.base_domain. |
+| `server.acme.hosted_wildcard.zone` | `ZEROAUTHY_SERVER__ACME__HOSTED_WILDCARD__ZONE` | string | — | `server.acme.hosted_wildcard.zone` is the DNS zone the provider controls; it must contain base_domain or delegation_zone when CNAME delegation is configured. |
+| `server.acme.hosted_wildcard.provider` | `ZEROAUTHY_SERVER__ACME__HOSTED_WILDCARD__PROVIDER` | string | — | `server.acme.hosted_wildcard.provider` selects digitalocean (default), cloudflare, route53 or rfc2136. |
+| `server.acme.hosted_wildcard.token_file` | `ZEROAUTHY_SERVER__ACME__HOSTED_WILDCARD__TOKEN_FILE` | string | — | `server.acme.hosted_wildcard.token_file` holds a DigitalOcean or Cloudflare API token; required for those providers. |
+| `server.acme.hosted_wildcard.zone_id` | `ZEROAUTHY_SERVER__ACME__HOSTED_WILDCARD__ZONE_ID` | string | — | `server.acme.hosted_wildcard.zone_id` is the Cloudflare or Route 53 hosted-zone ID; required for those providers. |
+| `server.acme.hosted_wildcard.access_key_id_file` | `ZEROAUTHY_SERVER__ACME__HOSTED_WILDCARD__ACCESS_KEY_ID_FILE` | string | — | `server.acme.hosted_wildcard.access_key_id_file` holds the Route 53 AWS access-key ID; required for route53. |
+| `server.acme.hosted_wildcard.secret_access_key_file` | `ZEROAUTHY_SERVER__ACME__HOSTED_WILDCARD__SECRET_ACCESS_KEY_FILE` | string | — | `server.acme.hosted_wildcard.secret_access_key_file` holds the Route 53 AWS secret access key; required for route53. |
+| `server.acme.hosted_wildcard.dns_update_server` | `ZEROAUTHY_SERVER__ACME__HOSTED_WILDCARD__DNS_UPDATE_SERVER` | string | — | `server.acme.hosted_wildcard.dns_update_server` is the RFC 2136 authoritative server IP:port; required for rfc2136. |
+| `server.acme.hosted_wildcard.dns_update_transport` | `ZEROAUTHY_SERVER__ACME__HOSTED_WILDCARD__DNS_UPDATE_TRANSPORT` | string | — | `server.acme.hosted_wildcard.dns_update_transport` selects udp (default, TCP fallback on truncation) or tcp for rfc2136. |
+| `server.acme.hosted_wildcard.tsig_key_name` | `ZEROAUTHY_SERVER__ACME__HOSTED_WILDCARD__TSIG_KEY_NAME` | string | — | `server.acme.hosted_wildcard.tsig_key_name` is the RFC 2136 HMAC-SHA256 key's DNS name; required for rfc2136. |
+| `server.acme.hosted_wildcard.tsig_secret_file` | `ZEROAUTHY_SERVER__ACME__HOSTED_WILDCARD__TSIG_SECRET_FILE` | string | — | `server.acme.hosted_wildcard.tsig_secret_file` holds the base64 RFC 2136 HMAC-SHA256 secret; required for rfc2136. |
+| `server.acme.hosted_wildcard.delegation_zone` | `ZEROAUTHY_SERVER__ACME__HOSTED_WILDCARD__DELEGATION_ZONE` | string | — | `server.acme.hosted_wildcard.delegation_zone` permits challenge CNAME targets only at or below this deployment-controlled DNS zone, which must be within zone; empty disables delegation. |
 
 #### `server.custom_domains`
 
