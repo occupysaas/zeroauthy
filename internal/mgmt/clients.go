@@ -56,6 +56,10 @@ const (
 // Handlers serves the Management API and the system API.
 type Handlers struct {
 	Logout *logout.Service
+	// NetworkACLsChanged is called with the tenant ID after every successful
+	// network ACL write, so this replica's enforcement reloads at once
+	// (Plan 38c, LR38c-9); nil does nothing.
+	NetworkACLsChanged func(tenantID string)
 	// TokenVault revokes connected accounts' provider tokens when their user
 	// or connection is deleted (Plan 43); nil skips revocation.
 	TokenVault *tokenvault.Service

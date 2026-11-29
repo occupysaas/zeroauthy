@@ -96,6 +96,8 @@ const (
 	StoreService_FormsFlowsCall_FullMethodName                                = "/zeroauthy.store.v1.StoreService/FormsFlowsCall"
 	StoreService_TokenVaultCapabilities_FullMethodName                        = "/zeroauthy.store.v1.StoreService/TokenVaultCapabilities"
 	StoreService_TokenVaultCall_FullMethodName                                = "/zeroauthy.store.v1.StoreService/TokenVaultCall"
+	StoreService_NetworkACLsCapabilities_FullMethodName                       = "/zeroauthy.store.v1.StoreService/NetworkACLsCapabilities"
+	StoreService_NetworkACLsCall_FullMethodName                               = "/zeroauthy.store.v1.StoreService/NetworkACLsCall"
 	StoreService_CIMDCapabilities_FullMethodName                              = "/zeroauthy.store.v1.StoreService/CIMDCapabilities"
 	StoreService_SAMLSessionParticipant_FullMethodName                        = "/zeroauthy.store.v1.StoreService/SAMLSessionParticipant"
 	StoreService_SAMLReplayUse_FullMethodName                                 = "/zeroauthy.store.v1.StoreService/SAMLReplayUse"
@@ -666,6 +668,11 @@ type StoreServiceClient interface {
 	// arguments in the CIBACall messages (see internal/store/grpcstore/token_vault.go).
 	TokenVaultCapabilities(ctx context.Context, in *PingRequest, opts ...grpc.CallOption) (*EventsCapabilitiesResult, error)
 	TokenVaultCall(ctx context.Context, in *CIBACallRequest, opts ...grpc.CallOption) (*CIBACallResult, error)
+	// network_acls.v1 (Plan 38c): tenant network ACLs. NetworkACLsCall
+	// invokes one store.NetworkACLStore method with JSON arguments in the
+	// CIBACall messages (see internal/store/grpcstore/network_acls.go).
+	NetworkACLsCapabilities(ctx context.Context, in *PingRequest, opts ...grpc.CallOption) (*EventsCapabilitiesResult, error)
+	NetworkACLsCall(ctx context.Context, in *CIBACallRequest, opts ...grpc.CallOption) (*CIBACallResult, error)
 	// cimd.v1 (Plan 41b) gates client external_metadata (Client ID Metadata
 	// Document URLs unique per tenant) and default client grants (default_for).
 	CIMDCapabilities(ctx context.Context, in *PingRequest, opts ...grpc.CallOption) (*EventsCapabilitiesResult, error)
@@ -1885,6 +1892,26 @@ func (c *storeServiceClient) TokenVaultCall(ctx context.Context, in *CIBACallReq
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(CIBACallResult)
 	err := c.cc.Invoke(ctx, StoreService_TokenVaultCall_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *storeServiceClient) NetworkACLsCapabilities(ctx context.Context, in *PingRequest, opts ...grpc.CallOption) (*EventsCapabilitiesResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(EventsCapabilitiesResult)
+	err := c.cc.Invoke(ctx, StoreService_NetworkACLsCapabilities_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *storeServiceClient) NetworkACLsCall(ctx context.Context, in *CIBACallRequest, opts ...grpc.CallOption) (*CIBACallResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CIBACallResult)
+	err := c.cc.Invoke(ctx, StoreService_NetworkACLsCall_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -6134,6 +6161,11 @@ type StoreServiceServer interface {
 	// arguments in the CIBACall messages (see internal/store/grpcstore/token_vault.go).
 	TokenVaultCapabilities(context.Context, *PingRequest) (*EventsCapabilitiesResult, error)
 	TokenVaultCall(context.Context, *CIBACallRequest) (*CIBACallResult, error)
+	// network_acls.v1 (Plan 38c): tenant network ACLs. NetworkACLsCall
+	// invokes one store.NetworkACLStore method with JSON arguments in the
+	// CIBACall messages (see internal/store/grpcstore/network_acls.go).
+	NetworkACLsCapabilities(context.Context, *PingRequest) (*EventsCapabilitiesResult, error)
+	NetworkACLsCall(context.Context, *CIBACallRequest) (*CIBACallResult, error)
 	// cimd.v1 (Plan 41b) gates client external_metadata (Client ID Metadata
 	// Document URLs unique per tenant) and default client grants (default_for).
 	CIMDCapabilities(context.Context, *PingRequest) (*EventsCapabilitiesResult, error)
@@ -6819,6 +6851,12 @@ func (UnimplementedStoreServiceServer) TokenVaultCapabilities(context.Context, *
 }
 func (UnimplementedStoreServiceServer) TokenVaultCall(context.Context, *CIBACallRequest) (*CIBACallResult, error) {
 	return nil, status.Error(codes.Unimplemented, "method TokenVaultCall not implemented")
+}
+func (UnimplementedStoreServiceServer) NetworkACLsCapabilities(context.Context, *PingRequest) (*EventsCapabilitiesResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method NetworkACLsCapabilities not implemented")
+}
+func (UnimplementedStoreServiceServer) NetworkACLsCall(context.Context, *CIBACallRequest) (*CIBACallResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method NetworkACLsCall not implemented")
 }
 func (UnimplementedStoreServiceServer) CIMDCapabilities(context.Context, *PingRequest) (*EventsCapabilitiesResult, error) {
 	return nil, status.Error(codes.Unimplemented, "method CIMDCapabilities not implemented")
@@ -9441,6 +9479,42 @@ func _StoreService_TokenVaultCall_Handler(srv interface{}, ctx context.Context, 
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(StoreServiceServer).TokenVaultCall(ctx, req.(*CIBACallRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _StoreService_NetworkACLsCapabilities_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PingRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(StoreServiceServer).NetworkACLsCapabilities(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: StoreService_NetworkACLsCapabilities_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(StoreServiceServer).NetworkACLsCapabilities(ctx, req.(*PingRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _StoreService_NetworkACLsCall_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CIBACallRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(StoreServiceServer).NetworkACLsCall(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: StoreService_NetworkACLsCall_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(StoreServiceServer).NetworkACLsCall(ctx, req.(*CIBACallRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -17042,6 +17116,14 @@ var StoreService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "TokenVaultCall",
 			Handler:    _StoreService_TokenVaultCall_Handler,
+		},
+		{
+			MethodName: "NetworkACLsCapabilities",
+			Handler:    _StoreService_NetworkACLsCapabilities_Handler,
+		},
+		{
+			MethodName: "NetworkACLsCall",
+			Handler:    _StoreService_NetworkACLsCall_Handler,
 		},
 		{
 			MethodName: "CIMDCapabilities",
