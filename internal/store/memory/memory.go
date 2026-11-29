@@ -39,6 +39,7 @@ type state struct {
 	challenges             map[key]*store.MFAChallenge
 	tickets                map[key]*store.EnrollmentTicket
 	browsers               map[key]*store.MFABrowser
+	phoneBackoff           map[key]*store.PhoneBackoff
 	phoneProviders         map[key]*store.PhoneProvider
 	phoneTemplates         map[key]*store.PhoneTemplate
 	webauthnSnoozes        map[key]*store.WebAuthnSnooze
@@ -158,7 +159,7 @@ func NewWithClock(now func() time.Time) *Store {
 func New() *Store {
 	return &Store{state: &state{
 		guardian: map[string]*store.GuardianSettings{}, authenticators: map[key]*store.Authenticator{}, mfaTokens: map[key]*store.MFAToken{}, challenges: map[key]*store.MFAChallenge{}, tickets: map[key]*store.EnrollmentTicket{}, browsers: map[key]*store.MFABrowser{},
-		phoneProviders: map[key]*store.PhoneProvider{}, phoneTemplates: map[key]*store.PhoneTemplate{}, passwordlessCodes: map[key]*store.PasswordlessCode{}, webauthnSnoozes: map[key]*store.WebAuthnSnooze{},
+		phoneBackoff: map[key]*store.PhoneBackoff{}, phoneProviders: map[key]*store.PhoneProvider{}, phoneTemplates: map[key]*store.PhoneTemplate{}, passwordlessCodes: map[key]*store.PasswordlessCode{}, webauthnSnoozes: map[key]*store.WebAuthnSnooze{},
 		tenantEvents: map[string]*eventRing{}, eventStreams: map[key]*store.EventStream{}, eventDeliveries: map[deliveryKey]*store.EventDelivery{},
 		logEvents: map[string]*logRing{}, logStreams: map[key]*store.LogStream{}, logStats: map[key]*store.DailyStat{},
 		modules: map[key]*store.ActionModule{}, moduleVersions: map[key]*store.ActionModuleVersion{}, actionJobs: map[key]*store.ActionJob{},

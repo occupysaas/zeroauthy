@@ -217,14 +217,10 @@ func (r actionsRepo) DeleteAction(ctx context.Context, tenant, id string, force 
 		if _, err := (actionsRepo{tx}).GetAction(ctx, tenant, id); err != nil {
 			return err
 		}
-		var n int
-		if err := tx.queryRow(ctx, `SELECT COUNT(*) FROM action_bindings WHERE tenant_id=? AND action_id=?`, tenant, id).Scan(&n); err != nil {
-			return err
-		}
-		if n > 0 && !force {
-			return store.ErrConflict
-		}
-		rows, err := tx.query(ctx, `SELECT DISTINCT trigger_id FROM action_bindings WHERE tenant_id=? AND action_id=?`, tenant, id)
+		// Locking reads see bindings committed after an enclosing MySQL
+		// transaction established its consistent snapshot. Aggregate COUNT
+		// and DISTINCT cannot be locked portably (notably on PostgreSQL).
+		rows, err := tx.query(ctx, `SELECT trigger_id FROM action_bindings WHERE tenant_id=? AND action_id=?`+tx.d.forUpdate, tenant, id)
 		if err != nil {
 			return err
 		}
@@ -242,6 +238,11 @@ func (r actionsRepo) DeleteAction(ctx context.Context, tenant, id string, force 
 		if err != nil {
 			return err
 		}
+		if len(triggers) > 0 && !force {
+			return store.ErrConflict
+		}
+		slices.Sort(triggers)
+		triggers = slices.Compact(triggers)
 		for _, trigger := range triggers {
 			if err := (actionsRepo{tx}).markBindings(ctx, tenant, trigger); err != nil {
 				return err
@@ -327,9 +328,15 @@ func (r actionsRepo) Deploy(ctx context.Context, tenant, actionID, from string) 
 			}
 			v.Code, v.Runtime, v.BuildID, v.Dependencies, v.Secrets, v.Modules = a.Code, a.Runtime, b.ID, b.Resolved, a.Secrets, a.Modules
 		}
-		if err := tx.queryRow(ctx, `SELECT COALESCE(MAX(number),0)+1 FROM action_versions WHERE tenant_id=? AND action_id=?`, tenant, actionID).Scan(&v.Number); err != nil {
+		// The tenant writer lock serializes deploys. This locking row read
+		// also bypasses an older MySQL REPEATABLE READ snapshot; MAX cannot
+		// take FOR UPDATE on PostgreSQL.
+		var number int
+		err = tx.queryRow(ctx, `SELECT number FROM action_versions WHERE tenant_id=? AND action_id=? ORDER BY number DESC LIMIT 1`+tx.d.forUpdate, tenant, actionID).Scan(&number)
+		if err != nil && !errors.Is(err, sql.ErrNoRows) {
 			return err
 		}
+		v.Number = number + 1
 		deps, err := toJSON(v.Dependencies)
 		if err != nil {
 			return err
@@ -344,6 +351,9 @@ func (r actionsRepo) Deploy(ctx context.Context, tenant, actionID, from string) 
 		}
 		if _, err = tx.exec(ctx, `INSERT INTO action_versions (`+versionCols+`) VALUES (?,?,?,?,?,?,?,?,?,?,?)`,
 			tenant, v.ID, actionID, v.Number, v.Code, v.Runtime, v.BuildID, deps, secrets, micros(now), modules); err != nil {
+			if tx.d.isUniqueViolation(err) {
+				return store.ErrActionVersionConflict
+			}
 			return err
 		}
 		if _, err = tx.exec(ctx, `UPDATE actions SET deployed_version_id=?,updated_at=? WHERE tenant_id=? AND id=?`, v.ID, micros(now), tenant, actionID); err != nil {
@@ -577,14 +587,15 @@ func (r actionsRepo) BindingsInitialized(ctx context.Context, tenant, trigger st
 
 // markBindings is called only while holding the tenant Actions writer lock.
 func (r actionsRepo) markBindings(ctx context.Context, tenant, trigger string) error {
-	var exists bool
-	if err := r.s.queryRow(ctx, `SELECT EXISTS(SELECT 1 FROM action_binding_sets WHERE tenant_id=? AND trigger_id=?)`, tenant, trigger).Scan(&exists); err != nil {
-		return err
-	}
-	if exists {
+	var one int
+	err := r.s.queryRow(ctx, `SELECT 1 FROM action_binding_sets WHERE tenant_id=? AND trigger_id=?`+r.s.d.forUpdate, tenant, trigger).Scan(&one)
+	if err == nil {
 		return nil
 	}
-	_, err := r.s.exec(ctx, `INSERT INTO action_binding_sets (tenant_id,trigger_id) VALUES (?,?)`, tenant, trigger)
+	if !errors.Is(err, sql.ErrNoRows) {
+		return err
+	}
+	_, err = r.s.exec(ctx, `INSERT INTO action_binding_sets (tenant_id,trigger_id) VALUES (?,?)`, tenant, trigger)
 	return err
 }
 func (r actionsRepo) InitializeBindings(ctx context.Context, tenant, trigger string, in []store.Binding) ([]store.BoundVersion, error) {

@@ -4,12 +4,14 @@ package oauth
 import (
 	"fmt"
 	"net/http"
+	"strconv"
 
 	"github.com/zeroauthy/zeroauthy/internal/httpx"
 )
 
 // Error is an OAuth 2.0 error response (RFC 6749 §5.2).
 type Error struct {
+	RetryAfter  int
 	Status      int
 	Code        string
 	Description string
@@ -72,6 +74,9 @@ func noStore(w http.ResponseWriter) {
 
 func writeError(w http.ResponseWriter, e *Error) {
 	noStore(w)
+	if e.RetryAfter > 0 {
+		w.Header().Set("Retry-After", strconv.Itoa(e.RetryAfter))
+	}
 	if e.basicChallenge {
 		w.Header().Set("WWW-Authenticate", `Basic realm="token"`)
 	}

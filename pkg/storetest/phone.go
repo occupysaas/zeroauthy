@@ -15,6 +15,7 @@ import (
 // Phone runs the phone and passwordless storage contract against a fresh
 // driver for each case.
 func Phone(t *testing.T, factory Factory) {
+	t.Run("PhoneBackoff", func(t *testing.T) { phoneBackoff(t, factory) })
 	ctx := context.Background()
 	now := ts(0)
 	setup := func(t *testing.T) store.Store {

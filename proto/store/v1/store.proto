@@ -643,6 +643,7 @@ service StoreService {
   rpc SocialFederationSupported(SocialFederationCapabilitiesRequest) returns (Result);
   rpc RefreshIISetCodeBinding(CodeBindingRequest) returns (Result);
   rpc RefreshIISessionTokenOwners(ScopedKey) returns (SessionTokenOwnersResult);
+  rpc PhoneReserveBackoff(PhoneCodeKeyRequest) returns (ProtectionResult);
 }
 
 
@@ -675,6 +676,7 @@ message Error {
     KIND_ORGANIZATIONS_UNAVAILABLE = 12; // store.ErrOrganizationsUnavailable
     KIND_DIRECTORY_UNAVAILABLE = 23; // store.ErrDirectoryUnavailable (scim.v1, Plan 37c)
     KIND_SCIM_TOKEN_LIMIT = 24; // store.ErrSCIMTokenLimit (Plan 37c)
+    KIND_ACTION_VERSION_CONFLICT = 26; // store.ErrActionVersionConflict (Plan 45c)
     KIND_NETWORK_ACL_LIMIT = 25; // store.ErrNetworkACLLimit (Plan 38c)
   }
   Kind kind = 1;
