@@ -1332,8 +1332,14 @@ type TokenFormRequest struct {
 	// CodeVerifier PKCE verifier for the code_challenge sent to /authorize.
 	CodeVerifier *string `json:"code_verifier,omitempty"`
 
+	// Connection The connection whose provider token to return (federated connection access token grant).
+	Connection *string `json:"connection,omitempty"`
+
 	// GrantType Examples: client_credentials
-	GrantType string  `json:"grant_type"`
+	GrantType string `json:"grant_type"`
+
+	// LoginHint Selects a connected account by upstream user ID or email when several match (federated connection access token grant).
+	LoginHint *string `json:"login_hint,omitempty"`
 	MfaToken  *string `json:"mfa_token,omitempty"`
 	OobCode   *string `json:"oob_code,omitempty"`
 
@@ -1437,8 +1443,14 @@ type TokenRequest struct {
 	// CodeVerifier PKCE verifier for the code_challenge sent to /authorize.
 	CodeVerifier *string `json:"code_verifier,omitempty"`
 
+	// Connection The connection whose provider token to return (federated connection access token grant).
+	Connection *string `json:"connection,omitempty"`
+
 	// GrantType Examples: client_credentials
-	GrantType string  `json:"grant_type"`
+	GrantType string `json:"grant_type"`
+
+	// LoginHint Selects a connected account by upstream user ID or email when several match (federated connection access token grant).
+	LoginHint *string `json:"login_hint,omitempty"`
 	MfaToken  *string `json:"mfa_token,omitempty"`
 	OobCode   *string `json:"oob_code,omitempty"`
 
@@ -1545,8 +1557,14 @@ type TokenRequestFields struct {
 	// CodeVerifier PKCE verifier for the code_challenge sent to /authorize.
 	CodeVerifier *string `json:"code_verifier,omitempty"`
 
+	// Connection The connection whose provider token to return (federated connection access token grant).
+	Connection *string `json:"connection,omitempty"`
+
 	// GrantType Examples: client_credentials
-	GrantType string  `json:"grant_type"`
+	GrantType string `json:"grant_type"`
+
+	// LoginHint Selects a connected account by upstream user ID or email when several match (federated connection access token grant).
+	LoginHint *string `json:"login_hint,omitempty"`
 	MfaToken  *string `json:"mfa_token,omitempty"`
 	OobCode   *string `json:"oob_code,omitempty"`
 

@@ -1802,6 +1802,34 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v2/users/{id}/connected-accounts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The user's ID, `provider|id`; anything else is `400 invalid_uri`. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        /**
+         * List a user's connected accounts
+         * @description Requires `read:users`. The accounts the user connected through the My
+         *     Account API's Connected Accounts flow (Plan 43, D-0110), newest first,
+         *     by checkpoint paging: `take` is 1 to 20 (10 by default; larger values
+         *     are capped at 20) and `from` the opaque `next` of the previous page.
+         *     Provider tokens are never returned. A bad `from` is
+         *     `400 invalid_query_string`; an unknown user is `404 inexistent_user`.
+         */
+        get: operations["getUserConnectedAccounts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v2/users/{id}/refresh-tokens": {
         parameters: {
             query?: never;
@@ -11473,9 +11501,7 @@ export interface components {
                 [key: string]: string;
             };
             show_as_button?: boolean;
-            connected_accounts?: {
-                [key: string]: unknown;
-            };
+            connected_accounts?: components["schemas"]["ConnectionConnectedAccounts"];
             authentication?: {
                 [key: string]: unknown;
             };
@@ -11532,9 +11558,7 @@ export interface components {
                 [key: string]: string;
             };
             show_as_button?: boolean;
-            connected_accounts?: {
-                [key: string]: unknown;
-            };
+            connected_accounts?: components["schemas"]["ConnectionConnectedAccounts"];
             authentication?: {
                 [key: string]: unknown;
             };
@@ -11712,6 +11736,41 @@ export interface components {
                 /** @enum {string} */
                 mode: "persistent";
             };
+        };
+        UserConnectedAccountPage: {
+            connected_accounts: components["schemas"]["UserConnectedAccount"][];
+            /** @description Pass as `from` for the next page; absent on the last page. */
+            next?: string;
+        };
+        UserConnectedAccount: {
+            /** @description `cac_…` */
+            id: string;
+            connection: string;
+            connection_id: string;
+            strategy: string;
+            /** @enum {string} */
+            access_type: "offline";
+            scopes?: string[];
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            expires_at?: string;
+            organization_id?: string;
+        };
+        /**
+         * @description Token Vault purpose of a connection (Plan 43, D-0110). `active` lets
+         *     users connect accounts of this connection through the My Account API
+         *     and lets first-party applications exchange tokens for its provider
+         *     tokens; it is accepted on `google-oauth2`, `windowslive`, `waad`,
+         *     `oauth2`, `oidc`, `okta`, `github` and the OAuth 2.0 social strategies.
+         *     Turning it off keeps existing accounts but refuses exchanges (T11).
+         *     `cross_app_access` is stored only (T1). `allow_missing_user_id`
+         *     accepts an upstream account without a subject, at most one per user.
+         */
+        ConnectionConnectedAccounts: {
+            active: boolean;
+            cross_app_access?: boolean;
+            allow_missing_user_id?: boolean;
         };
         UserSessionPage: {
             sessions: components["schemas"]["UserSession"][];
@@ -18056,6 +18115,38 @@ export interface operations {
         requestBody?: never;
         responses: {
             202: components["responses"]["Accepted"];
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    getUserConnectedAccounts: {
+        parameters: {
+            query?: {
+                /** @description Page size, 1 to 20 (10 by default). */
+                take?: number;
+                /** @description The `next` of the previous page. */
+                from?: string;
+            };
+            header?: never;
+            path: {
+                /** @description The user's ID, `provider|id`; anything else is `400 invalid_uri`. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description A page of connected accounts. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UserConnectedAccountPage"];
+                };
+            };
             400: components["responses"]["BadRequest"];
             401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];

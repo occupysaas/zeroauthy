@@ -61,8 +61,10 @@ type Metadata struct {
 	TokenEndpoint                         string
 	JWKSURI                               string
 	UserInfoEndpoint                      string
-	TokenAuthMethod                       string
-	PKCES256                              bool
+	// RevocationEndpoint is the RFC 7009 endpoint, if published and allowed.
+	RevocationEndpoint string
+	TokenAuthMethod    string
+	PKCES256           bool
 }
 
 // Endpoints is the endpoint snapshot an attempt pins.
@@ -103,6 +105,8 @@ type GoogleOverride struct {
 	Issuer    string
 	// DirectoryURL replaces the Admin SDK Directory API base (Plan 37c).
 	DirectoryURL string
+	// RevocationURL replaces Google's token revocation endpoint (Plan 43).
+	RevocationURL string
 }
 
 // GoogleDirectoryURL is the Admin SDK Directory API base.
@@ -224,6 +228,9 @@ func (ps *Providers) validateMetadata(raw map[string]any, expectedIssuer string)
 	}
 	if m.UserInfoEndpoint != "" && ps.policy.CheckEndpoint(m.UserInfoEndpoint) != nil {
 		return bad("userinfo endpoint refused")
+	}
+	if r := str("revocation_endpoint"); r != "" && ps.policy.CheckEndpoint(r) == nil {
+		m.RevocationEndpoint = r
 	}
 	if list, ok := stringSlice(raw["code_challenge_methods_supported"]); ok && !slices.Contains(list, "S256") {
 		return bad("does not support S256 PKCE")

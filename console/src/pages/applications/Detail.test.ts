@@ -120,6 +120,23 @@ describe('Application detail', () => {
     wrapper.unmount()
   })
 
+  it('offers the Token Vault grant to first-party applications only', async () => {
+    const vault = 'urn:auth0:params:oauth:grant-type:token-exchange:federated-connection-access-token'
+    const checkbox = () => document.body.querySelector<HTMLInputElement>(`input[type="checkbox"][value="${vault}"]`)
+    let { wrapper } = await mountAt(Detail, path, () => ({ status: 200, body: client('abc', { is_first_party: false }) }))
+    tabTo('Advanced')
+    await flushPromises()
+    expect(checkbox()!.disabled).toBe(true)
+    expect(document.body.querySelector('[data-testid="token-vault-first-party"]')).not.toBeNull()
+    wrapper.unmount()
+    ;({ wrapper } = await mountAt(Detail, path, () => ({ status: 200, body: client('abc') })))
+    tabTo('Advanced')
+    await flushPromises()
+    expect(checkbox()!.disabled).toBe(false)
+    expect(checkbox()!.parentElement!.textContent).toContain('Token Vault')
+    wrapper.unmount()
+  })
+
   it('rotates the secret after confirmation', async () => {
     const { wrapper, calls } = await mountAt(Detail, path, (c) =>
       c.url.endsWith('/rotate-secret') ? { status: 200, body: client('abc', { client_secret: 'N'.repeat(64) }) } : { status: 200, body: client('abc') },

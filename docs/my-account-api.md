@@ -9,9 +9,12 @@ zeroauthy's contract is [`api/myaccount.yaml`](../api/myaccount.yaml).
 
 Served: `GET /factors`, `GET|POST /authentication-methods`,
 `GET|PATCH|DELETE /authentication-methods/{id}` and
-`POST /authentication-methods/{id}/verify`. Not served: connected accounts
-(Token Vault, Plan 43), consents and consent signing keys (Early Access at
-Auth0) and the profile routes (beta).
+`POST /authentication-methods/{id}/verify`, and the connected-accounts
+routes `POST /connected-accounts/connect`, `POST /connected-accounts/complete`,
+`GET /connected-accounts/accounts`, `GET /connected-accounts/connections` and
+`DELETE /connected-accounts/accounts/{id}` (see [Token Vault](token-vault.md)).
+Not served: consents and consent signing keys (Early Access at Auth0) and the
+profile routes (beta).
 
 ## Activate it
 

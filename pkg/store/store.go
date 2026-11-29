@@ -36,6 +36,14 @@ type (
 	CIBADecision                   = store.CIBADecision
 	CIBAStatus                     = store.CIBAStatus
 	CIBAPoll                       = store.CIBAPoll
+	TokenVaultSupporter            = store.TokenVaultSupporter
+	TokenVaultStore                = store.TokenVaultStore
+	ConnectedAccount               = store.ConnectedAccount
+	ConnectedAccountStatus         = store.ConnectedAccountStatus
+	ConnectedAccountFilter         = store.ConnectedAccountFilter
+	ConnectedAccountCursor         = store.ConnectedAccountCursor
+	ConnectSession                 = store.ConnectSession
+	ConnectSessionStatus           = store.ConnectSessionStatus
 	ADHubStore                     = store.ADHubStore
 	ADProvisioning                 = store.ADProvisioning
 	ADHubSession                   = store.ADHubSession
@@ -545,6 +553,9 @@ func FormsFlows(ctx context.Context, s Store) (FormsFlowsRepo, error) {
 
 // FormsFlowsVia forwards forms_flows.v1 from s, for store wrappers.
 func FormsFlowsVia(s Store) FormsFlowsRepo { return store.FormsFlowsVia(s) }
+
+// ErrTokenVaultUnavailable reports a plugin without token_vault.v1 (Plan 43).
+var ErrTokenVaultUnavailable = store.ErrTokenVaultUnavailable
 
 // CIBA returns s's CIBA store after checking ciba.v1.
 func CIBA(ctx context.Context, s Store) (CIBAStore, error) { return store.CIBA(ctx, s) }

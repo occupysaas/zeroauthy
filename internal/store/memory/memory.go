@@ -134,6 +134,8 @@ type state struct {
 	flows                  map[key]*store.Flow                 // Plan 38b
 	flowVault              map[key]*store.FlowVaultConnection  // Plan 38b
 	flowExecutions         map[key]*store.FlowExecution        // Plan 38b, by (tenant, ID)
+	connectedAccounts      map[key]*store.ConnectedAccount     // by (tenant, ID)
+	connectSessions        map[key]*store.ConnectSession       // by (tenant, SessionHash)
 	myOrgRoles             map[key]bool                        // visible roles by (tenant, role)
 	myOrgClaims            map[orgIIKey]time.Time              // domain claim times by (tenant, organization, domain)
 	assertionJTIs          map[key]time.Time                   // by (tenant, client\x00sha256(jti)); expiry
@@ -200,6 +202,8 @@ func New() *Store {
 		flows:                  map[key]*store.Flow{},
 		flowVault:              map[key]*store.FlowVaultConnection{},
 		flowExecutions:         map[key]*store.FlowExecution{},
+		connectedAccounts:      map[key]*store.ConnectedAccount{},
+		connectSessions:        map[key]*store.ConnectSession{},
 		myOrgRoles:             map[key]bool{},
 		exchangeProfiles:       map[key]*store.TokenExchangeProfile{},
 		deviceCodes:            map[key]*store.DeviceCode{},

@@ -22,19 +22,20 @@ type grantHandler func(h *Handlers, ctx context.Context, res tenant.Resolved, c 
 
 // grantHandlers maps grant_type to its implementation.
 var grantHandlers = map[string]grantHandler{
-	clientrules.GrantPasskey:         (*Handlers).passkeyGrant,
-	"authorization_code":             (*Handlers).authorizationCode,
-	"client_credentials":             (*Handlers).clientCredentials,
-	"refresh_token":                  (*Handlers).refreshToken,
-	"password":                       (*Handlers).passwordGrant,
-	GrantPasswordRealm:               (*Handlers).passwordRealmGrant,
-	GrantDeviceCode:                  (*Handlers).deviceCodeGrant,
-	clientrules.GrantMFAOTP:          (*Handlers).mfaOTPGrant,
-	clientrules.GrantMFAOOB:          (*Handlers).mfaOOBGrant,
-	clientrules.GrantMFARecoveryCode: (*Handlers).mfaRecoveryGrant,
-	clientrules.GrantPasswordlessOTP: (*Handlers).passwordlessOTPGrant,
-	GrantTokenExchange:               (*Handlers).tokenExchange,
-	clientrules.GrantCIBA:            (*Handlers).cibaGrant,
+	clientrules.GrantPasskey:             (*Handlers).passkeyGrant,
+	"authorization_code":                 (*Handlers).authorizationCode,
+	"client_credentials":                 (*Handlers).clientCredentials,
+	"refresh_token":                      (*Handlers).refreshToken,
+	"password":                           (*Handlers).passwordGrant,
+	GrantPasswordRealm:                   (*Handlers).passwordRealmGrant,
+	GrantDeviceCode:                      (*Handlers).deviceCodeGrant,
+	clientrules.GrantMFAOTP:              (*Handlers).mfaOTPGrant,
+	clientrules.GrantMFAOOB:              (*Handlers).mfaOOBGrant,
+	clientrules.GrantMFARecoveryCode:     (*Handlers).mfaRecoveryGrant,
+	clientrules.GrantPasswordlessOTP:     (*Handlers).passwordlessOTPGrant,
+	GrantTokenExchange:                   (*Handlers).tokenExchange,
+	clientrules.GrantCIBA:                (*Handlers).cibaGrant,
+	clientrules.GrantFederatedConnection: (*Handlers).federatedConnectionAccess,
 }
 
 // orgLessGrants never carry an organization: they ignore the organization

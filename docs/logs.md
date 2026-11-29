@@ -313,6 +313,8 @@ semantics before enabling a code.
 | `ciba_start_failed` | A CIBA authentication request could not begin (Plan 41c). |
 | `ciba_exchange_succeeded` | A CIBA token request issued tokens (Plan 41c). |
 | `ciba_exchange_failed` | A CIBA token request was refused (Plan 41c). |
+| `seta` | Token Vault exchanged a credential for a provider token (Plan 43); carries the client, connection and user, never tokens. |
+| `feta` | Token Vault refused an exchange (Plan 43). |
 | `sepft` | A resource-owner password grant issued tokens. |
 | `sertft` | A refresh credential issued tokens. |
 | `si` | An organization invitation was accepted. |
@@ -434,7 +436,6 @@ remain deferred within Plan 31 because safe source classifications are absent.
 | `federated_logout_failed` | The external identity provider could not complete sign-out. | Plan 41 |
 | `fens` | A native social provider exchange was refused. | Plan 44 |
 | `fepotpft` | A passwordless one-time grant was refused. | Plan 34 |
-| `feta` | Token Vault could not exchange the supplied credential. | Plan 43 |
 | `flows_execution_completed` | A configured Flow reached completion. | Plan 38 |
 | `flows_execution_failed` | A configured Flow stopped with an error. | Plan 38 |
 | `forms_submission_failed` | A submitted Form was refused or failed. | Plan 38 |
@@ -473,7 +474,6 @@ remain deferred within Plan 31 because safe source classifications are absent.
 | `sdeleacft` | A delegated authorization code issued tokens. | Plan 38 |
 | `sdelsa` | Delegated authentication without interaction completed. | Plan 38 |
 | `sens` | A native social provider exchange completed. | Plan 44 |
-| `seta` | Token Vault exchanged the supplied credential. | Plan 43 |
 | `ss_sso_failure` | A self-service SSO operation failed. | Plan 38 |
 | `ss_sso_info` | A self-service SSO operation produced informational output. | Plan 38 |
 | `ss_sso_success` | A self-service SSO operation completed. | Plan 38 |

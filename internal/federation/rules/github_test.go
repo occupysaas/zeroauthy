@@ -146,11 +146,12 @@ func TestGitHubRequiredOptions(t *testing.T) {
 	}
 }
 
+// TestGitHubConnectedAccounts: GitHub connects accounts since Plan 43
+// (LR43-5, amending D-0181); the value must be a boolean.
 func TestGitHubConnectedAccounts(t *testing.T) {
-	for v, ok := range map[any]bool{true: false, "true": false, 1: false, false: true, nil: true} {
-		in := githubInput(nil)
-		in.ConnectedAccounts = map[string]any{"active": v}
-		if _, errs := Parse(in); (len(errs) == 0) != ok {
+	for v, ok := range map[any]bool{true: true, "true": false, 1: false, false: true, nil: false} {
+		errs := ConnectedAccountsErrors(GitHub, map[string]any{"active": v})
+		if (len(errs) == 0) != ok {
 			t.Errorf("active=%v: %v", v, errs)
 		}
 	}

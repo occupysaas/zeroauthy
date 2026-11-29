@@ -365,6 +365,11 @@ func (a mgmtAPI) GetUserSessions(w http.ResponseWriter, r *http.Request, id stri
 	scoped(w, r, func(w http.ResponseWriter, r *http.Request) { a.h.GetUserSessions(w, r, id) }, "read:sessions")
 }
 
+// GetUserConnectedAccounts: read:users (Plan 43).
+func (a mgmtAPI) GetUserConnectedAccounts(w http.ResponseWriter, r *http.Request, id string, _ mgmtapi.GetUserConnectedAccountsParams) {
+	scoped(w, r, func(w http.ResponseWriter, r *http.Request) { a.h.GetUserConnectedAccounts(w, r, id) }, "read:users")
+}
+
 // DeleteUserSessions: delete:sessions.
 func (a mgmtAPI) DeleteUserSessions(w http.ResponseWriter, r *http.Request, id string) {
 	scoped(w, r, func(w http.ResponseWriter, r *http.Request) { a.h.DeleteUserSessions(w, r, id) }, "delete:sessions")

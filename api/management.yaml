@@ -5396,6 +5396,46 @@ paths:
         "401": {$ref: "#/components/responses/Unauthorized"}
         "403": {$ref: "#/components/responses/Forbidden"}
         "404": {$ref: "#/components/responses/NotFound"}
+  /api/v2/users/{id}/connected-accounts:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        description: The user's ID, `provider|id`; anything else is `400 invalid_uri`.
+        schema: {type: string}
+    get:
+      operationId: getUserConnectedAccounts
+      tags: [users]
+      summary: List a user's connected accounts
+      description: |
+        Requires `read:users`. The accounts the user connected through the My
+        Account API's Connected Accounts flow (Plan 43, D-0110), newest first,
+        by checkpoint paging: `take` is 1 to 20 (10 by default; larger values
+        are capped at 20) and `from` the opaque `next` of the previous page.
+        Provider tokens are never returned. A bad `from` is
+        `400 invalid_query_string`; an unknown user is `404 inexistent_user`.
+      x-source:
+        - https://auth0.com/docs/api/management/v2/users/get-connected-accounts
+        - https://auth0.com/docs/secure/tokens/token-vault
+      parameters:
+        - name: take
+          in: query
+          description: Page size, 1 to 20 (10 by default).
+          schema: {type: integer, minimum: 1, maximum: 100}
+        - name: from
+          in: query
+          description: The `next` of the previous page.
+          schema: {type: string}
+      responses:
+        "200":
+          description: A page of connected accounts.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/UserConnectedAccountPage"}
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/NotFound"}
   /api/v2/users/{id}/refresh-tokens:
     parameters:
       - name: id
@@ -29153,7 +29193,7 @@ components:
         realms: {type: array, items: {type: string}}
         metadata: {type: object, additionalProperties: {type: string}}
         show_as_button: {type: boolean}
-        connected_accounts: {type: object, additionalProperties: true}
+        connected_accounts: {$ref: "#/components/schemas/ConnectionConnectedAccounts"}
         authentication: {type: object, additionalProperties: true}
     ConnectionCreate:
       description: A new connection. `name` and `strategy` are required.
@@ -29206,7 +29246,7 @@ components:
         display_name: {type: string}
         metadata: {type: object, additionalProperties: {type: string}}
         show_as_button: {type: boolean}
-        connected_accounts: {type: object, additionalProperties: true}
+        connected_accounts: {$ref: "#/components/schemas/ConnectionConnectedAccounts"}
         authentication: {type: object, additionalProperties: true}
         provisioning_ticket_url:
           type: string
@@ -29443,6 +29483,46 @@ components:
           required: [mode]
           properties:
             mode: {type: string, enum: [persistent]}
+    UserConnectedAccountPage:
+      type: object
+      additionalProperties: false
+      required: [connected_accounts]
+      properties:
+        connected_accounts:
+          type: array
+          items: {$ref: "#/components/schemas/UserConnectedAccount"}
+        next: {type: string, description: Pass as `from` for the next page; absent on the last page.}
+    UserConnectedAccount:
+      type: object
+      additionalProperties: false
+      required: [id, connection, connection_id, strategy, access_type, created_at]
+      properties:
+        id: {type: string, description: "`cac_…`"}
+        connection: {type: string}
+        connection_id: {type: string}
+        strategy: {type: string}
+        access_type: {type: string, enum: [offline]}
+        scopes: {type: array, items: {type: string}}
+        created_at: {type: string, format: date-time}
+        expires_at: {type: string, format: date-time}
+        organization_id: {type: string}
+    ConnectionConnectedAccounts:
+      type: object
+      additionalProperties: false
+      required: [active]
+      description: |
+        Token Vault purpose of a connection (Plan 43, D-0110). `active` lets
+        users connect accounts of this connection through the My Account API
+        and lets first-party applications exchange tokens for its provider
+        tokens; it is accepted on `google-oauth2`, `windowslive`, `waad`,
+        `oauth2`, `oidc`, `okta`, `github` and the OAuth 2.0 social strategies.
+        Turning it off keeps existing accounts but refuses exchanges (T11).
+        `cross_app_access` is stored only (T1). `allow_missing_user_id`
+        accepts an upstream account without a subject, at most one per user.
+      properties:
+        active: {type: boolean}
+        cross_app_access: {type: boolean}
+        allow_missing_user_id: {type: boolean}
     UserSessionPage:
       type: object
       required: [sessions]

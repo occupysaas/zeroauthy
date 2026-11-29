@@ -46,6 +46,7 @@ var Suites = map[string]func(t *testing.T, newStore Factory){
 	"ClientAliases":               testClientAliases,
 	"CIBA":                        testCIBA,
 	"FormsFlows":                  testFormsFlows,
+	"TokenVault":                  testTokenVault,
 	"ExternalClients":             testExternalClients,
 	"DefaultClientGrants":         testDefaultClientGrants,
 	"Directory":                   testDirectory,
@@ -101,7 +102,7 @@ var suiteOrder = []string{
 	"Connections", "PasswordHistories", "Users", "UserDelete", "UserList", "UserQueryMetadataTypes", "Sessions", "SessionExpirySnapshots", "SAMLSessionParticipants", "AuthTransactions", "AuthCodes",
 	"PushedAuthRequests",
 	"RefreshTokens", "RefreshTokensII", "DPoP", "TokenQuotas", "PasswordResetTickets", "EmailVerificationTickets", "Tx",
-	"DeviceCodes", "CIBA", "FormsFlows", "Operators", "Jobs", "TenantsDelete", "EmptyLists",
+	"DeviceCodes", "CIBA", "FormsFlows", "TokenVault", "Operators", "Jobs", "TenantsDelete", "EmptyLists",
 	"Email", "HostedLogin", "HostedTransition", "Federation", "ClientCredentials", "Actions", "ActionsII", "ADHub", "MyOrg",
 }
 
@@ -115,7 +116,7 @@ var Areas = map[string][]string{
 		"UserQueryMetadataTypes", "Sessions", "AuthTransactions", "PasswordResetTickets", "EmailVerificationTickets",
 		"HostedLogin", "HostedTransition", "Federation", "SessionExpirySnapshots", "SAMLSessionParticipants", "ADHub"},
 	"oauth": {"Clients", "ResourceServers", "ClientGrants", "UserGrants", "SigningKeys", "CustomSigningKeys", "AuthCodes",
-		"PushedAuthRequests", "RefreshTokens", "RefreshTokensII", "DPoP", "TokenQuotas", "DeviceCodes", "CIBA", "ClientCredentials",
+		"PushedAuthRequests", "RefreshTokens", "RefreshTokensII", "DPoP", "TokenQuotas", "DeviceCodes", "CIBA", "TokenVault", "ClientCredentials",
 		"OIDCClientSettings", "GlobalRevocationState", "ClientAddons", "ClientAliases", "ExternalClients", "DefaultClientGrants", "SAMLReplay"},
 	"orgs":    {"RBAC", "Organizations", "OrganizationsII", "Directory", "SelfService", "DirectorySync", "MyOrg"},
 	"runtime": {"Events", "Logs", "Jobs", "Email", "Actions", "ActionsII", "FormsFlows"},

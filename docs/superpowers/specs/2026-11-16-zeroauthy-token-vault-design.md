@@ -1,6 +1,6 @@
 # Plan 43 — Token Vault and connected accounts
 
-**Date:** 2026-11-16. **Status:** design; not implemented; maintainer
+**Date:** 2026-11-16. **Status:** being implemented on `plan-43-token-vault`; rulings §9 given 2026-11-28 (proposed options); was: maintainer
 ruling (§9) on the token policy before Task 4.
 
 **Roadmap entry:** [management roadmap, Plan 43](2026-10-19-zeroauthy-management-roadmap-design.md)

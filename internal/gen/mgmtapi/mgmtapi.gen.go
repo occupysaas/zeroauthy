@@ -8802,6 +8802,21 @@ func (e TokenExchangeProfileCreateType) Valid() bool {
 	}
 }
 
+// Defines values for UserConnectedAccountAccessType.
+const (
+	Offline UserConnectedAccountAccessType = "offline"
+)
+
+// Valid indicates whether the value is a known member of the UserConnectedAccountAccessType enum.
+func (e UserConnectedAccountAccessType) Valid() bool {
+	switch e {
+	case Offline:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for UserSessionCookieMode.
 const (
 	UserSessionCookieModePersistent UserSessionCookieMode = "persistent"
@@ -10888,10 +10903,19 @@ type ClientUpdateThirdPartySecurityMode string
 // groups, extra/offline scopes, endpoint overrides and email verification
 // overrides are unsupported and rejected.
 type Connection struct {
-	Authentication    *map[string]interface{} `json:"authentication,omitempty"`
-	ConnectedAccounts *map[string]interface{} `json:"connected_accounts,omitempty"`
-	DisplayName       *string                 `json:"display_name,omitempty"`
-	EnabledClients    *[]string               `json:"enabled_clients,omitempty"`
+	Authentication *map[string]interface{} `json:"authentication,omitempty"`
+
+	// ConnectedAccounts Token Vault purpose of a connection (Plan 43, D-0110). `active` lets
+	// users connect accounts of this connection through the My Account API
+	// and lets first-party applications exchange tokens for its provider
+	// tokens; it is accepted on `google-oauth2`, `windowslive`, `waad`,
+	// `oauth2`, `oidc`, `okta`, `github` and the OAuth 2.0 social strategies.
+	// Turning it off keeps existing accounts but refuses exchanges (T11).
+	// `cross_app_access` is stored only (T1). `allow_missing_user_id`
+	// accepts an upstream account without a subject, at most one per user.
+	ConnectedAccounts *ConnectionConnectedAccounts `json:"connected_accounts,omitempty"`
+	DisplayName       *string                      `json:"display_name,omitempty"`
+	EnabledClients    *[]string                    `json:"enabled_clients,omitempty"`
 
 	// Id `con_` and 16 letters and digits for connections created through the API.
 	Id                 string                  `json:"id"`
@@ -10933,11 +10957,34 @@ type ConnectionClients struct {
 	Next *string `json:"next,omitempty"`
 }
 
+// ConnectionConnectedAccounts Token Vault purpose of a connection (Plan 43, D-0110). `active` lets
+// users connect accounts of this connection through the My Account API
+// and lets first-party applications exchange tokens for its provider
+// tokens; it is accepted on `google-oauth2`, `windowslive`, `waad`,
+// `oauth2`, `oidc`, `okta`, `github` and the OAuth 2.0 social strategies.
+// Turning it off keeps existing accounts but refuses exchanges (T11).
+// `cross_app_access` is stored only (T1). `allow_missing_user_id`
+// accepts an upstream account without a subject, at most one per user.
+type ConnectionConnectedAccounts struct {
+	Active             bool  `json:"active"`
+	AllowMissingUserId *bool `json:"allow_missing_user_id,omitempty"`
+	CrossAppAccess     *bool `json:"cross_app_access,omitempty"`
+}
+
 // ConnectionCreate A new connection. `name` and `strategy` are required.
 type ConnectionCreate struct {
-	Authentication    *map[string]interface{} `json:"authentication,omitempty"`
-	ConnectedAccounts *map[string]interface{} `json:"connected_accounts,omitempty"`
-	DisplayName       *string                 `json:"display_name,omitempty"`
+	Authentication *map[string]interface{} `json:"authentication,omitempty"`
+
+	// ConnectedAccounts Token Vault purpose of a connection (Plan 43, D-0110). `active` lets
+	// users connect accounts of this connection through the My Account API
+	// and lets first-party applications exchange tokens for its provider
+	// tokens; it is accepted on `google-oauth2`, `windowslive`, `waad`,
+	// `oauth2`, `oidc`, `okta`, `github` and the OAuth 2.0 social strategies.
+	// Turning it off keeps existing accounts but refuses exchanges (T11).
+	// `cross_app_access` is stored only (T1). `allow_missing_user_id`
+	// accepts an upstream account without a subject, at most one per user.
+	ConnectedAccounts *ConnectionConnectedAccounts `json:"connected_accounts,omitempty"`
+	DisplayName       *string                      `json:"display_name,omitempty"`
 
 	// EnabledClients Applications to enable on the connection; accepted on create only.
 	EnabledClients     *[]string          `json:"enabled_clients,omitempty"`
@@ -12369,11 +12416,20 @@ type ConnectionProfileTemplateItem struct {
 // ConnectionSettings The properties of a connection that can be created and updated.
 // Unknown properties are refused (`invalid_body`).
 type ConnectionSettings struct {
-	Authentication     *map[string]interface{} `json:"authentication,omitempty"`
-	ConnectedAccounts  *map[string]interface{} `json:"connected_accounts,omitempty"`
-	DisplayName        *string                 `json:"display_name,omitempty"`
-	IsDomainConnection *bool                   `json:"is_domain_connection,omitempty"`
-	Metadata           *map[string]string      `json:"metadata,omitempty"`
+	Authentication *map[string]interface{} `json:"authentication,omitempty"`
+
+	// ConnectedAccounts Token Vault purpose of a connection (Plan 43, D-0110). `active` lets
+	// users connect accounts of this connection through the My Account API
+	// and lets first-party applications exchange tokens for its provider
+	// tokens; it is accepted on `google-oauth2`, `windowslive`, `waad`,
+	// `oauth2`, `oidc`, `okta`, `github` and the OAuth 2.0 social strategies.
+	// Turning it off keeps existing accounts but refuses exchanges (T11).
+	// `cross_app_access` is stored only (T1). `allow_missing_user_id`
+	// accepts an upstream account without a subject, at most one per user.
+	ConnectedAccounts  *ConnectionConnectedAccounts `json:"connected_accounts,omitempty"`
+	DisplayName        *string                      `json:"display_name,omitempty"`
+	IsDomainConnection *bool                        `json:"is_domain_connection,omitempty"`
+	Metadata           *map[string]string           `json:"metadata,omitempty"`
 
 	// Options The connection's options in Auth0's shape (`password_options`,
 	// `brute_force_protection`, `validation`, `customScripts`,
@@ -17957,6 +18013,32 @@ type UserBlocks struct {
 	} `json:"blocked_for"`
 }
 
+// UserConnectedAccount defines model for UserConnectedAccount.
+type UserConnectedAccount struct {
+	AccessType   UserConnectedAccountAccessType `json:"access_type"`
+	Connection   string                         `json:"connection"`
+	ConnectionId string                         `json:"connection_id"`
+	CreatedAt    time.Time                      `json:"created_at"`
+	ExpiresAt    *time.Time                     `json:"expires_at,omitempty"`
+
+	// Id `cac_…`
+	Id             string    `json:"id"`
+	OrganizationId *string   `json:"organization_id,omitempty"`
+	Scopes         *[]string `json:"scopes,omitempty"`
+	Strategy       string    `json:"strategy"`
+}
+
+// UserConnectedAccountAccessType defines model for UserConnectedAccount.AccessType.
+type UserConnectedAccountAccessType string
+
+// UserConnectedAccountPage defines model for UserConnectedAccountPage.
+type UserConnectedAccountPage struct {
+	ConnectedAccounts []UserConnectedAccount `json:"connected_accounts"`
+
+	// Next Pass as `from` for the next page; absent on the last page.
+	Next *string `json:"next,omitempty"`
+}
+
 // UserCreate A new user. `connection` is required; unknown properties are `400 invalid_body`.
 type UserCreate struct {
 	AppMetadata   *map[string]interface{} `json:"app_metadata,omitempty"`
@@ -19442,6 +19524,15 @@ type GetAuthenticationMethodsParams struct {
 	Page          *int  `form:"page,omitempty" json:"page,omitempty"`
 	PerPage       *int  `form:"per_page,omitempty" json:"per_page,omitempty"`
 	IncludeTotals *bool `form:"include_totals,omitempty" json:"include_totals,omitempty"`
+}
+
+// GetUserConnectedAccountsParams defines parameters for GetUserConnectedAccounts.
+type GetUserConnectedAccountsParams struct {
+	// Take Page size, 1 to 20 (10 by default).
+	Take *int `form:"take,omitempty" json:"take,omitempty"`
+
+	// From The `next` of the previous page.
+	From *string `form:"from,omitempty" json:"from,omitempty"`
 }
 
 // ListUserRoleSourceGroupsParams defines parameters for ListUserRoleSourceGroups.
@@ -32985,6 +33076,9 @@ type ServerInterface interface {
 	// DeleteUserAuthenticators DeleteUserAuthenticators
 	// (DELETE /api/v2/users/{id}/authenticators)
 	DeleteUserAuthenticators(w http.ResponseWriter, r *http.Request, id string)
+	// GetUserConnectedAccounts List a user's connected accounts
+	// (GET /api/v2/users/{id}/connected-accounts)
+	GetUserConnectedAccounts(w http.ResponseWriter, r *http.Request, id string, params GetUserConnectedAccountsParams)
 	// ListUserRoleSourceGroups List the groups that grant a user a role
 	// (GET /api/v2/users/{id}/effective-roles/sources/groups)
 	ListUserRoleSourceGroups(w http.ResponseWriter, r *http.Request, id string, params ListUserRoleSourceGroupsParams)
@@ -35352,6 +35446,12 @@ func (_ Unimplemented) UpdateAuthenticationMethod(w http.ResponseWriter, r *http
 // DeleteUserAuthenticators DeleteUserAuthenticators
 // (DELETE /api/v2/users/{id}/authenticators)
 func (_ Unimplemented) DeleteUserAuthenticators(w http.ResponseWriter, r *http.Request, id string) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetUserConnectedAccounts List a user's connected accounts
+// (GET /api/v2/users/{id}/connected-accounts)
+func (_ Unimplemented) GetUserConnectedAccounts(w http.ResponseWriter, r *http.Request, id string, params GetUserConnectedAccountsParams) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
@@ -48289,6 +48389,61 @@ func (siw *ServerInterfaceWrapper) DeleteUserAuthenticators(w http.ResponseWrite
 	handler.ServeHTTP(w, r)
 }
 
+// GetUserConnectedAccounts operation middleware
+func (siw *ServerInterfaceWrapper) GetUserConnectedAccounts(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", chi.URLParam(r, "id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetUserConnectedAccountsParams
+
+	// ------------- Optional query parameter "take" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "take", r.URL.Query(), &params.Take, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "take"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "take", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "from" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "from", r.URL.Query(), &params.From, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "from"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "from", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetUserConnectedAccounts(w, r, id, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // ListUserRoleSourceGroups operation middleware
 func (siw *ServerInterfaceWrapper) ListUserRoleSourceGroups(w http.ResponseWriter, r *http.Request) {
 
@@ -49748,6 +49903,9 @@ func HandlerWithOptions(si ServerInterface, options ChiServerOptions) http.Handl
 	})
 	r.Group(func(r chi.Router) {
 		r.Get(options.BaseURL+"/api/v2/users/{id}/sessions", wrapper.GetUserSessions)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/api/v2/users/{id}/connected-accounts", wrapper.GetUserConnectedAccounts)
 	})
 	r.Group(func(r chi.Router) {
 		r.Delete(options.BaseURL+"/api/v2/users/{id}/refresh-tokens", wrapper.DeleteUserRefreshTokens)

@@ -1022,6 +1022,22 @@ Forms and Flows, Phase 1 (D-0200).
 - **FF-7** ID prefixes (`ap_`, `af_`, `ac_`, `afe_` assumed).
 - **FF-8** The grammars of the OpenAPI's custom formats (`forms-custom-identifier` taken as 1–100 of `[A-Za-z0-9_-]`).
 
+## Plan 43 observation points
+
+Token Vault and connected accounts (D-0110). Check each against Auth0.
+
+- **T1** `cross_app_access` behaviour (zeroauthy: stored only).
+- **T2** The error for a rotating refresh token as subject (zeroauthy: `400 invalid_request`).
+- **T3** Access-token exchange details: which audiences and clients (zeroauthy: LR43-7).
+- **T4** `expires_in` of connect sessions and the connect URI (zeroauthy: 300 s, `/connect`).
+- **T5** Reconnecting the same upstream account (zeroauthy: tokens replaced, scopes unioned).
+- **T6** Connected accounts versus identities (zeroauthy: separate; no login).
+- **T7** The client setting for the grant (zeroauthy: `grant_types`).
+- **T8** The `401` body when no account matches.
+- **T9** Provider refresh failure handling (zeroauthy: `invalid_grant` marks the account unavailable).
+- **T10** Log event types for the exchange.
+- **T11** Existing accounts when `connected_accounts.active` turns false (zeroauthy: kept, exchanges refused).
+
 ## Plan 40 observation points
 
 Actions III (D-0190).

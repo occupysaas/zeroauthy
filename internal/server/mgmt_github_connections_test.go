@@ -34,11 +34,13 @@ func TestMgmtGitHubConnections(t *testing.T) {
 		t.Fatalf("effective scope not returned: %v", out["options"])
 	}
 	id := out["id"].(string)
+	// GitHub connects accounts for the Token Vault since Plan 43 (LR43-5).
 	for _, c := range []struct {
+		name   string
 		active any
 		want   int
-	}{{true, 400}, {"true", 400}, {false, 201}} {
-		rec, _ := e.do("POST", connBase, map[string]any{"name": "gh-ca", "strategy": "github", "connected_accounts": map[string]any{"active": c.active}, "options": options(secret, nil)})
+	}{{"gh-ca", "true", 400}, {"gh-ca", true, 201}, {"gh-ca-off", false, 201}} {
+		rec, _ := e.do("POST", connBase, map[string]any{"name": c.name, "strategy": "github", "connected_accounts": map[string]any{"active": c.active}, "options": options(secret, nil)})
 		if rec.Code != c.want {
 			t.Fatalf("connected_accounts.active=%v: %d %s", c.active, rec.Code, rec.Body)
 		}

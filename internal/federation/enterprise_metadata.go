@@ -35,6 +35,9 @@ func (ps *Providers) ResolveEnterpriseMetadata(ctx context.Context, key CacheKey
 	if cfg.PAREndpoint != "" {
 		m.PAREndpoint = cfg.PAREndpoint
 	}
+	if r := str("revocation_endpoint"); r != "" && ps.policy.CheckEndpoint(r) == nil {
+		m.RevocationEndpoint = r
+	}
 	for _, url := range []string{m.Issuer, m.AuthorizationEndpoint, m.JWKSURI} {
 		if url == "" || ps.policy.CheckEndpoint(url) != nil {
 			return Metadata{}, fmt.Errorf("%w: missing or refused enterprise endpoint", ErrProviderResponse)

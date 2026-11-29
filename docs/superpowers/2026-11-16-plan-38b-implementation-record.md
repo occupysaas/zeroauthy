@@ -18,7 +18,7 @@ only, vendor integrations deferred with no vendor chosen.
    the 522 schemas they reach frozen in `internal/ffschema/catalog.json`,
    with custom formats (FF-8); routes in `api/management.yaml`; D-0200.
 2. Task 2: `store.FormsFlowsRepo` (capability `forms_flows.v1`) in memory,
-   SQL (migration 0055) and gRPC; storetest; execution retention 7 days.
+   SQL (migration 0056; 0055 is Plan 43's) and gRPC; storetest; execution retention 7 days.
 3. Task 3: the Management handlers and 14 scopes; vault setups sealed with
    the master key and write-only; a flow in use cannot be deleted.
 4. Task 4: the `{{ }}` expression evaluator, functions and conditions.

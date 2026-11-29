@@ -81,9 +81,6 @@ func parseGitHub(o, connectedAccounts map[string]any, out *Settings) []error {
 			fail("options.%s is not supported on github connections", k)
 		}
 	}
-	if v, ok := connectedAccounts["active"]; ok && v != nil && v != false {
-		fail("connected_accounts.active is not supported on github connections")
-	}
 	if v, ok := o["freeform_scopes"]; ok && v != nil {
 		if list, isList := v.([]any); !isList || len(list) > 0 {
 			fail("options.freeform_scopes: freeform scopes are not supported")

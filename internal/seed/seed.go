@@ -433,6 +433,9 @@ type Connection struct {
 	Options      map[string]any `yaml:"options"`
 	DisplayName  string         `yaml:"display_name"`
 	ShowAsButton *bool          `yaml:"show_as_button"`
+	// ConnectedAccounts is Auth0's connected_accounts object (Plan 43):
+	// active, cross_app_access, allow_missing_user_id.
+	ConnectedAccounts map[string]any `yaml:"connected_accounts"`
 
 	// normalized is the connection after connrules.Normalize, set by
 	// validate.
@@ -456,6 +459,9 @@ func (c *Connection) spec() connrules.Spec {
 	if c.Options != nil {
 		s.Options.Extra = cloneYAMLMap(c.Options)
 		s.DisplayName, s.ShowAsButton = c.DisplayName, c.ShowAsButton
+	}
+	if c.ConnectedAccounts != nil {
+		s.ConnectedAccounts = cloneYAMLMap(c.ConnectedAccounts)
 	}
 	// Validate secret reference syntax separately; wire schema validation uses a
 	// valid placeholder without reading the environment during Parse.

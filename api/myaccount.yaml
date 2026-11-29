@@ -3,7 +3,7 @@ openapi: 3.1.0
 info:
   title: zeroauthy My Account API
   version: 0.1.0
-  summary: A signed-in user's own authentication methods (Plan 42a, D-0210).
+  summary: A signed-in user's own authentication methods (Plan 42a, D-0210) and connected accounts (Plan 43, D-0110).
   description: |
     Each tenant host serves the My Account API at `https://{host}/me/v1` once
     the tenant has activated it (the system API `https://{canonical
@@ -308,6 +308,234 @@ paths:
           $ref: '#/components/responses/Problem'
         '429':
           $ref: '#/components/responses/Problem'
+  /connected-accounts/connect:
+    post:
+      operationId: CreateConnectedAccountRequest
+      summary: Start connecting an external account
+      description: |
+        Starts the Connected Accounts flow for `connection` (Plan 43,
+        D-0110). The connection must have `connected_accounts.active`.
+        `redirect_uri` must be a callback URL of the token's application.
+        The browser opens `connect_uri?ticket=<connect_params.ticket>`,
+        signs in at the provider and returns to `redirect_uri` with
+        `connect_code` and `state`. `auth_session` and the ticket are single
+        use, bound to the user and the application, and expire after
+        `expires_in` (300) seconds (T4). `scopes` are added to the
+        connection's own scopes in the provider request;
+        `authorization_params` are forwarded to the provider.
+      x-source:
+      - https://auth0.com/docs/oas/myaccount/myaccount-api-oas.json
+      - https://auth0.com/docs/secure/tokens/token-vault/connected-accounts-for-token-vault
+      security:
+      - myAccountToken: [create:me:connected_accounts]
+      parameters:
+      - $ref: '#/components/parameters/CorrelationId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateConnectedAccount'
+      responses:
+        '201':
+          description: The connect session.
+          headers:
+            x-correlation-id:
+              $ref: '#/components/headers/CorrelationId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConnectSession'
+        '400':
+          $ref: '#/components/responses/Problem'
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '415':
+          $ref: '#/components/responses/Problem'
+        '429':
+          $ref: '#/components/responses/Problem'
+  /connected-accounts/complete:
+    post:
+      operationId: CompleteConnectedAccountRequest
+      summary: Finish connecting an external account
+      description: |
+        Stores the connected account in the Token Vault. `auth_session`,
+        `connect_code` and `redirect_uri` must match the connect session of
+        the same user and application; `code_verifier` is required when
+        `code_challenge` was sent. Each value works once. Connecting the
+        same upstream account again replaces its tokens and adds its scopes
+        (T5); an upstream account connected to another user is `409`
+        (LR43-4). A connected account is not a login identity (T6).
+      x-source:
+      - https://auth0.com/docs/oas/myaccount/myaccount-api-oas.json
+      - https://auth0.com/docs/secure/tokens/token-vault/connected-accounts-for-token-vault
+      security:
+      - myAccountToken: [create:me:connected_accounts]
+      parameters:
+      - $ref: '#/components/parameters/CorrelationId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CompleteConnectedAccount'
+      responses:
+        '201':
+          description: The connected account.
+          headers:
+            x-correlation-id:
+              $ref: '#/components/headers/CorrelationId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConnectedAccount'
+        '400':
+          $ref: '#/components/responses/Problem'
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '409':
+          $ref: '#/components/responses/Problem'
+        '415':
+          $ref: '#/components/responses/Problem'
+        '429':
+          $ref: '#/components/responses/Problem'
+  /connected-accounts/accounts:
+    get:
+      operationId: GetConnectedAccounts
+      summary: List the user's connected accounts
+      description: Newest first, `take` (1–20, default 10) per page; `next` is an opaque cursor for `from`.
+      x-source:
+      - https://auth0.com/docs/oas/myaccount/myaccount-api-oas.json
+      - https://auth0.com/docs/secure/tokens/token-vault/connected-accounts-for-token-vault
+      security:
+      - myAccountToken: [read:me:connected_accounts]
+      parameters:
+      - name: connection
+        in: query
+        description: Only accounts of these connection names.
+        style: form
+        explode: true
+        schema:
+          type: array
+          maxItems: 20
+          items: {type: string, maxLength: 128}
+      - $ref: '#/components/parameters/From'
+      - $ref: '#/components/parameters/Take'
+      - $ref: '#/components/parameters/CorrelationId'
+      responses:
+        '200':
+          description: The accounts.
+          headers:
+            x-correlation-id:
+              $ref: '#/components/headers/CorrelationId'
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [accounts]
+                properties:
+                  accounts:
+                    type: array
+                    maxItems: 20
+                    items:
+                      $ref: '#/components/schemas/ConnectedAccount'
+                  next: {type: string}
+        '400':
+          $ref: '#/components/responses/Problem'
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '429':
+          $ref: '#/components/responses/Problem'
+  /connected-accounts/connections:
+    get:
+      operationId: GetConnectedAccountsConnections
+      summary: List the connections that can connect accounts
+      description: The tenant's connections with `connected_accounts.active` enabled for the token's application, by name.
+      x-source:
+      - https://auth0.com/docs/oas/myaccount/myaccount-api-oas.json
+      - https://auth0.com/docs/secure/tokens/token-vault/connected-accounts-for-token-vault
+      security:
+      - myAccountToken: [read:me:connected_accounts]
+      parameters:
+      - $ref: '#/components/parameters/From'
+      - $ref: '#/components/parameters/Take'
+      - $ref: '#/components/parameters/CorrelationId'
+      responses:
+        '200':
+          description: The connections.
+          headers:
+            x-correlation-id:
+              $ref: '#/components/headers/CorrelationId'
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [connections]
+                properties:
+                  connections:
+                    type: array
+                    maxItems: 20
+                    items:
+                      type: object
+                      additionalProperties: false
+                      required: [name, strategy]
+                      properties:
+                        name: {type: string}
+                        strategy: {type: string}
+                        scopes:
+                          type: array
+                          items: {type: string}
+                  next: {type: string}
+        '400':
+          $ref: '#/components/responses/Problem'
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '429':
+          $ref: '#/components/responses/Problem'
+  /connected-accounts/accounts/{id}:
+    delete:
+      operationId: DeleteConnectedAccount
+      summary: Disconnect an external account
+      description: Deletes the account and its tokens at once, then revokes the provider token when the provider publishes a `revocation_endpoint` (RFC 7009, best effort; ruled 2026-11-28).
+      x-source:
+      - https://auth0.com/docs/oas/myaccount/myaccount-api-oas.json
+      - https://auth0.com/docs/secure/tokens/token-vault/connected-accounts-for-token-vault
+      security:
+      - myAccountToken: [delete:me:connected_accounts]
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: '^cac_[A-Za-z0-9]+$'
+      - $ref: '#/components/parameters/CorrelationId'
+      responses:
+        '204':
+          description: Disconnected.
+          headers:
+            x-correlation-id:
+              $ref: '#/components/headers/CorrelationId'
+        '400':
+          $ref: '#/components/responses/Problem'
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+        '429':
+          $ref: '#/components/responses/Problem'
 components:
   securitySchemes:
     myAccountToken:
@@ -315,6 +543,22 @@ components:
       scheme: bearer
       description: A user access token for `https://{host}/me/` issued on the host being called.
   parameters:
+    From:
+      name: from
+      in: query
+      description: Opaque cursor from a previous page's `next`.
+      schema:
+        type: string
+        maxLength: 512
+    Take:
+      name: take
+      in: query
+      description: Results per page, 1–20.
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 20
+        default: 10
     CorrelationId:
       name: x-correlation-id
       in: header
@@ -345,6 +589,73 @@ components:
           schema:
             $ref: '#/components/schemas/ErrorResponse'
   schemas:
+    CreateConnectedAccount:
+      type: object
+      additionalProperties: false
+      required: [connection, redirect_uri]
+      dependentRequired:
+        code_challenge: [code_challenge_method]
+      properties:
+        connection: {type: string, minLength: 1, maxLength: 128}
+        redirect_uri: {type: string, format: uri, maxLength: 2048}
+        state: {type: string, minLength: 1, maxLength: 4096}
+        code_challenge: {type: string, minLength: 43, maxLength: 128}
+        code_challenge_method: {type: string, const: S256}
+        scopes:
+          type: array
+          minItems: 1
+          maxItems: 100
+          uniqueItems: true
+          items: {type: string, minLength: 1, maxLength: 255}
+        authorization_params:
+          type: object
+          additionalProperties: false
+          properties:
+            acr_values: {type: string, minLength: 1, maxLength: 1024}
+            audience: {type: string, minLength: 1, maxLength: 512}
+            resource: {type: string, minLength: 1, maxLength: 512}
+            display: {type: string, enum: [page, popup, touch, wap]}
+            id_token_hint: {type: string, minLength: 1, maxLength: 4096}
+            login_hint: {type: string, minLength: 1, maxLength: 255}
+            max_age: {type: integer, minimum: 0, maximum: 2147483647}
+            prompt: {type: string, enum: [none, login, consent, select_account]}
+            ui_locales: {type: string, minLength: 2, maxLength: 100}
+    ConnectSession:
+      type: object
+      additionalProperties: false
+      required: [connect_uri, auth_session, connect_params, expires_in]
+      properties:
+        connect_uri: {type: string, format: uri, description: "`https://{host}/connect`"}
+        auth_session: {type: string, maxLength: 64}
+        connect_params:
+          type: object
+          additionalProperties: false
+          required: [ticket]
+          properties:
+            ticket: {type: string}
+        expires_in: {type: integer, minimum: 1}
+    CompleteConnectedAccount:
+      type: object
+      additionalProperties: false
+      required: [auth_session, connect_code, redirect_uri]
+      properties:
+        auth_session: {type: string, maxLength: 64}
+        connect_code: {type: string, minLength: 1, maxLength: 46}
+        redirect_uri: {type: string, format: uri, maxLength: 2048}
+        code_verifier: {type: string, minLength: 43, maxLength: 128}
+    ConnectedAccount:
+      type: object
+      additionalProperties: false
+      required: [id, connection, access_type, scopes, created_at]
+      properties:
+        id: {type: string, pattern: '^cac_[A-Za-z0-9]+$'}
+        connection: {type: string}
+        access_type: {type: string, enum: [offline]}
+        scopes:
+          type: array
+          items: {type: string}
+        created_at: {type: string, format: date-time}
+        expires_at: {type: string, format: date-time}
     FactorType:
       type: string
       enum: [password, passkey, webauthn-platform, webauthn-roaming, totp, phone, email, push-notification, recovery-code]

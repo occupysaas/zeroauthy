@@ -1155,6 +1155,36 @@ Action) were confirmed by the maintainer the same day.
 
 Observation points FF-1…FF-8 are listed in `docs/superpowers/plan-1-followups.md`.
 
+## D-0110 — Plan 43 Token Vault and connected accounts (2026-11-28)
+
+**Status:** implemented on `plan-43-token-vault` (2026-11-28); [record](../superpowers/2026-11-16-plan-43-implementation-record.md), [guide](../token-vault.md).
+
+**Authority:** [Plan 43 design](../superpowers/specs/2026-11-16-zeroauthy-token-vault-design.md),
+Auth0's [My Account OpenAPI](https://auth0.com/docs/oas/myaccount/myaccount-api-oas.json)
+(read 2026-11-28, SHA-256 `c833819aa452b061f332b25cd78bc9abfe4138aa986180c6a944d7e79b95555a`),
+the [Management OpenAPI](https://auth0.com/docs/oas/management/v2/management-api-oas.json)
+(`GET /users/{id}/connected-accounts`, `ConnectionConnectedAccountsPurpose`,
+the client grant type enum), and the Token Vault pages. No live Auth0 call
+was made. This decision amends D-0039's "stored, not enforced" list:
+`connected_accounts` is enforced on the strategies below.
+
+**Maintainer rulings (2026-11-28):** only first-party applications may
+exchange (§9.1); disconnecting revokes the provider token best effort
+(§9.2); connected-account tokens are a separate vault from the tokens kept
+for login identities (§9.3).
+
+| Ruling | Contract |
+|---|---|
+| LR43-1 | The Early Access `scope` parameter of the exchange is built: it must be a subset of the account's scopes (`400 invalid_scope` otherwise) and the provider token is returned with the account's scopes. |
+| LR43-2 | The exchange is for first-party applications that list `urn:auth0:params:oauth:grant-type:token-exchange:federated-connection-access-token` in `grant_types` (T7); third-party applications cannot add it. |
+| LR43-3 | A rotating refresh token is refused as the subject token (`400 invalid_request`, T2) and is not consumed. |
+| LR43-4 | Connecting an upstream account already connected to another user is `409`. |
+| LR43-5 | `connected_accounts.active` is accepted on `google-oauth2`, `windowslive`, `waad`, `oauth2`, `oidc`, `okta`, `github` and the OAuth 2.0 descriptor social strategies; elsewhere (`apple`, SAML, WS-Fed, AD, OAuth 1.0a, database, passwordless) it is `400`. |
+| LR43-6 | The connect URI is `https://{host}/connect`, opened with `?ticket=`; connect sessions last 300 s (T4). |
+| LR43-7 | The access-token subject must be a tenant access token for an API other than the Management and My Account APIs, issued to the exchanging client (T3). |
+
+Observation points T1–T11 are listed in `docs/superpowers/plan-1-followups.md`.
+
 ## D-0190 — Plan 40 Actions III (2026-11-28)
 
 **Status:** merged 2026-11-28 (PR #109); see the [record](../superpowers/2026-11-16-plan-40-implementation-record.md).

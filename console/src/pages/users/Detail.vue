@@ -21,6 +21,7 @@ import GroupsTab from './GroupsTab.vue'
 import OrganizationsTab from './OrganizationsTab.vue'
 import PermissionsTab from './PermissionsTab.vue'
 import SessionsTab from './SessionsTab.vue'
+import ConnectedAccountsTab from './ConnectedAccountsTab.vue'
 import UserMfa from './UserMfa.vue'
 
 const { t } = useI18n()
@@ -79,6 +80,7 @@ function identities(list: UserIdentity[]) {
           <TabsTrigger class="tab" value="identities">{{ t('userd.tabs.identities') }}</TabsTrigger>
           <TabsTrigger class="tab" value="mfa">{{ t('mfa.userTab') }}</TabsTrigger>
           <TabsTrigger class="tab" value="sessions">{{ t('userd.tabs.sessions') }}</TabsTrigger>
+          <TabsTrigger class="tab" value="connected">{{ t('userd.tabs.connected') }}</TabsTrigger>
           <TabsTrigger class="tab" value="organizations">{{ t('orgs.title') }}</TabsTrigger>
           <TabsTrigger class="tab" value="roles">{{ t('rbac.rolesTab') }}</TabsTrigger>
           <TabsTrigger class="tab" value="groups">{{ t('groups.userGroups') }}</TabsTrigger>
@@ -92,6 +94,7 @@ function identities(list: UserIdentity[]) {
         <TabsContent value="identities"><IdentitiesTab :tenant="tenant" :user="user" @identities="identities" /></TabsContent>
         <TabsContent value="mfa"><UserMfa :tenant="tenant" :user="user" /></TabsContent>
         <TabsContent value="sessions"><SessionsTab :tenant="tenant" :user="user" /></TabsContent>
+        <TabsContent value="connected"><ConnectedAccountsTab :tenant="tenant" :user="user" /></TabsContent>
         <TabsContent value="organizations"><OrganizationsTab :tenant="tenant" :user-id="user.user_id!" /></TabsContent>
         <TabsContent value="roles"><RolesTab :tenant="tenant" :user="user" /></TabsContent>
         <TabsContent value="groups"><GroupsTab :tenant="tenant" :user-id="user.user_id!" /></TabsContent>

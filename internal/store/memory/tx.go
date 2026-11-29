@@ -170,6 +170,8 @@ func (s *Store) snapshot() *state {
 		flows:                  cloneMap(s.flows, (*store.Flow).Clone),
 		flowVault:              cloneMap(s.flowVault, (*store.FlowVaultConnection).Clone),
 		flowExecutions:         cloneMap(s.flowExecutions, (*store.FlowExecution).Clone),
+		connectedAccounts:      cloneMap(s.connectedAccounts, (*store.ConnectedAccount).Clone),
+		connectSessions:        cloneMap(s.connectSessions, (*store.ConnectSession).Clone),
 		myOrgRoles:             maps.Clone(s.myOrgRoles),
 		myOrgClaims:            maps.Clone(s.myOrgClaims),
 		exchangeProfiles:       cloneMap(s.exchangeProfiles, cloneValue[store.TokenExchangeProfile]),
@@ -221,6 +223,7 @@ func (s *Store) restore(snap *state) {
 	s.myOrgConfigs, s.myOrgRoles, s.myOrgClaims = snap.myOrgConfigs, snap.myOrgRoles, snap.myOrgClaims
 	s.cibaRequests = snap.cibaRequests
 	s.forms, s.flows, s.flowVault, s.flowExecutions = snap.forms, snap.flows, snap.flowVault, snap.flowExecutions
+	s.connectedAccounts, s.connectSessions = snap.connectedAccounts, snap.connectSessions
 	s.credentials, s.assertionJTIs, s.exchangeProfiles = snap.credentials, snap.assertionJTIs, snap.exchangeProfiles
 }
 

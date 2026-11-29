@@ -14,8 +14,11 @@ const GRANT_KEYS: Record<string, string> = {
   'http://auth0.com/oauth/grant-type/password-realm': 'passwordRealm',
   'urn:ietf:params:oauth:grant-type:device_code': 'deviceCode',
   'urn:openid:params:grant-type:ciba': 'ciba',
+  'urn:auth0:params:oauth:grant-type:token-exchange:federated-connection-access-token': 'tokenVault',
 }
 const CIBA = 'urn:openid:params:grant-type:ciba'
+// The Token Vault exchange is for first-party applications (LR43-2).
+const TOKEN_VAULT = 'urn:auth0:params:oauth:grant-type:token-exchange:federated-connection-access-token'
 // The CIBA channels; only email is delivered (D-0100).
 const channelChoices = ['email', 'guardian-push', 'my-account'] as const
 type Channel = (typeof channelChoices)[number]
@@ -37,6 +40,7 @@ const offered = [
   'http://auth0.com/oauth/grant-type/password-realm',
   'urn:ietf:params:oauth:grant-type:device_code',
   CIBA,
+  TOKEN_VAULT,
 ]
 
 type AuthMethod = NonNullable<Client['token_endpoint_auth_method']> | 'private_key_jwt'
@@ -168,9 +172,10 @@ async function save() {
       <legend class="p-0 font-bold">{{ t('apps.grantTypes') }}</legend>
       <p class="m-0 muted">{{ t('apps.grantTypesHint') }}</p>
       <label v-for="g in grantChoices" :key="g" class="check">
-        <input v-model="form.grants" type="checkbox" :value="g" />
+        <input v-model="form.grants" type="checkbox" :value="g" :disabled="g === TOKEN_VAULT && client.is_first_party === false && !form.grants.includes(g)" />
         {{ grantLabel(g) }}
       </label>
+      <p v-if="client.is_first_party === false" class="m-0 muted" data-testid="token-vault-first-party">{{ t('apps.tokenVaultFirstParty') }}</p>
     </fieldset>
     <fieldset v-if="form.grants.includes(CIBA) || form.channels.length" class="m-0 grid gap-1.5 border-0 p-0" data-testid="ciba-channels">
       <legend class="p-0 font-bold">{{ t('apps.cibaChannels') }}</legend>

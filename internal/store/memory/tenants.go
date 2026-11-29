@@ -184,6 +184,8 @@ func (r tenants) Delete(_ context.Context, id string) error {
 	purge(s.flows, id)
 	purge(s.flowVault, id)
 	purge(s.flowExecutions, id)
+	purge(s.connectedAccounts, id)
+	purge(s.connectSessions, id)
 	purge(s.myOrgRoles, id)
 	purge(s.adSessions, id)
 	purge(s.exchangeProfiles, id)

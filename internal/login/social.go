@@ -319,6 +319,10 @@ func (h *Handlers) SocialCallback(w http.ResponseWriter, r *http.Request) {
 // the attempt cookie, then Complete, the session and the resumed flow.
 func (h *Handlers) finishCallback(w http.ResponseWriter, r *http.Request, res tenant.Resolved, params federation.CallbackParams) {
 	ctx := r.Context()
+	if h.Connect != nil && h.Connect.Owns(ctx, res.Tenant.ID, params.State) {
+		h.connectCallback(w, r, res, params)
+		return
+	}
 	cookieName := federation.AttemptCookiePrefix + federation.StateHash(params.State)[:16]
 	c, err := r.Cookie(cookieName)
 	if err != nil || c.Value == "" {

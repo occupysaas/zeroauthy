@@ -16,7 +16,18 @@ All notable changes to zeroauthy are recorded here. The format follows
   expression helpers and the core flow actions (FLOW, JSON, XML, JWT, OTP,
   EMAIL, HTTP and AUTH0). Vendor integrations are stored but not run.
   Console editors, seed and Deploy CLI round trips. Storage plugins need
-  `forms_flows.v1`; migration 0055. See [Forms and Flows](docs/forms-and-flows.md).
+  `forms_flows.v1`; migration 0056. See [Forms and Flows](docs/forms-and-flows.md).
+- Token Vault (Plan 43): users connect accounts at Google, Microsoft,
+  GitHub, OIDC/Okta, generic OAuth 2.0 and the OAuth 2.0 social providers
+  through the My Account connected-accounts routes, and first-party
+  applications exchange a refresh or access token for the provider's access
+  token (`federated-connection-access-token` grant, refreshed when it
+  expires within 60 s). Disconnecting, user deletion and connection deletion
+  revoke the provider token best effort. `GET
+  /api/v2/users/{id}/connected-accounts`, the console's user tab and
+  application grant, seed `connected_accounts`, and the `seta`/`feta` log
+  events. Storage plugins need `token_vault.v1`. See
+  [Token Vault](docs/token-vault.md).
 
 - Actions III (Plan 40): session and refresh-token effects, browser account
   linking, external authentication methods, local risk and event signals,
