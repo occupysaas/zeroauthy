@@ -68,3 +68,17 @@ middleware from the Management router fails `TestNetworkACLEnforcedOnWrite`
 ## Verification
 
 Local toolchain: Go `1.27.4-X:nodwarf5`; Node 26.8.1; Chromium.
+
+- Fast tier: `TMPDIR=/dev/shm/za38c GOTMPDIR=/dev/shm/za38c go test -p 4 ./...`
+  at `472a8974` → exit 0, 129 packages ok (later commits are docs and the
+  console build).
+- `NetworkACLs` conformance on memory, SQLite, gRPC, the plugin process,
+  MySQL 8.4 and PostgreSQL 17 → pass.
+- `go test -race ./internal/netacl` → ok.
+- E2E: `make e2e-network-acls` (enforcement plus four Deploy CLI cells),
+  `make e2e-deploy` and `make e2e` (25 passed, 94 conditional suites
+  skipped as on `main`) → exit 0.
+- Console: lint, typecheck and Vitest (106 files, 793 tests) → pass; two
+  clean-clone `make console` builds identical, committed.
+- `gofmt -l .` → clean.
+- Final review: self-review by the implementer (no separate reviewer).
