@@ -60,6 +60,9 @@ unknown key. Existing single-trusted-proxy rules apply. Public clients cannot
 spoof `auth0-forwarded-for`; confidential password clients retain the existing
 trusted forwarding rule. Do not expose a trusted-proxy listener directly.
 
+To block or allow whole networks, hosts or clients before any of this
+runs, use [network ACLs](network-acls.md).
+
 ## Request rate limits
 
 Besides the per-feature limits above, every tenant Authentication API route

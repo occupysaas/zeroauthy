@@ -1,4 +1,5 @@
 import type { components } from './schema'
+import type { NetworkAcl } from './networkAcls'
 import type { Role, RolePage, PermissionKey, PermissionPage, RoleUserPage, OffsetPage } from './rbac'
 export type { Role, RolePage, PermissionKey, Permission, PermissionSource, PermissionPage, RoleUser, RoleUserPage } from './rbac'
 import type { Group, GroupPage, GroupCheckpoint, GroupMemberPage, GroupRolePage, UserGroupPage, ScimConfiguration, ScimMappingItem, ScimToken, ScimTokenCreate, ScimTokenCreated, SelfServiceProfile, SelfServiceProfileCreate, SelfServiceProfileUpdate, SsoTicketRequest, ConnectionProfile, ConnectionProfileCreate, DirectoryProvisioning, DirectoryProvisioningUpdate, DirectoryMappingItem, SynchronizedGroup } from './directory'
@@ -17,6 +18,7 @@ export type FormDoc = FormSummary & { messages?: unknown; languages?: unknown; t
 export interface FlowSummary { id: string; name: string; created_at: string; updated_at: string; executed_at?: string }
 export type FlowDoc = FlowSummary & { actions: unknown[] }
 export interface FlowExecution { id: string; trace_id: string; journey_id?: string; status: string; created_at: string; updated_at: string; started_at?: string; ended_at?: string; debug?: Record<string, unknown> }
+export type { NetworkAcl } from './networkAcls'
 export interface VaultConnection { id: string; app_id: string; name: string; ready: boolean; fingerprint: string; created_at: string; updated_at: string; environment?: string; account_name?: string }
 export type EventDelivery = components['schemas']['EventsEventStreamDelivery']
 export type EventTestRequest = components['schemas']['EventsCreateEventStreamTestEventRequestContent']
@@ -1169,6 +1171,22 @@ export class Api {
   }
   getFlowExecution(t: SystemTenant, flowId: string, id: string): Promise<FlowExecution> {
     return this.tenantRequest(t, 'GET', '/api/v2/flows/' + encodeURIComponent(flowId) + '/executions/' + encodeURIComponent(id), { query: { hydrate: 'debug' } })
+  }
+  // Network ACLs (Plan 38c). At most 10 per tenant, so one page lists them all.
+  listNetworkAcls(t: SystemTenant): Promise<NetworkAcl[]> {
+    return this.tenantRequest(t, 'GET', '/api/v2/network-acls', { query: { per_page: 100 } })
+  }
+  getNetworkAcl(t: SystemTenant, id: string): Promise<NetworkAcl> {
+    return this.tenantRequest(t, 'GET', '/api/v2/network-acls/' + encodeURIComponent(id))
+  }
+  createNetworkAcl(t: SystemTenant, body: Record<string, unknown>): Promise<NetworkAcl> {
+    return this.tenantRequest(t, 'POST', '/api/v2/network-acls', { body })
+  }
+  replaceNetworkAcl(t: SystemTenant, id: string, body: Record<string, unknown>): Promise<NetworkAcl> {
+    return this.tenantRequest(t, 'PUT', '/api/v2/network-acls/' + encodeURIComponent(id), { body })
+  }
+  deleteNetworkAcl(t: SystemTenant, id: string): Promise<void> {
+    return this.tenantRequest(t, 'DELETE', '/api/v2/network-acls/' + encodeURIComponent(id))
   }
   listVaultConnections(t: SystemTenant): Promise<VaultConnection[]> {
     return this.tenantRequest(t, 'GET', '/api/v2/flows/vault/connections', { query: { per_page: 100 } })

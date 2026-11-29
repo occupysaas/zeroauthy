@@ -36,7 +36,8 @@ Auth0 or Okta.
 | My Account API | `/me/v1` authentication methods (passkeys, WebAuthn keys, TOTP, email, phone, recovery code, password) and factors; connected accounts ([Token Vault](token-vault.md)); consents and profile are not | [Guide](my-account-api.md) |
 | My Organization API | `/my-org/v1`, every operation of the OpenAPI 1.0.0: details, members, member roles, roles, invitations, user stores (Phase A); domains with DNS verification, the organization's enterprise identity providers, their domains and SCIM provisioning (Phase B). No User Attribute Profiles; `pingfederate` providers cannot be created | [Guide](my-organization-api.md) |
 | Forms and Flows | Vendor flow actions and vault apps (stored, not run); `PAYMENT`, Google Maps, verifiable credentials, `CUSTOM`, `FILE` and `SOCIAL` form components (stored, rendered unavailable) | Phase 2 of Plan 38b, not yet scheduled |
-| Other APIs | Network ACLs, user groups and group roles | Plan 38 |
+| Network ACLs | Geo, ASN and Auth0-managed list signals (stored, never match); HTTP message signatures and `/keys/network-acls` | [Guide](network-acls.md) |
+| Other APIs | User groups and group roles | Plan 38 |
 | Attack protection | Phone-provider protection `exponential` backoff is stored, not enforced | Plan 45 |
 | Attack protection | Administrator notification emails and unblock links in user notices | not scheduled |
 | Event streams | Group events | Plan 38 |

@@ -135,6 +135,8 @@ type state struct {
 	flowVault              map[key]*store.FlowVaultConnection  // Plan 38b
 	flowExecutions         map[key]*store.FlowExecution        // Plan 38b, by (tenant, ID)
 	connectedAccounts      map[key]*store.ConnectedAccount     // by (tenant, ID)
+	networkACLs            map[key]*store.NetworkACL           // Plan 38c, by (tenant, ID)
+	networkACLRevisions    map[string]int64                    // Plan 38c, by tenant
 	connectSessions        map[key]*store.ConnectSession       // by (tenant, SessionHash)
 	myOrgRoles             map[key]bool                        // visible roles by (tenant, role)
 	myOrgClaims            map[orgIIKey]time.Time              // domain claim times by (tenant, organization, domain)
@@ -203,6 +205,8 @@ func New() *Store {
 		flowVault:              map[key]*store.FlowVaultConnection{},
 		flowExecutions:         map[key]*store.FlowExecution{},
 		connectedAccounts:      map[key]*store.ConnectedAccount{},
+		networkACLs:            map[key]*store.NetworkACL{},
+		networkACLRevisions:    map[string]int64{},
 		connectSessions:        map[key]*store.ConnectSession{},
 		myOrgRoles:             map[key]bool{},
 		exchangeProfiles:       map[key]*store.TokenExchangeProfile{},

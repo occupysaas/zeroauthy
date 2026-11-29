@@ -57,13 +57,19 @@
       "type": "acls_summary",
       "description": "A reporting window summarized network access policy matches.",
       "category": "other",
-      "emitted": false,
-      "plan": 45,
+      "emitted": true,
+      "plan": 38,
       "stats_kind": "",
       "source": "https://auth0.com/docs/tenant-logs/other/acls-summary",
       "origin": "public-catalog",
-      "note": "No corresponding runtime subsystem; deferred owner must recheck public semantics before enabling.",
-      "triggers": []
+      "note": "Plan 38c implementation (D-0250): one per rule per replica per 10-minute window.",
+      "triggers": [
+        {
+          "file": "internal/netacl/summary.go",
+          "function": "Flush",
+          "when": "Every 10 minutes, for each ACL rule that matched on this replica in the window."
+        }
+      ]
     },
     {
       "type": "actions_execution_failed",

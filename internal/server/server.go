@@ -43,6 +43,7 @@ import (
 	"github.com/zeroauthy/zeroauthy/internal/mgmt"
 	"github.com/zeroauthy/zeroauthy/internal/myaccount"
 	"github.com/zeroauthy/zeroauthy/internal/myorg"
+	"github.com/zeroauthy/zeroauthy/internal/netacl"
 	"github.com/zeroauthy/zeroauthy/internal/oauth"
 	"github.com/zeroauthy/zeroauthy/internal/oidc"
 	"github.com/zeroauthy/zeroauthy/internal/passkey"
@@ -96,7 +97,10 @@ type Deps struct {
 	// connections fail.
 	Scripts                            *customdb.Client
 	TrustedJA3Header, TrustedJA4Header string
-	TrustProxyHeaders                  bool
+	// NetworkACLs enforces tenant network ACLs (Plan 38c); nil builds one
+	// from Store and the proxy and fingerprint settings.
+	NetworkACLs       *netacl.Enforcer
+	TrustProxyHeaders bool
 
 	// Domains admits API custom domains and private origin aliases ahead of
 	// tenant resolution and constrains legacy forwarded-header trust; nil
@@ -392,6 +396,11 @@ func New(d Deps) http.Handler {
 	// Writes is set once the Management API handlers exist (below).
 	myOrg := &myorg.Handlers{Store: d.Store, Keys: d.Keys, Wrapper: d.Wrapper, Actions: d.Actions, DNS: d.OrgDomainDNS, Log: d.Log}
 
+	acls := d.NetworkACLs
+	if acls == nil {
+		acls = &netacl.Enforcer{Store: d.Store, TrustProxy: d.TrustProxyHeaders, JA3Header: d.TrustedJA3Header, JA4Header: d.TrustedJA4Header, Log: d.Log}
+	}
+
 	// Authentication API: every route is tenant-scoped.
 	r.Group(func(tr chi.Router) {
 		// The limiter runs right after tenant resolution, ahead of any
@@ -403,7 +412,8 @@ func New(d Deps) http.Handler {
 			}
 			return res.Tenant.ID, httpx.ClientIP(r, d.TrustProxyHeaders), authGroup(r.URL.Path), true
 		})
-		tr.Use(d.Resolver.Middleware, limit, cors(d.Store), hostedPresentation(d.Store), func(next http.Handler) http.Handler {
+		// Tenant network ACLs run first after resolution (Plan 38c).
+		tr.Use(d.Resolver.Middleware, acls.Middleware, limit, cors(d.Store), hostedPresentation(d.Store), func(next http.Handler) http.Handler {
 			return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 				ctx := actions.WithSecurityContext(r.Context(), actions.SecurityContext(r, d.TrustedJA3Header, d.TrustedJA4Header))
 				next.ServeHTTP(w, r.WithContext(logs.WithRecorder(ctx, d.Recorder)))
@@ -538,17 +548,18 @@ func New(d Deps) http.Handler {
 		samlMetadata = d.Federation.Providers.FetchSAMLMetadata
 	}
 	mh := &mgmt.Handlers{
-		TokenVault:     vault,
-		CIMD:           cimdRegistrar,
-		Logout:         d.Logout,
-		AD:             adConnections(d.AD),
-		SAMLMetadata:   samlMetadata,
-		LogsConfig:     d.LogsConfig,
-		EventsConfig:   d.EventsConfig,
-		EventDeliverer: d.EventDeliverer,
-		Actions:        d.Actions,
-		Recorder:       d.Recorder,
-		Store:          d.Store, Wrapper: d.Wrapper, BaseDomain: d.BaseDomain, SystemHost: d.SystemHost, Log: d.Log,
+		NetworkACLsChanged: acls.Invalidate,
+		TokenVault:         vault,
+		CIMD:               cimdRegistrar,
+		Logout:             d.Logout,
+		AD:                 adConnections(d.AD),
+		SAMLMetadata:       samlMetadata,
+		LogsConfig:         d.LogsConfig,
+		EventsConfig:       d.EventsConfig,
+		EventDeliverer:     d.EventDeliverer,
+		Actions:            d.Actions,
+		Recorder:           d.Recorder,
+		Store:              d.Store, Wrapper: d.Wrapper, BaseDomain: d.BaseDomain, SystemHost: d.SystemHost, Log: d.Log,
 		Scripts: d.Scripts, Keys: d.Keys, Verification: verification, Notify: d.JobNotify, EmailService: d.EmailService,
 		Passwordless:           pwl,
 		PhoneDispatcher:        d.Phone,
@@ -562,7 +573,7 @@ func New(d Deps) http.Handler {
 	flowEngine.Management = inProcessManagement(d.Store, mh)
 	assistant.Writes = mh
 	myOrg.Writes = mh
-	mr.Use(d.Resolver.Middleware, systemOnly, mgmtCORS(systemOrigin), auth, mh.LogMiddleware, operatorOnly)
+	mr.Use(d.Resolver.Middleware, acls.Middleware, systemOnly, mgmtCORS(systemOrigin), auth, mh.LogMiddleware, operatorOnly)
 	if len(d.ExportKey) > 0 {
 		mh.Export = &mgmt.ExportLink{Key: d.ExportKey}
 	}
@@ -593,7 +604,7 @@ func New(d Deps) http.Handler {
 
 	// Export downloads (D-0044): a signed link, no token, on any tenant host.
 	r.Group(func(er chi.Router) {
-		er.Use(d.Resolver.Middleware)
+		er.Use(d.Resolver.Middleware, acls.Middleware)
 		er.Get("/export/{job}/{file}", mh.DownloadExport)
 	})
 

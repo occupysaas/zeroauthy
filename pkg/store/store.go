@@ -38,6 +38,9 @@ type (
 	CIBAPoll                       = store.CIBAPoll
 	TokenVaultSupporter            = store.TokenVaultSupporter
 	TokenVaultStore                = store.TokenVaultStore
+	NetworkACLsSupporter           = store.NetworkACLsSupporter
+	NetworkACLStore                = store.NetworkACLStore
+	NetworkACL                     = store.NetworkACL
 	ConnectedAccount               = store.ConnectedAccount
 	ConnectedAccountStatus         = store.ConnectedAccountStatus
 	ConnectedAccountFilter         = store.ConnectedAccountFilter
@@ -556,6 +559,12 @@ func FormsFlowsVia(s Store) FormsFlowsRepo { return store.FormsFlowsVia(s) }
 
 // ErrTokenVaultUnavailable reports a plugin without token_vault.v1 (Plan 43).
 var ErrTokenVaultUnavailable = store.ErrTokenVaultUnavailable
+
+// ErrNetworkACLsUnavailable reports a plugin without network_acls.v1 (Plan 38c).
+var ErrNetworkACLsUnavailable = store.ErrNetworkACLsUnavailable
+
+// ErrNetworkACLLimit is a create beyond MaxNetworkACLs (Plan 38c).
+var ErrNetworkACLLimit = store.ErrNetworkACLLimit
 
 // CIBA returns s's CIBA store after checking ciba.v1.
 func CIBA(ctx context.Context, s Store) (CIBAStore, error) { return store.CIBA(ctx, s) }

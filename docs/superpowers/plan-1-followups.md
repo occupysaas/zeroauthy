@@ -1064,3 +1064,17 @@ timestamp aliasing. The ErrPrecondition codec sentinel assertion was already
 present. Hosted internal fields and validation rendering are covered by Task 8.
 Broader historical store/build/Deploy review polish remains in the originating
 implementation records; it is not reported as completed here.
+
+## Plan 38c observation points
+
+Tenant network ACLs (D-0250). Check each against Auth0.
+
+- **N1** Whether a `redirect` carries the original path or query (zeroauthy: neither).
+- **N2** `match` combined with `not_match` (zeroauthy: LR38c-7).
+- **N3** The blocked response body (zeroauthy: `403` with `access_denied` on APIs, a plain page on hosted pages).
+- **N4** Whether `log` is the documented monitoring mode (zeroauthy: LR38c-8).
+- **N5** The default when nothing matches (zeroauthy: allow).
+- **N6** The routes the `authentication` scope covers.
+- **N7** The `acls_summary` fields (zeroauthy: one log per rule per replica per 10-minute window).
+- **N8** How `user_agents` and `hostnames` compare (zeroauthy: LR38c-13).
+- **N9** The status for creating an 11th ACL (zeroauthy: `400 too_many_network_acls`).

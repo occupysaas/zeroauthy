@@ -58,6 +58,8 @@ type Tenant struct {
 	MyOrganizationAPI *MyAccountAPI    `yaml:"my_organization_api"`
 	EventStreams      []map[string]any `yaml:"event_streams"`
 	LogStreams        []map[string]any `yaml:"log_streams"`
+	// NetworkACLs are Management API create bodies (Plan 38c), created once by priority.
+	NetworkACLs []map[string]any `yaml:"network_acls"`
 	// Forms, Flows and FlowsVaultConnections are Plan 38b resources in Auth0's
 	// create shape plus an optional id; create-only.
 	Forms                 []map[string]any `yaml:"forms"`

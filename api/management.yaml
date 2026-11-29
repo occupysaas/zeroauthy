@@ -39,6 +39,8 @@ servers:
         default: tenant.example.com
         description: Any domain of the tenant.
 tags:
+  - name: network-acls
+    description: Tenant network access control lists (Plan 38c).
   - name: logs
     description: Tenant authentication and Management event search.
   - name: log-streams
@@ -17597,6 +17599,179 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ManagementError'
+  /api/v2/network-acls:
+    get:
+      operationId: getNetworkAcls
+      tags: [network-acls]
+      summary: List network ACLs
+      description: |
+        The tenant's access control lists in ascending priority. Requires
+        `read:network_acls` (Plan 38c, D-0250).
+      x-source:
+        - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+        - https://auth0.com/docs/secure/tenant-access-control-list
+      parameters:
+        - $ref: "#/components/parameters/page"
+        - $ref: "#/components/parameters/per_page"
+        - $ref: "#/components/parameters/include_totals"
+      responses:
+        "200":
+          description: The page of ACLs.
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - type: array
+                    items: {$ref: "#/components/schemas/NetworkAcl"}
+                  - $ref: "#/components/schemas/NetworkAclPage"
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "429": {$ref: "#/components/responses/TooManyRequests"}
+        "501": {$ref: "#/components/responses/NotImplemented"}
+    post:
+      operationId: postNetworkAcls
+      tags: [network-acls]
+      summary: Create a network ACL
+      description: |
+        Requires `create:network_acls`. At most 10 ACLs per tenant; a priority
+        already in use is `409`. Rules with signals zeroauthy cannot evaluate
+        (geo, ASN, `auth0_managed`) are stored and never match; the response
+        carries a `Warning` header naming them (LR38c-1, LR38c-2).
+      x-source:
+        - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+        - https://auth0.com/docs/secure/tenant-access-control-list
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/NetworkAclCreate"}
+      responses:
+        "201":
+          description: The created ACL.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/NetworkAcl"}
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "409": {$ref: "#/components/responses/Conflict"}
+        "429": {$ref: "#/components/responses/TooManyRequests"}
+        "501": {$ref: "#/components/responses/NotImplemented"}
+  /api/v2/network-acls/{id}:
+    get:
+      operationId: getNetworkAcl
+      tags: [network-acls]
+      summary: Get a network ACL
+      description: Requires `read:network_acls`.
+      x-source:
+        - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+        - https://auth0.com/docs/secure/tenant-access-control-list
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The ACL ID (at most 36 characters).
+          schema: {type: string, maxLength: 36}
+      responses:
+        "200":
+          description: The ACL.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/NetworkAcl"}
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/NotFound"}
+        "429": {$ref: "#/components/responses/TooManyRequests"}
+        "501": {$ref: "#/components/responses/NotImplemented"}
+    put:
+      operationId: putNetworkAcl
+      tags: [network-acls]
+      summary: Replace a network ACL
+      description: Requires `update:network_acls`. Replaces every field; `priority` defaults to 50.
+      x-source:
+        - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+        - https://auth0.com/docs/secure/tenant-access-control-list
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The ACL ID (at most 36 characters).
+          schema: {type: string, maxLength: 36}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/NetworkAclCreate"}
+      responses:
+        "200":
+          description: The replaced ACL.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/NetworkAcl"}
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/NotFound"}
+        "409": {$ref: "#/components/responses/Conflict"}
+        "429": {$ref: "#/components/responses/TooManyRequests"}
+        "501": {$ref: "#/components/responses/NotImplemented"}
+    patch:
+      operationId: patchNetworkAcl
+      tags: [network-acls]
+      summary: Update a network ACL
+      description: Requires `update:network_acls`. Changes only the fields sent; `rule` is replaced as a whole.
+      x-source:
+        - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+        - https://auth0.com/docs/secure/tenant-access-control-list
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The ACL ID (at most 36 characters).
+          schema: {type: string, maxLength: 36}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/NetworkAclUpdate"}
+      responses:
+        "200":
+          description: The updated ACL.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/NetworkAcl"}
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/NotFound"}
+        "409": {$ref: "#/components/responses/Conflict"}
+        "429": {$ref: "#/components/responses/TooManyRequests"}
+        "501": {$ref: "#/components/responses/NotImplemented"}
+    delete:
+      operationId: deleteNetworkAcl
+      tags: [network-acls]
+      summary: Delete a network ACL
+      description: Requires `delete:network_acls`.
+      x-source:
+        - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+        - https://auth0.com/docs/secure/tenant-access-control-list
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The ACL ID (at most 36 characters).
+          schema: {type: string, maxLength: 36}
+      responses:
+        "204":
+          description: Deleted.
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/NotFound"}
+        "429": {$ref: "#/components/responses/TooManyRequests"}
+        "501": {$ref: "#/components/responses/NotImplemented"}
 components:
   securitySchemes:
     managementToken:
@@ -30451,6 +30626,85 @@ components:
         per_page: {type: integer}
       required: [actions, total, page, per_page]
 
+    NetworkAclAction:
+      type: object
+      additionalProperties: false
+      description: Exactly one of `block`, `allow`, `log` or `redirect`, each `true`; `redirect` needs `redirect_uri`.
+      properties:
+        block: {type: boolean, enum: [true]}
+        allow: {type: boolean, enum: [true]}
+        log: {type: boolean, enum: [true], description: Monitoring mode - the match is counted and evaluation continues (LR38c-8).}
+        redirect: {type: boolean, enum: [true]}
+        redirect_uri: {type: string, minLength: 1, maxLength: 2000, description: An absolute HTTPS URL.}
+    NetworkAclMatch:
+      type: object
+      additionalProperties: false
+      description: |
+        Signals; values within one signal are alternatives, different signals
+        must all match, and the IPv4 and IPv6 CIDR lists together count as
+        one signal. At most 20 values per signal (LR38c-4).
+      properties:
+        asns: {type: array, minItems: 1, maxItems: 20, items: {type: integer}}
+        auth0_managed: {type: array, minItems: 1, maxItems: 20, items: {type: string, pattern: "^auth0\\.[^\\.\\s]+$"}}
+        geo_country_codes: {type: array, minItems: 1, maxItems: 20, items: {type: string}}
+        geo_subdivision_codes: {type: array, minItems: 1, maxItems: 20, items: {type: string}}
+        ipv4_cidrs: {type: array, minItems: 1, maxItems: 20, items: {type: string, description: "An IPv4 address or CIDR."}}
+        ipv6_cidrs: {type: array, minItems: 1, maxItems: 20, items: {type: string, description: "An IPv6 address or CIDR."}}
+        ja3_fingerprints: {type: array, minItems: 1, maxItems: 20, items: {type: string}}
+        ja4_fingerprints: {type: array, minItems: 1, maxItems: 20, items: {type: string}}
+        user_agents: {type: array, minItems: 1, maxItems: 20, items: {type: string}}
+        hostnames: {type: array, minItems: 1, maxItems: 20, items: {type: string}}
+        connecting_ipv4_cidrs: {type: array, minItems: 1, maxItems: 20, items: {type: string, description: "An IPv4 address or CIDR."}}
+        connecting_ipv6_cidrs: {type: array, minItems: 1, maxItems: 20, items: {type: string, description: "An IPv6 address or CIDR."}}
+        http_message_signature:
+          type: object
+          description: Early Access at Auth0; refused with 400 (LR38c-3).
+    NetworkAclRule:
+      type: object
+      additionalProperties: false
+      required: [action, scope]
+      properties:
+        action: {$ref: "#/components/schemas/NetworkAclAction"}
+        match: {$ref: "#/components/schemas/NetworkAclMatch"}
+        not_match: {$ref: "#/components/schemas/NetworkAclMatch"}
+        match_all: {type: boolean, enum: [true], description: Matches every request; not combined with `match` or `not_match`.}
+        scope: {type: string, enum: [management, authentication, tenant, dynamic_client_registration]}
+    NetworkAclCreate:
+      type: object
+      additionalProperties: false
+      required: [description, active, rule]
+      properties:
+        description: {type: string, maxLength: 255}
+        active: {type: boolean}
+        priority: {type: number, minimum: 1, maximum: 100, default: 50}
+        rule: {$ref: "#/components/schemas/NetworkAclRule"}
+    NetworkAclUpdate:
+      type: object
+      additionalProperties: false
+      properties:
+        description: {type: string, maxLength: 255}
+        active: {type: boolean}
+        priority: {type: number, minimum: 1, maximum: 100}
+        rule: {$ref: "#/components/schemas/NetworkAclRule"}
+    NetworkAcl:
+      type: object
+      properties:
+        id: {type: string}
+        description: {type: string}
+        active: {type: boolean}
+        priority: {type: number}
+        rule: {$ref: "#/components/schemas/NetworkAclRule"}
+        created_at: {type: string, format: date-time}
+        updated_at: {type: string, format: date-time}
+    NetworkAclPage:
+      type: object
+      properties:
+        network_acls:
+          type: array
+          items: {$ref: "#/components/schemas/NetworkAcl"}
+        start: {type: number}
+        limit: {type: number}
+        total: {type: number}
   responses:
     OrganizationsUnavailable:
       description: The storage plugin lacks the Organizations capability (`organizations_unavailable`).

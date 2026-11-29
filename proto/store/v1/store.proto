@@ -160,6 +160,11 @@ service StoreService {
   // arguments in the CIBACall messages (see internal/store/grpcstore/token_vault.go).
   rpc TokenVaultCapabilities(PingRequest) returns (EventsCapabilitiesResult);
   rpc TokenVaultCall(CIBACallRequest) returns (CIBACallResult);
+  // network_acls.v1 (Plan 38c): tenant network ACLs. NetworkACLsCall
+  // invokes one store.NetworkACLStore method with JSON arguments in the
+  // CIBACall messages (see internal/store/grpcstore/network_acls.go).
+  rpc NetworkACLsCapabilities(PingRequest) returns (EventsCapabilitiesResult);
+  rpc NetworkACLsCall(CIBACallRequest) returns (CIBACallResult);
   // cimd.v1 (Plan 41b) gates client external_metadata (Client ID Metadata
   // Document URLs unique per tenant) and default client grants (default_for).
   rpc CIMDCapabilities(PingRequest) returns (EventsCapabilitiesResult);
@@ -666,6 +671,7 @@ message Error {
     KIND_ORGANIZATIONS_UNAVAILABLE = 12; // store.ErrOrganizationsUnavailable
     KIND_DIRECTORY_UNAVAILABLE = 23; // store.ErrDirectoryUnavailable (scim.v1, Plan 37c)
     KIND_SCIM_TOKEN_LIMIT = 24; // store.ErrSCIMTokenLimit (Plan 37c)
+    KIND_NETWORK_ACL_LIMIT = 25; // store.ErrNetworkACLLimit (Plan 38c)
   }
   Kind kind = 1;
   string message = 2; // human-readable; for KIND_UNSPECIFIED the whole error

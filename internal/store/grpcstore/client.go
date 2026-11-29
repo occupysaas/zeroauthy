@@ -36,6 +36,7 @@ type Client struct {
 	cibaCap     *orgCapState // ciba.v1 (Plan 41c)
 	ffCap       *orgCapState // forms_flows.v1 (Plan 38b)
 	tvCap       *orgCapState // token_vault.v1 (Plan 43)
+	aclCap      *orgCapState // network_acls.v1 (Plan 38c)
 	cimdCap     *orgCapState // cimd.v1 (Plan 41b)
 	ccCap       *orgCapState // client_credentials.v1
 	logsCap     *orgCapState
@@ -47,7 +48,7 @@ var _ store.Store = (*Client)(nil)
 
 // NewClient returns a store over conn. Close calls closer, which may be nil.
 func NewClient(conn grpc.ClientConnInterface, closer func() error) *Client {
-	return &Client{rpc: storev1.NewStoreServiceClient(conn), closer: closer, orgCap: &orgCapState{}, orgIICap: &orgCapState{}, logsCap: &orgCapState{}, eventsCap: &orgCapState{}, mfaCap: &orgCapState{}, phoneCap: &orgCapState{}, webauthnCap: &orgCapState{}, refreshCap: &refreshCapability{}, ckCap: &orgCapState{}, ccCap: &orgCapState{}, oidcCap: &orgCapState{}, samlCap: &orgCapState{}, wsfedCap: &orgCapState{}, dirCap: &orgCapState{}, ssCap: &orgCapState{}, dsCap: &orgCapState{}, adCap: &orgCapState{}, myOrgCap: &orgCapState{}, cimdCap: &orgCapState{}, cibaCap: &orgCapState{}, ffCap: &orgCapState{}, tvCap: &orgCapState{}}
+	return &Client{rpc: storev1.NewStoreServiceClient(conn), closer: closer, orgCap: &orgCapState{}, orgIICap: &orgCapState{}, logsCap: &orgCapState{}, eventsCap: &orgCapState{}, mfaCap: &orgCapState{}, phoneCap: &orgCapState{}, webauthnCap: &orgCapState{}, refreshCap: &refreshCapability{}, ckCap: &orgCapState{}, ccCap: &orgCapState{}, oidcCap: &orgCapState{}, samlCap: &orgCapState{}, wsfedCap: &orgCapState{}, dirCap: &orgCapState{}, ssCap: &orgCapState{}, dsCap: &orgCapState{}, adCap: &orgCapState{}, myOrgCap: &orgCapState{}, cimdCap: &orgCapState{}, cibaCap: &orgCapState{}, ffCap: &orgCapState{}, tvCap: &orgCapState{}, aclCap: &orgCapState{}}
 }
 
 // rpcErr wraps a transport failure so it never matches a store sentinel.
@@ -95,7 +96,7 @@ func (c *Client) WithTx(ctx context.Context, fn func(store.Store) error) (err er
 	if e := errFromPB(r.GetError()); e != nil {
 		return e
 	}
-	tx := &Client{rpc: c.rpc, txID: r.TxId, orgCap: c.orgCap, orgIICap: c.orgIICap, logsCap: c.logsCap, eventsCap: c.eventsCap, mfaCap: c.mfaCap, phoneCap: c.phoneCap, webauthnCap: c.webauthnCap, refreshCap: c.refreshCap, ckCap: c.ckCap, ccCap: c.ccCap, oidcCap: c.oidcCap, samlCap: c.samlCap, wsfedCap: c.wsfedCap, dirCap: c.dirCap, ssCap: c.ssCap, dsCap: c.dsCap, adCap: c.adCap, myOrgCap: c.myOrgCap, cimdCap: c.cimdCap, cibaCap: c.cibaCap, ffCap: c.ffCap, tvCap: c.tvCap}
+	tx := &Client{rpc: c.rpc, txID: r.TxId, orgCap: c.orgCap, orgIICap: c.orgIICap, logsCap: c.logsCap, eventsCap: c.eventsCap, mfaCap: c.mfaCap, phoneCap: c.phoneCap, webauthnCap: c.webauthnCap, refreshCap: c.refreshCap, ckCap: c.ckCap, ccCap: c.ccCap, oidcCap: c.oidcCap, samlCap: c.samlCap, wsfedCap: c.wsfedCap, dirCap: c.dirCap, ssCap: c.ssCap, dsCap: c.dsCap, adCap: c.adCap, myOrgCap: c.myOrgCap, cimdCap: c.cimdCap, cibaCap: c.cibaCap, ffCap: c.ffCap, tvCap: c.tvCap, aclCap: c.aclCap}
 	end := context.WithoutCancel(ctx)
 	committed, commitFailed := false, false
 	defer func() {

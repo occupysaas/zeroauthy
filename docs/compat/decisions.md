@@ -4453,3 +4453,37 @@ whether domains share the Management discovery-domain IDs; **MO-11** the
 access level of providers an administrator creates; **MO-12** attribute
 refresh with User Attribute Profiles; **MO-13** the SCIM token limit's
 status.
+
+## D-0250 — Plan 38c tenant network ACLs (2026-11-29)
+
+**Status:** implemented on `plan-38c-network-acls` (2026-11-29); [record](../superpowers/2026-11-16-plan-38c-implementation-record.md), [guide](../network-acls.md).
+
+**Authority:** [Plan 38c design](../superpowers/specs/2026-11-16-zeroauthy-network-acls-design.md),
+Auth0's [Management OpenAPI](https://auth0.com/docs/oas/management/v2/management-api-oas.json)
+(read 2026-11-29, SHA-256 `59b333c466a71ab769a67791d946a3618bb07e8be7dbdf51f4b26ba566f0bffe`:
+`/network-acls`, `NetworkAclRule`, `NetworkAclMatch`, `NetworkAclAction`)
+and the tenant access control list pages. No live Auth0 call was made.
+
+**Rulings (2026-11-29, delegated by the maintainer to the design's
+recommendations):** geo and ASN signals are stored and never match (§8.1);
+the system tenant is exempt (§8.2).
+
+| Ruling | Contract |
+|---|---|
+| LR38c-1 | `geo_country_codes`, `geo_subdivision_codes` and `asns` are stored; a rule using them never matches, and writes answer with a `Warning` header naming them. |
+| LR38c-2 | `auth0_managed` lists are stored and never match, with the same warning. |
+| LR38c-3 | `match.http_message_signature` (Early Access) is refused with `400`; `/api/v2/keys/network-acls` is not served. |
+| LR38c-4 | At most 10 ACLs per tenant and 20 values per signal, for every tenant. |
+| LR38c-5 | The system tenant (console and system API) is never subject to tenant ACLs. |
+| LR38c-6 | Priorities are unique within a tenant: a create or update reusing one is `409` (the OpenAPI's documented `409`; replaces the design's tie rule). |
+| LR38c-7 | With both `match` and `not_match`, a request matches when `match` matches and `not_match` does not. |
+| LR38c-8 | `log` is monitoring mode: the match is counted and evaluation continues. |
+| LR38c-9 | Changes reach every replica within 10 s and the writing replica at once. |
+| LR38c-10 | IDs are UUIDs (the OpenAPI caps them at 36 characters). |
+| LR38c-11 | JA3 and JA4 signals read only the operator-trusted headers (`trusted_ja3_header`, `trusted_ja4_header`); with none configured they never match. |
+| LR38c-12 | `/healthz` and `/readyz` are never evaluated. |
+| LR38c-13 | `authentication` covers every tenant endpoint but `/api/v2/`, `/oidc/register` and SCIM (SCIM is covered by `tenant` only); `user_agents` match exactly, `hostnames` case-insensitively without the port; the two connecting-IP lists count as one signal. |
+| LR38c-14 | A create beyond the limit is `400 too_many_network_acls`; an unknown ACL is `404 inexistent_network_acl`. |
+| LR38c-15 | A replica that cannot read the store keeps its last rules (none if it never loaded them). |
+
+Observation points N1–N9 are listed in `docs/superpowers/plan-1-followups.md`.

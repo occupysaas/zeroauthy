@@ -315,6 +315,7 @@ semantics before enabling a code.
 | `ciba_exchange_failed` | A CIBA token request was refused (Plan 41c). |
 | `seta` | Token Vault exchanged a credential for a provider token (Plan 43); carries the client, connection and user, never tokens. |
 | `feta` | Token Vault refused an exchange (Plan 43). |
+| `acls_summary` | Matches of one network ACL rule in a 10-minute window on one replica: count, action, description and up to 5 client IPs (Plan 38c). |
 | `sepft` | A resource-owner password grant issued tokens. |
 | `sertft` | A refresh credential issued tokens. |
 | `si` | An organization invitation was accepted. |
@@ -406,7 +407,6 @@ remain deferred within Plan 31 because safe source classifications are absent.
 
 | Code | Meaning | Review owner |
 | --- | --- | --- |
-| `acls_summary` | A reporting window summarized network access policy matches. | Plan 45 |
 | `acul_sdk_notice` | The advanced login SDK produced a diagnostic notice. | Plan 44 |
 | `admin_update_launch` | A platform update was announced. | Plan 47 |
 | `api_limit_warning` | API request traffic approached its rate budget. | Plan 45 |
