@@ -24,6 +24,10 @@ func (h *Handlers) TestAction(w http.ResponseWriter, r *http.Request, id string)
 		Fail(w, badBody("payload must be an object"))
 		return
 	}
+	if caller, _ := CallerFrom(r.Context()); !h.tryAllowed(resolved(r).ID, caller) {
+		tryLimited(w, "Action test runs")
+		return
+	}
 	a, err := h.Store.Actions().GetAction(r.Context(), resolved(r).ID, id)
 	if err == nil {
 		err = h.recoverAction(r.Context(), a)

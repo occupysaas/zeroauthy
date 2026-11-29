@@ -224,7 +224,10 @@ func TestActionsManagementTriggersDryRun(t *testing.T) {
 			}
 			a := out.(map[string]any)
 			id := a["id"].(string)
-			rec, out = e.call(t, e.tn, caller, "POST", "/test", map[string]any{"payload": map[string]any{}}, func(w http.ResponseWriter, r *http.Request) { e.h.TestAction(w, r, id) })
+			// Test runs are limited per caller (Plan 45c); one caller per trigger.
+			tester := caller
+			tester.ClientID = "dry-" + tr.ID
+			rec, out = e.call(t, e.tn, tester, "POST", "/test", map[string]any{"payload": map[string]any{}}, func(w http.ResponseWriter, r *http.Request) { e.h.TestAction(w, r, id) })
 			if rec.Code != 200 {
 				t.Fatal(rec.Code, rec.Body)
 			}

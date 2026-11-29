@@ -72,9 +72,21 @@ func tryBody(r *http.Request) ([]any, error) {
 }
 
 // tryAllowed counts one call by operator against the limit.
-func (h *Handlers) tryAllowed(operator string) bool {
+// tryAllowed counts one Try or test run for the caller in the tenant
+// (Plan 45c, LR45c-1: 10 per minute per operator and tenant).
+func (h *Handlers) tryAllowed(tenantID string, c Caller) bool {
 	h.tryOnce.Do(func() { h.tryThrottle = identity.NewThrottle(tryLimit, tryWindow, tryWindow) })
-	return h.tryThrottle.Attempt(operator)
+	who := c.UserID
+	if who == "" {
+		who = "client:" + c.ClientID
+	}
+	return h.tryThrottle.Attempt(tenantID + "\x00" + who)
+}
+
+// tryLimited answers 429 for a caller over the Try limit.
+func tryLimited(w http.ResponseWriter, what string) {
+	w.Header().Set("Retry-After", strconv.Itoa(int(tryWindow.Seconds())))
+	Fail(w, &Error{Status: http.StatusTooManyRequests, Code: "too_many_requests", Message: "Too many " + what + "; wait a minute"})
 }
 
 // TryConnectionScript runs a connection's custom database script with test
@@ -122,10 +134,9 @@ func (h *Handlers) TryConnectionScript(w http.ResponseWriter, r *http.Request, t
 		return
 	}
 	caller, _ := CallerFrom(r.Context())
-	if !h.tryAllowed(caller.UserID) {
-		w.Header().Set("Retry-After", strconv.Itoa(int(tryWindow.Seconds())))
+	if !h.tryAllowed(tn.ID, caller) {
 		h.logTry(r.Context(), tn.Name, id, script, caller.UserID, 0, "rate_limited")
-		Fail(w, &Error{Status: http.StatusTooManyRequests, Code: "too_many_requests", Message: "Too many script tries; wait a minute"})
+		tryLimited(w, "script tries")
 		return
 	}
 	if h.Scripts == nil {
