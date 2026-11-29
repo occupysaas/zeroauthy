@@ -38,6 +38,7 @@ export const sections: Section[] = [
   { key: 'organizations', label: 'nav.organizations', group: 'navGroup.userManagement', path: 'organizations', status: 'live' },
   { key: 'attack-protection', label: 'nav.attackProtection', group: 'navGroup.security', path: 'attack-protection', status: 'live' },
   { key: 'mfa', label: 'nav.mfa', group: 'navGroup.security', path: 'mfa', status: 'live' },
+  { key: 'network-acls', label: 'nav.networkAcls', group: 'navGroup.security', path: 'network-acls', status: 'live' },
   { key: 'actions', label: 'nav.actions', group: 'navGroup.actions', path: 'actions', status: 'live' },
   { key: 'forms', label: 'nav.forms', group: 'navGroup.actions', path: 'forms', status: 'live' },
   { key: 'branding', label: 'nav.branding', group: 'navGroup.branding', path: 'branding', status: 'live' },

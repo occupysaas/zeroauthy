@@ -67,6 +67,8 @@ import { plannedPages } from './pages/planned'
 import RelyingPartyIds from './pages/settings/RelyingPartyIds.vue'
 import Settings from './pages/settings/TenantSettings.vue'
 import AttackProtection from './pages/attack-protection/AttackProtection.vue'
+import NetworkAcls from './pages/network-acls/NetworkAcls.vue'
+import NetworkAclEdit from './pages/network-acls/NetworkAclEdit.vue'
 import Mfa from './pages/security/Mfa.vue'
 import Branding from './pages/branding/Branding.vue'
 import EmailSettings from './pages/emails/Emails.vue'
@@ -177,6 +179,9 @@ export const routes: RouteRecordRaw[] = [
   { path: '/t/:tenant/settings', name: 'settings', component: Settings },
   { path: '/t/:tenant/mfa', name: 'mfa', component: Mfa },
   { path: '/t/:tenant/attack-protection', name: 'attack-protection', component: AttackProtection },
+  { path: '/t/:tenant/network-acls', name: 'network-acls', component: NetworkAcls },
+  { path: '/t/:tenant/network-acls/new', name: 'network-acl-new', component: NetworkAclEdit },
+  { path: '/t/:tenant/network-acls/:id', name: 'network-acl-edit', component: NetworkAclEdit },
   { path: '/t/:tenant/emails', name: 'emails', component: EmailSettings },
   { path: '/t/:tenant/branding', name: 'branding', component: Branding },
   {

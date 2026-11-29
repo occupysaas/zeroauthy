@@ -5419,6 +5419,66 @@ export interface paths {
         patch: operations["UpdateFlowsVaultConnection"];
         trace?: never;
     };
+    "/api/v2/network-acls": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List network ACLs
+         * @description The tenant's access control lists in ascending priority. Requires
+         *     `read:network_acls` (Plan 38c, D-0250).
+         */
+        get: operations["getNetworkAcls"];
+        put?: never;
+        /**
+         * Create a network ACL
+         * @description Requires `create:network_acls`. At most 10 ACLs per tenant; a priority
+         *     already in use is `409`. Rules with signals zeroauthy cannot evaluate
+         *     (geo, ASN, `auth0_managed`) are stored and never match; the response
+         *     carries a `Warning` header naming them (LR38c-1, LR38c-2).
+         */
+        post: operations["postNetworkAcls"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/network-acls/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get a network ACL
+         * @description Requires `read:network_acls`.
+         */
+        get: operations["getNetworkAcl"];
+        /**
+         * Replace a network ACL
+         * @description Requires `update:network_acls`. Replaces every field; `priority` defaults to 50.
+         */
+        put: operations["putNetworkAcl"];
+        post?: never;
+        /**
+         * Delete a network ACL
+         * @description Requires `delete:network_acls`.
+         */
+        delete: operations["deleteNetworkAcl"];
+        options?: never;
+        head?: never;
+        /**
+         * Update a network ACL
+         * @description Requires `update:network_acls`. Changes only the fields sent; `rule` is replaced as a whole.
+         */
+        patch: operations["patchNetworkAcl"];
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -12396,6 +12456,85 @@ export interface components {
             total: number;
             page: number;
             per_page: number;
+        };
+        /** @description Exactly one of `block`, `allow`, `log` or `redirect`, each `true`; `redirect` needs `redirect_uri`. */
+        NetworkAclAction: {
+            /** @enum {boolean} */
+            block?: true;
+            /** @enum {boolean} */
+            allow?: true;
+            /**
+             * @description Monitoring mode - the match is counted and evaluation continues (LR38c-8).
+             * @enum {boolean}
+             */
+            log?: true;
+            /** @enum {boolean} */
+            redirect?: true;
+            /** @description An absolute HTTPS URL. */
+            redirect_uri?: string;
+        };
+        /**
+         * @description Signals; values within one signal are alternatives, different signals
+         *     must all match, and the IPv4 and IPv6 CIDR lists together count as
+         *     one signal. At most 20 values per signal (LR38c-4).
+         */
+        NetworkAclMatch: {
+            asns?: number[];
+            auth0_managed?: string[];
+            geo_country_codes?: string[];
+            geo_subdivision_codes?: string[];
+            ipv4_cidrs?: string[];
+            ipv6_cidrs?: string[];
+            ja3_fingerprints?: string[];
+            ja4_fingerprints?: string[];
+            user_agents?: string[];
+            hostnames?: string[];
+            connecting_ipv4_cidrs?: string[];
+            connecting_ipv6_cidrs?: string[];
+            /** @description Early Access at Auth0; refused with 400 (LR38c-3). */
+            http_message_signature?: Record<string, never>;
+        };
+        NetworkAclRule: {
+            action: components["schemas"]["NetworkAclAction"];
+            match?: components["schemas"]["NetworkAclMatch"];
+            not_match?: components["schemas"]["NetworkAclMatch"];
+            /**
+             * @description Matches every request; not combined with `match` or `not_match`.
+             * @enum {boolean}
+             */
+            match_all?: true;
+            /** @enum {string} */
+            scope: "management" | "authentication" | "tenant" | "dynamic_client_registration";
+        };
+        NetworkAclCreate: {
+            description: string;
+            active: boolean;
+            /** @default 50 */
+            priority?: number;
+            rule: components["schemas"]["NetworkAclRule"];
+        };
+        NetworkAclUpdate: {
+            description?: string;
+            active?: boolean;
+            priority?: number;
+            rule?: components["schemas"]["NetworkAclRule"];
+        };
+        NetworkAcl: {
+            id?: string;
+            description?: string;
+            active?: boolean;
+            priority?: number;
+            rule?: components["schemas"]["NetworkAclRule"];
+            /** Format: date-time */
+            created_at?: string;
+            /** Format: date-time */
+            updated_at?: string;
+        };
+        NetworkAclPage: {
+            network_acls?: components["schemas"]["NetworkAcl"][];
+            start?: number;
+            limit?: number;
+            total?: number;
         };
     };
     responses: {
@@ -30644,6 +30783,192 @@ export interface operations {
                     "application/json": components["schemas"]["ManagementError"];
                 };
             };
+        };
+    };
+    getNetworkAcls: {
+        parameters: {
+            query?: {
+                /** @description Page index of the results, from 0. */
+                page?: components["parameters"]["page"];
+                /** @description Number of results per page; more than 100 is refused (`invalid_query_string`). */
+                per_page?: components["parameters"]["per_page"];
+                /** @description Return an object with the list and `start`, `limit` and `total` instead of a bare array. */
+                include_totals?: components["parameters"]["include_totals"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The page of ACLs. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NetworkAcl"][] | components["schemas"]["NetworkAclPage"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            429: components["responses"]["TooManyRequests"];
+            501: components["responses"]["NotImplemented"];
+        };
+    };
+    postNetworkAcls: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NetworkAclCreate"];
+            };
+        };
+        responses: {
+            /** @description The created ACL. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NetworkAcl"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            409: components["responses"]["Conflict"];
+            429: components["responses"]["TooManyRequests"];
+            501: components["responses"]["NotImplemented"];
+        };
+    };
+    getNetworkAcl: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The ACL ID (at most 36 characters). */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The ACL. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NetworkAcl"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            429: components["responses"]["TooManyRequests"];
+            501: components["responses"]["NotImplemented"];
+        };
+    };
+    putNetworkAcl: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The ACL ID (at most 36 characters). */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NetworkAclCreate"];
+            };
+        };
+        responses: {
+            /** @description The replaced ACL. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NetworkAcl"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            429: components["responses"]["TooManyRequests"];
+            501: components["responses"]["NotImplemented"];
+        };
+    };
+    deleteNetworkAcl: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The ACL ID (at most 36 characters). */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Deleted. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            429: components["responses"]["TooManyRequests"];
+            501: components["responses"]["NotImplemented"];
+        };
+    };
+    patchNetworkAcl: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The ACL ID (at most 36 characters). */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NetworkAclUpdate"];
+            };
+        };
+        responses: {
+            /** @description The updated ACL. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NetworkAcl"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            429: components["responses"]["TooManyRequests"];
+            501: components["responses"]["NotImplemented"];
         };
     };
 }
