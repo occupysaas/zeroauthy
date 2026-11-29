@@ -826,6 +826,19 @@ export class Api {
   listUserEffectivePermissions(t: SystemTenant, id: string, api: string, from?: string): Promise<{ permissions: EffectivePermission[]; next?: string }> {
     return this.tenantRequest(t, 'GET', '/api/v2/users/' + encodeURIComponent(id) + '/effective-permissions', { query: { take: 100, resource_server_identifier: api, ...(from ? { from } : {}) } })
   }
+  // Risk assessment settings (Plan 38d).
+  getRiskAssessmentSettings(t: SystemTenant): Promise<{ enabled: boolean }> {
+    return this.tenantRequest(t, 'GET', '/api/v2/risk-assessments/settings')
+  }
+  updateRiskAssessmentSettings(t: SystemTenant, body: { enabled: boolean }): Promise<{ enabled: boolean }> {
+    return this.tenantRequest(t, 'PATCH', '/api/v2/risk-assessments/settings', { body })
+  }
+  getRiskNewDevice(t: SystemTenant): Promise<{ remember_for: number }> {
+    return this.tenantRequest(t, 'GET', '/api/v2/risk-assessments/settings/new-device')
+  }
+  updateRiskNewDevice(t: SystemTenant, body: { remember_for: number }): Promise<{ remember_for: number }> {
+    return this.tenantRequest(t, 'PATCH', '/api/v2/risk-assessments/settings/new-device', { body })
+  }
   deleteUserSessions(t: SystemTenant, id: string): Promise<void> {
     return this.tenantRequest(t, 'DELETE', userPath(id) + '/sessions')
   }

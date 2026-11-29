@@ -1781,7 +1781,8 @@ export interface paths {
          *     by checkpoint paging only: `take` is 1 to 100 (50 by default) and
          *     `from` the opaque `next` of the previous page. `next` is present
          *     whenever the page is not empty, the last page included; an empty list
-         *     has none. `page`, `per_page` and `include_totals` are ignored. A bad
+         *     has none. `include_totals=true` adds the live result count; `page`
+         *     and `per_page` are ignored. A bad
          *     `from` is `400 invalid_query_string`; an unknown user is
          *     `404 inexistent_user`.
          */
@@ -12168,6 +12169,8 @@ export interface components {
             sessions: components["schemas"]["UserSession"][];
             /** @description Pass as `from` for the next page; absent when the page is empty. */
             next?: string;
+            /** @description Number of live results before checkpoint filtering; present only with include_totals=true. */
+            total?: number;
         };
         /** @description Device details recorded when the refresh token was issued and last exchanged. */
         RefreshTokenDevice: {
@@ -12221,6 +12224,8 @@ export interface components {
             tokens: components["schemas"]["UserRefreshToken"][];
             /** @description Pass as `from` for the next page; absent when the page is empty. */
             next?: string;
+            /** @description Number of live results before checkpoint filtering; present only with include_totals=true. */
+            total?: number;
         };
         RefreshTokenRevocation: {
             ids?: string[];
@@ -12944,6 +12949,21 @@ export interface components {
         };
         RiskAssessmentsNewDevice: {
             remember_for: number;
+        };
+        ClientCheckpointPage: {
+            clients: components["schemas"]["Client"][];
+            /** @description Exclusive cursor for the next page; omitted when there are no more results. */
+            next?: string;
+        };
+        RoleCheckpointPage: {
+            roles: components["schemas"]["Role"][];
+            /** @description Exclusive cursor for the next page; omitted when there are no more results. */
+            next?: string;
+        };
+        CustomDomainCheckpointPage: {
+            custom_domains: components["schemas"]["CustomDomain"][];
+            /** @description Exclusive cursor for the next page; omitted when there are no more results. */
+            next?: string;
         };
     };
     responses: {
@@ -17149,6 +17169,12 @@ export interface operations {
     getClients: {
         parameters: {
             query?: {
+                /** @description Bounded Lucene subset over name, client_id, app_type and is_first_party; exact or suffix-wildcard terms joined with AND/OR. Requires checkpoint paging and cannot be combined with other filters. */
+                q?: string;
+                is_global?: boolean;
+                external_client_id?: string;
+                from?: string;
+                take?: number;
                 /** @description Page index of the results, from 0. */
                 page?: components["parameters"]["page"];
                 /** @description Number of results per page; more than 100 is refused (`invalid_query_string`). */
@@ -17176,7 +17202,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Client"][] | components["schemas"]["ClientPage"];
+                    "application/json": components["schemas"]["Client"][] | components["schemas"]["ClientPage"] | components["schemas"]["ClientCheckpointPage"];
                 };
             };
             400: components["responses"]["BadRequest"];
@@ -18367,6 +18393,7 @@ export interface operations {
     getUsers: {
         parameters: {
             query?: {
+                primary_order?: boolean;
                 /** @description Page index of the results, from 0. */
                 page?: components["parameters"]["page"];
                 /** @description Number of results per page; more than 100 is refused (`invalid_query_string`). */
@@ -18621,6 +18648,7 @@ export interface operations {
     getUserSessions: {
         parameters: {
             query?: {
+                include_totals?: boolean;
                 /** @description Page size, 1 to 100 (50 by default). */
                 take?: number;
                 /** @description The `next` of the previous page. */
@@ -18704,6 +18732,7 @@ export interface operations {
     getUserRefreshTokens: {
         parameters: {
             query?: {
+                include_totals?: boolean;
                 /** @description Page size, 1 to 100 (50 by default). */
                 take?: number;
                 /** @description The `next` of the previous page. */
@@ -19192,6 +19221,8 @@ export interface operations {
     getCustomDomains: {
         parameters: {
             query?: {
+                from?: string;
+                take?: number;
                 q?: string;
                 /** @description Comma-separated fields to include or, with `include_fields=false`, to leave out. `tenant` is always returned. */
                 fields?: components["parameters"]["fields"];
@@ -19211,7 +19242,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["CustomDomain"][];
+                    "application/json": components["schemas"]["CustomDomain"][] | components["schemas"]["CustomDomainCheckpointPage"];
                 };
             };
             400: components["responses"]["BadRequest"];
@@ -21043,6 +21074,8 @@ export interface operations {
     GetRoles: {
         parameters: {
             query?: {
+                from?: string;
+                take?: number;
                 page?: number;
                 per_page?: number;
                 include_totals?: boolean;
@@ -21061,7 +21094,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Role"][] | components["schemas"]["RolePage"];
+                    "application/json": components["schemas"]["Role"][] | components["schemas"]["RolePage"] | components["schemas"]["RoleCheckpointPage"];
                 };
             };
             400: components["responses"]["BadRequest"];
@@ -24388,12 +24421,13 @@ export interface operations {
     GetLogs: {
         parameters: {
             query?: {
+                search?: string;
                 /** @description 0-based; default 0; nonnegative; (page+1)*per_page <= 1000 */
                 page?: number;
                 /** @description 1..100; default 50 (local consistent lower bound) */
                 per_page?: number;
-                /** @description date:1 or date:-1; default date:-1 */
-                sort?: "date:1" | "date:-1";
+                /** @description Public scalar log field followed by :1 (ascending) or :-1 (descending); default date:-1. */
+                sort?: string;
                 /** @description Comma-separated log object fields; empty means all; unknown fields rejected locally */
                 fields?: string;
                 /** @description default true; fields projection applies in page mode */
@@ -24555,8 +24589,8 @@ export interface operations {
                 page?: number;
                 /** @description 1..100; default 50 (local consistent lower bound) */
                 per_page?: number;
-                /** @description date:1 or date:-1; default date:-1 */
-                sort?: "date:1" | "date:-1";
+                /** @description Public scalar log field followed by :1 (ascending) or :-1 (descending); default date:-1. */
+                sort?: string;
                 /** @description default false; true returns {logs,start,limit,length,total}; total is matching count capped at 1000 locally */
                 include_totals?: boolean;
             };
