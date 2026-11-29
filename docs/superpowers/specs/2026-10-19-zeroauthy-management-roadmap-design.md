@@ -19,7 +19,6 @@ rulings are in the table below):
 |---|---|---|
 | H1 | 44 ACUL and the remaining Universal Login modes | rulings: Classic Login, security boundary, canonical host, ACUL SDK pin |
 | O2 | 45a security hardening | rulings: key hierarchy, sandbox failure policy, DB TLS default, external KMS |
-| O4 | 45c infrastructure hardening | rulings: DNS providers, backoff values, axe-core pin |
 | O5 | 46 release leftovers | rulings: next languages, French reviewer, TV sample CI |
 | X1 | maintainer-only item | maintainer |
 | — | 47 hosted zeroauthy | not designed yet |
@@ -57,7 +56,7 @@ per item; items without rulings can start as soon as their track allows.
 | O1 | 38c network ACLs (implemented on `plan-38c-network-acls`, PR pending) | [spec](2026-11-16-zeroauthy-network-acls-design.md) | none (ruled by delegation 2026-11-29: geo/ASN stored, never match; system tenant exempt) |
 | O2 | 45a security hardening | [spec](2026-11-16-zeroauthy-security-hardening-design.md) | key hierarchy; sandbox failure policy; DB TLS default; external KMS |
 | O3 | 45b flow and API fixes (**merged** 2026-11-18, PR #64) | [spec](2026-11-16-zeroauthy-flow-api-fixes-design.md) | none |
-| O4 | 45c infrastructure | [spec](2026-11-16-zeroauthy-infrastructure-hardening-design.md) | DNS providers; backoff values; axe-core pin |
+| O4 | 45c infrastructure (implemented on `plan-45c-infrastructure`, PR pending) | [spec](2026-11-16-zeroauthy-infrastructure-hardening-design.md) | none (ruled by delegation 2026-11-29: Cloudflare, Route 53, RFC 2136 with CNAME delegation; design §3 backoff; `@axe-core/playwright` 4.14.0) |
 | O5 | 46 leftovers | [spec](2026-11-16-zeroauthy-release-leftovers-design.md) | next languages; French reviewer; TV sample CI |
 
 Decision-ID blocks follow the parallel-paths design; migrations in the plans

@@ -8,6 +8,19 @@ All notable changes to zeroauthy are recorded here. The format follows
 
 ### Added
 
+- Infrastructure hardening (Plan 45c): durable, replica-shared certificate
+  retry schedules (1 minute to 6 hours, ACME `Retry-After` honoured);
+  DNS-01 through Cloudflare, Route 53 and RFC 2136 (TSIG) besides
+  DigitalOcean, with CNAME delegation of `_acme-challenge`; custom public
+  signing keys published on marked custom domains; a per-tenant CORS
+  origin cache (exact, about 2000× faster with many clients); a sweep of
+  orphaned upstream token records; Try and Action test runs limited to 10
+  per minute per caller and tenant; enforced exponential backoff for MFA
+  SMS and voice sends; serialized Actions deploy, bind and delete on
+  MySQL; and an axe accessibility audit of every console route.
+  Migrations 0059–0061. See [custom domains](docs/custom-domains.md),
+  [signing keys](docs/signing-keys.md) and
+  [attack protection](docs/attack-protection.md).
 - Management API gaps (Plan 38d): users' effective roles and permissions
   (direct and through groups, always equal to what a token carries),
   `revoke-access`, device credentials (public keys and refresh-token
