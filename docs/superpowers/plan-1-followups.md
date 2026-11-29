@@ -1076,3 +1076,5 @@ Tenant network ACLs (D-0250). Check each against Auth0.
 - **N5** The default when nothing matches (zeroauthy: allow).
 - **N6** The routes the `authentication` scope covers.
 - **N7** The `acls_summary` fields (zeroauthy: one log per rule per replica per 10-minute window).
+- **N8** How `user_agents` and `hostnames` compare (zeroauthy: LR38c-13).
+- **N9** The status for creating an 11th ACL (zeroauthy: `400 too_many_network_acls`).

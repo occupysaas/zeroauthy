@@ -8,6 +8,15 @@ All notable changes to zeroauthy are recorded here. The format follows
 
 ### Added
 
+- Network ACLs (Plan 38c): `/api/v2/network-acls` with first-match
+  enforcement on every tenant request (block, allow, redirect and
+  monitoring rules on client and connecting IPs, hostnames, user agents
+  and trusted JA3/JA4 headers), unique priorities, at most 10 per tenant,
+  changes on every replica within 10 s, `acls_summary` logs, the console
+  page with a local test panel, seed `network_acls` and the Deploy CLI
+  `networkACLs` round trip. Geo, ASN and Auth0-managed lists are stored and
+  never match. Storage plugins need `network_acls.v1`; migration 0057. See
+  [Network ACLs](docs/network-acls.md).
 - Forms and Flows, Phase 1 (Plan 38b): the forms, flows, executions and
   Flows Vault connection Management APIs in Auth0's JSON (validated against
   the frozen OpenAPI schemas; vault setups sealed and write-only), hosted

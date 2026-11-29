@@ -19,7 +19,7 @@ profiles (commit `38b4229`, October 2026). See [docs/conformance.md](docs/confor
 > **Status: 1.0 early preview.** zeroauthy covers what most Auth0 tenants
 > use, but not everything yet. Try it, and check the
 > [compatibility page](docs/compatibility.md) for the gaps (Advanced
-> Customizations for Universal Login, network ACLs, Forms and Flows vendor
+> Customizations for Universal Login, Forms and Flows vendor
 > integrations and more) before relying on it.
 
 **Use it for testing.** zeroauthy also makes a disposable, Auth0-compatible
@@ -177,7 +177,8 @@ each with its console screens; the full breakdown is in the
   and [CIBA](docs/ciba.md) (41a–c)
 - [My Account API](docs/my-account-api.md) and
   [My Organization API](docs/my-organization-api.md) (42a–b)
-- [Token Vault](docs/token-vault.md) and connected accounts (43)
+- [Token Vault](docs/token-vault.md) and connected accounts (43);
+  [network ACLs](docs/network-acls.md) (38c)
 - Flow and API fixes (45b); [refresh tokens II](docs/refresh-tokens.md) (48)
 
 **What is left**
@@ -185,7 +186,6 @@ each with its console screens; the full breakdown is in the
 | Plan | Area | Waiting for |
 |---|---|---|
 | 44 | ACUL and the remaining Universal Login modes | maintainer rulings |
-| 38c | Network ACLs | maintainer rulings |
 | 38d | Remaining Management API gaps | maintainer rulings |
 | 45a | Security hardening (key hierarchy, sandbox policy, DB TLS, KMS) | maintainer rulings |
 | 45c | Infrastructure hardening | maintainer rulings |

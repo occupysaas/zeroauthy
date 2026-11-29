@@ -4456,7 +4456,7 @@ status.
 
 ## D-0250 — Plan 38c tenant network ACLs (2026-11-29)
 
-**Status:** contracts frozen on `plan-38c-network-acls`; implementation in progress.
+**Status:** implemented on `plan-38c-network-acls` (2026-11-29); [record](../superpowers/2026-11-16-plan-38c-implementation-record.md), [guide](../network-acls.md).
 
 **Authority:** [Plan 38c design](../superpowers/specs/2026-11-16-zeroauthy-network-acls-design.md),
 Auth0's [Management OpenAPI](https://auth0.com/docs/oas/management/v2/management-api-oas.json)
@@ -4481,5 +4481,9 @@ the system tenant is exempt (§8.2).
 | LR38c-9 | Changes reach every replica within 10 s and the writing replica at once. |
 | LR38c-10 | IDs are UUIDs (the OpenAPI caps them at 36 characters). |
 | LR38c-11 | JA3 and JA4 signals read only the operator-trusted headers (`trusted_ja3_header`, `trusted_ja4_header`); with none configured they never match. |
+| LR38c-12 | `/healthz` and `/readyz` are never evaluated. |
+| LR38c-13 | `authentication` covers every tenant endpoint but `/api/v2/`, `/oidc/register` and SCIM (SCIM is covered by `tenant` only); `user_agents` match exactly, `hostnames` case-insensitively without the port; the two connecting-IP lists count as one signal. |
+| LR38c-14 | A create beyond the limit is `400 too_many_network_acls`; an unknown ACL is `404 inexistent_network_acl`. |
+| LR38c-15 | A replica that cannot read the store keeps its last rules (none if it never loaded them). |
 
-Observation points N1–N7 are listed in `docs/superpowers/plan-1-followups.md`.
+Observation points N1–N9 are listed in `docs/superpowers/plan-1-followups.md`.
