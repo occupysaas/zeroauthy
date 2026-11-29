@@ -522,6 +522,15 @@ type federation struct {
 	s *capture
 }
 
+// DeleteOrphanTokens passes the Plan 45c sweep through when the backing
+// repository has it.
+func (f federation) DeleteOrphanTokens(ctx context.Context, limit int) (int, error) {
+	if sw, ok := f.Federation.(store.FederationTokenSweeper); ok {
+		return sw.DeleteOrphanTokens(ctx, limit)
+	}
+	return 0, nil
+}
+
 func (r federation) PutIdentity(ctx context.Context, k store.FederatedIdentityKey, id string) error {
 	return r.s.mutate(ctx, func(s *capture) error {
 		return users{s: s}.update(ctx, k.TenantID, id, func(_ store.Users) error { return s.Store.Federation().PutIdentity(ctx, k, id) })

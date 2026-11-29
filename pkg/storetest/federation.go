@@ -445,6 +445,46 @@ func testFederation(t *testing.T, newStore Factory) {
 		}
 	})
 
+	// Plan 45c: token records whose identity no longer exists are swept in
+	// batches; owned records stay.
+	t.Run("OrphanTokenSweep", func(t *testing.T) {
+		s := open(t, newStore)
+		fedFixture(t, s)
+		sweeper, ok := s.Federation().(store.FederationTokenSweeper)
+		if !ok {
+			t.Skip("store does not sweep orphaned tokens")
+		}
+		f := s.Federation()
+		mustNoErr(t, s.Users().Create(ctx, fedUser("auth0|a", "a@example.test", store.Identity{Connection: "Database", Provider: "auth0", UserID: "a"})))
+		owned, unlinked, never := fedKey("con_o", "owned"), fedKey("con_o", "unlinked"), fedKey("con_o", "never")
+		mustNoErr(t, f.PutIdentity(ctx, owned, "auth0|a"))
+		mustNoErr(t, f.PutIdentity(ctx, unlinked, "auth0|a"))
+		for _, k := range []store.FederatedIdentityKey{owned, unlinked, never} {
+			mustNoErr(t, f.PutTokens(ctx, k, []byte("sealed-"+k.Subject)))
+		}
+		mustNoErr(t, f.DeleteIdentity(ctx, unlinked, "auth0|a"))
+		n, err := sweeper.DeleteOrphanTokens(ctx, 1)
+		mustNoErr(t, err)
+		if n != 1 {
+			t.Fatalf("first batch swept %d, want 1 (the limit)", n)
+		}
+		n, err = sweeper.DeleteOrphanTokens(ctx, 10)
+		mustNoErr(t, err)
+		if n != 1 {
+			t.Fatalf("second batch swept %d, want the remaining 1", n)
+		}
+		if n, _ := sweeper.DeleteOrphanTokens(ctx, 10); n != 0 {
+			t.Fatalf("third batch swept %d", n)
+		}
+		if _, err := f.GetTokens(ctx, owned); err != nil {
+			t.Fatalf("owned token removed: %v", err)
+		}
+		for _, k := range []store.FederatedIdentityKey{unlinked, never} {
+			_, err := f.GetTokens(ctx, k)
+			mustErrIs(t, err, store.ErrNotFound)
+		}
+	})
+
 	t.Run("Tokens", func(t *testing.T) {
 		s := open(t, newStore)
 		fedFixture(t, s)

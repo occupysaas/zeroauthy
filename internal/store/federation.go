@@ -292,3 +292,11 @@ func CompareIdentityKeys(a, b FederatedIdentityKey) int {
 	}
 	return strings.Compare(a.Subject, b.Subject)
 }
+
+// FederationTokenSweeper is implemented by Federation repositories that can
+// remove sealed token records whose federated identity no longer exists
+// (Plan 45c item 5). DeleteOrphanTokens removes at most limit of them, in
+// every tenant, and returns how many.
+type FederationTokenSweeper interface {
+	DeleteOrphanTokens(ctx context.Context, limit int) (int, error)
+}

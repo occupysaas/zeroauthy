@@ -201,6 +201,7 @@ func sweep(ctx context.Context, st store.Store, now time.Time, notifications ...
 		{func(ctx context.Context, before time.Time) (int, error) { return purgePhone(ctx, st, before) }, now},
 		{func(ctx context.Context, before time.Time) (int, error) { return purgeWebAuthn(ctx, st, before) }, now},
 		{func(ctx context.Context, before time.Time) (int, error) { return purgeJTIs(ctx, st, before) }, now},
+		{func(ctx context.Context, before time.Time) (int, error) { return purgeOrphanTokens(ctx, st, before) }, now},
 		{func(ctx context.Context, before time.Time) (int, error) {
 			return purgeGlobalRevocationJTIs(ctx, st, before)
 		}, now},
@@ -301,6 +302,29 @@ func purgeADHubSessions(ctx context.Context, st store.Store, before time.Time) (
 		n, err := repo.PurgeADHubSessions(ctx, before, mfaPurgeBatch)
 		total += n
 		if err != nil || n < mfaPurgeBatch {
+			return total, err
+		}
+	}
+	return total, nil
+}
+
+// orphanBatch is how many orphaned upstream token records one sweeper
+// batch deletes; a sweep runs batches until one comes back short.
+const orphanBatch = 500
+
+// purgeOrphanTokens removes sealed upstream token records whose federated
+// identity no longer exists (Plan 45c item 5). Stores without the sweeper
+// (older plugins) are skipped.
+func purgeOrphanTokens(ctx context.Context, st store.Store, _ time.Time) (int, error) {
+	sweeper, ok := st.Federation().(store.FederationTokenSweeper)
+	if !ok {
+		return 0, nil
+	}
+	total := 0
+	for range 100 {
+		n, err := sweeper.DeleteOrphanTokens(ctx, orphanBatch)
+		total += n
+		if err != nil || n < orphanBatch {
 			return total, err
 		}
 	}
