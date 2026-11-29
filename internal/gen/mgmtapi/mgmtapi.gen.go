@@ -956,13 +956,13 @@ func (e ClientGlobal) Valid() bool {
 
 // Defines values for ClientOidcConformant.
 const (
-	True ClientOidcConformant = true
+	ClientOidcConformantTrue ClientOidcConformant = true
 )
 
 // Valid indicates whether the value is a known member of the ClientOidcConformant enum.
 func (e ClientOidcConformant) Valid() bool {
 	switch e {
-	case True:
+	case ClientOidcConformantTrue:
 		return true
 	default:
 		return false
@@ -7128,6 +7128,105 @@ func (e MFAUpdateAuthenticationMethodRequestPreferredAuthenticationMethod) Valid
 	case MFAUpdateAuthenticationMethodRequestPreferredAuthenticationMethodSms:
 		return true
 	case MFAUpdateAuthenticationMethodRequestPreferredAuthenticationMethodVoice:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for NetworkAclActionAllow.
+const (
+	NetworkAclActionAllowTrue NetworkAclActionAllow = true
+)
+
+// Valid indicates whether the value is a known member of the NetworkAclActionAllow enum.
+func (e NetworkAclActionAllow) Valid() bool {
+	switch e {
+	case NetworkAclActionAllowTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for NetworkAclActionBlock.
+const (
+	NetworkAclActionBlockTrue NetworkAclActionBlock = true
+)
+
+// Valid indicates whether the value is a known member of the NetworkAclActionBlock enum.
+func (e NetworkAclActionBlock) Valid() bool {
+	switch e {
+	case NetworkAclActionBlockTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for NetworkAclActionLog.
+const (
+	NetworkAclActionLogTrue NetworkAclActionLog = true
+)
+
+// Valid indicates whether the value is a known member of the NetworkAclActionLog enum.
+func (e NetworkAclActionLog) Valid() bool {
+	switch e {
+	case NetworkAclActionLogTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for NetworkAclActionRedirect.
+const (
+	NetworkAclActionRedirectTrue NetworkAclActionRedirect = true
+)
+
+// Valid indicates whether the value is a known member of the NetworkAclActionRedirect enum.
+func (e NetworkAclActionRedirect) Valid() bool {
+	switch e {
+	case NetworkAclActionRedirectTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for NetworkAclRuleMatchAll.
+const (
+	NetworkAclRuleMatchAllTrue NetworkAclRuleMatchAll = true
+)
+
+// Valid indicates whether the value is a known member of the NetworkAclRuleMatchAll enum.
+func (e NetworkAclRuleMatchAll) Valid() bool {
+	switch e {
+	case NetworkAclRuleMatchAllTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for NetworkAclRuleScope.
+const (
+	NetworkAclRuleScopeAuthentication            NetworkAclRuleScope = "authentication"
+	NetworkAclRuleScopeDynamicClientRegistration NetworkAclRuleScope = "dynamic_client_registration"
+	NetworkAclRuleScopeManagement                NetworkAclRuleScope = "management"
+	NetworkAclRuleScopeTenant                    NetworkAclRuleScope = "tenant"
+)
+
+// Valid indicates whether the value is a known member of the NetworkAclRuleScope enum.
+func (e NetworkAclRuleScope) Valid() bool {
+	switch e {
+	case NetworkAclRuleScopeAuthentication:
+		return true
+	case NetworkAclRuleScopeDynamicClientRegistration:
+		return true
+	case NetworkAclRuleScopeManagement:
+		return true
+	case NetworkAclRuleScopeTenant:
 		return true
 	default:
 		return false
@@ -15750,6 +15849,113 @@ type NativeSocialLoginGoogle struct {
 	Enabled *bool `json:"enabled,omitempty"`
 }
 
+// NetworkAcl defines model for NetworkAcl.
+type NetworkAcl struct {
+	Active      *bool           `json:"active,omitempty"`
+	CreatedAt   *time.Time      `json:"created_at,omitempty"`
+	Description *string         `json:"description,omitempty"`
+	Id          *string         `json:"id,omitempty"`
+	Priority    *float32        `json:"priority,omitempty"`
+	Rule        *NetworkAclRule `json:"rule,omitempty"`
+	UpdatedAt   *time.Time      `json:"updated_at,omitempty"`
+}
+
+// NetworkAclAction Exactly one of `block`, `allow`, `log` or `redirect`, each `true`; `redirect` needs `redirect_uri`.
+type NetworkAclAction struct {
+	Allow *NetworkAclActionAllow `json:"allow,omitempty"`
+	Block *NetworkAclActionBlock `json:"block,omitempty"`
+
+	// Log Monitoring mode - the match is counted and evaluation continues (LR38c-8).
+	Log      *NetworkAclActionLog      `json:"log,omitempty"`
+	Redirect *NetworkAclActionRedirect `json:"redirect,omitempty"`
+
+	// RedirectUri An absolute HTTPS URL.
+	RedirectUri *string `json:"redirect_uri,omitempty"`
+}
+
+// NetworkAclActionAllow defines model for NetworkAclAction.Allow.
+type NetworkAclActionAllow bool
+
+// NetworkAclActionBlock defines model for NetworkAclAction.Block.
+type NetworkAclActionBlock bool
+
+// NetworkAclActionLog Monitoring mode - the match is counted and evaluation continues (LR38c-8).
+type NetworkAclActionLog bool
+
+// NetworkAclActionRedirect defines model for NetworkAclAction.Redirect.
+type NetworkAclActionRedirect bool
+
+// NetworkAclCreate defines model for NetworkAclCreate.
+type NetworkAclCreate struct {
+	Active      bool           `json:"active"`
+	Description string         `json:"description"`
+	Priority    *float32       `json:"priority,omitempty"`
+	Rule        NetworkAclRule `json:"rule"`
+}
+
+// NetworkAclMatch Signals; values within one signal are alternatives, different signals
+// must all match, and the IPv4 and IPv6 CIDR lists together count as
+// one signal. At most 20 values per signal (LR38c-4).
+type NetworkAclMatch struct {
+	Asns                *[]int    `json:"asns,omitempty"`
+	Auth0Managed        *[]string `json:"auth0_managed,omitempty"`
+	ConnectingIpv4Cidrs *[]string `json:"connecting_ipv4_cidrs,omitempty"`
+	ConnectingIpv6Cidrs *[]string `json:"connecting_ipv6_cidrs,omitempty"`
+	GeoCountryCodes     *[]string `json:"geo_country_codes,omitempty"`
+	GeoSubdivisionCodes *[]string `json:"geo_subdivision_codes,omitempty"`
+	Hostnames           *[]string `json:"hostnames,omitempty"`
+
+	// HttpMessageSignature Early Access at Auth0; refused with 400 (LR38c-3).
+	HttpMessageSignature *map[string]interface{} `json:"http_message_signature,omitempty"`
+	Ipv4Cidrs            *[]string               `json:"ipv4_cidrs,omitempty"`
+	Ipv6Cidrs            *[]string               `json:"ipv6_cidrs,omitempty"`
+	Ja3Fingerprints      *[]string               `json:"ja3_fingerprints,omitempty"`
+	Ja4Fingerprints      *[]string               `json:"ja4_fingerprints,omitempty"`
+	UserAgents           *[]string               `json:"user_agents,omitempty"`
+}
+
+// NetworkAclPage defines model for NetworkAclPage.
+type NetworkAclPage struct {
+	Limit       *float32      `json:"limit,omitempty"`
+	NetworkAcls *[]NetworkAcl `json:"network_acls,omitempty"`
+	Start       *float32      `json:"start,omitempty"`
+	Total       *float32      `json:"total,omitempty"`
+}
+
+// NetworkAclRule defines model for NetworkAclRule.
+type NetworkAclRule struct {
+	// Action Exactly one of `block`, `allow`, `log` or `redirect`, each `true`; `redirect` needs `redirect_uri`.
+	Action NetworkAclAction `json:"action"`
+
+	// Match Signals; values within one signal are alternatives, different signals
+	// must all match, and the IPv4 and IPv6 CIDR lists together count as
+	// one signal. At most 20 values per signal (LR38c-4).
+	Match *NetworkAclMatch `json:"match,omitempty"`
+
+	// MatchAll Matches every request; not combined with `match` or `not_match`.
+	MatchAll *NetworkAclRuleMatchAll `json:"match_all,omitempty"`
+
+	// NotMatch Signals; values within one signal are alternatives, different signals
+	// must all match, and the IPv4 and IPv6 CIDR lists together count as
+	// one signal. At most 20 values per signal (LR38c-4).
+	NotMatch *NetworkAclMatch    `json:"not_match,omitempty"`
+	Scope    NetworkAclRuleScope `json:"scope"`
+}
+
+// NetworkAclRuleMatchAll Matches every request; not combined with `match` or `not_match`.
+type NetworkAclRuleMatchAll bool
+
+// NetworkAclRuleScope defines model for NetworkAclRule.Scope.
+type NetworkAclRuleScope string
+
+// NetworkAclUpdate defines model for NetworkAclUpdate.
+type NetworkAclUpdate struct {
+	Active      *bool           `json:"active,omitempty"`
+	Description *string         `json:"description,omitempty"`
+	Priority    *float32        `json:"priority,omitempty"`
+	Rule        *NetworkAclRule `json:"rule,omitempty"`
+}
+
 // Operator defines model for Operator.
 type Operator struct {
 	CreatedAt time.Time `json:"created_at"`
@@ -19026,6 +19232,26 @@ type GetLogsParamsSort string
 // GetLogsParamsSearchEngine defines parameters for GetLogs.
 type GetLogsParamsSearchEngine string
 
+// GetNetworkAclsParams defines parameters for GetNetworkAcls.
+type GetNetworkAclsParams struct {
+	// Page Page index of the results, from 0.
+	Page *Page `form:"page,omitempty" json:"page,omitempty"`
+
+	// PerPage Number of results per page; more than 100 is refused (`invalid_query_string`).
+	PerPage *PerPage `form:"per_page,omitempty" json:"per_page,omitempty"`
+
+	// IncludeTotals Return an object with the list and `start`, `limit` and `total` instead of a bare array.
+	IncludeTotals *IncludeTotals `form:"include_totals,omitempty" json:"include_totals,omitempty"`
+}
+
+// GetNetworkAcls200JSONResponseBody0 defines parameters for GetNetworkAcls.
+type GetNetworkAcls200JSONResponseBody0 = []NetworkAcl
+
+// GetNetworkAcls200JSONResponseBody defines parameters for GetNetworkAcls.
+type GetNetworkAcls200JSONResponseBody struct {
+	union json.RawMessage
+}
+
 // ListOrganizationsParams defines parameters for ListOrganizations.
 type ListOrganizationsParams struct {
 	// IncludeClientAssociationFor Annotate matching association without filtering; no secrets; missing association omitted (D-0056).
@@ -20017,6 +20243,15 @@ type CreateLogStreamJSONRequestBody = LogStreamCreate
 
 // UpdateLogStreamJSONRequestBody defines body for UpdateLogStream for application/json ContentType.
 type UpdateLogStreamJSONRequestBody = LogStreamPatch
+
+// PostNetworkAclsJSONRequestBody defines body for PostNetworkAcls for application/json ContentType.
+type PostNetworkAclsJSONRequestBody = NetworkAclCreate
+
+// PatchNetworkAclJSONRequestBody defines body for PatchNetworkAcl for application/json ContentType.
+type PatchNetworkAclJSONRequestBody = NetworkAclUpdate
+
+// PutNetworkAclJSONRequestBody defines body for PutNetworkAcl for application/json ContentType.
+type PutNetworkAclJSONRequestBody = NetworkAclCreate
 
 // CreateOrganizationJSONRequestBody defines body for CreateOrganization for application/json ContentType.
 type CreateOrganizationJSONRequestBody = OrganizationCreate
@@ -31012,6 +31247,68 @@ func (t *GetJobErrors200JSONResponseBody) UnmarshalJSON(b []byte) error {
 	return err
 }
 
+// AsGetNetworkAcls200JSONResponseBody0 returns the union data inside the GetNetworkAcls200JSONResponseBody as a GetNetworkAcls200JSONResponseBody0
+func (t GetNetworkAcls200JSONResponseBody) AsGetNetworkAcls200JSONResponseBody0() (GetNetworkAcls200JSONResponseBody0, error) {
+	var body GetNetworkAcls200JSONResponseBody0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromGetNetworkAcls200JSONResponseBody0 overwrites any union data inside the GetNetworkAcls200JSONResponseBody as the provided GetNetworkAcls200JSONResponseBody0
+func (t *GetNetworkAcls200JSONResponseBody) FromGetNetworkAcls200JSONResponseBody0(v GetNetworkAcls200JSONResponseBody0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeGetNetworkAcls200JSONResponseBody0 performs a merge with any union data inside the GetNetworkAcls200JSONResponseBody, using the provided GetNetworkAcls200JSONResponseBody0
+func (t *GetNetworkAcls200JSONResponseBody) MergeGetNetworkAcls200JSONResponseBody0(v GetNetworkAcls200JSONResponseBody0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNetworkAclPage returns the union data inside the GetNetworkAcls200JSONResponseBody as a NetworkAclPage
+func (t GetNetworkAcls200JSONResponseBody) AsNetworkAclPage() (NetworkAclPage, error) {
+	var body NetworkAclPage
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNetworkAclPage overwrites any union data inside the GetNetworkAcls200JSONResponseBody as the provided NetworkAclPage
+func (t *GetNetworkAcls200JSONResponseBody) FromNetworkAclPage(v NetworkAclPage) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNetworkAclPage performs a merge with any union data inside the GetNetworkAcls200JSONResponseBody, using the provided NetworkAclPage
+func (t *GetNetworkAcls200JSONResponseBody) MergeNetworkAclPage(v NetworkAclPage) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t GetNetworkAcls200JSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *GetNetworkAcls200JSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsListOrganizations200JSONResponseBody0 returns the union data inside the ListOrganizations200JSONResponseBody as a ListOrganizations200JSONResponseBody0
 func (t ListOrganizations200JSONResponseBody) AsListOrganizations200JSONResponseBody0() (ListOrganizations200JSONResponseBody0, error) {
 	var body ListOrganizations200JSONResponseBody0
@@ -32713,6 +33010,24 @@ type ServerInterface interface {
 	// GetLog Read one tenant log event
 	// (GET /api/v2/logs/{id})
 	GetLog(w http.ResponseWriter, r *http.Request, id string)
+	// GetNetworkAcls List network ACLs
+	// (GET /api/v2/network-acls)
+	GetNetworkAcls(w http.ResponseWriter, r *http.Request, params GetNetworkAclsParams)
+	// PostNetworkAcls Create a network ACL
+	// (POST /api/v2/network-acls)
+	PostNetworkAcls(w http.ResponseWriter, r *http.Request)
+	// DeleteNetworkAcl Delete a network ACL
+	// (DELETE /api/v2/network-acls/{id})
+	DeleteNetworkAcl(w http.ResponseWriter, r *http.Request, id string)
+	// GetNetworkAcl Get a network ACL
+	// (GET /api/v2/network-acls/{id})
+	GetNetworkAcl(w http.ResponseWriter, r *http.Request, id string)
+	// PatchNetworkAcl Update a network ACL
+	// (PATCH /api/v2/network-acls/{id})
+	PatchNetworkAcl(w http.ResponseWriter, r *http.Request, id string)
+	// PutNetworkAcl Replace a network ACL
+	// (PUT /api/v2/network-acls/{id})
+	PutNetworkAcl(w http.ResponseWriter, r *http.Request, id string)
 	// ListOrganizations List the tenant's organizations
 	// (GET /api/v2/organizations)
 	ListOrganizations(w http.ResponseWriter, r *http.Request, params ListOrganizationsParams)
@@ -34720,6 +35035,42 @@ func (_ Unimplemented) GetLogs(w http.ResponseWriter, r *http.Request, params Ge
 // GetLog Read one tenant log event
 // (GET /api/v2/logs/{id})
 func (_ Unimplemented) GetLog(w http.ResponseWriter, r *http.Request, id string) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetNetworkAcls List network ACLs
+// (GET /api/v2/network-acls)
+func (_ Unimplemented) GetNetworkAcls(w http.ResponseWriter, r *http.Request, params GetNetworkAclsParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// PostNetworkAcls Create a network ACL
+// (POST /api/v2/network-acls)
+func (_ Unimplemented) PostNetworkAcls(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// DeleteNetworkAcl Delete a network ACL
+// (DELETE /api/v2/network-acls/{id})
+func (_ Unimplemented) DeleteNetworkAcl(w http.ResponseWriter, r *http.Request, id string) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetNetworkAcl Get a network ACL
+// (GET /api/v2/network-acls/{id})
+func (_ Unimplemented) GetNetworkAcl(w http.ResponseWriter, r *http.Request, id string) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// PatchNetworkAcl Update a network ACL
+// (PATCH /api/v2/network-acls/{id})
+func (_ Unimplemented) PatchNetworkAcl(w http.ResponseWriter, r *http.Request, id string) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// PutNetworkAcl Replace a network ACL
+// (PUT /api/v2/network-acls/{id})
+func (_ Unimplemented) PutNetworkAcl(w http.ResponseWriter, r *http.Request, id string) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
@@ -43414,6 +43765,183 @@ func (siw *ServerInterfaceWrapper) GetLog(w http.ResponseWriter, r *http.Request
 	handler.ServeHTTP(w, r)
 }
 
+// GetNetworkAcls operation middleware
+func (siw *ServerInterfaceWrapper) GetNetworkAcls(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetNetworkAclsParams
+
+	// ------------- Optional query parameter "page" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "page", r.URL.Query(), &params.Page, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "page"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "page", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "per_page" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "per_page", r.URL.Query(), &params.PerPage, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "per_page"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "per_page", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "include_totals" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "include_totals", r.URL.Query(), &params.IncludeTotals, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "include_totals"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "include_totals", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetNetworkAcls(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// PostNetworkAcls operation middleware
+func (siw *ServerInterfaceWrapper) PostNetworkAcls(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.PostNetworkAcls(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DeleteNetworkAcl operation middleware
+func (siw *ServerInterfaceWrapper) DeleteNetworkAcl(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", chi.URLParam(r, "id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DeleteNetworkAcl(w, r, id)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetNetworkAcl operation middleware
+func (siw *ServerInterfaceWrapper) GetNetworkAcl(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", chi.URLParam(r, "id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetNetworkAcl(w, r, id)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// PatchNetworkAcl operation middleware
+func (siw *ServerInterfaceWrapper) PatchNetworkAcl(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", chi.URLParam(r, "id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.PatchNetworkAcl(w, r, id)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// PutNetworkAcl operation middleware
+func (siw *ServerInterfaceWrapper) PutNetworkAcl(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", chi.URLParam(r, "id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.PutNetworkAcl(w, r, id)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // ListOrganizations operation middleware
 func (siw *ServerInterfaceWrapper) ListOrganizations(w http.ResponseWriter, r *http.Request) {
 
@@ -50719,6 +51247,24 @@ func HandlerWithOptions(si ServerInterface, options ChiServerOptions) http.Handl
 	})
 	r.Group(func(r chi.Router) {
 		r.Patch(options.BaseURL+"/api/v2/flows/vault/connections/{id}", wrapper.UpdateFlowsVaultConnection)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/api/v2/network-acls", wrapper.GetNetworkAcls)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/api/v2/network-acls", wrapper.PostNetworkAcls)
+	})
+	r.Group(func(r chi.Router) {
+		r.Delete(options.BaseURL+"/api/v2/network-acls/{id}", wrapper.DeleteNetworkAcl)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/api/v2/network-acls/{id}", wrapper.GetNetworkAcl)
+	})
+	r.Group(func(r chi.Router) {
+		r.Patch(options.BaseURL+"/api/v2/network-acls/{id}", wrapper.PatchNetworkAcl)
+	})
+	r.Group(func(r chi.Router) {
+		r.Put(options.BaseURL+"/api/v2/network-acls/{id}", wrapper.PutNetworkAcl)
 	})
 
 	return r

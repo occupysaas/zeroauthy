@@ -58,7 +58,7 @@
       "description": "A reporting window summarized network access policy matches.",
       "category": "other",
       "emitted": false,
-      "plan": 45,
+      "plan": 38,
       "stats_kind": "",
       "source": "https://auth0.com/docs/tenant-logs/other/acls-summary",
       "origin": "public-catalog",

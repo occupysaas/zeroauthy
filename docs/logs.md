@@ -406,7 +406,7 @@ remain deferred within Plan 31 because safe source classifications are absent.
 
 | Code | Meaning | Review owner |
 | --- | --- | --- |
-| `acls_summary` | A reporting window summarized network access policy matches. | Plan 45 |
+| `acls_summary` | A reporting window summarized network access policy matches. | Plan 38c |
 | `acul_sdk_notice` | The advanced login SDK produced a diagnostic notice. | Plan 44 |
 | `admin_update_launch` | A platform update was announced. | Plan 47 |
 | `api_limit_warning` | API request traffic approached its rate budget. | Plan 45 |
