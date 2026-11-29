@@ -25,7 +25,7 @@ func TestMFARecordWireRoundTripsAllFields(t *testing.T) {
 		{"token", &store.MFAToken{TenantID: "tenant", Hash: "hash", ClientID: "client", UserID: "user", Connection: "connection", Request: json.RawMessage(`{"scope":"x"}`), ExpiresAt: at}, &storev1.MFATokenMsg{}},
 		{"challenge", &store.MFAChallenge{TenantID: "tenant", ID: "id", UserID: "user", AuthenticatorID: "factor", Kind: "email", CodeHash: "hash", Challenge: []byte("challenge"), Binding: []byte(`{"purpose":"passkey-login"}`), Attempts: 2, ExpiresAt: at}, &storev1.MFAChallengeMsg{}},
 		{"ticket", &store.EnrollmentTicket{TenantID: "tenant", Hash: "hash", UserID: "user", Factor: "otp", AllowMultiple: true, ExpiresAt: at}, &storev1.MFAEnrollmentTicket{}},
-		{"browser", &store.MFABrowser{TenantID: "tenant", Hash: "hash", UserID: "user", Kind: "remember", Epoch: 2, ExpiresAt: at}, &storev1.MFABrowserMsg{}},
+		{"browser", &store.MFABrowser{TenantID: "tenant", Hash: "hash", UserID: "user", Kind: "remember", Epoch: 2, ExpiresAt: at, Connection: "Username-Password-Authentication"}, &storev1.MFABrowserMsg{}},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
