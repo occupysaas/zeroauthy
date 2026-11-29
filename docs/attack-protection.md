@@ -229,11 +229,20 @@ protection enforcement, counter reservations or notification availability.
 ## Phone-provider protection
 
 `GET` and `PATCH /api/v2/attack-protection/phone-provider-protection` expose
-`type: default` or `type: exponential`. **In 1.0, `exponential` is stored but
-not enforced**: no send backoff is applied, and the fixed IP, identifier and
-per-user budgets apply in both modes. Enforcing the backoff is planned for
-Plan 45. The fixed budgets are enforced before provider delivery across
-passwordless, signup and MFA phone sends. A provider
+`type: default` or `type: exponential`. Exponential mode applies to MFA SMS
+and voice enrollment and challenge sends, shared by tenant and user (or phone
+number before a user exists). It allows three immediate sends, then waits
+1, 2, 4, 8, 16 and at most 32 minutes between sends, with ±10% jitter bounded
+by the 32-minute cap. Each full idle wait beyond the scheduled slot lowers
+the level by one; 24 hours without sends resets the schedule. It never
+permanently locks a user out. State and admission are atomic across replicas
+and persist in the configured store.
+
+Hosted MFA pages show a localized wait in minutes. `/mfa/challenge` returns
+429 `too_many_requests` with `Retry-After` in seconds; `limit_phone` records
+the remaining wait as `retry_after`. The fixed IP, identifier and per-user
+budgets remain enforced in both modes. Passwordless and signup use the fixed
+budgets only. A provider
 failure does not trigger an alternate route or disclose credentials. Tenant
 configuration can be provisioned alongside the existing attack-protection
 settings. Review [phone-provider routing](phone-providers.md) when diagnosing

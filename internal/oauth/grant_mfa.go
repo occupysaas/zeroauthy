@@ -202,6 +202,11 @@ func mfaUnavailableError() *Error {
 	return &Error{Status: 501, Code: "mfa_unavailable", Description: "Multifactor authentication is unavailable"}
 }
 func mfaError(err error) *Error {
+	var backoff *mfa.PhoneBackoffError
+	if errors.As(err, &backoff) {
+		return &Error{Status: 429, Code: "too_many_requests", Description: "Wait before requesting another phone code", RetryAfter: backoff.Seconds()}
+	}
+
 	switch {
 	case errors.Is(err, store.ErrPhoneUnavailable):
 		return &Error{Status: 501, Code: "phone_unavailable", Description: "Phone service unavailable"}

@@ -525,3 +525,24 @@ func (s *Server) phoneWrite(txID string, missing bool, f func(store.Store) error
 	}
 	return &storev1.PhoneErrorResponse{Error: errToPB(s.with(txID, f))}
 }
+
+func (o clientPhone) ReservePhoneBackoff(ctx context.Context, tid, key string, now time.Time) (store.ProtectionAdmission, error) {
+	r, err := o.c.rpc.PhoneReserveBackoff(ctx, &storev1.PhoneCodeKeyRequest{TxId: o.c.txID, Tid: tid, Identifier: key, Now: tsToPB(now)})
+	if err != nil {
+		return store.ProtectionAdmission{}, rpcErr("PhoneReserveBackoff", capabilityError(err, store.ErrPhoneUnavailable))
+	}
+	return store.ProtectionAdmission{Allowed: r.GetAllowed(), RetryAt: tsFromPB(r.GetRetryAt())}, errFromPB(r.GetError())
+}
+func (s *Server) PhoneReserveBackoff(ctx context.Context, q *storev1.PhoneCodeKeyRequest) (*storev1.ProtectionResult, error) {
+	out := &storev1.ProtectionResult{}
+	out.Error = errToPB(s.with(q.GetTxId(), func(st store.Store) error {
+		if err := checkTS(q.Now); err != nil {
+			return store.ErrInvalid
+		}
+		a, err := st.Phone().ReservePhoneBackoff(ctx, q.Tid, q.Identifier, tsFromPB(q.Now))
+		out.Allowed = a.Allowed
+		out.RetryAt = tsToPB(a.RetryAt)
+		return err
+	}))
+	return out, nil
+}

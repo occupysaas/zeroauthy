@@ -351,11 +351,41 @@ func (r phoneRepo) PurgePhone(ctx context.Context, before time.Time, limit int) 
 
 func (r phoneRepo) DeleteTenantPhone(ctx context.Context, tid string) error {
 	return r.s.atomicRetry(ctx, nil, func(s *Store) error {
-		for _, table := range []string{"passwordless_codes", "phone_templates", "phone_providers"} {
+		for _, table := range []string{"phone_backoff", "passwordless_codes", "phone_templates", "phone_providers"} {
 			if _, err := s.exec(ctx, `DELETE FROM `+table+` WHERE tenant_id=?`, tid); err != nil {
 				return err
 			}
 		}
 		return nil
 	})
+}
+
+func (r phoneRepo) ReservePhoneBackoff(ctx context.Context, tid, id string, now time.Time) (store.ProtectionAdmission, error) {
+	var out store.ProtectionAdmission
+	if tid == "" || id == "" || len(id) > 256 || now.IsZero() {
+		return out, store.ErrInvalid
+	}
+	err := r.s.atomicRetry(ctx, nil, func(tx *Store) error {
+		// The tenant lifecycle lock also serializes creation of an absent key.
+		if err := tx.protectionLock(ctx, tid); err != nil {
+			return err
+		}
+		b := store.PhoneBackoff{}
+		var next, last int64
+		err := tx.queryRow(ctx, "SELECT level,next_allowed_at,last_send_at FROM phone_backoff WHERE tenant_id=? AND backoff_key=?"+tx.d.forUpdate, tid, id).Scan(&b.Level, &next, &last)
+		if err != nil && !errors.Is(err, sql.ErrNoRows) {
+			return err
+		}
+		b.NextAllowedAt, b.LastSendAt = protectionFromTime(next), protectionFromTime(last)
+		out = b.AdmitPhone(now)
+		if !out.Allowed {
+			return nil
+		}
+		if _, err = tx.exec(ctx, "DELETE FROM phone_backoff WHERE tenant_id=? AND backoff_key=?", tid, id); err != nil {
+			return err
+		}
+		_, err = tx.exec(ctx, "INSERT INTO phone_backoff (tenant_id,backoff_key,level,next_allowed_at,last_send_at) VALUES (?,?,?,?,?)", tid, id, b.Level, protectionTime(b.NextAllowedAt), protectionTime(b.LastSendAt))
+		return err
+	})
+	return out, err
 }

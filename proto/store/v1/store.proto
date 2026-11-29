@@ -643,6 +643,7 @@ service StoreService {
   rpc SocialFederationSupported(SocialFederationCapabilitiesRequest) returns (Result);
   rpc RefreshIISetCodeBinding(CodeBindingRequest) returns (Result);
   rpc RefreshIISessionTokenOwners(ScopedKey) returns (SessionTokenOwnersResult);
+  rpc PhoneReserveBackoff(PhoneCodeKeyRequest) returns (ProtectionResult);
 }
 
 

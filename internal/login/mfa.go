@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"net/url"
 	"slices"
+	"strconv"
 	"time"
 
 	"github.com/zeroauthy/zeroauthy/internal/actionresult"
@@ -466,6 +467,9 @@ func (h *Handlers) startMFAMethod(w http.ResponseWriter, r *http.Request, f *mfa
 		}
 	}
 	if err != nil {
+		if h.renderPhoneBackoff(w, r, f, err) {
+			return false
+		}
 		f.page = mfaPageState{Switched: f.page.Switched}
 		_ = h.saveMFAPage(r, f, "mfa-page")
 		h.fail(w, r, err, f.flow)
@@ -666,6 +670,9 @@ func (h *Handlers) MFASubmit(w http.ResponseWriter, r *http.Request) {
 		e, err := svc.BeginPhoneEnroll(r.Context(), f.res.Tenant.ID, f.pending.UserID, number, method)
 		if err != nil {
 			_ = h.saveMFAPage(r, f, "mfa-page")
+			if h.renderPhoneBackoff(w, r, f, err) {
+				return
+			}
 			h.renderMFA(w, r, 400, f, "", f.view.L.T(i18n.KeyPhoneUnableEnroll))
 			return
 		}
@@ -697,6 +704,9 @@ func (h *Handlers) MFASubmit(w http.ResponseWriter, r *http.Request) {
 		c, err := h.MFA.BeginPhoneChallenge(r.Context(), f.res.Tenant.ID, f.pending.UserID, f.page.AuthenticatorID, method)
 		if err != nil {
 			_ = h.saveMFAPage(r, f, "mfa-page")
+			if h.renderPhoneBackoff(w, r, f, err) {
+				return
+			}
 			h.renderMFA(w, r, 429, f, "", f.view.L.T(i18n.KeyPhoneUnableSend))
 			return
 		}
@@ -732,6 +742,9 @@ func (h *Handlers) MFASubmit(w http.ResponseWriter, r *http.Request) {
 		}
 		if err != nil {
 			_ = h.saveMFAPage(r, f, "mfa-page")
+			if h.renderPhoneBackoff(w, r, f, err) {
+				return
+			}
 			h.renderMFA(w, r, 429, f, "", f.view.L.T(prompt+"."+screen+".tooManyAttempts"))
 			return
 		}
@@ -994,4 +1007,17 @@ func (h *Handlers) MFATicket(w http.ResponseWriter, r *http.Request) {
 	if err = h.Authz.StartMFATicket(w, r, res, user, ticketHash, factors, allowMultiple, platformReq); err != nil {
 		h.fail(w, r, err, nil)
 	}
+}
+
+func (h *Handlers) renderPhoneBackoff(w http.ResponseWriter, r *http.Request, f *mfaFlow, err error) bool {
+	var backoff *mfa.PhoneBackoffError
+	if !errors.As(err, &backoff) {
+		return false
+	}
+	if err := h.saveMFAPage(r, f, "mfa-page"); err != nil {
+		h.fail(w, r, errTxn, f.flow)
+		return true
+	}
+	h.renderMFA(w, r, 429, f, "", f.view.L.WithVar("minutes", strconv.Itoa(backoff.Minutes())).T(i18n.KeyPhoneBackoff))
+	return true
 }

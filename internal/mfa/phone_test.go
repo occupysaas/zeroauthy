@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"slices"
 	"strings"
 	"sync"
@@ -351,5 +352,38 @@ func TestPhoneVoiceOncePerHour(t *testing.T) {
 	}
 	if limited == nil || limited.Details["delivery_method"] != "voice" {
 		t.Fatalf("limit_phone event = %+v", limited)
+	}
+}
+
+func TestPhoneBackoffDefaultMode(t *testing.T) {
+	for _, exponential := range []bool{false, true} {
+		t.Run(fmt.Sprint(exponential), func(t *testing.T) {
+			f := newPhoneFixture(t)
+			f.messageTypes(t, "sms", "voice")
+			f.provider(t, "custom", `{"delivery_methods":["text","voice"]}`)
+			if exponential {
+				tn, err := f.st.Tenants().Get(f.ctx, "tenant")
+				if err != nil {
+					t.Fatal(err)
+				}
+				if tn.SettingsExtra == nil {
+					tn.SettingsExtra = map[string]any{}
+				}
+				tn.SettingsExtra["phone_provider_protection"] = "exponential"
+				if err = f.st.Tenants().Update(f.ctx, tn); err != nil {
+					t.Fatal(err)
+				}
+			}
+			for i := 0; i < 4; i++ {
+				_, err := f.svc.BeginPhoneEnroll(f.ctx, "tenant", "user", "+14155550100", "sms")
+				if exponential && i == 3 {
+					if !errors.Is(err, ErrSendLimit) {
+						t.Fatalf("fourth send = %v", err)
+					}
+				} else if err != nil {
+					t.Fatal(err)
+				}
+			}
+		})
 	}
 }
