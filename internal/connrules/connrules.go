@@ -363,6 +363,8 @@ func normalize(s *Spec, api bool) []error {
 		}
 	}
 
+	// Plan 43 (LR43-5): every strategy validates connected_accounts.
+	errs = append(errs, rules.ConnectedAccountsErrors(s.Strategy, s.ConnectedAccounts)...)
 	o := &s.Options
 	if s.Passwordless() {
 		errs = append(errs, normalizePasswordless(s)...)

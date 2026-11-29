@@ -36,6 +36,7 @@ import (
 	"github.com/zeroauthy/zeroauthy/internal/signupactions"
 	"github.com/zeroauthy/zeroauthy/internal/store"
 	"github.com/zeroauthy/zeroauthy/internal/tenant"
+	"github.com/zeroauthy/zeroauthy/internal/tokenvault"
 	"github.com/zeroauthy/zeroauthy/internal/ui"
 )
 
@@ -59,6 +60,8 @@ type Handlers struct {
 	Resets     *dbconn.Handlers // nil disables the hosted password reset pages
 	// Federation runs social and OIDC login (Plan 24); nil offers none.
 	Federation *federation.FlowService
+	// Connect runs Token Vault connect sessions (Plan 43); nil disables /connect.
+	Connect *tokenvault.Service
 	// AD checks ad connection credentials through the AD/LDAP Connector
 	// (Plan 38a); nil leaves ad connections unusable.
 	AD ADAuthenticator

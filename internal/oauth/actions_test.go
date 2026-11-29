@@ -620,19 +620,20 @@ func assertOneBindingsRead(t *testing.T, without, with map[string]int) {
 // registered grant must be listed, so a new grant cannot leak its
 // credentials into event.request.body unnoticed.
 var credentialsByGrant = map[string][]string{
-	clientrules.GrantPasskey:         {"auth_session", "authn_response", "client_secret", "client_assertion"},
-	"authorization_code":             {"code", "code_verifier", "client_secret", "client_assertion"},
-	"client_credentials":             {"client_secret", "client_assertion"},
-	"refresh_token":                  {"refresh_token", "client_secret", "client_assertion"},
-	"password":                       {"password", "client_secret", "client_assertion"},
-	GrantPasswordRealm:               {"password", "client_secret", "client_assertion"},
-	GrantDeviceCode:                  {"device_code", "client_secret", "client_assertion"},
-	clientrules.GrantMFAOTP:          {"mfa_token", "otp", "client_secret", "client_assertion"},
-	clientrules.GrantMFAOOB:          {"mfa_token", "oob_code", "binding_code", "client_secret", "client_assertion"},
-	clientrules.GrantMFARecoveryCode: {"mfa_token", "recovery_code", "client_secret", "client_assertion"},
-	clientrules.GrantPasswordlessOTP: {"otp", "client_secret", "client_assertion"},
-	GrantTokenExchange:               {"subject_token", "actor_token", "client_secret", "client_assertion"},
-	clientrules.GrantCIBA:            {"auth_req_id", "client_secret", "client_assertion"},
+	clientrules.GrantPasskey:             {"auth_session", "authn_response", "client_secret", "client_assertion"},
+	"authorization_code":                 {"code", "code_verifier", "client_secret", "client_assertion"},
+	"client_credentials":                 {"client_secret", "client_assertion"},
+	"refresh_token":                      {"refresh_token", "client_secret", "client_assertion"},
+	"password":                           {"password", "client_secret", "client_assertion"},
+	GrantPasswordRealm:                   {"password", "client_secret", "client_assertion"},
+	GrantDeviceCode:                      {"device_code", "client_secret", "client_assertion"},
+	clientrules.GrantMFAOTP:              {"mfa_token", "otp", "client_secret", "client_assertion"},
+	clientrules.GrantMFAOOB:              {"mfa_token", "oob_code", "binding_code", "client_secret", "client_assertion"},
+	clientrules.GrantMFARecoveryCode:     {"mfa_token", "recovery_code", "client_secret", "client_assertion"},
+	clientrules.GrantPasswordlessOTP:     {"otp", "client_secret", "client_assertion"},
+	GrantTokenExchange:                   {"subject_token", "actor_token", "client_secret", "client_assertion"},
+	clientrules.GrantCIBA:                {"auth_req_id", "client_secret", "client_assertion"},
+	clientrules.GrantFederatedConnection: {"subject_token", "client_secret", "client_assertion"},
 }
 
 func TestActionsBodyStripsEveryGrant(t *testing.T) {

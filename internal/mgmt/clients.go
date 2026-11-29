@@ -39,6 +39,7 @@ import (
 	"github.com/zeroauthy/zeroauthy/internal/store"
 	"github.com/zeroauthy/zeroauthy/internal/system"
 	"github.com/zeroauthy/zeroauthy/internal/tenant"
+	"github.com/zeroauthy/zeroauthy/internal/tokenvault"
 )
 
 // Client secret lengths (M3, M4): generated secrets have 64 characters,
@@ -55,6 +56,9 @@ const (
 // Handlers serves the Management API and the system API.
 type Handlers struct {
 	Logout *logout.Service
+	// TokenVault revokes connected accounts' provider tokens when their user
+	// or connection is deleted (Plan 43); nil skips revocation.
+	TokenVault *tokenvault.Service
 	// CIMD fetches and registers Client ID Metadata Document clients (Plan
 	// 41b); nil leaves the CIMD routes unavailable.
 	CIMD *cimd.Registrar

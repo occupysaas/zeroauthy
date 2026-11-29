@@ -150,6 +150,11 @@ service StoreService {
   // invokes one store.CIBAStore method (see internal/store/grpcstore/ciba.go).
   rpc CIBACapabilities(PingRequest) returns (EventsCapabilitiesResult);
   rpc CIBACall(CIBACallRequest) returns (CIBACallResult);
+  // token_vault.v1 (Plan 43): connected accounts and connect sessions.
+  // TokenVaultCall invokes one store.TokenVaultStore method with JSON
+  // arguments in the CIBACall messages (see internal/store/grpcstore/token_vault.go).
+  rpc TokenVaultCapabilities(PingRequest) returns (EventsCapabilitiesResult);
+  rpc TokenVaultCall(CIBACallRequest) returns (CIBACallResult);
   // cimd.v1 (Plan 41b) gates client external_metadata (Client ID Metadata
   // Document URLs unique per tenant) and default client grants (default_for).
   rpc CIMDCapabilities(PingRequest) returns (EventsCapabilitiesResult);

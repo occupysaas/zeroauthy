@@ -86,10 +86,12 @@ func TestSocialRejects(t *testing.T) {
 			}
 		})
 	}
+	// connected_accounts.active is accepted on OAuth 2.0 social strategies
+	// since Plan 43 (LR43-5); ConnectedAccountsErrors validates it.
 	in := socialInput("amazon", nil)
 	in.ConnectedAccounts = map[string]any{"active": true}
-	if _, errs := Parse(in); len(errs) == 0 {
-		t.Fatal("connected_accounts.active accepted")
+	if _, errs := Parse(in); len(errs) != 0 {
+		t.Fatalf("connected_accounts.active refused: %v", errs)
 	}
 	in = socialInput("amazon", nil)
 	delete(in.Options, "client_secret")

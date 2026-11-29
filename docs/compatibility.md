@@ -33,9 +33,8 @@ Auth0 or Okta.
 | Protocol | Implicit and hybrid flows (`response_type=token`, `id_token`) | Plan 41, only where Auth0's behaviour passes the OIDF profiles |
 | Universal Login | Advanced Customizations (ACUL) and the Classic and WebAuthn-first modes; arbitrary page JavaScript | Plan 44 |
 | Actions | Four undocumented newer triggers; prompt/session-transfer and vendor risk data remain deferred | Plan 40 |
-| My Account API | `/me/v1` authentication methods (passkeys, WebAuthn keys, TOTP, email, phone, recovery code, password) and factors; connected accounts, consents and profile are not | [Guide](my-account-api.md) |
+| My Account API | `/me/v1` authentication methods (passkeys, WebAuthn keys, TOTP, email, phone, recovery code, password) and factors; connected accounts ([Token Vault](token-vault.md)); consents and profile are not | [Guide](my-account-api.md) |
 | My Organization API | `/my-org/v1`, every operation of the OpenAPI 1.0.0: details, members, member roles, roles, invitations, user stores (Phase A); domains with DNS verification, the organization's enterprise identity providers, their domains and SCIM provisioning (Phase B). No User Attribute Profiles; `pingfederate` providers cannot be created | [Guide](my-organization-api.md) |
-| Other APIs | Token Vault and connected accounts | Plan 43 |
 | Other APIs | Forms and Flows, network ACLs, user groups and group roles | Plan 38 |
 | Attack protection | Phone-provider protection `exponential` backoff is stored, not enforced | Plan 45 |
 | Attack protection | Administrator notification emails and unblock links in user notices | not scheduled |

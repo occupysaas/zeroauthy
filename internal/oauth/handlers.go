@@ -23,6 +23,7 @@ import (
 	"github.com/zeroauthy/zeroauthy/internal/protection"
 	"github.com/zeroauthy/zeroauthy/internal/ratelimit"
 	"github.com/zeroauthy/zeroauthy/internal/store"
+	"github.com/zeroauthy/zeroauthy/internal/tokenvault"
 )
 
 type Handlers struct {
@@ -35,6 +36,9 @@ type Handlers struct {
 	Compat     compat.Switches
 	DPoP       *dpop.Service
 	Federation *federation.FlowService
+	// TokenVault serves the federated connection access token grant
+	// (Plan 43); nil answers unsupported_grant_type.
+	TokenVault *tokenvault.Service
 	// Passkeys supplies hosted and native first-factor ceremonies.
 	Passkeys   *passkey.Service
 	MFA        *mfa.Service

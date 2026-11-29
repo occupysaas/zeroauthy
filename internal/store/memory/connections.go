@@ -103,6 +103,7 @@ func (r connections) Delete(_ context.Context, tenantID, id string) error {
 	r.s.directory.dropConnection(tenantID, id)
 	r.s.dropConnectionFederation(tenantID, id)
 	r.s.dropConnectionADHub(tenantID, id)
+	r.s.dropTokenVaultConnection(tenantID, id)
 	if t, ok := r.s.tenants[tenantID]; ok && t.DefaultDirectory == c.Name {
 		t.DefaultDirectory = ""
 	}

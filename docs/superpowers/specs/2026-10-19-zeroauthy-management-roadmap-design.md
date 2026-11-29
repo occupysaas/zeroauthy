@@ -27,7 +27,7 @@ per item; items without rulings can start as soon as their track allows.
 | P3 | 41a OIDC extras, logout (**merged** 2026-11-21, PRs #74, #76) | [spec](2026-11-16-zeroauthy-oidc-extras-logout-design.md) | none (ruled 2026-11-17: no front-channel logout; spec-compliant defaults; certify logout right after 41a merges) |
 | P4 | 41b DCR and CIMD (**merged** 2026-11-26, PR #102) | [spec](2026-11-16-zeroauthy-dynamic-client-registration-design.md) | none |
 | P5 | 41c CIBA (email channel; **merged** 2026-11-26, PR #103) | [spec](2026-11-16-zeroauthy-ciba-design.md) | none |
-| P6 | 43 Token Vault | [spec](2026-11-16-zeroauthy-token-vault-design.md) | which clients may exchange; upstream revocation; vault vs identities |
+| P6 | 43 Token Vault (implemented on `plan-43-token-vault`, PR pending) | [spec](2026-11-16-zeroauthy-token-vault-design.md) | none (ruled 2026-11-28: first-party only; best-effort revocation; separate vault) |
 | F2 | 37a SAML (**merged** 2026-11-22, PR #81) | [spec](2026-11-16-zeroauthy-saml-design.md) | none (ruled 2026-11-21: vendor goxmldsig + etree; E2E `@node-saml/node-saml` and `samlify`; SHA-1/RSA-1_5 opt-in only) |
 | F3 | 37b WS-Fed and ADFS (**merged** 2026-11-23, PR #85) | [spec](2026-11-16-zeroauthy-ws-federation-design.md) | none (inherits F2's) |
 | F4 | 37c SCIM, groups, self-service (**merged** 2026-11-24, PR #87) | [spec](2026-11-16-zeroauthy-scim-self-service-design.md) | none (ruled 2026-11-22: phases A → B → C; Phase C with fixture Directory API coverage, live check later) |
@@ -462,7 +462,7 @@ Auth0's end-user-facing APIs outside `/api/v2`: the My Account API (users manage
 
 `federated-connections-tokensets` and the token-exchange path that lets an application obtain a user's upstream provider tokens (Auth0's Token Vault, used by its AI-agent features), which Plan 24 explicitly left out. Needs Plan 24's sealed upstream-token storage and Plan 35's token exchange. **Full**, because refresh, revocation and consent policy are product decisions.
 
-**Designed 2026-11-16 (paths item P6):** [spec](2026-11-16-zeroauthy-token-vault-design.md), [plan](../plans/2026-11-16-zeroauthy-plan-43-token-vault.md) (6 tasks, D-0110): the My Account Connected Accounts flow, the vault with provider refresh, and Auth0's federated-connection access-token exchange (refresh-token and access-token subjects). Proposed policy for the maintainer: first-party clients only, best-effort upstream revocation, vault separate from login identities. The privileged worker exchange is Early Access and is tracked only.
+**Designed 2026-11-16 (paths item P6):** [spec](2026-11-16-zeroauthy-token-vault-design.md), [plan](../plans/2026-11-16-zeroauthy-plan-43-token-vault.md) (6 tasks, D-0110): the My Account Connected Accounts flow, the vault with provider refresh, and Auth0's federated-connection access-token exchange (refresh-token and access-token subjects). Proposed policy for the maintainer: first-party clients only, best-effort upstream revocation, vault separate from login identities. The privileged worker exchange is Early Access and is tracked only. **Implemented 2026-11-28** on `plan-43-token-vault` ([record](../2026-11-16-plan-43-implementation-record.md), [guide](../../token-vault.md)); policy ruled as proposed.
 
 ### Plan 44 — ACUL and the remaining Universal Login modes
 

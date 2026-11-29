@@ -40,7 +40,9 @@ func TestMgmtDescriptorSocialConnections(t *testing.T) {
 		body map[string]any
 		want int
 	}{
-		{map[string]any{"name": "amazon-ca", "strategy": "amazon", "connected_accounts": map[string]any{"active": true}, "options": options(secret, nil)}, 400},
+		// OAuth 2.0 social strategies connect accounts since Plan 43 (LR43-5).
+		{map[string]any{"name": "amazon-ca", "strategy": "amazon", "connected_accounts": map[string]any{"active": true}, "options": options(secret, nil)}, 201},
+		{map[string]any{"name": "amazon-ca-bad", "strategy": "amazon", "connected_accounts": map[string]any{"active": true, "vault": true}, "options": options(secret, nil)}, 400},
 		{map[string]any{"name": "amazon-url", "strategy": "amazon", "options": options(secret, map[string]any{"tokenURL": "https://evil.example/token"})}, 400},
 		{map[string]any{"name": "amazon-nosecret", "strategy": "amazon", "options": options(nil, nil)}, 400},
 		{map[string]any{"name": "amazon-scope", "strategy": "amazon", "options": options(secret, map[string]any{"scope": []any{"profile"}})}, 400},

@@ -703,7 +703,18 @@ func (h *Handlers) DeleteConnection(w http.ResponseWriter, r *http.Request, id s
 		Fail(w, errBadConnectionID)
 		return
 	}
-	err := h.Store.Connections().Delete(r.Context(), resolved(r).ID, id)
+	ctx, tid := r.Context(), resolved(r).ID
+	vaulted := h.connectedAccounts(ctx, tid, func(repo store.TokenVaultStore) ([]*store.ConnectedAccount, error) {
+		return repo.ListConnectedAccountsByConnection(ctx, tid, id)
+	})
+	var snapshot *store.Connection
+	if len(vaulted) > 0 {
+		snapshot, _ = h.Store.Connections().Get(ctx, tid, id)
+	}
+	err := h.Store.Connections().Delete(ctx, tid, id)
+	if err == nil {
+		h.revokeConnectedAccounts(ctx, vaulted, snapshot)
+	}
 	w.Header().Set("Cache-Control", "no-store")
 	switch {
 	case errors.Is(err, store.ErrNotFound):

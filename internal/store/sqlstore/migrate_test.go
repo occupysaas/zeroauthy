@@ -173,8 +173,8 @@ func TestSchemaConstraints(t *testing.T) {
 
 func TestLatestVersion(t *testing.T) {
 	for _, d := range []dialect{dSQLite, dPostgres, dMySQL} {
-		if v := (&Store{d: d}).LatestVersion(); v != 54 {
-			t.Errorf("%s LatestVersion = %d, want 54", d.name, v)
+		if v := (&Store{d: d}).LatestVersion(); v != 55 {
+			t.Errorf("%s LatestVersion = %d, want 55", d.name, v)
 		}
 	}
 }

@@ -326,6 +326,11 @@ func dropUserFederation(ctx context.Context, tx *Store, tenantID, userID string)
 			}
 		}
 	}
+	for _, table := range []string{"connected_accounts", "connect_sessions"} {
+		if _, err := tx.exec(ctx, `DELETE FROM `+table+` WHERE tenant_id = ? AND user_id = ?`, tenantID, userID); err != nil {
+			return err
+		}
+	}
 	return bumpEpoch(ctx, tx, tenantID)
 }
 
