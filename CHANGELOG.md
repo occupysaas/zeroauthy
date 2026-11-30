@@ -8,6 +8,16 @@ All notable changes to zeroauthy are recorded here. The format follows
 
 ### Added
 
+- ACUL and the remaining Universal Login modes (Plan 44): advanced rendering
+  of Universal Login screens with your own UI built on Auth0's ACUL SDK
+  (`/api/v2/prompts/.../rendering` routes, a host page exposing
+  `window.universal_login_context`, SRI-required head tags, a strict CSP,
+  SDK form posts bound to the transaction cookie and origin), a console
+  rendering editor, Deploy CLI `screenRenderers`, social button layout,
+  secondary-action slots, `transaction.custom_domain` in templates,
+  passkey-first identifier login and phone factors on MFA enrollment
+  tickets. Client `client_metadata` is now stored. Migration 0063. See
+  [ACUL](docs/acul.md) and [branding](docs/branding.md).
 - Release leftovers (Plan 46): the console in 29 more languages, all marked beta until a fluent speaker reviews them (French, German, Spanish, Italian, Brazilian Portuguese, Dutch, Polish, Swedish, Japanese, Simplified Chinese, Korean, Turkish, Ukrainian, Czech, Danish, Finnish, Norwegian Bokmål, Romanian, Hungarian, Indonesian, Vietnamese, Greek, Bulgarian, Croatian, Slovak, Slovenian, Catalan, Thai and Hindi), loaded on demand; docs links that follow the server's release (`<meta name="zeroauthy-version">`), with the version and changelog link on Home; and an Android TV device-flow sample (`examples/android-tv`). See [i18n](docs/i18n.md#the-console) and [device flow](docs/device-flow.md).
 - Security hardening (Plan 45a): sealed values now use envelope v2 under a
   per-tenant master key (migration 0062; v1 stays readable and `zeroauthy

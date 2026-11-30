@@ -4620,7 +4620,7 @@ sample has no CI workflow and is built manually per release.
 
 ## D-0230 — Plan 44 ACUL and the remaining Universal Login modes (2026-11-30)
 
-**Status:** in progress on `plan-44-acul` (2026-11-30).
+**Status:** implemented on `plan-44-acul` (2026-11-30); [record](../superpowers/2026-11-16-plan-44-implementation-record.md), [guide](../acul.md).
 
 **Authority:** [Plan 44 design](../superpowers/specs/2026-11-16-zeroauthy-acul-design.md), Auth0's
 Management OpenAPI (`/prompts/rendering`, `/prompts/{prompt}/screen/{screen}/rendering`, the `Acul*`
@@ -4642,5 +4642,12 @@ npm: MIT, Auth0's repository).
 | LR44-4 | Head-tag, context and filter limits as design §3. |
 | LR44-5 | ACUL served on canonical and custom hosts. |
 | LR44-6 | State + transaction cookie + same-origin check replace the CSRF field on ACUL posts. |
+| LR44-7 | An ACUL post needs an `Origin` header equal to the transaction's origin; a missing `Origin` is refused even with a same-origin `Referer` (stricter than design §7). The transaction records the ACUL screen it served (`HostedLoginState.ACULScreen`); SDK posts carry no hosted revision, so the transition's compare-and-swap is their concurrency guard. |
+| LR44-8 | The host page sends `Referrer-Policy: same-origin`, not design §6's `no-referrer`: under `no-referrer` browsers send `Origin: null` on the form post (found by the E2E lane). No referrer leaves zeroauthy's origin. |
+| LR44-9 | SDK actions mapped onto the standard handlers: `deny` → `decline` (consent), `resend-code` → `resend`, `switch-to-voice`/`switch-to-sms` → `switch`; actions zeroauthy does not implement (`google-one-tap`, `pick-country-code`, `pick-authenticator`, `switch-to-otp-auth`, `skip-password`, `back-to-login`, `resend-email-action`, `back-action`, `pick-sms`, `pick-email`) fall to the screen's default submit. |
+| LR44-10 | Reset ticket pages (`reset-password`, `-error`, `-success`) stay standard: their form is bound to a reset ticket, not a login transaction. |
+| LR44-11 | `client_metadata` is stored and returned (amends D-0039, which accepted and ignored it): ACUL client filters match on it. An empty value is `{}`. |
+| LR44-12 | Rendering validation errors name the field and rule (`head tag 0: valid SRI required`), never a submitted value. |
+| LR44-13 | Passkey-first (`webauthn_platform_first_factor`) offers both conditional autofill and the passkey button on identifier-first login, overriding a connection's presentation preference (not its prerequisites); secondary-action slots sit in the footer outside the credential form; a Guardian `phone` ticket enrolls the configured SMS/voice factor. |
 
 Observation points Z1–Z6 are listed in `docs/superpowers/plan-1-followups.md`.

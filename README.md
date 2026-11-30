@@ -180,16 +180,17 @@ each with its console screens; the full breakdown is in the
 - [Token Vault](docs/token-vault.md) and connected accounts (43);
   [network ACLs](docs/network-acls.md) (38c); [Management API gaps](docs/management-api.md) (38d);
   infrastructure hardening (45c); security hardening (45a: [encryption keys](docs/encryption-keys.md), runner sandbox, HSTS, database TLS);
-  release leftovers (46: the console in 29 more languages (beta), versioned docs links, an [Android TV sample](examples/android-tv/README.md))
+  release leftovers (46: the console in 29 more languages (beta), versioned docs links, an [Android TV sample](examples/android-tv/README.md));
+  [ACUL](docs/acul.md) and the remaining Universal Login modes (44)
 - Flow and API fixes (45b); [refresh tokens II](docs/refresh-tokens.md) (48)
 
 **What is left**
 
 | Plan | Area | Waiting for |
 |---|---|---|
-| 44 | ACUL and the remaining Universal Login modes | after 46 (rulings delegated) |
+| 38e | Forms and Flows Phase 2 (structured builder, Stripe customer template) | designed (PR #118); next |
 | 47 | Hosted zeroauthy (multi-tenant SaaS) | design |
-| 38b Phase 2 | Forms and Flows vendor integrations, visual builder | design; no vendor chosen |
+| Vendor steps | Forms and Flows vendor integrations | built on request (D-0201) |
 
 Each item's open rulings are in the roadmap's
 [status table](docs/superpowers/specs/2026-10-19-zeroauthy-management-roadmap-design.md#0-where-we-are-2026-11-29).
