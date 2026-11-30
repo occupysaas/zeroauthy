@@ -6,6 +6,13 @@ All notable changes to zeroauthy are recorded here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Actions and custom database scripts on Linux could not resolve hostnames:
+  the runner sandbox (Plan 45a) refused `sendmmsg`, which glibc's DNS client
+  uses, so every `fetch` to a named host failed with `EAI_AGAIN`. Found by
+  the live Stripe check.
+
 ### Added
 
 - Forms and Flows Phase 2 (Plan 38e): a structured visual builder in the
