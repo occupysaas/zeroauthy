@@ -165,6 +165,63 @@ Deploy CLI 9.1.0 exports and imports `forms`, `flows` and
 exported, so imported connections need their setup entered again.
 `make e2e-forms-deploy` runs the YAML and directory round trips.
 
+## Vendor steps
+
+Auth0's vendor steps (ActiveCampaign, Airtable, BigQuery, Clearbit,
+DocuSign, Google Sheets, HubSpot, Mailchimp, Mailjet, Pipedrive,
+Salesforce, SendGrid, Slack, Stripe, Telegram, Twilio, WhatsApp, Zapier)
+are accepted, stored and exported, but not executed: such an action fails
+the execution with "integration not available". **Each can be built on
+request:** open an issue naming the vendor and the actions you need
+(D-0201).
+
+Until then, every vendor step is an HTTP call you can make yourself with an
+`HTTP` vault connection (it holds the vendor's key; the key never appears
+in execution debug or logs) and an `HTTP` `SEND_REQUEST` action.
+
+**Slack: post a message.** Vault connection `slack-bot`, app `HTTP`, setup
+`{"type": "BEARER", "token": "xoxb-…"}` (a bot token with `chat:write`).
+Action:
+
+```json
+{
+  "id": "notify_slack", "type": "HTTP", "action": "SEND_REQUEST",
+  "params": {
+    "connection_id": "<the slack-bot connection id>",
+    "url": "https://slack.com/api/chat.postMessage",
+    "method": "POST", "content_type": "JSON",
+    "payload": {"channel": "C0123456789", "text": "New signup: {{fields.email}}"}
+  }
+}
+```
+
+Slack answers `200` with `{"ok": false, …}` on errors: follow it with a
+`BOOLEAN_CONDITION` on `{{actions.notify_slack.body.ok}}` if the flow must
+react.
+
+**Mailchimp: add or update a list member.** Vault connection
+`mailchimp`, app `HTTP`, setup `{"type": "BASIC_AUTH", "username": "zeroauthy",
+"password": "<API key>"}` (Mailchimp ignores the user name). Use your data
+center from the end of the key (`us21` in `…-us21`). Action:
+
+```json
+{
+  "id": "subscribe", "type": "HTTP", "action": "SEND_REQUEST",
+  "params": {
+    "connection_id": "<the mailchimp connection id>",
+    "url": "https://us21.api.mailchimp.com/3.0/lists/<list id>/members/{{functions.md5(functions.toLowerCase(fields.email))}}",
+    "method": "PUT", "content_type": "JSON",
+    "payload": {"email_address": "{{fields.email}}", "status_if_new": "subscribed", "merge_fields": {"FNAME": "{{fields.first_name}}"}}
+  }
+}
+```
+
+`PUT` on the member's hash adds the address or updates it, so a repeat
+signup is not an error.
+
+The console's flow builder lists the vendor steps as "not available — use
+the HTTP step" and links here.
+
 ## Limits and differences
 
 - Per execution: 50 actions (nested ones included), 30 seconds (a longer
