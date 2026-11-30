@@ -88,7 +88,7 @@ async function change(method: 'POST' | 'DELETE', p?: Permission) {
     if (current !== epoch) return
     await load()
   } catch (e) {
-    if (current === epoch) actionError.value = errorMessage(e) + ' ' + t('rbac.uncertain')
+    if (current === epoch) actionError.value = t('sentences', { first: errorMessage(e), second: t('rbac.uncertain') })
   } finally {
     if (current === epoch) busy.value = false
   }

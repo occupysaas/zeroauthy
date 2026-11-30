@@ -536,6 +536,7 @@ const en = {
 
   account: 'Account',
   language: 'Language',
+  languageBeta: 'beta',
   signOut: 'Sign out',
   signingIn: 'Signing you in…',
   signInFailed: 'Sign-in failed',
@@ -548,6 +549,9 @@ const en = {
   tenantLabel: 'Tenant:',
   currentTenant: '(current)',
   switchTenant: 'Switch tenant',
+  switchTenantCurrent: 'Switch tenant: Tenant: {name}',
+  // Joining messages: each language orders the parts (no concatenation).
+  sentences: '{first} {second}', labeledValue: '{label}: {value}', labelWithNote: '{label} · {note}', nameWithNote: '{name} {note}',
   createTenant: 'Create tenant',
   tenantName: 'Name',
   tenantNameHint: 'Lower-case letters, digits and hyphens; it becomes the tenant’s subdomain.',

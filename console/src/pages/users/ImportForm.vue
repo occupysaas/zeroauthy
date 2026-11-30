@@ -77,7 +77,7 @@ async function submit() {
   }
 }
 
-const label = (c: Connection) => c.name + (optionsOf(c).enabledDatabaseCustomization === true ? ' ' + t('jobs.import.customDb') : '')
+const label = (c: Connection) => optionsOf(c).enabledDatabaseCustomization === true ? t('nameWithNote', { name: c.name, note: t('jobs.import.customDb') }) : c.name
 </script>
 
 <template>

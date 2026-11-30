@@ -186,19 +186,19 @@ function fixed(key: string): string {
       <label class="check"><input v-model="draft.profile" type="checkbox" /> <span>{{ t('social.googleProfile') }}</span></label>
     </template>
     <template v-if="strategy === 'oauth2'">
-      <Field id="social-authorize" :label="t('social.authorizationURL') + ' · ' + t('social.immutable')">
+      <Field id="social-authorize" :label="t('labelWithNote', { label: t('social.authorizationURL'), note: t('social.immutable') })">
         <input id="social-authorize" :value="fixed('authorizationURL')" type="url" readonly />
       </Field>
-      <Field id="social-token" :label="t('social.tokenURL') + ' · ' + t('social.immutable')">
+      <Field id="social-token" :label="t('labelWithNote', { label: t('social.tokenURL'), note: t('social.immutable') })">
         <input id="social-token" :value="fixed('tokenURL')" type="url" readonly />
       </Field>
       <Field id="social-scope" :label="t('social.scope')" :hint="t('social.scopeHint')" :error="errors.scope">
         <input id="social-scope" v-model="draft.scope" type="text" autocomplete="off" spellcheck="false" :aria-invalid="!!errors.scope" aria-describedby="social-scope-hint" />
       </Field>
-      <ScriptEditor id="social-script" :model-value="script" :label="t('social.script') + ' · ' + t('social.immutable')" readonly />
+      <ScriptEditor id="social-script" :model-value="script" :label="t('labelWithNote', { label: t('social.script'), note: t('social.immutable') })" readonly />
     </template>
     <template v-if="strategy === 'oidc'">
-      <Field id="social-discovery" :label="t('social.discoveryURL') + ' · ' + t('social.immutable')">
+      <Field id="social-discovery" :label="t('labelWithNote', { label: t('social.discoveryURL'), note: t('social.immutable') })">
         <input id="social-discovery" :value="fixed('discovery_url')" type="url" readonly />
       </Field>
       <Field id="social-scopes" :label="t('social.scopes')" :hint="t('social.scopesHint')" :error="errors.scopes">

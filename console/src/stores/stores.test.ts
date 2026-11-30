@@ -58,10 +58,10 @@ describe('preferences store', () => {
     expect(window.localStorage.getItem('zeroauthy.console.theme')).toBe('dark')
   })
 
-  it('setLocale applies and remembers the locale', () => {
+  it('setLocale applies and remembers the locale', async () => {
     const i18n = createConsoleI18n('en')
     const p = usePreferencesStore()
-    p.setLocale('en')
+    await p.setLocale('en')
     expect(p.locale).toBe('en')
     expect(i18n.global.locale.value).toBe('en')
     expect(document.documentElement.lang).toBe('en')

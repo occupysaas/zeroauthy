@@ -27,7 +27,7 @@ const { theme } = storeToRefs(prefs)
 
 <template>
   <DropdownMenuRoot>
-    <DropdownMenuTrigger class="inline-flex min-w-0 cursor-pointer items-center gap-1 rounded border border-transparent bg-header-chip px-3 py-1 font-sans text-header-text hover:border-header-text" :aria-label="session.email ? t('account') + ': ' + session.email : t('account')">
+    <DropdownMenuTrigger class="inline-flex min-w-0 cursor-pointer items-center gap-1 rounded border border-transparent bg-header-chip px-3 py-1 font-sans text-header-text hover:border-header-text" :aria-label="session.email ? t('labeledValue', { label: t('account'), value: session.email }) : t('account')">
       <span class="truncate max-md:max-w-20">{{ session.email || t('account') }}</span> <span aria-hidden="true">▾</span>
     </DropdownMenuTrigger>
     <DropdownMenuPortal>

@@ -26,7 +26,7 @@ const { locale } = storeToRefs(prefs)
     <DropdownMenuPortal>
       <DropdownMenuContent class="menu" align="end" :side-offset="6">
         <DropdownMenuRadioGroup :model-value="locale" @update:model-value="prefs.setLocale($event as Locale)">
-          <DropdownMenuRadioItem v-for="l in locales" :key="l.code" class="menu-item" :value="l.code">{{ l.name }}</DropdownMenuRadioItem>
+          <DropdownMenuRadioItem v-for="l in locales" :key="l.code" class="menu-item" :value="l.code" :lang="l.code">{{ l.name }}<span v-if="l.beta" class="muted"> ({{ t('languageBeta') }})</span></DropdownMenuRadioItem>
         </DropdownMenuRadioGroup>
       </DropdownMenuContent>
     </DropdownMenuPortal>

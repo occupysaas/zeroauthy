@@ -45,7 +45,7 @@ async function save() {
   <p v-if="current_" class="muted">{{ t('forms.fingerprint', { fp: current_.fingerprint }) }} · {{ current_.ready ? t('forms.readyYes') : t('forms.readyNo') }}</p>
   <form class="stack" data-testid="vault-form" @submit.prevent="save">
    <Field id="vault-name" :label="t('forms.name')"><input id="vault-name" v-model="name" required maxlength="150"></Field>
-   <Field id="vault-app" :label="t('forms.app')"><select id="vault-app" v-model="app" :disabled="!!current_"><option v-for="a in vaultApps" :key="a" :value="a">{{ a }}{{ coreApps.includes(a) ? '' : ' · ' + t('forms.storedOnly') }}</option></select></Field>
+   <Field id="vault-app" :label="t('forms.app')"><select id="vault-app" v-model="app" :disabled="!!current_"><option v-for="a in vaultApps" :key="a" :value="a">{{ coreApps.includes(a) ? a : t('labelWithNote', { label: a, note: t('forms.storedOnly') }) }}</option></select></Field>
    <Field id="vault-setup" :label="t('forms.setup')" :hint="t('forms.setupHint')"><textarea id="vault-setup" v-model="setup" rows="8" spellcheck="false" autocomplete="off" class="mono" /></Field>
    <div class="row"><Button type="submit" variant="primary" :disabled="busy || !loaded">{{ t('forms.save') }}</Button></div>
   </form>

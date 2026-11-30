@@ -1,10 +1,19 @@
 import { createI18n, type I18n } from 'vue-i18n'
 import en from './locales/en'
 
-// The languages the console is translated into.
-export const locales = [{ code: 'en', name: 'English' }] as const
+// The languages the console is translated into, each by its own name. A
+// locale marked beta has not been reviewed by a fluent speaker yet (LR46-3);
+// the language menu says so. Add a language: copy locales/en.ts to
+// locales/<code>.ts, translate it and list it here (docs/i18n.md).
+export const locales: readonly { code: string; name: string; beta?: boolean }[] = [
+  { code: 'en', name: 'English' },
+]
 
-export type Locale = (typeof locales)[number]['code']
+export type Locale = string
+
+// Catalogs other than English load on demand, one chunk per language, so
+// shipping more languages does not grow the console's main bundle.
+const loaders = import.meta.glob<{ default: Record<string, unknown> }>(['./locales/*.ts', '!./locales/*.test.ts', '!./locales/en.ts'])
 
 // The Composition API flavour of vue-i18n's instance, which the console uses.
 export type ConsoleI18n = I18n<Record<string, never>, Record<string, never>, Record<string, never>, string, false>
@@ -53,6 +62,25 @@ export function savedLocale(): Locale {
     if (v) return v
   }
   return 'en'
+}
+
+// loadLocale makes sure l's messages are in the instance. A catalog that
+// fails to load leaves the locale on the English fallback.
+export async function loadLocale(i18n: ConsoleI18n, l: Locale): Promise<void> {
+  if (l === 'en' || i18n.global.availableLocales.includes(l)) return
+  const load = loaders[`./locales/${l}.ts`]
+  if (!load) return
+  try {
+    i18n.global.setLocaleMessage(l, (await load()).default as never)
+  } catch {
+    // Network or chunk failure: English stays.
+  }
+}
+
+// switchLocale loads l's catalog, then applies it.
+export async function switchLocale(i18n: ConsoleI18n, l: Locale): Promise<void> {
+  await loadLocale(i18n, l)
+  applyLocale(i18n, l)
 }
 
 // applyLocale switches the instance to l and marks the page's language. It
