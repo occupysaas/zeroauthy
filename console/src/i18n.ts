@@ -19,6 +19,15 @@ export const locales: readonly { code: string; name: string; beta?: boolean }[] 
   { code: 'zh', name: '简体中文', beta: true },
   { code: 'ko', name: '한국어', beta: true },
   { code: 'tr', name: 'Türkçe', beta: true },
+  { code: 'uk', name: 'Українська', beta: true },
+  { code: 'cs', name: 'Čeština', beta: true },
+  { code: 'da', name: 'Dansk', beta: true },
+  { code: 'fi', name: 'Suomi', beta: true },
+  { code: 'nb', name: 'Norsk bokmål', beta: true },
+  { code: 'ro', name: 'Română', beta: true },
+  { code: 'hu', name: 'Magyar', beta: true },
+  { code: 'id', name: 'Bahasa Indonesia', beta: true },
+  { code: 'vi', name: 'Tiếng Việt', beta: true },
 ]
 
 export type Locale = string
