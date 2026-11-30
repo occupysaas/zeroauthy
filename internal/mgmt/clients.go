@@ -702,7 +702,11 @@ func (h *Handlers) clientView(ctx context.Context, tn *store.Tenant, c *store.Cl
 	leeway := c.RefreshToken.Leeway
 	created := c.CreatedAt.UTC()
 	authMethod := mgmtapi.TokenEndpointAuthMethod(c.TokenEndpointAuthMethod)
-	v := mgmtapi.Client{ClientMetadata: &c.Metadata,
+	metadata := c.Metadata
+	if metadata == nil {
+		metadata = map[string]string{} // Auth0 answers {} rather than null
+	}
+	v := mgmtapi.Client{ClientMetadata: &metadata,
 		Tenant: tn.Name, ClientId: c.ClientID, Name: c.Name,
 		AppType: mgmtapi.AppType(c.AppType), IsFirstParty: c.IsFirstParty,
 		OidcConformant: true,

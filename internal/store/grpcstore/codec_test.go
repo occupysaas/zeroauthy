@@ -163,6 +163,7 @@ func TestTenantRoundTrip(t *testing.T) {
 
 func TestClientRoundTrip(t *testing.T) {
 	roundTrip(t, "full", &store.Client{
+		Metadata:   map[string]string{"tier": "gold"},
 		IDTokenAlg: "PS256", Addons: fullSAMLAddons(), ClientAliases: []string{"urn:rp", "https://rp.example/"}, FormTemplate: "<form></form>", OIDCSupport: &store.OIDCSupport{IsAllowed: true, AllowAllScopes: ptr(true), AllowedScopes: []string{"email"}}, OIDCLogout: &store.OIDCLogout{BackchannelURLs: []string{"https://rp.example/logout"}, InitiatorsMode: "custom", Initiators: []string{"rp-logout", "idp-logout"}, IncludeSessionMetadata: ptr(true)},
 		RequireProofOfPossession: true, TokenQuota: &store.TokenQuota{Enforce: true, PerHour: 6, PerDay: 15},
 		TenantID: "ten", ClientID: "cid", Name: "App", AppType: store.AppTypeRegularWeb, InitiateLoginURI: "https://app.example/login?keep=yes",
@@ -383,7 +384,7 @@ func TestAuthTransactionRoundTrip(t *testing.T) {
 		Origin:   "https://login.example",
 		TenantID: "ten", ID: "st", CookieHash: "ch", CSRFToken: "csrf", ClientID: "cid",
 		Params:      map[string]string{"scope": "openid profile", "state": "xyz", "empty": ""},
-		HostedState: store.HostedLoginState{Step: "password", Identifier: "ada@example.test", ConnectionID: "db", PromptFields: map[string]string{"ulp-team": "blue"}, FormFields: map[string]string{"ulp-team": "text"}, Revision: 1, FormConfigRevision: 2, FormScreen: "login-password", FormLanguage: "en"},
+		HostedState: store.HostedLoginState{Step: "password", Identifier: "ada@example.test", ConnectionID: "db", PromptFields: map[string]string{"ulp-team": "blue"}, FormFields: map[string]string{"ulp-team": "text"}, Revision: 1, FormConfigRevision: 2, FormScreen: "login-password", FormLanguage: "en", ACULScreen: "login-password"},
 		ExpiresAt:   nanoTime.Add(time.Hour), CreatedAt: nanoTime,
 	}, authTransactionToPB, authTransactionFromPB)
 	roundTrip(t, "empty", &store.AuthTransaction{Params: map[string]string{}}, authTransactionToPB, authTransactionFromPB)
