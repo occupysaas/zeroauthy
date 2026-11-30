@@ -8,10 +8,11 @@ import { useTenant } from '../../context'
 import Banner from '../../ui/Banner.vue'
 import Editor from './Editor.vue'
 import Preview from './Preview.vue'
+import Rendering from './Rendering.vue'
 const { t } = useI18n()
 const tenant = useTenant()
 const tab = ref('branding')
-const tabs = ['branding', 'theme', 'template', 'prompts', 'text', 'partials', 'preview']
+const tabs = ['branding', 'theme', 'template', 'prompts', 'text', 'partials', 'rendering', 'preview']
 const route = useRoute()
 watch(() => route.query.tab, value => { if (typeof value === 'string' && tabs.includes(value)) tab.value = value }, { immediate: true })
 const edits = ref<Record<string, { value: BrandingObject; invalid: boolean }>>({})
@@ -25,8 +26,9 @@ const invalid = computed(() => Object.values(edits.value).some(e => e.invalid))
     <Banner v-if="tenant.seeded" kind="warn">{{ t('seededBanner') }}</Banner>
     <Banner v-if="tenant.reserved" kind="info">{{ t('branding.reserved') }}</Banner>
     <TabsRoot v-model="tab">
-      <TabsList class="tabs flex-wrap" :aria-label="t('nav.branding')"><TabsTrigger v-for="kind in tabs" :key="kind" class="tab" :value="kind">{{ t(`branding.tabs.${kind}`) }}</TabsTrigger></TabsList>
-      <TabsContent v-for="kind in tabs.filter(k => k !== 'preview')" v-show="tab === kind" :key="kind" :value="kind" force-mount><Editor :key="tenant.host + kind" :kind="kind" @draft="edits[kind] = $event" /></TabsContent>
+      <TabsList class="tabs flex-wrap" :aria-label="t('nav.branding')"><TabsTrigger v-for="kind in tabs" :key="kind" class="tab" :value="kind">{{ t(kind === 'rendering' ? 'rendering.title' : `branding.tabs.${kind}`) }}</TabsTrigger></TabsList>
+      <TabsContent v-for="kind in tabs.filter(k => !['preview', 'rendering'].includes(k))" v-show="tab === kind" :key="kind" :value="kind" force-mount><Editor :key="tenant.host + kind" :kind="kind" @draft="edits[kind] = $event" /></TabsContent>
+      <TabsContent value="rendering" force-mount v-show="tab === 'rendering'"><Rendering :key="tenant.host" /></TabsContent>
       <TabsContent value="preview" force-mount v-show="tab === 'preview'"><Preview :overrides="overrides" :invalid="invalid" /></TabsContent>
     </TabsRoot>
   </div>

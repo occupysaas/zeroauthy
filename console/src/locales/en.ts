@@ -2,6 +2,7 @@ import logInventory from '../../../internal/logrules/inventory.json'
 // The English catalog: every string the console shows. Other languages
 // follow this shape (MessageSchema); vue-i18n checks keys against it.
 const en = {
+ rendering: {"title": "Rendering", "screen": "Screen", "mode": "Rendering mode", "standard": "Standard", "advanced": "Advanced", "stored": "Stored, not served on zeroauthy", "disableHead": "Disable default head tags", "template": "Use page template", "head": "Head tags", "sriHint": "Compute the hash of the deployed asset, then prefix it with sha384-:", "sriRequired": "A valid SRI integrity hash is required.", "scriptRequired": "Advanced rendering requires a script.", "tag": "Tag", "remove": "Remove", "add": "Add", "context": "Context items", "key": "Key", "filters": "Filters", "match": "Match type", "includes": "Include any match", "excludes": "Exclude any match", "clients": "Applications", "organizations": "Organizations", "domains": "Domains", "metadata": "Metadata (JSON object with one key)", "invalid": "Enter a valid value."},
  saml37: {
   tab: 'SAML2 Web App', enable: 'Enable the SAML2 Web App add-on', settings: 'Add-on settings (JSON)', settingsHint: 'Auth0 SAML2 Web App members such as audience, mappings, signResponse and nameIdentifierProbes. An empty object uses the defaults.',
   invalidJSON: 'Enter a JSON object.', usage: 'Usage', loginURL: 'Identity provider login URL', metadata: 'Identity provider metadata', logoutURL: 'Single logout URL', issuer: 'Issuer',

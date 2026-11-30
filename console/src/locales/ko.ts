@@ -4,6 +4,7 @@ import type { MessageSchema } from './en'
 // English uses literal types; widen the values while checking every key below.
 type Catalog<T> = { [K in keyof T]: T[K] extends string ? string : Catalog<T[K]> }
 const ko: MessageSchema = {
+ rendering: {"title": "렌더링", "screen": "화면", "mode": "렌더링 모드", "standard": "표준", "advanced": "고급", "stored": "저장되지만 zeroauthy에서 제공되지 않음", "disableHead": "기본 헤드 태그 사용 안 함", "template": "페이지 템플릿 사용", "head": "헤드 태그", "sriHint": "배포된 파일의 해시를 계산한 후 sha384- 접두사를 붙이세요:", "sriRequired": "유효한 SRI 해시가 필요합니다.", "scriptRequired": "고급 렌더링에는 스크립트가 필요합니다.", "tag": "태그", "remove": "삭제", "add": "추가", "context": "컨텍스트 항목", "key": "키", "filters": "필터", "match": "일치 유형", "includes": "하나라도 일치하면 포함", "excludes": "하나라도 일치하면 제외", "clients": "애플리케이션", "organizations": "조직", "domains": "도메인", "metadata": "메타데이터 (키 하나를 가진 JSON 객체)", "invalid": "유효한 값을 입력하세요."},
  saml37: {
   tab: "SAML2 Web App", enable: "SAML2 Web App 추가 기능 활성화", settings: "애드온 설정(JSON)", settingsHint: "Auth0 SAML2 Web App 멤버(예: audience, mappings, signResponse 및 nameIdentifierProbes) 빈 개체는 기본값을 사용합니다.",
   invalidJSON: "JSON 객체를 입력하세요.", usage: "사용법", loginURL: "ID 공급자 로그인 URL", metadata: "ID 공급자 메타데이터", logoutURL: "싱글 로그아웃 URL", issuer: "발급자",

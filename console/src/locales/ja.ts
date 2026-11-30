@@ -4,6 +4,7 @@ import type { MessageSchema } from './en'
 // English uses literal types; widen the values while checking every key below.
 type Catalog<T> = { [K in keyof T]: T[K] extends string ? string : Catalog<T[K]> }
 const ja: MessageSchema = {
+ rendering: {"title": "レンダリング", "screen": "画面", "mode": "レンダリングモード", "standard": "標準", "advanced": "高度", "stored": "保存されますが zeroauthy では配信されません", "disableHead": "既定のヘッドタグを無効にする", "template": "ページテンプレートを使用する", "head": "ヘッドタグ", "sriHint": "配信するファイルのハッシュを計算し、先頭に sha384- を付けてください：", "sriRequired": "有効な SRI ハッシュが必要です。", "scriptRequired": "高度なレンダリングにはスクリプトが必要です。", "tag": "タグ", "remove": "削除", "add": "追加", "context": "コンテキスト項目", "key": "キー", "filters": "フィルター", "match": "一致の種類", "includes": "いずれかの一致を含める", "excludes": "いずれかの一致を除外する", "clients": "アプリケーション", "organizations": "組織", "domains": "ドメイン", "metadata": "メタデータ（キーが1つの JSON オブジェクト）", "invalid": "有効な値を入力してください。"},
  saml37: {
   tab: "SAML2 Web App", enable: "SAML2 Web App アドオンを有効にする", settings: "アドオン設定 (JSON)", settingsHint: "Auth0 SAML2 Web App メンバー (audience、mappings、signResponse、nameIdentifierProbes など)。空のオブジェクトではデフォルトが使用されます。",
   invalidJSON: "JSON オブジェクトを入力してください。", usage: "使用法", loginURL: "ID プロバイダーのログイン URL", metadata: "ID プロバイダーのメタデータ", logoutURL: "シングルログアウト URL", issuer: "発行者",
