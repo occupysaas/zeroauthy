@@ -59,6 +59,8 @@ func (h *Handlers) UpdateProtection(w http.ResponseWriter, r *http.Request, feat
 	}
 	var out store.ProtectionSettings
 	err = h.Store.WithTx(r.Context(), func(tx store.Store) error {
+		h := h.withKeyStore(tx)
+		_ = h
 		current, e := tx.Tenants().Get(r.Context(), resolved(r).ID)
 		if e != nil {
 			return e

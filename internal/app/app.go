@@ -212,9 +212,20 @@ func build(ctx context.Context, cfg *config.Config, log *slog.Logger, st store.S
 	if err := federation.PreflightMicrosoftIdentities(ctx, st); err != nil {
 		return nil, err
 	}
-	wrapper, err := keys.NewLocalWrapper(masterKey)
+	previous, err := cfg.Security.PreviousMasterKeyBytes()
 	if err != nil {
 		return nil, err
+	}
+	wrapper, err := keys.NewTenantWrapper(ctx, st, masterKey, previous)
+	if err != nil {
+		return nil, err
+	}
+	wrapper.TLSDeploymentID = cfg.Server.ACME.DeploymentID
+	wrapper.TLSDirectoryURL = cfg.Server.ACME.DirectoryURL
+	if n, err := wrapper.RewrapRoots(ctx); err != nil {
+		return nil, fmt.Errorf("app: %w", err)
+	} else {
+		log.Info("key hierarchy root rewrap completed", "rewrapped", n)
 	}
 	if err := keys.CheckMasterKey(ctx, st, wrapper); err != nil {
 		return nil, fmt.Errorf("app: %w", err)

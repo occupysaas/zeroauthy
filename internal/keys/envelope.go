@@ -1,8 +1,11 @@
 package keys
 
 import (
+	"bytes"
 	"crypto/rand"
+	"encoding/binary"
 	"encoding/json"
+	"errors"
 	"fmt"
 )
 
@@ -37,6 +40,9 @@ func sealVersion(w Wrapper, plaintext, aad []byte, version int, kid string) ([]b
 	if err != nil {
 		return nil, err
 	}
+	if version == 2 {
+		wrapped = append(binary.BigEndian.AppendUint32(nil, uint32(len(aad))), append(aad, wrapped...)...)
+	}
 	return json.Marshal(envelope{Version: version, TMK: kid, DEK: wrapped, CT: ct})
 }
 
@@ -61,7 +67,15 @@ func parseEnvelope(blob []byte) (envelope, error) {
 	return env, nil
 }
 func openEnvelope(w Wrapper, env envelope, aad []byte) ([]byte, error) {
-	dek, err := w.Unwrap(env.DEK, aad)
+	wrapped := env.DEK
+	if env.Version == 2 {
+		binding, ct, err := dekBinding(wrapped)
+		if err != nil || !bytes.Equal(binding, aad) {
+			return nil, errors.New("keys: envelope binding mismatch")
+		}
+		wrapped = ct
+	}
+	dek, err := w.Unwrap(wrapped, aad)
 	if err != nil {
 		return nil, err
 	}
@@ -70,4 +84,15 @@ func openEnvelope(w Wrapper, env envelope, aad []byte) ([]byte, error) {
 		return nil, err
 	}
 	return gcmOpen(aead, env.CT, aad)
+}
+
+func dekBinding(blob []byte) ([]byte, []byte, error) {
+	if len(blob) < 4 {
+		return nil, nil, errors.New("keys: malformed wrapped DEK")
+	}
+	n := uint64(binary.BigEndian.Uint32(blob))
+	if n > uint64(len(blob)-4) || n > 1024*1024 {
+		return nil, nil, errors.New("keys: malformed wrapped DEK")
+	}
+	return blob[4 : 4+int(n)], blob[4+int(n):], nil
 }

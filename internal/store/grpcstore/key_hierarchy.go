@@ -17,13 +17,18 @@ import (
 // KeyHierarchyCapabilities answers version 1.
 
 type hierarchyArgs struct {
-	TenantID, ID string
-	Key          *store.HierarchyKey
-	Revision     int64
+	TenantID, ID, From string
+	Key                *store.HierarchyKey
+	Revision           int64
+	Take               int
+	Record             store.SealedRecord
+	Data               []byte
 }
 type hierarchyResult struct {
-	Key  *store.HierarchyKey
-	Keys []*store.HierarchyKey
+	Key     *store.HierarchyKey
+	Keys    []*store.HierarchyKey
+	Records []store.SealedRecord
+	Next    string
 }
 
 func (c *Client) CheckKeyHierarchySupport(ctx context.Context) error {
@@ -116,6 +121,25 @@ func (s *Server) KeyHierarchyCall(ctx context.Context, q *storev1.CIBACallReques
 			return err
 		}
 		switch q.Method {
+		case "ListHierarchyKeysPage":
+			p, ok := st.(store.KeyHierarchyPager)
+			if !ok {
+				return store.ErrKeyHierarchyUnavailable
+			}
+			r.Keys, r.Next, err = p.ListHierarchyKeysPage(ctx, a.From, a.Take)
+		case "ListSealedRecords":
+			rr, ok := st.(store.SealedRecordStore)
+			if !ok {
+				return store.ErrKeyHierarchyUnavailable
+			}
+			r.Records, r.Next, err = rr.ListSealedRecords(ctx, a.TenantID, a.From, a.Take)
+		case "CompareAndSwapSealedRecord":
+			rr, ok := st.(store.SealedRecordStore)
+			if !ok {
+				return store.ErrKeyHierarchyUnavailable
+			}
+			return rr.CompareAndSwapSealedRecord(ctx, a.Record, a.Data)
+
 		case "CreateHierarchyKey":
 			if a.Key == nil {
 				return store.ErrInvalid
@@ -140,4 +164,18 @@ func (s *Server) KeyHierarchyCall(ctx context.Context, q *storev1.CIBACallReques
 		return nil, e
 	}
 	return &storev1.CIBACallResult{Result: raw, Error: errToPB(err)}, nil
+}
+
+func (c *Client) ListSealedRecords(ctx context.Context, t, from string, take int) ([]store.SealedRecord, string, error) {
+	r, err := c.hierarchyCall(ctx, "ListSealedRecords", hierarchyArgs{TenantID: t, From: from, Take: take})
+	return r.Records, r.Next, err
+}
+func (c *Client) CompareAndSwapSealedRecord(ctx context.Context, old store.SealedRecord, data []byte) error {
+	_, err := c.hierarchyCall(ctx, "CompareAndSwapSealedRecord", hierarchyArgs{Record: old, Data: data})
+	return err
+}
+
+func (c *Client) ListHierarchyKeysPage(ctx context.Context, from string, take int) ([]*store.HierarchyKey, string, error) {
+	r, err := c.hierarchyCall(ctx, "ListHierarchyKeysPage", hierarchyArgs{From: from, Take: take})
+	return r.Keys, r.Next, err
 }

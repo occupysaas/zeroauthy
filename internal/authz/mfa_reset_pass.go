@@ -46,7 +46,7 @@ func (h *Handlers) storeMFAResetPass(ctx context.Context, tx store.Store, res te
 	if err != nil {
 		return err
 	}
-	sealed, err := keys.SealBound(h.Wrapper, "hosted-reset-mfa-pass/v1", []string{res.Tenant.ID, id, res.Origin()}, plain)
+	sealed, err := keys.SealBound(keys.ForStore(h.Wrapper, tx), "hosted-reset-mfa-pass/v1", []string{res.Tenant.ID, id, res.Origin()}, plain)
 	if err != nil {
 		return err
 	}
@@ -83,7 +83,7 @@ func (h *Handlers) ValidateMFAResetPass(ctx context.Context, r *http.Request, re
 	if err != nil {
 		return "", invalid
 	}
-	plain, err := keys.OpenBound(h.Wrapper, "hosted-reset-mfa-pass/v1", []string{res.Tenant.ID, id, res.Origin()}, raw)
+	plain, err := keys.OpenBound(keys.ForStore(h.Wrapper, st), "hosted-reset-mfa-pass/v1", []string{res.Tenant.ID, id, res.Origin()}, raw)
 	if err != nil {
 		return "", invalid
 	}

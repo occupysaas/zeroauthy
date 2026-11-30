@@ -37,3 +37,24 @@ func (s *capture) CompareAndSwapHierarchyKey(ctx context.Context, k *store.Hiera
 	}
 	return r.CompareAndSwapHierarchyKey(ctx, k, rev)
 }
+func (s *capture) ListSealedRecords(ctx context.Context, t, from string, take int) ([]store.SealedRecord, string, error) {
+	r, ok := s.Store.(store.SealedRecordStore)
+	if !ok {
+		return nil, "", store.ErrKeyHierarchyUnavailable
+	}
+	return r.ListSealedRecords(ctx, t, from, take)
+}
+func (s *capture) CompareAndSwapSealedRecord(ctx context.Context, old store.SealedRecord, data []byte) error {
+	r, ok := s.Store.(store.SealedRecordStore)
+	if !ok {
+		return store.ErrKeyHierarchyUnavailable
+	}
+	return r.CompareAndSwapSealedRecord(ctx, old, data)
+}
+func (s *capture) ListHierarchyKeysPage(ctx context.Context, from string, take int) ([]*store.HierarchyKey, string, error) {
+	p, ok := s.Store.(store.KeyHierarchyPager)
+	if !ok {
+		return nil, "", store.ErrKeyHierarchyUnavailable
+	}
+	return p.ListHierarchyKeysPage(ctx, from, take)
+}

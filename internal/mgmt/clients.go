@@ -381,6 +381,8 @@ func (h *Handlers) CreateClient(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	err = h.Store.WithTx(r.Context(), func(tx store.Store) error {
+		h := h.withKeyStore(tx)
+		_ = h
 		if body["oidc_support"] != nil || body["oidc_logout"] != nil || store.ClientNeedsOIDCLogout(c) {
 			if err := checkOIDCSupportWrite(r.Context(), tx); err != nil {
 				return err
@@ -460,6 +462,8 @@ func (h *Handlers) UpdateClient(w http.ResponseWriter, r *http.Request, id strin
 	}
 	var out *store.Client
 	err = h.Store.WithTx(r.Context(), func(tx store.Store) error {
+		h := h.withKeyStore(tx)
+		_ = h
 		c, err := tx.Clients().Get(r.Context(), tn.ID, id)
 		if errors.Is(err, store.ErrNotFound) {
 			return errClientNotFound
@@ -552,6 +556,8 @@ func (h *Handlers) DeleteClient(w http.ResponseWriter, r *http.Request, id strin
 	}
 	deleted := false
 	err := h.Store.WithTx(r.Context(), func(tx store.Store) error {
+		h := h.withKeyStore(tx)
+		_ = h
 		err := tx.Clients().Delete(r.Context(), tn.ID, id)
 		if errors.Is(err, store.ErrNotFound) {
 			return nil
@@ -596,6 +602,8 @@ func (h *Handlers) RotateClientSecret(w http.ResponseWriter, r *http.Request, id
 	}
 	var out *store.Client
 	err := h.Store.WithTx(r.Context(), func(tx store.Store) error {
+		h := h.withKeyStore(tx)
+		_ = h
 		c, err := tx.Clients().Get(r.Context(), tn.ID, id)
 		if errors.Is(err, store.ErrNotFound) {
 			return errClientNotFound

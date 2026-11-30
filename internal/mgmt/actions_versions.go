@@ -118,6 +118,8 @@ func (h *Handlers) DeployActionVersion(w http.ResponseWriter, r *http.Request, i
 	}
 	var out *store.ActionVersion
 	err = h.Store.WithTx(r.Context(), func(tx store.Store) error {
+		h := h.withKeyStore(tx)
+		_ = h
 		v, err := tx.Actions().Deploy(r.Context(), resolved(r).ID, id, versionID)
 		if err != nil {
 			return err

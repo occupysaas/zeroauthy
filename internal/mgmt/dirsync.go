@@ -260,6 +260,8 @@ func (h *Handlers) UpdateDirectoryProvisioning(w http.ResponseWriter, r *http.Re
 	}
 	var out *store.DirectoryProvisioning
 	err = h.Store.WithTx(r.Context(), func(tx store.Store) error {
+		h := h.withKeyStore(tx)
+		_ = h
 		p, err := tx.DirectorySync().GetProvisioning(r.Context(), c.TenantID, c.ID)
 		if err != nil {
 			return err
@@ -327,6 +329,8 @@ func (h *Handlers) CreateDirectorySynchronization(w http.ResponseWriter, r *http
 	now := h.now()
 	var syncID string
 	err = h.Store.WithTx(r.Context(), func(tx store.Store) error {
+		h := h.withKeyStore(tx)
+		_ = h
 		p, err := tx.DirectorySync().GetProvisioning(r.Context(), c.TenantID, c.ID)
 		if err != nil {
 			return err
@@ -391,6 +395,8 @@ func (h *Handlers) changeGroups(w http.ResponseWriter, r *http.Request, id strin
 		return
 	}
 	err = h.Store.WithTx(r.Context(), func(tx store.Store) error {
+		h := h.withKeyStore(tx)
+		_ = h
 		cur, err := tx.DirectorySync().ListGroups(r.Context(), c.TenantID, c.ID)
 		if err != nil {
 			return err

@@ -1,5 +1,5 @@
 CREATE TABLE tenant_master_keys (
- tenant_id VARCHAR(255) NOT NULL,
+ tenant_id VARCHAR(64) NOT NULL,
  kid VARCHAR(64) NOT NULL,
  key_type VARCHAR(32) NOT NULL,
  state VARCHAR(32) NOT NULL,
@@ -14,9 +14,9 @@ CREATE TABLE tenant_master_keys (
  PRIMARY KEY (tenant_id, kid),
  UNIQUE (tenant_id, slot),
  FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON DELETE CASCADE
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_bin;
 CREATE TABLE customer_root_keys (
- tenant_id VARCHAR(255) NOT NULL,
+ tenant_id VARCHAR(64) NOT NULL,
  kid VARCHAR(64) NOT NULL,
  key_type VARCHAR(32) NOT NULL,
  state VARCHAR(32) NOT NULL,
@@ -31,4 +31,4 @@ CREATE TABLE customer_root_keys (
  PRIMARY KEY (tenant_id, kid),
  UNIQUE (tenant_id, slot),
  FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON DELETE CASCADE
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_bin;

@@ -57,7 +57,7 @@ func (e *Engine) EnqueueInvitation(ctx context.Context, tx store.Store, in Invit
 		}
 	}
 	if err == nil && provider.Enabled && provider.Name != "custom" {
-		plain, openErr := keys.OpenEmailProvider(e.Secrets, in.TenantID, provider.Name, provider.SealedCredentials)
+		plain, openErr := keys.OpenEmailProvider(keys.ForStore(e.Secrets, tx), in.TenantID, provider.Name, provider.SealedCredentials)
 		if openErr != nil {
 			return ErrInvitationProviderConfiguration
 		}
@@ -100,7 +100,7 @@ func (e *Engine) EnqueueInvitation(ctx context.Context, tx store.Store, in Invit
 	}
 	now := e.now()
 	job := &store.ActionJob{TenantID: in.TenantID, ID: "ajob_" + secrets.RandomString(24), Trigger: InvitationDeliveryTrigger, Status: "pending", NextAt: now, CreatedAt: now, UpdatedAt: now, ModuleVersionIDs: ids}
-	job.Sealed, err = keys.SealBound(e.Secrets, jobLabel, []string{job.TenantID, job.ID, job.Trigger}, plain)
+	job.Sealed, err = keys.SealBound(keys.ForStore(e.Secrets, tx), jobLabel, []string{job.TenantID, job.ID, job.Trigger}, plain)
 	if err != nil {
 		return err
 	}

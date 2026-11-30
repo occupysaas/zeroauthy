@@ -63,7 +63,7 @@ func TestActionsStartupSeed(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	wrapper, err := keys.NewLocalWrapper(master)
+	wrapper, err := keys.NewTenantWrapper(context.Background(), a.store, master, nil)
 	if err != nil {
 		t.Fatal(err)
 	}

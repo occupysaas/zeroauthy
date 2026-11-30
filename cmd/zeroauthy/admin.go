@@ -47,16 +47,22 @@ config file), so only someone with access to it can create operators.`,
 			if err != nil {
 				return err
 			}
-			wrapper, err := keys.NewLocalWrapper(masterKey)
-			if err != nil {
-				return err
-			}
+
 			ctx := cmd.Context()
 			st, err := storage.Open(ctx, cfg.Storage.DSN)
 			if err != nil {
 				return err
 			}
 			defer st.Close()
+			previous, err := cfg.Security.PreviousMasterKeyBytes()
+			if err != nil {
+				return err
+			}
+			wrapper, err := keys.NewTenantWrapper(cmd.Context(), st, masterKey, previous)
+			if err != nil {
+				return err
+			}
+
 			// Never write into a schema that is missing or from another version.
 			if m, ok := st.(storage.Migrator); ok {
 				if err := m.CheckSchema(ctx); err != nil {

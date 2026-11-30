@@ -183,6 +183,8 @@ func (h *Handlers) userMFA(w http.ResponseWriter, r *http.Request, route mfarule
 	code := "gd_unenroll"
 	passkeyChange := false
 	err = h.Store.WithTx(r.Context(), func(tx store.Store) error {
+		h := h.withKeyStore(tx)
+		_ = h
 		// Same user lock as service enrollment/proof commits: replace-all,
 		// regeneration and deletions serialize with concurrent authenticators.
 		current, e := tx.Users().GetForUpdate(r.Context(), tid, uid)
@@ -397,6 +399,8 @@ func (h *Handlers) guardianEnrollment(w http.ResponseWriter, r *http.Request, id
 	}
 	var u *store.User
 	err = h.Store.WithTx(r.Context(), func(tx store.Store) error {
+		h := h.withKeyStore(tx)
+		_ = h
 		var e error
 		if u, e = tx.Users().GetForUpdate(r.Context(), tid, a.UserID); e != nil {
 			return e

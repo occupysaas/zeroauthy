@@ -21,6 +21,7 @@ import (
 
 // SigningKeys makes sure the tenant has a current and a next signing key.
 func SigningKeys(ctx context.Context, st store.Store, w keys.Wrapper, tenantID string) error {
+	w = keys.ForStore(w, st)
 	if w == nil {
 		return errors.New("tenantsetup: a master key wrapper is required for signing keys")
 	}

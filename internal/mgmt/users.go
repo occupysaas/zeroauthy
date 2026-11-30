@@ -655,6 +655,8 @@ func (h *Handlers) CreateUser(w http.ResponseWriter, r *http.Request) {
 	}
 	u.Identities = []store.Identity{ident}
 	err = h.Store.WithTx(ctx, func(tx store.Store) error {
+		h := h.withKeyStore(tx)
+		_ = h
 		if err := tx.Users().Create(ctx, u); errors.Is(err, store.ErrConflict) {
 			return errUserExists
 		} else if err != nil {
@@ -922,6 +924,8 @@ func (h *Handlers) UpdateUser(w http.ResponseWriter, r *http.Request, id string)
 	now := h.now()
 	var out *store.User
 	err = h.Store.WithTx(ctx, func(tx store.Store) error {
+		h := h.withKeyStore(tx)
+		_ = h
 		if err := lockSystemOperators(ctx, tx, resolved(r)); err != nil {
 			return err
 		}
@@ -1178,6 +1182,8 @@ func (h *Handlers) deleteUser(r *http.Request, id string) error {
 		return repo.ListConnectedAccounts(ctx, tn.ID, store.ConnectedAccountFilter{UserID: id})
 	})
 	err = h.Store.WithTx(ctx, func(tx store.Store) error {
+		h := h.withKeyStore(tx)
+		_ = h
 		if err := lockSystemOperators(ctx, tx, tn); err != nil {
 			return err
 		}

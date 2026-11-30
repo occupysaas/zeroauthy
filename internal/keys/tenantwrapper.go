@@ -15,10 +15,11 @@ import (
 // TenantWrapper resolves keys from storage on every operation: replicas never
 // keep sealing with a key that another replica has retired.
 type TenantWrapper struct {
-	Store      store.Store
-	CurrentKID string
-	roots      map[string]*LocalWrapper
-	enabled    bool
+	Store                            store.Store
+	CurrentKID                       string
+	roots                            map[string]*LocalWrapper
+	enabled                          bool
+	TLSDeploymentID, TLSDirectoryURL string
 }
 
 func RootKID(key []byte) string { sum := sha256.Sum256(key); return hex.EncodeToString(sum[:8]) }
@@ -57,14 +58,14 @@ func (w *TenantWrapper) rootFor(ctx context.Context, r store.KeyHierarchyStore, 
 	}
 	k, err := r.GetHierarchyKey(ctx, t, kid)
 	if err != nil {
-		return nil, fmt.Errorf("keys: missing root %s", kid)
+		return nil, fmt.Errorf("keys: missing master key root %s", kid)
 	}
 	if k.Type != store.CustomerRootKey || k.State != "active" {
-		return nil, fmt.Errorf("keys: missing root %s", kid)
+		return nil, fmt.Errorf("keys: missing master key root %s", kid)
 	}
 	root := w.roots[k.ParentKID]
 	if root == nil {
-		return nil, fmt.Errorf("keys: missing root %s", k.ParentKID)
+		return nil, fmt.Errorf("keys: missing master key root %s", k.ParentKID)
 	}
 	raw, err := root.Unwrap(k.Wrapped, hierarchyAAD(k))
 	if err != nil {
@@ -172,4 +173,16 @@ func unsealTenant(w Wrapper, t string, b, a []byte) ([]byte, error) {
 		return openEnvelope(key, env, a)
 	}
 	return unseal(w, b, a)
+}
+
+// ForStore binds an existing wrapper to the caller's transaction view. Every
+// service that seals inside WithTx must pass that view, just as it does for
+// other repositories. No process-local key cache or goroutine-local state.
+func ForStore(w Wrapper, s store.Store) Wrapper {
+	if tw, ok := w.(*TenantWrapper); ok {
+		n := *tw
+		n.Store = s
+		return &n
+	}
+	return w
 }

@@ -21,6 +21,13 @@ func (s *Store) CreateHierarchyKey(_ context.Context, k *store.HierarchyKey) err
 	}
 	s.lock()
 	defer s.unlock()
+	if k.Type == store.TenantMasterKey && k.State == "active" {
+		for _, root := range s.hierarchyKeys {
+			if root.TenantID == k.TenantID && root.Type == store.CustomerRootKey && root.State == "active" && root.KID != k.ParentKID {
+				return store.ErrConflict
+			}
+		}
+	}
 	id := key{k.TenantID, k.KID}
 	if s.hierarchyKeys[id] != nil || s.hierarchySlotTaken(k) {
 		return store.ErrConflict
@@ -69,4 +76,35 @@ func (s *Store) CompareAndSwapHierarchyKey(_ context.Context, k *store.Hierarchy
 	n.Revision = rev + 1
 	s.hierarchyKeys[id] = n
 	return nil
+}
+
+func (s *Store) ListHierarchyKeysPage(ctx context.Context, from string, take int) ([]*store.HierarchyKey, string, error) {
+	s.readLock()
+	defer s.readUnlock()
+	if err := ctx.Err(); err != nil {
+		return nil, "", err
+	}
+	if take < 1 || take > 100 {
+		take = 100
+	}
+	out := []*store.HierarchyKey{}
+	for _, k := range s.hierarchyKeys {
+		if k.TenantID+"\x00"+k.KID <= from {
+			continue
+		}
+		out = append(out, k.Clone())
+		slices.SortFunc(out, func(a, b *store.HierarchyKey) int {
+			return cmp.Compare(a.TenantID+"\x00"+a.KID, b.TenantID+"\x00"+b.KID)
+		})
+		if len(out) > take+1 {
+			out = out[:take+1]
+		}
+	}
+	next := ""
+	if len(out) > take {
+		out = out[:take]
+		k := out[len(out)-1]
+		next = k.TenantID + "\x00" + k.KID
+	}
+	return out, next, nil
 }
