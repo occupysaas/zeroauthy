@@ -52,6 +52,11 @@ func (h *Handlers) preparePasskey(r *http.Request, f *flow, data *ui.LoginStageD
 	if err != nil {
 		return err
 	}
+	// Passkey-first offers both entry points before password continuation. It
+	// does not bypass the connection, RP ID or storage prerequisites above.
+	if f.config != nil && f.config.Prompts["webauthn_platform_first_factor"] == true {
+		p.ChallengeUI = "both"
+	}
 	data.Passkey = &ui.WebAuthnData{ChallengeID: issued.ID, PublicKey: json.RawMessage(options), Mediation: p.ChallengeUI}
 	return nil
 }

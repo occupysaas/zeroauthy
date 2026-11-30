@@ -13,7 +13,7 @@ import (
 	"github.com/zeroauthy/zeroauthy/internal/store"
 )
 
-const domainTemplate = `<html><head>{% auth0:head %}</head><body><p id="cd">[{{ custom_domain.domain }}|{{ custom_domain.domain_metadata.brand }}|{{ custom_domain.origin_host }}]</p>{% auth0:widget %}</body></html>`
+const domainTemplate = `<html><head>{% auth0:head %}</head><body><p id="cd">[{{ transaction.custom_domain.domain }}|{{ custom_domain.domain_metadata.brand }}|{{ custom_domain.origin_host }}]</p>{% auth0:widget %}</body></html>`
 
 // Hosted templates see the public custom domain and its metadata only, from
 // the admitted request; canonical requests see none; preview is synthetic.

@@ -414,3 +414,16 @@ func TestUsersMultifactorBatched(t *testing.T) {
 		t.Fatalf("MFA loads for page: %d lists, %d batches", m.lists, m.batches)
 	}
 }
+
+func TestPhoneGuardianEnrollmentTicket(t *testing.T) {
+	e, uid := mfaUser(t)
+	r, out := mfaCall(t, e.clientsEnv, "CreateGuardianEnrollmentTicket", "", "", map[string]any{"user_id": uid, "factor": "phone"}, "")
+	if r.Code != 200 {
+		t.Fatalf("phone ticket: %d %s", r.Code, r.Body)
+	}
+	raw := out.(map[string]any)["ticket_id"].(string)
+	ticket, err := e.st.MFA().PeekTicket(t.Context(), e.tn.ID, secrets.HashToken(raw), e.h.Now())
+	if err != nil || ticket.Factor != "phone" {
+		t.Fatalf("phone ticket not stored: %+v %v", ticket, err)
+	}
+}

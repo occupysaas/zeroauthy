@@ -903,3 +903,45 @@ func TestHostedPasskeyRetrySnapshotCollision(t *testing.T) {
 		t.Fatal("collision overwrote immutable snapshot")
 	}
 }
+
+// The Universal Login prompt setting requests both passkey entry points while
+// retaining the connection prerequisites and the normal password continuation.
+func TestPasskeyFirstPasswordFallback(t *testing.T) {
+	e, _, _, _ := passkeyEnv(t)
+	ctx := context.Background()
+	tn, _ := e.st.Tenants().GetByName(ctx, "acme")
+	cfg, _ := e.st.HostedLogins().Get(ctx, tn.ID)
+	cfg.Prompts["webauthn_platform_first_factor"] = true
+	if err := e.st.HostedLogins().Put(ctx, cfg, cfg.Revision); err != nil {
+		t.Fatal(err)
+	}
+	conn, _ := e.st.Connections().GetByName(ctx, tn.ID, "Username-Password-Authentication")
+	conn.Extra["passkey_options"] = map[string]any{"challenge_ui": "button"}
+	if err := e.st.Connections().Update(ctx, conn); err != nil {
+		t.Fatal(err)
+	}
+	b := e.browser("acme.example.test")
+	page, state, csrf := b.begin(t)
+	if p := readPasskeyPage(t, page); p.Mediation != "both" || !strings.Contains(page.Body.String(), `autocomplete="username webauthn"`) || !strings.Contains(page.Body.String(), `id="za-passkey-button"`) {
+		t.Fatalf("passkey first not offered: %+v", p)
+	}
+	challenge := readPasskeyPage(t, page)
+	canceled := b.do(t, "POST", "/u/login/passkey", url.Values{"state": {state}, "csrf": {csrf}, "hosted_revision": {revisionFrom(t, page.Body.String())}, "challenge_id": {challenge.ChallengeID}, "webauthn_error": {"NotAllowedError"}})
+	if canceled.Code != 200 {
+		t.Fatalf("cancellation: %d %s", canceled.Code, canceled.Body)
+	}
+	stateMatch, csrfMatch := stateField.FindStringSubmatch(canceled.Body.String()), csrfField.FindStringSubmatch(canceled.Body.String())
+	if stateMatch == nil || csrfMatch == nil {
+		t.Fatal("missing retry form")
+	}
+	state, csrf, page = stateMatch[1], csrfMatch[1], canceled
+	next := b.do(t, "POST", "/u/login", url.Values{"state": {state}, "csrf": {csrf}, "hosted_revision": {revisionFrom(t, page.Body.String())}, "username": {"alice@acme.test"}})
+	if next.Code != 303 || !strings.Contains(next.Header().Get("Location"), "/u/login/password?") {
+		t.Fatalf("identifier: %d %s", next.Code, next.Body)
+	}
+	password := b.do(t, "GET", next.Header().Get("Location"), nil)
+	done := b.do(t, "POST", "/u/login/password", url.Values{"state": {state}, "csrf": {csrf}, "hosted_revision": {revisionFrom(t, password.Body.String())}, "password": {"alice password 1"}})
+	if done.Code != 302 || b.cookies[session.CookieName] == nil {
+		t.Fatalf("password fallback: %d %s", done.Code, done.Body)
+	}
+}

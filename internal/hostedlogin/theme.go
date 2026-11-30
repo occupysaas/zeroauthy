@@ -17,6 +17,7 @@ import (
 type Theme struct {
 	LogoURL, FaviconURL, FontURL, BackgroundImageURL string
 	PrimaryColor, BackgroundColor                    string
+	SocialButtonsLayout                              string
 	Properties                                       map[string]string
 }
 
@@ -263,9 +264,11 @@ func ResolveTheme(c *store.HostedLoginConfig, organization ...*OrgView) (Theme, 
 						t.Properties["--za-widget-logo-margin"] = m[s]
 					}
 				case "social_buttons_layout":
-					if _, ok := themeEnum(value, "top", "bottom"); !ok {
+					s, ok := themeEnum(value, "top", "bottom")
+					if !ok {
 						return Theme{}, ErrTemplate
 					}
+					t.SocialButtonsLayout = s
 				default:
 					return Theme{}, ErrTemplate
 				}

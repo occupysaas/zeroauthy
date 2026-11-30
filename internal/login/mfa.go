@@ -974,7 +974,7 @@ func (h *Handlers) MFATicket(w http.ResponseWriter, r *http.Request) {
 			factors = platformReq.Factors
 			return nil
 		}
-		for _, factor := range []string{"otp", "email", "webauthn-roaming"} {
+		for _, factor := range []string{"otp", "email", "webauthn-roaming", "phone"} {
 			if isWebAuthnMFA(factor) {
 				available, e := h.MFA.WithStore(tx).WebAuthnAvailable(r.Context())
 				if e != nil {
@@ -985,6 +985,18 @@ func (h *Handlers) MFATicket(w http.ResponseWriter, r *http.Request) {
 				}
 			}
 			if ticket.Factor != "" && ticket.Factor != factor {
+				continue
+			}
+			if factor == "phone" {
+				// Guardian calls the configurable factor sms; hosted enrollment
+				// calls it phone. Only offer a working delivery method.
+				methods, e := h.MFA.WithStore(tx).PhoneMethods(r.Context(), res.Tenant.ID)
+				if e != nil {
+					return e
+				}
+				if len(methods) > 0 {
+					factors = append(factors, factor)
+				}
 				continue
 			}
 			if g.Factors[factor] && (factor != "email" || user.EmailVerified && user.Email != "") {

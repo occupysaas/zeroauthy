@@ -383,6 +383,7 @@ func (h *Handlers) mfaTicketResult(w http.ResponseWriter, r *http.Request, res t
 	req := r.WithContext(hostedlogin.WithConfiguration(r.Context(), config))
 	view := ui.RequestTenant(req, t, i18n.ForRequest(t, r, ""))
 	out, err := hostedlogin.RenderPartials(r.Context(), config.Partials["mfa"]["mfa-enroll-result"], map[string]any{
+		"transaction": ui.TransactionVariables(view),
 		"tenant":      map[string]any{"name": view.Name, "support_url": view.SupportURL, "support_email": view.SupportEmail},
 		"application": map[string]any{"name": ""}, "locale": map[string]any{"language": view.L.Lang()},
 		"prompt":   map[string]any{"name": "mfa", "screen": map[string]any{"name": "mfa-enroll-result", "text": view.L.ScreenText("mfa", "mfa-enroll-result")}},

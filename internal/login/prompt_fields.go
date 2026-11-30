@@ -12,6 +12,7 @@ import (
 
 func formVariables(f *flow, prompt, screen string) map[string]any {
 	return map[string]any{
+		"transaction":  ui.TransactionVariables(f.view),
 		"organization": hostedlogin.NewContext(f.view.Organization).Variables()["organization"],
 		"tenant":       map[string]any{"name": f.view.Name, "support_url": f.view.SupportURL, "support_email": f.view.SupportEmail},
 		"application":  map[string]any{"name": f.clientName}, "locale": map[string]any{"language": f.view.L.Lang()},
