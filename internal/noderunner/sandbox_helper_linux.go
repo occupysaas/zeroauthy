@@ -133,6 +133,18 @@ func nativeSandboxProbes(spec sandboxSpec) error {
 			return fmt.Errorf("raw socket probe was not denied by seccomp: %v", err)
 		}
 	}
+	// Allowed: glibc's DNS client sends its A and AAAA queries with
+	// sendmmsg. With zero messages the call sends nothing; seccomp
+	// refusing it (EPERM) would make every hostname lookup fail.
+	if fd, err := unix.Socket(unix.AF_INET, unix.SOCK_DGRAM|unix.SOCK_CLOEXEC, 0); err != nil {
+		return fmt.Errorf("udp socket probe: %v", err)
+	} else {
+		_, _, errno := unix.Syscall6(unix.SYS_SENDMMSG, uintptr(fd), 0, 0, 0, 0, 0)
+		unix.Close(fd)
+		if errno == unix.EPERM {
+			return fmt.Errorf("sendmmsg (DNS queries) denied by seccomp")
+		}
+	}
 	if err := unix.Exec(spec.Node, []string{spec.Node, "-e", "process.exit(99)"}, nil); err != unix.EPERM {
 		return fmt.Errorf("execve probe: %v", err)
 	}

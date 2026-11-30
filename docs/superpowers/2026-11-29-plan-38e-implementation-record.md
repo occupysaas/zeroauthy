@@ -22,8 +22,11 @@ property panel are JSON-edited. The plan said jsdom; the console's test DOM is h
 
 Recorded in the PR (console tests, `make e2e-forms`, `make e2e-a11y`, `make e2e-stripe`, fast tier).
 
-The opt-in live Stripe check (`E2E_STRIPE_TEST_KEY=sk_test_… tests/e2e/run-m38e-stripe.sh`) has not been
-run: it needs the maintainer's sandbox key.
+The opt-in live Stripe check (`E2E_STRIPE_TEST_KEY=sk_test_… tests/e2e/run-m38e-stripe.sh`) passed on
+2026-11-30 with the maintainer's sandbox key (customer created by the template in Stripe test mode, then
+deleted). Its first run failed with `EAI_AGAIN`: the Plan 45a runner sandbox's seccomp filter refused
+`sendmmsg`, which glibc's DNS client uses, so Actions could not resolve any hostname on Linux; fixed
+alongside (TestSandboxProbes now checks it).
 
 ## Follow-ups
 
