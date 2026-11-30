@@ -3,6 +3,7 @@ package acul
 import (
 	"encoding/json"
 	"strings"
+	"unicode/utf8"
 	"testing"
 )
 
