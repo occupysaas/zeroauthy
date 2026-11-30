@@ -43,7 +43,7 @@ func (h *Handlers) guardianStored(w http.ResponseWriter, r *http.Request, route 
 		return
 	}
 	patch := body.(map[string]any)
-	err := h.guardianWrite(r, func(g *store.GuardianSettings) error {
+	err := h.guardianWrite(r, func(h *Handlers, g *store.GuardianSettings) error {
 		public := map[string]any{}
 		private := map[string]any{}
 		if raw := g.Stored[path]; r.Method == "PATCH" && len(raw) > 0 {

@@ -23,15 +23,16 @@ func TestE2EPrivateEmailProviderCredentialAfterImport(t *testing.T) {
 	if err != nil {
 		t.Fatal("invalid test master key")
 	}
-	wrapper, err := keys.NewLocalWrapper(key)
-	if err != nil {
-		t.Fatal("cannot load test wrapper")
-	}
 	st, err := sqlstore.Open(context.Background(), dsn)
 	if err != nil {
 		t.Fatal("cannot open isolated test database")
 	}
 	defer st.Close()
+	// The server seals under the tenant key hierarchy (Plan 45a).
+	wrapper, err := keys.NewTenantWrapper(context.Background(), st, key, nil)
+	if err != nil {
+		t.Fatal("cannot load test wrapper")
+	}
 	tenant, err := st.Tenants().GetByName(context.Background(), "e2ecli-target")
 	if err != nil {
 		t.Fatal("target tenant is missing")

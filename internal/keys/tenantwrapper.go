@@ -7,6 +7,9 @@ import (
 	"encoding/hex"
 	"errors"
 	"fmt"
+	"log/slog"
+	"runtime"
+	"strings"
 	"time"
 
 	"github.com/zeroauthy/zeroauthy/internal/store"
@@ -20,6 +23,42 @@ type TenantWrapper struct {
 	roots                            map[string]*LocalWrapper
 	enabled                          bool
 	TLSDeploymentID, TLSDirectoryURL string
+	// bound marks a copy from ForStore: its Store is a transaction view.
+	bound bool
+}
+
+// blockedAfter is how long an unbound hierarchy lookup may wait before the
+// watchdog logs where it was called from. The lookup keeps waiting: a long
+// transaction elsewhere is legitimate. Inside a transaction an unbound
+// wrapper waits for itself (memory store, SQLite), so the stack names the
+// call site that needs keys.ForStore.
+var blockedAfter = 5 * time.Second
+
+// watch runs lookup, logging the caller's stack once if it has not returned
+// after blockedAfter. Bound wrappers read their own transaction and are not
+// watched.
+func (w *TenantWrapper) watch(lookup func()) {
+	if w.bound {
+		lookup()
+		return
+	}
+	pcs := make([]uintptr, 32)
+	pcs = pcs[:runtime.Callers(2, pcs)] // cheap; formatted only when blocked
+	timer := time.AfterFunc(blockedAfter, func() {
+		var b strings.Builder
+		frames := runtime.CallersFrames(pcs)
+		for {
+			f, more := frames.Next()
+			fmt.Fprintf(&b, "%s\n\t%s:%d\n", f.Function, f.File, f.Line)
+			if !more {
+				break
+			}
+		}
+		slog.Error("keys: key hierarchy lookup is blocked; a transaction may be sealing with a wrapper not bound by keys.ForStore",
+			"after", blockedAfter.String(), "stack", b.String())
+	})
+	defer timer.Stop()
+	lookup()
 }
 
 func RootKID(key []byte) string { sum := sha256.Sum256(key); return hex.EncodeToString(sum[:8]) }
@@ -148,7 +187,10 @@ func sealTenant(w Wrapper, t string, p, a []byte) ([]byte, error) {
 		if t == "" {
 			return nil, errors.New("keys: tenant required")
 		}
-		key, kid, err := tw.tenantKey(context.Background(), t, "")
+		var key Wrapper
+		var kid string
+		var err error
+		tw.watch(func() { key, kid, err = tw.tenantKey(context.Background(), t, "") })
 		if err != nil {
 			return nil, err
 		}
@@ -166,7 +208,8 @@ func unsealTenant(w Wrapper, t string, b, a []byte) ([]byte, error) {
 		if !ok || !tw.enabled || env.TMK == "" {
 			return nil, errors.New("keys: tenant wrapper required")
 		}
-		key, _, err := tw.tenantKey(context.Background(), t, env.TMK)
+		var key Wrapper
+		tw.watch(func() { key, _, err = tw.tenantKey(context.Background(), t, env.TMK) })
 		if err != nil {
 			return nil, err
 		}
@@ -182,6 +225,7 @@ func ForStore(w Wrapper, s store.Store) Wrapper {
 	if tw, ok := w.(*TenantWrapper); ok {
 		n := *tw
 		n.Store = s
+		n.bound = true
 		return &n
 	}
 	return w

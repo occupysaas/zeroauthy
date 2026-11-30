@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"github.com/zeroauthy/zeroauthy/internal/access"
 	"github.com/zeroauthy/zeroauthy/internal/connrules"
+	"github.com/zeroauthy/zeroauthy/internal/keys"
 	"github.com/zeroauthy/zeroauthy/internal/logscrub"
 	"net/http"
 	"net/url"
@@ -50,11 +51,12 @@ func samlRequestID(nonce string) string { return "_" + nonce }
 // samlKey returns the connection's current RSA SP key and certificate for
 // use ("signing" or "encryption"), creating the pair lazily.
 func samlKey(ctx context.Context, st store.Store, s *FlowService, conn *store.Connection, use, subject string, now time.Time) (*rsa.PrivateKey, *x509.Certificate, error) {
+	kw := keys.ForStore(s.Wrapper, st) // seals inside the caller's transaction
 	alg := "RS256"
 	if use == "encryption" {
 		alg = "RSA-OAEP-256"
 	}
-	list, err := EnsureKeys(ctx, st, s.Wrapper, conn, use, alg, subject, now)
+	list, err := EnsureKeys(ctx, st, kw, conn, use, alg, subject, now)
 	if err != nil {
 		return nil, nil, err
 	}
@@ -62,7 +64,7 @@ func samlKey(ctx context.Context, st store.Store, s *FlowService, conn *store.Co
 		if k.Use != use || k.State != "current" {
 			continue
 		}
-		signer, err := OpenConnectionKey(s.Wrapper, k)
+		signer, err := OpenConnectionKey(kw, k)
 		if err != nil {
 			return nil, nil, err
 		}

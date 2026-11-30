@@ -90,6 +90,7 @@ func RealmName(tn *store.Tenant, conn *store.Connection) string {
 // Provision creates conn's ticket and signing key in tx (LR38a-4). conn must
 // be an ad connection that has none yet.
 func (s *Service) Provision(ctx context.Context, tx store.Store, conn *store.Connection) error {
+	w := keys.ForStore(s.Wrapper, tx) // sealed inside the caller's transaction
 	repo, err := store.ADHub(ctx, tx)
 	if err != nil {
 		return err
@@ -100,11 +101,11 @@ func (s *Service) Provision(ctx context.Context, tx store.Store, conn *store.Con
 		return err
 	}
 	fields := []string{conn.TenantID, conn.ID}
-	sealedTicket, err := keys.SealBound(s.Wrapper, ticketLabel, fields, []byte(ticket))
+	sealedTicket, err := keys.SealBound(w, ticketLabel, fields, []byte(ticket))
 	if err != nil {
 		return err
 	}
-	sealedKey, err := keys.SealBound(s.Wrapper, signingKeyLabel, fields, []byte(base64.RawURLEncoding.EncodeToString(key)))
+	sealedKey, err := keys.SealBound(w, signingKeyLabel, fields, []byte(base64.RawURLEncoding.EncodeToString(key)))
 	if err != nil {
 		return err
 	}

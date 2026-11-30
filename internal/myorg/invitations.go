@@ -115,7 +115,7 @@ func (h *Handlers) createInvitations(w http.ResponseWriter, r *http.Request, c *
 		if err != nil {
 			return err
 		}
-		issuer := orginvite.Issuer{Wrapper: h.Wrapper, Actions: h.Actions}
+		issuer := orginvite.Issuer{Wrapper: hx.Wrapper, Actions: h.Actions}
 		now := h.now()
 		for i, person := range b.Invitees {
 			if identity.CheckEmail(person.Email) != nil || len(person.Email) > 320 {
