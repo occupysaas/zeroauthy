@@ -10711,6 +10711,7 @@ type Client struct {
 	// `self_signed_tls_client_auth` are refused with 400.
 	ClientAuthenticationMethods *ClientAuthenticationMethods `json:"client_authentication_methods,omitempty"`
 	ClientId                    string                       `json:"client_id"`
+	ClientMetadata              *map[string]string           `json:"client_metadata,omitempty"`
 
 	// ClientSecret Only with `read:client_keys`, and only for confidential
 	// applications whose secret zeroauthy can reveal (not for secrets
@@ -11018,8 +11019,8 @@ type ClientCreate struct {
 	// `self_signed_tls_client_auth` are refused with 400.
 	ClientAuthenticationMethods *ClientAuthenticationMethods `json:"client_authentication_methods,omitempty"`
 
-	// ClientMetadata Accepted and ignored.
-	ClientMetadata interface{} `json:"client_metadata,omitempty"`
+	// ClientMetadata Public application metadata used by ACUL filters.
+	ClientMetadata *map[string]string `json:"client_metadata,omitempty"`
 
 	// ClientSecret A secret to set instead of a generated one (confidential applications only).
 	ClientSecret *string `json:"client_secret,omitempty"`
@@ -11514,8 +11515,8 @@ type ClientSettings struct {
 	// `self_signed_tls_client_auth` are refused with 400.
 	ClientAuthenticationMethods *ClientAuthenticationMethods `json:"client_authentication_methods,omitempty"`
 
-	// ClientMetadata Accepted and ignored.
-	ClientMetadata interface{} `json:"client_metadata,omitempty"`
+	// ClientMetadata Public application metadata used by ACUL filters.
+	ClientMetadata *map[string]string `json:"client_metadata,omitempty"`
 
 	// ClientSecret A secret to set instead of a generated one (confidential applications only).
 	ClientSecret *string `json:"client_secret,omitempty"`
@@ -11713,8 +11714,8 @@ type ClientUpdate struct {
 	// `self_signed_tls_client_auth` are refused with 400.
 	ClientAuthenticationMethods *ClientAuthenticationMethods `json:"client_authentication_methods,omitempty"`
 
-	// ClientMetadata Accepted and ignored.
-	ClientMetadata interface{} `json:"client_metadata,omitempty"`
+	// ClientMetadata Public application metadata used by ACUL filters.
+	ClientMetadata *map[string]string `json:"client_metadata,omitempty"`
 
 	// ClientSecret A secret to set instead of a generated one (confidential applications only).
 	ClientSecret *string `json:"client_secret,omitempty"`

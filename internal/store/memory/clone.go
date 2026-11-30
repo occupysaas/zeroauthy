@@ -14,6 +14,7 @@ func cloneTenant(t *store.Tenant) *store.Tenant { return t.Clone() }
 
 func cloneClient(c *store.Client) *store.Client {
 	out := *c
+	out.Metadata = maps.Clone(c.Metadata)
 	out.OIDCSupport = c.OIDCSupport.Clone()
 	out.OIDCLogout = c.OIDCLogout.Clone()
 	out.Addons = c.Addons.Clone()

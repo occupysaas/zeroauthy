@@ -99,6 +99,8 @@ const (
 	StoreService_TokenVaultCall_FullMethodName                                = "/zeroauthy.store.v1.StoreService/TokenVaultCall"
 	StoreService_KeyHierarchyCapabilities_FullMethodName                      = "/zeroauthy.store.v1.StoreService/KeyHierarchyCapabilities"
 	StoreService_KeyHierarchyCall_FullMethodName                              = "/zeroauthy.store.v1.StoreService/KeyHierarchyCall"
+	StoreService_PromptRenderingsCapabilities_FullMethodName                  = "/zeroauthy.store.v1.StoreService/PromptRenderingsCapabilities"
+	StoreService_PromptRenderingsCall_FullMethodName                          = "/zeroauthy.store.v1.StoreService/PromptRenderingsCall"
 	StoreService_NetworkACLsCapabilities_FullMethodName                       = "/zeroauthy.store.v1.StoreService/NetworkACLsCapabilities"
 	StoreService_NetworkACLsCall_FullMethodName                               = "/zeroauthy.store.v1.StoreService/NetworkACLsCall"
 	StoreService_DeviceCredentialsCapabilities_FullMethodName                 = "/zeroauthy.store.v1.StoreService/DeviceCredentialsCapabilities"
@@ -681,6 +683,9 @@ type StoreServiceClient interface {
 	// key_hierarchy.v1: opaque sealed hierarchy records and revision CAS.
 	KeyHierarchyCapabilities(ctx context.Context, in *PingRequest, opts ...grpc.CallOption) (*EventsCapabilitiesResult, error)
 	KeyHierarchyCall(ctx context.Context, in *CIBACallRequest, opts ...grpc.CallOption) (*CIBACallResult, error)
+	// prompt_rendering.v1: atomic rendering configuration repository.
+	PromptRenderingsCapabilities(ctx context.Context, in *PingRequest, opts ...grpc.CallOption) (*EventsCapabilitiesResult, error)
+	PromptRenderingsCall(ctx context.Context, in *CIBACallRequest, opts ...grpc.CallOption) (*CIBACallResult, error)
 	NetworkACLsCapabilities(ctx context.Context, in *PingRequest, opts ...grpc.CallOption) (*EventsCapabilitiesResult, error)
 	NetworkACLsCall(ctx context.Context, in *CIBACallRequest, opts ...grpc.CallOption) (*CIBACallResult, error)
 	// device_credentials.v1: public key storage only.
@@ -1936,6 +1941,26 @@ func (c *storeServiceClient) KeyHierarchyCall(ctx context.Context, in *CIBACallR
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(CIBACallResult)
 	err := c.cc.Invoke(ctx, StoreService_KeyHierarchyCall_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *storeServiceClient) PromptRenderingsCapabilities(ctx context.Context, in *PingRequest, opts ...grpc.CallOption) (*EventsCapabilitiesResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(EventsCapabilitiesResult)
+	err := c.cc.Invoke(ctx, StoreService_PromptRenderingsCapabilities_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *storeServiceClient) PromptRenderingsCall(ctx context.Context, in *CIBACallRequest, opts ...grpc.CallOption) (*CIBACallResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CIBACallResult)
+	err := c.cc.Invoke(ctx, StoreService_PromptRenderingsCall_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -6242,6 +6267,9 @@ type StoreServiceServer interface {
 	// key_hierarchy.v1: opaque sealed hierarchy records and revision CAS.
 	KeyHierarchyCapabilities(context.Context, *PingRequest) (*EventsCapabilitiesResult, error)
 	KeyHierarchyCall(context.Context, *CIBACallRequest) (*CIBACallResult, error)
+	// prompt_rendering.v1: atomic rendering configuration repository.
+	PromptRenderingsCapabilities(context.Context, *PingRequest) (*EventsCapabilitiesResult, error)
+	PromptRenderingsCall(context.Context, *CIBACallRequest) (*CIBACallResult, error)
 	NetworkACLsCapabilities(context.Context, *PingRequest) (*EventsCapabilitiesResult, error)
 	NetworkACLsCall(context.Context, *CIBACallRequest) (*CIBACallResult, error)
 	// device_credentials.v1: public key storage only.
@@ -6942,6 +6970,12 @@ func (UnimplementedStoreServiceServer) KeyHierarchyCapabilities(context.Context,
 }
 func (UnimplementedStoreServiceServer) KeyHierarchyCall(context.Context, *CIBACallRequest) (*CIBACallResult, error) {
 	return nil, status.Error(codes.Unimplemented, "method KeyHierarchyCall not implemented")
+}
+func (UnimplementedStoreServiceServer) PromptRenderingsCapabilities(context.Context, *PingRequest) (*EventsCapabilitiesResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method PromptRenderingsCapabilities not implemented")
+}
+func (UnimplementedStoreServiceServer) PromptRenderingsCall(context.Context, *CIBACallRequest) (*CIBACallResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method PromptRenderingsCall not implemented")
 }
 func (UnimplementedStoreServiceServer) NetworkACLsCapabilities(context.Context, *PingRequest) (*EventsCapabilitiesResult, error) {
 	return nil, status.Error(codes.Unimplemented, "method NetworkACLsCapabilities not implemented")
@@ -9633,6 +9667,42 @@ func _StoreService_KeyHierarchyCall_Handler(srv interface{}, ctx context.Context
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(StoreServiceServer).KeyHierarchyCall(ctx, req.(*CIBACallRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _StoreService_PromptRenderingsCapabilities_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PingRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(StoreServiceServer).PromptRenderingsCapabilities(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: StoreService_PromptRenderingsCapabilities_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(StoreServiceServer).PromptRenderingsCapabilities(ctx, req.(*PingRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _StoreService_PromptRenderingsCall_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CIBACallRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(StoreServiceServer).PromptRenderingsCall(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: StoreService_PromptRenderingsCall_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(StoreServiceServer).PromptRenderingsCall(ctx, req.(*CIBACallRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -17336,6 +17406,14 @@ var StoreService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "KeyHierarchyCall",
 			Handler:    _StoreService_KeyHierarchyCall_Handler,
+		},
+		{
+			MethodName: "PromptRenderingsCapabilities",
+			Handler:    _StoreService_PromptRenderingsCapabilities_Handler,
+		},
+		{
+			MethodName: "PromptRenderingsCall",
+			Handler:    _StoreService_PromptRenderingsCall_Handler,
 		},
 		{
 			MethodName: "NetworkACLsCapabilities",

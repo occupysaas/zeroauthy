@@ -702,7 +702,7 @@ func (h *Handlers) clientView(ctx context.Context, tn *store.Tenant, c *store.Cl
 	leeway := c.RefreshToken.Leeway
 	created := c.CreatedAt.UTC()
 	authMethod := mgmtapi.TokenEndpointAuthMethod(c.TokenEndpointAuthMethod)
-	v := mgmtapi.Client{
+	v := mgmtapi.Client{ClientMetadata: &c.Metadata,
 		Tenant: tn.Name, ClientId: c.ClientID, Name: c.Name,
 		AppType: mgmtapi.AppType(c.AppType), IsFirstParty: c.IsFirstParty,
 		OidcConformant: true,
@@ -894,7 +894,7 @@ func decodeObject(r *http.Request) (map[string]json.RawMessage, error) {
 // ignoredClientFields are fields Auth0's tools send that zeroauthy accepts
 // and ignores (D-0039).
 var ignoredClientFields = []string{
-	"description", "logo_uri", "client_metadata", "sso", "sso_disabled",
+	"description", "logo_uri", "sso", "sso_disabled",
 	"cross_origin_authentication", "cross_origin_auth", "cross_origin_loc",
 	"custom_login_page_on", "custom_login_page",
 	"is_token_endpoint_ip_header_trusted", "allowed_clients", "created_at", "updated_at",
@@ -927,6 +927,11 @@ func readClientBody(body map[string]json.RawMessage, s *clientrules.Spec) (clien
 		raw := body[k]
 		var err error
 		switch k {
+		case "client_metadata":
+			if len(raw) > 32768 {
+				return out, badBody("client_metadata is too large")
+			}
+			err = json.Unmarshal(raw, &s.Metadata)
 		case "initiate_login_uri":
 			err = decodeString(raw, &s.InitiateLoginURI)
 			if err == nil {
