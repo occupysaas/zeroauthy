@@ -181,14 +181,14 @@ each with its console screens; the full breakdown is in the
   [network ACLs](docs/network-acls.md) (38c); [Management API gaps](docs/management-api.md) (38d);
   infrastructure hardening (45c); security hardening (45a: [encryption keys](docs/encryption-keys.md), runner sandbox, HSTS, database TLS);
   release leftovers (46: the console in 29 more languages (beta), versioned docs links, an [Android TV sample](examples/android-tv/README.md));
-  [ACUL](docs/acul.md) and the remaining Universal Login modes (44)
+  [ACUL](docs/acul.md) and the remaining Universal Login modes (44);
+  the [Forms and Flows](docs/forms-and-flows.md) builder and a [Stripe customer](docs/stripe-customers.md) template (38e)
 - Flow and API fixes (45b); [refresh tokens II](docs/refresh-tokens.md) (48)
 
 **What is left**
 
 | Plan | Area | Waiting for |
 |---|---|---|
-| 38e | Forms and Flows Phase 2 (structured builder, Stripe customer template) | designed (PR #118); next |
 | 47 | Hosted zeroauthy (multi-tenant SaaS) | design |
 | Vendor steps | Forms and Flows vendor integrations | built on request (D-0201) |
 

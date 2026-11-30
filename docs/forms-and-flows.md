@@ -147,11 +147,32 @@ Any other shape fails the execution.
 
 ## Console
 
-**Actions → Forms** lists forms, flows and vault connections. Forms and flows
-are edited as JSON (the server validates on save; removing a member clears
-it) with a static step preview that never interprets tenant HTML. A flow
-page lists executions and shows their scrubbed debug output. Vault setups
-are write-only: leave the field blank to keep the stored setup.
+**Actions → Forms** lists forms, flows and vault connections.
+Each form and flow has two tabs over the same document:
+
+- **Builder** (Plan 38e, D-0201). A form is an outline: Start (hidden
+  fields), its steps with their components, flows and routers (reachable
+  ones first; unreachable ones are flagged), and the ending. Add components
+  from a picker grouped into blocks, fields and widgets; reorder them with
+  the drag handle or the keyboard (focus the handle, Space, arrows, Space;
+  Escape cancels), or move them to another step. Links between nodes are
+  selects; deleting a node others point at asks where to send them. Every
+  property is a form generated from Auth0's frozen schemas; parts that have
+  no form of their own are edited as JSON. A read-only diagram shows how
+  the nodes connect; clicking a box selects it. Undo reverts the last
+  changes. A flow is an ordered list of actions with the same editing, a
+  condition editor (an expression, or AND/OR rules) and vault connections
+  offered by app. A server validation error selects the item and focuses
+  the field. Saving never drops what the builder does not edit: unknown
+  members, positions, vendor actions and unavailable components stay as
+  they were.
+- **Advanced (JSON)**: the whole document as JSON, validated by the server
+  on save.
+
+The form page also has a static preview of each step that never interprets
+tenant HTML; a flow page lists executions and shows their scrubbed debug
+output. Vault setups are write-only: leave the field blank to keep the
+stored setup.
 
 ## Seed and Deploy CLI
 
@@ -164,6 +185,63 @@ Deploy CLI 9.1.0 exports and imports `forms`, `flows` and
 `connection_id` become names in the export); vault setups are never
 exported, so imported connections need their setup entered again.
 `make e2e-forms-deploy` runs the YAML and directory round trips.
+
+## Vendor steps
+
+Auth0's vendor steps (ActiveCampaign, Airtable, BigQuery, Clearbit,
+DocuSign, Google Sheets, HubSpot, Mailchimp, Mailjet, Pipedrive,
+Salesforce, SendGrid, Slack, Stripe, Telegram, Twilio, WhatsApp, Zapier)
+are accepted, stored and exported, but not executed: such an action fails
+the execution with "integration not available". **Each can be built on
+request:** open an issue naming the vendor and the actions you need
+(D-0201).
+
+Until then, every vendor step is an HTTP call you can make yourself with an
+`HTTP` vault connection (it holds the vendor's key; the key never appears
+in execution debug or logs) and an `HTTP` `SEND_REQUEST` action.
+
+**Slack: post a message.** Vault connection `slack-bot`, app `HTTP`, setup
+`{"type": "BEARER", "token": "xoxb-…"}` (a bot token with `chat:write`).
+Action:
+
+```json
+{
+  "id": "notify_slack", "type": "HTTP", "action": "SEND_REQUEST",
+  "params": {
+    "connection_id": "<the slack-bot connection id>",
+    "url": "https://slack.com/api/chat.postMessage",
+    "method": "POST", "content_type": "JSON",
+    "payload": {"channel": "C0123456789", "text": "New signup: {{fields.email}}"}
+  }
+}
+```
+
+Slack answers `200` with `{"ok": false, …}` on errors: follow it with a
+`BOOLEAN_CONDITION` on `{{actions.notify_slack.body.ok}}` if the flow must
+react.
+
+**Mailchimp: add or update a list member.** Vault connection
+`mailchimp`, app `HTTP`, setup `{"type": "BASIC_AUTH", "username": "zeroauthy",
+"password": "<API key>"}` (Mailchimp ignores the user name). Use your data
+center from the end of the key (`us21` in `…-us21`). Action:
+
+```json
+{
+  "id": "subscribe", "type": "HTTP", "action": "SEND_REQUEST",
+  "params": {
+    "connection_id": "<the mailchimp connection id>",
+    "url": "https://us21.api.mailchimp.com/3.0/lists/<list id>/members/{{functions.md5(functions.toLowerCase(fields.email))}}",
+    "method": "PUT", "content_type": "JSON",
+    "payload": {"email_address": "{{fields.email}}", "status_if_new": "subscribed", "merge_fields": {"FNAME": "{{fields.first_name}}"}}
+  }
+}
+```
+
+`PUT` on the member's hash adds the address or updates it, so a repeat
+signup is not an error.
+
+The console's flow builder lists the vendor steps as "not available — use
+the HTTP step" and links here.
 
 ## Limits and differences
 

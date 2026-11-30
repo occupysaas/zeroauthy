@@ -8,6 +8,16 @@ All notable changes to zeroauthy are recorded here. The format follows
 
 ### Added
 
+- Forms and Flows Phase 2 (Plan 38e): a structured visual builder in the
+  console for forms (an outline of steps, components and nodes with
+  keyboard reordering, schema-generated property panels, a read-only
+  diagram) and flows (an action list with a condition editor), keeping
+  every member it does not edit; a "Stripe customer" post-login Action
+  template that gives each user a Stripe customer, stores
+  `app_metadata.stripe_customer_id` and adds it to the tokens; and a guide
+  to doing vendor steps with the HTTP step until each is built on request.
+  See [Forms and Flows](docs/forms-and-flows.md) and
+  [Stripe customers](docs/stripe-customers.md).
 - ACUL and the remaining Universal Login modes (Plan 44): advanced rendering
   of Universal Login screens with your own UI built on Auth0's ACUL SDK
   (`/api/v2/prompts/.../rendering` routes, a host page exposing

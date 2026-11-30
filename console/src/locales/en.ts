@@ -117,6 +117,21 @@ const en = {
     run: 'Evaluate', outcomeNone: 'No rule matches: the request is allowed.', outcome: 'Rule {rule} applies: {action}.', monitoredBy: 'Counted by monitoring rules: {rules}.',
   },
   forms: {
+    builder: {
+      structureHint: 'This document cannot be shown in Builder. Edit it in Advanced (JSON), or save it to see server validation.',
+      condition: 'Condition', conditionMode: 'Condition format', expression: 'Expression', rules: 'Rules', boolean: 'Boolean', operator: 'Operator', operand: 'Operand {n}', operandHint: 'Enter an expression or a JSON value (quote literal strings such as "true").', removeRule: 'Remove rule',
+      addAction: 'Add action', noConnection: 'No vault connection', missingConnection: '{id} (unavailable connection)', vendorUnavailable: 'not available — use the HTTP step', vendorGuide: 'Vendor steps: use HTTP or request support', flowMoveHint: 'Focus a move handle: Space picks up or drops, Up/Down changes position, Escape cancels.',
+      builder: 'Builder', advanced: 'Advanced (JSON)', outline: 'Outline', properties: 'Properties', start: 'Start', ending: 'Ending', settings: 'Form settings',
+      addNode: 'Add {kind}', addComponent: 'Add component', duplicate: 'Duplicate', undo: 'Undo', unreachable: '(unreachable)',
+      group: { BLOCK: 'Blocks', FIELD: 'Fields', WIDGET: 'Widgets' },
+      unavailableComponent: 'Unavailable: stored and exported, but not rendered by zeroauthy.',
+      diagram: 'Form diagram; select a node to edit it', select: 'Select {id}', pointer: 'Next target ({kind})',
+      moveHint: 'Focus a move handle: Space picks up or drops, Up/Down changes position, Left/Right changes step, Escape cancels.',
+      move: 'Move {id}', expand: 'Expand or collapse {id}', picked: 'Picked up {id}. Position {position} in {step}.', moved: 'Moved {id} to position {position} in {step}.', dropped: 'Dropped {id} at position {position} in {step}.', cancelled: 'Move cancelled for {id}.',
+      moveTo: 'Move to step', chooseStep: 'Choose a step', addRule: 'Add rule', repointTitle: 'Choose a replacement target', repointHint: 'Other nodes point here. Choose where they should go before deleting.', replacement: 'Replacement target',
+      type: 'Type', chooseType: 'Choose a type', json: 'JSON', jsonHint: 'Edited as JSON: this part has no form of its own.', jsonInvalid: 'Not valid JSON; nothing changed.',
+      problem: { required: 'Required', enum: 'Choose one of the listed values', range: 'Out of range', length: 'Too short or too long' },
+    },
     title: 'Forms', hint: 'Forms collect information during login: an Action calls api.prompt.render(formId) and resumes with event.prompt. Flows run between steps. Definitions use Auth0\'s JSON and are validated against its schemas when you save.',
     unavailable: 'This storage provider does not support forms and flows.', forms: 'Forms', flows: 'Flows', vault: 'Vault connections',
     createForm: 'Create form', editForm: 'Edit form', createFlow: 'Create flow', editFlow: 'Edit flow', createVault: 'Create vault connection', editVault: 'Edit vault connection', back: 'Back to forms',
@@ -1845,6 +1860,7 @@ const en = {
   },
 
   actions: {
+    startTemplate: "Start from a template", blankTemplate: "Blank", stripeTemplate: "Stripe customer (post-login)", templateSecretsHint: "Enter STRIPE_SECRET_KEY. STRIPE_API_BASE is optional; leave it blank to use Stripe.",
     invalidModuleDraft: 'Module names allow 1–255 characters; code allows up to 65,536 characters.', moduleCodeHint: 'Node.js 22 module code. {used} of 65,536 characters.',
     modules: 'Modules', moduleEditor: 'Module editor', createModule: 'Create module', modulesHint: 'Publish shared code and pin a published version in each Action.', noModules: 'No modules yet.',
     moduleDeleteHint: 'Modules used by Actions cannot be deleted. Remove their references first.', moduleUsers: 'Used by {count} Actions',

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { ApiError, type Action, type ActionTrigger } from '../../api/client'
@@ -11,11 +11,15 @@ import Modal from '../../ui/Modal.vue'
 import Pager from '../roles/Pager.vue'
 import ActionNav from './ActionNav.vue'
 import RunnerSandbox from './RunnerSandbox.vue'
-import { triggerCode } from './templates'
+import { actionTemplates, triggerCode } from './templates'
 import { buildStatusKey, useActionContext } from './context'
 const { t } = useI18n(), router = useRouter(), ctx = useActionContext(), { api, tenant, key, capture, current } = ctx
 const items = ref<Action[]>([]), triggers = ref<ActionTrigger[]>([]), total = ref(0), page = ref(0)
 const loading = ref(false), busy = ref(false), error = ref(''), creating = ref(false), name = ref(''), trigger = ref('post-login')
+const templateId = ref('blank'), secretValues = ref<Record<string, string>>({})
+const template = computed(() => actionTemplates.find(v => v.id === templateId.value)!)
+watch(templateId, () => { trigger.value = template.value.trigger; secretValues.value = {} })
+watch(creating, () => { templateId.value = 'blank'; secretValues.value = {} })
 const deleting = ref(false), selected = ref<Action>(), forceRequired = ref(false), force = ref(false), deleteError = ref('')
 let listSeq = 0
 let deletionContext: ReturnType<typeof capture>
@@ -39,7 +43,7 @@ async function create() {
   if (!c || busy.value || !name.value || !triggers.value.some(v => v.id === trigger.value)) return
   busy.value = true; error.value = ''
   try {
-    const created = await api.createAction(c.tenant, { runtime: 'node22', name: name.value, code: triggerCode(trigger.value), supported_triggers: [{ id: trigger.value as ActionTrigger['id'] }] })
+    const created = await api.createAction(c.tenant, { runtime: 'node22', name: name.value, code: templateId.value === 'blank' ? triggerCode(trigger.value) : template.value.code, supported_triggers: [{ id: trigger.value as ActionTrigger['id'] }], secrets: template.value.secrets.filter(name => secretValues.value[name]).map(name => ({ name, value: secretValues.value[name]! })) })
     if (current(c)) { creating.value = false; await router.push({ name: 'action-editor', params: { tenant: c.tenant.name, id: created.id } }) }
   } catch (e) { if (current(c)) error.value = errorMessage(e) }
   finally { if (current(c)) busy.value = false }
@@ -81,8 +85,11 @@ function goto(n: number) { page.value = n; void load() }
     </template>
     <Modal v-model:open="creating" :title="t('actions.create')" :description="t('actions.createHint')">
       <form class="stack" @submit.prevent="create">
+        <Field id="action-template" :label="t('actions.startTemplate')"><select id="action-template" v-model="templateId" :disabled="busy"><option v-for="item in actionTemplates" :key="item.id" :value="item.id">{{ t(item.titleKey) }}</option></select></Field>
         <Field id="action-name" :label="t('actions.name')"><input id="action-name" v-model="name" required maxlength="128" :disabled="busy" /></Field>
-        <Field id="action-trigger" :label="t('actions.trigger')"><select id="action-trigger" v-model="trigger" :disabled="busy"><option v-for="tr in triggers" :key="tr.id" :value="tr.id">{{ tr.id }}</option></select></Field>
+        <Field id="action-trigger" :label="t('actions.trigger')"><select id="action-trigger" v-model="trigger" :disabled="busy || templateId !== 'blank'"><option v-for="tr in triggers" :key="tr.id" :value="tr.id">{{ tr.id }}</option></select></Field>
+        <p v-if="template.secrets.length" class="muted">{{ t('actions.templateSecretsHint') }}</p>
+        <Field v-for="secret in template.secrets" :id="'template-secret-' + secret" :key="secret" :label="secret"><input :id="'template-secret-' + secret" v-model="secretValues[secret]" :type="secret === 'STRIPE_SECRET_KEY' ? 'password' : 'url'" :required="secret === 'STRIPE_SECRET_KEY'" maxlength="4096" autocomplete="off" :disabled="busy" /></Field>
         <div class="row"><Button type="submit" variant="primary" :disabled="busy || !triggers.length">{{ t('actions.create') }}</Button><Button @click="creating = false">{{ t('cancel') }}</Button></div>
         <Banner v-if="error" kind="error">{{ error }}</Banner>
       </form>

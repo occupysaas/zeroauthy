@@ -4651,3 +4651,22 @@ npm: MIT, Auth0's repository).
 | LR44-13 | Passkey-first (`webauthn_platform_first_factor`) offers both conditional autofill and the passkey button on identifier-first login, overriding a connection's presentation preference (not its prerequisites); secondary-action slots sit in the footer outside the credential form; a Guardian `phone` ticket enrolls the configured SMS/voice factor. |
 
 Observation points Z1–Z6 are listed in `docs/superpowers/plan-1-followups.md`.
+
+## D-0201 — Plan 38e Forms and Flows Phase 2 (2026-11-30)
+
+**Status:** implemented on `plan-38e-forms-flows-phase2` (2026-11-30); [record](../superpowers/2026-11-29-plan-38e-implementation-record.md).
+
+**Authority:** [Phase 2 design](../superpowers/specs/2026-11-29-zeroauthy-forms-flows-phase2-design.md),
+brainstormed with the maintainer 2026-11-29; the frozen Phase 1 catalog (`internal/ffschema/catalog.json`, D-0200);
+Stripe's public `POST /v1/customers` API. No live Auth0 or Stripe call in tests.
+
+| Ruling | Contract |
+|---|---|
+| LRFF2-1 | The builder is a structured editor; no canvas (maintainer). |
+| LRFF2-2 | Vendor steps and the `CUSTOM`, `FILE`, `SOCIAL` components are built on request (maintainer); no iframes for tenant code. |
+| LRFF2-3 | Automatic Stripe customers are a post-login Action template, not a flow (flows run only from forms). |
+| LRFF2-4 | The template's failure policy defaults to letting the login continue. |
+| LRFF2-5 | The builder preserves every member it does not edit; the JSON tab stays. |
+| LRFF2-6 | Console checks never reject what the server's catalog validation accepts. |
+| LRFF2-7 | The builder imports the frozen catalog directly as a lazy chunk (no generator script), so it cannot drift from the server's copy. |
+| LRFF2-8 | Arrays inside a property panel are edited as JSON; a step's components and a flow's actions have their own outline editors. |
