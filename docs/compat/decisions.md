@@ -4617,3 +4617,30 @@ sample has no CI workflow and is built manually per release.
 | LR46-7 | Joined text uses messages with placeholders (`sentences`, `labeledValue`, `labelWithNote`, `nameWithNote`), so each language orders the parts; a test refuses `t(...) +`. |
 | LR46-8 | Log type descriptions (`logs.types`, from `internal/logrules/inventory.json`) stay English in every catalog. |
 | LR46-9 | Shipped console languages (all beta, machine-assisted): French, German, Spanish, Italian, Brazilian Portuguese, Dutch, Polish, Swedish, Japanese, Simplified Chinese, Korean, Turkish, Ukrainian, Czech, Danish, Finnish, Norwegian Bokmål, Romanian, Hungarian, Indonesian, Vietnamese, Greek, Bulgarian, Croatian, Slovak, Slovenian, Catalan, Thai and Hindi. Right-to-left languages wait for RTL layout support. |
+
+## D-0230 — Plan 44 ACUL and the remaining Universal Login modes (2026-11-30)
+
+**Status:** in progress on `plan-44-acul` (2026-11-30).
+
+**Authority:** [Plan 44 design](../superpowers/specs/2026-11-16-zeroauthy-acul-design.md), Auth0's
+Management OpenAPI (`/prompts/rendering`, `/prompts/{prompt}/screen/{screen}/rendering`, the `Acul*`
+schemas), the ACUL documentation, and `@auth0/auth0-acul-js` 1.11.0 (MIT, from
+`github.com/auth0/universal-login`; read for screen names and context field names only, recorded per
+behaviour, no code copied, CLEAN_ROOM.md). No live Auth0 call was made.
+
+**Rulings (2026-11-30, delegated by the maintainer to the design's recommendations):** §11.1 Classic
+Login is not built; §11.2 the content-security boundary of design §6 is confirmed (tag and attribute
+allowlist, mandatory SRI, the CSP); §11.3 ACUL is served on the canonical host as well as custom
+domains (LR44-5); §11.4 `@auth0/auth0-acul-js` 1.11.0 is pinned for the E2E lane only (verified on
+npm: MIT, Auth0's repository).
+
+| Ruling | Contract |
+|---|---|
+| LR44-1 | Renderings for screens zeroauthy lacks are stored, never served. |
+| LR44-2 | SRI `integrity` required on scripts and stylesheets. |
+| LR44-3 | `advanced` needs at least one script head tag. |
+| LR44-4 | Head-tag, context and filter limits as design §3. |
+| LR44-5 | ACUL served on canonical and custom hosts. |
+| LR44-6 | State + transaction cookie + same-origin check replace the CSRF field on ACUL posts. |
+
+Observation points Z1–Z6 are listed in `docs/superpowers/plan-1-followups.md`.

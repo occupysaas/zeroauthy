@@ -252,6 +252,111 @@ func (e ActionVersionStatus) Valid() bool {
 	}
 }
 
+// Defines values for AculContextEnum.
+const (
+	AculContextEnumBrandingSettings                           AculContextEnum = "branding.settings"
+	AculContextEnumBrandingThemesDefault                      AculContextEnum = "branding.themes.default"
+	AculContextEnumClientDescription                          AculContextEnum = "client.description"
+	AculContextEnumClientLogoUri                              AculContextEnum = "client.logo_uri"
+	AculContextEnumCountryCodes                               AculContextEnum = "country_codes"
+	AculContextEnumExperiment                                 AculContextEnum = "experiment"
+	AculContextEnumOrganizationBranding                       AculContextEnum = "organization.branding"
+	AculContextEnumOrganizationDisplayName                    AculContextEnum = "organization.display_name"
+	AculContextEnumScreenTexts                                AculContextEnum = "screen.texts"
+	AculContextEnumTenantEnabledLocales                       AculContextEnum = "tenant.enabled_locales"
+	AculContextEnumTenantFriendlyName                         AculContextEnum = "tenant.friendly_name"
+	AculContextEnumTenantLogoUrl                              AculContextEnum = "tenant.logo_url"
+	AculContextEnumTenantName                                 AculContextEnum = "tenant.name"
+	AculContextEnumTransactionCustomDomainDomain              AculContextEnum = "transaction.custom_domain.domain"
+	AculContextEnumUntrustedDataAuthorizationParamsLoginHint  AculContextEnum = "untrusted_data.authorization_params.login_hint"
+	AculContextEnumUntrustedDataAuthorizationParamsScreenHint AculContextEnum = "untrusted_data.authorization_params.screen_hint"
+	AculContextEnumUntrustedDataAuthorizationParamsUiLocales  AculContextEnum = "untrusted_data.authorization_params.ui_locales"
+	AculContextEnumUntrustedDataSubmittedFormData             AculContextEnum = "untrusted_data.submitted_form_data"
+	AculContextEnumUserOrganizations                          AculContextEnum = "user.organizations"
+)
+
+// Valid indicates whether the value is a known member of the AculContextEnum enum.
+func (e AculContextEnum) Valid() bool {
+	switch e {
+	case AculContextEnumBrandingSettings:
+		return true
+	case AculContextEnumBrandingThemesDefault:
+		return true
+	case AculContextEnumClientDescription:
+		return true
+	case AculContextEnumClientLogoUri:
+		return true
+	case AculContextEnumCountryCodes:
+		return true
+	case AculContextEnumExperiment:
+		return true
+	case AculContextEnumOrganizationBranding:
+		return true
+	case AculContextEnumOrganizationDisplayName:
+		return true
+	case AculContextEnumScreenTexts:
+		return true
+	case AculContextEnumTenantEnabledLocales:
+		return true
+	case AculContextEnumTenantFriendlyName:
+		return true
+	case AculContextEnumTenantLogoUrl:
+		return true
+	case AculContextEnumTenantName:
+		return true
+	case AculContextEnumTransactionCustomDomainDomain:
+		return true
+	case AculContextEnumUntrustedDataAuthorizationParamsLoginHint:
+		return true
+	case AculContextEnumUntrustedDataAuthorizationParamsScreenHint:
+		return true
+	case AculContextEnumUntrustedDataAuthorizationParamsUiLocales:
+		return true
+	case AculContextEnumUntrustedDataSubmittedFormData:
+		return true
+	case AculContextEnumUserOrganizations:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AculMatchTypeEnum.
+const (
+	ExcludesAny AculMatchTypeEnum = "excludes_any"
+	IncludesAny AculMatchTypeEnum = "includes_any"
+)
+
+// Valid indicates whether the value is a known member of the AculMatchTypeEnum enum.
+func (e AculMatchTypeEnum) Valid() bool {
+	switch e {
+	case ExcludesAny:
+		return true
+	case IncludesAny:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AculRenderingModeEnum.
+const (
+	AculRenderingModeEnumAdvanced AculRenderingModeEnum = "advanced"
+	AculRenderingModeEnumStandard AculRenderingModeEnum = "standard"
+)
+
+// Valid indicates whether the value is a known member of the AculRenderingModeEnum enum.
+func (e AculRenderingModeEnum) Valid() bool {
+	switch e {
+	case AculRenderingModeEnumAdvanced:
+		return true
+	case AculRenderingModeEnumStandard:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AppType.
 const (
 	Native         AppType = "native"
@@ -7644,6 +7749,129 @@ func (e PostConnectionKeysRequestContentSigningAlg) Valid() bool {
 	}
 }
 
+// Defines values for PromptGroupNameEnum.
+const (
+	PromptGroupNameEnumAsyncApprovalFlow         PromptGroupNameEnum = "async-approval-flow"
+	PromptGroupNameEnumBruteForceProtection      PromptGroupNameEnum = "brute-force-protection"
+	PromptGroupNameEnumCaptcha                   PromptGroupNameEnum = "captcha"
+	PromptGroupNameEnumCommon                    PromptGroupNameEnum = "common"
+	PromptGroupNameEnumConfirmation              PromptGroupNameEnum = "confirmation"
+	PromptGroupNameEnumConsent                   PromptGroupNameEnum = "consent"
+	PromptGroupNameEnumCustomForm                PromptGroupNameEnum = "custom-form"
+	PromptGroupNameEnumCustomizedConsent         PromptGroupNameEnum = "customized-consent"
+	PromptGroupNameEnumDeviceFlow                PromptGroupNameEnum = "device-flow"
+	PromptGroupNameEnumEmailIdentifierChallenge  PromptGroupNameEnum = "email-identifier-challenge"
+	PromptGroupNameEnumEmailOtpChallenge         PromptGroupNameEnum = "email-otp-challenge"
+	PromptGroupNameEnumEmailVerification         PromptGroupNameEnum = "email-verification"
+	PromptGroupNameEnumInvitation                PromptGroupNameEnum = "invitation"
+	PromptGroupNameEnumLogin                     PromptGroupNameEnum = "login"
+	PromptGroupNameEnumLoginEmailVerification    PromptGroupNameEnum = "login-email-verification"
+	PromptGroupNameEnumLoginId                   PromptGroupNameEnum = "login-id"
+	PromptGroupNameEnumLoginPassword             PromptGroupNameEnum = "login-password"
+	PromptGroupNameEnumLoginPasswordless         PromptGroupNameEnum = "login-passwordless"
+	PromptGroupNameEnumLogout                    PromptGroupNameEnum = "logout"
+	PromptGroupNameEnumMfa                       PromptGroupNameEnum = "mfa"
+	PromptGroupNameEnumMfaEmail                  PromptGroupNameEnum = "mfa-email"
+	PromptGroupNameEnumMfaOtp                    PromptGroupNameEnum = "mfa-otp"
+	PromptGroupNameEnumMfaPhone                  PromptGroupNameEnum = "mfa-phone"
+	PromptGroupNameEnumMfaPush                   PromptGroupNameEnum = "mfa-push"
+	PromptGroupNameEnumMfaRecoveryCode           PromptGroupNameEnum = "mfa-recovery-code"
+	PromptGroupNameEnumMfaSms                    PromptGroupNameEnum = "mfa-sms"
+	PromptGroupNameEnumMfaVoice                  PromptGroupNameEnum = "mfa-voice"
+	PromptGroupNameEnumMfaWebauthn               PromptGroupNameEnum = "mfa-webauthn"
+	PromptGroupNameEnumOrganizations             PromptGroupNameEnum = "organizations"
+	PromptGroupNameEnumPasskeys                  PromptGroupNameEnum = "passkeys"
+	PromptGroupNameEnumPhoneIdentifierChallenge  PromptGroupNameEnum = "phone-identifier-challenge"
+	PromptGroupNameEnumPhoneIdentifierEnrollment PromptGroupNameEnum = "phone-identifier-enrollment"
+	PromptGroupNameEnumResetPassword             PromptGroupNameEnum = "reset-password"
+	PromptGroupNameEnumSignup                    PromptGroupNameEnum = "signup"
+	PromptGroupNameEnumSignupId                  PromptGroupNameEnum = "signup-id"
+	PromptGroupNameEnumSignupPassword            PromptGroupNameEnum = "signup-password"
+	PromptGroupNameEnumStatus                    PromptGroupNameEnum = "status"
+)
+
+// Valid indicates whether the value is a known member of the PromptGroupNameEnum enum.
+func (e PromptGroupNameEnum) Valid() bool {
+	switch e {
+	case PromptGroupNameEnumAsyncApprovalFlow:
+		return true
+	case PromptGroupNameEnumBruteForceProtection:
+		return true
+	case PromptGroupNameEnumCaptcha:
+		return true
+	case PromptGroupNameEnumCommon:
+		return true
+	case PromptGroupNameEnumConfirmation:
+		return true
+	case PromptGroupNameEnumConsent:
+		return true
+	case PromptGroupNameEnumCustomForm:
+		return true
+	case PromptGroupNameEnumCustomizedConsent:
+		return true
+	case PromptGroupNameEnumDeviceFlow:
+		return true
+	case PromptGroupNameEnumEmailIdentifierChallenge:
+		return true
+	case PromptGroupNameEnumEmailOtpChallenge:
+		return true
+	case PromptGroupNameEnumEmailVerification:
+		return true
+	case PromptGroupNameEnumInvitation:
+		return true
+	case PromptGroupNameEnumLogin:
+		return true
+	case PromptGroupNameEnumLoginEmailVerification:
+		return true
+	case PromptGroupNameEnumLoginId:
+		return true
+	case PromptGroupNameEnumLoginPassword:
+		return true
+	case PromptGroupNameEnumLoginPasswordless:
+		return true
+	case PromptGroupNameEnumLogout:
+		return true
+	case PromptGroupNameEnumMfa:
+		return true
+	case PromptGroupNameEnumMfaEmail:
+		return true
+	case PromptGroupNameEnumMfaOtp:
+		return true
+	case PromptGroupNameEnumMfaPhone:
+		return true
+	case PromptGroupNameEnumMfaPush:
+		return true
+	case PromptGroupNameEnumMfaRecoveryCode:
+		return true
+	case PromptGroupNameEnumMfaSms:
+		return true
+	case PromptGroupNameEnumMfaVoice:
+		return true
+	case PromptGroupNameEnumMfaWebauthn:
+		return true
+	case PromptGroupNameEnumOrganizations:
+		return true
+	case PromptGroupNameEnumPasskeys:
+		return true
+	case PromptGroupNameEnumPhoneIdentifierChallenge:
+		return true
+	case PromptGroupNameEnumPhoneIdentifierEnrollment:
+		return true
+	case PromptGroupNameEnumResetPassword:
+		return true
+	case PromptGroupNameEnumSignup:
+		return true
+	case PromptGroupNameEnumSignupId:
+		return true
+	case PromptGroupNameEnumSignupPassword:
+		return true
+	case PromptGroupNameEnumStatus:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for RBACPermissionSourceSourceType.
 const (
 	DIRECT RBACPermissionSourceSourceType = "DIRECT"
@@ -7944,6 +8172,294 @@ func (e ScimTokenCreateScopes) Valid() bool {
 	case ScimTokenCreateScopesPutGroups:
 		return true
 	case ScimTokenCreateScopesPutUsers:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ScreenGroupNameEnum.
+const (
+	ScreenGroupNameEnumAcceptInvitation                          ScreenGroupNameEnum = "accept-invitation"
+	ScreenGroupNameEnumAsyncApprovalAccepted                     ScreenGroupNameEnum = "async-approval-accepted"
+	ScreenGroupNameEnumAsyncApprovalDenied                       ScreenGroupNameEnum = "async-approval-denied"
+	ScreenGroupNameEnumAsyncApprovalError                        ScreenGroupNameEnum = "async-approval-error"
+	ScreenGroupNameEnumAsyncApprovalWrongUser                    ScreenGroupNameEnum = "async-approval-wrong-user"
+	ScreenGroupNameEnumBruteForceProtectionUnblock               ScreenGroupNameEnum = "brute-force-protection-unblock"
+	ScreenGroupNameEnumBruteForceProtectionUnblockFailure        ScreenGroupNameEnum = "brute-force-protection-unblock-failure"
+	ScreenGroupNameEnumBruteForceProtectionUnblockSuccess        ScreenGroupNameEnum = "brute-force-protection-unblock-success"
+	ScreenGroupNameEnumConfirmation                              ScreenGroupNameEnum = "confirmation"
+	ScreenGroupNameEnumConsent                                   ScreenGroupNameEnum = "consent"
+	ScreenGroupNameEnumConsentTenantScopes                       ScreenGroupNameEnum = "consent-tenant-scopes"
+	ScreenGroupNameEnumCustomForm                                ScreenGroupNameEnum = "custom-form"
+	ScreenGroupNameEnumCustomizedConsent                         ScreenGroupNameEnum = "customized-consent"
+	ScreenGroupNameEnumDeviceCodeActivation                      ScreenGroupNameEnum = "device-code-activation"
+	ScreenGroupNameEnumDeviceCodeActivationAllowed               ScreenGroupNameEnum = "device-code-activation-allowed"
+	ScreenGroupNameEnumDeviceCodeActivationDenied                ScreenGroupNameEnum = "device-code-activation-denied"
+	ScreenGroupNameEnumDeviceCodeConfirmation                    ScreenGroupNameEnum = "device-code-confirmation"
+	ScreenGroupNameEnumEmailIdentifierChallenge                  ScreenGroupNameEnum = "email-identifier-challenge"
+	ScreenGroupNameEnumEmailOtpChallenge                         ScreenGroupNameEnum = "email-otp-challenge"
+	ScreenGroupNameEnumEmailVerificationResult                   ScreenGroupNameEnum = "email-verification-result"
+	ScreenGroupNameEnumInterstitialCaptcha                       ScreenGroupNameEnum = "interstitial-captcha"
+	ScreenGroupNameEnumLogin                                     ScreenGroupNameEnum = "login"
+	ScreenGroupNameEnumLoginEmailVerification                    ScreenGroupNameEnum = "login-email-verification"
+	ScreenGroupNameEnumLoginId                                   ScreenGroupNameEnum = "login-id"
+	ScreenGroupNameEnumLoginPassword                             ScreenGroupNameEnum = "login-password"
+	ScreenGroupNameEnumLoginPasswordlessEmailCode                ScreenGroupNameEnum = "login-passwordless-email-code"
+	ScreenGroupNameEnumLoginPasswordlessEmailLink                ScreenGroupNameEnum = "login-passwordless-email-link"
+	ScreenGroupNameEnumLoginPasswordlessSmsOtp                   ScreenGroupNameEnum = "login-passwordless-sms-otp"
+	ScreenGroupNameEnumLogout                                    ScreenGroupNameEnum = "logout"
+	ScreenGroupNameEnumLogoutAborted                             ScreenGroupNameEnum = "logout-aborted"
+	ScreenGroupNameEnumLogoutComplete                            ScreenGroupNameEnum = "logout-complete"
+	ScreenGroupNameEnumMfaBeginEnrollOptions                     ScreenGroupNameEnum = "mfa-begin-enroll-options"
+	ScreenGroupNameEnumMfaCountryCodes                           ScreenGroupNameEnum = "mfa-country-codes"
+	ScreenGroupNameEnumMfaDetectBrowserCapabilities              ScreenGroupNameEnum = "mfa-detect-browser-capabilities"
+	ScreenGroupNameEnumMfaEmailChallenge                         ScreenGroupNameEnum = "mfa-email-challenge"
+	ScreenGroupNameEnumMfaEmailList                              ScreenGroupNameEnum = "mfa-email-list"
+	ScreenGroupNameEnumMfaEnrollResult                           ScreenGroupNameEnum = "mfa-enroll-result"
+	ScreenGroupNameEnumMfaLoginOptions                           ScreenGroupNameEnum = "mfa-login-options"
+	ScreenGroupNameEnumMfaOtpChallenge                           ScreenGroupNameEnum = "mfa-otp-challenge"
+	ScreenGroupNameEnumMfaOtpEnrollmentCode                      ScreenGroupNameEnum = "mfa-otp-enrollment-code"
+	ScreenGroupNameEnumMfaOtpEnrollmentQr                        ScreenGroupNameEnum = "mfa-otp-enrollment-qr"
+	ScreenGroupNameEnumMfaPhoneChallenge                         ScreenGroupNameEnum = "mfa-phone-challenge"
+	ScreenGroupNameEnumMfaPhoneEnrollment                        ScreenGroupNameEnum = "mfa-phone-enrollment"
+	ScreenGroupNameEnumMfaPushChallengePush                      ScreenGroupNameEnum = "mfa-push-challenge-push"
+	ScreenGroupNameEnumMfaPushEnrollmentCode                     ScreenGroupNameEnum = "mfa-push-enrollment-code"
+	ScreenGroupNameEnumMfaPushEnrollmentQr                       ScreenGroupNameEnum = "mfa-push-enrollment-qr"
+	ScreenGroupNameEnumMfaPushList                               ScreenGroupNameEnum = "mfa-push-list"
+	ScreenGroupNameEnumMfaPushSuccess                            ScreenGroupNameEnum = "mfa-push-success"
+	ScreenGroupNameEnumMfaPushWelcome                            ScreenGroupNameEnum = "mfa-push-welcome"
+	ScreenGroupNameEnumMfaRecoveryCodeChallenge                  ScreenGroupNameEnum = "mfa-recovery-code-challenge"
+	ScreenGroupNameEnumMfaRecoveryCodeChallengeNewCode           ScreenGroupNameEnum = "mfa-recovery-code-challenge-new-code"
+	ScreenGroupNameEnumMfaRecoveryCodeEnrollment                 ScreenGroupNameEnum = "mfa-recovery-code-enrollment"
+	ScreenGroupNameEnumMfaSmsChallenge                           ScreenGroupNameEnum = "mfa-sms-challenge"
+	ScreenGroupNameEnumMfaSmsEnrollment                          ScreenGroupNameEnum = "mfa-sms-enrollment"
+	ScreenGroupNameEnumMfaSmsList                                ScreenGroupNameEnum = "mfa-sms-list"
+	ScreenGroupNameEnumMfaVoiceChallenge                         ScreenGroupNameEnum = "mfa-voice-challenge"
+	ScreenGroupNameEnumMfaVoiceEnrollment                        ScreenGroupNameEnum = "mfa-voice-enrollment"
+	ScreenGroupNameEnumMfaWebauthnChangeKeyNickname              ScreenGroupNameEnum = "mfa-webauthn-change-key-nickname"
+	ScreenGroupNameEnumMfaWebauthnEnrollmentSuccess              ScreenGroupNameEnum = "mfa-webauthn-enrollment-success"
+	ScreenGroupNameEnumMfaWebauthnError                          ScreenGroupNameEnum = "mfa-webauthn-error"
+	ScreenGroupNameEnumMfaWebauthnNotAvailableError              ScreenGroupNameEnum = "mfa-webauthn-not-available-error"
+	ScreenGroupNameEnumMfaWebauthnPlatformChallenge              ScreenGroupNameEnum = "mfa-webauthn-platform-challenge"
+	ScreenGroupNameEnumMfaWebauthnPlatformEnrollment             ScreenGroupNameEnum = "mfa-webauthn-platform-enrollment"
+	ScreenGroupNameEnumMfaWebauthnRoamingChallenge               ScreenGroupNameEnum = "mfa-webauthn-roaming-challenge"
+	ScreenGroupNameEnumMfaWebauthnRoamingEnrollment              ScreenGroupNameEnum = "mfa-webauthn-roaming-enrollment"
+	ScreenGroupNameEnumOrganizationPicker                        ScreenGroupNameEnum = "organization-picker"
+	ScreenGroupNameEnumOrganizationSelection                     ScreenGroupNameEnum = "organization-selection"
+	ScreenGroupNameEnumPasskeyEnrollment                         ScreenGroupNameEnum = "passkey-enrollment"
+	ScreenGroupNameEnumPasskeyEnrollmentLocal                    ScreenGroupNameEnum = "passkey-enrollment-local"
+	ScreenGroupNameEnumPendingConsent                            ScreenGroupNameEnum = "pending-consent"
+	ScreenGroupNameEnumPhoneIdentifierChallenge                  ScreenGroupNameEnum = "phone-identifier-challenge"
+	ScreenGroupNameEnumPhoneIdentifierEnrollment                 ScreenGroupNameEnum = "phone-identifier-enrollment"
+	ScreenGroupNameEnumPreLoginOrganizationPicker                ScreenGroupNameEnum = "pre-login-organization-picker"
+	ScreenGroupNameEnumRedeemTicket                              ScreenGroupNameEnum = "redeem-ticket"
+	ScreenGroupNameEnumResetPassword                             ScreenGroupNameEnum = "reset-password"
+	ScreenGroupNameEnumResetPasswordEmail                        ScreenGroupNameEnum = "reset-password-email"
+	ScreenGroupNameEnumResetPasswordError                        ScreenGroupNameEnum = "reset-password-error"
+	ScreenGroupNameEnumResetPasswordMfaEmailChallenge            ScreenGroupNameEnum = "reset-password-mfa-email-challenge"
+	ScreenGroupNameEnumResetPasswordMfaOtpChallenge              ScreenGroupNameEnum = "reset-password-mfa-otp-challenge"
+	ScreenGroupNameEnumResetPasswordMfaPhoneChallenge            ScreenGroupNameEnum = "reset-password-mfa-phone-challenge"
+	ScreenGroupNameEnumResetPasswordMfaPushChallengePush         ScreenGroupNameEnum = "reset-password-mfa-push-challenge-push"
+	ScreenGroupNameEnumResetPasswordMfaRecoveryCodeChallenge     ScreenGroupNameEnum = "reset-password-mfa-recovery-code-challenge"
+	ScreenGroupNameEnumResetPasswordMfaSmsChallenge              ScreenGroupNameEnum = "reset-password-mfa-sms-challenge"
+	ScreenGroupNameEnumResetPasswordMfaVoiceChallenge            ScreenGroupNameEnum = "reset-password-mfa-voice-challenge"
+	ScreenGroupNameEnumResetPasswordMfaWebauthnPlatformChallenge ScreenGroupNameEnum = "reset-password-mfa-webauthn-platform-challenge"
+	ScreenGroupNameEnumResetPasswordMfaWebauthnRoamingChallenge  ScreenGroupNameEnum = "reset-password-mfa-webauthn-roaming-challenge"
+	ScreenGroupNameEnumResetPasswordRequest                      ScreenGroupNameEnum = "reset-password-request"
+	ScreenGroupNameEnumResetPasswordSuccess                      ScreenGroupNameEnum = "reset-password-success"
+	ScreenGroupNameEnumSignup                                    ScreenGroupNameEnum = "signup"
+	ScreenGroupNameEnumSignupId                                  ScreenGroupNameEnum = "signup-id"
+	ScreenGroupNameEnumSignupPassword                            ScreenGroupNameEnum = "signup-password"
+	ScreenGroupNameEnumStatus                                    ScreenGroupNameEnum = "status"
+)
+
+// Valid indicates whether the value is a known member of the ScreenGroupNameEnum enum.
+func (e ScreenGroupNameEnum) Valid() bool {
+	switch e {
+	case ScreenGroupNameEnumAcceptInvitation:
+		return true
+	case ScreenGroupNameEnumAsyncApprovalAccepted:
+		return true
+	case ScreenGroupNameEnumAsyncApprovalDenied:
+		return true
+	case ScreenGroupNameEnumAsyncApprovalError:
+		return true
+	case ScreenGroupNameEnumAsyncApprovalWrongUser:
+		return true
+	case ScreenGroupNameEnumBruteForceProtectionUnblock:
+		return true
+	case ScreenGroupNameEnumBruteForceProtectionUnblockFailure:
+		return true
+	case ScreenGroupNameEnumBruteForceProtectionUnblockSuccess:
+		return true
+	case ScreenGroupNameEnumConfirmation:
+		return true
+	case ScreenGroupNameEnumConsent:
+		return true
+	case ScreenGroupNameEnumConsentTenantScopes:
+		return true
+	case ScreenGroupNameEnumCustomForm:
+		return true
+	case ScreenGroupNameEnumCustomizedConsent:
+		return true
+	case ScreenGroupNameEnumDeviceCodeActivation:
+		return true
+	case ScreenGroupNameEnumDeviceCodeActivationAllowed:
+		return true
+	case ScreenGroupNameEnumDeviceCodeActivationDenied:
+		return true
+	case ScreenGroupNameEnumDeviceCodeConfirmation:
+		return true
+	case ScreenGroupNameEnumEmailIdentifierChallenge:
+		return true
+	case ScreenGroupNameEnumEmailOtpChallenge:
+		return true
+	case ScreenGroupNameEnumEmailVerificationResult:
+		return true
+	case ScreenGroupNameEnumInterstitialCaptcha:
+		return true
+	case ScreenGroupNameEnumLogin:
+		return true
+	case ScreenGroupNameEnumLoginEmailVerification:
+		return true
+	case ScreenGroupNameEnumLoginId:
+		return true
+	case ScreenGroupNameEnumLoginPassword:
+		return true
+	case ScreenGroupNameEnumLoginPasswordlessEmailCode:
+		return true
+	case ScreenGroupNameEnumLoginPasswordlessEmailLink:
+		return true
+	case ScreenGroupNameEnumLoginPasswordlessSmsOtp:
+		return true
+	case ScreenGroupNameEnumLogout:
+		return true
+	case ScreenGroupNameEnumLogoutAborted:
+		return true
+	case ScreenGroupNameEnumLogoutComplete:
+		return true
+	case ScreenGroupNameEnumMfaBeginEnrollOptions:
+		return true
+	case ScreenGroupNameEnumMfaCountryCodes:
+		return true
+	case ScreenGroupNameEnumMfaDetectBrowserCapabilities:
+		return true
+	case ScreenGroupNameEnumMfaEmailChallenge:
+		return true
+	case ScreenGroupNameEnumMfaEmailList:
+		return true
+	case ScreenGroupNameEnumMfaEnrollResult:
+		return true
+	case ScreenGroupNameEnumMfaLoginOptions:
+		return true
+	case ScreenGroupNameEnumMfaOtpChallenge:
+		return true
+	case ScreenGroupNameEnumMfaOtpEnrollmentCode:
+		return true
+	case ScreenGroupNameEnumMfaOtpEnrollmentQr:
+		return true
+	case ScreenGroupNameEnumMfaPhoneChallenge:
+		return true
+	case ScreenGroupNameEnumMfaPhoneEnrollment:
+		return true
+	case ScreenGroupNameEnumMfaPushChallengePush:
+		return true
+	case ScreenGroupNameEnumMfaPushEnrollmentCode:
+		return true
+	case ScreenGroupNameEnumMfaPushEnrollmentQr:
+		return true
+	case ScreenGroupNameEnumMfaPushList:
+		return true
+	case ScreenGroupNameEnumMfaPushSuccess:
+		return true
+	case ScreenGroupNameEnumMfaPushWelcome:
+		return true
+	case ScreenGroupNameEnumMfaRecoveryCodeChallenge:
+		return true
+	case ScreenGroupNameEnumMfaRecoveryCodeChallengeNewCode:
+		return true
+	case ScreenGroupNameEnumMfaRecoveryCodeEnrollment:
+		return true
+	case ScreenGroupNameEnumMfaSmsChallenge:
+		return true
+	case ScreenGroupNameEnumMfaSmsEnrollment:
+		return true
+	case ScreenGroupNameEnumMfaSmsList:
+		return true
+	case ScreenGroupNameEnumMfaVoiceChallenge:
+		return true
+	case ScreenGroupNameEnumMfaVoiceEnrollment:
+		return true
+	case ScreenGroupNameEnumMfaWebauthnChangeKeyNickname:
+		return true
+	case ScreenGroupNameEnumMfaWebauthnEnrollmentSuccess:
+		return true
+	case ScreenGroupNameEnumMfaWebauthnError:
+		return true
+	case ScreenGroupNameEnumMfaWebauthnNotAvailableError:
+		return true
+	case ScreenGroupNameEnumMfaWebauthnPlatformChallenge:
+		return true
+	case ScreenGroupNameEnumMfaWebauthnPlatformEnrollment:
+		return true
+	case ScreenGroupNameEnumMfaWebauthnRoamingChallenge:
+		return true
+	case ScreenGroupNameEnumMfaWebauthnRoamingEnrollment:
+		return true
+	case ScreenGroupNameEnumOrganizationPicker:
+		return true
+	case ScreenGroupNameEnumOrganizationSelection:
+		return true
+	case ScreenGroupNameEnumPasskeyEnrollment:
+		return true
+	case ScreenGroupNameEnumPasskeyEnrollmentLocal:
+		return true
+	case ScreenGroupNameEnumPendingConsent:
+		return true
+	case ScreenGroupNameEnumPhoneIdentifierChallenge:
+		return true
+	case ScreenGroupNameEnumPhoneIdentifierEnrollment:
+		return true
+	case ScreenGroupNameEnumPreLoginOrganizationPicker:
+		return true
+	case ScreenGroupNameEnumRedeemTicket:
+		return true
+	case ScreenGroupNameEnumResetPassword:
+		return true
+	case ScreenGroupNameEnumResetPasswordEmail:
+		return true
+	case ScreenGroupNameEnumResetPasswordError:
+		return true
+	case ScreenGroupNameEnumResetPasswordMfaEmailChallenge:
+		return true
+	case ScreenGroupNameEnumResetPasswordMfaOtpChallenge:
+		return true
+	case ScreenGroupNameEnumResetPasswordMfaPhoneChallenge:
+		return true
+	case ScreenGroupNameEnumResetPasswordMfaPushChallengePush:
+		return true
+	case ScreenGroupNameEnumResetPasswordMfaRecoveryCodeChallenge:
+		return true
+	case ScreenGroupNameEnumResetPasswordMfaSmsChallenge:
+		return true
+	case ScreenGroupNameEnumResetPasswordMfaVoiceChallenge:
+		return true
+	case ScreenGroupNameEnumResetPasswordMfaWebauthnPlatformChallenge:
+		return true
+	case ScreenGroupNameEnumResetPasswordMfaWebauthnRoamingChallenge:
+		return true
+	case ScreenGroupNameEnumResetPasswordRequest:
+		return true
+	case ScreenGroupNameEnumResetPasswordSuccess:
+		return true
+	case ScreenGroupNameEnumSignup:
+		return true
+	case ScreenGroupNameEnumSignupId:
+		return true
+	case ScreenGroupNameEnumSignupPassword:
+		return true
+	case ScreenGroupNameEnumStatus:
 		return true
 	default:
 		return false
@@ -9692,6 +10208,164 @@ type ActionsPage struct {
 	Total   int      `json:"total"`
 }
 
+// AculClientFilter Client array filter items
+type AculClientFilter struct {
+	union json.RawMessage
+}
+
+// AculClientFilterById defines model for AculClientFilterById.
+type AculClientFilterById struct {
+	// Id Client ID
+	Id string `json:"id"`
+}
+
+// AculClientFilterByMetadata defines model for AculClientFilterByMetadata.
+type AculClientFilterByMetadata struct {
+	// Metadata Client metadata key/value pairs
+	Metadata AculClientMetadata `json:"metadata"`
+}
+
+// AculClientMetadata Client metadata key/value pairs
+type AculClientMetadata map[string]interface{}
+
+// AculConfigs Array of screen configurations to update
+type AculConfigs = []struct {
+	// ContextConfiguration Context values to make available
+	ContextConfiguration *AculContextConfiguration `json:"context_configuration,omitempty"`
+
+	// DefaultHeadTagsDisabled Override Universal Login default head tags
+	DefaultHeadTagsDisabled *bool `json:"default_head_tags_disabled,omitempty"`
+
+	// Filters Optional filters to apply rendering rules to specific entities
+	Filters *AculFilters `json:"filters,omitempty"`
+
+	// HeadTags An array of head tags
+	HeadTags *[]AculHeadTag `json:"head_tags,omitempty"`
+
+	// Prompt Name of the prompt
+	Prompt PromptGroupNameEnum `json:"prompt"`
+
+	// RenderingMode Rendering mode
+	RenderingMode *AculRenderingModeEnum `json:"rendering_mode,omitempty"`
+
+	// Screen Name of the screen
+	Screen ScreenGroupNameEnum `json:"screen"`
+
+	// UsePageTemplate Use page template with ACUL
+	UsePageTemplate *bool `json:"use_page_template,omitempty"`
+}
+
+// AculContextConfiguration Context values to make available
+type AculContextConfiguration = []AculContextConfigurationItem
+
+// AculContextConfigurationItem defines model for AculContextConfigurationItem.
+type AculContextConfigurationItem struct {
+	union json.RawMessage
+}
+
+// AculContextConfigurationItem1 Dynamic client metadata key (e.g., `client.metadata.myKey`)
+type AculContextConfigurationItem1 = string
+
+// AculContextConfigurationItem2 Dynamic organization metadata key (e.g., `organization.metadata.myKey`)
+type AculContextConfigurationItem2 = string
+
+// AculContextConfigurationItem3 Dynamic transaction custom domain metadata key (e.g., `transaction.custom_domain.domain_metadata.myKey`)
+type AculContextConfigurationItem3 = string
+
+// AculContextConfigurationItem4 Dynamic user metadata key (e.g., `user.user_metadata.myKey`)
+type AculContextConfigurationItem4 = string
+
+// AculContextConfigurationItem5 Dynamic app metadata key (e.g., `user.app_metadata.myKey`)
+type AculContextConfigurationItem5 = string
+
+// AculContextConfigurationItem6 Dynamic authorization param ext key (e.g., `untrusted_data.authorization_params.ext-myKey`)
+type AculContextConfigurationItem6 = string
+
+// AculContextEnum Static context values
+type AculContextEnum string
+
+// AculDomainFilter Domains array filter items
+type AculDomainFilter struct {
+	union json.RawMessage
+}
+
+// AculDomainFilterById defines model for AculDomainFilterById.
+type AculDomainFilterById struct {
+	// Id Domain ID
+	Id string `json:"id"`
+}
+
+// AculDomainFilterByMetadata defines model for AculDomainFilterByMetadata.
+type AculDomainFilterByMetadata struct {
+	// Metadata Domain metadata key/value pairs
+	Metadata AculDomainMetadata `json:"metadata"`
+}
+
+// AculDomainMetadata Domain metadata key/value pairs
+type AculDomainMetadata map[string]interface{}
+
+// AculFilters Optional filters to apply rendering rules to specific entities
+type AculFilters struct {
+	// Clients Clients filter
+	Clients *[]AculClientFilter `json:"clients,omitempty"`
+
+	// Domains Domains filter
+	Domains *[]AculDomainFilter `json:"domains,omitempty"`
+
+	// MatchType Type of match to apply
+	MatchType *AculMatchTypeEnum `json:"match_type,omitempty"`
+
+	// Organizations Organizations filter
+	Organizations *[]AculOrganizationFilter `json:"organizations,omitempty"`
+}
+
+// AculHeadTag defines model for AculHeadTag.
+type AculHeadTag struct {
+	// Attributes Attributes of the HTML tag. See <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes"> MDN documentation</a> for valid attributes.
+	Attributes *AculHeadTagAttributes `json:"attributes,omitempty"`
+
+	// Content Text or markup between the element’s opening and closing tags.
+	// You can use <a href="https://auth0.com/docs/customize/login-pages/advanced-customizations/getting-started/configure-acul-screens">context variables</a> to display dynamic values.
+	Content *AculHeadTagContent `json:"content,omitempty"`
+
+	// Tag Any HTML element valid for use in the head tag
+	Tag                  *string                `json:"tag,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
+}
+
+// AculHeadTagAttributes Attributes of the HTML tag. See <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes"> MDN documentation</a> for valid attributes.
+type AculHeadTagAttributes map[string]interface{}
+
+// AculHeadTagContent Text or markup between the element’s opening and closing tags.
+// You can use <a href="https://auth0.com/docs/customize/login-pages/advanced-customizations/getting-started/configure-acul-screens">context variables</a> to display dynamic values.
+type AculHeadTagContent = string
+
+// AculMatchTypeEnum Type of match to apply
+type AculMatchTypeEnum string
+
+// AculOrganizationFilter Organizations array filter items
+type AculOrganizationFilter struct {
+	union json.RawMessage
+}
+
+// AculOrganizationFilterById defines model for AculOrganizationFilterById.
+type AculOrganizationFilterById struct {
+	// Id Organization ID
+	Id string `json:"id"`
+}
+
+// AculOrganizationFilterByMetadata defines model for AculOrganizationFilterByMetadata.
+type AculOrganizationFilterByMetadata struct {
+	// Metadata Organization metadata key/value pairs
+	Metadata AculOrganizationMetadata `json:"metadata"`
+}
+
+// AculOrganizationMetadata Organization metadata key/value pairs
+type AculOrganizationMetadata map[string]interface{}
+
+// AculRenderingModeEnum Rendering mode to filter by
+type AculRenderingModeEnum string
+
 // AddSynchronizedGroupsRequestContent defines model for AddSynchronizedGroupsRequestContent.
 type AddSynchronizedGroupsRequestContent struct {
 	// Groups Array of Google Workspace Directory group objects to synchronize.
@@ -9850,6 +10524,19 @@ type BruteForceProtectionUpdateMode string
 
 // BruteForceProtectionUpdateShields defines model for BruteForceProtectionUpdate.Shields.
 type BruteForceProtectionUpdateShields string
+
+// BulkUpdateAculRequestContent Bulk update render settings for multiple screens
+type BulkUpdateAculRequestContent struct {
+	// Configs Array of screen configurations to update
+	Configs AculConfigs `json:"configs"`
+}
+
+// BulkUpdateAculResponseContent defines model for BulkUpdateAculResponseContent.
+type BulkUpdateAculResponseContent struct {
+	// Configs Array of screen configurations to update
+	Configs              AculConfigs            `json:"configs"`
+	AdditionalProperties map[string]interface{} `json:"-"`
+}
 
 // Captcha defines model for Captcha.
 type Captcha struct {
@@ -13824,6 +14511,37 @@ type EventsUpdateEventStreamResponseContent struct {
 	union json.RawMessage
 }
 
+// GetAculResponseContent defines model for GetAculResponseContent.
+type GetAculResponseContent struct {
+	// ContextConfiguration Context values to make available
+	ContextConfiguration *AculContextConfiguration `json:"context_configuration,omitempty"`
+
+	// DefaultHeadTagsDisabled Override Universal Login default head tags
+	DefaultHeadTagsDisabled *bool `json:"default_head_tags_disabled,omitempty"`
+
+	// Filters Optional filters to apply rendering rules to specific entities
+	Filters *AculFilters `json:"filters,omitempty"`
+
+	// HeadTags An array of head tags
+	HeadTags *[]AculHeadTag `json:"head_tags,omitempty"`
+
+	// Prompt Name of the prompt
+	Prompt *string `json:"prompt,omitempty"`
+
+	// RenderingMode Rendering mode
+	RenderingMode *AculRenderingModeEnum `json:"rendering_mode,omitempty"`
+
+	// Screen Name of the screen
+	Screen *string `json:"screen,omitempty"`
+
+	// Tenant Tenant ID
+	Tenant *string `json:"tenant,omitempty"`
+
+	// UsePageTemplate Use page template with ACUL
+	UsePageTemplate      *bool                  `json:"use_page_template,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
+}
+
 // GetConnectionProfileResponseContent defines model for GetConnectionProfileResponseContent.
 type GetConnectionProfileResponseContent struct {
 	// ConnectionConfig Connection profile configuration.
@@ -14589,6 +15307,59 @@ type JwtConfiguration struct {
 
 // JwtConfigurationAlg ID token algorithm. HS256 requires a confidential client with a usable client secret (D-0080).
 type JwtConfigurationAlg string
+
+// ListAculsOffsetPaginatedResponseContent defines model for ListAculsOffsetPaginatedResponseContent.
+type ListAculsOffsetPaginatedResponseContent struct {
+	Configs *[]ListAculsResponseContentItem `json:"configs,omitempty"`
+
+	// Limit the maximum number of configurations shown per page (before filtering)
+	Limit *float32 `json:"limit,omitempty"`
+
+	// Start the index of the first configuration in the response (before filtering)
+	Start *float32 `json:"start,omitempty"`
+
+	// Total the total number of configurations on this tenant
+	Total *float32 `json:"total,omitempty"`
+}
+
+// ListAculsResponseContent defines model for ListAculsResponseContent.
+type ListAculsResponseContent struct {
+	union json.RawMessage
+}
+
+// ListAculsResponseContent0 defines model for ListAculsResponseContent.0.
+type ListAculsResponseContent0 = []ListAculsResponseContentItem
+
+// ListAculsResponseContentItem defines model for ListAculsResponseContentItem.
+type ListAculsResponseContentItem struct {
+	// ContextConfiguration Context values to make available
+	ContextConfiguration *AculContextConfiguration `json:"context_configuration,omitempty"`
+
+	// DefaultHeadTagsDisabled Override Universal Login default head tags
+	DefaultHeadTagsDisabled *bool `json:"default_head_tags_disabled,omitempty"`
+
+	// Filters Optional filters to apply rendering rules to specific entities
+	Filters *AculFilters `json:"filters,omitempty"`
+
+	// HeadTags An array of head tags
+	HeadTags *[]AculHeadTag `json:"head_tags,omitempty"`
+
+	// Prompt Name of the prompt
+	Prompt *string `json:"prompt,omitempty"`
+
+	// RenderingMode Rendering mode
+	RenderingMode *AculRenderingModeEnum `json:"rendering_mode,omitempty"`
+
+	// Screen Name of the screen
+	Screen *string `json:"screen,omitempty"`
+
+	// Tenant Tenant ID
+	Tenant *string `json:"tenant,omitempty"`
+
+	// UsePageTemplate Use page template with ACUL
+	UsePageTemplate      *bool                  `json:"use_page_template,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
+}
 
 // ListConnectionProfileTemplateResponseContent defines model for ListConnectionProfileTemplateResponseContent.
 type ListConnectionProfileTemplateResponseContent struct {
@@ -16921,6 +17692,9 @@ type PostConnectionKeysRequestContentKeyUse string
 // PostConnectionKeysRequestContentSigningAlg defines model for PostConnectionKeysRequestContent.SigningAlg.
 type PostConnectionKeysRequestContentSigningAlg string
 
+// PromptGroupNameEnum Name of the prompt
+type PromptGroupNameEnum string
+
 // RBACPermission defines model for RBACPermission.
 type RBACPermission struct {
 	Description              string                  `json:"description"`
@@ -17471,6 +18245,9 @@ type ScimTokenCreated struct {
 	TokenId    *string    `json:"token_id,omitempty"`
 	ValidUntil *time.Time `json:"valid_until,omitempty"`
 }
+
+// ScreenGroupNameEnum Name of the screen
+type ScreenGroupNameEnum string
 
 // ScriptTry defines model for ScriptTry.
 type ScriptTry struct {
@@ -18425,6 +19202,49 @@ type TokenExchangeProfilePage struct {
 type TokenExchangeProfileUpdate struct {
 	Name             *string `json:"name,omitempty"`
 	SubjectTokenType *string `json:"subject_token_type,omitempty"`
+}
+
+// UpdateAculRequestContent Render settings for the given screen
+type UpdateAculRequestContent struct {
+	// ContextConfiguration Context values to make available
+	ContextConfiguration *AculContextConfiguration `json:"context_configuration,omitempty"`
+
+	// DefaultHeadTagsDisabled Override Universal Login default head tags
+	DefaultHeadTagsDisabled *bool `json:"default_head_tags_disabled,omitempty"`
+
+	// Filters Optional filters to apply rendering rules to specific entities
+	Filters *AculFilters `json:"filters,omitempty"`
+
+	// HeadTags An array of head tags
+	HeadTags *[]AculHeadTag `json:"head_tags,omitempty"`
+
+	// RenderingMode Rendering mode
+	RenderingMode *AculRenderingModeEnum `json:"rendering_mode,omitempty"`
+
+	// UsePageTemplate Use page template with ACUL
+	UsePageTemplate *bool `json:"use_page_template,omitempty"`
+}
+
+// UpdateAculResponseContent defines model for UpdateAculResponseContent.
+type UpdateAculResponseContent struct {
+	// ContextConfiguration Context values to make available
+	ContextConfiguration *AculContextConfiguration `json:"context_configuration,omitempty"`
+
+	// DefaultHeadTagsDisabled Override Universal Login default head tags
+	DefaultHeadTagsDisabled *bool `json:"default_head_tags_disabled,omitempty"`
+
+	// Filters Optional filters to apply rendering rules to specific entities
+	Filters *AculFilters `json:"filters,omitempty"`
+
+	// HeadTags An array of head tags
+	HeadTags *[]AculHeadTag `json:"head_tags,omitempty"`
+
+	// RenderingMode Rendering mode
+	RenderingMode *AculRenderingModeEnum `json:"rendering_mode,omitempty"`
+
+	// UsePageTemplate Use page template with ACUL
+	UsePageTemplate      *bool                  `json:"use_page_template,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 // UpdateConnectionProfileRequestContent defines model for UpdateConnectionProfileRequestContent.
@@ -20064,6 +20884,33 @@ type ListOrganizationRoleMembersParams struct {
 // UpdatePromptSettingsJSONBody defines parameters for UpdatePromptSettings.
 type UpdatePromptSettingsJSONBody map[string]interface{}
 
+// GetAllRenderingParams defines parameters for GetAllRendering.
+type GetAllRenderingParams struct {
+	// Fields Comma-separated list of fields to include or exclude (based on value provided for include_fields) in the result. Leave empty to retrieve all fields.
+	Fields *string `form:"fields,omitempty" json:"fields,omitempty"`
+
+	// IncludeFields Whether specified fields are to be included (default: true) or excluded (false).
+	IncludeFields *bool `form:"include_fields,omitempty" json:"include_fields,omitempty"`
+
+	// Page Page index of the results to return. First page is 0.
+	Page *int `form:"page,omitempty" json:"page,omitempty"`
+
+	// PerPage Number of results per page. Maximum value is 100, default value is 50.
+	PerPage *int `form:"per_page,omitempty" json:"per_page,omitempty"`
+
+	// IncludeTotals Return results inside an object that contains the total configuration count (true) or as a direct array of results (false, default).
+	IncludeTotals *bool `form:"include_totals,omitempty" json:"include_totals,omitempty"`
+
+	// Prompt Name of the prompt to filter by
+	Prompt *string `form:"prompt,omitempty" json:"prompt,omitempty"`
+
+	// Screen Name of the screen to filter by
+	Screen *string `form:"screen,omitempty" json:"screen,omitempty"`
+
+	// RenderingMode Rendering mode to filter by
+	RenderingMode *AculRenderingModeEnum `form:"rendering_mode,omitempty" json:"rendering_mode,omitempty"`
+}
+
 // PutPromptCustomTextJSONBody defines parameters for PutPromptCustomText.
 type PutPromptCustomTextJSONBody map[string]interface{}
 
@@ -20985,11 +21832,23 @@ type AddOrganizationMemberRolesJSONRequestBody = OrganizationRoleBatch
 // UpdatePromptSettingsJSONRequestBody defines body for UpdatePromptSettings for application/json ContentType.
 type UpdatePromptSettingsJSONRequestBody UpdatePromptSettingsJSONBody
 
+// PatchBulkRenderingJSONRequestBody defines body for PatchBulkRendering for application/json ContentType.
+type PatchBulkRenderingJSONRequestBody = BulkUpdateAculRequestContent
+
+// PatchBulkRenderingFormdataRequestBody defines body for PatchBulkRendering for application/x-www-form-urlencoded ContentType.
+type PatchBulkRenderingFormdataRequestBody = BulkUpdateAculRequestContent
+
 // PutPromptCustomTextJSONRequestBody defines body for PutPromptCustomText for application/json ContentType.
 type PutPromptCustomTextJSONRequestBody PutPromptCustomTextJSONBody
 
 // PutPromptPartialsJSONRequestBody defines body for PutPromptPartials for application/json ContentType.
 type PutPromptPartialsJSONRequestBody PutPromptPartialsJSONBody
+
+// PatchRenderingJSONRequestBody defines body for PatchRendering for application/json ContentType.
+type PatchRenderingJSONRequestBody = UpdateAculRequestContent
+
+// PatchRenderingFormdataRequestBody defines body for PatchRendering for application/x-www-form-urlencoded ContentType.
+type PatchRenderingFormdataRequestBody = UpdateAculRequestContent
 
 // RevokeRefreshTokensJSONRequestBody defines body for RevokeRefreshTokens for application/json ContentType.
 type RevokeRefreshTokensJSONRequestBody = RefreshTokenRevocation
@@ -21116,6 +21975,172 @@ type DeleteUserRolesJSONRequestBody = UserRoleBatch
 
 // PostUserRolesJSONRequestBody defines body for PostUserRoles for application/json ContentType.
 type PostUserRolesJSONRequestBody = UserRoleBatch
+
+// Getter for additional properties for AculHeadTag. Returns the specified
+// element and whether it was found
+func (a AculHeadTag) Get(fieldName string) (value interface{}, found bool) {
+	if a.AdditionalProperties != nil {
+		value, found = a.AdditionalProperties[fieldName]
+	}
+	return
+}
+
+// Setter for additional properties for AculHeadTag
+func (a *AculHeadTag) Set(fieldName string, value interface{}) {
+	if a.AdditionalProperties == nil {
+		a.AdditionalProperties = make(map[string]interface{})
+	}
+	a.AdditionalProperties[fieldName] = value
+}
+
+// Override default JSON handling for AculHeadTag to handle AdditionalProperties
+func (a *AculHeadTag) UnmarshalJSON(b []byte) error {
+	object := make(map[string]json.RawMessage)
+	err := json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["attributes"]; found {
+		err = json.Unmarshal(raw, &a.Attributes)
+		if err != nil {
+			return fmt.Errorf("error reading 'attributes': %w", err)
+		}
+		delete(object, "attributes")
+	}
+
+	if raw, found := object["content"]; found {
+		err = json.Unmarshal(raw, &a.Content)
+		if err != nil {
+			return fmt.Errorf("error reading 'content': %w", err)
+		}
+		delete(object, "content")
+	}
+
+	if raw, found := object["tag"]; found {
+		err = json.Unmarshal(raw, &a.Tag)
+		if err != nil {
+			return fmt.Errorf("error reading 'tag': %w", err)
+		}
+		delete(object, "tag")
+	}
+
+	if len(object) != 0 {
+		a.AdditionalProperties = make(map[string]interface{})
+		for fieldName, fieldBuf := range object {
+			var fieldVal interface{}
+			err := json.Unmarshal(fieldBuf, &fieldVal)
+			if err != nil {
+				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
+			}
+			a.AdditionalProperties[fieldName] = fieldVal
+		}
+	}
+	return nil
+}
+
+// Override default JSON handling for AculHeadTag to handle AdditionalProperties
+func (a AculHeadTag) MarshalJSON() ([]byte, error) {
+	var err error
+	object := make(map[string]json.RawMessage)
+
+	if a.Attributes != nil {
+		object["attributes"], err = json.Marshal(a.Attributes)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'attributes': %w", err)
+		}
+	}
+
+	if a.Content != nil {
+		object["content"], err = json.Marshal(a.Content)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'content': %w", err)
+		}
+	}
+
+	if a.Tag != nil {
+		object["tag"], err = json.Marshal(a.Tag)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'tag': %w", err)
+		}
+	}
+
+	for fieldName, field := range a.AdditionalProperties {
+		object[fieldName], err = json.Marshal(field)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
+		}
+	}
+	return json.Marshal(object)
+}
+
+// Getter for additional properties for BulkUpdateAculResponseContent. Returns the specified
+// element and whether it was found
+func (a BulkUpdateAculResponseContent) Get(fieldName string) (value interface{}, found bool) {
+	if a.AdditionalProperties != nil {
+		value, found = a.AdditionalProperties[fieldName]
+	}
+	return
+}
+
+// Setter for additional properties for BulkUpdateAculResponseContent
+func (a *BulkUpdateAculResponseContent) Set(fieldName string, value interface{}) {
+	if a.AdditionalProperties == nil {
+		a.AdditionalProperties = make(map[string]interface{})
+	}
+	a.AdditionalProperties[fieldName] = value
+}
+
+// Override default JSON handling for BulkUpdateAculResponseContent to handle AdditionalProperties
+func (a *BulkUpdateAculResponseContent) UnmarshalJSON(b []byte) error {
+	object := make(map[string]json.RawMessage)
+	err := json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["configs"]; found {
+		err = json.Unmarshal(raw, &a.Configs)
+		if err != nil {
+			return fmt.Errorf("error reading 'configs': %w", err)
+		}
+		delete(object, "configs")
+	}
+
+	if len(object) != 0 {
+		a.AdditionalProperties = make(map[string]interface{})
+		for fieldName, fieldBuf := range object {
+			var fieldVal interface{}
+			err := json.Unmarshal(fieldBuf, &fieldVal)
+			if err != nil {
+				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
+			}
+			a.AdditionalProperties[fieldName] = fieldVal
+		}
+	}
+	return nil
+}
+
+// Override default JSON handling for BulkUpdateAculResponseContent to handle AdditionalProperties
+func (a BulkUpdateAculResponseContent) MarshalJSON() ([]byte, error) {
+	var err error
+	object := make(map[string]json.RawMessage)
+
+	if a.Configs != nil {
+		object["configs"], err = json.Marshal(a.Configs)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'configs': %w", err)
+		}
+	}
+
+	for fieldName, field := range a.AdditionalProperties {
+		object[fieldName], err = json.Marshal(field)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
+		}
+	}
+	return json.Marshal(object)
+}
 
 // Getter for additional properties for ClientMobile. Returns the specified
 // element and whether it was found
@@ -26510,6 +27535,194 @@ func (a EventsListEventStreamsResponseContent) MarshalJSON() ([]byte, error) {
 	return json.Marshal(object)
 }
 
+// Getter for additional properties for GetAculResponseContent. Returns the specified
+// element and whether it was found
+func (a GetAculResponseContent) Get(fieldName string) (value interface{}, found bool) {
+	if a.AdditionalProperties != nil {
+		value, found = a.AdditionalProperties[fieldName]
+	}
+	return
+}
+
+// Setter for additional properties for GetAculResponseContent
+func (a *GetAculResponseContent) Set(fieldName string, value interface{}) {
+	if a.AdditionalProperties == nil {
+		a.AdditionalProperties = make(map[string]interface{})
+	}
+	a.AdditionalProperties[fieldName] = value
+}
+
+// Override default JSON handling for GetAculResponseContent to handle AdditionalProperties
+func (a *GetAculResponseContent) UnmarshalJSON(b []byte) error {
+	object := make(map[string]json.RawMessage)
+	err := json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["context_configuration"]; found {
+		err = json.Unmarshal(raw, &a.ContextConfiguration)
+		if err != nil {
+			return fmt.Errorf("error reading 'context_configuration': %w", err)
+		}
+		delete(object, "context_configuration")
+	}
+
+	if raw, found := object["default_head_tags_disabled"]; found {
+		err = json.Unmarshal(raw, &a.DefaultHeadTagsDisabled)
+		if err != nil {
+			return fmt.Errorf("error reading 'default_head_tags_disabled': %w", err)
+		}
+		delete(object, "default_head_tags_disabled")
+	}
+
+	if raw, found := object["filters"]; found {
+		err = json.Unmarshal(raw, &a.Filters)
+		if err != nil {
+			return fmt.Errorf("error reading 'filters': %w", err)
+		}
+		delete(object, "filters")
+	}
+
+	if raw, found := object["head_tags"]; found {
+		err = json.Unmarshal(raw, &a.HeadTags)
+		if err != nil {
+			return fmt.Errorf("error reading 'head_tags': %w", err)
+		}
+		delete(object, "head_tags")
+	}
+
+	if raw, found := object["prompt"]; found {
+		err = json.Unmarshal(raw, &a.Prompt)
+		if err != nil {
+			return fmt.Errorf("error reading 'prompt': %w", err)
+		}
+		delete(object, "prompt")
+	}
+
+	if raw, found := object["rendering_mode"]; found {
+		err = json.Unmarshal(raw, &a.RenderingMode)
+		if err != nil {
+			return fmt.Errorf("error reading 'rendering_mode': %w", err)
+		}
+		delete(object, "rendering_mode")
+	}
+
+	if raw, found := object["screen"]; found {
+		err = json.Unmarshal(raw, &a.Screen)
+		if err != nil {
+			return fmt.Errorf("error reading 'screen': %w", err)
+		}
+		delete(object, "screen")
+	}
+
+	if raw, found := object["tenant"]; found {
+		err = json.Unmarshal(raw, &a.Tenant)
+		if err != nil {
+			return fmt.Errorf("error reading 'tenant': %w", err)
+		}
+		delete(object, "tenant")
+	}
+
+	if raw, found := object["use_page_template"]; found {
+		err = json.Unmarshal(raw, &a.UsePageTemplate)
+		if err != nil {
+			return fmt.Errorf("error reading 'use_page_template': %w", err)
+		}
+		delete(object, "use_page_template")
+	}
+
+	if len(object) != 0 {
+		a.AdditionalProperties = make(map[string]interface{})
+		for fieldName, fieldBuf := range object {
+			var fieldVal interface{}
+			err := json.Unmarshal(fieldBuf, &fieldVal)
+			if err != nil {
+				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
+			}
+			a.AdditionalProperties[fieldName] = fieldVal
+		}
+	}
+	return nil
+}
+
+// Override default JSON handling for GetAculResponseContent to handle AdditionalProperties
+func (a GetAculResponseContent) MarshalJSON() ([]byte, error) {
+	var err error
+	object := make(map[string]json.RawMessage)
+
+	if a.ContextConfiguration != nil {
+		object["context_configuration"], err = json.Marshal(a.ContextConfiguration)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'context_configuration': %w", err)
+		}
+	}
+
+	if a.DefaultHeadTagsDisabled != nil {
+		object["default_head_tags_disabled"], err = json.Marshal(a.DefaultHeadTagsDisabled)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'default_head_tags_disabled': %w", err)
+		}
+	}
+
+	if a.Filters != nil {
+		object["filters"], err = json.Marshal(a.Filters)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'filters': %w", err)
+		}
+	}
+
+	if a.HeadTags != nil {
+		object["head_tags"], err = json.Marshal(a.HeadTags)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'head_tags': %w", err)
+		}
+	}
+
+	if a.Prompt != nil {
+		object["prompt"], err = json.Marshal(a.Prompt)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'prompt': %w", err)
+		}
+	}
+
+	if a.RenderingMode != nil {
+		object["rendering_mode"], err = json.Marshal(a.RenderingMode)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'rendering_mode': %w", err)
+		}
+	}
+
+	if a.Screen != nil {
+		object["screen"], err = json.Marshal(a.Screen)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'screen': %w", err)
+		}
+	}
+
+	if a.Tenant != nil {
+		object["tenant"], err = json.Marshal(a.Tenant)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'tenant': %w", err)
+		}
+	}
+
+	if a.UsePageTemplate != nil {
+		object["use_page_template"], err = json.Marshal(a.UsePageTemplate)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'use_page_template': %w", err)
+		}
+	}
+
+	for fieldName, field := range a.AdditionalProperties {
+		object[fieldName], err = json.Marshal(field)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
+		}
+	}
+	return json.Marshal(object)
+}
+
 // Getter for additional properties for IIOrganization. Returns the specified
 // element and whether it was found
 func (a IIOrganization) Get(fieldName string) (value interface{}, found bool) {
@@ -27248,6 +28461,194 @@ func (a Job) MarshalJSON() ([]byte, error) {
 		object["weak_hashes"], err = json.Marshal(a.WeakHashes)
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'weak_hashes': %w", err)
+		}
+	}
+
+	for fieldName, field := range a.AdditionalProperties {
+		object[fieldName], err = json.Marshal(field)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
+		}
+	}
+	return json.Marshal(object)
+}
+
+// Getter for additional properties for ListAculsResponseContentItem. Returns the specified
+// element and whether it was found
+func (a ListAculsResponseContentItem) Get(fieldName string) (value interface{}, found bool) {
+	if a.AdditionalProperties != nil {
+		value, found = a.AdditionalProperties[fieldName]
+	}
+	return
+}
+
+// Setter for additional properties for ListAculsResponseContentItem
+func (a *ListAculsResponseContentItem) Set(fieldName string, value interface{}) {
+	if a.AdditionalProperties == nil {
+		a.AdditionalProperties = make(map[string]interface{})
+	}
+	a.AdditionalProperties[fieldName] = value
+}
+
+// Override default JSON handling for ListAculsResponseContentItem to handle AdditionalProperties
+func (a *ListAculsResponseContentItem) UnmarshalJSON(b []byte) error {
+	object := make(map[string]json.RawMessage)
+	err := json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["context_configuration"]; found {
+		err = json.Unmarshal(raw, &a.ContextConfiguration)
+		if err != nil {
+			return fmt.Errorf("error reading 'context_configuration': %w", err)
+		}
+		delete(object, "context_configuration")
+	}
+
+	if raw, found := object["default_head_tags_disabled"]; found {
+		err = json.Unmarshal(raw, &a.DefaultHeadTagsDisabled)
+		if err != nil {
+			return fmt.Errorf("error reading 'default_head_tags_disabled': %w", err)
+		}
+		delete(object, "default_head_tags_disabled")
+	}
+
+	if raw, found := object["filters"]; found {
+		err = json.Unmarshal(raw, &a.Filters)
+		if err != nil {
+			return fmt.Errorf("error reading 'filters': %w", err)
+		}
+		delete(object, "filters")
+	}
+
+	if raw, found := object["head_tags"]; found {
+		err = json.Unmarshal(raw, &a.HeadTags)
+		if err != nil {
+			return fmt.Errorf("error reading 'head_tags': %w", err)
+		}
+		delete(object, "head_tags")
+	}
+
+	if raw, found := object["prompt"]; found {
+		err = json.Unmarshal(raw, &a.Prompt)
+		if err != nil {
+			return fmt.Errorf("error reading 'prompt': %w", err)
+		}
+		delete(object, "prompt")
+	}
+
+	if raw, found := object["rendering_mode"]; found {
+		err = json.Unmarshal(raw, &a.RenderingMode)
+		if err != nil {
+			return fmt.Errorf("error reading 'rendering_mode': %w", err)
+		}
+		delete(object, "rendering_mode")
+	}
+
+	if raw, found := object["screen"]; found {
+		err = json.Unmarshal(raw, &a.Screen)
+		if err != nil {
+			return fmt.Errorf("error reading 'screen': %w", err)
+		}
+		delete(object, "screen")
+	}
+
+	if raw, found := object["tenant"]; found {
+		err = json.Unmarshal(raw, &a.Tenant)
+		if err != nil {
+			return fmt.Errorf("error reading 'tenant': %w", err)
+		}
+		delete(object, "tenant")
+	}
+
+	if raw, found := object["use_page_template"]; found {
+		err = json.Unmarshal(raw, &a.UsePageTemplate)
+		if err != nil {
+			return fmt.Errorf("error reading 'use_page_template': %w", err)
+		}
+		delete(object, "use_page_template")
+	}
+
+	if len(object) != 0 {
+		a.AdditionalProperties = make(map[string]interface{})
+		for fieldName, fieldBuf := range object {
+			var fieldVal interface{}
+			err := json.Unmarshal(fieldBuf, &fieldVal)
+			if err != nil {
+				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
+			}
+			a.AdditionalProperties[fieldName] = fieldVal
+		}
+	}
+	return nil
+}
+
+// Override default JSON handling for ListAculsResponseContentItem to handle AdditionalProperties
+func (a ListAculsResponseContentItem) MarshalJSON() ([]byte, error) {
+	var err error
+	object := make(map[string]json.RawMessage)
+
+	if a.ContextConfiguration != nil {
+		object["context_configuration"], err = json.Marshal(a.ContextConfiguration)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'context_configuration': %w", err)
+		}
+	}
+
+	if a.DefaultHeadTagsDisabled != nil {
+		object["default_head_tags_disabled"], err = json.Marshal(a.DefaultHeadTagsDisabled)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'default_head_tags_disabled': %w", err)
+		}
+	}
+
+	if a.Filters != nil {
+		object["filters"], err = json.Marshal(a.Filters)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'filters': %w", err)
+		}
+	}
+
+	if a.HeadTags != nil {
+		object["head_tags"], err = json.Marshal(a.HeadTags)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'head_tags': %w", err)
+		}
+	}
+
+	if a.Prompt != nil {
+		object["prompt"], err = json.Marshal(a.Prompt)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'prompt': %w", err)
+		}
+	}
+
+	if a.RenderingMode != nil {
+		object["rendering_mode"], err = json.Marshal(a.RenderingMode)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'rendering_mode': %w", err)
+		}
+	}
+
+	if a.Screen != nil {
+		object["screen"], err = json.Marshal(a.Screen)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'screen': %w", err)
+		}
+	}
+
+	if a.Tenant != nil {
+		object["tenant"], err = json.Marshal(a.Tenant)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'tenant': %w", err)
+		}
+	}
+
+	if a.UsePageTemplate != nil {
+		object["use_page_template"], err = json.Marshal(a.UsePageTemplate)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'use_page_template': %w", err)
 		}
 	}
 
@@ -28329,6 +29730,149 @@ func (a SelfServiceProfileBrandingProperties) MarshalJSON() ([]byte, error) {
 	return json.Marshal(object)
 }
 
+// Getter for additional properties for UpdateAculResponseContent. Returns the specified
+// element and whether it was found
+func (a UpdateAculResponseContent) Get(fieldName string) (value interface{}, found bool) {
+	if a.AdditionalProperties != nil {
+		value, found = a.AdditionalProperties[fieldName]
+	}
+	return
+}
+
+// Setter for additional properties for UpdateAculResponseContent
+func (a *UpdateAculResponseContent) Set(fieldName string, value interface{}) {
+	if a.AdditionalProperties == nil {
+		a.AdditionalProperties = make(map[string]interface{})
+	}
+	a.AdditionalProperties[fieldName] = value
+}
+
+// Override default JSON handling for UpdateAculResponseContent to handle AdditionalProperties
+func (a *UpdateAculResponseContent) UnmarshalJSON(b []byte) error {
+	object := make(map[string]json.RawMessage)
+	err := json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["context_configuration"]; found {
+		err = json.Unmarshal(raw, &a.ContextConfiguration)
+		if err != nil {
+			return fmt.Errorf("error reading 'context_configuration': %w", err)
+		}
+		delete(object, "context_configuration")
+	}
+
+	if raw, found := object["default_head_tags_disabled"]; found {
+		err = json.Unmarshal(raw, &a.DefaultHeadTagsDisabled)
+		if err != nil {
+			return fmt.Errorf("error reading 'default_head_tags_disabled': %w", err)
+		}
+		delete(object, "default_head_tags_disabled")
+	}
+
+	if raw, found := object["filters"]; found {
+		err = json.Unmarshal(raw, &a.Filters)
+		if err != nil {
+			return fmt.Errorf("error reading 'filters': %w", err)
+		}
+		delete(object, "filters")
+	}
+
+	if raw, found := object["head_tags"]; found {
+		err = json.Unmarshal(raw, &a.HeadTags)
+		if err != nil {
+			return fmt.Errorf("error reading 'head_tags': %w", err)
+		}
+		delete(object, "head_tags")
+	}
+
+	if raw, found := object["rendering_mode"]; found {
+		err = json.Unmarshal(raw, &a.RenderingMode)
+		if err != nil {
+			return fmt.Errorf("error reading 'rendering_mode': %w", err)
+		}
+		delete(object, "rendering_mode")
+	}
+
+	if raw, found := object["use_page_template"]; found {
+		err = json.Unmarshal(raw, &a.UsePageTemplate)
+		if err != nil {
+			return fmt.Errorf("error reading 'use_page_template': %w", err)
+		}
+		delete(object, "use_page_template")
+	}
+
+	if len(object) != 0 {
+		a.AdditionalProperties = make(map[string]interface{})
+		for fieldName, fieldBuf := range object {
+			var fieldVal interface{}
+			err := json.Unmarshal(fieldBuf, &fieldVal)
+			if err != nil {
+				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
+			}
+			a.AdditionalProperties[fieldName] = fieldVal
+		}
+	}
+	return nil
+}
+
+// Override default JSON handling for UpdateAculResponseContent to handle AdditionalProperties
+func (a UpdateAculResponseContent) MarshalJSON() ([]byte, error) {
+	var err error
+	object := make(map[string]json.RawMessage)
+
+	if a.ContextConfiguration != nil {
+		object["context_configuration"], err = json.Marshal(a.ContextConfiguration)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'context_configuration': %w", err)
+		}
+	}
+
+	if a.DefaultHeadTagsDisabled != nil {
+		object["default_head_tags_disabled"], err = json.Marshal(a.DefaultHeadTagsDisabled)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'default_head_tags_disabled': %w", err)
+		}
+	}
+
+	if a.Filters != nil {
+		object["filters"], err = json.Marshal(a.Filters)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'filters': %w", err)
+		}
+	}
+
+	if a.HeadTags != nil {
+		object["head_tags"], err = json.Marshal(a.HeadTags)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'head_tags': %w", err)
+		}
+	}
+
+	if a.RenderingMode != nil {
+		object["rendering_mode"], err = json.Marshal(a.RenderingMode)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'rendering_mode': %w", err)
+		}
+	}
+
+	if a.UsePageTemplate != nil {
+		object["use_page_template"], err = json.Marshal(a.UsePageTemplate)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'use_page_template': %w", err)
+		}
+	}
+
+	for fieldName, field := range a.AdditionalProperties {
+		object[fieldName], err = json.Marshal(field)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
+		}
+	}
+	return json.Marshal(object)
+}
+
 // Getter for additional properties for User. Returns the specified
 // element and whether it was found
 func (a User) Get(fieldName string) (value interface{}, found bool) {
@@ -28695,6 +30239,384 @@ func (a User) MarshalJSON() ([]byte, error) {
 		}
 	}
 	return json.Marshal(object)
+}
+
+// AsAculClientFilterById returns the union data inside the AculClientFilter as a AculClientFilterById
+func (t AculClientFilter) AsAculClientFilterById() (AculClientFilterById, error) {
+	var body AculClientFilterById
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAculClientFilterById overwrites any union data inside the AculClientFilter as the provided AculClientFilterById
+func (t *AculClientFilter) FromAculClientFilterById(v AculClientFilterById) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeAculClientFilterById performs a merge with any union data inside the AculClientFilter, using the provided AculClientFilterById
+func (t *AculClientFilter) MergeAculClientFilterById(v AculClientFilterById) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsAculClientFilterByMetadata returns the union data inside the AculClientFilter as a AculClientFilterByMetadata
+func (t AculClientFilter) AsAculClientFilterByMetadata() (AculClientFilterByMetadata, error) {
+	var body AculClientFilterByMetadata
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAculClientFilterByMetadata overwrites any union data inside the AculClientFilter as the provided AculClientFilterByMetadata
+func (t *AculClientFilter) FromAculClientFilterByMetadata(v AculClientFilterByMetadata) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeAculClientFilterByMetadata performs a merge with any union data inside the AculClientFilter, using the provided AculClientFilterByMetadata
+func (t *AculClientFilter) MergeAculClientFilterByMetadata(v AculClientFilterByMetadata) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t AculClientFilter) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *AculClientFilter) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsAculContextEnum returns the union data inside the AculContextConfigurationItem as a AculContextEnum
+func (t AculContextConfigurationItem) AsAculContextEnum() (AculContextEnum, error) {
+	var body AculContextEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAculContextEnum overwrites any union data inside the AculContextConfigurationItem as the provided AculContextEnum
+func (t *AculContextConfigurationItem) FromAculContextEnum(v AculContextEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeAculContextEnum performs a merge with any union data inside the AculContextConfigurationItem, using the provided AculContextEnum
+func (t *AculContextConfigurationItem) MergeAculContextEnum(v AculContextEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsAculContextConfigurationItem1 returns the union data inside the AculContextConfigurationItem as a AculContextConfigurationItem1
+func (t AculContextConfigurationItem) AsAculContextConfigurationItem1() (AculContextConfigurationItem1, error) {
+	var body AculContextConfigurationItem1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAculContextConfigurationItem1 overwrites any union data inside the AculContextConfigurationItem as the provided AculContextConfigurationItem1
+func (t *AculContextConfigurationItem) FromAculContextConfigurationItem1(v AculContextConfigurationItem1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeAculContextConfigurationItem1 performs a merge with any union data inside the AculContextConfigurationItem, using the provided AculContextConfigurationItem1
+func (t *AculContextConfigurationItem) MergeAculContextConfigurationItem1(v AculContextConfigurationItem1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsAculContextConfigurationItem2 returns the union data inside the AculContextConfigurationItem as a AculContextConfigurationItem2
+func (t AculContextConfigurationItem) AsAculContextConfigurationItem2() (AculContextConfigurationItem2, error) {
+	var body AculContextConfigurationItem2
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAculContextConfigurationItem2 overwrites any union data inside the AculContextConfigurationItem as the provided AculContextConfigurationItem2
+func (t *AculContextConfigurationItem) FromAculContextConfigurationItem2(v AculContextConfigurationItem2) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeAculContextConfigurationItem2 performs a merge with any union data inside the AculContextConfigurationItem, using the provided AculContextConfigurationItem2
+func (t *AculContextConfigurationItem) MergeAculContextConfigurationItem2(v AculContextConfigurationItem2) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsAculContextConfigurationItem3 returns the union data inside the AculContextConfigurationItem as a AculContextConfigurationItem3
+func (t AculContextConfigurationItem) AsAculContextConfigurationItem3() (AculContextConfigurationItem3, error) {
+	var body AculContextConfigurationItem3
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAculContextConfigurationItem3 overwrites any union data inside the AculContextConfigurationItem as the provided AculContextConfigurationItem3
+func (t *AculContextConfigurationItem) FromAculContextConfigurationItem3(v AculContextConfigurationItem3) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeAculContextConfigurationItem3 performs a merge with any union data inside the AculContextConfigurationItem, using the provided AculContextConfigurationItem3
+func (t *AculContextConfigurationItem) MergeAculContextConfigurationItem3(v AculContextConfigurationItem3) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsAculContextConfigurationItem4 returns the union data inside the AculContextConfigurationItem as a AculContextConfigurationItem4
+func (t AculContextConfigurationItem) AsAculContextConfigurationItem4() (AculContextConfigurationItem4, error) {
+	var body AculContextConfigurationItem4
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAculContextConfigurationItem4 overwrites any union data inside the AculContextConfigurationItem as the provided AculContextConfigurationItem4
+func (t *AculContextConfigurationItem) FromAculContextConfigurationItem4(v AculContextConfigurationItem4) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeAculContextConfigurationItem4 performs a merge with any union data inside the AculContextConfigurationItem, using the provided AculContextConfigurationItem4
+func (t *AculContextConfigurationItem) MergeAculContextConfigurationItem4(v AculContextConfigurationItem4) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsAculContextConfigurationItem5 returns the union data inside the AculContextConfigurationItem as a AculContextConfigurationItem5
+func (t AculContextConfigurationItem) AsAculContextConfigurationItem5() (AculContextConfigurationItem5, error) {
+	var body AculContextConfigurationItem5
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAculContextConfigurationItem5 overwrites any union data inside the AculContextConfigurationItem as the provided AculContextConfigurationItem5
+func (t *AculContextConfigurationItem) FromAculContextConfigurationItem5(v AculContextConfigurationItem5) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeAculContextConfigurationItem5 performs a merge with any union data inside the AculContextConfigurationItem, using the provided AculContextConfigurationItem5
+func (t *AculContextConfigurationItem) MergeAculContextConfigurationItem5(v AculContextConfigurationItem5) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsAculContextConfigurationItem6 returns the union data inside the AculContextConfigurationItem as a AculContextConfigurationItem6
+func (t AculContextConfigurationItem) AsAculContextConfigurationItem6() (AculContextConfigurationItem6, error) {
+	var body AculContextConfigurationItem6
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAculContextConfigurationItem6 overwrites any union data inside the AculContextConfigurationItem as the provided AculContextConfigurationItem6
+func (t *AculContextConfigurationItem) FromAculContextConfigurationItem6(v AculContextConfigurationItem6) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeAculContextConfigurationItem6 performs a merge with any union data inside the AculContextConfigurationItem, using the provided AculContextConfigurationItem6
+func (t *AculContextConfigurationItem) MergeAculContextConfigurationItem6(v AculContextConfigurationItem6) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t AculContextConfigurationItem) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *AculContextConfigurationItem) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsAculDomainFilterById returns the union data inside the AculDomainFilter as a AculDomainFilterById
+func (t AculDomainFilter) AsAculDomainFilterById() (AculDomainFilterById, error) {
+	var body AculDomainFilterById
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAculDomainFilterById overwrites any union data inside the AculDomainFilter as the provided AculDomainFilterById
+func (t *AculDomainFilter) FromAculDomainFilterById(v AculDomainFilterById) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeAculDomainFilterById performs a merge with any union data inside the AculDomainFilter, using the provided AculDomainFilterById
+func (t *AculDomainFilter) MergeAculDomainFilterById(v AculDomainFilterById) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsAculDomainFilterByMetadata returns the union data inside the AculDomainFilter as a AculDomainFilterByMetadata
+func (t AculDomainFilter) AsAculDomainFilterByMetadata() (AculDomainFilterByMetadata, error) {
+	var body AculDomainFilterByMetadata
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAculDomainFilterByMetadata overwrites any union data inside the AculDomainFilter as the provided AculDomainFilterByMetadata
+func (t *AculDomainFilter) FromAculDomainFilterByMetadata(v AculDomainFilterByMetadata) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeAculDomainFilterByMetadata performs a merge with any union data inside the AculDomainFilter, using the provided AculDomainFilterByMetadata
+func (t *AculDomainFilter) MergeAculDomainFilterByMetadata(v AculDomainFilterByMetadata) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t AculDomainFilter) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *AculDomainFilter) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsAculOrganizationFilterById returns the union data inside the AculOrganizationFilter as a AculOrganizationFilterById
+func (t AculOrganizationFilter) AsAculOrganizationFilterById() (AculOrganizationFilterById, error) {
+	var body AculOrganizationFilterById
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAculOrganizationFilterById overwrites any union data inside the AculOrganizationFilter as the provided AculOrganizationFilterById
+func (t *AculOrganizationFilter) FromAculOrganizationFilterById(v AculOrganizationFilterById) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeAculOrganizationFilterById performs a merge with any union data inside the AculOrganizationFilter, using the provided AculOrganizationFilterById
+func (t *AculOrganizationFilter) MergeAculOrganizationFilterById(v AculOrganizationFilterById) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsAculOrganizationFilterByMetadata returns the union data inside the AculOrganizationFilter as a AculOrganizationFilterByMetadata
+func (t AculOrganizationFilter) AsAculOrganizationFilterByMetadata() (AculOrganizationFilterByMetadata, error) {
+	var body AculOrganizationFilterByMetadata
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAculOrganizationFilterByMetadata overwrites any union data inside the AculOrganizationFilter as the provided AculOrganizationFilterByMetadata
+func (t *AculOrganizationFilter) FromAculOrganizationFilterByMetadata(v AculOrganizationFilterByMetadata) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeAculOrganizationFilterByMetadata performs a merge with any union data inside the AculOrganizationFilter, using the provided AculOrganizationFilterByMetadata
+func (t *AculOrganizationFilter) MergeAculOrganizationFilterByMetadata(v AculOrganizationFilterByMetadata) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t AculOrganizationFilter) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *AculOrganizationFilter) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
 }
 
 // AsClientAddonSAMLMappings0 returns the union data inside the ClientAddonSAML_Mappings_AdditionalProperties as a ClientAddonSAMLMappings0
@@ -30451,6 +32373,68 @@ func (t IIListOrganizationInvitationsResponseContent) MarshalJSON() ([]byte, err
 }
 
 func (t *IIListOrganizationInvitationsResponseContent) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsListAculsResponseContent0 returns the union data inside the ListAculsResponseContent as a ListAculsResponseContent0
+func (t ListAculsResponseContent) AsListAculsResponseContent0() (ListAculsResponseContent0, error) {
+	var body ListAculsResponseContent0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromListAculsResponseContent0 overwrites any union data inside the ListAculsResponseContent as the provided ListAculsResponseContent0
+func (t *ListAculsResponseContent) FromListAculsResponseContent0(v ListAculsResponseContent0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeListAculsResponseContent0 performs a merge with any union data inside the ListAculsResponseContent, using the provided ListAculsResponseContent0
+func (t *ListAculsResponseContent) MergeListAculsResponseContent0(v ListAculsResponseContent0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsListAculsOffsetPaginatedResponseContent returns the union data inside the ListAculsResponseContent as a ListAculsOffsetPaginatedResponseContent
+func (t ListAculsResponseContent) AsListAculsOffsetPaginatedResponseContent() (ListAculsOffsetPaginatedResponseContent, error) {
+	var body ListAculsOffsetPaginatedResponseContent
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromListAculsOffsetPaginatedResponseContent overwrites any union data inside the ListAculsResponseContent as the provided ListAculsOffsetPaginatedResponseContent
+func (t *ListAculsResponseContent) FromListAculsOffsetPaginatedResponseContent(v ListAculsOffsetPaginatedResponseContent) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeListAculsOffsetPaginatedResponseContent performs a merge with any union data inside the ListAculsResponseContent, using the provided ListAculsOffsetPaginatedResponseContent
+func (t *ListAculsResponseContent) MergeListAculsOffsetPaginatedResponseContent(v ListAculsOffsetPaginatedResponseContent) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ListAculsResponseContent) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ListAculsResponseContent) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -34377,6 +36361,12 @@ type ServerInterface interface {
 	// UpdatePromptSettings UpdatePromptSettings addressed to the current tenant
 	// (PATCH /api/v2/prompts)
 	UpdatePromptSettings(w http.ResponseWriter, r *http.Request)
+	// GetAllRendering Get render setting configurations for all screens
+	// (GET /api/v2/prompts/rendering)
+	GetAllRendering(w http.ResponseWriter, r *http.Request, params GetAllRenderingParams)
+	// PatchBulkRendering Update render settings for multiple screens
+	// (PATCH /api/v2/prompts/rendering)
+	PatchBulkRendering(w http.ResponseWriter, r *http.Request)
 	// GetPromptCustomText GetPromptCustomText addressed to the current tenant
 	// (GET /api/v2/prompts/{prompt}/custom-text/{language})
 	GetPromptCustomText(w http.ResponseWriter, r *http.Request, prompt string, language string)
@@ -34389,6 +36379,12 @@ type ServerInterface interface {
 	// PutPromptPartials PutPromptPartials addressed to the current tenant
 	// (PUT /api/v2/prompts/{prompt}/partials)
 	PutPromptPartials(w http.ResponseWriter, r *http.Request, prompt string)
+	// GetRendering Get render settings for a screen
+	// (GET /api/v2/prompts/{prompt}/screen/{screen}/rendering)
+	GetRendering(w http.ResponseWriter, r *http.Request, prompt PromptGroupNameEnum, screen ScreenGroupNameEnum)
+	// PatchRendering Update render settings for a screen
+	// (PATCH /api/v2/prompts/{prompt}/screen/{screen}/rendering)
+	PatchRendering(w http.ResponseWriter, r *http.Request, prompt PromptGroupNameEnum, screen ScreenGroupNameEnum)
 	// GetRefreshTokens List refresh tokens by user
 	// (GET /api/v2/refresh-tokens)
 	GetRefreshTokens(w http.ResponseWriter, r *http.Request, params GetRefreshTokensParams)
@@ -36732,6 +38728,18 @@ func (_ Unimplemented) UpdatePromptSettings(w http.ResponseWriter, r *http.Reque
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
+// GetAllRendering Get render setting configurations for all screens
+// (GET /api/v2/prompts/rendering)
+func (_ Unimplemented) GetAllRendering(w http.ResponseWriter, r *http.Request, params GetAllRenderingParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// PatchBulkRendering Update render settings for multiple screens
+// (PATCH /api/v2/prompts/rendering)
+func (_ Unimplemented) PatchBulkRendering(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
 // GetPromptCustomText GetPromptCustomText addressed to the current tenant
 // (GET /api/v2/prompts/{prompt}/custom-text/{language})
 func (_ Unimplemented) GetPromptCustomText(w http.ResponseWriter, r *http.Request, prompt string, language string) {
@@ -36753,6 +38761,18 @@ func (_ Unimplemented) GetPromptPartials(w http.ResponseWriter, r *http.Request,
 // PutPromptPartials PutPromptPartials addressed to the current tenant
 // (PUT /api/v2/prompts/{prompt}/partials)
 func (_ Unimplemented) PutPromptPartials(w http.ResponseWriter, r *http.Request, prompt string) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetRendering Get render settings for a screen
+// (GET /api/v2/prompts/{prompt}/screen/{screen}/rendering)
+func (_ Unimplemented) GetRendering(w http.ResponseWriter, r *http.Request, prompt PromptGroupNameEnum, screen ScreenGroupNameEnum) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// PatchRendering Update render settings for a screen
+// (PATCH /api/v2/prompts/{prompt}/screen/{screen}/rendering)
+func (_ Unimplemented) PatchRendering(w http.ResponseWriter, r *http.Request, prompt PromptGroupNameEnum, screen ScreenGroupNameEnum) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
@@ -48508,6 +50528,144 @@ func (siw *ServerInterfaceWrapper) UpdatePromptSettings(w http.ResponseWriter, r
 	handler.ServeHTTP(w, r)
 }
 
+// GetAllRendering operation middleware
+func (siw *ServerInterfaceWrapper) GetAllRendering(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetAllRenderingParams
+
+	// ------------- Optional query parameter "fields" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "fields", r.URL.Query(), &params.Fields, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "fields"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "fields", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "include_fields" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "include_fields", r.URL.Query(), &params.IncludeFields, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "include_fields"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "include_fields", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "page" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "page", r.URL.Query(), &params.Page, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "page"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "page", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "per_page" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "per_page", r.URL.Query(), &params.PerPage, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "per_page"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "per_page", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "include_totals" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "include_totals", r.URL.Query(), &params.IncludeTotals, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "include_totals"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "include_totals", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "prompt" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "prompt", r.URL.Query(), &params.Prompt, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "prompt"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "prompt", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "screen" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "screen", r.URL.Query(), &params.Screen, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "screen"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "screen", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "rendering_mode" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "rendering_mode", r.URL.Query(), &params.RenderingMode, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "rendering_mode"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "rendering_mode", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetAllRendering(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// PatchBulkRendering operation middleware
+func (siw *ServerInterfaceWrapper) PatchBulkRendering(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.PatchBulkRendering(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // GetPromptCustomText operation middleware
 func (siw *ServerInterfaceWrapper) GetPromptCustomText(w http.ResponseWriter, r *http.Request) {
 
@@ -48621,6 +50779,76 @@ func (siw *ServerInterfaceWrapper) PutPromptPartials(w http.ResponseWriter, r *h
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.PutPromptPartials(w, r, prompt)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetRendering operation middleware
+func (siw *ServerInterfaceWrapper) GetRendering(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "prompt" -------------
+	var prompt PromptGroupNameEnum
+
+	err = runtime.BindStyledParameterWithOptions("simple", "prompt", chi.URLParam(r, "prompt"), &prompt, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "prompt", Err: err})
+		return
+	}
+
+	// ------------- Path parameter "screen" -------------
+	var screen ScreenGroupNameEnum
+
+	err = runtime.BindStyledParameterWithOptions("simple", "screen", chi.URLParam(r, "screen"), &screen, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "screen", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetRendering(w, r, prompt, screen)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// PatchRendering operation middleware
+func (siw *ServerInterfaceWrapper) PatchRendering(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "prompt" -------------
+	var prompt PromptGroupNameEnum
+
+	err = runtime.BindStyledParameterWithOptions("simple", "prompt", chi.URLParam(r, "prompt"), &prompt, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "prompt", Err: err})
+		return
+	}
+
+	// ------------- Path parameter "screen" -------------
+	var screen ScreenGroupNameEnum
+
+	err = runtime.BindStyledParameterWithOptions("simple", "screen", chi.URLParam(r, "screen"), &screen, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "screen", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.PatchRendering(w, r, prompt, screen)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -52969,6 +55197,18 @@ func HandlerWithOptions(si ServerInterface, options ChiServerOptions) http.Handl
 	})
 	r.Group(func(r chi.Router) {
 		r.Put(options.BaseURL+"/api/v2/prompts/{prompt}/partials", wrapper.PutPromptPartials)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/api/v2/prompts/rendering", wrapper.GetAllRendering)
+	})
+	r.Group(func(r chi.Router) {
+		r.Patch(options.BaseURL+"/api/v2/prompts/rendering", wrapper.PatchBulkRendering)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/api/v2/prompts/{prompt}/screen/{screen}/rendering", wrapper.GetRendering)
+	})
+	r.Group(func(r chi.Router) {
+		r.Patch(options.BaseURL+"/api/v2/prompts/{prompt}/screen/{screen}/rendering", wrapper.PatchRendering)
 	})
 	r.Group(func(r chi.Router) {
 		r.Get(options.BaseURL+"/api/v2/attack-protection/brute-force-protection", wrapper.GetBruteForceProtection)

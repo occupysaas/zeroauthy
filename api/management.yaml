@@ -3067,6 +3067,533 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         '403':
           $ref: "#/components/responses/Forbidden"
+  /api/v2/prompts/rendering:
+    get:
+      summary: Get render setting configurations for all screens
+      description: Get render setting configurations for all screens.
+      tags:
+      - prompts
+      parameters:
+      - name: fields
+        in: query
+        description: Comma-separated list of fields to include or exclude (based on value provided for include_fields)
+          in the result. Leave empty to retrieve all fields.
+        schema:
+          type: string
+      - name: include_fields
+        in: query
+        description: 'Whether specified fields are to be included (default: true) or excluded (false).'
+        schema:
+          type: boolean
+      - name: page
+        in: query
+        description: Page index of the results to return. First page is 0.
+        schema:
+          type: integer
+          minimum: 0
+      - name: per_page
+        in: query
+        description: Number of results per page. Maximum value is 100, default value is 50.
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      - name: include_totals
+        in: query
+        description: Return results inside an object that contains the total configuration count (true)
+          or as a direct array of results (false, default).
+        schema:
+          type: boolean
+      - name: prompt
+        in: query
+        description: Name of the prompt to filter by
+        schema:
+          type: string
+      - name: screen
+        in: query
+        description: Name of the screen to filter by
+        schema:
+          type: string
+      - name: rendering_mode
+        in: query
+        description: Rendering mode to filter by
+        schema:
+          $ref: '#/components/schemas/AculRenderingModeEnum'
+      responses:
+        '200':
+          description: ACUL settings successfully retrieved.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListAculsResponseContent'
+        '400':
+          description: Invalid request query string. The message will vary depending on the cause.
+        '401':
+          description: Invalid token.
+          x-description-1: Invalid signature received for JSON Web Token validation.
+        '402':
+          description: A paid subscription is required to use Advanced Customizations.
+        '403':
+          description: 'Insufficient scope; expected any of: read:prompts.'
+          x-description-1: This tenant does not have Advanced Customizations enabled.
+        '429':
+          description: Too many requests. Check the X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset
+            headers.
+      operationId: get_all_rendering
+      x-release-lifecycle: GA
+      x-operation-name: list
+      x-operation-request-parameters-name: ListAculsRequestParameters
+      x-operation-group:
+      - prompts
+      - rendering
+      x-codeSamples:
+      - lang: typescript
+        label: Get render setting configurations for all screens
+        source: "import { ManagementClient } from \"auth0\";\n\nasync function main() {\n    const client\
+          \ = new ManagementClient({\n        domain: \"{YOUR_DOMAIN}\",\n        token: \"<token>\",\n\
+          \    });\n    await client.prompts.rendering.list({\n        fields: \"fields\",\n        include_fields:\
+          \ true,\n        page: 1,\n        per_page: 1,\n        include_totals: true,\n        prompt:\
+          \ \"prompt\",\n        screen: \"screen\",\n        rendering_mode: \"advanced\",\n    });\n}\n\
+          main();\n"
+      - lang: javascript
+        label: Get render setting configurations for all screens
+        source: "import { ManagementClient } from \"auth0\";\n\nasync function main() {\n    const client\
+          \ = new ManagementClient({\n        domain: \"{YOUR_DOMAIN}\",\n        token: \"<token>\",\n\
+          \    });\n    await client.prompts.rendering.list({\n        fields: \"fields\",\n        include_fields:\
+          \ true,\n        page: 1,\n        per_page: 1,\n        include_totals: true,\n        prompt:\
+          \ \"prompt\",\n        screen: \"screen\",\n        rendering_mode: \"advanced\",\n    });\n}\n\
+          main();\n"
+      - lang: go
+        label: Get render setting configurations for all screens
+        source: "package example\n\nimport (\n    context \"context\"\n\n    management \"github.com/auth0/go-auth0/v3/management\"\
+          \n    client \"github.com/auth0/go-auth0/v3/management/client\"\n    option \"github.com/auth0/go-auth0/v3/management/option\"\
+          \n)\n\nfunc do() {\n    mgmt, err := client.New(\n        \"{YOUR_DOMAIN}\",\n        option.WithToken(\n\
+          \            \"<token>\",\n        ),\n    )\n    if err != nil {\n        return\n    }\n   \
+          \ request := &management.ListAculsRequestParameters{\n        Fields: management.String(\n   \
+          \         \"fields\",\n        ),\n        IncludeFields: management.Bool(\n            true,\n\
+          \        ),\n        Page: management.Int(\n            1,\n        ),\n        PerPage: management.Int(\n\
+          \            1,\n        ),\n        IncludeTotals: management.Bool(\n            true,\n    \
+          \    ),\n        Prompt: management.String(\n            \"prompt\",\n        ),\n        Screen:\
+          \ management.String(\n            \"screen\",\n        ),\n        RenderingMode: management.AculRenderingModeEnumAdvanced.Ptr(),\n\
+          \    }\n    mgmt.Prompts.Rendering.List(\n        context.TODO(),\n        request,\n    )\n}\n"
+      - lang: zsh
+        label: Get render setting configurations for all screens
+        source: '# Ensure you''re logged in: auth0 login
+
+          auth0 api get "prompts/rendering" --query "fields=fields" --query "include_fields=true" --query
+          "page=1" --query "per_page=1" --query "include_totals=true" --query "prompt=prompt" --query "screen=screen"
+          --query "rendering_mode=advanced"'
+      - lang: csharp
+        label: Get render setting configurations for all screens
+        source: "using Auth0.ManagementApi;\nusing System.Threading.Tasks;\nusing Auth0.ManagementApi.Prompts;\n\
+          \npublic partial class Examples\n{\n    public async Task Example() {\n        var client = new\
+          \ ManagementApiClient(\n            token: \"<token>\",\n            clientOptions: new ClientOptions\
+          \ { BaseUrl = \"https://{YOUR_DOMAIN}/api/v2\" }\n        );\n\n        await client.Prompts.Rendering.ListAsync(\n\
+          \            new ListAculsRequestParameters {\n                Fields = \"fields\",\n        \
+          \        IncludeFields = true,\n                Page = 1,\n                PerPage = 1,\n    \
+          \            IncludeTotals = true,\n                Prompt = \"prompt\",\n                Screen\
+          \ = \"screen\",\n                RenderingMode = AculRenderingModeEnum.Advanced\n            }\n\
+          \        );\n    }\n\n}\n"
+      - lang: java
+        label: Get render setting configurations for all screens
+        source: "package com.example.usage;\n\nimport com.auth0.client.mgmt.ManagementApi;\nimport com.auth0.client.mgmt.prompts.types.ListAculsRequestParameters;\n\
+          import com.auth0.client.mgmt.types.AculRenderingModeEnum;\n\npublic class Example {\n    public\
+          \ static void main(String[] args) {\n        ManagementApi client = ManagementApi\n          \
+          \  .builder()\n            .domain(\"{YOUR_DOMAIN}\")\n            .token(\"<token>\")\n     \
+          \       .build();\n\n        client.prompts().rendering().list(\n            ListAculsRequestParameters\n\
+          \                .builder()\n                .fields(\"fields\")\n                .includeFields(true)\n\
+          \                .page(1)\n                .perPage(1)\n                .includeTotals(true)\n\
+          \                .prompt(\"prompt\")\n                .screen(\"screen\")\n                .renderingMode(AculRenderingModeEnum.ADVANCED)\n\
+          \                .build()\n        );\n    }\n}"
+      - lang: php
+        label: Get render setting configurations for all screens
+        source: "<?php\n\nnamespace Example;\n\nuse Auth0\\SDK\\API\\Management\\Wrapper\\ManagementClient;\n\
+          use Auth0\\SDK\\API\\Management\\Wrapper\\ManagementClientOptions;\nuse Auth0\\SDK\\API\\Management\\\
+          Prompts\\Rendering\\Requests\\ListAculsRequestParameters;\nuse Auth0\\SDK\\API\\Management\\Types\\\
+          AculRenderingModeEnum;\n\n$client = new ManagementClient(new ManagementClientOptions(\n    domain:\
+          \ '{YOUR_DOMAIN}',\n    token: '<token>',\n));\n$client->prompts->rendering->list(\n    new ListAculsRequestParameters([\n\
+          \        'fields' => 'fields',\n        'includeFields' => true,\n        'page' => 1,\n     \
+          \   'perPage' => 1,\n        'includeTotals' => true,\n        'prompt' => 'prompt',\n       \
+          \ 'screen' => 'screen',\n        'renderingMode' => AculRenderingModeEnum::Advanced->value,\n\
+          \    ]),\n);\n"
+      - lang: python
+        label: Get render setting configurations for all screens
+        source: "from auth0.management import ManagementClient\n\nclient = ManagementClient(\n    domain=\"\
+          {YOUR_DOMAIN}\",\n    token=\"<token>\",\n)\n\nclient.prompts.rendering.list(\n    fields=\"fields\"\
+          ,\n    include_fields=True,\n    page=1,\n    per_page=1,\n    include_totals=True,\n    prompt=\"\
+          prompt\",\n    screen=\"screen\",\n    rendering_mode=\"advanced\",\n)\n"
+      - lang: ruby
+        label: Get render setting configurations for all screens
+        source: "require \"auth0\"\n\nclient = Auth0::Management.new(token: \"<token>\", base_url: \"https://{YOUR_DOMAIN}/api/v2\"\
+          )\n\nclient.prompts.rendering.list(\n  fields: \"fields\",\n  include_fields: true,\n  page: 1,\n\
+          \  per_page: 1,\n  include_totals: true,\n  prompt: \"prompt\",\n  screen: \"screen\",\n  rendering_mode:\
+          \ \"advanced\"\n)\n"
+      x-source:
+      - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+      - https://www.npmjs.com/package/@auth0/auth0-acul-js/v/1.11.0
+      security:
+      - managementToken: []
+      - operatorToken: []
+    patch:
+      summary: Update render settings for multiple screens
+      description: 'Learn more about [configuring render settings](https://auth0.com/docs/customize/login-pages/advanced-customizations/getting-started/configure-acul-screens)
+        for advanced customization.
+
+        '
+      tags:
+      - prompts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BulkUpdateAculRequestContent'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/BulkUpdateAculRequestContent'
+      responses:
+        '200':
+          description: ACUL settings successfully updated.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BulkUpdateAculResponseContent'
+        '400':
+          description: Invalid request body. The message will vary depending on the cause.
+          x-description-1: Invalid request URI. The message will vary depending on the cause.
+        '401':
+          description: Invalid token.
+          x-description-1: Invalid signature received for JSON Web Token validation.
+        '402':
+          description: A paid subscription is required to use Advanced Customizations.
+        '403':
+          description: 'Insufficient scope; expected any of: update:prompts.'
+          x-description-1: This tenant does not have Advanced Customizations enabled.
+          x-description-2: This screen is not available in Advanced Customizations
+        '429':
+          description: Too many requests. Check the X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset
+            headers.
+      operationId: patch_bulk_rendering
+      x-release-lifecycle: GA
+      x-operation-name: bulkUpdate
+      x-operation-group:
+      - prompts
+      - rendering
+      x-codeSamples:
+      - lang: typescript
+        label: Update render settings for multiple screens
+        source: "import { ManagementClient } from \"auth0\";\n\nasync function main() {\n    const client\
+          \ = new ManagementClient({\n        domain: \"{YOUR_DOMAIN}\",\n        token: \"<token>\",\n\
+          \    });\n    await client.prompts.rendering.bulkUpdate({\n        configs: [\n            {\n\
+          \                prompt: \"login\",\n                screen: \"login\",\n            },\n    \
+          \    ],\n    });\n}\nmain();\n"
+      - lang: javascript
+        label: Update render settings for multiple screens
+        source: "import { ManagementClient } from \"auth0\";\n\nasync function main() {\n    const client\
+          \ = new ManagementClient({\n        domain: \"{YOUR_DOMAIN}\",\n        token: \"<token>\",\n\
+          \    });\n    await client.prompts.rendering.bulkUpdate({\n        configs: [\n            {\n\
+          \                prompt: \"login\",\n                screen: \"login\",\n            },\n    \
+          \    ],\n    });\n}\nmain();\n"
+      - lang: go
+        label: Update render settings for multiple screens
+        source: "package example\n\nimport (\n    context \"context\"\n\n    management \"github.com/auth0/go-auth0/v3/management\"\
+          \n    client \"github.com/auth0/go-auth0/v3/management/client\"\n    option \"github.com/auth0/go-auth0/v3/management/option\"\
+          \n)\n\nfunc do() {\n    mgmt, err := client.New(\n        \"{YOUR_DOMAIN}\",\n        option.WithToken(\n\
+          \            \"<token>\",\n        ),\n    )\n    if err != nil {\n        return\n    }\n   \
+          \ request := &management.BulkUpdateAculRequestContent{\n        Configs: []*management.AculConfigsItem{\n\
+          \            &management.AculConfigsItem{\n                Prompt: management.PromptGroupNameEnumLogin,\n\
+          \                Screen: management.ScreenGroupNameEnumLogin,\n            },\n        },\n  \
+          \  }\n    mgmt.Prompts.Rendering.BulkUpdate(\n        context.TODO(),\n        request,\n    )\n\
+          }\n"
+      - lang: zsh
+        label: Update render settings for multiple screens
+        source: "# Ensure you're logged in: auth0 login\nauth0 api patch \"prompts/rendering\" --data '{\n\
+          \  \"configs\": [\n    {\n      \"prompt\": \"login\",\n      \"screen\": \"login\"\n    }\n \
+          \ ]\n}'"
+      - lang: csharp
+        label: Update render settings for multiple screens
+        source: "using Auth0.ManagementApi;\nusing System.Threading.Tasks;\nusing Auth0.ManagementApi.Prompts;\n\
+          using System.Collections.Generic;\n\npublic partial class Examples\n{\n    public async Task Example()\
+          \ {\n        var client = new ManagementApiClient(\n            token: \"<token>\",\n        \
+          \    clientOptions: new ClientOptions { BaseUrl = \"https://{YOUR_DOMAIN}/api/v2\" }\n       \
+          \ );\n\n        await client.Prompts.Rendering.BulkUpdateAsync(\n            new BulkUpdateAculRequestContent\
+          \ {\n                Configs = new List<AculConfigsItem>(){\n                    new AculConfigsItem\
+          \ {\n                        Prompt = PromptGroupNameEnum.Login,\n                        Screen\
+          \ = ScreenGroupNameEnum.Login\n                    },\n                }\n\n            }\n  \
+          \      );\n    }\n\n}\n"
+      - lang: java
+        label: Update render settings for multiple screens
+        source: "package com.example.usage;\n\nimport com.auth0.client.mgmt.ManagementApi;\nimport com.auth0.client.mgmt.prompts.types.BulkUpdateAculRequestContent;\n\
+          import com.auth0.client.mgmt.types.AculConfigsItem;\nimport com.auth0.client.mgmt.types.PromptGroupNameEnum;\n\
+          import com.auth0.client.mgmt.types.ScreenGroupNameEnum;\nimport java.util.Arrays;\n\npublic class\
+          \ Example {\n    public static void main(String[] args) {\n        ManagementApi client = ManagementApi\n\
+          \            .builder()\n            .domain(\"{YOUR_DOMAIN}\")\n            .token(\"<token>\"\
+          )\n            .build();\n\n        client.prompts().rendering().bulkUpdate(\n            BulkUpdateAculRequestContent\n\
+          \                .builder()\n                .configs(\n                    Arrays.asList(\n \
+          \                       AculConfigsItem\n                            .builder()\n            \
+          \                .prompt(PromptGroupNameEnum.LOGIN)\n                            .screen(ScreenGroupNameEnum.LOGIN)\n\
+          \                            .build()\n                    )\n                )\n            \
+          \    .build()\n        );\n    }\n}"
+      - lang: php
+        label: Update render settings for multiple screens
+        source: "<?php\n\nnamespace Example;\n\nuse Auth0\\SDK\\API\\Management\\Wrapper\\ManagementClient;\n\
+          use Auth0\\SDK\\API\\Management\\Wrapper\\ManagementClientOptions;\nuse Auth0\\SDK\\API\\Management\\\
+          Prompts\\Rendering\\Requests\\BulkUpdateAculRequestContent;\nuse Auth0\\SDK\\API\\Management\\\
+          Types\\AculConfigsItem;\nuse Auth0\\SDK\\API\\Management\\Types\\PromptGroupNameEnum;\nuse Auth0\\\
+          SDK\\API\\Management\\Types\\ScreenGroupNameEnum;\n\n$client = new ManagementClient(new ManagementClientOptions(\n\
+          \    domain: '{YOUR_DOMAIN}',\n    token: '<token>',\n));\n$client->prompts->rendering->bulkUpdate(\n\
+          \    new BulkUpdateAculRequestContent([\n        'configs' => [\n            new AculConfigsItem([\n\
+          \                'prompt' => PromptGroupNameEnum::Login->value,\n                'screen' => ScreenGroupNameEnum::Login->value,\n\
+          \            ]),\n        ],\n    ]),\n);\n"
+      - lang: python
+        label: Update render settings for multiple screens
+        source: "from auth0.management import ManagementClient, AculConfigsItem\n\nclient = ManagementClient(\n\
+          \    domain=\"{YOUR_DOMAIN}\",\n    token=\"<token>\",\n)\n\nclient.prompts.rendering.bulk_update(\n\
+          \    configs=[\n        AculConfigsItem(\n            prompt=\"login\",\n            screen=\"\
+          login\",\n        )\n    ],\n)\n"
+      - lang: ruby
+        label: Update render settings for multiple screens
+        source: "require \"auth0\"\n\nclient = Auth0::Management.new(token: \"<token>\", base_url: \"https://{YOUR_DOMAIN}/api/v2\"\
+          )\n\nclient.prompts.rendering.bulk_update(configs: [{\n  prompt: \"login\",\n  screen: \"login\"\
+          \n}])\n"
+      x-source:
+      - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+      - https://www.npmjs.com/package/@auth0/auth0-acul-js/v/1.11.0
+      security:
+      - managementToken: []
+      - operatorToken: []
+  /api/v2/prompts/{prompt}/screen/{screen}/rendering:
+    get:
+      summary: Get render settings for a screen
+      description: Get render settings for a screen.
+      tags:
+      - prompts
+      parameters:
+      - name: prompt
+        in: path
+        description: Name of the prompt
+        required: true
+        schema:
+          $ref: '#/components/schemas/PromptGroupNameEnum'
+      - name: screen
+        in: path
+        description: Name of the screen
+        required: true
+        schema:
+          $ref: '#/components/schemas/ScreenGroupNameEnum'
+      responses:
+        '200':
+          description: ACUL settings successfully retrieved.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetAculResponseContent'
+        '400':
+          description: Invalid request URI. The message will vary depending on the cause.
+        '401':
+          description: Invalid token.
+          x-description-1: Invalid signature received for JSON Web Token validation.
+        '402':
+          description: A paid subscription is required to use Advanced Customizations.
+        '403':
+          description: 'Insufficient scope; expected any of: read:prompts.'
+          x-description-1: This tenant does not have Advanced Customizations enabled.
+          x-description-2: This screen is not available in Advanced Customizations
+        '404':
+          description: The prompt does not exist.
+        '429':
+          description: Too many requests. Check the X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset
+            headers.
+      operationId: get_rendering
+      x-release-lifecycle: GA
+      x-operation-name: get
+      x-operation-group:
+      - prompts
+      - rendering
+      x-codeSamples:
+      - lang: typescript
+        label: Get render settings for a screen
+        source: "import { ManagementClient } from \"auth0\";\n\nasync function main() {\n    const client\
+          \ = new ManagementClient({\n        domain: \"{YOUR_DOMAIN}\",\n        token: \"<token>\",\n\
+          \    });\n    await client.prompts.rendering.get(\"login\", \"login\");\n}\nmain();\n"
+      - lang: javascript
+        label: Get render settings for a screen
+        source: "import { ManagementClient } from \"auth0\";\n\nasync function main() {\n    const client\
+          \ = new ManagementClient({\n        domain: \"{YOUR_DOMAIN}\",\n        token: \"<token>\",\n\
+          \    });\n    await client.prompts.rendering.get(\"login\", \"login\");\n}\nmain();\n"
+      - lang: go
+        label: Get render settings for a screen
+        source: "package example\n\nimport (\n    context \"context\"\n\n    management \"github.com/auth0/go-auth0/v3/management\"\
+          \n    client \"github.com/auth0/go-auth0/v3/management/client\"\n    option \"github.com/auth0/go-auth0/v3/management/option\"\
+          \n)\n\nfunc do() {\n    mgmt, err := client.New(\n        \"{YOUR_DOMAIN}\",\n        option.WithToken(\n\
+          \            \"<token>\",\n        ),\n    )\n    if err != nil {\n        return\n    }\n   \
+          \ mgmt.Prompts.Rendering.Get(\n        context.TODO(),\n        management.PromptGroupNameEnumLogin.Ptr(),\n\
+          \        management.ScreenGroupNameEnumLogin.Ptr(),\n    )\n}\n"
+      - lang: zsh
+        label: Get render settings for a screen
+        source: '# Ensure you''re logged in: auth0 login
+
+          auth0 api get "prompts/login/screen/login/rendering"'
+      - lang: csharp
+        label: Get render settings for a screen
+        source: "using Auth0.ManagementApi;\nusing System.Threading.Tasks;\n\npublic partial class Examples\n\
+          {\n    public async Task Example() {\n        var client = new ManagementApiClient(\n        \
+          \    token: \"<token>\",\n            clientOptions: new ClientOptions { BaseUrl = \"https://{YOUR_DOMAIN}/api/v2\"\
+          \ }\n        );\n\n        await client.Prompts.Rendering.GetAsync(\n            PromptGroupNameEnum.Login,\n\
+          \            ScreenGroupNameEnum.Login\n        );\n    }\n\n}\n"
+      - lang: java
+        label: Get render settings for a screen
+        source: "package com.example.usage;\n\nimport com.auth0.client.mgmt.ManagementApi;\nimport com.auth0.client.mgmt.types.PromptGroupNameEnum;\n\
+          import com.auth0.client.mgmt.types.ScreenGroupNameEnum;\n\npublic class Example {\n    public\
+          \ static void main(String[] args) {\n        ManagementApi client = ManagementApi\n          \
+          \  .builder()\n            .domain(\"{YOUR_DOMAIN}\")\n            .token(\"<token>\")\n     \
+          \       .build();\n\n        client.prompts().rendering().get(PromptGroupNameEnum.LOGIN, ScreenGroupNameEnum.LOGIN);\n\
+          \    }\n}"
+      - lang: php
+        label: Get render settings for a screen
+        source: "<?php\n\nnamespace Example;\n\nuse Auth0\\SDK\\API\\Management\\Wrapper\\ManagementClient;\n\
+          use Auth0\\SDK\\API\\Management\\Wrapper\\ManagementClientOptions;\nuse Auth0\\SDK\\API\\Management\\\
+          Types\\PromptGroupNameEnum;\nuse Auth0\\SDK\\API\\Management\\Types\\ScreenGroupNameEnum;\n\n\
+          $client = new ManagementClient(new ManagementClientOptions(\n    domain: '{YOUR_DOMAIN}',\n  \
+          \  token: '<token>',\n));\n$client->prompts->rendering->get(\n    PromptGroupNameEnum::Login->value,\n\
+          \    ScreenGroupNameEnum::Login->value,\n);\n"
+      - lang: python
+        label: Get render settings for a screen
+        source: "from auth0.management import ManagementClient\n\nclient = ManagementClient(\n    domain=\"\
+          {YOUR_DOMAIN}\",\n    token=\"<token>\",\n)\n\nclient.prompts.rendering.get(\n    prompt=\"login\"\
+          ,\n    screen=\"login\",\n)\n"
+      - lang: ruby
+        label: Get render settings for a screen
+        source: "require \"auth0\"\n\nclient = Auth0::Management.new(token: \"<token>\", base_url: \"https://{YOUR_DOMAIN}/api/v2\"\
+          )\n\nclient.prompts.rendering.get(\n  prompt: \"login\",\n  screen: \"login\"\n)\n"
+      x-source:
+      - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+      - https://www.npmjs.com/package/@auth0/auth0-acul-js/v/1.11.0
+      security:
+      - managementToken: []
+      - operatorToken: []
+    patch:
+      summary: Update render settings for a screen
+      description: 'Learn more about [configuring render settings](https://auth0.com/docs/customize/login-pages/advanced-customizations/getting-started/configure-acul-screens)
+        for advanced customization.
+
+        '
+      tags:
+      - prompts
+      parameters:
+      - name: prompt
+        in: path
+        description: Name of the prompt
+        required: true
+        schema:
+          $ref: '#/components/schemas/PromptGroupNameEnum'
+      - name: screen
+        in: path
+        description: Name of the screen
+        required: true
+        schema:
+          $ref: '#/components/schemas/ScreenGroupNameEnum'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateAculRequestContent'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/UpdateAculRequestContent'
+      responses:
+        '200':
+          description: ACUL settings successfully updated.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateAculResponseContent'
+        '400':
+          description: Invalid request body. The message will vary depending on the cause.
+          x-description-1: Invalid request URI. The message will vary depending on the cause.
+        '401':
+          description: Invalid token.
+          x-description-1: Invalid signature received for JSON Web Token validation.
+        '402':
+          description: A paid subscription is required to use Advanced Customizations.
+        '403':
+          description: 'Insufficient scope; expected any of: update:prompts.'
+          x-description-1: This tenant does not have Advanced Customizations enabled.
+          x-description-2: This screen is not available in Advanced Customizations
+        '429':
+          description: Too many requests. Check the X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset
+            headers.
+      operationId: patch_rendering
+      x-release-lifecycle: GA
+      x-operation-name: update
+      x-operation-group:
+      - prompts
+      - rendering
+      x-codeSamples:
+      - lang: typescript
+        label: Update render settings for a screen
+        source: "import { ManagementClient } from \"auth0\";\n\nasync function main() {\n    const client\
+          \ = new ManagementClient({\n        domain: \"{YOUR_DOMAIN}\",\n        token: \"<token>\",\n\
+          \    });\n    await client.prompts.rendering.update(\"login\", \"login\", {});\n}\nmain();\n"
+      - lang: javascript
+        label: Update render settings for a screen
+        source: "import { ManagementClient } from \"auth0\";\n\nasync function main() {\n    const client\
+          \ = new ManagementClient({\n        domain: \"{YOUR_DOMAIN}\",\n        token: \"<token>\",\n\
+          \    });\n    await client.prompts.rendering.update(\"login\", \"login\", {});\n}\nmain();\n"
+      - lang: go
+        label: Update render settings for a screen
+        source: "package example\n\nimport (\n    context \"context\"\n\n    management \"github.com/auth0/go-auth0/v3/management\"\
+          \n    client \"github.com/auth0/go-auth0/v3/management/client\"\n    option \"github.com/auth0/go-auth0/v3/management/option\"\
+          \n)\n\nfunc do() {\n    mgmt, err := client.New(\n        \"{YOUR_DOMAIN}\",\n        option.WithToken(\n\
+          \            \"<token>\",\n        ),\n    )\n    if err != nil {\n        return\n    }\n   \
+          \ request := &management.UpdateAculRequestContent{}\n    mgmt.Prompts.Rendering.Update(\n    \
+          \    context.TODO(),\n        management.PromptGroupNameEnumLogin.Ptr(),\n        management.ScreenGroupNameEnumLogin.Ptr(),\n\
+          \        request,\n    )\n}\n"
+      - lang: zsh
+        label: Update render settings for a screen
+        source: '# Ensure you''re logged in: auth0 login
+
+          auth0 api patch "prompts/login/screen/login/rendering" --data ''{}'''
+      - lang: csharp
+        label: Update render settings for a screen
+        source: "using Auth0.ManagementApi;\nusing System.Threading.Tasks;\nusing Auth0.ManagementApi.Prompts;\n\
+          \npublic partial class Examples\n{\n    public async Task Example() {\n        var client = new\
+          \ ManagementApiClient(\n            token: \"<token>\",\n            clientOptions: new ClientOptions\
+          \ { BaseUrl = \"https://{YOUR_DOMAIN}/api/v2\" }\n        );\n\n        await client.Prompts.Rendering.UpdateAsync(\n\
+          \            prompt: PromptGroupNameEnum.Login,\n            screen: ScreenGroupNameEnum.Login,\n\
+          \            request: new UpdateAculRequestContent()\n        );\n    }\n\n}\n"
+      - lang: java
+        label: Update render settings for a screen
+        source: "package com.example.usage;\n\nimport com.auth0.client.mgmt.ManagementApi;\nimport com.auth0.client.mgmt.prompts.types.UpdateAculRequestContent;\n\
+          import com.auth0.client.mgmt.types.PromptGroupNameEnum;\nimport com.auth0.client.mgmt.types.ScreenGroupNameEnum;\n\
+          \npublic class Example {\n    public static void main(String[] args) {\n        ManagementApi\
+          \ client = ManagementApi\n            .builder()\n            .domain(\"{YOUR_DOMAIN}\")\n   \
+          \         .token(\"<token>\")\n            .build();\n\n        client.prompts().rendering().update(\n\
+          \            PromptGroupNameEnum.LOGIN,\n            ScreenGroupNameEnum.LOGIN,\n            UpdateAculRequestContent\n\
+          \                .builder()\n                .build()\n        );\n    }\n}"
+      - lang: php
+        label: Update render settings for a screen
+        source: "<?php\n\nnamespace Example;\n\nuse Auth0\\SDK\\API\\Management\\Wrapper\\ManagementClient;\n\
+          use Auth0\\SDK\\API\\Management\\Wrapper\\ManagementClientOptions;\nuse Auth0\\SDK\\API\\Management\\\
+          Types\\PromptGroupNameEnum;\nuse Auth0\\SDK\\API\\Management\\Types\\ScreenGroupNameEnum;\nuse\
+          \ Auth0\\SDK\\API\\Management\\Prompts\\Rendering\\Requests\\UpdateAculRequestContent;\n\n$client\
+          \ = new ManagementClient(new ManagementClientOptions(\n    domain: '{YOUR_DOMAIN}',\n    token:\
+          \ '<token>',\n));\n$client->prompts->rendering->update(\n    PromptGroupNameEnum::Login->value,\n\
+          \    ScreenGroupNameEnum::Login->value,\n    new UpdateAculRequestContent([]),\n);\n"
+      - lang: python
+        label: Update render settings for a screen
+        source: "from auth0.management import ManagementClient\n\nclient = ManagementClient(\n    domain=\"\
+          {YOUR_DOMAIN}\",\n    token=\"<token>\",\n)\n\nclient.prompts.rendering.update(\n    prompt=\"\
+          login\",\n    screen=\"login\",\n)\n"
+      - lang: ruby
+        label: Update render settings for a screen
+        source: "require \"auth0\"\n\nclient = Auth0::Management.new(token: \"<token>\", base_url: \"https://{YOUR_DOMAIN}/api/v2\"\
+          )\n\nclient.prompts.rendering.update(\n  prompt: \"login\",\n  screen: \"login\"\n)\n"
+      x-source:
+      - https://auth0.com/docs/oas/management/v2/management-api-oas.json
+      - https://www.npmjs.com/package/@auth0/auth0-acul-js/v/1.11.0
+      security:
+      - managementToken: []
+      - operatorToken: []
   /api/v2/attack-protection/brute-force-protection:
     get:
       operationId: GetBruteForceProtection
@@ -18745,6 +19272,556 @@ components:
       description: The member's user ID.
       schema: {type: string}
   schemas:
+    AculClientFilter:
+      type: object
+      description: Client array filter items
+      oneOf:
+      - $ref: '#/components/schemas/AculClientFilterById'
+      - $ref: '#/components/schemas/AculClientFilterByMetadata'
+    AculClientFilterById:
+      type: object
+      additionalProperties: false
+      required:
+      - id
+      properties:
+        id:
+          type: string
+          description: Client ID
+    AculClientFilterByMetadata:
+      type: object
+      additionalProperties: false
+      required:
+      - metadata
+      properties:
+        metadata:
+          $ref: '#/components/schemas/AculClientMetadata'
+    AculClientMetadata:
+      type: object
+      description: Client metadata key/value pairs
+      additionalProperties: true
+      maxProperties: 1
+    AculConfigs:
+      type: array
+      description: Array of screen configurations to update
+      minItems: 1
+      items:
+        type: object
+        additionalProperties: false
+        required:
+        - prompt
+        - screen
+        properties:
+          prompt:
+            $ref: '#/components/schemas/PromptGroupNameEnum'
+          screen:
+            $ref: '#/components/schemas/ScreenGroupNameEnum'
+          rendering_mode:
+            $ref: '#/components/schemas/AculRenderingModeEnum'
+            description: Rendering mode
+          context_configuration:
+            $ref: '#/components/schemas/AculContextConfiguration'
+          default_head_tags_disabled:
+            type:
+            - boolean
+            - 'null'
+            description: Override Universal Login default head tags
+            default: false
+          use_page_template:
+            type:
+            - boolean
+            - 'null'
+            description: Use page template with ACUL
+            default: false
+          head_tags:
+            type:
+            - array
+            - 'null'
+            description: An array of head tags
+            items:
+              $ref: '#/components/schemas/AculHeadTag'
+          filters:
+            $ref: '#/components/schemas/AculFilters'
+    AculContextConfiguration:
+      type:
+      - array
+      - 'null'
+      description: Context values to make available
+      items:
+        $ref: '#/components/schemas/AculContextConfigurationItem'
+    AculContextConfigurationItem:
+      oneOf:
+      - $ref: '#/components/schemas/AculContextEnum'
+      - type: string
+        description: Dynamic client metadata key (e.g., `client.metadata.myKey`)
+        pattern: ^client\.metadata\.[^\.]+$
+      - type: string
+        description: Dynamic organization metadata key (e.g., `organization.metadata.myKey`)
+        pattern: ^organization\.metadata\.[^\.]+$
+      - type: string
+        description: Dynamic transaction custom domain metadata key (e.g., `transaction.custom_domain.domain_metadata.myKey`)
+        pattern: ^transaction\.custom_domain\.domain_metadata\.[^\.]+$
+      - type: string
+        description: Dynamic user metadata key (e.g., `user.user_metadata.myKey`)
+        pattern: ^user\.user_metadata\.[^\.]+$
+      - type: string
+        description: Dynamic app metadata key (e.g., `user.app_metadata.myKey`)
+        pattern: ^user\.app_metadata\.[^\.]+$
+      - type: string
+        description: Dynamic authorization param ext key (e.g., `untrusted_data.authorization_params.ext-myKey`)
+        pattern: ^untrusted_data\.authorization_params\.ext-[^\.]+$
+    AculContextEnum:
+      type: string
+      description: Static context values
+      enum:
+      - branding.settings
+      - branding.themes.default
+      - country_codes
+      - client.logo_uri
+      - client.description
+      - organization.display_name
+      - organization.branding
+      - screen.texts
+      - tenant.name
+      - tenant.friendly_name
+      - tenant.logo_url
+      - tenant.enabled_locales
+      - untrusted_data.submitted_form_data
+      - untrusted_data.authorization_params.login_hint
+      - untrusted_data.authorization_params.screen_hint
+      - untrusted_data.authorization_params.ui_locales
+      - user.organizations
+      - transaction.custom_domain.domain
+      - experiment
+    AculDomainFilter:
+      type: object
+      description: Domains array filter items
+      oneOf:
+      - $ref: '#/components/schemas/AculDomainFilterById'
+      - $ref: '#/components/schemas/AculDomainFilterByMetadata'
+    AculDomainFilterById:
+      type: object
+      additionalProperties: false
+      required:
+      - id
+      properties:
+        id:
+          type: string
+          description: Domain ID
+    AculDomainFilterByMetadata:
+      type: object
+      additionalProperties: false
+      required:
+      - metadata
+      properties:
+        metadata:
+          $ref: '#/components/schemas/AculDomainMetadata'
+    AculDomainMetadata:
+      type: object
+      description: Domain metadata key/value pairs
+      additionalProperties: true
+      maxProperties: 1
+    AculFilters:
+      type:
+      - object
+      - 'null'
+      description: Optional filters to apply rendering rules to specific entities
+      additionalProperties: false
+      properties:
+        match_type:
+          $ref: '#/components/schemas/AculMatchTypeEnum'
+        clients:
+          type: array
+          description: Clients filter
+          items:
+            $ref: '#/components/schemas/AculClientFilter'
+        organizations:
+          type: array
+          description: Organizations filter
+          items:
+            $ref: '#/components/schemas/AculOrganizationFilter'
+        domains:
+          type: array
+          description: Domains filter
+          items:
+            $ref: '#/components/schemas/AculDomainFilter'
+    AculHeadTag:
+      type: object
+      additionalProperties: true
+      properties:
+        tag:
+          type: string
+          description: Any HTML element valid for use in the head tag
+        attributes:
+          $ref: '#/components/schemas/AculHeadTagAttributes'
+        content:
+          $ref: '#/components/schemas/AculHeadTagContent'
+    AculHeadTagAttributes:
+      type: object
+      description: Attributes of the HTML tag. See <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes">
+        MDN documentation</a> for valid attributes.
+      additionalProperties: true
+      maxProperties: 10
+    AculHeadTagContent:
+      type: string
+      description: "Text or markup between the element’s opening and closing tags. \nYou can use <a href=\"\
+        https://auth0.com/docs/customize/login-pages/advanced-customizations/getting-started/configure-acul-screens\"\
+        >context variables</a> to display dynamic values."
+    AculMatchTypeEnum:
+      type: string
+      description: Type of match to apply
+      enum:
+      - includes_any
+      - excludes_any
+    AculOrganizationFilter:
+      type: object
+      description: Organizations array filter items
+      oneOf:
+      - $ref: '#/components/schemas/AculOrganizationFilterById'
+      - $ref: '#/components/schemas/AculOrganizationFilterByMetadata'
+    AculOrganizationFilterById:
+      type: object
+      additionalProperties: false
+      required:
+      - id
+      properties:
+        id:
+          type: string
+          description: Organization ID
+    AculOrganizationFilterByMetadata:
+      type: object
+      additionalProperties: false
+      required:
+      - metadata
+      properties:
+        metadata:
+          $ref: '#/components/schemas/AculOrganizationMetadata'
+    AculOrganizationMetadata:
+      type: object
+      description: Organization metadata key/value pairs
+      additionalProperties: true
+      maxProperties: 1
+    AculRenderingModeEnum:
+      type: string
+      enum:
+      - advanced
+      - standard
+      description: Rendering mode to filter by
+    BulkUpdateAculRequestContent:
+      type: object
+      description: Bulk update render settings for multiple screens
+      additionalProperties: false
+      required:
+      - configs
+      properties:
+        configs:
+          $ref: '#/components/schemas/AculConfigs'
+    BulkUpdateAculResponseContent:
+      type: object
+      additionalProperties: true
+      required:
+      - configs
+      properties:
+        configs:
+          $ref: '#/components/schemas/AculConfigs'
+    GetAculResponseContent:
+      type: object
+      additionalProperties: true
+      properties:
+        tenant:
+          type: string
+          description: Tenant ID
+        prompt:
+          type: string
+          description: Name of the prompt
+        screen:
+          type: string
+          description: Name of the screen
+        rendering_mode:
+          $ref: '#/components/schemas/AculRenderingModeEnum'
+          description: Rendering mode
+        context_configuration:
+          $ref: '#/components/schemas/AculContextConfiguration'
+        default_head_tags_disabled:
+          type:
+          - boolean
+          - 'null'
+          description: Override Universal Login default head tags
+          default: false
+        use_page_template:
+          type:
+          - boolean
+          - 'null'
+          description: Use page template with ACUL
+          default: false
+        head_tags:
+          type:
+          - array
+          - 'null'
+          description: An array of head tags
+          items:
+            $ref: '#/components/schemas/AculHeadTag'
+        filters:
+          $ref: '#/components/schemas/AculFilters'
+    ListAculsOffsetPaginatedResponseContent:
+      type: object
+      additionalProperties: false
+      properties:
+        configs:
+          type: array
+          items:
+            $ref: '#/components/schemas/ListAculsResponseContentItem'
+        start:
+          type: number
+          description: the index of the first configuration in the response (before filtering)
+        limit:
+          type: number
+          description: the maximum number of configurations shown per page (before filtering)
+        total:
+          type: number
+          description: the total number of configurations on this tenant
+    ListAculsResponseContent:
+      oneOf:
+      - type: array
+        items:
+          $ref: '#/components/schemas/ListAculsResponseContentItem'
+      - $ref: '#/components/schemas/ListAculsOffsetPaginatedResponseContent'
+    ListAculsResponseContentItem:
+      type: object
+      additionalProperties: true
+      properties:
+        tenant:
+          type: string
+          description: Tenant ID
+        prompt:
+          type: string
+          description: Name of the prompt
+        screen:
+          type: string
+          description: Name of the screen
+        rendering_mode:
+          $ref: '#/components/schemas/AculRenderingModeEnum'
+          description: Rendering mode
+        context_configuration:
+          $ref: '#/components/schemas/AculContextConfiguration'
+        default_head_tags_disabled:
+          type:
+          - boolean
+          - 'null'
+          description: Override Universal Login default head tags
+          default: false
+        use_page_template:
+          type:
+          - boolean
+          - 'null'
+          description: Use page template with ACUL
+          default: false
+        head_tags:
+          type:
+          - array
+          - 'null'
+          description: An array of head tags
+          items:
+            $ref: '#/components/schemas/AculHeadTag'
+        filters:
+          $ref: '#/components/schemas/AculFilters'
+    PromptGroupNameEnum:
+      type: string
+      description: Name of the prompt
+      enum:
+      - login
+      - login-id
+      - login-password
+      - login-passwordless
+      - login-email-verification
+      - signup
+      - signup-id
+      - signup-password
+      - phone-identifier-enrollment
+      - phone-identifier-challenge
+      - email-identifier-challenge
+      - reset-password
+      - custom-form
+      - consent
+      - customized-consent
+      - logout
+      - mfa-push
+      - mfa-otp
+      - mfa-voice
+      - mfa-phone
+      - mfa-webauthn
+      - mfa-sms
+      - mfa-email
+      - mfa-recovery-code
+      - mfa
+      - status
+      - device-flow
+      - email-verification
+      - email-otp-challenge
+      - organizations
+      - invitation
+      - common
+      - passkeys
+      - captcha
+      - brute-force-protection
+      - async-approval-flow
+      - confirmation
+    ScreenGroupNameEnum:
+      type: string
+      description: Name of the screen
+      enum:
+      - login
+      - login-id
+      - login-password
+      - login-passwordless-email-code
+      - login-passwordless-email-link
+      - login-passwordless-sms-otp
+      - login-email-verification
+      - signup
+      - signup-id
+      - signup-password
+      - phone-identifier-enrollment
+      - phone-identifier-challenge
+      - email-identifier-challenge
+      - reset-password-request
+      - reset-password-email
+      - reset-password
+      - reset-password-success
+      - reset-password-error
+      - reset-password-mfa-email-challenge
+      - reset-password-mfa-otp-challenge
+      - reset-password-mfa-phone-challenge
+      - reset-password-mfa-push-challenge-push
+      - reset-password-mfa-recovery-code-challenge
+      - reset-password-mfa-sms-challenge
+      - reset-password-mfa-voice-challenge
+      - reset-password-mfa-webauthn-platform-challenge
+      - reset-password-mfa-webauthn-roaming-challenge
+      - custom-form
+      - consent
+      - consent-tenant-scopes
+      - pending-consent
+      - customized-consent
+      - logout
+      - logout-complete
+      - logout-aborted
+      - mfa-push-welcome
+      - mfa-push-enrollment-qr
+      - mfa-push-enrollment-code
+      - mfa-push-success
+      - mfa-push-challenge-push
+      - mfa-push-list
+      - mfa-otp-enrollment-qr
+      - mfa-otp-enrollment-code
+      - mfa-otp-challenge
+      - mfa-voice-enrollment
+      - mfa-voice-challenge
+      - mfa-phone-challenge
+      - mfa-phone-enrollment
+      - mfa-webauthn-platform-enrollment
+      - mfa-webauthn-roaming-enrollment
+      - mfa-webauthn-platform-challenge
+      - mfa-webauthn-roaming-challenge
+      - mfa-webauthn-change-key-nickname
+      - mfa-webauthn-enrollment-success
+      - mfa-webauthn-error
+      - mfa-webauthn-not-available-error
+      - mfa-country-codes
+      - mfa-sms-enrollment
+      - mfa-sms-challenge
+      - mfa-sms-list
+      - mfa-email-challenge
+      - mfa-email-list
+      - mfa-recovery-code-enrollment
+      - mfa-recovery-code-challenge-new-code
+      - mfa-recovery-code-challenge
+      - mfa-detect-browser-capabilities
+      - mfa-enroll-result
+      - mfa-login-options
+      - mfa-begin-enroll-options
+      - status
+      - device-code-activation
+      - device-code-activation-allowed
+      - device-code-activation-denied
+      - device-code-confirmation
+      - email-verification-result
+      - email-otp-challenge
+      - organization-selection
+      - organization-picker
+      - pre-login-organization-picker
+      - accept-invitation
+      - redeem-ticket
+      - passkey-enrollment
+      - passkey-enrollment-local
+      - interstitial-captcha
+      - brute-force-protection-unblock
+      - brute-force-protection-unblock-success
+      - brute-force-protection-unblock-failure
+      - async-approval-error
+      - async-approval-accepted
+      - async-approval-denied
+      - confirmation
+      - async-approval-wrong-user
+    UpdateAculRequestContent:
+      type: object
+      description: Render settings for the given screen
+      additionalProperties: false
+      properties:
+        rendering_mode:
+          $ref: '#/components/schemas/AculRenderingModeEnum'
+          description: Rendering mode
+        context_configuration:
+          $ref: '#/components/schemas/AculContextConfiguration'
+        default_head_tags_disabled:
+          type:
+          - boolean
+          - 'null'
+          description: Override Universal Login default head tags
+          default: false
+        use_page_template:
+          type:
+          - boolean
+          - 'null'
+          description: Use page template with ACUL
+          default: false
+        head_tags:
+          type:
+          - array
+          - 'null'
+          description: An array of head tags
+          items:
+            $ref: '#/components/schemas/AculHeadTag'
+        filters:
+          $ref: '#/components/schemas/AculFilters'
+    UpdateAculResponseContent:
+      type: object
+      additionalProperties: true
+      properties:
+        rendering_mode:
+          $ref: '#/components/schemas/AculRenderingModeEnum'
+          description: Rendering mode
+        context_configuration:
+          $ref: '#/components/schemas/AculContextConfiguration'
+        default_head_tags_disabled:
+          type:
+          - boolean
+          - 'null'
+          description: Override Universal Login default head tags
+          default: false
+        use_page_template:
+          type:
+          - boolean
+          - 'null'
+          description: Use page template with ACUL
+          default: false
+        head_tags:
+          type:
+          - array
+          - 'null'
+          description: An array of head tags
+          items:
+            $ref: '#/components/schemas/AculHeadTag'
+        filters:
+          $ref: '#/components/schemas/AculFilters'
     CreateEncryptionKeyPublicWrappingResponseContent:
       type: object
       additionalProperties: true
