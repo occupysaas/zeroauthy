@@ -402,7 +402,7 @@ func (h *Handlers) postedTxn(w http.ResponseWriter, r *http.Request) (*flow, boo
 		h.fail(w, r, err, f)
 		return nil, false
 	}
-	if subtle.ConstantTimeCompare([]byte(r.PostForm.Get("csrf")), []byte(f.txn.CSRFToken)) != 1 {
+	if !formAuthentic(r, f) {
 		h.fail(w, r, errTxn, f)
 		return nil, false
 	}

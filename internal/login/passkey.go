@@ -263,7 +263,7 @@ func (h *Handlers) postedPasskeyTxn(w http.ResponseWriter, r *http.Request) (*fl
 			}
 		}
 	}
-	if err == nil && subtle.ConstantTimeCompare([]byte(r.PostForm.Get("csrf")), []byte(f.txn.CSRFToken)) != 1 {
+	if err == nil && !formAuthentic(r, f) {
 		err = errTxn
 	}
 	if err != nil {

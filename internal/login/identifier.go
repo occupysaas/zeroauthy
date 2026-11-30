@@ -25,6 +25,12 @@ func (h *Handlers) transitionHosted(r *http.Request, f *flow, next store.HostedL
 }
 func postedHostedRevision(r *http.Request, f *flow) bool {
 	values := r.PostForm["hosted_revision"]
+	if len(values) == 0 && aculPost(r, f) {
+		// The ACUL SDK posts its own form without the hidden revision; the
+		// page it came from is the transaction's current ACUL screen and the
+		// transition's compare-and-swap still refuses a concurrent change.
+		return true
+	}
 	if len(values) != 1 {
 		return false
 	}

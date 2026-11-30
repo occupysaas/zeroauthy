@@ -193,6 +193,8 @@ type browser struct {
 	acceptLanguage string
 	// remoteAddr, when set, is the request's RemoteAddr (host:port).
 	remoteAddr string
+	// headers are sent on every request (Origin, Referer).
+	headers map[string]string
 }
 
 func (e *env) browser(host string) *browser {
@@ -229,6 +231,9 @@ func (b *browser) send(method, path string, form url.Values) *httptest.ResponseR
 	}
 	if b.remoteAddr != "" {
 		r.RemoteAddr = b.remoteAddr
+	}
+	for k, v := range b.headers {
+		r.Header.Set(k, v)
 	}
 	for _, c := range b.cookies {
 		r.AddCookie(c)
