@@ -304,10 +304,11 @@ type Storage struct {
 	// serve refuses to start against a schema that is behind or ahead; run
 	// zeroauthy migrate first.
 	AutoMigrate bool `koanf:"auto_migrate"`
-	// RequireTLS refuses to start when a PostgreSQL or MySQL DSN reaches a
-	// non-loopback host without TLS (PostgreSQL sslmode require, verify-ca
-	// or verify-full; MySQL tls=true, skip-verify, preferred or a named
-	// config). When false such a DSN logs a startup warning.
+	// RequireTLS refuses to start when a PostgreSQL or MySQL DSN can reach
+	// a host other than loopback or a unix socket without TLS. PostgreSQL
+	// needs sslmode require, verify-ca or verify-full; MySQL needs tls=true,
+	// skip-verify or a registered config (preferred falls back to clear
+	// text). When false such a DSN logs a startup warning.
 	RequireTLS bool `koanf:"require_tls"`
 }
 

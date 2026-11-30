@@ -58,6 +58,7 @@ import (
 	"github.com/zeroauthy/zeroauthy/internal/session"
 	"github.com/zeroauthy/zeroauthy/internal/storage"
 	"github.com/zeroauthy/zeroauthy/internal/store"
+	"github.com/zeroauthy/zeroauthy/internal/store/sqlstore"
 	"github.com/zeroauthy/zeroauthy/internal/system"
 	"github.com/zeroauthy/zeroauthy/internal/tenant"
 	"github.com/zeroauthy/zeroauthy/internal/tenantsetup"
@@ -119,6 +120,12 @@ func New(ctx context.Context, cfg *config.Config, log *slog.Logger, opts ...Opti
 	masterKey, err := MasterKey(cfg, log)
 	if err != nil {
 		return nil, err
+	}
+	if risk := sqlstore.TransportRisk(cfg.Storage.DSN); risk != "" {
+		if cfg.Storage.RequireTLS {
+			return nil, errors.New("app: storage.require_tls is set and " + risk)
+		}
+		log.Warn("storage: " + risk + "; storage.require_tls=true refuses such connections")
 	}
 	st, err := storage.Open(ctx, cfg.Storage.DSN)
 	if err != nil {

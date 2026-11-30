@@ -138,7 +138,7 @@ mount a certificate. The [quickstart](quickstart.md) shows a full `docker run`.
 | --- | --- | --- | --- | --- |
 | `storage.dsn` | `ZEROAUTHY_STORAGE__DSN` | string, **secret** | — | `storage.dsn` selects the driver: memory://, sqlite://, postgres:// (or postgresql://), mysql://. plugin:// comes with the gRPC plugin host. |
 | `storage.auto_migrate` | `ZEROAUTHY_STORAGE__AUTO_MIGRATE` | bool | `false` | `storage.auto_migrate` applies pending schema migrations at startup. When false, serve refuses to start against a schema that is behind or ahead; run zeroauthy migrate first. |
-| `storage.require_tls` | `ZEROAUTHY_STORAGE__REQUIRE_TLS` | bool | `false` | `storage.require_tls` refuses to start when a PostgreSQL or MySQL `storage.dsn` reaches a non-loopback host without TLS (PostgreSQL sslmode require, verify-ca or verify-full; MySQL tls=true, skip-verify, preferred or a named config). When false such a `storage.dsn` logs a startup warning. |
+| `storage.require_tls` | `ZEROAUTHY_STORAGE__REQUIRE_TLS` | bool | `false` | `storage.require_tls` refuses to start when a PostgreSQL or MySQL `storage.dsn` can reach a host other than loopback or a unix socket without TLS. PostgreSQL needs sslmode require, verify-ca or verify-full; MySQL needs tls=true, skip-verify or a registered config (preferred falls back to clear text). When false such a `storage.dsn` logs a startup warning. |
 
 ### `security`
 

@@ -606,3 +606,27 @@ func TestNewRefusesWrongMasterKey(t *testing.T) {
 		t.Fatalf("err = %v, want it to name the master key", err)
 	}
 }
+
+// A DSN that may reach a remote database in clear text warns at startup, and
+// storage.require_tls refuses it before any connection is attempted (Plan
+// 45a §7.2). Neither quotes the DSN.
+func TestNewChecksDatabaseTLS(t *testing.T) {
+	t.Setenv("PGSSLMODE", "")
+	const dsn = "postgres://za:pw-fixture@db.invalid:5432/za"
+	var buf strings.Builder
+	cfg := &config.Config{Server: testServer, Storage: config.Storage{DSN: dsn, RequireTLS: true},
+		Security: config.Security{MasterKey: "MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY="}}
+	_, err := New(context.Background(), cfg, slog.New(slog.NewTextHandler(&buf, nil)))
+	if err == nil || !strings.Contains(err.Error(), "storage.require_tls") || strings.Contains(err.Error(), "pw-fixture") {
+		t.Fatalf("require_tls: err = %v", err)
+	}
+	cfg.Storage.RequireTLS = false
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	if a, err := New(ctx, cfg, slog.New(slog.NewTextHandler(&buf, nil))); err == nil {
+		a.Close()
+	}
+	if !strings.Contains(buf.String(), "level=WARN") || !strings.Contains(buf.String(), "does not require TLS") || strings.Contains(buf.String(), "pw-fixture") {
+		t.Fatalf("warning log = %s", buf.String())
+	}
+}
