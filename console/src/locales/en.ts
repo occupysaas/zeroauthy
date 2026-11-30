@@ -1849,6 +1849,7 @@ const en = {
   },
 
   actions: {
+    startTemplate: "Start from a template", blankTemplate: "Blank", stripeTemplate: "Stripe customer (post-login)", templateSecretsHint: "Enter STRIPE_SECRET_KEY. STRIPE_API_BASE is optional; leave it blank to use Stripe.",
     invalidModuleDraft: 'Module names allow 1–255 characters; code allows up to 65,536 characters.', moduleCodeHint: 'Node.js 22 module code. {used} of 65,536 characters.',
     modules: 'Modules', moduleEditor: 'Module editor', createModule: 'Create module', modulesHint: 'Publish shared code and pin a published version in each Action.', noModules: 'No modules yet.',
     moduleDeleteHint: 'Modules used by Actions cannot be deleted. Remove their references first.', moduleUsers: 'Used by {count} Actions',

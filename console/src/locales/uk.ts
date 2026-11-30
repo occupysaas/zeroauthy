@@ -1846,6 +1846,7 @@ const uk: Translated<MessageSchema> = {
   },
 
   actions: {
+    startTemplate: "Почати з шаблону", blankTemplate: "Порожній", stripeTemplate: "Клієнт Stripe (після входу)", templateSecretsHint: "Введіть STRIPE_SECRET_KEY. STRIPE_API_BASE необов’язковий; залиште порожнім для Stripe.",
     invalidModuleDraft: "Назви модулів можуть містити 1–255 символів; код — до 65 536 символів.", moduleCodeHint: "Код модуля Node.js 22. {used} із 65 536 символів.",
     modules: "Модулі", moduleEditor: "Редактор модулів", createModule: "Створити модуль", modulesHint: "Публікуйте спільний код і закріплюйте опубліковану версію в кожній Action.", noModules: "Модулів ще немає.",
     moduleDeleteHint: "Модулі, що використовуються Actions, неможливо видалити. Спочатку видаліть посилання на них.", moduleUsers: "Використовується в {count} Actions",

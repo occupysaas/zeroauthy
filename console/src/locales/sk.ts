@@ -1846,6 +1846,7 @@ const sk: Translated<MessageSchema> = {
   },
 
   actions: {
+    startTemplate: "Začať zo šablóny", blankTemplate: "Prázdna", stripeTemplate: "Zákazník Stripe (po prihlásení)", templateSecretsHint: "Zadajte STRIPE_SECRET_KEY. STRIPE_API_BASE je voliteľný; prázdna hodnota použije Stripe.",
     invalidModuleDraft: "Názvy modulov povoľujú 1–255 znakov; kód povoľuje najviac 65 536 znakov.", moduleCodeHint: "Kód modulu Node.js 22. {used} zo 65 536 znakov.",
     modules: "Moduly", moduleEditor: "Editor modulov", createModule: "Vytvoriť modul", modulesHint: "Publikujte zdieľaný kód a v každej akcii pripnite publikovanú verziu.", noModules: "Zatiaľ žiadne moduly.",
     moduleDeleteHint: "Moduly používané akciami nemožno odstrániť. Najprv odstráňte odkazy na ne.", moduleUsers: "Používané v {count} akciách",

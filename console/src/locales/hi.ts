@@ -1846,6 +1846,7 @@ const hi: Translated<MessageSchema> = {
   },
 
   actions: {
+    startTemplate: "टेम्पलेट से शुरू करें", blankTemplate: "खाली", stripeTemplate: "Stripe ग्राहक (लॉगिन के बाद)", templateSecretsHint: "STRIPE_SECRET_KEY दर्ज करें। STRIPE_API_BASE वैकल्पिक है; Stripe के लिए इसे खाली छोड़ें।",
     invalidModuleDraft: "मॉड्यूल नाम में 1–255 वर्ण अनुमत हैं; कोड में अधिकतम 65,536 वर्ण।", moduleCodeHint: "Node.js 22 मॉड्यूल कोड। 65,536 में से {used} वर्ण।",
     modules: "मॉड्यूल", moduleEditor: "मॉड्यूल संपादक", createModule: "मॉड्यूल बनाएँ", modulesHint: "साझा कोड प्रकाशित करें और हर Action में प्रकाशित संस्करण पिन करें।", noModules: "अभी कोई मॉड्यूल नहीं है।",
     moduleDeleteHint: "Actions द्वारा उपयोग किए मॉड्यूल हटाए नहीं जा सकते। पहले उनके संदर्भ हटाएँ।", moduleUsers: "{count} Actions द्वारा उपयोग में",

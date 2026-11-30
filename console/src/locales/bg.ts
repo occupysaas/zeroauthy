@@ -1846,6 +1846,7 @@ const bg: Translated<MessageSchema> = {
   },
 
   actions: {
+    startTemplate: "Започнете от шаблон", blankTemplate: "Празен", stripeTemplate: "Клиент на Stripe (след вход)", templateSecretsHint: "Въведете STRIPE_SECRET_KEY. STRIPE_API_BASE е незадължителен; оставете празно за Stripe.",
     invalidModuleDraft: "Имената на модулите позволяват 1–255 знака; кодът позволява до 65 536 знака.", moduleCodeHint: "Код на модул за Node.js 22. {used} от 65 536 знака.",
     modules: "Модули", moduleEditor: "Редактор на модули", createModule: "Създаване на модул", modulesHint: "Публикувайте споделен код и фиксирайте публикувана версия във всяко действие.", noModules: "Все още няма модули.",
     moduleDeleteHint: "Модулите, използвани от действия, не могат да се изтрият. Първо премахнете препратките към тях.", moduleUsers: "Използва се от {count} действия",

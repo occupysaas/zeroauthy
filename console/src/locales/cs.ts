@@ -1846,6 +1846,7 @@ const cs: Translated<MessageSchema> = {
   },
 
   actions: {
+    startTemplate: "Začít ze šablony", blankTemplate: "Prázdná", stripeTemplate: "Zákazník Stripe (po přihlášení)", templateSecretsHint: "Zadejte STRIPE_SECRET_KEY. STRIPE_API_BASE je volitelný; prázdná hodnota použije Stripe.",
     invalidModuleDraft: "Názvy modulů mohou mít 1–255 znaků; kód až 65 536 znaků.", moduleCodeHint: "Kód modulu Node.js 22. {used} z 65 536 znaků.",
     modules: "Moduly", moduleEditor: "Editor modulů", createModule: "Vytvořit modul", modulesHint: "Publikujte sdílený kód a připněte publikovanou verzi v každé Action.", noModules: "Zatím žádné moduly.",
     moduleDeleteHint: "Moduly používané Actions nelze odstranit. Nejprve odstraňte jejich odkazy.", moduleUsers: "Používá {count} Actions",

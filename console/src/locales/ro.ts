@@ -1846,6 +1846,7 @@ const ro: Translated<MessageSchema> = {
   },
 
   actions: {
+    startTemplate: "Pornește de la un șablon", blankTemplate: "Gol", stripeTemplate: "Client Stripe (după autentificare)", templateSecretsHint: "Introduceți STRIPE_SECRET_KEY. STRIPE_API_BASE este opțional; lăsați gol pentru Stripe.",
     invalidModuleDraft: "Numele modulelor permit 1–255 de caractere; codul permite cel mult 65.536 de caractere.", moduleCodeHint: "Cod de modul Node.js 22. {used} din 65.536 de caractere.",
     modules: "Module", moduleEditor: "Editor de module", createModule: "Creați un modul", modulesHint: "Publicați cod partajat și fixați o versiune publicată în fiecare Action.", noModules: "Nu există încă module.",
     moduleDeleteHint: "Modulele folosite de Actions nu pot fi șterse. Eliminați mai întâi referințele acestora.", moduleUsers: "Folosit de {count} Actions",

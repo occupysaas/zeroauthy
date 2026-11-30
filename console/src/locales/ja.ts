@@ -1848,6 +1848,7 @@ const ja: MessageSchema = {
   },
 
   actions: {
+    startTemplate: "テンプレートから開始", blankTemplate: "空白", stripeTemplate: "Stripe 顧客（ログイン後）", templateSecretsHint: "STRIPE_SECRET_KEY を入力してください。STRIPE_API_BASE は任意です。Stripe を使う場合は空欄にします。",
     invalidModuleDraft: "モジュール名には 1 ～ 255 文字を使用できます。コードでは最大 65,536 文字を使用できます。", moduleCodeHint: "Node.js 22 モジュール コード。 {used}/65,536 文字。",
     modules: "モジュール", moduleEditor: "モジュールエディタ", createModule: "モジュールの作成", modulesHint: "共有コードを公開し、各アクションで公開バージョンを固定します。", noModules: "まだモジュールがありません。",
     moduleDeleteHint: "アクションで使用されるモジュールは削除できません。まずそれらの参照を削除してください。", moduleUsers: "{count} アクションで使用",

@@ -1848,6 +1848,7 @@ const sv: Translated<MessageSchema> = {
   },
 
   actions: {
+    startTemplate: "Börja med en mall", blankTemplate: "Tom", stripeTemplate: "Stripe-kund (efter inloggning)", templateSecretsHint: "Ange STRIPE_SECRET_KEY. STRIPE_API_BASE är valfritt; lämna tomt för Stripe.",
     invalidModuleDraft: "Modulnamn tillåter 1–255 tecken; koden tillåter upp till 65 536 tecken.", moduleCodeHint: "Modulkod för Node.js 22. {used} av 65 536 tecken.",
     modules: "Moduler", moduleEditor: "Modulredigerare", createModule: "Skapa modul", modulesHint: "Publicera delad kod och fäst en publicerad version i varje åtgärd.", noModules: "Inga moduler ännu.",
     moduleDeleteHint: "Moduler som används av Actions kan inte tas bort. Ta bort deras referenser först.", moduleUsers: "Används av {count} Actions",

@@ -1848,6 +1848,7 @@ const es: Translated<MessageSchema> = {
   },
 
   actions: {
+    startTemplate: "Empezar con una plantilla", blankTemplate: "En blanco", stripeTemplate: "Cliente de Stripe (tras iniciar sesión)", templateSecretsHint: "Introduce STRIPE_SECRET_KEY. STRIPE_API_BASE es opcional; déjalo vacío para usar Stripe.",
     invalidModuleDraft: "Los nombres de los módulos permiten entre 1 y 255 caracteres; El código permite hasta 65.536 caracteres.", moduleCodeHint: "Código de módulo para Node.js 22. {used} de 65.536 caracteres.",
     modules: "Módulos", moduleEditor: "editor de módulos", createModule: "Crear módulo", modulesHint: "Publique código compartido y fije una versión publicada en cada Acción.", noModules: "Aún no hay módulos.",
     moduleDeleteHint: "Los módulos utilizados por Acciones no se pueden eliminar. Primero elimine sus referencias.", moduleUsers: "Utilizado por acciones {count}",
