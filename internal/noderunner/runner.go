@@ -79,6 +79,9 @@ type Config struct {
 	// ReapGrace returns how long an idle process may take to exit after its
 	// stdin closes before it is killed; default 5s. It is read at each reap.
 	ReapGrace func() time.Duration
+	// Spent reports exhausted process diagnostics; the process drains admitted
+	// calls and is replaced before accepting another call.
+	Spent func(state any) bool
 	// OnStart is called when a tenant's process starts (with the Pool's lock
 	// held; it must not call the Pool) and returns state handed to
 	// CallOptions.Prepare, OnStderr and OnRetire for that process.
@@ -227,11 +230,13 @@ type proc struct {
 	wmu   sync.Mutex // serialises stdin writes
 	stdin io.WriteCloser
 
-	mu       sync.Mutex
-	pending  map[int64]chan []byte
-	nextID   int64
-	lastUsed time.Time
-	retired  bool // takes no new requests; no longer in Pool.procs
+	mu        sync.Mutex
+	pending   map[int64]chan []byte
+	nextID    int64
+	lastUsed  time.Time
+	drainOnce sync.Once
+	onEmpty   func()
+	retired   bool // takes no new requests; no longer in Pool.procs
 }
 
 func (pr *proc) write(line []byte) error {
@@ -246,6 +251,9 @@ func (pr *proc) unregister(id int64) {
 	delete(pr.pending, id)
 	pr.lastUsed = time.Now()
 	pr.mu.Unlock()
+	if pr.onEmpty != nil {
+		pr.onEmpty()
+	}
 }
 
 // Call sends req (which must encode to a JSON object without an "id"
@@ -326,9 +334,10 @@ func (p *Pool) CallWith(ctx context.Context, tenantID string, req any, opts Call
 			return nil, ErrTimeout
 		}
 		pr.mu.Lock()
-		if pr.retired {
+		if pr.retired || (p.cfg.Spent != nil && p.cfg.Spent(pr.state)) {
 			pr.mu.Unlock()
 			<-pr.sem
+			p.retire(pr)
 			continue
 		}
 		pr.nextID++
@@ -339,6 +348,9 @@ func (p *Pool) CallWith(ctx context.Context, tenantID string, req any, opts Call
 		pr.mu.Unlock()
 		if opts.Prepare != nil {
 			opts.Prepare(pr.state)
+		}
+		if p.cfg.Spent != nil && p.cfg.Spent(pr.state) {
+			p.retire(pr)
 		}
 		line := withID(body, id)
 		return p.await(ctx, pr, id, line, ch, timer, opts.LogAttrs, false)
@@ -594,6 +606,7 @@ func (p *Pool) start(tenant string) (*proc, error) {
 		sem: make(chan struct{}, maxInFlight), done: make(chan struct{}),
 		pending: map[int64]chan []byte{}, lastUsed: time.Now(),
 	}
+	pr.onEmpty = func() { p.closeDrained(pr) }
 	if p.cfg.OnStart != nil {
 		pr.state = p.cfg.OnStart(tenant)
 	}
@@ -630,6 +643,7 @@ func (p *Pool) readResponses(pr *proc, rd io.Reader) {
 		if ch != nil {
 			ch <- bytes.Clone(sc.Bytes()) // buffered; one response per id
 		}
+		p.closeDrained(pr)
 	}
 	if err := sc.Err(); err != nil {
 		p.log.Warn(p.cfg.Name+" runner response unreadable; killing the tenant's runner", "tenant", pr.tenant, "error", err)
@@ -688,6 +702,7 @@ func (p *Pool) retire(pr *proc) {
 	if first {
 		p.retired(pr)
 	}
+	p.closeDrained(pr)
 }
 
 // retired reports pr's retirement to OnRetire.
@@ -747,21 +762,7 @@ func (p *Pool) reaper() {
 			p.mu.Unlock()
 			for _, pr := range idle {
 				p.retired(pr)
-				go func() {
-					pr.wmu.Lock()
-					defer pr.wmu.Unlock()
-					_ = pr.stdin.Close()
-				}()
-				go func() {
-					grace := time.NewTimer(p.reapGrace())
-					defer grace.Stop()
-					select {
-					case <-pr.done:
-					case <-grace.C:
-						p.log.Warn("idle "+p.cfg.Name+" runner did not exit; killing it", "tenant", pr.tenant)
-						p.kill(pr)
-					}
-				}()
+				p.closeDrained(pr)
 			}
 		}
 	}
@@ -793,4 +794,39 @@ func (p *Pool) Close() error {
 		return fmt.Errorf("noderunner: %w", err)
 	}
 	return nil
+}
+
+// RetireState retires only the process owning state, never a replacement or
+// an isolated call. State must be the comparable identity returned by OnStart.
+func (p *Pool) RetireState(tenant string, state any) {
+	p.mu.Lock()
+	pr := p.procs[tenant]
+	matches := pr != nil && pr.state == state
+	p.mu.Unlock()
+	if matches {
+		p.retire(pr)
+	}
+}
+
+// closeDrained closes stdin only after all admitted calls have answered. A
+// detached timer cannot keep a drained runner alive beyond the reap grace.
+func (p *Pool) closeDrained(pr *proc) {
+	pr.mu.Lock()
+	ready := pr.retired && len(pr.pending) == 0
+	pr.mu.Unlock()
+	if !ready {
+		return
+	}
+	pr.drainOnce.Do(func() {
+		go func() { pr.wmu.Lock(); defer pr.wmu.Unlock(); _ = pr.stdin.Close() }()
+		go func() {
+			timer := time.NewTimer(p.reapGrace())
+			defer timer.Stop()
+			select {
+			case <-pr.done:
+			case <-timer.C:
+				p.kill(pr)
+			}
+		}()
+	})
 }

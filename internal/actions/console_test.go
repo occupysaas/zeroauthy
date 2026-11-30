@@ -415,7 +415,7 @@ func TestActionConsoleCachedCredential(t *testing.T) {
 		})
 	}
 }
-func TestActionConsolePermanentMuteCapture(t *testing.T) {
+func TestActionConsoleRetiredCapture(t *testing.T) {
 	for _, kind := range []string{"count", "bytes"} {
 		t.Run(kind, func(t *testing.T) {
 			h := newHarness(t)
@@ -428,13 +428,17 @@ func TestActionConsolePermanentMuteCapture(t *testing.T) {
 					values = append(values, fmt.Sprintf("secret-%d", i))
 				}
 			}
-			for _, ctx := range []context.Context{logscrub.WithCredentials(context.Background(), values...), context.Background()} {
+			for call, ctx := range []context.Context{logscrub.WithCredentials(context.Background(), values...), context.Background()} {
 				out, err := h.eng.PostLogin(ctx, h.loginInput("t1"))
 				if err != nil {
 					t.Fatal(err)
 				}
-				if lines := h.execution("t1", out.ExecutionID).Results[0].Logs; len(lines) != 0 {
-					t.Fatalf("muted capture=%q", lines)
+				lines := h.execution("t1", out.ExecutionID).Results[0].Logs
+				if call == 0 && len(lines) != 0 {
+					t.Fatalf("spent capture=%q", lines)
+				}
+				if call == 1 && (len(lines) != 1 || lines[0] != "business proceeds") {
+					t.Fatalf("fresh capture=%q", lines)
 				}
 			}
 		})

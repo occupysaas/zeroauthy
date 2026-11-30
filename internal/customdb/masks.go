@@ -13,7 +13,7 @@ type maskTimer interface{ Stop() bool }
 
 // Limits bound retained distinct plaintext payload (not exact allocator
 // overhead). All configuration and request values share the same allowance.
-// Forgetting any value permanently mutes this process, including captured logs:
+// Forgetting any value retires this process and mutes its draining diagnostics:
 // scripts can cache values and print them under an unrelated later request.
 type maskPolicy struct {
 	maxValues, maxBytes int
@@ -42,7 +42,11 @@ func (p maskPolicy) defaults() maskPolicy {
 }
 
 func (p *proc) muteLocked() {
+	first := !p.muted
 	p.muted = true
+	if first && p.onSpent != nil {
+		go p.onSpent()
+	}
 	if p.timer != nil {
 		p.timer.Stop()
 		p.timer = nil
