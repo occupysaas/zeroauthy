@@ -38,6 +38,6 @@ done
 if [[ $ready != 1 ]]; then tail -20 "$work/server.log" >&2; echo 'ACUL lane failed to start' >&2; exit 1; fi
 cd tests/e2e
 if [[ -z ${E2E_CHROMIUM:-} ]]; then node_modules/.bin/playwright install chromium; fi
-E2E_ACUL_SRC=https://localhost:8444/app.js E2E_ACUL_SRI="$sri" NODE_EXTRA_CA_CERTS="$work/cert.pem" \
+E2E_M44=1 E2E_ACUL_SRC=https://localhost:8444/app.js E2E_ACUL_SRI="$sri" NODE_EXTRA_CA_CERTS="$work/cert.pem" \
   node_modules/.bin/playwright test m44-acul.spec.mjs "$@"
 echo "Plan44 ACUL: SDK bundle rendered login from window.universal_login_context, wrong-password error, SDK post signed in, SRI-less script refused, standard page restored"
