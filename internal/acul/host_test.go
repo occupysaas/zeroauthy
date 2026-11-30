@@ -28,7 +28,7 @@ func hostConfig(t *testing.T, extra string) *Config {
 func TestACULHostPage(t *testing.T) {
 	ctx := map[string]any{"screen": map[string]any{"name": "login-id"}, "client": map[string]any{"name": "</script><script>alert(1)</script> "}}
 	rec := httptest.NewRecorder()
-	if err := RenderHost(rec, hostConfig(t, ""), ctx, nil, "n0nce", []string{"https://app.example.test/cb"}, "en", "Acme"); err != nil {
+	if err := RenderHost(rec, 200, hostConfig(t, ""), ctx, nil, "n0nce", []string{"https://app.example.test/cb"}, "en", "Acme"); err != nil {
 		t.Fatal(err)
 	}
 	body := rec.Body.String()
@@ -65,7 +65,7 @@ func TestACULHostPage(t *testing.T) {
 	}
 
 	rec = httptest.NewRecorder()
-	if err := RenderHost(rec, hostConfig(t, `,"default_head_tags_disabled":true`), ctx, nil, "n0nce", nil, "en", "Acme"); err != nil {
+	if err := RenderHost(rec, 200, hostConfig(t, `,"default_head_tags_disabled":true`), ctx, nil, "n0nce", nil, "en", "Acme"); err != nil {
 		t.Fatal(err)
 	}
 	if strings.Contains(rec.Body.String(), "<title>") {
@@ -77,7 +77,7 @@ func TestACULHostPage(t *testing.T) {
 // lists the transaction's callback origin, nothing unsafe.
 func TestACULCSP(t *testing.T) {
 	rec := httptest.NewRecorder()
-	if err := RenderHost(rec, hostConfig(t, ""), map[string]any{}, nil, "n0nce", []string{"https://app.example.test/cb?x=1"}, "en", "Acme"); err != nil {
+	if err := RenderHost(rec, 200, hostConfig(t, ""), map[string]any{}, nil, "n0nce", []string{"https://app.example.test/cb?x=1"}, "en", "Acme"); err != nil {
 		t.Fatal(err)
 	}
 	csp := rec.Header().Get("Content-Security-Policy")
@@ -100,7 +100,7 @@ func TestACULPageTemplate(t *testing.T) {
 		return "<!DOCTYPE html><html><head>" + head + "</head><body><main>" + widget + "</main></body></html>", nil
 	}
 	rec := httptest.NewRecorder()
-	if err := RenderHost(rec, hostConfig(t, `,"use_page_template":true`), map[string]any{}, page, "n0nce", nil, "en", "Acme"); err != nil {
+	if err := RenderHost(rec, 200, hostConfig(t, `,"use_page_template":true`), map[string]any{}, page, "n0nce", nil, "en", "Acme"); err != nil {
 		t.Fatal(err)
 	}
 	if !strings.Contains(gotHead, "cdn.example.test/app.js") || !strings.Contains(gotBody, `<div id="root"></div>`) || !strings.Contains(rec.Body.String(), "<main><div id=\"root\"></div>") {

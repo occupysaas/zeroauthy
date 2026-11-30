@@ -189,6 +189,7 @@ func (h *Handlers) flowForTxn(r *http.Request, res tenant.Resolved, txn *store.A
 			return f, errOrganizationConnection
 		}
 	}
+	f.view.Advanced = h.aculRenderer(r, f)
 	return f, nil
 }
 

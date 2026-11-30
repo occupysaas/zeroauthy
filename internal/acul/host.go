@@ -24,7 +24,7 @@ var attrOrder = []string{"rel", "href", "src", "integrity", "as", "type", "name"
 // one nonce'd bootstrap that sets window.universal_login_context. The CSP
 // derives its origins from the head tags and lists formActions (the
 // transaction's callback URLs) under form-action.
-func RenderHost(w http.ResponseWriter, c *Config, ctx map[string]any, page PageTemplate, nonce string, formActions []string, lang, title string) error {
+func RenderHost(w http.ResponseWriter, status int, c *Config, ctx map[string]any, page PageTemplate, nonce string, formActions []string, lang, title string) error {
 	if c == nil || c.Mode != "advanced" {
 		return errors.New("acul: not an advanced rendering")
 	}
@@ -62,6 +62,7 @@ func RenderHost(w http.ResponseWriter, c *Config, ctx map[string]any, page PageT
 	h.Set("X-Content-Type-Options", "nosniff")
 	h.Set("Cache-Control", "no-store")
 	h.Set("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=()")
+	w.WriteHeader(status)
 	_, err = w.Write([]byte(doc))
 	return err
 }
