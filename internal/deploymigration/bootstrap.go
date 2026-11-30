@@ -26,6 +26,7 @@ type BootstrapResult struct {
 type BootstrapOptions struct{ ExcludedClientIDs []string }
 
 type exportedClient struct {
+	Metadata                 map[string]string    `json:"client_metadata"`
 	OIDCLogout               map[string]any       `json:"oidc_logout"`
 	Addons                   map[string]any       `json:"addons"`
 	ClientAliases            []string             `json:"client_aliases"`
@@ -147,7 +148,7 @@ func PrepareBootstrap(source Export, bootstrap *seed.File, credentials map[strin
 			}
 			neededSecrets[c.ClientID] = true
 		}
-		t.Clients = append(t.Clients, seed.Client{
+		t.Clients = append(t.Clients, seed.Client{Metadata: c.Metadata,
 			OrganizationUsage: c.OrganizationUsage, OrganizationRequireBehavior: c.OrganizationRequireBehavior, OrganizationDiscoveryMethods: slices.Clone(c.OrganizationDiscoveryMethods),
 			ClientID: c.ClientID, Name: c.Name, AppType: c.AppType, ClientSecret: secret,
 			Addons: c.Addons, ClientAliases: slices.Clone(c.ClientAliases), FormTemplate: c.FormTemplate, OIDCLogout: c.OIDCLogout, OIDCSupport: c.OIDCSupport, JWTConfiguration: &seed.JWTConfiguration{Alg: c.JWTConfiguration.Alg},
@@ -321,7 +322,7 @@ func validateBootstrap(f *seed.File, w keys.Wrapper) error {
 }
 
 func clientSpec(c seed.Client, parSupported bool) clientrules.Spec {
-	return clientrules.Spec{
+	return clientrules.Spec{Metadata: c.Metadata,
 		OrganizationUsage: c.OrganizationUsage, OrganizationRequireBehavior: c.OrganizationRequireBehavior, OrganizationDiscoveryMethods: slices.Clone(c.OrganizationDiscoveryMethods),
 		Name: c.Name, AppType: c.AppType, TokenEndpointAuthMethod: c.TokenEndpointAuthMethod, GrantTypes: slices.Clone(c.GrantTypes), Callbacks: slices.Clone(c.Callbacks), AllowedLogoutURLs: slices.Clone(c.AllowedLogoutURLs), WebOrigins: slices.Clone(c.WebOrigins), AllowedOrigins: slices.Clone(c.AllowedOrigins), IDTokenLifetime: c.IDTokenLifetime, IsFirstParty: c.IsFirstParty, ThirdPartySecurityMode: c.ThirdPartySecurityMode, RedirectionPolicy: c.RedirectionPolicy, RefreshToken: clientrules.RefreshToken{Policies: c.RefreshToken.Policies, RotationType: c.RefreshToken.RotationType, ExpirationType: c.RefreshToken.ExpirationType, Leeway: c.RefreshToken.Leeway, TokenLifetime: c.RefreshToken.TokenLifetime, IdleTokenLifetime: c.RefreshToken.IdleTokenLifetime}, RequirePushedAuthorizationRequests: c.RequirePushedAuthorizationRequests, RequireProofOfPossession: c.RequireProofOfPossession}
 }

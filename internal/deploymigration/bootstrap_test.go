@@ -21,7 +21,7 @@ func TestBootstrapPreservesCredentials(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	source := Export{Resources: map[string]json.RawMessage{"clients": json.RawMessage(`[{"client_id":"source-id","name":"Web","app_type":"regular_web","token_endpoint_auth_method":"client_secret_post","grant_types":["authorization_code"],"is_first_party":false},{"client_id":"public-id","name":"SPA","app_type":"spa","token_endpoint_auth_method":"none","grant_types":["authorization_code"],"is_first_party":false}]`)}}
+	source := Export{Resources: map[string]json.RawMessage{"clients": json.RawMessage(`[{"client_id":"source-id","name":"Web","client_metadata":{"tier":"gold"},"app_type":"regular_web","token_endpoint_auth_method":"client_secret_post","grant_types":["authorization_code"],"is_first_party":false},{"client_id":"public-id","name":"SPA","app_type":"spa","token_endpoint_auth_method":"none","grant_types":["authorization_code"],"is_first_party":false}]`)}}
 	got, err := PrepareBootstrap(source, bootstrap, map[string]string{"source-id": "source-secret"}, BootstrapOptions{})
 	if err != nil {
 		t.Fatal(err)
@@ -48,6 +48,9 @@ func TestBootstrapPreservesCredentials(t *testing.T) {
 	web, err := st.Clients().Get(t.Context(), result.TenantID, "source-id")
 	if err != nil || len(web.Secrets) != 1 {
 		t.Fatal("confidential web client not applied")
+	}
+	if web.Metadata["tier"] != "gold" {
+		t.Fatal("client metadata was not preserved by bootstrap")
 	}
 	secret, err := keys.OpenClientSecret(w, web.TenantID, web.ClientID, web.Secrets[0].Sealed)
 	if err != nil || subtle.ConstantTimeCompare([]byte(secret), []byte("source-secret")) != 1 {

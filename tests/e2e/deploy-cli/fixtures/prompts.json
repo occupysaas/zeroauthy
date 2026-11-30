@@ -16,5 +16,49 @@
         "form-footer-start": "<p>Deploy footer</p>"
       }
     }
-  }
+  },
+  "screenRenderers": [
+    {
+      "prompt": "login-id",
+      "screen": "login-id",
+      "rendering_mode": "advanced",
+      "context_configuration": [
+        "tenant.name",
+        "client.metadata.tier"
+      ],
+      "default_head_tags_disabled": true,
+      "use_page_template": false,
+      "head_tags": [
+        {
+          "tag": "script",
+          "attributes": {
+            "src": "https://assets.example.test/acul.js",
+            "integrity": "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+            "defer": true
+          },
+          "content": ""
+        }
+      ],
+      "filters": {
+        "match_type": "excludes_any",
+        "clients": [
+          {
+            "metadata": {
+              "tier": "excluded"
+            }
+          }
+        ],
+        "organizations": [
+          {
+            "id": "org_fixture"
+          }
+        ],
+        "domains": [
+          {
+            "id": "other.example.test"
+          }
+        ]
+      }
+    }
+  ]
 }
