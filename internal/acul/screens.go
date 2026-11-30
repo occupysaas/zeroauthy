@@ -12,7 +12,7 @@ type Route struct {
 
 // Sources for the prompt/screen identifiers (names only, no UI content):
 // text: https://auth0.com/docs/customize/login-pages/universal-login/customize-text-elements
-// oas: https://github.com/aminya/auth0-openapi, PromptGroupNameEnum/ScreenGroupNameEnum.
+// oas: https://auth0.com/docs/oas/management/v2/management-api-oas.json, PromptGroupNameEnum/ScreenGroupNameEnum.
 // SDK inventory: auth0/universal-login, auth0-acul-js-v1.11.0,
 // packages/auth0-acul-js/src/interfaces/screens (fixture contains names only).
 // Served routes checked against internal/server/server.go, internal/login and
