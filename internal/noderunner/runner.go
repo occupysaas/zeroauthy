@@ -31,6 +31,8 @@ import (
 	"sync"
 	"time"
 	"unicode/utf8"
+
+	"github.com/zeroauthy/zeroauthy/internal/runnerprelude"
 )
 
 var (
@@ -162,6 +164,10 @@ func New(cfg Config, log *slog.Logger) (*Pool, error) {
 		return nil, fmt.Errorf("noderunner: %w", err)
 	}
 	dir = resolved
+	if err := os.WriteFile(filepath.Join(dir, "prelude.mjs"), runnerprelude.Source, 0o600); err != nil {
+		_ = os.RemoveAll(dir)
+		return nil, fmt.Errorf("noderunner: %w", err)
+	}
 	if err := os.WriteFile(filepath.Join(dir, "guard.mjs"), guardJS, 0o600); err != nil {
 		_ = os.RemoveAll(dir)
 		return nil, fmt.Errorf("noderunner: %w", err)
