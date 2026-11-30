@@ -23,6 +23,7 @@ export const locales: readonly { code: string; name: string; beta?: boolean }[] 
   { code: 'cs', name: 'Čeština', beta: true },
   { code: 'da', name: 'Dansk', beta: true },
   { code: 'fi', name: 'Suomi', beta: true },
+  { code: 'nb', name: 'Norsk bokmål', beta: true },
 ]
 
 export type Locale = string
