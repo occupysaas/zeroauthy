@@ -107,8 +107,9 @@ See [DPoP](docs/dpop.md) for settings and validation responsibilities.
 
 ## Other documented gaps
 
-- No `Strict-Transport-Security` header; add it at the proxy
-  ([deployment](docs/deployment.md)).
+- `Strict-Transport-Security` is sent only on TLS zeroauthy terminates,
+  or everywhere with `server.hsts`; behind a proxy set one of them
+  ([deployment](docs/deployment.md#tls)).
 - Request rate limits and device-flow counters are per process; shared
   counters are planned (Plan 45).
 - Passkey registration doesn't verify attestation and has no authenticator
@@ -131,7 +132,8 @@ These are out of scope for vulnerability reports (SECURITY.md) when ignored:
   that covers metadata services, memory limits and disk quotas, and password
   authentication for the database ([Actions](docs/actions.md),
   [custom databases](docs/custom-db.md)).
-- Use verified TLS to the database, add HSTS at the proxy, and divide rate
+- Use verified TLS to the database (`storage.require_tls` enforces TLS),
+  send HSTS (at the proxy or with `server.hsts`), and divide rate
   limits by the number of replicas ([deployment](docs/deployment.md)).
 - Only install storage plugins you trust.
 
