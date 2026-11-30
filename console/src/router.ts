@@ -69,6 +69,7 @@ import Settings from './pages/settings/TenantSettings.vue'
 import AttackProtection from './pages/attack-protection/AttackProtection.vue'
 import NetworkAcls from './pages/network-acls/NetworkAcls.vue'
 import NetworkAclEdit from './pages/network-acls/NetworkAclEdit.vue'
+import EncryptionKeys from './pages/encryption-keys/EncryptionKeys.vue'
 import Mfa from './pages/security/Mfa.vue'
 import Branding from './pages/branding/Branding.vue'
 import EmailSettings from './pages/emails/Emails.vue'
@@ -182,6 +183,7 @@ export const routes: RouteRecordRaw[] = [
   { path: '/t/:tenant/network-acls', name: 'network-acls', component: NetworkAcls },
   { path: '/t/:tenant/network-acls/new', name: 'network-acl-new', component: NetworkAclEdit },
   { path: '/t/:tenant/network-acls/:id', name: 'network-acl-edit', component: NetworkAclEdit },
+  { path: '/t/:tenant/encryption-keys', name: 'encryption-keys', component: EncryptionKeys },
   { path: '/t/:tenant/emails', name: 'emails', component: EmailSettings },
   { path: '/t/:tenant/branding', name: 'branding', component: Branding },
   {

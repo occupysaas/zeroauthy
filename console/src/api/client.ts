@@ -1,5 +1,6 @@
 import type { components } from './schema'
 import type { NetworkAcl } from './networkAcls'
+import type { EncryptionKey, RunnerSandbox, WrappingKey } from './encryptionKeys'
 import type { Role, RolePage, PermissionKey, PermissionPage, RoleUserPage, OffsetPage } from './rbac'
 export type { Role, RolePage, PermissionKey, Permission, PermissionSource, PermissionPage, RoleUser, RoleUserPage } from './rbac'
 import type { Group, GroupPage, GroupCheckpoint, GroupMemberPage, GroupRolePage, UserGroupPage, ScimConfiguration, ScimMappingItem, ScimToken, ScimTokenCreate, ScimTokenCreated, SelfServiceProfile, SelfServiceProfileCreate, SelfServiceProfileUpdate, SsoTicketRequest, ConnectionProfile, ConnectionProfileCreate, DirectoryProvisioning, DirectoryProvisioningUpdate, DirectoryMappingItem, SynchronizedGroup } from './directory'
@@ -19,6 +20,7 @@ export interface FlowSummary { id: string; name: string; created_at: string; upd
 export type FlowDoc = FlowSummary & { actions: unknown[] }
 export interface FlowExecution { id: string; trace_id: string; journey_id?: string; status: string; created_at: string; updated_at: string; started_at?: string; ended_at?: string; debug?: Record<string, unknown> }
 export type { NetworkAcl } from './networkAcls'
+export type { EncryptionKey, RunnerSandbox, WrappingKey } from './encryptionKeys'
 export interface EffectiveRole { id: string; name: string; description: string; sources: ('direct' | 'groups')[] }
 export interface EffectivePermission { resource_server_identifier: string; permission_name: string; resource_server_name?: string; description?: string; sources: ('direct' | 'roles')[] }
 export interface VaultConnection { id: string; app_id: string; name: string; ready: boolean; fingerprint: string; created_at: string; updated_at: string; environment?: string; account_name?: string }
@@ -1212,6 +1214,29 @@ export class Api {
   }
   deleteNetworkAcl(t: SystemTenant, id: string): Promise<void> {
     return this.tenantRequest(t, 'DELETE', '/api/v2/network-acls/' + encodeURIComponent(id))
+  }
+  // Encryption keys (Plan 45a). A tenant has a handful, so one page lists them all.
+  async listEncryptionKeys(t: SystemTenant): Promise<EncryptionKey[]> {
+    const page: { keys: EncryptionKey[] } = await this.tenantRequest(t, 'GET', '/api/v2/keys/encryption', { query: { per_page: 100, include_totals: true } })
+    return page.keys
+  }
+  createCustomerKey(t: SystemTenant): Promise<EncryptionKey> {
+    return this.tenantRequest(t, 'POST', '/api/v2/keys/encryption', { body: { type: 'customer-provided-root-key' } })
+  }
+  createWrappingKey(t: SystemTenant, kid: string): Promise<WrappingKey> {
+    return this.tenantRequest(t, 'POST', '/api/v2/keys/encryption/' + encodeURIComponent(kid) + '/wrapping-key', { body: {} })
+  }
+  importCustomerKey(t: SystemTenant, kid: string, wrappedKey: string): Promise<EncryptionKey> {
+    return this.tenantRequest(t, 'POST', '/api/v2/keys/encryption/' + encodeURIComponent(kid), { body: { wrapped_key: wrappedKey } })
+  }
+  rekeyEncryption(t: SystemTenant): Promise<void> {
+    return this.tenantRequest(t, 'POST', '/api/v2/keys/encryption/rekey', { body: {} })
+  }
+  deleteEncryptionKey(t: SystemTenant, kid: string): Promise<void> {
+    return this.tenantRequest(t, 'DELETE', '/api/v2/keys/encryption/' + encodeURIComponent(kid))
+  }
+  runnerSandbox(): Promise<RunnerSandbox[]> {
+    return this.request(this.systemOrigin, 'GET', '/api/system/runner-sandbox')
   }
   listVaultConnections(t: SystemTenant): Promise<VaultConnection[]> {
     return this.tenantRequest(t, 'GET', '/api/v2/flows/vault/connections', { query: { per_page: 100 } })

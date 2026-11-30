@@ -4,6 +4,98 @@
  */
 
 export interface paths {
+    "/api/v2/keys/encryption": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get all encryption keys
+         * @description Retrieve details of all the encryption keys associated with your tenant.
+         */
+        get: operations["get_encryption_keys"];
+        put?: never;
+        /**
+         * Create the new encryption key
+         * @description Create the new, pre-activated encryption key, without the key material.
+         */
+        post: operations["post_encryption"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/keys/encryption/rekey": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Rekey the key hierarchy
+         * @description Perform rekeying operation on the key hierarchy.
+         */
+        post: operations["post_encryption_rekey"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/keys/encryption/{kid}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get the encryption key by its key id
+         * @description Retrieve details of the encryption key with the given ID.
+         */
+        get: operations["get_encryption_key"];
+        put?: never;
+        /**
+         * Import the encryption key
+         * @description Import wrapped key material and activate encryption key.
+         */
+        post: operations["post_encryption_key"];
+        /**
+         * Delete the encryption key by its key id
+         * @description Delete the custom provided encryption key with the given ID and move back to using native encryption key.
+         */
+        delete: operations["delete_encryption_key"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/keys/encryption/{kid}/wrapping-key": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Create the public wrapping key
+         * @description Create the public wrapping key to wrap your own encryption key material.
+         */
+        post: operations["post_encryption_wrapping_key"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v2/event-streams": {
         parameters: {
             query?: never;
@@ -5816,6 +5908,139 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        CreateEncryptionKeyPublicWrappingResponseContent: {
+            /** @description Public wrapping key in PEM format */
+            public_key: string;
+            algorithm: components["schemas"]["EncryptionKeyPublicWrappingAlgorithm"];
+        } & {
+            [key: string]: unknown;
+        };
+        CreateEncryptionKeyRequestContent: {
+            type: components["schemas"]["CreateEncryptionKeyType"];
+        } & {
+            [key: string]: unknown;
+        };
+        /** @description Encryption key */
+        CreateEncryptionKeyResponseContent: {
+            /** @description Key ID */
+            kid: string;
+            type: components["schemas"]["EncryptionKeyType"];
+            state: components["schemas"]["EncryptionKeyState"];
+            /**
+             * Format: date-time
+             * @description Key creation timestamp
+             */
+            created_at: string;
+            /**
+             * Format: date-time
+             * @description Key update timestamp
+             */
+            updated_at: string;
+            /** @description ID of parent wrapping key */
+            parent_kid?: string | null;
+            /** @description Public key in PEM format */
+            public_key?: string | null;
+        };
+        /** @description Encryption key */
+        GetEncryptionKeyResponseContent: {
+            /** @description Key ID */
+            kid: string;
+            type: components["schemas"]["EncryptionKeyType"];
+            state: components["schemas"]["EncryptionKeyState"];
+            /**
+             * Format: date-time
+             * @description Key creation timestamp
+             */
+            created_at: string;
+            /**
+             * Format: date-time
+             * @description Key update timestamp
+             */
+            updated_at: string;
+            /** @description ID of parent wrapping key */
+            parent_kid?: string | null;
+            /** @description Public key in PEM format */
+            public_key?: string | null;
+        };
+        ImportEncryptionKeyRequestContent: {
+            /** @description Base64 encoded ciphertext of key material wrapped by public wrapping key. */
+            wrapped_key: string;
+        } & {
+            [key: string]: unknown;
+        };
+        /** @description Encryption key */
+        ImportEncryptionKeyResponseContent: {
+            /** @description Key ID */
+            kid: string;
+            type: components["schemas"]["EncryptionKeyType"];
+            state: components["schemas"]["EncryptionKeyState"];
+            /**
+             * Format: date-time
+             * @description Key creation timestamp
+             */
+            created_at: string;
+            /**
+             * Format: date-time
+             * @description Key update timestamp
+             */
+            updated_at: string;
+            /** @description ID of parent wrapping key */
+            parent_kid?: string | null;
+            /** @description Public key in PEM format */
+            public_key?: string | null;
+        };
+        ListEncryptionKeysResponseContent: components["schemas"]["EncryptionKey"][] | components["schemas"]["ListEncryptionKeyOffsetPaginatedResponseContent"];
+        /**
+         * @description Type of the encryption key to be created.
+         * @enum {string}
+         */
+        CreateEncryptionKeyType: "customer-provided-root-key" | "tenant-encryption-key";
+        /** @description Encryption key */
+        EncryptionKey: {
+            /** @description Key ID */
+            kid: string;
+            type: components["schemas"]["EncryptionKeyType"];
+            state: components["schemas"]["EncryptionKeyState"];
+            /**
+             * Format: date-time
+             * @description Key creation timestamp
+             */
+            created_at: string;
+            /**
+             * Format: date-time
+             * @description Key update timestamp
+             */
+            updated_at: string;
+            /** @description ID of parent wrapping key */
+            parent_kid?: string | null;
+            /** @description Public key in PEM format */
+            public_key?: string | null;
+        };
+        /**
+         * @description Encryption algorithm that shall be used to wrap your key material
+         * @enum {string}
+         */
+        EncryptionKeyPublicWrappingAlgorithm: "CKM_RSA_AES_KEY_WRAP";
+        /**
+         * @description Key state
+         * @enum {string}
+         */
+        EncryptionKeyState: "pre-activation" | "active" | "deactivated" | "destroyed";
+        /**
+         * @description Key type
+         * @enum {string}
+         */
+        EncryptionKeyType: "customer-provided-root-key" | "environment-root-key" | "tenant-master-key" | "tenant-encryption-key";
+        ListEncryptionKeyOffsetPaginatedResponseContent: {
+            /** @description Page index of the results to return. First page is 0. */
+            start?: number;
+            /** @description Number of results per page. */
+            limit?: number;
+            /** @description Total amount of encryption keys. */
+            total?: number;
+            /** @description Encryption keys. */
+            keys?: components["schemas"]["EncryptionKey"][];
+        };
         /** @description `grp_` and 14 to 22 base58 characters. */
         GroupID: string;
         /** @description A directory group (Plan 37c). Groups belong to one connection and are created by SCIM. No property is required because `fields` can project any away. */
@@ -13107,6 +13332,388 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    get_encryption_keys: {
+        parameters: {
+            query?: {
+                /** @description Page index of the results to return. First page is 0. */
+                page?: number;
+                /** @description Number of results per page. Default value is 50, maximum value is 100. */
+                per_page?: number;
+                /** @description Return results inside an object that contains the total result count (true) or as a direct array of results (false, default). */
+                include_totals?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The keys were successfully retrieved. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ListEncryptionKeysResponseContent"];
+                };
+            };
+            /** @description Invalid request query string. The message will vary depending on the cause. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Invalid token. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Insufficient scope; expected any of: read:encryption_keys. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Too many requests. Check the X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset headers. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    post_encryption: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["CreateEncryptionKeyRequestContent"];
+                "application/x-www-form-urlencoded": components["schemas"]["CreateEncryptionKeyRequestContent"];
+            };
+        };
+        responses: {
+            /** @description The key was successfully created. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CreateEncryptionKeyResponseContent"];
+                };
+            };
+            /** @description Request body is invalid. Unsupported key "type" provided. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Invalid token. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Insufficient scope; expected any of: create:encryption_keys. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Encryption key has already been created. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Too many requests. Check the X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset headers. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    post_encryption_rekey: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The key hierarchy was successfully rekeyed. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Invalid token. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Insufficient scope; expected all of: create:encryption_keys update:encryption_keys. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Too many requests. Check the X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset headers. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    get_encryption_key: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Encryption key ID */
+                kid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The key was successfully retrieved. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetEncryptionKeyResponseContent"];
+                };
+            };
+            /** @description Invalid UUID format in uri. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Invalid token. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Insufficient scope; expected any of: read:encryption_keys. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description The key does not exist. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Too many requests. Check the X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset headers. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    post_encryption_key: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Encryption key ID */
+                kid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["ImportEncryptionKeyRequestContent"];
+                "application/x-www-form-urlencoded": components["schemas"]["ImportEncryptionKeyRequestContent"];
+            };
+        };
+        responses: {
+            /** @description The key was successfully imported. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportEncryptionKeyResponseContent"];
+                };
+            };
+            /** @description The key ID was not found. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Invalid token. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Insufficient scope; expected any of: update:encryption_keys. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Failed precondition. Key import not in progress or unable to find the wrapping key. Make sure you have followed all the steps to import a key. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Too many requests. Check the X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset headers. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    delete_encryption_key: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Encryption key ID */
+                kid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The key was successfully deleted. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Invalid UUID format in uri. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Invalid token. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Insufficient scope; expected any of: delete:encryption_keys. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Too many requests. Check the X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset headers. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    post_encryption_wrapping_key: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Encryption key ID */
+                kid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The public wrapping key was successfully created. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CreateEncryptionKeyPublicWrappingResponseContent"];
+                };
+            };
+            /** @description Invalid UUID format in uri. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Invalid token. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Insufficient scope; expected any of: create:encryption_keys. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Failed precondition. Create new encryption key without the key material first. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Too many requests. Check the X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset headers. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     ListEventStreams: {
         parameters: {
             query?: {
