@@ -147,11 +147,32 @@ Any other shape fails the execution.
 
 ## Console
 
-**Actions → Forms** lists forms, flows and vault connections. Forms and flows
-are edited as JSON (the server validates on save; removing a member clears
-it) with a static step preview that never interprets tenant HTML. A flow
-page lists executions and shows their scrubbed debug output. Vault setups
-are write-only: leave the field blank to keep the stored setup.
+**Actions → Forms** lists forms, flows and vault connections.
+Each form and flow has two tabs over the same document:
+
+- **Builder** (Plan 38e, D-0201). A form is an outline: Start (hidden
+  fields), its steps with their components, flows and routers (reachable
+  ones first; unreachable ones are flagged), and the ending. Add components
+  from a picker grouped into blocks, fields and widgets; reorder them with
+  the drag handle or the keyboard (focus the handle, Space, arrows, Space;
+  Escape cancels), or move them to another step. Links between nodes are
+  selects; deleting a node others point at asks where to send them. Every
+  property is a form generated from Auth0's frozen schemas; parts that have
+  no form of their own are edited as JSON. A read-only diagram shows how
+  the nodes connect; clicking a box selects it. Undo reverts the last
+  changes. A flow is an ordered list of actions with the same editing, a
+  condition editor (an expression, or AND/OR rules) and vault connections
+  offered by app. A server validation error selects the item and focuses
+  the field. Saving never drops what the builder does not edit: unknown
+  members, positions, vendor actions and unavailable components stay as
+  they were.
+- **Advanced (JSON)**: the whole document as JSON, validated by the server
+  on save.
+
+The form page also has a static preview of each step that never interprets
+tenant HTML; a flow page lists executions and shows their scrubbed debug
+output. Vault setups are write-only: leave the field blank to keep the
+stored setup.
 
 ## Seed and Deploy CLI
 

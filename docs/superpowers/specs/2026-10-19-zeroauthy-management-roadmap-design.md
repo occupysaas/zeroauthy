@@ -19,7 +19,7 @@ rulings are in the table below):
 |---|---|---|
 | X1 | maintainer-only item | maintainer |
 | — | 47 hosted zeroauthy | not designed yet |
-| — | 38e Forms and Flows Phase 2 (structured builder, Stripe customer template) | designed 2026-11-29 (PR #118); vendor steps, CUSTOM/FILE/SOCIAL deferred, built on request |
+| — | 38e Forms and Flows Phase 2 (implemented on `plan-38e-forms-flows-phase2`, PR pending) | vendor steps, CUSTOM/FILE/SOCIAL deferred, built on request (D-0201) |
 
 Open follow-ups from the merged plans are in their implementation records
 and in [plan-1-followups.md](../plan-1-followups.md) (observation points).
