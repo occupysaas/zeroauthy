@@ -36,7 +36,7 @@ func TestConsoleServedOnSystemHost(t *testing.T) {
 	// The index and every deep link (Review Focus 5) answer the console.
 	for _, p := range []string{"/admin/", "/admin/callback?code=x&state=y", "/admin/t/acme/applications/xyz", "/admin/t/acme/"} {
 		rec := get(sys + p)
-		if rec.Code != 200 || regexp.MustCompile(`<meta name="zeroauthy-preview-style-nonce" content="[A-Za-z0-9_-]{22}">`).ReplaceAllString(rec.Body.String(), "") != string(index) || rec.Header().Get("Cache-Control") != "no-cache" {
+		if rec.Code != 200 || regexp.MustCompile(`<meta name="zeroauthy-preview-style-nonce" content="[A-Za-z0-9_-]{22}"><meta name="zeroauthy-version" content="[^"]*">`).ReplaceAllString(rec.Body.String(), "") != string(index) || rec.Header().Get("Cache-Control") != "no-cache" {
 			t.Errorf("%s = %d %q", p, rec.Code, rec.Header().Get("Cache-Control"))
 		}
 		csp := rec.Header().Get("Content-Security-Policy")

@@ -84,6 +84,6 @@ watch(key, async () => {
         <a :href="docURL(l.path)" target="_blank" rel="noopener noreferrer">{{ t(l.titleKey) }}</a>
       </li>
     </ul>
-    <p class="muted" data-testid="server-version">{{ t('serverVersion', { product, version: serverVersion() }) }} · <a :href="changelogURL()" target="_blank" rel="noopener noreferrer">{{ t('changelog') }}</a></p>
+    <p class="muted" data-testid="server-version">{{ t('serverVersion', { product, version: serverVersion() }) }} · <a class="underline" :href="changelogURL()" target="_blank" rel="noopener noreferrer">{{ t('changelog') }}</a></p>
   </template>
 </template>
