@@ -85,3 +85,24 @@ func TestACULPostCSRF(t *testing.T) {
 		})
 	}
 }
+
+// TestACULActionMapping (design §7): the SDK's action values for a screen
+// are rewritten to the values the standard page's handler reads, only on an
+// authentic ACUL post; anything else is left alone.
+func TestACULActionMapping(t *testing.T) {
+	for _, tc := range []struct{ screen, sdk, want string }{
+		{"consent", "deny", "decline"},
+		{"consent", "accept", "accept"},
+		{"mfa-sms-challenge", "resend-code", "resend"},
+		{"mfa-email-challenge", "resend-code", "resend"},
+		{"mfa-sms-challenge", "switch-to-voice", "switch"},
+		{"mfa-voice-challenge", "switch-to-sms", "switch"},
+		{"login-passwordless-email-code", "resend", "resend"},
+		{"login-id", "google-one-tap", "google-one-tap"}, // unsupported: unchanged
+		{"login-password", "", ""},
+	} {
+		if got := aculAction(tc.screen, tc.sdk); got != tc.want {
+			t.Errorf("aculAction(%q, %q) = %q, want %q", tc.screen, tc.sdk, got, tc.want)
+		}
+	}
+}
