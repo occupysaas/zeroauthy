@@ -3,6 +3,7 @@ import type { MessageSchema } from './en'
 // Thai console catalog: machine-assisted translation, beta until reviewed (LR46-3).
 type Translated<T> = { [K in keyof T]: T[K] extends string ? string : Translated<T[K]> }
 const th: Translated<MessageSchema> = {
+ rendering: {"title": "การแสดงผล", "screen": "หน้าจอ", "mode": "โหมดการแสดงผล", "standard": "มาตรฐาน", "advanced": "ขั้นสูง", "stored": "จัดเก็บแล้ว แต่ไม่ให้บริการบน zeroauthy", "disableHead": "ปิดแท็กเริ่มต้น", "template": "ใช้เทมเพลตหน้า", "head": "แท็กส่วนหัว", "sriHint": "คำนวณแฮชของไฟล์ที่เผยแพร่แล้วเติม sha384- นำหน้า:", "sriRequired": "ต้องระบุแฮช SRI ที่ถูกต้อง", "scriptRequired": "การแสดงผลขั้นสูงต้องมีสคริปต์", "tag": "แท็ก", "remove": "ลบ", "add": "เพิ่ม", "context": "รายการบริบท", "key": "คีย์", "filters": "ตัวกรอง", "match": "ประเภทการจับคู่", "includes": "รวมรายการที่ตรงกันใด ๆ", "excludes": "ยกเว้นรายการที่ตรงกันใด ๆ", "clients": "แอปพลิเคชัน", "organizations": "องค์กร", "domains": "โดเมน", "metadata": "ข้อมูลเมตา (ออบเจ็กต์ JSON ที่มีหนึ่งคีย์)", "invalid": "ป้อนค่าที่ถูกต้อง"},
  saml37: {
   tab: "เว็บแอป SAML2", enable: "เปิดใช้ส่วนเสริมเว็บแอป SAML2", settings: "การตั้งค่าส่วนเสริม (JSON)", settingsHint: "สมาชิกของ Auth0 SAML2 Web App เช่น audience, mappings, signResponse และ nameIdentifierProbes ออบเจ็กต์ว่างจะใช้ค่าเริ่มต้น",
   invalidJSON: "กรุณาป้อนออบเจ็กต์ JSON", usage: "การใช้งาน", loginURL: "URL เข้าสู่ระบบของผู้ให้บริการข้อมูลประจำตัว", metadata: "เมทาดาทาของผู้ให้บริการข้อมูลประจำตัว", logoutURL: "URL ออกจากระบบครั้งเดียว", issuer: "ผู้ออก",

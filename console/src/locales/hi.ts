@@ -3,6 +3,7 @@ import type { MessageSchema } from './en'
 // Hindi console catalog: machine-assisted translation, beta until reviewed (LR46-3).
 type Translated<T> = { [K in keyof T]: T[K] extends string ? string : Translated<T[K]> }
 const hi: Translated<MessageSchema> = {
+ rendering: {"title": "रेंडरिंग", "screen": "स्क्रीन", "mode": "रेंडरिंग मोड", "standard": "मानक", "advanced": "उन्नत", "stored": "संग्रहीत, zeroauthy पर उपलब्ध नहीं", "disableHead": "डिफ़ॉल्ट हेड टैग बंद करें", "template": "पेज टेम्पलेट का उपयोग करें", "head": "हेड टैग", "sriHint": "तैनात फ़ाइल का हैश निकालें और आगे sha384- जोड़ें:", "sriRequired": "मान्य SRI हैश आवश्यक है।", "scriptRequired": "उन्नत रेंडरिंग के लिए स्क्रिप्ट आवश्यक है।", "tag": "टैग", "remove": "हटाएँ", "add": "जोड़ें", "context": "संदर्भ आइटम", "key": "कुंजी", "filters": "फ़िल्टर", "match": "मिलान प्रकार", "includes": "कोई भी मिलान शामिल करें", "excludes": "कोई भी मिलान बाहर रखें", "clients": "ऐप्लिकेशन", "organizations": "संगठन", "domains": "डोमेन", "metadata": "मेटाडेटा (एक कुंजी वाला JSON ऑब्जेक्ट)", "invalid": "मान्य मान दर्ज करें।"},
  saml37: {
   tab: "SAML2 Web App", enable: "SAML2 Web App ऐड-ऑन सक्षम करें", settings: "ऐड-ऑन सेटिंग (JSON)", settingsHint: "Auth0 SAML2 Web App के सदस्य जैसे audience, mappings, signResponse और nameIdentifierProbes। खाली ऑब्जेक्ट डिफ़ॉल्ट का उपयोग करता है।",
   invalidJSON: "JSON ऑब्जेक्ट दर्ज करें।", usage: "उपयोग", loginURL: "पहचान प्रदाता का लॉगिन URL", metadata: "पहचान प्रदाता का मेटाडेटा", logoutURL: "एकल लॉगआउट URL", issuer: "जारीकर्ता",
