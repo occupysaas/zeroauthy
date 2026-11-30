@@ -21,3 +21,53 @@ export const triggerHandlers: Record<string, string> = {
  'post-login': 'onExecutePostLogin', 'credentials-exchange': 'onExecuteCredentialsExchange', 'pre-user-registration': 'onExecutePreUserRegistration', 'post-user-registration': 'onExecutePostUserRegistration', 'post-change-password': 'onExecutePostChangePassword', 'password-reset-post-challenge': 'onExecutePostChallenge', 'custom-email-provider': 'onExecuteCustomEmailProvider', 'custom-token-exchange': 'onExecuteCustomTokenExchange',
 }
 export const triggerCode = (trigger: string) => trigger === 'event-stream' ? `exports.onExecuteEventStream = async (event, api) => {\n  const message = event.message;\n  const secrets = event.secrets;\n  const cache = api.cache;\n};\n` : `exports.${triggerHandlers[trigger]} = async (event, api) => {\n  // Add your Action here.\n};\n`
+
+export const actionTemplates: { id: 'blank' | 'stripe-customer'; trigger: string; titleKey: string; code: string; secrets: string[] }[] = [
+  { id: 'blank', trigger: 'post-login', titleKey: 'actions.blankTemplate', code: triggerCode('post-login'), secrets: [] },
+  {
+    id: 'stripe-customer', trigger: 'post-login', titleKey: 'actions.stripeTemplate',
+    secrets: ['STRIPE_SECRET_KEY', 'STRIPE_API_BASE'],
+    code: `// Replace this claim namespace with your site's namespace.
+const CLAIM = 'https://example.com/stripe_customer_id';
+const FAIL_OPEN = true;
+
+exports.onExecutePostLogin = async (event, api) => {
+  let id = event.user.app_metadata?.stripe_customer_id;
+  if (!id) {
+    let status = 0;
+    try {
+      const base = event.secrets.STRIPE_API_BASE || 'https://api.stripe.com';
+      const response = await fetch(base + '/v1/customers', {
+        method: 'POST',
+        headers: {
+          Authorization: 'Bearer ' + event.secrets.STRIPE_SECRET_KEY,
+          'Content-Type': 'application/x-www-form-urlencoded',
+          'Idempotency-Key': 'zeroauthy-customer-' + event.user.user_id,
+        },
+        body: new URLSearchParams({
+          email: event.user.email || '',
+          name: event.user.name || '',
+          'metadata[zeroauthy_user_id]': event.user.user_id,
+        }).toString(),
+        signal: AbortSignal.timeout(3000),
+      });
+      status = response.status;
+      if (!response.ok) throw new Error('Stripe request failed');
+      const customer = await response.json();
+      if (typeof customer.id !== 'string' || !customer.id.startsWith('cus_')) {
+        throw new Error('Invalid Stripe customer');
+      }
+      id = customer.id;
+      api.user.setAppMetadata('stripe_customer_id', id);
+    } catch {
+      console.log('stripe customer: HTTP ' + status);
+      if (!FAIL_OPEN) api.access.deny('Stripe customer unavailable');
+      return;
+    }
+  }
+  api.idToken.setCustomClaim(CLAIM, id);
+  api.accessToken.setCustomClaim(CLAIM, id);
+};
+`,
+  },
+]

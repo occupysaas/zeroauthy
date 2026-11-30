@@ -13,6 +13,19 @@ const listing = (actions = [action()]) => ok({ actions, total: actions.length, p
 const binding = (id: string) => ({ id, display_name: `Action ${id}`, action: { id, name: `Action ${id}` }, trigger_id: 'post-login', created_at: '', updated_at: '' })
 function click(w: VueWrapper, text: string) { return w.findAll('button').find(b => b.text() === text)!.trigger('click') }
 const wrappers: VueWrapper[] = []
+
+it('creates a Stripe template with post-login code and named secrets to fill', async () => {
+  const { wrapper: w, calls } = await setup('actions', '/t/acme/actions', c => c.method === 'POST' ? { status: 201, body: action('new') } : c.url.endsWith('/triggers') ? ok({ triggers: [{ id: 'post-login' }, { id: 'credentials-exchange' }] }) : listing())
+  await click(w, 'Create Action'); await flushPromises()
+  await new DOMWrapper(document.querySelector<HTMLSelectElement>('#action-template')!).setValue('stripe-customer')
+  expect(document.body.textContent).toContain('STRIPE_SECRET_KEY')
+  expect(document.body.textContent).toContain('STRIPE_API_BASE')
+  expect(document.querySelector<HTMLSelectElement>('#action-trigger')!.disabled).toBe(true)
+  await new DOMWrapper(document.querySelector<HTMLInputElement>('#action-name')!).setValue('Stripe customer')
+  await new DOMWrapper(document.querySelector<HTMLInputElement>('#template-secret-STRIPE_SECRET_KEY')!).setValue('sk_test_fixture_console')
+  await new DOMWrapper(document.querySelector('form')!).trigger('submit'); await flushPromises()
+  expect(calls.find(c => c.method === 'POST')!.body).toMatchObject({ supported_triggers: [{ id: 'post-login' }], code: expect.stringContaining('zeroauthy-customer-'), secrets: [{ name: 'STRIPE_SECRET_KEY', value: 'sk_test_fixture_console' }] })
+})
 async function setup(name: string, path: string, handler: (c: Call) => Reply | Promise<Reply>) {
   const r = await mountAt(page(name), path, handler)
   wrappers.push(r.wrapper)

@@ -1846,6 +1846,7 @@ const vi: Translated<MessageSchema> = {
   },
 
   actions: {
+    startTemplate: "Bắt đầu từ mẫu", blankTemplate: "Trống", stripeTemplate: "Khách hàng Stripe (sau đăng nhập)", templateSecretsHint: "Nhập STRIPE_SECRET_KEY. STRIPE_API_BASE là tùy chọn; để trống để dùng Stripe.",
     invalidModuleDraft: "Tên mô-đun cho phép 1–255 ký tự; mã cho phép tối đa 65.536 ký tự.", moduleCodeHint: "Mã mô-đun Node.js 22. {used} trên 65.536 ký tự.",
     modules: "Mô-đun", moduleEditor: "Trình soạn thảo mô-đun", createModule: "Tạo mô-đun", modulesHint: "Xuất bản mã dùng chung và ghim phiên bản đã xuất bản trong mỗi Action.", noModules: "Chưa có mô-đun.",
     moduleDeleteHint: "Không thể xóa mô-đun được Actions sử dụng. Xóa tham chiếu trước.", moduleUsers: "Được {count} Actions sử dụng",

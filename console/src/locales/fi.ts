@@ -1846,6 +1846,7 @@ const fi: Translated<MessageSchema> = {
   },
 
   actions: {
+    startTemplate: "Aloita mallista", blankTemplate: "Tyhjä", stripeTemplate: "Stripe-asiakas (kirjautumisen jälkeen)", templateSecretsHint: "Anna STRIPE_SECRET_KEY. STRIPE_API_BASE on valinnainen; jätä tyhjäksi käyttääksesi Stripeä.",
     invalidModuleDraft: "Moduulin nimessä sallitaan 1–255 merkkiä; koodissa enintään 65 536 merkkiä.", moduleCodeHint: "Node.js 22 -moduulikoodi. {used} / 65 536 merkkiä.",
     modules: "Moduulit", moduleEditor: "Moduulieditori", createModule: "Luo moduuli", modulesHint: "Julkaise jaettua koodia ja kiinnitä julkaistu versio kuhunkin Actioniin.", noModules: "Ei vielä moduuleja.",
     moduleDeleteHint: "Actionien käyttämiä moduuleja ei voi poistaa. Poista ensin niiden viittaukset.", moduleUsers: "Käytössä {count} Actionissa",

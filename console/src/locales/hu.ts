@@ -1846,6 +1846,7 @@ const hu: Translated<MessageSchema> = {
   },
 
   actions: {
+    startTemplate: "Kezdés sablonból", blankTemplate: "Üres", stripeTemplate: "Stripe-ügyfél (bejelentkezés után)", templateSecretsHint: "Adja meg a STRIPE_SECRET_KEY értékét. A STRIPE_API_BASE opcionális; a Stripe használatához hagyja üresen.",
     invalidModuleDraft: "A modulnevek 1–255 karakteresek lehetnek; a kód legfeljebb 65 536 karakter lehet.", moduleCodeHint: "Node.js 22-modulkód. {used} / 65 536 karakter.",
     modules: "Modulok", moduleEditor: "Modulszerkesztő", createModule: "Modul létrehozása", modulesHint: "Tegyen közzé megosztott kódot, és rögzítsen egy közzétett verziót minden Action műveletben.", noModules: "Még nincsenek modulok.",
     moduleDeleteHint: "Az Actions által használt modulok nem törölhetők. Előbb távolítsa el a hivatkozásaikat.", moduleUsers: "{count} Actions használja",

@@ -1846,6 +1846,7 @@ const hr: Translated<MessageSchema> = {
   },
 
   actions: {
+    startTemplate: "Započni iz predloška", blankTemplate: "Prazno", stripeTemplate: "Stripe korisnik (nakon prijave)", templateSecretsHint: "Unesite STRIPE_SECRET_KEY. STRIPE_API_BASE nije obavezan; ostavite prazno za Stripe.",
     invalidModuleDraft: "Nazivi modula dopuštaju 1–255 znakova; kod dopušta do 65 536 znakova.", moduleCodeHint: "Kod modula Node.js 22. {used} od 65 536 znakova.",
     modules: "Moduli", moduleEditor: "Uređivač modula", createModule: "Stvori modul", modulesHint: "Objavite zajednički kod i prikvačite objavljenu verziju u svakom Actionu.", noModules: "Još nema modula.",
     moduleDeleteHint: "Moduli koje Actioni koriste ne mogu se izbrisati. Najprije uklonite njihove reference.", moduleUsers: "Koristi ih {count} Actiona",

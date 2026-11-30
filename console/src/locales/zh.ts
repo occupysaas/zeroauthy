@@ -1848,6 +1848,7 @@ const zh: MessageSchema = {
   },
 
   actions: {
+    startTemplate: "从模板开始", blankTemplate: "空白", stripeTemplate: "Stripe 客户（登录后）", templateSecretsHint: "请输入 STRIPE_SECRET_KEY。STRIPE_API_BASE 为可选项；留空以使用 Stripe。",
     invalidModuleDraft: "模块名称允许 1–255 个字符；代码最多允许 65,536 个字符。", moduleCodeHint: "Node.js 22个模块代码。 {used} 共 65,536 个字符。",
     modules: "模块", moduleEditor: "模块编辑器", createModule: "创建模块", modulesHint: "发布共享代码并在每个操作中固定已发布的版本。", noModules: "还没有模块。",
     moduleDeleteHint: "无法删除操作使用的模块。首先删除他们的引用。", moduleUsers: "由 {count} 操作使用",

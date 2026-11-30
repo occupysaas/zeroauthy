@@ -1846,6 +1846,7 @@ const da: Translated<MessageSchema> = {
   },
 
   actions: {
+    startTemplate: "Start fra en skabelon", blankTemplate: "Tom", stripeTemplate: "Stripe-kunde (efter login)", templateSecretsHint: "Indtast STRIPE_SECRET_KEY. STRIPE_API_BASE er valgfri; lad feltet stå tomt for Stripe.",
     invalidModuleDraft: "Modulnavne tillader 1–255 tegn; kode tillader højst 65.536 tegn.", moduleCodeHint: "Node.js 22-modulkode. {used} af 65.536 tegn.",
     modules: "Moduler", moduleEditor: "Moduleditor", createModule: "Opret modul", modulesHint: "Udgiv delt kode, og fastlås en udgivet version i hver Action.", noModules: "Ingen moduler endnu.",
     moduleDeleteHint: "Moduler, som bruges af Actions, kan ikke slettes. Fjern først deres referencer.", moduleUsers: "Bruges af {count} Actions",

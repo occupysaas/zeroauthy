@@ -1846,6 +1846,7 @@ const ca: Translated<MessageSchema> = {
   },
 
   actions: {
+    startTemplate: "Comença amb una plantilla", blankTemplate: "En blanc", stripeTemplate: "Client de Stripe (després de l’entrada)", templateSecretsHint: "Introdueix STRIPE_SECRET_KEY. STRIPE_API_BASE és opcional; deixa’l en blanc per usar Stripe.",
     invalidModuleDraft: "Els noms de mòdul admeten d’1 a 255 caràcters; el codi admet fins a 65.536 caràcters.", moduleCodeHint: "Codi de mòdul Node.js 22. {used} de 65.536 caràcters.",
     modules: "Mòduls", moduleEditor: "Editor de mòduls", createModule: "Crea un mòdul", modulesHint: "Publiqueu codi compartit i fixeu una versió publicada a cada Action.", noModules: "Encara no hi ha mòduls.",
     moduleDeleteHint: "Els mòduls utilitzats per Actions no es poden suprimir. Elimineu-ne primer les referències.", moduleUsers: "Utilitzat per {count} Actions",

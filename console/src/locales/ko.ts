@@ -1848,6 +1848,7 @@ const ko: MessageSchema = {
   },
 
   actions: {
+    startTemplate: "템플릿에서 시작", blankTemplate: "빈 템플릿", stripeTemplate: "Stripe 고객 (로그인 후)", templateSecretsHint: "STRIPE_SECRET_KEY를 입력하세요. STRIPE_API_BASE는 선택 사항이며 Stripe를 사용하려면 비워 두세요.",
     invalidModuleDraft: "모듈 이름은 1~255자까지 허용됩니다. 코드에서는 최대 65,536자를 허용합니다.", moduleCodeHint: "Node.js 22 모듈 코드. 65,536자 중 {used}입니다.",
     modules: "모듈", moduleEditor: "모듈 편집기", createModule: "모듈 생성", modulesHint: "공유 코드를 게시하고 각 작업에 게시된 버전을 고정하세요.", noModules: "아직 모듈이 없습니다.",
     moduleDeleteHint: "작업에서 사용하는 모듈은 삭제할 수 없습니다. 먼저 참조를 제거하세요.", moduleUsers: "{count} 작업에서 사용됨",

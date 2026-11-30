@@ -1848,6 +1848,7 @@ const nl: Translated<MessageSchema> = {
   },
 
   actions: {
+    startTemplate: "Begin met een sjabloon", blankTemplate: "Leeg", stripeTemplate: "Stripe-klant (na aanmelden)", templateSecretsHint: "Vul STRIPE_SECRET_KEY in. STRIPE_API_BASE is optioneel; laat leeg om Stripe te gebruiken.",
     invalidModuleDraft: "Modulenamen zijn 1–255 tekens toegestaan; code staat maximaal 65.536 tekens toe.", moduleCodeHint: "Modulecode voor Node.js 22. {used} van 65.536 tekens.",
     modules: "Modules", moduleEditor: "Module-editor", createModule: "Module maken", modulesHint: "Publiceer gedeelde code en pin een gepubliceerde versie in elke actie.", noModules: "Nog geen modules.",
     moduleDeleteHint: "Modules die door Actions worden gebruikt, kunnen niet worden verwijderd. Verwijder eerst hun referenties.", moduleUsers: "Gebruikt door {count}-acties",
