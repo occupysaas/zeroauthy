@@ -41,6 +41,7 @@ type Issuer struct {
 // tenant's default) must be HTTPS. customDomain is the
 // auth0-custom-domain header, if any.
 func (i Issuer) Issue(ctx context.Context, tx store.Store, in *store.OrganizationInvitation, customDomain string) (orglogin.InvitationTicket, error) {
+	kw := keys.ForStore(i.Wrapper, tx) // seals inside the caller's transaction
 	var ticket orglogin.InvitationTicket
 	org, err := tx.Organizations().Get(ctx, in.TenantID, in.OrganizationID)
 	if err != nil {
@@ -86,7 +87,7 @@ func (i Issuer) Issue(ctx context.Context, tx store.Store, in *store.Organizatio
 			return ticket, e
 		}
 	}
-	ticket, err = orglogin.IssueInvitationTicket(i.Wrapper, in, uri, org.Name)
+	ticket, err = orglogin.IssueInvitationTicket(kw, in, uri, org.Name)
 	if err != nil {
 		return ticket, invalid("a valid HTTPS application or tenant login URI is required")
 	}

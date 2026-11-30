@@ -224,22 +224,23 @@ func (s *Service) synchronize(ctx context.Context, tx store.Store, conn *store.C
 // refresh token keeps the previous one when keepRefresh, and clears it
 // otherwise.
 func (s *Service) storeTokens(ctx context.Context, tx store.Store, key store.FederatedIdentityKey, t TokenSet, keepRefresh bool) error {
+	kw := keys.ForStore(s.Wrapper, tx) // seals inside the caller's transaction
 	if t.AccessToken == "" {
 		return nil
 	}
-	if s.Wrapper == nil {
+	if kw == nil {
 		return errors.New("federation: no master key wrapper to seal upstream tokens")
 	}
 	if t.RefreshToken == "" && keepRefresh {
 		if prev, err := tx.Federation().GetTokens(ctx, key); err == nil {
-			if old, err := OpenTokens(s.Wrapper, key, prev); err == nil {
+			if old, err := OpenTokens(kw, key, prev); err == nil {
 				t.RefreshToken = old.RefreshToken
 			}
 		} else if !errors.Is(err, store.ErrNotFound) {
 			return err
 		}
 	}
-	sealed, err := SealTokens(s.Wrapper, key, t)
+	sealed, err := SealTokens(kw, key, t)
 	if err != nil {
 		return err
 	}

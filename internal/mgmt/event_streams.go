@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"errors"
+	"github.com/zeroauthy/zeroauthy/internal/keys"
 	"io"
 	"net/http"
 	"net/url"
@@ -258,7 +259,8 @@ func (h *Handlers) DeleteEventStream(w http.ResponseWriter, r *http.Request, id 
 	w.WriteHeader(204)
 }
 func (h *Handlers) applyEventStream(r *http.Request, tx store.Store, s *store.EventStream, raw map[string]json.RawMessage, create bool) error {
-	private, err := eventstream.OpenSecrets(h.Wrapper, s)
+	kw := keys.ForStore(h.Wrapper, tx) // seals inside the caller's transaction
+	private, err := eventstream.OpenSecrets(kw, s)
 	if err != nil {
 		return err
 	}
@@ -274,7 +276,7 @@ func (h *Handlers) applyEventStream(r *http.Request, tx store.Store, s *store.Ev
 			return err
 		}
 	}
-	s.SealedSecret, err = eventstream.SealSecrets(h.Wrapper, s, private)
+	s.SealedSecret, err = eventstream.SealSecrets(kw, s, private)
 	return err
 }
 
