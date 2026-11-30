@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { activeI18n, applyLocale, rememberLocale, savedLocale, type Locale } from '../i18n'
+import { activeI18n, rememberLocale, savedLocale, switchLocale, type Locale } from '../i18n'
 import { applyTheme, savedTheme, type Theme } from '../theme'
 
 // Per-browser conveniences: the colour theme and the display language.
@@ -14,11 +14,12 @@ export const usePreferencesStore = defineStore('preferences', {
       applyTheme(t)
     },
 
-    setLocale(l: Locale): void {
+    // setLocale loads the language's catalog if needed, then applies it.
+    async setLocale(l: Locale): Promise<void> {
       this.locale = l
-      const i18n = activeI18n()
-      if (i18n) applyLocale(i18n, l)
       rememberLocale(l)
+      const i18n = activeI18n()
+      if (i18n) await switchLocale(i18n, l)
     },
   },
 })

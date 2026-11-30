@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { userSearchDocsURL } from '../../links'
+import { docURL, userSearchDocsPath } from '../../links'
 
 const { t } = useI18n()
 const open = ref(false)
@@ -53,7 +53,7 @@ onBeforeUnmount(() => document.removeEventListener('click', onOutside))
           <span class="muted">{{ e.label }}</span>
         </li>
       </ul>
-      <a :href="userSearchDocsURL" target="_blank" rel="noopener noreferrer">{{ t('users.guide') }}</a>
+      <a :href="docURL(userSearchDocsPath)" target="_blank" rel="noopener noreferrer">{{ t('users.guide') }}</a>
     </div>
   </span>
 </template>

@@ -98,7 +98,7 @@ async function changeRole(method: 'POST' | 'DELETE', id: string) {
     roleID.value = ''
     roles.value = (await api.listGroupRoles(tn, gid)).roles
   } catch (e) {
-    if (current === epoch) actionError.value = errorMessage(e) + ' ' + t('rbac.uncertain')
+    if (current === epoch) actionError.value = t('sentences', { first: errorMessage(e), second: t('rbac.uncertain') })
   } finally {
     if (current === epoch) busy.value = false
   }

@@ -4591,3 +4591,29 @@ external KMS as root is a later plan.
 | LR45a-20 | The sandbox self-test result is a small operator read, `GET /api/system/runner-sandbox`, shown on the console's Actions page. |
 
 Observation points K1–K4 are listed in `docs/superpowers/plan-1-followups.md`.
+
+## D-0290 — Plan 46 release leftovers (2026-11-29)
+
+**Status:** implemented on `plan-46-release-leftovers` (2026-11-29); [record](../superpowers/2026-11-16-plan-46-leftovers-implementation-record.md).
+
+**Authority:** [Plan 46 leftovers design](../superpowers/specs/2026-11-16-zeroauthy-release-leftovers-design.md),
+RFC 8628 (device authorization grant). No live Auth0 call was made.
+
+**Closed as already done (design §1):** `govulncheck` in CI, the conformance gate as the release's
+last step, upgrade and rollback notes.
+
+**Rulings (2026-11-29, delegated by the maintainer):** §5.1 as many console languages as possible
+in this plan; §5.2 they ship marked beta until a fluent speaker reviews each; §5.3 the Android TV
+sample has no CI workflow and is built manually per release.
+
+| Ruling | Contract |
+|---|---|
+| LR46-1 | Release builds (`X.Y.Z`, `X.Y.Z-rc.N`) link to the docs at tag `vX.Y.Z…`; every other version (`dev`, snapshots) links to `main`. |
+| LR46-2 | French is the first console translation (the hosted pages' second language). |
+| LR46-3 | Unreviewed locales show as beta in the language menu. |
+| LR46-4 | The TV sample uses no Auth0 SDK. |
+| LR46-5 | The version reaches the console as `<meta name="zeroauthy-version">` in the admin page, beside the existing base-domain meta (the console's bootstrap), not as an API member. |
+| LR46-6 | Console catalogs other than English load on demand, one chunk each; a saved language loads before the first paint. |
+| LR46-7 | Joined text uses messages with placeholders (`sentences`, `labeledValue`, `labelWithNote`, `nameWithNote`), so each language orders the parts; a test refuses `t(...) +`. |
+| LR46-8 | Log type descriptions (`logs.types`, from `internal/logrules/inventory.json`) stay English in every catalog. |
+| LR46-9 | Shipped console languages (all beta, machine-assisted): French, German, Spanish, Italian, Brazilian Portuguese, Dutch, Polish, Swedish, Japanese, Simplified Chinese, Korean, Turkish, Ukrainian, Czech, Danish, Finnish, Norwegian Bokmål, Romanian, Hungarian, Indonesian, Vietnamese, Greek, Bulgarian, Croatian, Slovak, Slovenian, Catalan, Thai and Hindi. Right-to-left languages wait for RTL layout support. |

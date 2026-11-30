@@ -1,5 +1,6 @@
 import { flushPromises, mount } from '@vue/test-utils'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
+import { locales } from '../i18n'
 import { fakeServices } from '../test/services'
 import LanguageMenu from './LanguageMenu.vue'
 
@@ -14,12 +15,15 @@ describe('LanguageMenu', () => {
     await trigger.trigger('keydown', { key: 'Enter' })
     await flushPromises()
     const items = Array.from(document.body.querySelectorAll<HTMLElement>('[role="menuitemradio"]'))
-    expect(items.map((i) => i.textContent?.trim())).toEqual(['English'])
+    // Each language by its own name; unreviewed ones say beta (LR46-3).
+    expect(items.map((i) => i.textContent?.trim())).toEqual(locales.map((l) => l.name + (l.beta ? ' (beta)' : '')))
+    expect(items.find((i) => i.getAttribute('lang') === 'fr')?.textContent).toContain('Français')
 
-    items[0].click()
+    items.find((i) => i.getAttribute('lang') === 'de')!.click()
     await flushPromises()
-    expect(document.documentElement.lang).toBe('en')
-    expect(localStorage.getItem('zeroauthy.console.locale')).toBe('en')
+    await vi.waitFor(() => expect(document.documentElement.lang).toBe('de'))
+    expect(localStorage.getItem('zeroauthy.console.locale')).toBe('de')
+    expect(i18n.global.t('language')).toBe('Sprache')
     wrapper.unmount()
   })
 })

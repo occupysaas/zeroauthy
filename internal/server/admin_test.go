@@ -3,6 +3,7 @@ package server
 import (
 	"context"
 	"errors"
+	"html"
 	"io/fs"
 	"net/http"
 	"net/http/httptest"
@@ -11,6 +12,7 @@ import (
 	"testing"
 
 	"github.com/zeroauthy/zeroauthy/console"
+	"github.com/zeroauthy/zeroauthy/internal/buildinfo"
 	"github.com/zeroauthy/zeroauthy/internal/store"
 	"github.com/zeroauthy/zeroauthy/internal/tenant"
 )
@@ -34,7 +36,7 @@ func TestConsoleServedOnSystemHost(t *testing.T) {
 	// The index and every deep link (Review Focus 5) answer the console.
 	for _, p := range []string{"/admin/", "/admin/callback?code=x&state=y", "/admin/t/acme/applications/xyz", "/admin/t/acme/"} {
 		rec := get(sys + p)
-		if rec.Code != 200 || regexp.MustCompile(`<meta name="zeroauthy-preview-style-nonce" content="[A-Za-z0-9_-]{22}">`).ReplaceAllString(rec.Body.String(), "") != string(index) || rec.Header().Get("Cache-Control") != "no-cache" {
+		if rec.Code != 200 || regexp.MustCompile(`<meta name="zeroauthy-preview-style-nonce" content="[A-Za-z0-9_-]{22}"><meta name="zeroauthy-version" content="[^"]*">`).ReplaceAllString(rec.Body.String(), "") != string(index) || rec.Header().Get("Cache-Control") != "no-cache" {
 			t.Errorf("%s = %d %q", p, rec.Code, rec.Header().Get("Cache-Control"))
 		}
 		csp := rec.Header().Get("Content-Security-Policy")
@@ -213,4 +215,21 @@ func TestConsoleManagementProxy(t *testing.T) {
 			t.Fatalf("revoked target grant = %d %s", rec.Code, rec.Body)
 		}
 	})
+}
+
+// The console learns the server's build version from the page so its docs
+// links follow the release (Plan 46 §2, LR46-1).
+func TestAdminPageCarriesVersion(t *testing.T) {
+	old := buildinfo.Version
+	t.Cleanup(func() { buildinfo.Version = old })
+	for _, v := range []string{"v1.2.3-rc.1", `dev"><script>`} {
+		buildinfo.Version = v
+		h, _ := newMgmtEnvWith(t, nil)
+		rec := httptest.NewRecorder()
+		h.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "https://admin.example.test/admin/", nil))
+		want := `<meta name="zeroauthy-version" content="` + html.EscapeString(v) + `">`
+		if rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), want) {
+			t.Fatalf("version %q: %d, body lacks %s", v, rec.Code, want)
+		}
+	}
 }

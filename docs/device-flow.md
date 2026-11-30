@@ -85,6 +85,10 @@ Set an IP or tenant maximum to 0 to switch that limit off. The transaction limit
 
 The IP limit counts IPv6 clients by their /64 prefix, since one host usually holds a whole /64 and could otherwise rotate addresses without limit; IPv4 addresses (including IPv4-mapped IPv6) count one by one. The tenant limit trades availability for guess resistance: many sources together can keep `/activate` locked for the whole tenant for the lockout period. Operators who prefer availability can switch it off with `device_activation_tenant_max_misses: 0` and rely on the per-IP and per-transaction limits. These numbers are zeroauthy's own (D-0034); Auth0 does not publish its.
 
+## Android TV sample
+
+The [Android TV sample](../examples/android-tv/README.md) uses Kotlin and Jetpack Compose for TV to display a user code and activation QR code, poll with the required interval and slow-down handling, display the signed-in name, refresh tokens and log out locally. Its README includes a seed, pinned build instructions and JVM poller tests. It is built manually for each release.
+
 ## Using it from auth0.net
 
 `Auth0.AuthenticationApi` (tested with 7.49.0) works unchanged:

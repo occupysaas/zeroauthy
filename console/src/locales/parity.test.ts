@@ -2,6 +2,15 @@ import { describe, expect, it } from 'vitest'
 import { locales } from '../i18n'
 import en from './en'
 
+function leaves(node: unknown, prefix = '', out: Record<string, string> = {}): Record<string, string> {
+  if (typeof node === 'string') out[prefix] = node
+  else if (node && typeof node === 'object') {
+    for (const [k, v] of Object.entries(node)) leaves(v, prefix ? prefix + '.' + k : k, out)
+  }
+  return out
+}
+const placeholders = (text: string) => [...text.matchAll(/\{\s*([A-Za-z_][\w]*)\s*\}/g)].map((m) => m[1]).sort()
+
 function keys(node: unknown, prefix = '', out: string[] = []): string[] {
   if (typeof node === 'string') out.push(prefix)
   else if (node && typeof node === 'object') {
@@ -25,5 +34,11 @@ describe('locale catalogs', () => {
 
   it.each(locales.filter((l) => l.code !== 'en').map((l) => l.code))('%s has exactly the English keys', (code) => {
     expect(keys(catalogs[`./${code}.ts`].default)).toEqual(keys(en))
+  })
+
+  it.each(locales.filter((l) => l.code !== 'en').map((l) => l.code))('%s keeps every placeholder of each English message', (code) => {
+    const theirs = leaves(catalogs[`./${code}.ts`].default), ours = leaves(en)
+    const wrong = Object.keys(ours).filter((k) => placeholders(ours[k]).join() !== placeholders(theirs[k] ?? '').join())
+    expect(wrong).toEqual([])
   })
 })

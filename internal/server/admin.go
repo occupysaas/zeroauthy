@@ -1,6 +1,7 @@
 package server
 
 import (
+	"github.com/zeroauthy/zeroauthy/internal/buildinfo"
 	"html"
 	"io/fs"
 	"net/http"
@@ -59,7 +60,8 @@ func (a admin) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	}
 	nonce := secrets.RandomString(22)
 	h.Set("Content-Security-Policy", strings.Replace(csp, "style-src 'self'", "style-src 'self' 'nonce-"+nonce+"'", 1))
-	head := `<head><meta name="zeroauthy-preview-style-nonce" content="` + nonce + `">`
+	head := `<head><meta name="zeroauthy-preview-style-nonce" content="` + nonce + `">` +
+		`<meta name="zeroauthy-version" content="` + html.EscapeString(buildinfo.Version) + `">`
 	if a.baseDomain != "" {
 		head += `<meta name="zeroauthy-base-domain" content="` + html.EscapeString(a.baseDomain) + `">`
 	}

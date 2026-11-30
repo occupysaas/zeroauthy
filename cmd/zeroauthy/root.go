@@ -3,6 +3,7 @@ package main
 
 import (
 	"fmt"
+	"github.com/zeroauthy/zeroauthy/internal/buildinfo"
 
 	"github.com/spf13/cobra"
 )
@@ -11,6 +12,7 @@ import (
 var version = "dev"
 
 func newRootCmd() *cobra.Command {
+	buildinfo.Version = version
 	root := &cobra.Command{
 		Use:           "zeroauthy",
 		Short:         "Auth0-compatible identity server",

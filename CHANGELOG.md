@@ -8,6 +8,7 @@ All notable changes to zeroauthy are recorded here. The format follows
 
 ### Added
 
+- Release leftovers (Plan 46): the console in 29 more languages, all marked beta until a fluent speaker reviews them (French, German, Spanish, Italian, Brazilian Portuguese, Dutch, Polish, Swedish, Japanese, Simplified Chinese, Korean, Turkish, Ukrainian, Czech, Danish, Finnish, Norwegian Bokmål, Romanian, Hungarian, Indonesian, Vietnamese, Greek, Bulgarian, Croatian, Slovak, Slovenian, Catalan, Thai and Hindi), loaded on demand; docs links that follow the server's release (`<meta name="zeroauthy-version">`), with the version and changelog link on Home; and an Android TV device-flow sample (`examples/android-tv`). See [i18n](docs/i18n.md#the-console) and [device flow](docs/device-flow.md).
 - Security hardening (Plan 45a): sealed values now use envelope v2 under a
   per-tenant master key (migration 0062; v1 stays readable and `zeroauthy
   keys rewrap` converts it); server master key rotation with

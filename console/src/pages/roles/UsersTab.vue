@@ -68,7 +68,7 @@ async function change(method: 'POST' | 'DELETE', id = userID.value) {
     else await api.changeUserRoles(props.tenant, id, 'DELETE', [props.roleId])
     if (current === epoch) await load()
   } catch (e) {
-    if (current === epoch) actionError.value = errorMessage(e) + ' ' + t('rbac.uncertain')
+    if (current === epoch) actionError.value = t('sentences', { first: errorMessage(e), second: t('rbac.uncertain') })
   } finally {
     if (current === epoch) busy.value = false
   }

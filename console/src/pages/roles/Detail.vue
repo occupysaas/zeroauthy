@@ -96,7 +96,7 @@ async function save() {
     role.value = result
     status.value = t('saved')
   } catch (e) {
-    if (current === epoch) actionError.value = errorMessage(e) + ' ' + t('rbac.uncertain')
+    if (current === epoch) actionError.value = t('sentences', { first: errorMessage(e), second: t('rbac.uncertain') })
   } finally {
     if (current === epoch) busy.value = false
   }
@@ -127,7 +127,7 @@ async function remove() {
     await api.deleteRole(tn, id)
     if (current === epoch) await router.push({ name: 'roles', params: { tenant: tn.name } })
   } catch (e) {
-    if (current === epoch) deleteError.value = errorMessage(e) + ' ' + t('rbac.uncertain')
+    if (current === epoch) deleteError.value = t('sentences', { first: errorMessage(e), second: t('rbac.uncertain') })
   } finally {
     if (current === epoch) busy.value = false
   }
