@@ -148,6 +148,7 @@ mount a certificate. The [quickstart](quickstart.md) shows a full `docker run`.
 | --- | --- | --- | --- | --- |
 | `security.master_key` | `ZEROAUTHY_SECURITY__MASTER_KEY` | string, **secret** | — | `security.master_key` is a base64-encoded 32-byte key. Prefer `security.master_key_file`. |
 | `security.master_key_file` | `ZEROAUTHY_SECURITY__MASTER_KEY_FILE` | string | — | `security.master_key_file` is the path of a file holding the base64 master key. Set only one of `security.master_key` and `security.master_key_file`. |
+| `security.previous_master_keys_file` | `ZEROAUTHY_SECURITY__PREVIOUS_MASTER_KEYS_FILE` | string | — | `security.previous_master_keys_file` lists retired base64 roots, one 32-byte key per line. |
 | `security.login_max_attempts` | `ZEROAUTHY_SECURITY__LOGIN_MAX_ATTEMPTS` | integer | `10` | `security.login_max_attempts` failed logins for one account within the lockout window lock that account for `security.login_lockout_seconds`. Per-IP limits are ten times higher. |
 | `security.login_lockout_seconds` | `ZEROAUTHY_SECURITY__LOGIN_LOCKOUT_SECONDS` | integer | `900` | `security.login_lockout_seconds` is how long an account stays locked after `security.login_max_attempts` failures. |
 | `security.device_activation_txn_max_misses` | `ZEROAUTHY_SECURITY__DEVICE_ACTIVATION_TXN_MAX_MISSES` | integer | `5` | Device activation limits wrong user codes. The transaction limit (misses on one device code) must be at least 1. The IP and tenant limits are off at 0. |
@@ -261,6 +262,14 @@ mount a certificate. The [quickstart](quickstart.md) shows a full `docker run`.
 | `email.smtp.username` | `ZEROAUTHY_EMAIL__SMTP__USERNAME` | string | — | optional login name |
 | `email.smtp.password` | `ZEROAUTHY_EMAIL__SMTP__PASSWORD` | string, **secret** | — | login password; set it in the environment, not the file |
 | `email.smtp.insecure` | `ZEROAUTHY_EMAIL__SMTP__INSECURE` | bool | `false` | allow plaintext (no STARTTLS); for local test servers only |
+
+### `runner`
+
+`runner` controls the optional Linux kernel sandbox. ZEROAUTHY_RUNNER__UNSANDBOXED=1 is an explicit operator opt-out when Landlock or seccomp is unavailable; Node permissions still apply.
+
+| Key | Environment variable | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `runner.unsandboxed` | `ZEROAUTHY_RUNNER__UNSANDBOXED` | bool | `false` | `runner.unsandboxed` permits Node runners without Linux Landlock/seccomp. Explicit opt-out only; default false refuses unavailable confinement. |
 
 ### `custom_db`
 
