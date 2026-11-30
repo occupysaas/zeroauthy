@@ -26,14 +26,16 @@ var RunnerJS []byte
 const maxStderrLog = 2048
 
 // procState retains a bounded credential union for delayed diagnostics. Once
-// its lifetime or capacity is exhausted, all future output is dropped until the
-// process retires; no eviction can make an older timer's secret visible.
+// its lifetime or capacity is exhausted, the process retires and its draining
+// diagnostics are dropped; no eviction can expose an older timer's secret.
 type procState struct {
-	mu     sync.Mutex
-	values map[string]struct{}
-	bytes  int
-	until  time.Time
-	muted  bool
+	mu      sync.Mutex
+	values  map[string]struct{}
+	bytes   int
+	until   time.Time
+	muted   bool
+	timer   *time.Timer
+	onSpent func()
 }
 
 func (p *procState) add(ctx context.Context) {
@@ -45,6 +47,7 @@ func (p *procState) add(ctx context.Context) {
 	if p.until.IsZero() {
 		p.until = time.Now().Add(time.Minute)
 		p.values = map[string]struct{}{}
+		p.timer = time.AfterFunc(time.Until(p.until), func() { p.mu.Lock(); defer p.mu.Unlock(); p.mute() })
 	}
 	if !time.Now().Before(p.until) {
 		p.mute()
@@ -62,7 +65,19 @@ func (p *procState) add(ctx context.Context) {
 		p.bytes += len(value)
 	}
 }
-func (p *procState) mute() { p.muted = true; p.values = nil; p.bytes = 0 }
+func (p *procState) mute() {
+	first := !p.muted
+	p.muted = true
+	p.values = nil
+	p.bytes = 0
+	if p.timer != nil {
+		p.timer.Stop()
+		p.timer = nil
+	}
+	if first && p.onSpent != nil {
+		go p.onSpent()
+	}
+}
 func (p *procState) scrub(line string) (string, bool) {
 	p.mu.Lock()
 	defer p.mu.Unlock()
@@ -108,8 +123,10 @@ func NewRunner(cfg config.Actions, builds *build.Manager, log *slog.Logger) (*no
 	if log == nil {
 		log = slog.Default()
 	}
-	return noderunner.New(noderunner.Config{
-		Node: cfg.Node, MaxMemoryMB: cfg.MaxMemoryMB, IdleTimeout: cfg.IdleTimeout,
+	var pool *noderunner.Pool
+	var err error
+	pool, err = noderunner.New(noderunner.Config{
+		Unsandboxed: cfg.Unsandboxed, Node: cfg.Node, MaxMemoryMB: cfg.MaxMemoryMB, IdleTimeout: cfg.IdleTimeout,
 		ReadDirs: func(tenantID string) []string {
 			if builds == nil {
 				return nil
@@ -121,7 +138,31 @@ func NewRunner(cfg config.Actions, builds *build.Manager, log *slog.Logger) (*no
 			return []string{root}
 		},
 		Script: RunnerJS, Name: "actions", Budget: flowBudget,
-		OnStart: func(string) any { return &procState{} },
+		Spent: func(state any) bool {
+			p := state.(*procState)
+			p.mu.Lock()
+			defer p.mu.Unlock()
+			if !p.until.IsZero() && !time.Now().Before(p.until) {
+				p.mute()
+			}
+			return p.muted
+		},
+		OnStart: func(tenant string) any {
+			p := &procState{}
+			p.onSpent = func() { pool.RetireState(tenant, p) }
+			return p
+		},
+		// Preserve masking for an isolated response consumed after process exit.
+		// Spent states are already muted; stopping the timer releases dead processes.
+		OnRetire: func(_ string, state any) {
+			p := state.(*procState)
+			p.mu.Lock()
+			defer p.mu.Unlock()
+			if p.timer != nil {
+				p.timer.Stop()
+				p.timer = nil
+			}
+		},
 		OnStderr: func(tenantID string, state any, line []byte) {
 			msg := string(line)
 			var l struct{ Msg string }
@@ -141,4 +182,5 @@ func NewRunner(cfg config.Actions, builds *build.Manager, log *slog.Logger) (*no
 			log.Warn("actions runner output", "tenant", tenantID, "output", noderunner.Truncate(msg, maxStderrLog))
 		},
 	}, log)
+	return pool, err
 }

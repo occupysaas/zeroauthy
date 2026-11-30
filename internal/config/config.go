@@ -43,6 +43,7 @@ type Config struct {
 	Security Security        `koanf:"security"`
 	Log      Log             `koanf:"log"`
 	Email    Email           `koanf:"email"`
+	Runner   Runner          `koanf:"runner"`
 	CustomDB CustomDB        `koanf:"custom_db"`
 	Actions  Actions         `koanf:"actions"`
 	Jobs     Jobs            `koanf:"jobs"`
@@ -430,8 +431,18 @@ func (r RateLimit) validate() []error {
 	return errs
 }
 
+// Runner controls the optional Linux kernel sandbox.
+// ZEROAUTHY_RUNNER__UNSANDBOXED=1 is an explicit operator opt-out when
+// Landlock or seccomp is unavailable; Node permissions still apply.
+type Runner struct {
+	// Unsandboxed permits Node runners without Linux Landlock/seccomp.
+	// Explicit opt-out only; default false refuses unavailable confinement.
+	Unsandboxed bool `koanf:"unsandboxed"`
+}
+
 // CustomDB configures the runner for custom database connection scripts.
 type CustomDB struct {
+	Unsandboxed bool          `koanf:"-"`             // copied from Runner by app startup
 	Node        string        `koanf:"node"`          // Node.js executable; default "node"
 	ModulesDir  string        `koanf:"modules_dir"`   // optional absolute path of allowed npm modules
 	MaxMemoryMB int           `koanf:"max_memory_mb"` // runner heap in MB; default 256, at least 32
@@ -440,6 +451,7 @@ type CustomDB struct {
 
 // Actions configures the Actions runner and the npm dependency builds.
 type Actions struct {
+	Unsandboxed bool `koanf:"-"` // copied from Runner by app startup
 	// JobWorkers is how many durable Actions jobs this server runs at once.
 	JobWorkers int `koanf:"job_workers"`
 	// JobPollInterval is how often idle job workers look for new jobs.

@@ -77,14 +77,20 @@ func NewNodeRunner(cfg config.CustomDB, log *slog.Logger) (*NodeRunner, error) {
 	r := &NodeRunner{log: log, maxDuration: MaxDuration, reapGrace: 5 * time.Second, procs: map[string]*proc{}}
 	modules := cfg.ModulesDir
 	pool, err := noderunner.New(noderunner.Config{
-		Node: cfg.Node, MaxMemoryMB: cfg.MaxMemoryMB, IdleTimeout: cfg.IdleTimeout,
+		Unsandboxed: cfg.Unsandboxed, Node: cfg.Node, MaxMemoryMB: cfg.MaxMemoryMB, IdleTimeout: cfg.IdleTimeout,
 		ReadDirs: func(string) []string { return []string{modules} },
 		Args:     func(string) []string { return []string{modules} },
 		Script:   runnerJS, Name: "custom database",
 		Budget:    MaxDuration,
 		ReapGrace: func() time.Duration { return r.reapGrace },
-		OnStart:   r.started,
-		OnRetire:  r.retired,
+		Spent: func(state any) bool {
+			p := state.(*proc)
+			p.mu.Lock()
+			defer p.mu.Unlock()
+			return !p.diagnosticsLocked()
+		},
+		OnStart:  r.started,
+		OnRetire: r.retired,
 		OnStderr: func(tenant string, state any, line []byte) {
 			r.logLine(state.(*proc), line)
 		},
@@ -110,10 +116,12 @@ type proc struct {
 	deadline     time.Time
 	timer        maskTimer
 	muted        bool
+	onSpent      func()
 }
 
 func (r *NodeRunner) started(tenant string) any {
 	p := &proc{tenant: tenant, policy: r.maskPolicy.defaults()}
+	p.onSpent = func() { r.pool.RetireState(tenant, p) }
 	r.mu.Lock()
 	r.procs[tenant] = p
 	r.mu.Unlock()
