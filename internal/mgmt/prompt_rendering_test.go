@@ -4,6 +4,7 @@ import (
 	"github.com/zeroauthy/zeroauthy/internal/gen/mgmtapi"
 	"github.com/zeroauthy/zeroauthy/internal/store"
 	"net/http"
+	"strings"
 	"testing"
 )
 
@@ -98,5 +99,19 @@ func TestRenderingStoredOnlyPair(t *testing.T) {
 		if rr.Code != 200 {
 			t.Fatalf("known stored-only pair %v: %d", pair, rr.Code)
 		}
+	}
+}
+
+// A rejected rendering names what is wrong (the console shows it at the
+// field) without echoing submitted values.
+func TestRenderingValidationMessage(t *testing.T) {
+	e := newClientsEnv(t)
+	patch := func(w http.ResponseWriter, r *http.Request) { e.h.PatchRendering(w, r, "login-id", "login-id") }
+	body := `{"rendering_mode":"advanced","head_tags":[{"tag":"script","attributes":{"src":"https://cdn.example.test/secret-path-fixture.js"}}]}`
+	rr, out := e.call(t, e.tn, m2mCaller("read:prompts", "update:prompts"), "PATCH", "/api/v2/prompts/login-id/screen/login-id/rendering", body, patch)
+	m, _ := out.(map[string]any)
+	msg, _ := m["message"].(string)
+	if rr.Code != 400 || !strings.Contains(msg, "head tag 0") || !strings.Contains(msg, "SRI") || strings.Contains(msg, "secret-path-fixture") {
+		t.Fatalf("%d %q", rr.Code, msg)
 	}
 }

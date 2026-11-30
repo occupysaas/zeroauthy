@@ -95,7 +95,8 @@ func (h *Handlers) mergeRendering(r *http.Request, repo store.PromptRenderings, 
 		return nil, err
 	}
 	if _, err = acul.Parse(p, s, raw); err != nil {
-		return nil, badBody("invalid rendering configuration")
+		// Parse names the field and rule, never a submitted value.
+		return nil, badBody("invalid rendering configuration: %s", err.Error())
 	}
 	cur.Config = raw
 	cur.UpdatedAt = h.now()
