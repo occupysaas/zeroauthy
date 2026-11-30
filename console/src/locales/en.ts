@@ -117,6 +117,10 @@ const en = {
     run: 'Evaluate', outcomeNone: 'No rule matches: the request is allowed.', outcome: 'Rule {rule} applies: {action}.', monitoredBy: 'Counted by monitoring rules: {rules}.',
   },
   forms: {
+    builder: {
+      type: 'Type', chooseType: 'Choose a type', json: 'JSON', jsonHint: 'Edited as JSON: this part has no form of its own.', jsonInvalid: 'Not valid JSON; nothing changed.',
+      problem: { required: 'Required', enum: 'Choose one of the listed values', range: 'Out of range', length: 'Too short or too long' },
+    },
     title: 'Forms', hint: 'Forms collect information during login: an Action calls api.prompt.render(formId) and resumes with event.prompt. Flows run between steps. Definitions use Auth0\'s JSON and are validated against its schemas when you save.',
     unavailable: 'This storage provider does not support forms and flows.', forms: 'Forms', flows: 'Flows', vault: 'Vault connections',
     createForm: 'Create form', editForm: 'Edit form', createFlow: 'Create flow', editFlow: 'Edit flow', createVault: 'Create vault connection', editVault: 'Edit vault connection', back: 'Back to forms',

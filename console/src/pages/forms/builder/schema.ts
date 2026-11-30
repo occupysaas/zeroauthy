@@ -120,6 +120,17 @@ function build(c: Catalog, s: Schema, path: string[], required: boolean, depth: 
   return { ...base, kind: 'json' }
 }
 
+// rebase makes f's paths (and its subtree's) relative to f itself, for a
+// nested panel whose value is f's own value.
+export function rebase(f: Field, drop = f.path.length): Field {
+  return {
+    ...f,
+    path: f.path.slice(drop),
+    children: f.children?.map((c) => rebase(c, drop)),
+    item: f.item ? rebase(f.item, drop) : undefined,
+  }
+}
+
 // check reports only plain violations of what the schema states; it never
 // rejects a member it does not model.
 export function check(f: Field, value: unknown, at: string[] = []): Problem[] {
