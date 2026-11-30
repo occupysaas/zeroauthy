@@ -3,7 +3,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, useTemplateRef, wa
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
 import { useTenant } from '../context'
-import { docsURL, productParts, sourceURL } from '../links'
+import { docsTreeURL, productParts, sourceURL } from '../links'
 import Tag from '../ui/Tag.vue'
 import AccountMenu from './AccountMenu.vue'
 import LanguageMenu from './LanguageMenu.vue'
@@ -86,7 +86,7 @@ watch(() => route.fullPath, close)
     <TenantSwitcher />
     <span class="flex-1" />
     <nav class="flex gap-4 max-md:hidden" :aria-label="t('navProject')">
-      <a class="text-header-text no-underline hover:underline" :href="docsURL" target="_blank" rel="noopener noreferrer">{{ t('docs') }}</a>
+      <a class="text-header-text no-underline hover:underline" :href="docsTreeURL()" target="_blank" rel="noopener noreferrer">{{ t('docs') }}</a>
       <a class="text-header-text no-underline hover:underline" :href="sourceURL" target="_blank" rel="noopener noreferrer">{{ t('source') }}</a>
     </nav>
     <LanguageMenu />
@@ -121,7 +121,7 @@ watch(() => route.fullPath, close)
           </li>
         </template>
         <li class="mt-4 border-t border-rule pt-2 md:hidden">
-          <a class="block px-3 py-2 font-bold text-text no-underline hover:bg-active" :href="docsURL" target="_blank" rel="noopener noreferrer">{{ t('docs') }}</a>
+          <a class="block px-3 py-2 font-bold text-text no-underline hover:bg-active" :href="docsTreeURL()" target="_blank" rel="noopener noreferrer">{{ t('docs') }}</a>
           <a class="block px-3 py-2 font-bold text-text no-underline hover:bg-active" :href="sourceURL" target="_blank" rel="noopener noreferrer">{{ t('source') }}</a>
         </li>
       </ul>

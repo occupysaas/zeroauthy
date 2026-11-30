@@ -5,7 +5,7 @@ import type { LogStat } from '../api/client'
 import { unavailable, useMonitoringContext } from './logs/shared'
 import DailyActivity from './logs/DailyActivity.vue'
 import { useI18n } from 'vue-i18n'
-import { homeLinks } from '../links'
+import { changelogURL, docURL, homeLinks, product, serverVersion } from '../links'
 import Banner from '../ui/Banner.vue'
 import CopyButton from '../ui/CopyButton.vue'
 
@@ -80,9 +80,10 @@ watch(key, async () => {
     </p>
     <h2>{{ t('learnMore') }}</h2>
     <ul class="m-0 list-disc pl-6">
-      <li v-for="l in homeLinks" :key="l.href">
-        <a :href="l.href" target="_blank" rel="noopener noreferrer">{{ t(l.titleKey) }}</a>
+      <li v-for="l in homeLinks" :key="l.path">
+        <a :href="docURL(l.path)" target="_blank" rel="noopener noreferrer">{{ t(l.titleKey) }}</a>
       </li>
     </ul>
+    <p class="muted" data-testid="server-version">{{ t('serverVersion', { product, version: serverVersion() }) }} · <a :href="changelogURL()" target="_blank" rel="noopener noreferrer">{{ t('changelog') }}</a></p>
   </template>
 </template>

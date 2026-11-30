@@ -537,6 +537,7 @@ const en = {
   account: 'Account',
   language: 'Language',
   languageBeta: 'beta',
+  serverVersion: '{product} {version}', changelog: 'Changelog',
   signOut: 'Sign out',
   signingIn: 'Signing you in…',
   signInFailed: 'Sign-in failed',
