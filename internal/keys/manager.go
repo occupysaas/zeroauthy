@@ -195,7 +195,7 @@ func (m *Manager) generateAt(tenantID string, status store.KeyStatus, at time.Ti
 	if err != nil {
 		return nil, err
 	}
-	sealed, err := seal(m.wrap, der, aad(tenantID, pub.KeyID))
+	sealed, err := sealTenant(m.wrap, tenantID, der, aad(tenantID, pub.KeyID))
 	if err != nil {
 		return nil, err
 	}
@@ -240,7 +240,7 @@ func (m *Manager) signer(k *store.SigningKey, tokenType string, alg jose.Signatu
 	if s, ok := m.signers.Load(cacheKey); ok {
 		return s.(jose.Signer), nil
 	}
-	der, err := unseal(m.wrap, k.PrivateKey, aad(k.TenantID, k.KID))
+	der, err := unsealTenant(m.wrap, k.TenantID, k.PrivateKey, aad(k.TenantID, k.KID))
 	if err != nil {
 		return nil, err
 	}

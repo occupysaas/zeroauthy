@@ -30,7 +30,7 @@ func SealConnectionConfig(w Wrapper, tenantID, connectionID string, cfg map[stri
 	if err != nil {
 		return nil, errors.New("keys: encode connection configuration")
 	}
-	return seal(w, plain, connectionConfigAAD(tenantID, connectionID))
+	return sealTenant(w, tenantID, plain, connectionConfigAAD(tenantID, connectionID))
 }
 
 // OpenConnectionConfig reverses SealConnectionConfig. A nil blob opens to an
@@ -40,7 +40,7 @@ func OpenConnectionConfig(w Wrapper, tenantID, connectionID string, sealed []byt
 	if len(sealed) == 0 {
 		return out, nil
 	}
-	plain, err := unseal(w, sealed, connectionConfigAAD(tenantID, connectionID))
+	plain, err := unsealTenant(w, tenantID, sealed, connectionConfigAAD(tenantID, connectionID))
 	if err != nil {
 		return nil, err
 	}
@@ -69,7 +69,7 @@ func SealConfigValue(w Wrapper, tenantID, connectionID, key, value string) (stri
 	if w == nil {
 		return "", errors.New("keys: a master key wrapper is required to seal a configuration value")
 	}
-	sealed, err := seal(w, []byte(value), configValueAAD(tenantID, connectionID, key))
+	sealed, err := sealTenant(w, tenantID, []byte(value), configValueAAD(tenantID, connectionID, key))
 	if err != nil {
 		return "", errors.New("keys: seal configuration value")
 	}
@@ -90,7 +90,7 @@ func OpenConfigValue(w Wrapper, tenantID, connectionID, key, blob string) (strin
 	if err != nil {
 		return "", errors.New("keys: malformed configuration value blob")
 	}
-	plain, err := unseal(w, sealed, configValueAAD(tenantID, connectionID, key))
+	plain, err := unsealTenant(w, tenantID, sealed, configValueAAD(tenantID, connectionID, key))
 	if err != nil {
 		return "", errors.New("keys: configuration value blob does not open")
 	}

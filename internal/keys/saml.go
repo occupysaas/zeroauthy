@@ -29,7 +29,7 @@ func (m *Manager) SAMLSigner(ctx context.Context, tenantID string) (crypto.Signe
 		if err != nil {
 			return nil, nil, err
 		}
-		der, err := unseal(m.wrap, k.PrivateKey, aad(k.TenantID, k.KID))
+		der, err := unsealTenant(m.wrap, k.TenantID, k.PrivateKey, aad(k.TenantID, k.KID))
 		if err != nil {
 			return nil, nil, err
 		}

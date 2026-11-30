@@ -14,7 +14,7 @@ func SealEmailProvider(w Wrapper, tenantID, provider string, plaintext []byte) (
 	if w == nil || tenantID == "" || provider == "" {
 		return nil, errEmailProviderEnvelope
 	}
-	sealed, err := w.Wrap(plaintext, emailProviderAAD("email-provider/v1", tenantID, provider))
+	sealed, err := sealTenant(w, tenantID, plaintext, emailProviderAAD("email-provider/v1", tenantID, provider))
 	if err != nil {
 		return nil, errEmailProviderEnvelope
 	}
@@ -33,7 +33,7 @@ func SealEmailProviderSecrets(w Wrapper, tenantID, provider string, plaintext []
 	if w == nil || tenantID == "" || provider == "" {
 		return nil, errEmailProviderEnvelope
 	}
-	sealed, err := w.Wrap(plaintext, emailProviderAAD(splitEmailProviderTag, tenantID, provider))
+	sealed, err := sealTenant(w, tenantID, plaintext, emailProviderAAD(splitEmailProviderTag, tenantID, provider))
 	if err != nil {
 		return nil, errEmailProviderEnvelope
 	}
@@ -51,7 +51,13 @@ func OpenEmailProvider(w Wrapper, tenantID, provider string, sealed []byte) ([]b
 		label = splitEmailProviderTag
 		sealed = sealed[len(splitEmailProviderTag):]
 	}
-	plaintext, err := w.Unwrap(sealed, emailProviderAAD(label, tenantID, provider))
+	var plaintext []byte
+	var err error
+	if _, e := parseEnvelope(sealed); e == nil {
+		plaintext, err = unsealTenant(w, tenantID, sealed, emailProviderAAD(label, tenantID, provider))
+	} else {
+		plaintext, err = w.Unwrap(sealed, emailProviderAAD(label, tenantID, provider))
+	}
 	if err != nil {
 		return nil, errEmailProviderEnvelope
 	}

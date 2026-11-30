@@ -39,7 +39,7 @@ func SealClientSecret(w Wrapper, tenantID, clientID, secret string) ([]byte, err
 	if secret == "" {
 		return nil, errors.New("keys: empty client secret")
 	}
-	return seal(w, []byte(secret), clientSecretAAD(tenantID, clientID))
+	return sealTenant(w, tenantID, []byte(secret), clientSecretAAD(tenantID, clientID))
 }
 
 // OpenClientSecret reverses SealClientSecret. It fails on a missing wrapper,
@@ -51,7 +51,7 @@ func OpenClientSecret(w Wrapper, tenantID, clientID string, sealed []byte) (stri
 	if len(sealed) == 0 {
 		return "", errors.New("keys: empty sealed client secret")
 	}
-	plain, err := unseal(w, sealed, clientSecretAAD(tenantID, clientID))
+	plain, err := unsealTenant(w, tenantID, sealed, clientSecretAAD(tenantID, clientID))
 	if err != nil {
 		return "", err
 	}

@@ -12,10 +12,10 @@ var errBoundEnvelope = errors.New("keys: bound envelope operation failed")
 // the format and its version) and fields, length-prefixed so that no field
 // boundary can collide. Errors never include the plaintext.
 func SealBound(w Wrapper, label string, fields []string, plaintext []byte) ([]byte, error) {
-	if w == nil || label == "" {
+	if w == nil || label == "" || len(fields) == 0 {
 		return nil, errBoundEnvelope
 	}
-	out, err := seal(w, plaintext, boundAAD(label, fields))
+	out, err := sealTenant(w, fields[0], plaintext, boundAAD(label, fields))
 	if err != nil {
 		return nil, errBoundEnvelope
 	}
@@ -24,10 +24,10 @@ func SealBound(w Wrapper, label string, fields []string, plaintext []byte) ([]by
 
 // OpenBound reverses SealBound under exactly the same label and fields.
 func OpenBound(w Wrapper, label string, fields []string, sealed []byte) ([]byte, error) {
-	if w == nil || label == "" || len(sealed) == 0 {
+	if w == nil || label == "" || len(fields) == 0 || len(sealed) == 0 {
 		return nil, errBoundEnvelope
 	}
-	out, err := unseal(w, sealed, boundAAD(label, fields))
+	out, err := unsealTenant(w, fields[0], sealed, boundAAD(label, fields))
 	if err != nil {
 		return nil, errBoundEnvelope
 	}
