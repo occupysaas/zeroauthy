@@ -306,6 +306,43 @@ otherwise Action code running as the server's uid could reach peer-auth
 database sockets or a rootless container-runtime API. TCP stays open. VM
 isolation alone is not the security boundary.
 
+### Linux sandbox
+
+On Linux each runner process (Actions and custom databases) starts through
+`zeroauthy __runner-sandbox`, which re-executes Node with, in addition to
+Node's permission model (Plan 45a, D-0260):
+
+- `PR_SET_NO_NEW_PRIVS` and an empty environment;
+- Landlock: read-only access to the Node binary and the shared libraries,
+  DNS, TLS and time-zone files it needs, and that tenant's script and
+  dependency directories; read-write access only to a private temporary
+  directory removed when the process exits. Another tenant's directory,
+  `/etc/passwd` and `/proc/1/environ` are unreadable;
+- a seccomp allowlist: no `execve` (only the initial exec of Node), no new
+  processes (threads only), no raw or packet sockets, no `ptrace`, no
+  `chmod`/timestamp changes, no filesystem ioctls;
+- resource limits: at most 256 open files, no core dumps, address space and
+  writable memory bounded to the heap limit plus 1 GiB (plus Node's virtual
+  reservation), and a thread ceiling.
+
+At startup each pool runs a self-test that tries the forbidden operations.
+When Landlock or seccomp cannot be applied (an old kernel, a container
+runtime's own seccomp profile that blocks them), the runner refuses to start
+tenant code (ruling §9.2) unless `runner.unsandboxed: true`
+(`ZEROAUTHY_RUNNER__UNSANDBOXED=1`) explicitly opts out. The result is shown
+on the console's Actions page and at `GET /api/system/runner-sandbox`. Other
+platforms keep Node's permission model only and report `unsandboxed
+(platform)`.
+
+**Network:** seccomp cannot inspect a connect address without a user-space
+notifier, so outbound policy is still the JavaScript guard: unix-domain
+sockets are refused and **TCP is open, including loopback and private
+addresses** (K4). Apply egress policy as below.
+
+When a process's log-capture window or mask table is spent, it is retired:
+calls already running finish, the next call starts a fresh process with
+masking working again, instead of muting that process's logs.
+
 For untrusted tenants, run under a dedicated uid or in a container. Apply
 network egress policy (including internal/link-local metadata services),
 cgroup/container memory limits and disk quotas. A database reached over TCP

@@ -160,6 +160,7 @@ What zeroauthy enforces:
 - The trust boundary is the tenant, not the connection: the scripts of one tenant run in one shared runner process and can observe each other's requests.
 - Tenants never share a process, and `configuration` is encrypted at rest, bound to its tenant and connection.
 - The runner's `require` denylist only gives clearer errors. It is not a security control; `--permission` is.
+- On Linux the runner also runs under the Landlock, seccomp and resource-limit sandbox described in [Actions](actions.md#linux-sandbox), and refuses to start when it cannot be applied unless `runner.unsandboxed` opts out.
 
 What you must provide when tenants are not trusted:
 

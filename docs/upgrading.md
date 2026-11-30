@@ -159,6 +159,24 @@ Reload an open console after upgrading to pick up the new client and CSP.
 Existing tenant Management endpoints and M2M credentials continue to work
 on their configured hosts.
 
+## Plan 45a: key hierarchy, runner sandbox, HSTS and database TLS
+
+- **Rollback:** from the first start, newly sealed values use envelope v2 with
+  a per-tenant master key (migration 0062). Older versions cannot open them,
+  so rolling back past this release means restoring the pre-upgrade backup.
+  Values sealed earlier stay readable; `zeroauthy keys rewrap` converts them.
+- **Master key rotation** is now supported: see
+  [encryption keys](encryption-keys.md#rotating-the-server-master-key).
+- **Runner sandbox:** on Linux, Actions and custom database runners refuse to
+  start when Landlock or seccomp cannot be applied. A container runtime whose
+  seccomp profile blocks `landlock_*` or `seccomp` calls needs a profile that
+  allows them, or `ZEROAUTHY_RUNNER__UNSANDBOXED=1` to opt out. Check the
+  console's Actions page after upgrading.
+- **HSTS:** responses over TLS that zeroauthy terminates now carry
+  `Strict-Transport-Security: max-age=31536000`.
+- **Database TLS:** a PostgreSQL or MySQL connection to a remote host that does
+  not require TLS logs a warning at startup; `storage.require_tls` refuses it.
+
 ## Plan 48: refresh tokens, DPoP and quotas
 
 Back up before applying the forward-only refresh-token migration (numbered
