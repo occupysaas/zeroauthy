@@ -186,6 +186,7 @@ func (h *Handlers) mfaFail(w http.ResponseWriter, r *http.Request, err error) {
 		Fail(w, err)
 	}
 }
+
 // guardianWrite runs fn on the tenant's Guardian settings in a transaction;
 // fn receives handlers bound to that transaction and must seal through them.
 func (h *Handlers) guardianWrite(r *http.Request, fn func(*Handlers, *store.GuardianSettings) error) error {
