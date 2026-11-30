@@ -134,27 +134,26 @@ func (h *Handlers) sseSnapshot(ctx context.Context, tid string, p *ssePosition, 
 	return
 }
 func (h *Handlers) acquireSSE(tid string) bool {
-	h.sseMu.Lock()
-	defer h.sseMu.Unlock()
+	rt := h.runtime()
+	rt.sseMu.Lock()
+	defer rt.sseMu.Unlock()
 	limit := h.EventsConfig.MaxConnections
 	if limit < 1 {
 		limit = eventrules.Limits.MaxConnections
 	}
-	if h.sseConnections[tid] >= limit {
+	if rt.sseConnections[tid] >= limit {
 		return false
 	}
-	if h.sseConnections == nil {
-		h.sseConnections = map[string]int{}
-	}
-	h.sseConnections[tid]++
+	rt.sseConnections[tid]++
 	return true
 }
 func (h *Handlers) releaseSSE(tid string) {
-	h.sseMu.Lock()
-	defer h.sseMu.Unlock()
-	h.sseConnections[tid]--
-	if h.sseConnections[tid] == 0 {
-		delete(h.sseConnections, tid)
+	rt := h.runtime()
+	rt.sseMu.Lock()
+	defer rt.sseMu.Unlock()
+	rt.sseConnections[tid]--
+	if rt.sseConnections[tid] == 0 {
+		delete(rt.sseConnections, tid)
 	}
 }
 func sseErrorCode(err error) string {

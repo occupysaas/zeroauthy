@@ -188,7 +188,7 @@ func ApplyWithActions(ctx context.Context, st store.Store, f *File, now func() t
 		}
 		if len(in.Actions) > 0 {
 			if err := st.WithTx(ctx, func(tx store.Store) error {
-				return applyEventStreams(ctx, tx, tn.ID, in.EventStreams, now().UTC(), w, options...)
+				return applyEventStreams(ctx, tx, tn.ID, in.EventStreams, now().UTC(), keys.ForStore(w, tx), options...)
 			}); err != nil {
 				return err
 			}
@@ -237,7 +237,7 @@ func ApplyWithActions(ctx context.Context, st store.Store, f *File, now func() t
 		// deployed and bound. Like event streams, this is a retryable second phase.
 		if in.PhoneProvider != nil && in.PhoneProvider.Name == "custom" {
 			if err := st.WithTx(ctx, func(tx store.Store) error {
-				return applyPhone(ctx, tx, tn.ID, &Tenant{PhoneProvider: in.PhoneProvider}, now().UTC(), w)
+				return applyPhone(ctx, tx, tn.ID, &Tenant{PhoneProvider: in.PhoneProvider}, now().UTC(), keys.ForStore(w, tx))
 			}); err != nil {
 				return fmt.Errorf("seed custom phone provider: %w", err)
 			}

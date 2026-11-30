@@ -27,16 +27,17 @@ func TestDeployedAppleKey(t *testing.T) {
 	if err != nil {
 		t.Fatal("invalid fixture wrapper")
 	}
-	wrapper, err := keys.NewLocalWrapper(master)
-	if err != nil {
-		t.Fatal("fixture wrapper unavailable")
-	}
 	for _, side := range []struct{ env, tenant string }{{"E2E_M39A_SOURCE_DSN", "apple-source"}, {"E2E_M39A_TARGET_DSN", "apple-target"}} {
 		st, err := sqlstore.Open(t.Context(), os.Getenv(side.env))
 		if err != nil {
 			t.Fatal("fixture database unavailable")
 		}
 		defer st.Close()
+		// The server seals under the tenant key hierarchy (Plan 45a).
+		wrapper, err := keys.NewTenantWrapper(t.Context(), st, master, nil)
+		if err != nil {
+			t.Fatal("fixture wrapper unavailable")
+		}
 		tenant, err := st.Tenants().GetByName(t.Context(), side.tenant)
 		if err != nil {
 			t.Fatal("fixture tenant unavailable")

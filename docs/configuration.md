@@ -80,6 +80,9 @@ mount a certificate. The [quickstart](quickstart.md) shows a full `docker run`.
 | `server.tls_self_signed` | `ZEROAUTHY_SERVER__TLS_SELF_SIGNED` | bool | `false` | `server.tls_self_signed` serves HTTPS with a certificate from a throwaway CA that is generated in memory at every start. It is for test environments (CI, E2E, docker compose), where Auth0 SDKs need an HTTPS issuer, and cannot be combined with tls_cert_file/tls_key_file or `server.acme`. The certificate covers localhost, 127.0.0.1, ::1, the system host, the base domain and \*.base_domain, tenant domains, and tls_self_signed_hosts; tenant domains added later get a certificate on first connection. |
 | `server.tls_self_signed_ca_file` | `ZEROAUTHY_SERVER__TLS_SELF_SIGNED_CA_FILE` | string | — | `server.tls_self_signed_ca_file` receives the throwaway CA certificate (PEM, never its key) at startup so test clients can trust it, for example through NODE_EXTRA_CA_CERTS or SSL_CERT_FILE. Requires tls_self_signed. |
 | `server.tls_self_signed_hosts` | `ZEROAUTHY_SERVER__TLS_SELF_SIGNED_HOSTS` | list of string | — | `server.tls_self_signed_hosts` lists extra DNS names or IP addresses (no port) the self-signed certificate covers, such as a docker compose service name. Entries may also be comma-separated (one environment variable). Requires tls_self_signed. |
+| `server.hsts` | `ZEROAUTHY_SERVER__HSTS` | bool | `false` | `server.hsts` sends Strict-Transport-Security on every response, for deployments behind a TLS-terminating proxy. Without it the header (max-age one year) goes only on HTTPS that zeroauthy terminates. |
+| `server.hsts_include_subdomains` | `ZEROAUTHY_SERVER__HSTS_INCLUDE_SUBDOMAINS` | bool | `false` | `server.hsts_include_subdomains` adds includeSubDomains to the header: every subdomain of the host must then serve HTTPS for a year. |
+| `server.hsts_preload` | `ZEROAUTHY_SERVER__HSTS_PRELOAD` | bool | `false` | `server.hsts_preload` adds preload (for the browsers' preload lists). Requires hsts_include_subdomains. |
 | `server.replica_url` | `ZEROAUTHY_SERVER__REPLICA_URL` | string | — | `server.replica_url` is this replica's internal https:// base URL, reachable by the other replicas, which forward AD/LDAP Connector requests to the replica holding a connector's socket (Plan 38a). Leave it empty on a single replica. The listener must serve TLS on it. |
 | `server.replica_ca_file` | `ZEROAUTHY_SERVER__REPLICA_CA_FILE` | string | — | `server.replica_ca_file` is a PEM bundle trusted for the other replicas' replica_url certificates; empty uses the system roots. |
 
@@ -135,6 +138,7 @@ mount a certificate. The [quickstart](quickstart.md) shows a full `docker run`.
 | --- | --- | --- | --- | --- |
 | `storage.dsn` | `ZEROAUTHY_STORAGE__DSN` | string, **secret** | — | `storage.dsn` selects the driver: memory://, sqlite://, postgres:// (or postgresql://), mysql://. plugin:// comes with the gRPC plugin host. |
 | `storage.auto_migrate` | `ZEROAUTHY_STORAGE__AUTO_MIGRATE` | bool | `false` | `storage.auto_migrate` applies pending schema migrations at startup. When false, serve refuses to start against a schema that is behind or ahead; run zeroauthy migrate first. |
+| `storage.require_tls` | `ZEROAUTHY_STORAGE__REQUIRE_TLS` | bool | `false` | `storage.require_tls` refuses to start when a PostgreSQL or MySQL `storage.dsn` can reach a host other than loopback or a unix socket without TLS. PostgreSQL needs sslmode require, verify-ca or verify-full; MySQL needs tls=true, skip-verify or a registered config (preferred falls back to clear text). When false such a `storage.dsn` logs a startup warning. |
 
 ### `security`
 
@@ -144,6 +148,7 @@ mount a certificate. The [quickstart](quickstart.md) shows a full `docker run`.
 | --- | --- | --- | --- | --- |
 | `security.master_key` | `ZEROAUTHY_SECURITY__MASTER_KEY` | string, **secret** | — | `security.master_key` is a base64-encoded 32-byte key. Prefer `security.master_key_file`. |
 | `security.master_key_file` | `ZEROAUTHY_SECURITY__MASTER_KEY_FILE` | string | — | `security.master_key_file` is the path of a file holding the base64 master key. Set only one of `security.master_key` and `security.master_key_file`. |
+| `security.previous_master_keys_file` | `ZEROAUTHY_SECURITY__PREVIOUS_MASTER_KEYS_FILE` | string | — | `security.previous_master_keys_file` lists retired base64 roots, one 32-byte key per line. |
 | `security.login_max_attempts` | `ZEROAUTHY_SECURITY__LOGIN_MAX_ATTEMPTS` | integer | `10` | `security.login_max_attempts` failed logins for one account within the lockout window lock that account for `security.login_lockout_seconds`. Per-IP limits are ten times higher. |
 | `security.login_lockout_seconds` | `ZEROAUTHY_SECURITY__LOGIN_LOCKOUT_SECONDS` | integer | `900` | `security.login_lockout_seconds` is how long an account stays locked after `security.login_max_attempts` failures. |
 | `security.device_activation_txn_max_misses` | `ZEROAUTHY_SECURITY__DEVICE_ACTIVATION_TXN_MAX_MISSES` | integer | `5` | Device activation limits wrong user codes. The transaction limit (misses on one device code) must be at least 1. The IP and tenant limits are off at 0. |
@@ -257,6 +262,14 @@ mount a certificate. The [quickstart](quickstart.md) shows a full `docker run`.
 | `email.smtp.username` | `ZEROAUTHY_EMAIL__SMTP__USERNAME` | string | — | optional login name |
 | `email.smtp.password` | `ZEROAUTHY_EMAIL__SMTP__PASSWORD` | string, **secret** | — | login password; set it in the environment, not the file |
 | `email.smtp.insecure` | `ZEROAUTHY_EMAIL__SMTP__INSECURE` | bool | `false` | allow plaintext (no STARTTLS); for local test servers only |
+
+### `runner`
+
+`runner` controls the optional Linux kernel sandbox. ZEROAUTHY_RUNNER__UNSANDBOXED=1 is an explicit operator opt-out when Landlock or seccomp is unavailable; Node permissions still apply.
+
+| Key | Environment variable | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `runner.unsandboxed` | `ZEROAUTHY_RUNNER__UNSANDBOXED` | bool | `false` | `runner.unsandboxed` permits Node runners without Linux Landlock/seccomp. Explicit opt-out only; default false refuses unavailable confinement. |
 
 ### `custom_db`
 

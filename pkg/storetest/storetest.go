@@ -48,6 +48,7 @@ var Suites = map[string]func(t *testing.T, newStore Factory){
 	"FormsFlows":                  testFormsFlows,
 	"TokenVault":                  testTokenVault,
 	"DeviceCredentials":           testDeviceCredentials,
+	"KeyHierarchy":                testKeyHierarchy,
 	"NetworkACLs":                 testNetworkACLs,
 	"ClientRevisions":             testClientRevisions,
 	"ExternalClients":             testExternalClients,
@@ -105,7 +106,7 @@ var suiteOrder = []string{
 	"Connections", "PasswordHistories", "Users", "UserDelete", "UserList", "UserQueryMetadataTypes", "Sessions", "SessionExpirySnapshots", "SAMLSessionParticipants", "AuthTransactions", "AuthCodes",
 	"PushedAuthRequests",
 	"RefreshTokens", "RefreshTokensII", "DPoP", "TokenQuotas", "PasswordResetTickets", "EmailVerificationTickets", "Tx",
-	"DeviceCodes", "CIBA", "FormsFlows", "TokenVault", "DeviceCredentials", "NetworkACLs", "ClientRevisions", "Operators", "Jobs", "TenantsDelete", "EmptyLists",
+	"DeviceCodes", "CIBA", "FormsFlows", "TokenVault", "DeviceCredentials", "NetworkACLs", "KeyHierarchy", "ClientRevisions", "Operators", "Jobs", "TenantsDelete", "EmptyLists",
 	"Email", "HostedLogin", "HostedTransition", "Federation", "ClientCredentials", "Actions", "ActionsII", "ADHub", "MyOrg",
 }
 
@@ -125,7 +126,7 @@ var Areas = map[string][]string{
 	"runtime": {"Events", "Logs", "Jobs", "Email", "Actions", "ActionsII", "FormsFlows"},
 	"tenancy": {"CustomDomainAttemptLimits", "CustomDomainClaims", "CustomDomainCap", "CustomDomainCAS",
 		"CustomDomainDefaultRollback", "CustomDomainCascade", "TLSAssetCopies", "TLSLeaseFence", "OriginRoundTrip",
-		"Protection", "Tenants", "TenantsDelete", "Operators", "Tx", "EmptyLists", "DeviceCredentials", "NetworkACLs", "ClientRevisions"},
+		"Protection", "Tenants", "TenantsDelete", "Operators", "Tx", "EmptyLists", "DeviceCredentials", "NetworkACLs", "KeyHierarchy", "ClientRevisions"},
 }
 
 // Environment variables that limit Run and RunExcept to some areas: a

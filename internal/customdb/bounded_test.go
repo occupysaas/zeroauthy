@@ -16,7 +16,7 @@ import (
 
 // Without a cap, a busy process retains every password forever and keeps
 // delivering console diagnostics after it can no longer retain them safely.
-func TestRunnerBoundedMasksMuteAtCapacity(t *testing.T) {
+func TestRunnerBoundedMasksRetireAtCapacity(t *testing.T) {
 	var sink syncBuffer
 	r := newRunnerLog(t, config.CustomDB{}, slog.New(slog.NewJSONHandler(&sink, nil)))
 	req := Request{TenantID: "bounded", ConnectionID: "c", Script: "login", Source: `function login(e,p,cb){globalThis.old ??= p; console.log("cached",globalThis.old); cb(null,{ok:true});}`}
@@ -28,19 +28,28 @@ func TestRunnerBoundedMasksMuteAtCapacity(t *testing.T) {
 		if err != nil || string(raw) != `{"ok":true}` {
 			t.Fatalf("call %d result=%s err=%v", i, raw, err)
 		}
-		if i >= 256 && len(lines) != 0 {
+		if i == 256 && len(lines) != 0 {
 			t.Fatalf("call %d: console continued after capacity: %q", i, lines)
 		}
 		r.mu.Lock()
 		p := r.procs["bounded"]
 		r.mu.Unlock()
+		if p == nil {
+			if i != 256 {
+				t.Fatalf("call %d unexpectedly retired", i)
+			}
+			continue
+		}
+		if i > 256 && len(lines) != 1 {
+			t.Fatalf("fresh process did not capture: %q", lines)
+		}
 		p.mu.Lock()
 		count, payload := len(p.values), p.payloadBytes
 		p.mu.Unlock()
 		if count > 256 || payload > 64<<10 {
 			t.Fatalf("call %d retained count=%d payload=%d", i, count, payload)
 		}
-		if i >= 256 {
+		if i == 256 {
 			assertMasksCleared(t, p)
 		}
 	}
@@ -219,15 +228,15 @@ func TestRunnerBoundedMasksMixedConfigAndCredentials(t *testing.T) {
 	p := r.procs["mixed"]
 	r.mu.Unlock()
 	req.Args = []any{"a", "新"}
-	run() // fourth distinct value: mute all diagnostics and clear old credentials
+	run() // fourth distinct value: retire and mute the draining diagnostics
 	if len(lines) != 0 {
 		t.Fatalf("capacity capture=%q", lines)
 	}
 	assertMasksCleared(t, p)
 	for i := 0; i < 5; i++ {
 		run()
-		if len(lines) != 0 {
-			t.Fatalf("resumed capture=%q", lines)
+		if len(lines) != 1 || strings.Contains(lines[0], "新") || strings.Contains(lines[0], "configured-new") {
+			t.Fatalf("fresh capture=%q", lines)
 		}
 	}
 	r.logLine(p, []byte("configured-old 猫"))
@@ -238,7 +247,7 @@ func TestRunnerBoundedMasksMixedConfigAndCredentials(t *testing.T) {
 	req.Source = `function login(e,p,cb){console.log(globalThis.old);cb(new ValidationError("code","business failure"));}`
 	_, err := r.Execute(context.Background(), req)
 	se := scriptErr(t, err, KindValidation)
-	if se.Code != "code" || se.Message != "business failure" || len(lines) != 0 {
+	if se.Code != "code" || se.Message != "business failure" || len(lines) != 1 {
 		t.Fatalf("error/capture changed: %+v %q", se, lines)
 	}
 }
@@ -285,7 +294,7 @@ func TestRunnerBoundedMasksDeadlineWhileLiveAndCanceled(t *testing.T) {
 	var lines []string
 	req.OnLogs = func(v []string) { lines = v }
 	raw, err := r.Execute(context.Background(), req)
-	if err != nil || string(raw) != `{"ok":true}` || len(lines) != 0 {
+	if err != nil || string(raw) != `{"ok":true}` || len(lines) != 1 || strings.Contains(lines[0], "third-password") {
 		t.Fatalf("after deadline raw=%s err=%v logs=%q", raw, err, lines)
 	}
 	// Flush late stderr and the cancellation watcher before checking its sink.
@@ -296,8 +305,8 @@ func TestRunnerBoundedMasksDeadlineWhileLiveAndCanceled(t *testing.T) {
 	r.mu.Lock()
 	same := r.procs["deadline"] == p
 	r.mu.Unlock()
-	if !same {
-		t.Fatal("test did not exercise a continuously live process")
+	if same {
+		t.Fatal("expired process still accepts calls")
 	}
 }
 
@@ -334,33 +343,43 @@ func TestProcessMasksOversizedRequestMetadataMutes(t *testing.T) {
 
 func TestRunnerBoundedMasksQuietDeadlineActualTimer(t *testing.T) {
 	r := newRunner(t, config.CustomDB{})
-	r.maskPolicy = maskPolicy{retention: 20 * time.Millisecond}
-	if _, err := execLogin(t, r, `function login(e,p,cb){cb(null,{ok:true})}`); err != nil {
-		t.Fatal(err)
+	registered, release := make(chan struct{}), make(chan struct{})
+	r.maskPolicy = maskPolicy{retention: 20 * time.Millisecond, afterFunc: func(d time.Duration, f func()) maskTimer { close(registered); <-release; return time.AfterFunc(d, f) }}
+	finished := make(chan error, 1)
+	go func() {
+		_, err := r.Execute(context.Background(), Request{TenantID: "t1", ConnectionID: "c", Script: "login", Args: []any{"e", "throwaway"}, Source: `function login(e,p,cb){cb(null,{ok:true})}`})
+		finished <- err
+	}()
+	select {
+	case <-registered:
+	case <-time.After(5 * time.Second):
+		close(release)
+		t.Fatal("masks not registered")
 	}
 	r.mu.Lock()
 	p := r.procs["t1"]
 	r.mu.Unlock()
+	close(release)
+	if err := <-finished; err != nil {
+		t.Fatal(err)
+	}
 	deadline := time.Now().Add(5 * time.Second)
 	for {
 		p.mu.Lock()
 		muted := p.muted
 		p.mu.Unlock()
-		if muted {
+		r.mu.Lock()
+		retired := r.procs["t1"] != p
+		r.mu.Unlock()
+		if muted && retired {
 			break
 		}
 		if time.Now().After(deadline) {
-			t.Fatal("quiet live process retained masks beyond timer")
+			t.Fatal("quiet live process retained masks or accepted calls beyond timer")
 		}
 		time.Sleep(time.Millisecond)
 	}
 	assertMasksCleared(t, p)
-	r.mu.Lock()
-	same := r.procs["t1"] == p
-	r.mu.Unlock()
-	if !same {
-		t.Fatal("process retired before deadline test")
-	}
 }
 
 type maskBlockingWriter struct {
@@ -389,6 +408,9 @@ func TestRunnerBoundedMasksBlockedLoggerDoesNotDelayExpiryOrBusiness(t *testing.
 		close(writer.release)
 		t.Fatal("stderr did not enter handler")
 	}
+	r.mu.Lock()
+	p := r.procs["blocked"]
+	r.mu.Unlock()
 	expired := make(chan struct{})
 	go func() { clock.advance(time.Minute); close(expired) }()
 	defer close(writer.release)
@@ -397,9 +419,6 @@ func TestRunnerBoundedMasksBlockedLoggerDoesNotDelayExpiryOrBusiness(t *testing.
 	case <-time.After(time.Second):
 		t.Fatal("slow stderr handler blocked physical mask clearing")
 	}
-	r.mu.Lock()
-	p := r.procs["blocked"]
-	r.mu.Unlock()
 	assertMasksCleared(t, p)
 	second := make(chan error, 1)
 	go func() {

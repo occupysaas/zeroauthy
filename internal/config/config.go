@@ -43,6 +43,7 @@ type Config struct {
 	Security Security        `koanf:"security"`
 	Log      Log             `koanf:"log"`
 	Email    Email           `koanf:"email"`
+	Runner   Runner          `koanf:"runner"`
 	CustomDB CustomDB        `koanf:"custom_db"`
 	Actions  Actions         `koanf:"actions"`
 	Jobs     Jobs            `koanf:"jobs"`
@@ -147,6 +148,16 @@ type Server struct {
 	// Entries may also be comma-separated (one environment variable).
 	// Requires tls_self_signed.
 	TLSSelfSignedHosts []string `koanf:"tls_self_signed_hosts"`
+	// HSTS sends Strict-Transport-Security on every response, for
+	// deployments behind a TLS-terminating proxy. Without it the header
+	// (max-age one year) goes only on HTTPS that zeroauthy terminates.
+	HSTS bool `koanf:"hsts"`
+	// HSTSIncludeSubdomains adds includeSubDomains to the header: every
+	// subdomain of the host must then serve HTTPS for a year.
+	HSTSIncludeSubdomains bool `koanf:"hsts_include_subdomains"`
+	// HSTSPreload adds preload (for the browsers' preload lists). Requires
+	// hsts_include_subdomains.
+	HSTSPreload bool `koanf:"hsts_preload"`
 	// ReplicaURL is this replica's internal https:// base URL, reachable
 	// by the other replicas, which forward AD/LDAP Connector requests to the
 	// replica holding a connector's socket (Plan 38a). Leave it empty on a
@@ -294,6 +305,12 @@ type Storage struct {
 	// serve refuses to start against a schema that is behind or ahead; run
 	// zeroauthy migrate first.
 	AutoMigrate bool `koanf:"auto_migrate"`
+	// RequireTLS refuses to start when a PostgreSQL or MySQL DSN can reach
+	// a host other than loopback or a unix socket without TLS. PostgreSQL
+	// needs sslmode require, verify-ca or verify-full; MySQL needs tls=true,
+	// skip-verify or a registered config (preferred falls back to clear
+	// text). When false such a DSN logs a startup warning.
+	RequireTLS bool `koanf:"require_tls"`
 }
 
 // BreachedPasswords configures the breached password checker used by
@@ -319,6 +336,8 @@ type Security struct {
 	// MasterKeyFile is the path of a file holding the base64 master key.
 	// Set only one of MasterKey and MasterKeyFile.
 	MasterKeyFile string `koanf:"master_key_file"`
+	// PreviousMasterKeysFile lists retired base64 roots, one 32-byte key per line.
+	PreviousMasterKeysFile string `koanf:"previous_master_keys_file"`
 
 	// LoginMaxAttempts failed logins for one account within the lockout
 	// window lock that account for LoginLockoutSeconds. Per-IP limits are
@@ -412,8 +431,18 @@ func (r RateLimit) validate() []error {
 	return errs
 }
 
+// Runner controls the optional Linux kernel sandbox.
+// ZEROAUTHY_RUNNER__UNSANDBOXED=1 is an explicit operator opt-out when
+// Landlock or seccomp is unavailable; Node permissions still apply.
+type Runner struct {
+	// Unsandboxed permits Node runners without Linux Landlock/seccomp.
+	// Explicit opt-out only; default false refuses unavailable confinement.
+	Unsandboxed bool `koanf:"unsandboxed"`
+}
+
 // CustomDB configures the runner for custom database connection scripts.
 type CustomDB struct {
+	Unsandboxed bool          `koanf:"-"`             // copied from Runner by app startup
 	Node        string        `koanf:"node"`          // Node.js executable; default "node"
 	ModulesDir  string        `koanf:"modules_dir"`   // optional absolute path of allowed npm modules
 	MaxMemoryMB int           `koanf:"max_memory_mb"` // runner heap in MB; default 256, at least 32
@@ -422,6 +451,7 @@ type CustomDB struct {
 
 // Actions configures the Actions runner and the npm dependency builds.
 type Actions struct {
+	Unsandboxed bool `koanf:"-"` // copied from Runner by app startup
 	// JobWorkers is how many durable Actions jobs this server runs at once.
 	JobWorkers int `koanf:"job_workers"`
 	// JobPollInterval is how often idle job workers look for new jobs.
@@ -742,6 +772,9 @@ func (c *Config) validate() error {
 	}
 	errs = append(errs, c.Server.validateACME()...)
 	errs = append(errs, c.Server.validateSelfSigned()...)
+	if c.Server.HSTSPreload && !c.Server.HSTSIncludeSubdomains {
+		errs = append(errs, errors.New("server.hsts_preload needs server.hsts_include_subdomains"))
+	}
 	if (c.Server.TLSCertFile == "") != (c.Server.TLSKeyFile == "") {
 		errs = append(errs, errors.New("set both server.tls_cert_file and server.tls_key_file, or neither"))
 	}
@@ -909,4 +942,31 @@ type Compatibility struct {
 	// RFC 6749 section 5.2 and OpenID conformance require. The error code
 	// (invalid_grant) and description are Auth0's either way.
 	Auth0RefreshErrorStatus bool `koanf:"auth0_refresh_error_status"`
+}
+
+// PreviousMasterKeyBytes reads retired roots without including key data in errors.
+func (s Security) PreviousMasterKeyBytes() ([][]byte, error) {
+	if s.PreviousMasterKeysFile == "" {
+		return nil, nil
+	}
+	b, err := os.ReadFile(s.PreviousMasterKeysFile)
+	if err != nil {
+		return nil, fmt.Errorf("config: previous master keys file: %w", err)
+	}
+	if len(b) > 1024*1024 {
+		return nil, errors.New("config: previous master keys file too large")
+	}
+	var keys [][]byte
+	for i, line := range strings.Split(string(b), "\n") {
+		line = strings.TrimSpace(line)
+		if line == "" {
+			continue
+		}
+		key, err := base64.StdEncoding.DecodeString(line)
+		if err != nil || len(key) != 32 {
+			return nil, fmt.Errorf("config: invalid previous master key on line %d", i+1)
+		}
+		keys = append(keys, key)
+	}
+	return keys, nil
 }

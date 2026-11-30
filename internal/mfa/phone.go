@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"github.com/zeroauthy/zeroauthy/internal/keys"
 	"slices"
 	"time"
 
@@ -193,9 +194,11 @@ func (s *Service) sendPhone(ctx context.Context, tid, uid string, a *store.Authe
 func (s *Service) WithStore(st store.Store) *Service {
 	copy := *s
 	copy.st = st
+	copy.sealer = keys.ForStore(s.sealer, st)
 	if d, ok := s.Phone.(*phone.Dispatcher); ok {
 		bound := *d
 		bound.Store = st
+		bound.Wrapper = keys.ForStore(d.Wrapper, st)
 		copy.Phone = &bound
 	}
 	return &copy

@@ -281,6 +281,7 @@ func ApplyBootstrap(ctx context.Context, st store.Store, f *seed.File, w keys.Wr
 	}
 	var result BootstrapResult
 	err := st.WithTx(ctx, func(tx store.Store) error {
+		w := keys.ForStore(w, tx) // the hierarchy is read inside this transaction
 		check, err := CheckBootstrap(ctx, tx, f, w)
 		if err != nil {
 			return err

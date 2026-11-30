@@ -47,6 +47,8 @@ func (h *Handlers) UpdateTenantSettings(w http.ResponseWriter, r *http.Request) 
 	}
 	var out *store.Tenant
 	err = h.Store.WithTx(r.Context(), func(tx store.Store) error {
+		h := h.withKeyStore(tx)
+		_ = h
 		current, err := tx.Tenants().Get(r.Context(), resolved(r).ID)
 		if err != nil {
 			return err

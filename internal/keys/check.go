@@ -26,7 +26,7 @@ func CheckMasterKey(ctx context.Context, st store.Store, w Wrapper) error {
 			continue
 		}
 		k := ks[0]
-		if _, err := unseal(w, k.PrivateKey, aad(k.TenantID, k.KID)); err != nil {
+		if _, err := unsealTenant(w, k.TenantID, k.PrivateKey, aad(k.TenantID, k.KID)); err != nil {
 			return fmt.Errorf("keys: the master key cannot decrypt signing key %s of tenant %s (wrong security.master_key or master_key_file for this database?): %w", k.KID, t.ID, err)
 		}
 		return nil

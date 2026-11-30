@@ -88,7 +88,7 @@ func (e *Engine) suspendReset(ctx context.Context, st store.Store, f *flow, inde
 		return nil, err
 	}
 	state := resetStatePrefix + secrets.RandomString(43)
-	sealed, err := keys.SealBound(e.Secrets, resetContinueLabel, []string{f.tenantID, secrets.HashToken(state), in.Ticket.TokenHash, secrets.HashToken(in.PageCookie), in.Tenant.Origin()}, plain)
+	sealed, err := keys.SealBound(keys.ForStore(e.Secrets, st), resetContinueLabel, []string{f.tenantID, secrets.HashToken(state), in.Ticket.TokenHash, secrets.HashToken(in.PageCookie), in.Tenant.Origin()}, plain)
 	if err != nil {
 		return nil, err
 	}

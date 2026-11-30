@@ -76,14 +76,14 @@ func (m *Manager) aad(kind, key, tenantID, domainID string, generation int64) []
 // Seal encrypts private TLS material bound to its deployment, directory,
 // record kind/key and tenant/domain generation.
 func (m *Manager) Seal(kind, key, tenantID, domainID string, generation int64, plaintext []byte) ([]byte, error) {
-	return m.w.Wrap(plaintext, m.aad(kind, key, tenantID, domainID, generation))
+	return keys.SealWithAAD(m.w, tenantID, plaintext, m.aad(kind, key, tenantID, domainID, generation))
 }
 
 // Open is the inverse of Seal. A failure is never a reason to replace the
 // stored material: callers must surface it (wrong master key, deployment or
 // directory) rather than order new state.
 func (m *Manager) Open(kind, key, tenantID, domainID string, generation int64, sealed []byte) ([]byte, error) {
-	out, err := m.w.Unwrap(sealed, m.aad(kind, key, tenantID, domainID, generation))
+	out, err := keys.OpenWithAAD(m.w, tenantID, sealed, m.aad(kind, key, tenantID, domainID, generation))
 	if err != nil {
 		return nil, fmt.Errorf("certificates: cannot open %s %q: %w", kind, key, err)
 	}

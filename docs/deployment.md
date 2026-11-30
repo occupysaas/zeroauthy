@@ -81,9 +81,15 @@ SDKs require HTTPS. Choose one:
   (next section).
 
 `server.acme` on its own issues certificates for tenants' custom domains, not
-for the base or system hosts. zeroauthy does not send
-`Strict-Transport-Security` in 1.0; add it at your proxy or load balancer if
-you want it.
+for the base or system hosts.
+
+**HSTS.** On TLS it terminates, zeroauthy sends
+`Strict-Transport-Security: max-age=31536000`. Behind a TLS-terminating proxy
+the proxy owns that policy; set `server.hsts: true` to have zeroauthy send the
+header on every response instead (browsers ignore it over plain HTTP).
+`server.hsts_include_subdomains` and `server.hsts_preload` add those
+directives; preload needs include_subdomains, and both bind every subdomain
+of the host to HTTPS for a year, so turn them on only when that holds.
 
 ### Self-signed TLS for testing
 
@@ -187,6 +193,11 @@ from a secret manager). Every server sharing a database needs the same key.
 Use verified TLS to a remote database: pgx defaults to `sslmode=prefer`,
 which an attacker on the network can downgrade, and the MySQL driver sends
 plain text unless you add `tls=true` (or `tls=skip-verify` only for testing).
+At startup zeroauthy warns when a PostgreSQL DSN has no `sslmode` (and no
+`PGSSLMODE`) or uses `disable`, `allow` or `prefer`, or a MySQL DSN has no
+`tls`, `tls=false` or `tls=preferred`, unless every host is loopback or a unix
+socket. `storage.require_tls: true` (`ZEROAUTHY_STORAGE__REQUIRE_TLS=true`)
+refuses to start instead; it is off by default in 1.x.
 Keep passwords out of the config file (`ZEROAUTHY_STORAGE__DSN`).
 
 Schema changes are applied by `zeroauthy migrate` or by

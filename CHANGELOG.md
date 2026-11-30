@@ -8,6 +8,21 @@ All notable changes to zeroauthy are recorded here. The format follows
 
 ### Added
 
+- Security hardening (Plan 45a): sealed values now use envelope v2 under a
+  per-tenant master key (migration 0062; v1 stays readable and `zeroauthy
+  keys rewrap` converts it); server master key rotation with
+  `security.previous_master_keys_file`, online startup rewrap and `zeroauthy
+  keys status|rewrap`; Auth0's `/api/v2/keys/encryption` routes for rekey and
+  customer-provided root keys (`CKM_RSA_AES_KEY_WRAP` import) with a console
+  page; a Linux Landlock, seccomp and rlimit sandbox for the Actions and
+  custom database runners (refuses to start without it unless
+  `runner.unsandboxed`), one shared runner prelude, and retirement of a
+  runner process whose log or mask budget is spent; HSTS on TLS zeroauthy
+  terminates (`server.hsts` behind a proxy); a startup warning or refusal
+  (`storage.require_tls`) for database connections without TLS; and scrubbed,
+  capped, rate-limited storage plugin stderr. See
+  [encryption keys](docs/encryption-keys.md), [Actions](docs/actions.md#linux-sandbox)
+  and [upgrading](docs/upgrading.md).
 - Infrastructure hardening (Plan 45c): durable, replica-shared certificate
   retry schedules (1 minute to 6 hours, ACME `Retry-After` honoured);
   DNS-01 through Cloudflare, Route 53 and RFC 2136 (TSIG) besides

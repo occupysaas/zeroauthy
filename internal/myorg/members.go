@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"errors"
+	"github.com/zeroauthy/zeroauthy/internal/keys"
 	"io"
 	"net/http"
 
@@ -220,8 +221,13 @@ func (h *Handlers) deleteMemberships(w http.ResponseWriter, r *http.Request, c *
 }
 
 // withStore is h on another store view (a transaction).
+// withStore returns a copy of h reading and writing through st, a
+// transaction, with its key wrapper bound to st as well: a wrapper reading
+// the key hierarchy through the outer store would wait on the transaction
+// (Plan 45a).
 func (h *Handlers) withStore(st store.Store) *Handlers {
 	c := *h
 	c.Store = st
+	c.Wrapper = keys.ForStore(h.Wrapper, st)
 	return &c
 }

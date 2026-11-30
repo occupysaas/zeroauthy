@@ -15,123 +15,13 @@
 import './guard.mjs'; // first: refuses unix-domain sockets before any tenant code
 import vm from 'node:vm';
 import readline from 'node:readline';
-import { createRequire, builtinModules } from 'node:module';
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
-import path from 'node:path';
-import os from 'node:os';
-import { AsyncLocalStorage } from 'node:async_hooks';
-
-// Node's permission model does not stop signals to other processes of the
-// same uid (zeroauthy itself, other tenants' runners). Lock those APIs before
-// any Action runs; module objects are shared, so this also covers code that
-// escapes the vm context (D-0022 addendum).
-function lockOut(obj, name, what) {
-  Object.defineProperty(obj, name, {
-    value: () => { throw new Error(`${what} is not available to Actions`); },
-    writable: false, enumerable: false, configurable: false,
-  });
-}
-lockOut(process, 'kill', 'process.kill');
-lockOut(process, '_kill', 'process.kill');
-lockOut(process, '_debugProcess', 'process._debugProcess');
-lockOut(process, '_debugEnd', 'process._debugEnd');
-lockOut(os, 'setPriority', 'os.setPriority');
-
-// Unix-domain socket connections are refused by ./guard.mjs, imported first
-// and shared with the custom database runner (D-0053).
+import { captured, captureLog, requireFor, str } from './prelude.mjs';
 
 const handlers = new Set(['onExecutePostLogin', 'onContinuePostLogin', 'onExecuteCredentialsExchange', 'onExecuteCustomTokenExchange', 'onExecutePreUserRegistration', 'onExecutePostUserRegistration', 'onExecutePostChangePassword', 'onExecutePostChallenge', 'onContinuePostChallenge', 'onExecuteCustomEmailProvider', 'onExecuteCustomPhoneProvider', 'onExecuteSendPhoneMessage', 'onExecuteEventStream']);
 
-// The denylist only gives clear errors; --permission is the control.
-const denied = new Set(['child_process', 'cluster', 'worker_threads', 'inspector', 'vm', 'v8', 'module', 'repl', 'wasi', 'trace_events']);
-const builtinRequire = createRequire(import.meta.url);
-
-// requireFor confines require to Node built-ins and the packages installed
-// in depsRoot/node_modules for one version.
-function requireFor(depsRoot) {
-  const modules = depsRoot ? path.join(path.resolve(depsRoot), 'node_modules') : '';
-  const resolver = modules ? createRequire(path.join(modules, 'noop.js')) : null;
-  return function require(name) {
-    const spec = String(name);
-    if (spec.startsWith('actions:')) throw new Error('Actions Modules cannot require actions:*');
-    const bare = spec.replace(/^node:/, '');
-    if (denied.has(bare)) throw new Error(`module "${bare}" is not available to Actions`);
-    if (spec.startsWith('node:') || builtinModules.includes(bare)) return builtinRequire('node:' + bare);
-    const missing = () => new Error(`module "${spec}" is not a dependency of this Action`);
-    if (!resolver || spec.startsWith('.') || path.isAbsolute(spec)) throw missing();
-    let file;
-    try { file = resolver.resolve(spec); } catch { throw missing(); }
-    if (!file.startsWith(modules + path.sep)) throw missing();
-    return resolver(file);
-  };
-}
-
-// Console output of the current request, returned in its response.
-const captured = new AsyncLocalStorage();
 const maxLogs = 100;
-const maxLogChars = 2048;
-
-function str(v) { try { return String(v); } catch { return '[unprintable]'; } }
-function safeJSON(v) { try { const s = JSON.stringify(v); return s === undefined ? str(v) : s; } catch { return redacted; } }
-// Match logscrub.SensitiveKey before formatting can hide the JSON structure.
-// This operates on an independent diagnostic tree, never the script's values.
-const redacted = '[REDACTED]';
-function sensitiveKey(key) {
-  // Go uses simple Unicode lowercasing; JS expands capital dotted I.
-  return /password|passwd|pwd|secret|token|authorization|apikey|privatekey|credential|otp|recoverycode/.test(key.replace(/\u0130/g, 'i').toLowerCase().replace(/[_\-.]/g, ''));
-}
-function consoleArgs(args) {
-  const path = new WeakSet();
-  let remaining = 8192;
-  function scrub(value, depth) {
-    if (depth > 64 || --remaining < 0) return redacted;
-    if (typeof value === 'string') {
-      const trimmed = value.trim();
-      if (!/^[{["]/.test(trimmed)) return value;
-      // Parsing a diagnostic is bounded too; oversize structured text fails closed.
-      if (trimmed.length > 64 * 1024) return redacted;
-      let decoded;
-      try { decoded = JSON.parse(trimmed); } catch { return value; }
-      const encoded = JSON.stringify(scrub(decoded, depth + 1));
-      // Preserve unchanged strings for Go's original-credential matching. If
-      // a JSON string needs key scrubbing, hide the entire argument: it might
-      // itself be a credential, whose other members must not become visible
-      // after rewriting its original spelling before the Go mask can match.
-      return encoded === JSON.stringify(decoded) ? value : redacted;
-    }
-    if (value === null || typeof value !== 'object') {
-      return typeof value === 'function' || typeof value === 'symbol' ? redacted : value;
-    }
-    if (path.has(value)) return redacted;
-    path.add(value);
-    try {
-      const array = Array.isArray(value);
-      if (array && value.length > remaining) return redacted;
-      const keys = Object.keys(value);
-      if (keys.length > remaining) return redacted;
-      const out = array ? [] : Object.create(null);
-      for (const key of keys) {
-        if (--remaining < 0) return redacted;
-        const descriptor = Object.getOwnPropertyDescriptor(value, key);
-        // Do not invoke user accessors or toJSON while preparing diagnostics.
-        out[key] = sensitiveKey(key) || !descriptor || !('value' in descriptor)
-          ? redacted : scrub(descriptor.value, depth + 1);
-      }
-      return out;
-    } catch { return redacted; }
-    finally { path.delete(value); }
-  }
-  return args.map((value) => {
-    try { return scrub(value, 0); } catch { return redacted; }
-  });
-}
-
-function log(level, args) {
-  const sink = captured.getStore();
-  if (!sink || sink.length >= maxLogs) return;
-  const msg = consoleArgs(args).map((a) => (typeof a === 'string' ? a : safeJSON(a))).join(' ').slice(0, maxLogChars);
-  sink.push(level === 'info' ? msg : level + ': ' + msg);
-}
+function log(level, args) { captureLog(level, args, maxLogs); }
 const logger = (level) => (...a) => log(level, a);
 const console_ = { log: logger('info'), info: logger('info'), warn: logger('warn'), error: logger('error'), debug: logger('debug') };
 

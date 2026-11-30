@@ -352,6 +352,8 @@ func (h *Handlers) CreateAction(w http.ResponseWriter, r *http.Request) {
 	}
 	if err == nil {
 		err = h.Store.WithTx(r.Context(), func(tx store.Store) error {
+			h := h.withKeyStore(tx)
+			_ = h
 			if err := tx.Actions().CreateAction(r.Context(), a); err != nil {
 				return err
 			}

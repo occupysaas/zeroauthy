@@ -32,6 +32,7 @@ import (
 	"github.com/zeroauthy/zeroauthy/internal/eventstream"
 	"github.com/zeroauthy/zeroauthy/internal/federation"
 	"github.com/zeroauthy/zeroauthy/internal/federation/script"
+	"github.com/zeroauthy/zeroauthy/internal/httpx"
 	"github.com/zeroauthy/zeroauthy/internal/identity"
 	"github.com/zeroauthy/zeroauthy/internal/jobs"
 	"github.com/zeroauthy/zeroauthy/internal/keys"
@@ -57,12 +58,14 @@ import (
 	"github.com/zeroauthy/zeroauthy/internal/session"
 	"github.com/zeroauthy/zeroauthy/internal/storage"
 	"github.com/zeroauthy/zeroauthy/internal/store"
+	"github.com/zeroauthy/zeroauthy/internal/store/sqlstore"
 	"github.com/zeroauthy/zeroauthy/internal/system"
 	"github.com/zeroauthy/zeroauthy/internal/tenant"
 	"github.com/zeroauthy/zeroauthy/internal/tenantsetup"
 )
 
 type App struct {
+	keyHierarchy *keys.TenantWrapper
 	logout       *logout.Service
 	cfg          *config.Config
 	log          *slog.Logger
@@ -118,6 +121,12 @@ func New(ctx context.Context, cfg *config.Config, log *slog.Logger, opts ...Opti
 	masterKey, err := MasterKey(cfg, log)
 	if err != nil {
 		return nil, err
+	}
+	if risk := sqlstore.TransportRisk(cfg.Storage.DSN); risk != "" {
+		if cfg.Storage.RequireTLS {
+			return nil, errors.New("app: storage.require_tls is set and " + risk)
+		}
+		log.Warn("storage: " + risk + "; storage.require_tls=true refuses such connections")
 	}
 	st, err := storage.Open(ctx, cfg.Storage.DSN)
 	if err != nil {
@@ -212,9 +221,20 @@ func build(ctx context.Context, cfg *config.Config, log *slog.Logger, st store.S
 	if err := federation.PreflightMicrosoftIdentities(ctx, st); err != nil {
 		return nil, err
 	}
-	wrapper, err := keys.NewLocalWrapper(masterKey)
+	previous, err := cfg.Security.PreviousMasterKeyBytes()
 	if err != nil {
 		return nil, err
+	}
+	wrapper, err := keys.NewTenantWrapper(ctx, st, masterKey, previous)
+	if err != nil {
+		return nil, err
+	}
+	wrapper.TLSDeploymentID = cfg.Server.ACME.DeploymentID
+	wrapper.TLSDirectoryURL = cfg.Server.ACME.DirectoryURL
+	if n, err := wrapper.RewrapRoots(ctx); err != nil {
+		return nil, fmt.Errorf("app: %w", err)
+	} else {
+		log.Info("key hierarchy root rewrap completed", "rewrapped", n)
 	}
 	if err := keys.CheckMasterKey(ctx, st, wrapper); err != nil {
 		return nil, fmt.Errorf("app: %w", err)
@@ -333,6 +353,8 @@ func build(ctx context.Context, cfg *config.Config, log *slog.Logger, st store.S
 	}
 
 	// The runner starts no Node process until a script runs.
+	cfg.CustomDB.Unsandboxed = cfg.Runner.Unsandboxed
+	cfg.Actions.Unsandboxed = cfg.Runner.Unsandboxed
 	runner, err := customdb.NewNodeRunner(cfg.CustomDB, log)
 	if err != nil {
 		return nil, err
@@ -441,6 +463,7 @@ func build(ctx context.Context, cfg *config.Config, log *slog.Logger, st store.S
 	buildsOwned = true
 	eventDeliveryWorker := eventstream.NewWorker(st, wrapper, events.Config{AllowPrivateNetworks: cfg.Events.AllowPrivateNetworks, AllowInsecureHTTP: cfg.Events.AllowInsecureHTTP}, nil, eventstream.NewActionRunner(engine), log)
 	return &App{
+		keyHierarchy: wrapper,
 		logout:       logoutService,
 		profiles:     profiles,
 		tls:          tlsManager,
@@ -578,8 +601,10 @@ func (a *App) Handler() http.Handler { return a.handler }
 // cannot hold connections open indefinitely.
 func (a *App) httpServer() *http.Server {
 	return &http.Server{
-		Addr:              a.cfg.Server.Listen,
-		Handler:           a.handler,
+		Addr: a.cfg.Server.Listen,
+		Handler: httpx.HSTS(httpx.HSTSConfig{
+			Proxied: a.cfg.Server.HSTS, IncludeSubDomains: a.cfg.Server.HSTSIncludeSubdomains, Preload: a.cfg.Server.HSTSPreload,
+		}, a.handler),
 		ReadHeaderTimeout: 10 * time.Second,
 		ReadTimeout:       30 * time.Second,
 		WriteTimeout:      30 * time.Second,

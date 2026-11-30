@@ -441,6 +441,7 @@ func (h *Handlers) CompleteMFAReset(w http.ResponseWriter, r *http.Request, res 
 		}
 		local := *h
 		local.Store = tx
+		local.Wrapper = keys.ForStore(h.Wrapper, tx)
 		current, e := local.PendingMFA(r.Context(), r, res, txn, nil)
 		if e != nil {
 			return e

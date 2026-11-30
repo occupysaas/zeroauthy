@@ -27,7 +27,7 @@ func (m *Manager) backfill(ctx context.Context, tenantID string, ks []*store.Sig
 		if len(k.CertificateDER) != 0 {
 			continue
 		}
-		plain, err := unseal(m.wrap, k.PrivateKey, aad(tenantID, k.KID))
+		plain, err := unsealTenant(m.wrap, tenantID, k.PrivateKey, aad(tenantID, k.KID))
 		if err != nil {
 			return fmt.Errorf("keys: backfill %s: %w", k.KID, err)
 		}

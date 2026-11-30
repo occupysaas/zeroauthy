@@ -908,6 +908,7 @@ func Recipients(ctx context.Context, st store.Store, name string) ([]string, err
 // importMFA runs inside the import's transaction; validation occurs before any
 // user write. Upsert replaces supplied factor types and preserves other types.
 func (p Importer) importMFA(ctx context.Context, tx store.Store, u *store.User, f *fields) error {
+	kw := keys.ForStore(p.Wrapper, tx) // seals inside the caller's transaction
 	if !f.hasMFAFactors || len(f.mfaFactors) == 0 {
 		return nil
 	}
@@ -930,7 +931,7 @@ func (p Importer) importMFA(ctx context.Context, tx store.Store, u *store.User, 
 		switch factor.typ {
 		case "totp":
 			var err error
-			a.SealedSecret, err = mfa.SealTOTPSecret(p.Wrapper, u.TenantID, u.UserID, a.ID, factor.value)
+			a.SealedSecret, err = mfa.SealTOTPSecret(kw, u.TenantID, u.UserID, a.ID, factor.value)
 			if err != nil {
 				return err
 			}

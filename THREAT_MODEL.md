@@ -35,7 +35,7 @@ Last reviewed: 2026-11-18 (Plan 36 enterprise federation additions)
 | Internet → tenant hosts | Anyone: browsers, apps, attackers on the Authentication API, hosted login and Management API | Tenant chosen by host name; PKCE (S256 only); per-transaction CSRF tokens on hosted forms; nonce-based CSP; CORS allow-lists; request rate limits and [attack protection](docs/attack-protection.md) |
 | Tenant administrators → their tenant | Management API clients | Client-credentials tokens only for the tenant's own Management API; Auth0 scopes; unknown fields refused; every write logged with its actor ([Management API](docs/management-api.md)) |
 | Operators → all tenants | Console users | System tenant only; authorization code with PKCE; operator re-checked on every request; per-tenant operator lists ([console](docs/console.md)) |
-| Tenant code → the server host | Actions, custom-database and social profile scripts | Separate Node process per tenant, Node permission model, empty environment, timeouts; **not a boundary for hostile code** on its own ([Actions](docs/actions.md), [custom databases](docs/custom-db.md)) |
+| Tenant code → the server host | Actions, custom-database and social profile scripts | Separate Node process per tenant, Node permission model, empty environment, timeouts; on Linux a Landlock/seccomp/rlimit sandbox (refuses to start without it unless opted out); **TCP egress stays open** ([Actions](docs/actions.md), [custom databases](docs/custom-db.md)) |
 | Tenant content → parsers and renderers | Templates, branding CSS, user imports, search queries, WebAuthn data | Bounded Liquid subset, HTML and CSS validators, size and nesting limits, parameterized SQL, fuzz targets |
 | zeroauthy → the network | Log streams, event-stream webhooks, email and SMS providers, social and OIDC connections, ACME, CAPTCHA and breached-password checks | HTTPS, connections pinned to public addresses, no redirects; operators can relax some of these |
 | Reverse proxy → zeroauthy | `X-Forwarded-*` headers | Trusted only from `trusted_proxy_cidrs` ([deployment](docs/deployment.md)) |
@@ -58,7 +58,7 @@ limits), **Operator** (depends on deployment configuration), **Gap**
 | **Tampering:** malicious dependency | Go modules, npm, Actions, base images | go.sum and lockfiles, install scripts off, cooldown, dependency review, govulncheck | Partial: `console/dist` is committed, so review its diffs; base images are referenced by tag |
 | **Tampering:** script or markup injection in hosted pages | Branding, templates, CSS | Validators reject scripts, dangerous elements and unknown CSS; substitutions escaped; CSP | Partial: email templates need explicit `escape` for user text ([email](docs/email.md)) |
 | **Repudiation:** unattributed Management API changes | Tenant logs | Every write logged with its actor | Partial: log recording is asynchronous and can drop events ([logs](docs/logs.md)) |
-| **Information disclosure:** database copy plus master key | Storage, backups | Envelope encryption; tokens and codes stored as hashes; key kept apart from backups | Gap: the master key can't be rotated in 1.0; a leak means reinstalling |
+| **Information disclosure:** database copy plus master key | Storage, backups | Envelope encryption under per-tenant master keys; tokens and codes stored as hashes; key kept apart from backups; root rotation with online rewrap and optional customer-provided roots ([encryption keys](docs/encryption-keys.md)) | Partial: rotation must be completed (`zeroauthy keys rewrap`) and old roots removed before a leaked key stops opening a stolen copy |
 | **Information disclosure:** secrets in logs | Server and tenant logs, log streams | Log scrubbing of secret-like fields and registered values | Partial: encoded or split secrets aren't caught |
 | **Information disclosure:** cross-tenant reads | Management API, storage | Tenant-scoped queries; sealed values bound to their tenant; tokens limited to their tenant | Mitigated |
 | **Information disclosure:** server-side request forgery | Outbound requests | HTTPS, public addresses only, no redirects | Mitigated by default; Operator: opt-outs exist, and tenant code has open TCP egress |
@@ -66,7 +66,7 @@ limits), **Operator** (depends on deployment configuration), **Gap**
 | **Denial of service:** request floods | Authentication API | Per-tenant, per-address token buckets with bounded memory | Partial: per process; the Management API and console aren't rate limited; volume floods are out of scope |
 | **Denial of service:** expensive input | Search, CBOR/COSE, templates, imports, PAR | Size, term and nesting limits; bounded templates; fuzz targets | Mitigated |
 | **Denial of service:** tenant code exhausting the host | Actions, custom databases | Timeouts, heap limit, per-tenant processes | Operator: Buffers, total memory and disk aren't capped; use cgroups and quotas |
-| **Elevation of privilege:** tenant code escaping to the server or other tenants | Node runner | Node permission model, no child processes, workers or addons, per-tenant processes | Operator: run untrusted tenants under a dedicated uid or container |
+| **Elevation of privilege:** tenant code escaping to the server or other tenants | Node runner | Node permission model, no child processes, workers or addons, per-tenant processes; on Linux no-new-privs, Landlock (other tenants' directories unreadable), a seccomp allowlist (no exec, raw sockets or ptrace) and rlimits | Operator: still run untrusted tenants under a dedicated uid or container; the kernel sandbox does not filter TCP destinations (K4) |
 | **Elevation of privilege:** a tenant token reaching other tenants or the system API | Management and system APIs | Audience bound to the tenant's own API; system API takes operator tokens only | Mitigated |
 | **Elevation of privilege:** pull requests gaining CI privileges | GitHub Actions | `pull_request` only (no `pull_request_target`), least-privilege tokens, no persisted credentials, zizmor in CI | Mitigated |
 | **Elevation of privilege:** access kept after a block or password change | Sessions, tokens | Refresh and password grants refused for blocked users; sessions and refresh tokens can be revoked through the Management API | Gap: neither a password change nor a block ends sessions or refresh tokens by itself, and issued access tokens stay valid until they expire ([Management API](docs/management-api.md)) |
@@ -107,8 +107,9 @@ See [DPoP](docs/dpop.md) for settings and validation responsibilities.
 
 ## Other documented gaps
 
-- No `Strict-Transport-Security` header; add it at the proxy
-  ([deployment](docs/deployment.md)).
+- `Strict-Transport-Security` is sent only on TLS zeroauthy terminates,
+  or everywhere with `server.hsts`; behind a proxy set one of them
+  ([deployment](docs/deployment.md#tls)).
 - Request rate limits and device-flow counters are per process; shared
   counters are planned (Plan 45).
 - Passkey registration doesn't verify attestation and has no authenticator
@@ -131,7 +132,8 @@ These are out of scope for vulnerability reports (SECURITY.md) when ignored:
   that covers metadata services, memory limits and disk quotas, and password
   authentication for the database ([Actions](docs/actions.md),
   [custom databases](docs/custom-db.md)).
-- Use verified TLS to the database, add HSTS at the proxy, and divide rate
+- Use verified TLS to the database (`storage.require_tls` enforces TLS),
+  send HSTS (at the proxy or with `server.hsts`), and divide rate
   limits by the number of replicas ([deployment](docs/deployment.md)).
 - Only install storage plugins you trust.
 

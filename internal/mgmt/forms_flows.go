@@ -223,6 +223,8 @@ func (h *Handlers) UpdateForm(w http.ResponseWriter, r *http.Request, id string)
 	}
 	var out *store.Form
 	err = h.Store.WithTx(r.Context(), func(tx store.Store) error {
+		h := h.withKeyStore(tx)
+		_ = h
 		repo, err := store.FormsFlows(r.Context(), tx)
 		if err != nil {
 			return err
@@ -343,6 +345,8 @@ func (h *Handlers) UpdateFlow(w http.ResponseWriter, r *http.Request, id string)
 	}
 	var out *store.Flow
 	err = h.Store.WithTx(r.Context(), func(tx store.Store) error {
+		h := h.withKeyStore(tx)
+		_ = h
 		repo, err := store.FormsFlows(r.Context(), tx)
 		if err != nil {
 			return err
@@ -439,6 +443,8 @@ func (h *Handlers) DeleteFlow(w http.ResponseWriter, r *http.Request, id string)
 	}
 	tid := resolved(r).ID
 	err := h.Store.WithTx(r.Context(), func(tx store.Store) error {
+		h := h.withKeyStore(tx)
+		_ = h
 		repo, err := store.FormsFlows(r.Context(), tx)
 		if err != nil {
 			return err
@@ -678,6 +684,8 @@ func (h *Handlers) UpdateFlowsVaultConnection(w http.ResponseWriter, r *http.Req
 	}
 	var out *store.FlowVaultConnection
 	err = h.Store.WithTx(r.Context(), func(tx store.Store) error {
+		h := h.withKeyStore(tx)
+		_ = h
 		repo, err := store.FormsFlows(r.Context(), tx)
 		if err != nil {
 			return err

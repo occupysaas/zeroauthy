@@ -10,6 +10,7 @@ import Field from '../../ui/Field.vue'
 import Modal from '../../ui/Modal.vue'
 import Pager from '../roles/Pager.vue'
 import ActionNav from './ActionNav.vue'
+import RunnerSandbox from './RunnerSandbox.vue'
 import { triggerCode } from './templates'
 import { buildStatusKey, useActionContext } from './context'
 const { t } = useI18n(), router = useRouter(), ctx = useActionContext(), { api, tenant, key, capture, current } = ctx
@@ -68,6 +69,7 @@ function goto(n: number) { page.value = n; void load() }
     <ActionNav />
     <div class="row"><h1>{{ t('actions.title') }}</h1><span class="flex-1" /><Button variant="primary" @click="creating = true">{{ t('actions.create') }}</Button></div>
     <p class="muted">{{ t('actions.libraryHint') }}</p>
+    <RunnerSandbox />
     <Banner v-if="error" kind="error">{{ error }} <Button @click="load">{{ t('retry') }}</Button></Banner>
     <p v-if="loading" role="status">{{ t('loading') }}</p>
     <template v-else>

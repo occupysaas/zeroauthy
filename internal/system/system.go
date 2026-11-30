@@ -91,6 +91,7 @@ func Ensure(ctx context.Context, st store.Store, cfg Config) (*store.Tenant, err
 }
 
 func ensure(ctx context.Context, st store.Store, host string, now time.Time, w keys.Wrapper) (*store.Tenant, error) {
+	w = keys.ForStore(w, st)
 	if existing, err := st.Tenants().GetByName(ctx, tenant.SystemName); err == nil && !existing.Reserved {
 		return nil, fmt.Errorf("a tenant named %q exists that is not zeroauthy's system tenant; rename or delete it", tenant.SystemName)
 	} else if err != nil && !errors.Is(err, store.ErrNotFound) {

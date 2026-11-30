@@ -150,6 +150,8 @@ func (h *Handlers) CreateOrganizationInvitation(w http.ResponseWriter, r *http.R
 	in.ExpiresAt = in.CreatedAt.Add(lifetime)
 	var ticket orglogin.InvitationTicket
 	err = h.Store.WithTx(r.Context(), func(tx store.Store) error {
+		h := h.withKeyStore(tx)
+		_ = h
 		if _, err := invitationOrg(r, tx, id); err != nil {
 			return err
 		}
@@ -213,6 +215,8 @@ func (h *Handlers) GetOrganizationInvitation(w http.ResponseWriter, r *http.Requ
 
 	var out map[string]any
 	err = h.Store.WithTx(r.Context(), func(tx store.Store) error {
+		h := h.withKeyStore(tx)
+		_ = h
 		if _, err := invitationOrg(r, tx, id); err != nil {
 			return err
 		}
@@ -246,6 +250,8 @@ func (h *Handlers) DeleteOrganizationInvitation(w http.ResponseWriter, r *http.R
 		return
 	}
 	err := h.Store.WithTx(r.Context(), func(tx store.Store) error {
+		h := h.withKeyStore(tx)
+		_ = h
 		if _, err := invitationOrg(r, tx, id); err != nil {
 			return err
 		}
@@ -287,6 +293,8 @@ func (h *Handlers) ListOrganizationInvitations(w http.ResponseWriter, r *http.Re
 	}
 	items := make([]map[string]any, 0)
 	err = h.Store.WithTx(r.Context(), func(tx store.Store) error {
+		h := h.withKeyStore(tx)
+		_ = h
 		if _, err := invitationOrg(r, tx, id); err != nil {
 			return err
 		}

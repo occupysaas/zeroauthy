@@ -195,6 +195,8 @@ func (s *Service) beginEnroll(ctx context.Context, tid, uid string, a *store.Aut
 		a.Email = user.Email
 	}
 	create := func(tx store.Store) error {
+		s := s.WithStore(tx)
+		_ = s
 		if s.newFactorOnly {
 			if _, e := tx.Users().GetForUpdate(ctx, tid, uid); e != nil {
 				return e
@@ -383,6 +385,8 @@ func (s *Service) check(ctx context.Context, tid, uid string, c *Challenge, proo
 	outcome := "refund"
 	var proofErr error
 	err = s.st.WithTx(ctx, func(tx store.Store) error {
+		s := s.WithStore(tx)
+		_ = s
 		// All enrollment confirmations share the same user lock, including ordinary
 		// allow-multiple enrollment. Acquire it before any authenticator snapshot so
 		// a restricted ticket cannot race another confirmation past its predicate.
@@ -453,7 +457,7 @@ func (s *Service) check(ctx context.Context, tid, uid string, c *Challenge, proo
 			if s.sealer == nil {
 				return errSealing
 			}
-			plain, e := s.sealer.Unwrap(current.SealedSecret, totpAAD(tid, uid, current.ID))
+			plain, e := keys.OpenWithAAD(s.sealer, tid, current.SealedSecret, totpAAD(tid, uid, current.ID))
 			if e != nil {
 				return errSealing
 			}
@@ -565,6 +569,8 @@ func (s *Service) Recover(ctx context.Context, tid, uid, code string) (next stri
 	ctx = logscrub.WithCredentials(ctx, code)
 	outcome := "refund"
 	err = s.st.WithTx(ctx, func(tx store.Store) error {
+		s := s.WithStore(tx)
+		_ = s
 		if s.proofCommit != nil {
 			if _, e := tx.Users().GetForUpdate(ctx, tid, uid); e != nil {
 				return e
@@ -630,6 +636,8 @@ func (s *Service) Recover(ctx context.Context, tid, uid, code string) (next stri
 // Unenroll removes a tenant/user-owned method and invalidates remembered MFA.
 func (s *Service) Unenroll(ctx context.Context, tid, uid, id string) error {
 	err := s.st.WithTx(ctx, func(tx store.Store) error {
+		s := s.WithStore(tx)
+		_ = s
 		if e := tx.MFA().DeleteAuthenticator(ctx, tid, uid, id); e != nil {
 			return e
 		}
@@ -674,7 +682,7 @@ func (s *Service) BeginOTPChallenge(ctx context.Context, tid, uid, code string, 
 		if s.sealer == nil {
 			return nil, errSealing
 		}
-		plain, e := s.sealer.Unwrap(a.SealedSecret, totpAAD(tid, uid, a.ID))
+		plain, e := keys.OpenWithAAD(s.sealer, tid, a.SealedSecret, totpAAD(tid, uid, a.ID))
 		if e != nil {
 			return nil, errSealing
 		}

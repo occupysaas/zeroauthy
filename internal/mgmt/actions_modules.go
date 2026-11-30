@@ -196,6 +196,8 @@ func (h *Handlers) CreateActionModule(w http.ResponseWriter, r *http.Request) {
 	}
 	if err == nil {
 		err = h.Store.WithTx(r.Context(), func(tx store.Store) error {
+			h := h.withKeyStore(tx)
+			_ = h
 			if err := tx.Actions().CreateModule(r.Context(), m); err != nil {
 				return err
 			}

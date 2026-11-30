@@ -69,7 +69,7 @@ func (h *Handlers) MFAOperation(w http.ResponseWriter, r *http.Request, op, uid,
 			return
 		}
 		enabled := body.(map[string]any)["enabled"].(bool)
-		err = h.guardianWrite(r, func(g *store.GuardianSettings) error { g.Factors[id] = enabled; return nil })
+		err = h.guardianWrite(r, func(_ *Handlers, g *store.GuardianSettings) error { g.Factors[id] = enabled; return nil })
 		if err != nil {
 			h.mfaFail(w, r, err)
 			return
@@ -93,7 +93,7 @@ func (h *Handlers) MFAOperation(w http.ResponseWriter, r *http.Request, op, uid,
 		for _, v := range body.([]any) {
 			out = append(out, v.(string))
 		}
-		err = h.guardianWrite(r, func(g *store.GuardianSettings) error { g.Policies = out; return nil })
+		err = h.guardianWrite(r, func(_ *Handlers, g *store.GuardianSettings) error { g.Policies = out; return nil })
 		if err != nil {
 			h.mfaFail(w, r, err)
 			return
@@ -186,8 +186,12 @@ func (h *Handlers) mfaFail(w http.ResponseWriter, r *http.Request, err error) {
 		Fail(w, err)
 	}
 }
-func (h *Handlers) guardianWrite(r *http.Request, fn func(*store.GuardianSettings) error) error {
+
+// guardianWrite runs fn on the tenant's Guardian settings in a transaction;
+// fn receives handlers bound to that transaction and must seal through them.
+func (h *Handlers) guardianWrite(r *http.Request, fn func(*Handlers, *store.GuardianSettings) error) error {
 	return h.Store.WithTx(r.Context(), func(tx store.Store) error {
+		h := h.withKeyStore(tx)
 		t, err := tx.Tenants().Get(r.Context(), resolved(r).ID)
 		if err != nil {
 			return err
@@ -208,7 +212,7 @@ func (h *Handlers) guardianWrite(r *http.Request, fn func(*store.GuardianSetting
 		if g.SealedSecrets == nil {
 			g.SealedSecrets = map[string][]byte{}
 		}
-		if err = fn(g); err != nil {
+		if err = fn(h, g); err != nil {
 			return err
 		}
 		return tx.MFA().PutGuardian(r.Context(), g, g.Version)

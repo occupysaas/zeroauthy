@@ -389,7 +389,7 @@ func TestSSERealServerFlushAndWriteDeadline(t *testing.T) {
 	}
 	resp.Body.Close()
 	sseDone(t, done)
-	if len(h.sseConnections) != 0 {
+	if len(h.runtime().sseConnections) != 0 {
 		t.Fatal("real disconnect leaked slot")
 	}
 }
@@ -460,7 +460,7 @@ func TestSSEStoreErrorsAndRelease(t *testing.T) {
 			if strings.Contains(diagnostics.String(), "SECRET_STORE") {
 				t.Fatal("storage diagnostic leaked:", diagnostics.String())
 			}
-			if len(h.sseConnections) != 0 {
+			if len(h.runtime().sseConnections) != 0 {
 				t.Fatal("connection leaked")
 			}
 		})
@@ -482,7 +482,7 @@ func TestSSEStoreErrorsAndRelease(t *testing.T) {
 				t.Fatal(m)
 			}
 			sseDone(t, done)
-			if len(h.sseConnections) != 0 || c.stopped.Load() != 1 {
+			if len(h.runtime().sseConnections) != 0 || c.stopped.Load() != 1 {
 				t.Fatal("resource leak")
 			}
 		})
@@ -492,7 +492,7 @@ func TestSSEWriterErrorReleasesConnection(t *testing.T) {
 	h, _, _ := sseEnv(t)
 	w := &sseTestWriter{header: make(http.Header), fail: true}
 	h.SubscribeEvents(w, sseReq(t.Context(), "", "", "sse"))
-	if len(h.sseConnections) != 0 {
+	if len(h.runtime().sseConnections) != 0 {
 		t.Fatal("writer error leaked semaphore")
 	}
 }
@@ -692,7 +692,7 @@ func TestSSECapabilityProbe(t *testing.T) {
 		if w.Code != tc.want || strings.Contains(w.Body.String(), "SECRET") || strings.Contains(diagnostics.String(), "SECRET") {
 			t.Fatal(w.Code, w.Body, diagnostics.String())
 		}
-		if len(h.sseConnections) != 0 {
+		if len(h.runtime().sseConnections) != 0 {
 			t.Fatal("probe consumed connection slot")
 		}
 	}
@@ -721,7 +721,7 @@ func TestSSEFlushFailureReleasesTicker(t *testing.T) {
 	w.flushErr.Store(true)
 	c.advance(15 * time.Second)
 	sseDone(t, done)
-	if c.stopped.Load() != 1 || len(h.sseConnections) != 0 {
+	if c.stopped.Load() != 1 || len(h.runtime().sseConnections) != 0 {
 		t.Fatal("flush failure leaked resources")
 	}
 }

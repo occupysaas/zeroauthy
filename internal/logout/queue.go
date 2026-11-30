@@ -36,7 +36,12 @@ type payload struct {
 	Deadline              time.Time
 }
 
-func (s *Service) WithStore(st store.Store) *Service { copy := *s; copy.Store = st; return &copy }
+func (s *Service) WithStore(st store.Store) *Service {
+	copy := *s
+	copy.Store = st
+	copy.Wrapper = keys.ForStore(s.Wrapper, st)
+	return &copy
+}
 func subscribed(settings *store.OIDCLogout, why Initiator) bool {
 	if settings == nil || len(settings.BackchannelURLs) != 1 {
 		return false

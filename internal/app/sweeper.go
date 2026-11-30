@@ -237,6 +237,11 @@ func (a *App) sweepLoop(ctx context.Context, every time.Duration) {
 		case <-ctx.Done():
 			return
 		case <-t.C:
+			if a.keyHierarchy != nil {
+				if err := a.keyHierarchy.ContinueRekeys(ctx); err != nil {
+					a.log.Error("continue encryption rekey", "err", err)
+				}
+			}
 			n, err := sweep(logs.WithRecorder(ctx, a.logs), a.store, time.Now().UTC(), a.logout)
 			if err != nil {
 				a.log.Error("purge expired records", "err", err)

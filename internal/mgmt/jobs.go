@@ -534,6 +534,8 @@ func (h *Handlers) createImportJob(r *http.Request, j *store.Job) error {
 	ctx := r.Context()
 	for range 5 {
 		err := h.Store.WithTx(ctx, func(tx store.Store) error {
+			h := h.withKeyStore(tx)
+			_ = h
 			n, err := tx.Jobs().CountActive(ctx, j.TenantID, store.JobUsersImport)
 			if err != nil {
 				return err

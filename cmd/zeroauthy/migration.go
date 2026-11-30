@@ -79,15 +79,21 @@ func newMigrationBootstrapCmd() *cobra.Command {
 			if err != nil {
 				return errors.New("migration bootstrap: master key unavailable")
 			}
-			wrapper, err := keys.NewLocalWrapper(masterKey)
-			if err != nil {
-				return errors.New("migration bootstrap: master key unavailable")
-			}
+
 			st, err := storage.Open(cmd.Context(), cfg.Storage.DSN)
 			if err != nil {
 				return errors.New("migration bootstrap: storage unavailable")
 			}
 			defer st.Close()
+			previous, err := cfg.Security.PreviousMasterKeyBytes()
+			if err != nil {
+				return err
+			}
+			wrapper, err := keys.NewTenantWrapper(cmd.Context(), st, masterKey, previous)
+			if err != nil {
+				return err
+			}
+
 			if m, ok := st.(storage.Migrator); ok {
 				if err := m.CheckSchema(cmd.Context()); err != nil {
 					return errors.New("migration bootstrap: storage schema is not ready")
