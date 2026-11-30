@@ -9,6 +9,7 @@ export const locales: readonly { code: string; name: string; beta?: boolean }[] 
   { code: 'en', name: 'English' },
   { code: 'fr', name: 'Français', beta: true },
   { code: 'de', name: 'Deutsch', beta: true },
+  { code: 'es', name: 'Español', beta: true },
 ]
 
 export type Locale = string
