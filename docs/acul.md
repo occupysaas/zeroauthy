@@ -51,7 +51,7 @@ with OR. A request that matches no filter gets the standard page.
   your stylesheet origins, fonts from preloaded font origins, images from
   `https:` and `data:`, forms only to zeroauthy and this transaction's
   callback origin, no framing, `base-uri 'none'`. `unsafe-inline` and
-  `unsafe-eval` never appear. Also `Referrer-Policy: no-referrer`,
+  `unsafe-eval` never appear. Also `Referrer-Policy: same-origin` (no referrer leaves zeroauthy; `no-referrer` would make browsers send `Origin: null` on the form post),
   `X-Content-Type-Options: nosniff`, `Cache-Control: no-store`.
 - **Context:** embedded as JSON in a non-executable
   `<script type="application/json">` element with `<`, `>`, `&`, U+2028 and
