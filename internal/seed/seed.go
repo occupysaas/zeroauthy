@@ -214,6 +214,7 @@ type Scope struct {
 }
 
 type Client struct {
+	Metadata map[string]string `yaml:"client_metadata"`
 	// MyOrganizationConfiguration is my_organization_configuration (Plan 42b).
 	MyOrganizationConfiguration map[string]any `yaml:"my_organization_configuration"`
 	OIDCLogout                  map[string]any `yaml:"oidc_logout"`
@@ -298,7 +299,7 @@ func (c *Client) spec() clientrules.Spec {
 		// Normalize needs a confidential method; the stored one stays empty.
 		method = store.AuthMethodClientSecretPost
 	}
-	return clientrules.Spec{
+	return clientrules.Spec{Metadata: maps.Clone(c.Metadata),
 		TokenQuota: c.tokenQuota, Addons: c.addons.Clone(), ClientAliases: slices.Clone(c.ClientAliases), AsyncApprovalNotificationChannels: slices.Clone(c.AsyncApprovalNotificationChannels), FormTemplate: c.FormTemplate, OIDCLogout: c.oidcLogout.Clone(), OIDCSupport: c.oidcSupport.Clone(), IDTokenAlg: alg,
 		Name: c.Name, AppType: c.AppType, TokenEndpointAuthMethod: method,
 		OrganizationUsage: c.OrganizationUsage, OrganizationRequireBehavior: c.OrganizationRequireBehavior, OrganizationDiscoveryMethods: slices.Clone(c.OrganizationDiscoveryMethods),

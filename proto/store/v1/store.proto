@@ -167,6 +167,9 @@ service StoreService {
   // key_hierarchy.v1: opaque sealed hierarchy records and revision CAS.
   rpc KeyHierarchyCapabilities(PingRequest) returns (EventsCapabilitiesResult);
   rpc KeyHierarchyCall(CIBACallRequest) returns (CIBACallResult);
+  // prompt_rendering.v1: atomic rendering configuration repository.
+  rpc PromptRenderingsCapabilities(PingRequest) returns (EventsCapabilitiesResult);
+  rpc PromptRenderingsCall(CIBACallRequest) returns (CIBACallResult);
   rpc NetworkACLsCapabilities(PingRequest) returns (EventsCapabilitiesResult);
   rpc NetworkACLsCall(CIBACallRequest) returns (CIBACallResult);
   // device_credentials.v1: public key storage only.
@@ -838,6 +841,7 @@ message Client {
   string id_token_alg = 34; // empty = RS256; non-RS256 requires oidc_logout.v1
   // Plan 41c; absent = unset (field 38 is Plan 41b's external_metadata); writes require ciba.v1
   repeated string async_approval_notification_channels = 39;
+  map<string,string> client_metadata = 40;
   bytes addons = 35; // store.ClientAddons JSON (Plan 37a); writes require saml.v1
   repeated string client_aliases = 36; // Plan 37b, unique per tenant; writes require wsfed.v1
   string form_template = 37; // Plan 37b, stored only; writes require wsfed.v1

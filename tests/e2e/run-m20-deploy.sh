@@ -5,6 +5,10 @@ exec 9>/tmp/zeroauthy-e2e8443.lock
 flock 9
 cd "$(dirname "$0")/../.."
 
+# The regular CI lane installs the pinned CLI on PATH; local callers may override it.
+export AUTH0_BIN="${AUTH0_BIN:-$(command -v auth0)}"
+"$AUTH0_BIN" --version | grep -q '^auth0 version 1\.37\.0 ' || { echo 'e2e-deploy needs auth0-cli 1.37.0' >&2; exit 1; }
+
 work="$(mktemp -d)"
 mkdir -p "$work/mail"
 pids=()

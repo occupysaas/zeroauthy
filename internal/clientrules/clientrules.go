@@ -83,6 +83,7 @@ var strictGrantTypes = []string{GrantAuthorizationCode, GrantRefreshToken, Grant
 // Spec is a client's settings. Empty strings and nil pointers mean "the
 // default", which Normalize fills in.
 type Spec struct {
+	Metadata                 map[string]string
 	Addons                   *store.ClientAddons
 	ClientAliases            []string // Plan 37b
 	FormTemplate             string   // Plan 37b, stored only
@@ -456,6 +457,7 @@ func CheckImmutable(c *store.Client, s *Spec) error {
 // Apply copies a normalized s into c. It leaves the identity (tenant,
 // client ID, creation time, origin) and the secrets alone.
 func Apply(c *store.Client, s *Spec) {
+	c.Metadata = maps.Clone(s.Metadata)
 	c.Addons = s.Addons.Clone()
 	c.ClientAliases = slices.Clone(s.ClientAliases)
 	c.AsyncApprovalNotificationChannels = slices.Clone(s.AsyncApprovalNotificationChannels)
@@ -502,7 +504,7 @@ func Apply(c *store.Client, s *Spec) {
 // of an update.
 func FromClient(c *store.Client) Spec {
 	firstParty := c.IsFirstParty
-	s := Spec{
+	s := Spec{Metadata: maps.Clone(c.Metadata),
 		Addons: c.Addons.Clone(), ClientAliases: slices.Clone(c.ClientAliases), AsyncApprovalNotificationChannels: slices.Clone(c.AsyncApprovalNotificationChannels), FormTemplate: c.FormTemplate, OIDCLogout: c.OIDCLogout.Clone(), IDTokenAlg: c.IDTokenAlg, OIDCSupport: c.OIDCSupport.Clone(),
 		Mobile:            c.Mobile.Clone(),
 		TokenQuota:        cloneTokenQuota(c.TokenQuota),

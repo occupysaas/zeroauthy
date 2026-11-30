@@ -30907,7 +30907,7 @@ components:
           description: A secret to set instead of a generated one (confidential applications only).
         description: {description: Accepted and ignored.}
         logo_uri: {description: Accepted and ignored.}
-        client_metadata: {description: Accepted and ignored.}
+        client_metadata: {type: object, additionalProperties: {type: string}, description: Public application metadata used by ACUL filters.}
         sso: {description: Accepted and ignored.}
         sso_disabled: {description: Accepted and ignored.}
         cross_origin_authentication: {description: Accepted and ignored.}
@@ -31025,6 +31025,7 @@ components:
       description: An application.
       required: [tenant, client_id, name, app_type, is_first_party, oidc_conformant, callbacks, allowed_logout_urls, web_origins, allowed_origins, grant_types, token_endpoint_auth_method, jwt_configuration, refresh_token, global, callback_url_template, require_pushed_authorization_requests]
       properties:
+        client_metadata: {type: object, additionalProperties: {type: string}}
         native_social_login: {$ref: "#/components/schemas/NativeSocialLogin"}
         mobile: {$ref: "#/components/schemas/ClientMobile"}
         initiate_login_uri:
