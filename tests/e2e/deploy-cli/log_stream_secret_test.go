@@ -25,15 +25,16 @@ func TestE2EPrivateLogStreamSecretsAfterImport(t *testing.T) {
 	if err != nil {
 		t.Fatal("invalid fixture master key")
 	}
-	w, err := keys.NewLocalWrapper(key)
-	if err != nil {
-		t.Fatal("cannot load fixture wrapper")
-	}
 	st, err := sqlstore.Open(ctx, os.Getenv("E2E_M20_TARGET_DSN"))
 	if err != nil {
 		t.Fatal("cannot open fixture database")
 	}
 	defer st.Close()
+	// The server seals under the tenant key hierarchy (Plan 45a).
+	w, err := keys.NewTenantWrapper(ctx, st, key, nil)
+	if err != nil {
+		t.Fatal("cannot load fixture wrapper")
+	}
 	tenant, err := st.Tenants().GetByName(ctx, "e2ecli-target")
 	if err != nil {
 		t.Fatal("missing target tenant")
