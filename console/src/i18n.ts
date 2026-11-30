@@ -8,6 +8,7 @@ import en from './locales/en'
 export const locales: readonly { code: string; name: string; beta?: boolean }[] = [
   { code: 'en', name: 'English' },
   { code: 'ja', name: '日本語', beta: true },
+  { code: 'zh', name: '简体中文', beta: true },
 ]
 
 export type Locale = string
