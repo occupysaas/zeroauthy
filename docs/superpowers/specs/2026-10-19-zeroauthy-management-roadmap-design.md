@@ -18,7 +18,6 @@ rulings are in the table below):
 | Item | Plan | Blocked on |
 |---|---|---|
 | H1 | 44 ACUL and the remaining Universal Login modes | rulings: Classic Login, security boundary, canonical host, ACUL SDK pin |
-| O2 | 45a security hardening | rulings: key hierarchy, sandbox failure policy, DB TLS default, external KMS |
 | O5 | 46 release leftovers | rulings: next languages, French reviewer, TV sample CI |
 | X1 | maintainer-only item | maintainer |
 | — | 47 hosted zeroauthy | not designed yet |
@@ -52,11 +51,11 @@ per item; items without rulings can start as soon as their track allows.
 | U1 | 42a My Account API (**merged** 2026-11-26, PR #98) | [spec](2026-11-16-zeroauthy-my-account-api-design.md) | none (seed shorthand optional) |
 | U2 | 42b My Organization API (**merged** 2026-11-26: Phase A PR #99, Phase B PR #100) | [spec](2026-11-16-zeroauthy-my-organization-api-design.md) | none (ruled 2026-11-25: build while Early Access; Phase B requested 2026-11-26) |
 | H1 | 44 ACUL | [spec](2026-11-16-zeroauthy-acul-design.md) | Classic Login; security boundary; canonical host; ACUL SDK pin |
-| M1 | 38d Management gaps (implemented on `plan-38d-management-gaps`, PR pending) | [spec](2026-11-16-zeroauthy-management-gaps-design.md) | none (ruled by delegation 2026-11-29: verifiable-credential templates not planned; `/keys/encryption` is Plan 45a's) |
-| O1 | 38c network ACLs (implemented on `plan-38c-network-acls`, PR pending) | [spec](2026-11-16-zeroauthy-network-acls-design.md) | none (ruled by delegation 2026-11-29: geo/ASN stored, never match; system tenant exempt) |
-| O2 | 45a security hardening | [spec](2026-11-16-zeroauthy-security-hardening-design.md) | key hierarchy; sandbox failure policy; DB TLS default; external KMS |
+| M1 | 38d Management gaps (**merged** 2026-11-29, PR #115) | [spec](2026-11-16-zeroauthy-management-gaps-design.md) | none (ruled by delegation 2026-11-29: verifiable-credential templates not planned; `/keys/encryption` is Plan 45a's) |
+| O1 | 38c network ACLs (**merged** 2026-11-29, PR #114) | [spec](2026-11-16-zeroauthy-network-acls-design.md) | none (ruled by delegation 2026-11-29: geo/ASN stored, never match; system tenant exempt) |
+| O2 | 45a security hardening (implemented on `plan-45a-security-hardening`, PR pending) | [spec](2026-11-16-zeroauthy-security-hardening-design.md) | none (ruled by delegation 2026-11-29: hierarchy confirmed; sandbox refuses without opt-out; DB TLS warns in 1.x; external KMS a later plan; D-0260) |
 | O3 | 45b flow and API fixes (**merged** 2026-11-18, PR #64) | [spec](2026-11-16-zeroauthy-flow-api-fixes-design.md) | none |
-| O4 | 45c infrastructure (implemented on `plan-45c-infrastructure`, PR pending) | [spec](2026-11-16-zeroauthy-infrastructure-hardening-design.md) | none (ruled by delegation 2026-11-29: Cloudflare, Route 53, RFC 2136 with CNAME delegation; design §3 backoff; `@axe-core/playwright` 4.14.0) |
+| O4 | 45c infrastructure (**merged** 2026-11-29, PR #116) | [spec](2026-11-16-zeroauthy-infrastructure-hardening-design.md) | none (ruled by delegation 2026-11-29: Cloudflare, Route 53, RFC 2136 with CNAME delegation; design §3 backoff; `@axe-core/playwright` 4.14.0) |
 | O5 | 46 leftovers | [spec](2026-11-16-zeroauthy-release-leftovers-design.md) | next languages; French reviewer; TV sample CI |
 
 Decision-ID blocks follow the parallel-paths design; migrations in the plans
@@ -109,7 +108,7 @@ Auth0's Management API reference has about 40 resource groups. Status of each:
 | Status | Count | Resources |
 |---|---|---|
 | **Done / implemented locally** | 38 | signing keys (custom public-key publication deferred); clients, resource-servers, client-grants, connections (database strategy); users, users-by-email, tickets, grants, sessions and refresh tokens (Plan 17); jobs (Plan 18); tenant settings, attack protection, user blocks (Plan 19); email provider and templates (Plan 21); branding, themes, prompts/custom text (Plan 22); custom domains (Plan 23); social strategies I (Plan 24), Microsoft/Google email-account connections (Plan 25), roles and permissions (Plan 26), Actions I and II (Plans 27–28), Organizations I (Plan 29); logs, log streams and stats (Plan 31); and, merged by 2026-11-29, organizations II, event streams, client credentials / token exchange, enterprise OIDC, guardian (MFA, passkeys), passwordless and phone branding, SAML/WS-Fed/SCIM/self-service, AD/LDAP, forms and flows (Phase 1) |
-| **Remaining** | — | `/keys/encryption*` (Plan 45a), `/prompts/rendering` (Plan 44); verifiable-credential templates not planned; Early Access routes tracked |
+| **Remaining** | — | `/keys/encryption*` (Plan 45a, implemented), `/prompts/rendering` (Plan 44); verifiable-credential templates not planned; Early Access routes tracked |
 | **Not planned** | 4 | rules, rules-configs, hooks (end-of-life on Auth0), customer-managed encryption keys |
 
 The future Additional social providers plan is deferred without an assigned number and is not an extra counted resource group here.

@@ -4553,7 +4553,7 @@ Observation points I1–I5 are listed in `docs/superpowers/plan-1-followups.md`.
 
 ## D-0260 — Plan 45a security hardening (2026-11-29)
 
-**Status:** in progress on `plan-45a-security-hardening` (2026-11-29); record to follow.
+**Status:** implemented on `plan-45a-security-hardening` (2026-11-29); [record](../superpowers/2026-11-16-plan-45a-implementation-record.md).
 
 **Authority:** [Plan 45a design](../superpowers/specs/2026-11-16-zeroauthy-security-hardening-design.md),
 Auth0's Management API OpenAPI (`/keys/encryption*`), RFC 6797 (HSTS), RFC 5649 (AES key wrap with
@@ -4579,5 +4579,15 @@ external KMS as root is a later plan.
 | LR45a-8 | `server.hsts` sends the header whatever the request's scheme: browsers ignore it over plain HTTP (RFC 6797 §8.1), so it needs no proxy-header trust. |
 | LR45a-9 | Database TLS: PostgreSQL `sslmode` missing (or `PGSSLMODE`), `disable`, `allow` or `prefer`, and MySQL `tls` missing, `false` or `preferred`, are clear-text risks unless every host is loopback or a unix socket. Messages never quote the DSN. |
 | LR45a-10 | A storage plugin's stderr reaches the log through `logscrub.ScrubLine` (sensitive key pairs, bearer and basic credentials, JWTs), cut at 8 KiB per line and limited to 100 lines per 10 s; suppressed lines are counted. |
+| LR45a-11 | K1: `CKM_RSA_AES_KEY_WRAP` as the OpenAPI states: RSA-OAEP (SHA-256, MGF1-SHA-256, empty label) under a 3072-bit wrapping key encrypts a fresh AES-256 key, which wraps the 32-byte customer key with RFC 5649 key wrap with padding; 424 bytes, base64 in `wrapped_key`. |
+| LR45a-12 | Envelope v2 stores `uint32(len(AAD)) ‖ AAD` before the wrapped data key so a generic migration can rewrap it; opening still requires the caller's AAD to match at both layers. AAD holds identifiers, not secrets. |
+| LR45a-13 | Customer key IDs are generated when the record is created (before key material exists) and keep that ID on import; TMK IDs are random. |
+| LR45a-14 | K3: a tenant has one current customer key (active or pre-activation); another `create` answers `409`. Only `customer-provided-root-key` can be created; other types answer `400`. |
+| LR45a-15 | K2: the list shows one synthetic data-key entry per TMK generation; record data keys are not enumerated. |
+| LR45a-16 | A deactivated TMK is destroyed once nothing references it and 24 h have passed (protects values in flight). |
+| LR45a-17 | v1 values whose AAD is not stored beside them stop `keys rewrap` instead of being guessed; they are converted after they expire. Records over 1 MiB fail a rewrap batch explicitly. |
+| LR45a-18 | Sandbox: `RLIMIT_NPROC` cannot be 1 (Linux counts threads), so it is a 4096 ceiling and seccomp allows only thread-style `clone` (no `clone3`); `RLIMIT_AS` leaves room for V8's reservation and `RLIMIT_DATA` bounds writable memory to the heap limit plus 1 GiB; Landlock grants the exact runtime files Node needs (libraries, DNS, TLS, time zones). |
+| LR45a-19 | K4: TCP destinations are not filtered in the kernel (no seccomp notifier); the JavaScript guard refuses unix sockets only, and the status reports `TCP unrestricted`. |
+| LR45a-20 | The sandbox self-test result is a small operator read, `GET /api/system/runner-sandbox`, shown on the console's Actions page. |
 
 Observation points K1–K4 are listed in `docs/superpowers/plan-1-followups.md`.
