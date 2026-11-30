@@ -12,7 +12,6 @@ import (
 	"time"
 
 	"github.com/zeroauthy/zeroauthy/internal/customdb"
-	"github.com/zeroauthy/zeroauthy/internal/identity"
 	"github.com/zeroauthy/zeroauthy/internal/store"
 )
 
@@ -71,16 +70,14 @@ func tryBody(r *http.Request) ([]any, error) {
 	return args, nil
 }
 
-// tryAllowed counts one call by operator against the limit.
 // tryAllowed counts one Try or test run for the caller in the tenant
 // (Plan 45c, LR45c-1: 10 per minute per operator and tenant).
 func (h *Handlers) tryAllowed(tenantID string, c Caller) bool {
-	h.tryOnce.Do(func() { h.tryThrottle = identity.NewThrottle(tryLimit, tryWindow, tryWindow) })
 	who := c.UserID
 	if who == "" {
 		who = "client:" + c.ClientID
 	}
-	return h.tryThrottle.Attempt(tenantID + "\x00" + who)
+	return h.runtime().tryThrottle.Attempt(tenantID + "\x00" + who)
 }
 
 // tryLimited answers 429 for a caller over the Try limit.

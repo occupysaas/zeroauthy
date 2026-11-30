@@ -105,7 +105,7 @@ func TestSSEBlockedTransport(t *testing.T) {
 					server.Close()
 					sseDone(t, done)
 				}
-				if len(h.sseConnections) != 0 {
+				if len(h.runtime().sseConnections) != 0 {
 					t.Fatal("blocked transport leaked tenant slot")
 				}
 				if c.stopped.Load() != 1 {
@@ -153,7 +153,7 @@ func TestSSEDeadlineHookJoinedBeforeReturn(t *testing.T) {
 	}
 	unblock()
 	sseDone(t, done)
-	if c.stopped.Load() != 1 || len(h.sseConnections) != 0 {
+	if c.stopped.Load() != 1 || len(h.runtime().sseConnections) != 0 {
 		t.Fatal("cleanup incomplete")
 	}
 }
@@ -256,7 +256,7 @@ func TestSSEStalledTCPReaderCycle(t *testing.T) {
 		conn.Close()
 		sseDone(t, done)
 	}
-	if len(h.sseConnections) != 0 || c.stopped.Load() != 1 {
+	if len(h.runtime().sseConnections) != 0 || c.stopped.Load() != 1 {
 		t.Fatal("TCP transport leaked stream resources")
 	}
 }

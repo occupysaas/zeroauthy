@@ -15,7 +15,6 @@ import (
 	"net/http"
 	"slices"
 	"strings"
-	"sync"
 	"time"
 	"unicode/utf8"
 
@@ -26,7 +25,6 @@ import (
 	"github.com/zeroauthy/zeroauthy/internal/email"
 	"github.com/zeroauthy/zeroauthy/internal/events"
 	"github.com/zeroauthy/zeroauthy/internal/gen/mgmtapi"
-	"github.com/zeroauthy/zeroauthy/internal/identity"
 	"github.com/zeroauthy/zeroauthy/internal/keys"
 	"github.com/zeroauthy/zeroauthy/internal/logout"
 	"github.com/zeroauthy/zeroauthy/internal/logs"
@@ -125,11 +123,10 @@ type Handlers struct {
 	// Keys verifies link_with ID tokens (POST /users/{id}/identities).
 	Keys *keys.Manager
 
-	tryOnce     sync.Once
-	tryThrottle *identity.Throttle
-
-	sseMu          sync.Mutex
-	sseConnections map[string]int
+	// rt is the mutable runtime state (Try throttle, SSE connection
+	// counts). It is a pointer so that copies such as withKeyStore's share
+	// it; use h.runtime(), never the field.
+	rt *handlerRuntime
 	// Tests inject ticks alongside Now; production uses one second ticks.
 	sseTicks func() (<-chan time.Time, func())
 }
