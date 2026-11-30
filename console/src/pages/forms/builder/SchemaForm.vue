@@ -23,7 +23,7 @@ const problems = computed(() => check(props.field, props.value))
 function errorFor(path: string[]): string | undefined {
   if (props.serverError && props.serverError.path.join('/') === path.join('/')) return props.serverError.message
   const p = problems.value.find((x) => x.path.join('/') === path.join('/'))
-  return p ? t('forms.builder.problem.' + p.key) : undefined
+  return p ? t(`forms.builder.problem.${p.key}`) : undefined
 }
 const nested = (f: SchemaField) => f.kind === 'object' || f.kind === 'oneOf' || f.kind === 'json' || f.kind === 'array'
 const children = computed(() => (props.field.kind === 'object' ? props.field.children ?? [] : []))

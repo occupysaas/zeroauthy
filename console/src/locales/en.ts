@@ -118,6 +118,17 @@ const en = {
   },
   forms: {
     builder: {
+      structureHint: 'This document cannot be shown in Builder. Edit it in Advanced (JSON), or save it to see server validation.',
+      condition: 'Condition', conditionMode: 'Condition format', expression: 'Expression', rules: 'Rules', boolean: 'Boolean', operator: 'Operator', operand: 'Operand {n}', operandHint: 'Enter an expression or a JSON value (quote literal strings such as "true").', removeRule: 'Remove rule',
+      addAction: 'Add action', noConnection: 'No vault connection', missingConnection: '{id} (unavailable connection)', vendorUnavailable: 'not available — use the HTTP step', vendorGuide: 'Vendor steps: use HTTP or request support', flowMoveHint: 'Focus a move handle: Space picks up or drops, Up/Down changes position, Escape cancels.',
+      builder: 'Builder', advanced: 'Advanced (JSON)', outline: 'Outline', properties: 'Properties', start: 'Start', ending: 'Ending', settings: 'Form settings',
+      addNode: 'Add {kind}', addComponent: 'Add component', duplicate: 'Duplicate', undo: 'Undo', unreachable: '(unreachable)',
+      group: { BLOCK: 'Blocks', FIELD: 'Fields', WIDGET: 'Widgets' },
+      unavailableComponent: 'Unavailable: stored and exported, but not rendered by zeroauthy.',
+      diagram: 'Form diagram; select a node to edit it', select: 'Select {id}', pointer: 'Next target ({kind})',
+      moveHint: 'Focus a move handle: Space picks up or drops, Up/Down changes position, Left/Right changes step, Escape cancels.',
+      move: 'Move {id}', expand: 'Expand or collapse {id}', picked: 'Picked up {id}. Position {position} in {step}.', moved: 'Moved {id} to position {position} in {step}.', dropped: 'Dropped {id} at position {position} in {step}.', cancelled: 'Move cancelled for {id}.',
+      moveTo: 'Move to step', chooseStep: 'Choose a step', addRule: 'Add rule', repointTitle: 'Choose a replacement target', repointHint: 'Other nodes point here. Choose where they should go before deleting.', replacement: 'Replacement target',
       type: 'Type', chooseType: 'Choose a type', json: 'JSON', jsonHint: 'Edited as JSON: this part has no form of its own.', jsonInvalid: 'Not valid JSON; nothing changed.',
       problem: { required: 'Required', enum: 'Choose one of the listed values', range: 'Out of range', length: 'Too short or too long' },
     },
