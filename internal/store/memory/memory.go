@@ -137,6 +137,7 @@ type state struct {
 	flowExecutions         map[key]*store.FlowExecution       // Plan 38b, by (tenant, ID)
 	connectedAccounts      map[key]*store.ConnectedAccount    // by (tenant, ID)
 	deviceCredentials      map[key]*store.DeviceCredential
+	hierarchyKeys          map[key]*store.HierarchyKey
 	networkACLs            map[key]*store.NetworkACL           // Plan 38c, by (tenant, ID)
 	networkACLRevisions    map[string]int64                    // Plan 38c, by tenant
 	clientRevisions        map[string]int64                    // Plan 45c, by tenant
@@ -209,6 +210,7 @@ func New() *Store {
 		flowExecutions:         map[key]*store.FlowExecution{},
 		connectedAccounts:      map[key]*store.ConnectedAccount{},
 		deviceCredentials:      map[key]*store.DeviceCredential{},
+		hierarchyKeys:          map[key]*store.HierarchyKey{},
 		networkACLs:            map[key]*store.NetworkACL{},
 		networkACLRevisions:    map[string]int64{},
 		clientRevisions:        map[string]int64{},

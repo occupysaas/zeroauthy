@@ -3150,6 +3150,24 @@ func (e ConsoleRelyingPartyIdKind) Valid() bool {
 	}
 }
 
+// Defines values for CreateEncryptionKeyType.
+const (
+	CreateEncryptionKeyTypeCustomerProvidedRootKey CreateEncryptionKeyType = "customer-provided-root-key"
+	CreateEncryptionKeyTypeTenantEncryptionKey     CreateEncryptionKeyType = "tenant-encryption-key"
+)
+
+// Valid indicates whether the value is a known member of the CreateEncryptionKeyType enum.
+func (e CreateEncryptionKeyType) Valid() bool {
+	switch e {
+	case CreateEncryptionKeyTypeCustomerProvidedRootKey:
+		return true
+	case CreateEncryptionKeyTypeTenantEncryptionKey:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for CustomDomainCertificateStatus.
 const (
 	CustomDomainCertificateStatusProvisioned        CustomDomainCertificateStatus = "provisioned"
@@ -3576,6 +3594,69 @@ func (e EnabledFeaturesEnum) Valid() bool {
 	case EnabledFeaturesEnumScim:
 		return true
 	case EnabledFeaturesEnumUniversalLogout:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EncryptionKeyPublicWrappingAlgorithm.
+const (
+	CKMRSAAESKEYWRAP EncryptionKeyPublicWrappingAlgorithm = "CKM_RSA_AES_KEY_WRAP"
+)
+
+// Valid indicates whether the value is a known member of the EncryptionKeyPublicWrappingAlgorithm enum.
+func (e EncryptionKeyPublicWrappingAlgorithm) Valid() bool {
+	switch e {
+	case CKMRSAAESKEYWRAP:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EncryptionKeyState.
+const (
+	EncryptionKeyStateActive        EncryptionKeyState = "active"
+	EncryptionKeyStateDeactivated   EncryptionKeyState = "deactivated"
+	EncryptionKeyStateDestroyed     EncryptionKeyState = "destroyed"
+	EncryptionKeyStatePreActivation EncryptionKeyState = "pre-activation"
+)
+
+// Valid indicates whether the value is a known member of the EncryptionKeyState enum.
+func (e EncryptionKeyState) Valid() bool {
+	switch e {
+	case EncryptionKeyStateActive:
+		return true
+	case EncryptionKeyStateDeactivated:
+		return true
+	case EncryptionKeyStateDestroyed:
+		return true
+	case EncryptionKeyStatePreActivation:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EncryptionKeyType.
+const (
+	EncryptionKeyTypeCustomerProvidedRootKey EncryptionKeyType = "customer-provided-root-key"
+	EncryptionKeyTypeEnvironmentRootKey      EncryptionKeyType = "environment-root-key"
+	EncryptionKeyTypeTenantEncryptionKey     EncryptionKeyType = "tenant-encryption-key"
+	EncryptionKeyTypeTenantMasterKey         EncryptionKeyType = "tenant-master-key"
+)
+
+// Valid indicates whether the value is a known member of the EncryptionKeyType enum.
+func (e EncryptionKeyType) Valid() bool {
+	switch e {
+	case EncryptionKeyTypeCustomerProvidedRootKey:
+		return true
+	case EncryptionKeyTypeEnvironmentRootKey:
+		return true
+	case EncryptionKeyTypeTenantEncryptionKey:
+		return true
+	case EncryptionKeyTypeTenantMasterKey:
 		return true
 	default:
 		return false
@@ -12815,6 +12896,50 @@ type CreateDirectorySynchronizationResponseContent struct {
 	SynchronizationId string `json:"synchronization_id"`
 }
 
+// CreateEncryptionKeyPublicWrappingResponseContent defines model for CreateEncryptionKeyPublicWrappingResponseContent.
+type CreateEncryptionKeyPublicWrappingResponseContent struct {
+	// Algorithm Encryption algorithm that shall be used to wrap your key material
+	Algorithm EncryptionKeyPublicWrappingAlgorithm `json:"algorithm"`
+
+	// PublicKey Public wrapping key in PEM format
+	PublicKey            string                 `json:"public_key"`
+	AdditionalProperties map[string]interface{} `json:"-"`
+}
+
+// CreateEncryptionKeyRequestContent defines model for CreateEncryptionKeyRequestContent.
+type CreateEncryptionKeyRequestContent struct {
+	// Type Type of the encryption key to be created.
+	Type                 CreateEncryptionKeyType `json:"type"`
+	AdditionalProperties map[string]interface{}  `json:"-"`
+}
+
+// CreateEncryptionKeyResponseContent Encryption key
+type CreateEncryptionKeyResponseContent struct {
+	// CreatedAt Key creation timestamp
+	CreatedAt time.Time `json:"created_at"`
+
+	// Kid Key ID
+	Kid string `json:"kid"`
+
+	// ParentKid ID of parent wrapping key
+	ParentKid *string `json:"parent_kid,omitempty"`
+
+	// PublicKey Public key in PEM format
+	PublicKey *string `json:"public_key,omitempty"`
+
+	// State Key state
+	State EncryptionKeyState `json:"state"`
+
+	// Type Key type
+	Type EncryptionKeyType `json:"type"`
+
+	// UpdatedAt Key update timestamp
+	UpdatedAt time.Time `json:"updated_at"`
+}
+
+// CreateEncryptionKeyType Type of the encryption key to be created.
+type CreateEncryptionKeyType string
+
 // CreateFlowRequestContent Auth0's CreateFlowRequestContent; the full schema (nodes, components, actions, vault setups) is frozen in internal/ffschema/catalog.json and validated there.
 type CreateFlowRequestContent map[string]interface{}
 
@@ -13297,6 +13422,39 @@ type EmailVerificationTicketCreate struct {
 // EnabledFeaturesEnum Enum for enabled features.
 type EnabledFeaturesEnum string
 
+// EncryptionKey Encryption key
+type EncryptionKey struct {
+	// CreatedAt Key creation timestamp
+	CreatedAt time.Time `json:"created_at"`
+
+	// Kid Key ID
+	Kid string `json:"kid"`
+
+	// ParentKid ID of parent wrapping key
+	ParentKid *string `json:"parent_kid,omitempty"`
+
+	// PublicKey Public key in PEM format
+	PublicKey *string `json:"public_key,omitempty"`
+
+	// State Key state
+	State EncryptionKeyState `json:"state"`
+
+	// Type Key type
+	Type EncryptionKeyType `json:"type"`
+
+	// UpdatedAt Key update timestamp
+	UpdatedAt time.Time `json:"updated_at"`
+}
+
+// EncryptionKeyPublicWrappingAlgorithm Encryption algorithm that shall be used to wrap your key material
+type EncryptionKeyPublicWrappingAlgorithm string
+
+// EncryptionKeyState Key state
+type EncryptionKeyState string
+
+// EncryptionKeyType Key type
+type EncryptionKeyType string
+
 // EventsCreateEventStreamActionRequestContent defines model for EventsCreateEventStreamActionRequestContent.
 type EventsCreateEventStreamActionRequestContent struct {
 	Destination   EventsEventStreamActionDestination `json:"destination"`
@@ -13747,6 +13905,30 @@ type GetDirectoryProvisioningResponseContent struct {
 	SynchronizeGroups *SynchronizeGroupsEnum `json:"synchronize_groups,omitempty"`
 
 	// UpdatedAt The timestamp at which the directory provisioning configuration was last updated
+	UpdatedAt time.Time `json:"updated_at"`
+}
+
+// GetEncryptionKeyResponseContent Encryption key
+type GetEncryptionKeyResponseContent struct {
+	// CreatedAt Key creation timestamp
+	CreatedAt time.Time `json:"created_at"`
+
+	// Kid Key ID
+	Kid string `json:"kid"`
+
+	// ParentKid ID of parent wrapping key
+	ParentKid *string `json:"parent_kid,omitempty"`
+
+	// PublicKey Public key in PEM format
+	PublicKey *string `json:"public_key,omitempty"`
+
+	// State Key state
+	State EncryptionKeyState `json:"state"`
+
+	// Type Key type
+	Type EncryptionKeyType `json:"type"`
+
+	// UpdatedAt Key update timestamp
 	UpdatedAt time.Time `json:"updated_at"`
 }
 
@@ -14307,6 +14489,37 @@ type IIUpdateOrganizationDiscoveryDomainResponseContent struct {
 // IIUserMetadata defines model for IIUserMetadata.
 type IIUserMetadata map[string]interface{}
 
+// ImportEncryptionKeyRequestContent defines model for ImportEncryptionKeyRequestContent.
+type ImportEncryptionKeyRequestContent struct {
+	// WrappedKey Base64 encoded ciphertext of key material wrapped by public wrapping key.
+	WrappedKey           string                 `json:"wrapped_key"`
+	AdditionalProperties map[string]interface{} `json:"-"`
+}
+
+// ImportEncryptionKeyResponseContent Encryption key
+type ImportEncryptionKeyResponseContent struct {
+	// CreatedAt Key creation timestamp
+	CreatedAt time.Time `json:"created_at"`
+
+	// Kid Key ID
+	Kid string `json:"kid"`
+
+	// ParentKid ID of parent wrapping key
+	ParentKid *string `json:"parent_kid,omitempty"`
+
+	// PublicKey Public key in PEM format
+	PublicKey *string `json:"public_key,omitempty"`
+
+	// State Key state
+	State EncryptionKeyState `json:"state"`
+
+	// Type Key type
+	Type EncryptionKeyType `json:"type"`
+
+	// UpdatedAt Key update timestamp
+	UpdatedAt time.Time `json:"updated_at"`
+}
+
 // Job A job in Auth0's shape. `status` is `pending`, `completed` or `failed`
 // (a running job reads `pending`). `status_details` appears only on a
 // failed job, `summary` only on a completed import and `location` only
@@ -14398,6 +14611,29 @@ type ListDirectoryProvisioningsResponseContent struct {
 	// Next The cursor to be used as the "from" query parameter for the next page of results.
 	Next *string `json:"next,omitempty"`
 }
+
+// ListEncryptionKeyOffsetPaginatedResponseContent defines model for ListEncryptionKeyOffsetPaginatedResponseContent.
+type ListEncryptionKeyOffsetPaginatedResponseContent struct {
+	// Keys Encryption keys.
+	Keys *[]EncryptionKey `json:"keys,omitempty"`
+
+	// Limit Number of results per page.
+	Limit *int `json:"limit,omitempty"`
+
+	// Start Page index of the results to return. First page is 0.
+	Start *int `json:"start,omitempty"`
+
+	// Total Total amount of encryption keys.
+	Total *int `json:"total,omitempty"`
+}
+
+// ListEncryptionKeysResponseContent defines model for ListEncryptionKeysResponseContent.
+type ListEncryptionKeysResponseContent struct {
+	union json.RawMessage
+}
+
+// ListEncryptionKeysResponseContent0 Encryption keys.
+type ListEncryptionKeysResponseContent0 = []EncryptionKey
 
 // ListFlowsResponseContent A page of results, as a bare array or with totals. Items follow the frozen Auth0 schema in internal/ffschema/catalog.json.
 type ListFlowsResponseContent struct {
@@ -19529,6 +19765,18 @@ type GetJobErrors200JSONResponseBody struct {
 	union json.RawMessage
 }
 
+// GetEncryptionKeysParams defines parameters for GetEncryptionKeys.
+type GetEncryptionKeysParams struct {
+	// Page Page index of the results to return. First page is 0.
+	Page *int `form:"page,omitempty" json:"page,omitempty"`
+
+	// PerPage Number of results per page. Default value is 50, maximum value is 100.
+	PerPage *int `form:"per_page,omitempty" json:"per_page,omitempty"`
+
+	// IncludeTotals Return results inside an object that contains the total result count (true) or as a direct array of results (false, default).
+	IncludeTotals *bool `form:"include_totals,omitempty" json:"include_totals,omitempty"`
+}
+
 // GetLogsParams defines parameters for GetLogs.
 type GetLogsParams struct {
 	Search *string `form:"search,omitempty" json:"search,omitempty"`
@@ -20649,6 +20897,18 @@ type CreateVerificationEmailJobJSONRequestBody = VerificationEmailJobCreate
 
 // PutCustomSigningKeysJSONRequestBody defines body for PutCustomSigningKeys for application/json ContentType.
 type PutCustomSigningKeysJSONRequestBody = CustomSigningJWKS
+
+// PostEncryptionJSONRequestBody defines body for PostEncryption for application/json ContentType.
+type PostEncryptionJSONRequestBody = CreateEncryptionKeyRequestContent
+
+// PostEncryptionFormdataRequestBody defines body for PostEncryption for application/x-www-form-urlencoded ContentType.
+type PostEncryptionFormdataRequestBody = CreateEncryptionKeyRequestContent
+
+// PostEncryptionKeyJSONRequestBody defines body for PostEncryptionKey for application/json ContentType.
+type PostEncryptionKeyJSONRequestBody = ImportEncryptionKeyRequestContent
+
+// PostEncryptionKeyFormdataRequestBody defines body for PostEncryptionKey for application/x-www-form-urlencoded ContentType.
+type PostEncryptionKeyFormdataRequestBody = ImportEncryptionKeyRequestContent
 
 // CreateLogStreamJSONRequestBody defines body for CreateLogStream for application/json ContentType.
 type CreateLogStreamJSONRequestBody = LogStreamCreate
@@ -25956,6 +26216,151 @@ func (a ConnectionOptionsTwitter) MarshalJSON() ([]byte, error) {
 	return json.Marshal(object)
 }
 
+// Getter for additional properties for CreateEncryptionKeyPublicWrappingResponseContent. Returns the specified
+// element and whether it was found
+func (a CreateEncryptionKeyPublicWrappingResponseContent) Get(fieldName string) (value interface{}, found bool) {
+	if a.AdditionalProperties != nil {
+		value, found = a.AdditionalProperties[fieldName]
+	}
+	return
+}
+
+// Setter for additional properties for CreateEncryptionKeyPublicWrappingResponseContent
+func (a *CreateEncryptionKeyPublicWrappingResponseContent) Set(fieldName string, value interface{}) {
+	if a.AdditionalProperties == nil {
+		a.AdditionalProperties = make(map[string]interface{})
+	}
+	a.AdditionalProperties[fieldName] = value
+}
+
+// Override default JSON handling for CreateEncryptionKeyPublicWrappingResponseContent to handle AdditionalProperties
+func (a *CreateEncryptionKeyPublicWrappingResponseContent) UnmarshalJSON(b []byte) error {
+	object := make(map[string]json.RawMessage)
+	err := json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["algorithm"]; found {
+		err = json.Unmarshal(raw, &a.Algorithm)
+		if err != nil {
+			return fmt.Errorf("error reading 'algorithm': %w", err)
+		}
+		delete(object, "algorithm")
+	}
+
+	if raw, found := object["public_key"]; found {
+		err = json.Unmarshal(raw, &a.PublicKey)
+		if err != nil {
+			return fmt.Errorf("error reading 'public_key': %w", err)
+		}
+		delete(object, "public_key")
+	}
+
+	if len(object) != 0 {
+		a.AdditionalProperties = make(map[string]interface{})
+		for fieldName, fieldBuf := range object {
+			var fieldVal interface{}
+			err := json.Unmarshal(fieldBuf, &fieldVal)
+			if err != nil {
+				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
+			}
+			a.AdditionalProperties[fieldName] = fieldVal
+		}
+	}
+	return nil
+}
+
+// Override default JSON handling for CreateEncryptionKeyPublicWrappingResponseContent to handle AdditionalProperties
+func (a CreateEncryptionKeyPublicWrappingResponseContent) MarshalJSON() ([]byte, error) {
+	var err error
+	object := make(map[string]json.RawMessage)
+
+	object["algorithm"], err = json.Marshal(a.Algorithm)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'algorithm': %w", err)
+	}
+
+	object["public_key"], err = json.Marshal(a.PublicKey)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'public_key': %w", err)
+	}
+
+	for fieldName, field := range a.AdditionalProperties {
+		object[fieldName], err = json.Marshal(field)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
+		}
+	}
+	return json.Marshal(object)
+}
+
+// Getter for additional properties for CreateEncryptionKeyRequestContent. Returns the specified
+// element and whether it was found
+func (a CreateEncryptionKeyRequestContent) Get(fieldName string) (value interface{}, found bool) {
+	if a.AdditionalProperties != nil {
+		value, found = a.AdditionalProperties[fieldName]
+	}
+	return
+}
+
+// Setter for additional properties for CreateEncryptionKeyRequestContent
+func (a *CreateEncryptionKeyRequestContent) Set(fieldName string, value interface{}) {
+	if a.AdditionalProperties == nil {
+		a.AdditionalProperties = make(map[string]interface{})
+	}
+	a.AdditionalProperties[fieldName] = value
+}
+
+// Override default JSON handling for CreateEncryptionKeyRequestContent to handle AdditionalProperties
+func (a *CreateEncryptionKeyRequestContent) UnmarshalJSON(b []byte) error {
+	object := make(map[string]json.RawMessage)
+	err := json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["type"]; found {
+		err = json.Unmarshal(raw, &a.Type)
+		if err != nil {
+			return fmt.Errorf("error reading 'type': %w", err)
+		}
+		delete(object, "type")
+	}
+
+	if len(object) != 0 {
+		a.AdditionalProperties = make(map[string]interface{})
+		for fieldName, fieldBuf := range object {
+			var fieldVal interface{}
+			err := json.Unmarshal(fieldBuf, &fieldVal)
+			if err != nil {
+				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
+			}
+			a.AdditionalProperties[fieldName] = fieldVal
+		}
+	}
+	return nil
+}
+
+// Override default JSON handling for CreateEncryptionKeyRequestContent to handle AdditionalProperties
+func (a CreateEncryptionKeyRequestContent) MarshalJSON() ([]byte, error) {
+	var err error
+	object := make(map[string]json.RawMessage)
+
+	object["type"], err = json.Marshal(a.Type)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'type': %w", err)
+	}
+
+	for fieldName, field := range a.AdditionalProperties {
+		object[fieldName], err = json.Marshal(field)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
+		}
+	}
+	return json.Marshal(object)
+}
+
 // Getter for additional properties for DefaultTokenQuotaSubject. Returns the specified
 // element and whether it was found
 func (a DefaultTokenQuotaSubject) Get(fieldName string) (value interface{}, found bool) {
@@ -26523,6 +26928,72 @@ func (a IISearchOrganization) MarshalJSON() ([]byte, error) {
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'token_quota': %w", err)
 		}
+	}
+
+	for fieldName, field := range a.AdditionalProperties {
+		object[fieldName], err = json.Marshal(field)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
+		}
+	}
+	return json.Marshal(object)
+}
+
+// Getter for additional properties for ImportEncryptionKeyRequestContent. Returns the specified
+// element and whether it was found
+func (a ImportEncryptionKeyRequestContent) Get(fieldName string) (value interface{}, found bool) {
+	if a.AdditionalProperties != nil {
+		value, found = a.AdditionalProperties[fieldName]
+	}
+	return
+}
+
+// Setter for additional properties for ImportEncryptionKeyRequestContent
+func (a *ImportEncryptionKeyRequestContent) Set(fieldName string, value interface{}) {
+	if a.AdditionalProperties == nil {
+		a.AdditionalProperties = make(map[string]interface{})
+	}
+	a.AdditionalProperties[fieldName] = value
+}
+
+// Override default JSON handling for ImportEncryptionKeyRequestContent to handle AdditionalProperties
+func (a *ImportEncryptionKeyRequestContent) UnmarshalJSON(b []byte) error {
+	object := make(map[string]json.RawMessage)
+	err := json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["wrapped_key"]; found {
+		err = json.Unmarshal(raw, &a.WrappedKey)
+		if err != nil {
+			return fmt.Errorf("error reading 'wrapped_key': %w", err)
+		}
+		delete(object, "wrapped_key")
+	}
+
+	if len(object) != 0 {
+		a.AdditionalProperties = make(map[string]interface{})
+		for fieldName, fieldBuf := range object {
+			var fieldVal interface{}
+			err := json.Unmarshal(fieldBuf, &fieldVal)
+			if err != nil {
+				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
+			}
+			a.AdditionalProperties[fieldName] = fieldVal
+		}
+	}
+	return nil
+}
+
+// Override default JSON handling for ImportEncryptionKeyRequestContent to handle AdditionalProperties
+func (a ImportEncryptionKeyRequestContent) MarshalJSON() ([]byte, error) {
+	var err error
+	object := make(map[string]json.RawMessage)
+
+	object["wrapped_key"], err = json.Marshal(a.WrappedKey)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'wrapped_key': %w", err)
 	}
 
 	for fieldName, field := range a.AdditionalProperties {
@@ -29980,6 +30451,68 @@ func (t IIListOrganizationInvitationsResponseContent) MarshalJSON() ([]byte, err
 }
 
 func (t *IIListOrganizationInvitationsResponseContent) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsListEncryptionKeysResponseContent0 returns the union data inside the ListEncryptionKeysResponseContent as a ListEncryptionKeysResponseContent0
+func (t ListEncryptionKeysResponseContent) AsListEncryptionKeysResponseContent0() (ListEncryptionKeysResponseContent0, error) {
+	var body ListEncryptionKeysResponseContent0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromListEncryptionKeysResponseContent0 overwrites any union data inside the ListEncryptionKeysResponseContent as the provided ListEncryptionKeysResponseContent0
+func (t *ListEncryptionKeysResponseContent) FromListEncryptionKeysResponseContent0(v ListEncryptionKeysResponseContent0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeListEncryptionKeysResponseContent0 performs a merge with any union data inside the ListEncryptionKeysResponseContent, using the provided ListEncryptionKeysResponseContent0
+func (t *ListEncryptionKeysResponseContent) MergeListEncryptionKeysResponseContent0(v ListEncryptionKeysResponseContent0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsListEncryptionKeyOffsetPaginatedResponseContent returns the union data inside the ListEncryptionKeysResponseContent as a ListEncryptionKeyOffsetPaginatedResponseContent
+func (t ListEncryptionKeysResponseContent) AsListEncryptionKeyOffsetPaginatedResponseContent() (ListEncryptionKeyOffsetPaginatedResponseContent, error) {
+	var body ListEncryptionKeyOffsetPaginatedResponseContent
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromListEncryptionKeyOffsetPaginatedResponseContent overwrites any union data inside the ListEncryptionKeysResponseContent as the provided ListEncryptionKeyOffsetPaginatedResponseContent
+func (t *ListEncryptionKeysResponseContent) FromListEncryptionKeyOffsetPaginatedResponseContent(v ListEncryptionKeyOffsetPaginatedResponseContent) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeListEncryptionKeyOffsetPaginatedResponseContent performs a merge with any union data inside the ListEncryptionKeysResponseContent, using the provided ListEncryptionKeyOffsetPaginatedResponseContent
+func (t *ListEncryptionKeysResponseContent) MergeListEncryptionKeyOffsetPaginatedResponseContent(v ListEncryptionKeyOffsetPaginatedResponseContent) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ListEncryptionKeysResponseContent) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ListEncryptionKeysResponseContent) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -33622,6 +34155,27 @@ type ServerInterface interface {
 	// PutCustomSigningKeys Replace the stored custom public JWKS.
 	// (PUT /api/v2/keys/custom-signing)
 	PutCustomSigningKeys(w http.ResponseWriter, r *http.Request)
+	// GetEncryptionKeys Get all encryption keys
+	// (GET /api/v2/keys/encryption)
+	GetEncryptionKeys(w http.ResponseWriter, r *http.Request, params GetEncryptionKeysParams)
+	// PostEncryption Create the new encryption key
+	// (POST /api/v2/keys/encryption)
+	PostEncryption(w http.ResponseWriter, r *http.Request)
+	// PostEncryptionRekey Rekey the key hierarchy
+	// (POST /api/v2/keys/encryption/rekey)
+	PostEncryptionRekey(w http.ResponseWriter, r *http.Request)
+	// DeleteEncryptionKey Delete the encryption key by its key id
+	// (DELETE /api/v2/keys/encryption/{kid})
+	DeleteEncryptionKey(w http.ResponseWriter, r *http.Request, kid string)
+	// GetEncryptionKey Get the encryption key by its key id
+	// (GET /api/v2/keys/encryption/{kid})
+	GetEncryptionKey(w http.ResponseWriter, r *http.Request, kid string)
+	// PostEncryptionKey Import the encryption key
+	// (POST /api/v2/keys/encryption/{kid})
+	PostEncryptionKey(w http.ResponseWriter, r *http.Request, kid string)
+	// PostEncryptionWrappingKey Create the public wrapping key
+	// (POST /api/v2/keys/encryption/{kid}/wrapping-key)
+	PostEncryptionWrappingKey(w http.ResponseWriter, r *http.Request, kid string)
 	// ListSigningKeys List tenant-managed signing keys.
 	// (GET /api/v2/keys/signing)
 	ListSigningKeys(w http.ResponseWriter, r *http.Request)
@@ -35731,6 +36285,48 @@ func (_ Unimplemented) GetCustomSigningKeys(w http.ResponseWriter, r *http.Reque
 // PutCustomSigningKeys Replace the stored custom public JWKS.
 // (PUT /api/v2/keys/custom-signing)
 func (_ Unimplemented) PutCustomSigningKeys(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetEncryptionKeys Get all encryption keys
+// (GET /api/v2/keys/encryption)
+func (_ Unimplemented) GetEncryptionKeys(w http.ResponseWriter, r *http.Request, params GetEncryptionKeysParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// PostEncryption Create the new encryption key
+// (POST /api/v2/keys/encryption)
+func (_ Unimplemented) PostEncryption(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// PostEncryptionRekey Rekey the key hierarchy
+// (POST /api/v2/keys/encryption/rekey)
+func (_ Unimplemented) PostEncryptionRekey(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// DeleteEncryptionKey Delete the encryption key by its key id
+// (DELETE /api/v2/keys/encryption/{kid})
+func (_ Unimplemented) DeleteEncryptionKey(w http.ResponseWriter, r *http.Request, kid string) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetEncryptionKey Get the encryption key by its key id
+// (GET /api/v2/keys/encryption/{kid})
+func (_ Unimplemented) GetEncryptionKey(w http.ResponseWriter, r *http.Request, kid string) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// PostEncryptionKey Import the encryption key
+// (POST /api/v2/keys/encryption/{kid})
+func (_ Unimplemented) PostEncryptionKey(w http.ResponseWriter, r *http.Request, kid string) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// PostEncryptionWrappingKey Create the public wrapping key
+// (POST /api/v2/keys/encryption/{kid}/wrapping-key)
+func (_ Unimplemented) PostEncryptionWrappingKey(w http.ResponseWriter, r *http.Request, kid string) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
@@ -44816,6 +45412,197 @@ func (siw *ServerInterfaceWrapper) PutCustomSigningKeys(w http.ResponseWriter, r
 	handler.ServeHTTP(w, r)
 }
 
+// GetEncryptionKeys operation middleware
+func (siw *ServerInterfaceWrapper) GetEncryptionKeys(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetEncryptionKeysParams
+
+	// ------------- Optional query parameter "page" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "page", r.URL.Query(), &params.Page, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "page"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "page", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "per_page" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "per_page", r.URL.Query(), &params.PerPage, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "per_page"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "per_page", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "include_totals" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "include_totals", r.URL.Query(), &params.IncludeTotals, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "include_totals"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "include_totals", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetEncryptionKeys(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// PostEncryption operation middleware
+func (siw *ServerInterfaceWrapper) PostEncryption(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.PostEncryption(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// PostEncryptionRekey operation middleware
+func (siw *ServerInterfaceWrapper) PostEncryptionRekey(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.PostEncryptionRekey(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DeleteEncryptionKey operation middleware
+func (siw *ServerInterfaceWrapper) DeleteEncryptionKey(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "kid" -------------
+	var kid string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "kid", chi.URLParam(r, "kid"), &kid, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "kid", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DeleteEncryptionKey(w, r, kid)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetEncryptionKey operation middleware
+func (siw *ServerInterfaceWrapper) GetEncryptionKey(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "kid" -------------
+	var kid string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "kid", chi.URLParam(r, "kid"), &kid, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "kid", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetEncryptionKey(w, r, kid)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// PostEncryptionKey operation middleware
+func (siw *ServerInterfaceWrapper) PostEncryptionKey(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "kid" -------------
+	var kid string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "kid", chi.URLParam(r, "kid"), &kid, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "kid", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.PostEncryptionKey(w, r, kid)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// PostEncryptionWrappingKey operation middleware
+func (siw *ServerInterfaceWrapper) PostEncryptionWrappingKey(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "kid" -------------
+	var kid string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "kid", chi.URLParam(r, "kid"), &kid, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "kid", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.PostEncryptionWrappingKey(w, r, kid)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // ListSigningKeys operation middleware
 func (siw *ServerInterfaceWrapper) ListSigningKeys(w http.ResponseWriter, r *http.Request) {
 
@@ -52009,6 +52796,27 @@ func HandlerWithOptions(si ServerInterface, options ChiServerOptions) http.Handl
 		ErrorHandlerFunc:   options.ErrorHandlerFunc,
 	}
 
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/api/v2/keys/encryption", wrapper.GetEncryptionKeys)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/api/v2/keys/encryption", wrapper.PostEncryption)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/api/v2/keys/encryption/rekey", wrapper.PostEncryptionRekey)
+	})
+	r.Group(func(r chi.Router) {
+		r.Delete(options.BaseURL+"/api/v2/keys/encryption/{kid}", wrapper.DeleteEncryptionKey)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/api/v2/keys/encryption/{kid}", wrapper.GetEncryptionKey)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/api/v2/keys/encryption/{kid}", wrapper.PostEncryptionKey)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/api/v2/keys/encryption/{kid}/wrapping-key", wrapper.PostEncryptionWrappingKey)
+	})
 	r.Group(func(r chi.Router) {
 		r.Get(options.BaseURL+"/api/v2/event-streams", wrapper.ListEventStreams)
 	})

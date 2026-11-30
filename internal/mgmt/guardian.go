@@ -188,6 +188,8 @@ func (h *Handlers) mfaFail(w http.ResponseWriter, r *http.Request, err error) {
 }
 func (h *Handlers) guardianWrite(r *http.Request, fn func(*store.GuardianSettings) error) error {
 	return h.Store.WithTx(r.Context(), func(tx store.Store) error {
+		h := h.withKeyStore(tx)
+		_ = h
 		t, err := tx.Tenants().Get(r.Context(), resolved(r).ID)
 		if err != nil {
 			return err

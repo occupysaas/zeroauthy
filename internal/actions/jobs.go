@@ -124,7 +124,7 @@ func (e *Engine) enqueueSnapshot(ctx context.Context, tx store.Store, j AsyncJob
 	if j.NotBefore.After(now) {
 		job.NextAt = j.NotBefore
 	}
-	job.Sealed, err = keys.SealBound(e.Secrets, jobLabel, []string{job.TenantID, job.ID, job.Trigger}, plain)
+	job.Sealed, err = keys.SealBound(keys.ForStore(e.Secrets, tx), jobLabel, []string{job.TenantID, job.ID, job.Trigger}, plain)
 	if err != nil {
 		return nil, err
 	}

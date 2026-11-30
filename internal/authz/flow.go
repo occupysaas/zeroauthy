@@ -3,6 +3,7 @@ package authz
 import (
 	"context"
 	"errors"
+	"github.com/zeroauthy/zeroauthy/internal/keys"
 	"github.com/zeroauthy/zeroauthy/internal/tenantrules"
 	"net/http"
 	"net/url"
@@ -163,6 +164,7 @@ func (h *Handlers) approve(w http.ResponseWriter, r *http.Request, res tenant.Re
 	err := orglogin.WithMembershipEvents(r.Context(), h.Store, func(ctx context.Context, tx store.Store) error {
 		local := *h
 		local.Store = tx
+		local.Wrapper = keys.ForStore(h.Wrapper, tx)
 		sm := *h.Sessions
 		sm.Store = tx
 		local.Sessions = &sm

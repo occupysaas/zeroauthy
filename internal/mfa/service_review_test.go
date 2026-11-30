@@ -99,7 +99,7 @@ func TestNormalizeTOTPSecret(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	plain, err := w.Unwrap(sealed, totpAAD("t", "u", "totp|dev_x"))
+	plain, err := keys.OpenWithAAD(w, "t", sealed, totpAAD("t", "u", "totp|dev_x"))
 	if err != nil || string(plain) != canonical {
 		t.Fatalf("sealed %q %v", plain, err)
 	}

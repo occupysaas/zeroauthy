@@ -97,6 +97,7 @@ func apply(ctx context.Context, st store.Store, f *File, now func() time.Time, w
 		return e
 	}
 	return st.WithTx(ctx, func(tx store.Store) error {
+		w := keys.ForStore(w, tx)
 		validateRPIDs := []string{}
 		for _, t := range f.Tenants {
 			old, err := tx.Tenants().GetByName(ctx, t.Name)

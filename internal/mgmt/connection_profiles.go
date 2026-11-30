@@ -144,6 +144,8 @@ func (h *Handlers) UpdateConnectionProfile(w http.ResponseWriter, r *http.Reques
 	}
 	var out *store.ConnectionProfile
 	err = h.Store.WithTx(r.Context(), func(tx store.Store) error {
+		h := h.withKeyStore(tx)
+		_ = h
 		p, err := tx.SelfService().GetConnectionProfile(r.Context(), resolved(r).ID, id)
 		if err != nil {
 			return err

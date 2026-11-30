@@ -335,6 +335,8 @@ type Security struct {
 	// MasterKeyFile is the path of a file holding the base64 master key.
 	// Set only one of MasterKey and MasterKeyFile.
 	MasterKeyFile string `koanf:"master_key_file"`
+	// PreviousMasterKeysFile lists retired base64 roots, one 32-byte key per line.
+	PreviousMasterKeysFile string `koanf:"previous_master_keys_file"`
 
 	// LoginMaxAttempts failed logins for one account within the lockout
 	// window lock that account for LoginLockoutSeconds. Per-IP limits are
@@ -928,4 +930,31 @@ type Compatibility struct {
 	// RFC 6749 section 5.2 and OpenID conformance require. The error code
 	// (invalid_grant) and description are Auth0's either way.
 	Auth0RefreshErrorStatus bool `koanf:"auth0_refresh_error_status"`
+}
+
+// PreviousMasterKeyBytes reads retired roots without including key data in errors.
+func (s Security) PreviousMasterKeyBytes() ([][]byte, error) {
+	if s.PreviousMasterKeysFile == "" {
+		return nil, nil
+	}
+	b, err := os.ReadFile(s.PreviousMasterKeysFile)
+	if err != nil {
+		return nil, fmt.Errorf("config: previous master keys file: %w", err)
+	}
+	if len(b) > 1024*1024 {
+		return nil, errors.New("config: previous master keys file too large")
+	}
+	var keys [][]byte
+	for i, line := range strings.Split(string(b), "\n") {
+		line = strings.TrimSpace(line)
+		if line == "" {
+			continue
+		}
+		key, err := base64.StdEncoding.DecodeString(line)
+		if err != nil || len(key) != 32 {
+			return nil, fmt.Errorf("config: invalid previous master key on line %d", i+1)
+		}
+		keys = append(keys, key)
+	}
+	return keys, nil
 }

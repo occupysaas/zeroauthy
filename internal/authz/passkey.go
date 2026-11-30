@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"github.com/zeroauthy/zeroauthy/internal/keys"
 	"net/http"
 	"slices"
 	"time"
@@ -246,6 +247,7 @@ func (h *Handlers) CompletePasskeyPrompt(w http.ResponseWriter, r *http.Request,
 		r := r.WithContext(ctx)
 		local := *h
 		local.Store = tx
+		local.Wrapper = keys.ForStore(h.Wrapper, tx)
 		sessions := *h.Sessions
 		sessions.Store = tx
 		local.Sessions = &sessions

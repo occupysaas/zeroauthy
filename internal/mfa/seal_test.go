@@ -19,12 +19,12 @@ func TestSealTOTPSecretBinding(t *testing.T) {
 	if err != nil || len(sealed) == 0 || bytes.Contains(sealed, []byte(secret)) {
 		t.Fatal("TOTP secret not sealed")
 	}
-	plain, err := w.Unwrap(sealed, []byte(`["mfa-totp","tenant","user","totp|dev_method"]`))
+	plain, err := keys.OpenWithAAD(w, "tenant", sealed, []byte(`["mfa-totp","tenant","user","totp|dev_method"]`))
 	if err != nil || string(plain) != secret {
 		t.Fatal("canonical binding does not open")
 	}
 	for _, aad := range []string{`["mfa-totp","other","user","totp|dev_method"]`, `["mfa-totp","tenant","other","totp|dev_method"]`, `["mfa-totp","tenant","user","totp|dev_other"]`} {
-		if _, err = w.Unwrap(sealed, []byte(aad)); err == nil {
+		if _, err = keys.OpenWithAAD(w, "tenant", sealed, []byte(aad)); err == nil {
 			t.Fatal("different binding opened")
 		}
 	}

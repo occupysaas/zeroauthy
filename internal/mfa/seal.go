@@ -19,7 +19,7 @@ func SealTOTPSecret(w keys.Wrapper, tid, uid, id, secret string) ([]byte, error)
 	if w == nil {
 		return nil, errSealing
 	}
-	sealed, err := w.Wrap([]byte(secret), totpAAD(tid, uid, id))
+	sealed, err := keys.SealWithAAD(w, tid, []byte(secret), totpAAD(tid, uid, id))
 	if err != nil {
 		return nil, errSealing
 	}
@@ -42,7 +42,7 @@ func (s *Service) EnrollmentDisplay(ctx context.Context, tid, uid, id string) (*
 	if s.sealer == nil {
 		return nil, errSealing
 	}
-	plain, err := s.sealer.Unwrap(a.SealedSecret, totpAAD(tid, uid, id))
+	plain, err := keys.OpenWithAAD(s.sealer, tid, a.SealedSecret, totpAAD(tid, uid, id))
 	if err != nil {
 		return nil, errSealing
 	}

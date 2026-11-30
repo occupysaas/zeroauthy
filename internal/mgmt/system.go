@@ -203,6 +203,8 @@ func (h *Handlers) CreateTenant(w http.ResponseWriter, r *http.Request) {
 	now := h.now()
 	var out *store.Tenant
 	err = h.Store.WithTx(r.Context(), func(tx store.Store) error {
+		h := h.withKeyStore(tx)
+		_ = h
 		if _, err := tx.Tenants().GetByName(r.Context(), *b.Name); err == nil {
 			return conflict("a tenant named %q exists", *b.Name)
 		} else if !errors.Is(err, store.ErrNotFound) {
@@ -269,6 +271,8 @@ func (h *Handlers) UpdateTenant(w http.ResponseWriter, r *http.Request, name str
 	}
 	var out *store.Tenant
 	err = h.Store.WithTx(r.Context(), func(tx store.Store) error {
+		h := h.withKeyStore(tx)
+		_ = h
 		t, err := tx.Tenants().GetByName(r.Context(), name)
 		if errors.Is(err, store.ErrNotFound) {
 			return errTenantNotFound
@@ -322,6 +326,8 @@ func (h *Handlers) DeleteTenant(w http.ResponseWriter, r *http.Request, name str
 		return
 	}
 	err := h.Store.WithTx(r.Context(), func(tx store.Store) error {
+		h := h.withKeyStore(tx)
+		_ = h
 		t, err := tx.Tenants().GetByName(r.Context(), name)
 		if errors.Is(err, store.ErrNotFound) {
 			return errTenantNotFound
@@ -452,6 +458,8 @@ func (h *Handlers) UpdateOperator(w http.ResponseWriter, r *http.Request, id str
 	sys := resolved(r)
 	var out *store.Operator
 	err = h.Store.WithTx(r.Context(), func(tx store.Store) error {
+		h := h.withKeyStore(tx)
+		_ = h
 		if err := lockSystemOperators(r.Context(), tx, sys); err != nil {
 			return err
 		}
@@ -524,6 +532,8 @@ func (h *Handlers) DeleteOperator(w http.ResponseWriter, r *http.Request, id str
 	sys := resolved(r)
 	now := h.now()
 	err := h.Store.WithTx(r.Context(), func(tx store.Store) error {
+		h := h.withKeyStore(tx)
+		_ = h
 		// Serialize every operator list change on the system tenant row.
 		if err := lockSystemOperators(r.Context(), tx, sys); err != nil {
 			return err

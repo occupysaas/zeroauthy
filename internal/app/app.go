@@ -65,6 +65,7 @@ import (
 )
 
 type App struct {
+	keyHierarchy *keys.TenantWrapper
 	logout       *logout.Service
 	cfg          *config.Config
 	log          *slog.Logger
@@ -220,9 +221,20 @@ func build(ctx context.Context, cfg *config.Config, log *slog.Logger, st store.S
 	if err := federation.PreflightMicrosoftIdentities(ctx, st); err != nil {
 		return nil, err
 	}
-	wrapper, err := keys.NewLocalWrapper(masterKey)
+	previous, err := cfg.Security.PreviousMasterKeyBytes()
 	if err != nil {
 		return nil, err
+	}
+	wrapper, err := keys.NewTenantWrapper(ctx, st, masterKey, previous)
+	if err != nil {
+		return nil, err
+	}
+	wrapper.TLSDeploymentID = cfg.Server.ACME.DeploymentID
+	wrapper.TLSDirectoryURL = cfg.Server.ACME.DirectoryURL
+	if n, err := wrapper.RewrapRoots(ctx); err != nil {
+		return nil, fmt.Errorf("app: %w", err)
+	} else {
+		log.Info("key hierarchy root rewrap completed", "rewrapped", n)
 	}
 	if err := keys.CheckMasterKey(ctx, st, wrapper); err != nil {
 		return nil, fmt.Errorf("app: %w", err)
@@ -449,6 +461,7 @@ func build(ctx context.Context, cfg *config.Config, log *slog.Logger, st store.S
 	buildsOwned = true
 	eventDeliveryWorker := eventstream.NewWorker(st, wrapper, events.Config{AllowPrivateNetworks: cfg.Events.AllowPrivateNetworks, AllowInsecureHTTP: cfg.Events.AllowInsecureHTTP}, nil, eventstream.NewActionRunner(engine), log)
 	return &App{
+		keyHierarchy: wrapper,
 		logout:       logoutService,
 		profiles:     profiles,
 		tls:          tlsManager,

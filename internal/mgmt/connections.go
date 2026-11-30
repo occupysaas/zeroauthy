@@ -487,6 +487,8 @@ func (h *Handlers) CreateConnection(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	err = h.Store.WithTx(r.Context(), func(tx store.Store) error {
+		h := h.withKeyStore(tx)
+		_ = h
 		if err := checkClientsExist(r, tx, tn.ID, c.EnabledClients); err != nil {
 			return err
 		}
@@ -570,6 +572,8 @@ func (h *Handlers) UpdateConnection(w http.ResponseWriter, r *http.Request, id s
 	}
 	var out *store.Connection
 	err = h.Store.WithTx(r.Context(), func(tx store.Store) error {
+		h := h.withKeyStore(tx)
+		_ = h
 		c, err := tx.Connections().Get(r.Context(), tn.ID, id)
 		if errors.Is(err, store.ErrNotFound) {
 			return errConnectionNotFound
@@ -826,6 +830,8 @@ func (h *Handlers) UpdateConnectionClients(w http.ResponseWriter, r *http.Reques
 	}
 	tn := resolved(r)
 	err = h.Store.WithTx(r.Context(), func(tx store.Store) error {
+		h := h.withKeyStore(tx)
+		_ = h
 		c, err := tx.Connections().Get(r.Context(), tn.ID, id)
 		if errors.Is(err, store.ErrNotFound) {
 			return errConnectionNotFound

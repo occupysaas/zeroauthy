@@ -50,7 +50,7 @@ func PatchCAPTCHA(w Wrapper, tenantID string, stored store.ProtectionSettings, p
 		if w == nil {
 			return stored, errors.New("keys: CAPTCHA requires a master key wrapper")
 		}
-		blob, err := seal(w, []byte(*value), lengthPrefixed("captcha/v1", tenantID, field))
+		blob, err := sealTenant(w, tenantID, []byte(*value), lengthPrefixed("captcha/v1", tenantID, field))
 		if err != nil {
 			return stored, errors.New("keys: seal CAPTCHA credential")
 		}
@@ -75,7 +75,7 @@ func OpenCAPTCHA(w Wrapper, tenantID string, stored store.CAPTCHAPolicy) (store.
 		if err != nil {
 			return store.CAPTCHAPolicy{}, errors.New("keys: invalid CAPTCHA credential envelope")
 		}
-		plain, err := unseal(w, blob, lengthPrefixed("captcha/v1", tenantID, field))
+		plain, err := unsealTenant(w, tenantID, blob, lengthPrefixed("captcha/v1", tenantID, field))
 		if err != nil {
 			return store.CAPTCHAPolicy{}, errors.New("keys: CAPTCHA credential does not open")
 		}

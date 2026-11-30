@@ -76,7 +76,7 @@ func (e *Engine) suspend(ctx context.Context, st store.Store, f *flow, index int
 	state := secrets.RandomString(43)
 	hash := secrets.HashToken(state)
 	sessID := f.input.Session.ID
-	sealed, err := keys.SealBound(e.Secrets, continueLabel, []string{f.tenantID, hash, sessID, f.input.Tenant.Origin()}, plain)
+	sealed, err := keys.SealBound(keys.ForStore(e.Secrets, st), continueLabel, []string{f.tenantID, hash, sessID, f.input.Tenant.Origin()}, plain)
 	if err != nil {
 		return nil, err
 	}

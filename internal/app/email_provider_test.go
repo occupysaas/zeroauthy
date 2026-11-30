@@ -24,6 +24,7 @@ func TestEmailProviderMigrationIdempotent(t *testing.T) {
 	cfg := sqliteConfig(t, true)
 	master := []byte(secrets.RandomString(32))
 	cfg.Security.MasterKey = base64.StdEncoding.EncodeToString(master)
+	var w keys.Wrapper
 	w, err := keys.NewLocalWrapper(master)
 	if err != nil {
 		t.Fatal(err)
@@ -78,6 +79,10 @@ func TestEmailProviderMigrationIdempotent(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer st.Close()
+	w, err = keys.NewTenantWrapper(ctx, st, master, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
 	check := func(id string, migrated bool) *store.EmailProvider {
 		t.Helper()
 		p, err := st.EmailProviders().Get(ctx, id)

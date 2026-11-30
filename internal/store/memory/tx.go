@@ -172,6 +172,7 @@ func (s *Store) snapshot() *state {
 		flowExecutions:         cloneMap(s.flowExecutions, (*store.FlowExecution).Clone),
 		connectedAccounts:      cloneMap(s.connectedAccounts, (*store.ConnectedAccount).Clone),
 		deviceCredentials:      cloneMap(s.deviceCredentials, (*store.DeviceCredential).Clone),
+		hierarchyKeys:          cloneMap(s.hierarchyKeys, (*store.HierarchyKey).Clone),
 		networkACLs:            cloneMap(s.networkACLs, (*store.NetworkACL).Clone),
 		networkACLRevisions:    maps.Clone(s.networkACLRevisions),
 		clientRevisions:        maps.Clone(s.clientRevisions),
@@ -230,6 +231,7 @@ func (s *Store) restore(snap *state) {
 	s.forms, s.flows, s.flowVault, s.flowExecutions = snap.forms, snap.flows, snap.flowVault, snap.flowExecutions
 	s.connectedAccounts, s.connectSessions = snap.connectedAccounts, snap.connectSessions
 	s.deviceCredentials = snap.deviceCredentials
+	s.hierarchyKeys = snap.hierarchyKeys
 	s.networkACLs, s.networkACLRevisions = snap.networkACLs, snap.networkACLRevisions
 	s.clientRevisions = snap.clientRevisions
 	s.credentials, s.assertionJTIs, s.exchangeProfiles = snap.credentials, snap.assertionJTIs, snap.exchangeProfiles

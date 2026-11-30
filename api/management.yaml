@@ -97,6 +97,241 @@ security:
   - managementToken: []
   - operatorToken: []
 paths:
+  /api/v2/keys/encryption:
+    get:
+      summary: Get all encryption keys
+      description: Retrieve details of all the encryption keys associated with your
+        tenant.
+      tags:
+      - signing-keys
+      parameters:
+      - name: page
+        in: query
+        description: Page index of the results to return. First page is 0.
+        schema:
+          type: integer
+          minimum: 0
+      - name: per_page
+        in: query
+        description: Number of results per page. Default value is 50, maximum value
+          is 100.
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      - name: include_totals
+        in: query
+        description: Return results inside an object that contains the total result
+          count (true) or as a direct array of results (false, default).
+        schema:
+          type: boolean
+      responses:
+        '200':
+          description: The keys were successfully retrieved.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListEncryptionKeysResponseContent'
+        '400':
+          description: Invalid request query string. The message will vary depending
+            on the cause.
+        '401':
+          description: Invalid token.
+        '403':
+          description: 'Insufficient scope; expected any of: read:encryption_keys.'
+        '429':
+          description: Too many requests. Check the X-RateLimit-Limit, X-RateLimit-Remaining
+            and X-RateLimit-Reset headers.
+      operationId: get_encryption_keys
+      security: [{managementToken: []}, {operatorToken: []}]
+    post:
+      summary: Create the new encryption key
+      description: Create the new, pre-activated encryption key, without the key material.
+      tags:
+      - signing-keys
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateEncryptionKeyRequestContent'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CreateEncryptionKeyRequestContent'
+      responses:
+        '201':
+          description: The key was successfully created.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateEncryptionKeyResponseContent'
+        '400':
+          description: Request body is invalid. Unsupported key "type" provided.
+        '401':
+          description: Invalid token.
+        '403':
+          description: 'Insufficient scope; expected any of: create:encryption_keys.'
+        '409':
+          description: Encryption key has already been created.
+        '429':
+          description: Too many requests. Check the X-RateLimit-Limit, X-RateLimit-Remaining
+            and X-RateLimit-Reset headers.
+      operationId: post_encryption
+      security: [{managementToken: []}, {operatorToken: []}]
+  /api/v2/keys/encryption/rekey:
+    post:
+      summary: Rekey the key hierarchy
+      description: Perform rekeying operation on the key hierarchy.
+      tags:
+      - signing-keys
+      responses:
+        '204':
+          description: The key hierarchy was successfully rekeyed.
+        '401':
+          description: Invalid token.
+        '403':
+          description: 'Insufficient scope; expected all of: create:encryption_keys
+            update:encryption_keys.'
+        '429':
+          description: Too many requests. Check the X-RateLimit-Limit, X-RateLimit-Remaining
+            and X-RateLimit-Reset headers.
+      operationId: post_encryption_rekey
+      security: [{managementToken: []}, {operatorToken: []}]
+  /api/v2/keys/encryption/{kid}:
+    get:
+      summary: Get the encryption key by its key id
+      description: Retrieve details of the encryption key with the given ID.
+      tags:
+      - signing-keys
+      parameters:
+      - name: kid
+        in: path
+        description: Encryption key ID
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: The key was successfully retrieved.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetEncryptionKeyResponseContent'
+        '400':
+          description: Invalid UUID format in uri.
+        '401':
+          description: Invalid token.
+        '403':
+          description: 'Insufficient scope; expected any of: read:encryption_keys.'
+        '404':
+          description: The key does not exist.
+        '429':
+          description: Too many requests. Check the X-RateLimit-Limit, X-RateLimit-Remaining
+            and X-RateLimit-Reset headers.
+      operationId: get_encryption_key
+      security: [{managementToken: []}, {operatorToken: []}]
+    delete:
+      summary: Delete the encryption key by its key id
+      description: Delete the custom provided encryption key with the given ID and move
+        back to using native encryption key.
+      tags:
+      - signing-keys
+      parameters:
+      - name: kid
+        in: path
+        description: Encryption key ID
+        required: true
+        schema:
+          type: string
+      responses:
+        '204':
+          description: The key was successfully deleted.
+        '400':
+          description: Invalid UUID format in uri.
+        '401':
+          description: Invalid token.
+        '403':
+          description: 'Insufficient scope; expected any of: delete:encryption_keys.'
+        '429':
+          description: Too many requests. Check the X-RateLimit-Limit, X-RateLimit-Remaining
+            and X-RateLimit-Reset headers.
+      operationId: delete_encryption_key
+      security: [{managementToken: []}, {operatorToken: []}]
+    post:
+      summary: Import the encryption key
+      description: Import wrapped key material and activate encryption key.
+      tags:
+      - signing-keys
+      parameters:
+      - name: kid
+        in: path
+        description: Encryption key ID
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ImportEncryptionKeyRequestContent'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ImportEncryptionKeyRequestContent'
+      responses:
+        '201':
+          description: The key was successfully imported.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ImportEncryptionKeyResponseContent'
+        '400':
+          description: The key ID was not found.
+        '401':
+          description: Invalid token.
+        '403':
+          description: 'Insufficient scope; expected any of: update:encryption_keys.'
+        '409':
+          description: Failed precondition. Key import not in progress or unable to
+            find the wrapping key. Make sure you have followed all the steps to import
+            a key.
+        '429':
+          description: Too many requests. Check the X-RateLimit-Limit, X-RateLimit-Remaining
+            and X-RateLimit-Reset headers.
+      operationId: post_encryption_key
+      security: [{managementToken: []}, {operatorToken: []}]
+  /api/v2/keys/encryption/{kid}/wrapping-key:
+    post:
+      summary: Create the public wrapping key
+      description: Create the public wrapping key to wrap your own encryption key material.
+      tags:
+      - signing-keys
+      parameters:
+      - name: kid
+        in: path
+        description: Encryption key ID
+        required: true
+        schema:
+          type: string
+      responses:
+        '201':
+          description: The public wrapping key was successfully created.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateEncryptionKeyPublicWrappingResponseContent'
+        '400':
+          description: Invalid UUID format in uri.
+        '401':
+          description: Invalid token.
+        '403':
+          description: 'Insufficient scope; expected any of: create:encryption_keys.'
+        '409':
+          description: Failed precondition. Create new encryption key without the key
+            material first.
+        '429':
+          description: Too many requests. Check the X-RateLimit-Limit, X-RateLimit-Remaining
+            and X-RateLimit-Reset headers.
+      operationId: post_encryption_wrapping_key
+      security: [{managementToken: []}, {operatorToken: []}]
   /api/v2/event-streams:
     get:
       operationId: ListEventStreams
@@ -18496,6 +18731,232 @@ components:
       description: The member's user ID.
       schema: {type: string}
   schemas:
+    CreateEncryptionKeyPublicWrappingResponseContent:
+      type: object
+      additionalProperties: true
+      required:
+      - public_key
+      - algorithm
+      properties:
+        public_key:
+          type: string
+          description: Public wrapping key in PEM format
+        algorithm:
+          $ref: '#/components/schemas/EncryptionKeyPublicWrappingAlgorithm'
+    CreateEncryptionKeyRequestContent:
+      type: object
+      additionalProperties: true
+      required:
+      - type
+      properties:
+        type:
+          $ref: '#/components/schemas/CreateEncryptionKeyType'
+    CreateEncryptionKeyResponseContent:
+      type: object
+      description: Encryption key
+      additionalProperties: false
+      required:
+      - kid
+      - type
+      - state
+      - created_at
+      - updated_at
+      properties:
+        kid:
+          type: string
+          description: Key ID
+        type:
+          $ref: '#/components/schemas/EncryptionKeyType'
+        state:
+          $ref: '#/components/schemas/EncryptionKeyState'
+        created_at:
+          type: string
+          description: Key creation timestamp
+          format: date-time
+        updated_at:
+          type: string
+          description: Key update timestamp
+          format: date-time
+        parent_kid:
+          type:
+          - string
+          - 'null'
+          description: ID of parent wrapping key
+        public_key:
+          type:
+          - string
+          - 'null'
+          description: Public key in PEM format
+    GetEncryptionKeyResponseContent:
+      type: object
+      description: Encryption key
+      additionalProperties: false
+      required:
+      - kid
+      - type
+      - state
+      - created_at
+      - updated_at
+      properties:
+        kid:
+          type: string
+          description: Key ID
+        type:
+          $ref: '#/components/schemas/EncryptionKeyType'
+        state:
+          $ref: '#/components/schemas/EncryptionKeyState'
+        created_at:
+          type: string
+          description: Key creation timestamp
+          format: date-time
+        updated_at:
+          type: string
+          description: Key update timestamp
+          format: date-time
+        parent_kid:
+          type:
+          - string
+          - 'null'
+          description: ID of parent wrapping key
+        public_key:
+          type:
+          - string
+          - 'null'
+          description: Public key in PEM format
+    ImportEncryptionKeyRequestContent:
+      type: object
+      additionalProperties: true
+      required:
+      - wrapped_key
+      properties:
+        wrapped_key:
+          type: string
+          description: Base64 encoded ciphertext of key material wrapped by public wrapping
+            key.
+    ImportEncryptionKeyResponseContent:
+      type: object
+      description: Encryption key
+      additionalProperties: false
+      required:
+      - kid
+      - type
+      - state
+      - created_at
+      - updated_at
+      properties:
+        kid:
+          type: string
+          description: Key ID
+        type:
+          $ref: '#/components/schemas/EncryptionKeyType'
+        state:
+          $ref: '#/components/schemas/EncryptionKeyState'
+        created_at:
+          type: string
+          description: Key creation timestamp
+          format: date-time
+        updated_at:
+          type: string
+          description: Key update timestamp
+          format: date-time
+        parent_kid:
+          type:
+          - string
+          - 'null'
+          description: ID of parent wrapping key
+        public_key:
+          type:
+          - string
+          - 'null'
+          description: Public key in PEM format
+    ListEncryptionKeysResponseContent:
+      oneOf:
+      - type: array
+        description: Encryption keys.
+        items:
+          $ref: '#/components/schemas/EncryptionKey'
+      - $ref: '#/components/schemas/ListEncryptionKeyOffsetPaginatedResponseContent'
+    CreateEncryptionKeyType:
+      type: string
+      description: Type of the encryption key to be created.
+      enum:
+      - customer-provided-root-key
+      - tenant-encryption-key
+    EncryptionKey:
+      type: object
+      description: Encryption key
+      additionalProperties: false
+      required:
+      - kid
+      - type
+      - state
+      - created_at
+      - updated_at
+      properties:
+        kid:
+          type: string
+          description: Key ID
+        type:
+          $ref: '#/components/schemas/EncryptionKeyType'
+        state:
+          $ref: '#/components/schemas/EncryptionKeyState'
+        created_at:
+          type: string
+          description: Key creation timestamp
+          format: date-time
+        updated_at:
+          type: string
+          description: Key update timestamp
+          format: date-time
+        parent_kid:
+          type:
+          - string
+          - 'null'
+          description: ID of parent wrapping key
+        public_key:
+          type:
+          - string
+          - 'null'
+          description: Public key in PEM format
+    EncryptionKeyPublicWrappingAlgorithm:
+      type: string
+      description: Encryption algorithm that shall be used to wrap your key material
+      enum:
+      - CKM_RSA_AES_KEY_WRAP
+    EncryptionKeyState:
+      type: string
+      description: Key state
+      enum:
+      - pre-activation
+      - active
+      - deactivated
+      - destroyed
+    EncryptionKeyType:
+      type: string
+      description: Key type
+      enum:
+      - customer-provided-root-key
+      - environment-root-key
+      - tenant-master-key
+      - tenant-encryption-key
+    ListEncryptionKeyOffsetPaginatedResponseContent:
+      type: object
+      additionalProperties: false
+      properties:
+        start:
+          type: integer
+          description: Page index of the results to return. First page is 0.
+        limit:
+          type: integer
+          description: Number of results per page.
+        total:
+          type: integer
+          description: Total amount of encryption keys.
+        keys:
+          type: array
+          description: Encryption keys.
+          items:
+            $ref: '#/components/schemas/EncryptionKey'
     GroupID:
       type: string
       minLength: 18
