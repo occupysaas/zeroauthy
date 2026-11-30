@@ -1,0 +1,28 @@
+{
+  "client": {
+    "id": "",
+    "name": ""
+  },
+  "prompt": {
+    "name": "consent"
+  },
+  "screen": {
+    "data": {
+      "hideScopes": false,
+      "scopes": [
+        {
+          "value": "openid"
+        },
+        {
+          "value": "profile"
+        }
+      ]
+    },
+    "links": {},
+    "name": "consent"
+  },
+  "transaction": {
+    "locale": "en",
+    "state": "state"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "client": {
+    "id": "",
+    "name": ""
+  },
+  "prompt": {
+    "name": "mfa-otp"
+  },
+  "screen": {
+    "data": {
+      "showRememberDevice": true
+    },
+    "links": {
+      "try_another_method": "/u/mfa"
+    },
+    "name": "mfa-otp-challenge"
+  },
+  "transaction": {
+    "locale": "en",
+    "state": "state"
+  }
+}

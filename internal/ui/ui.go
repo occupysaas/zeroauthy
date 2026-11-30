@@ -77,6 +77,10 @@ var (
 
 // Tenant is the branding and language of a hosted page.
 type Tenant struct {
+	// ScreenContext is an optional authorized snapshot for advanced presentation.
+	ScreenContext *ScreenView
+	screenTenant  map[string]any
+
 	Organization *store.Organization
 	Captcha      *Captcha
 	SupportEmail string
@@ -114,7 +118,7 @@ func TenantView(t *store.Tenant, l *i18n.Localizer) Tenant {
 	if name == "" {
 		name = t.Name
 	}
-	return Tenant{SupportEmail: t.SupportEmail, SupportURL: t.SupportURL, Name: name, LogoURL: t.Branding.LogoURL, PrimaryColor: t.Branding.PrimaryColor, L: l}
+	return Tenant{screenTenant: map[string]any{"name": t.Name, "friendly_name": t.FriendlyName, "logo_url": t.Branding.LogoURL, "enabled_locales": t.EnabledLocales}, SupportEmail: t.SupportEmail, SupportURL: t.SupportURL, Name: name, LogoURL: t.Branding.LogoURL, PrimaryColor: t.Branding.PrimaryColor, L: l}
 }
 
 // RequestTenant adds the request's hosted presentation snapshot. A malformed

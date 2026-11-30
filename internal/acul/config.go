@@ -68,6 +68,9 @@ func Parse(prompt, screen string, raw json.RawMessage) (*Config, error) {
 	if err := d.Decode(new(any)); err != io.EOF {
 		return nil, errors.New("trailing rendering data")
 	}
+	if err := strictFilterEntries(raw); err != nil {
+		return nil, err
+	}
 	if c.Mode != "standard" && c.Mode != "advanced" {
 		return nil, errors.New("invalid rendering_mode")
 	}
@@ -256,4 +259,37 @@ func (c *Config) CSP(nonce string, formActions []string) string {
 		return strings.Join(a, " ")
 	}
 	return "default-src 'none'; script-src " + join(append([]string{"'nonce-" + nonce + "'"}, scripts...)) + "; style-src " + join(append(styles, "'nonce-"+nonce+"'")) + "; img-src https: data:; font-src " + join(fonts) + "; connect-src " + join(append([]string{"'self'"}, scripts...)) + "; form-action " + join(callback) + "; frame-ancestors 'none'; base-uri 'none'"
+}
+
+// strictFilterEntries checks each filter entry in the raw document: the
+// decoded struct cannot tell an absent id from "id": "" or "id": null.
+// Each entry has exactly one member, a non-empty string id or a non-null
+// metadata object (Acul*FilterById / Acul*FilterByMetadata).
+func strictFilterEntries(raw json.RawMessage) error {
+	var doc struct {
+		Filters map[string]json.RawMessage `json:"filters"`
+	}
+	if err := json.Unmarshal(raw, &doc); err != nil || doc.Filters == nil {
+		return nil // shape errors are reported by the main decoder
+	}
+	for _, kind := range []string{"clients", "organizations", "domains"} {
+		var entries []map[string]json.RawMessage
+		if v, ok := doc.Filters[kind]; !ok || json.Unmarshal(v, &entries) != nil {
+			continue
+		}
+		for _, e := range entries {
+			if len(e) != 1 {
+				return errors.New("filter requires exactly one id or metadata")
+			}
+			if v, ok := e["id"]; ok {
+				var id string
+				if json.Unmarshal(v, &id) != nil || id == "" {
+					return errors.New("filter id must be a non-empty string")
+				}
+			} else if v, ok := e["metadata"]; !ok || bytes.Equal(bytes.TrimSpace(v), []byte("null")) {
+				return errors.New("filter requires exactly one id or metadata")
+			}
+		}
+	}
+	return nil
 }

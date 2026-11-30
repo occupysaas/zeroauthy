@@ -138,3 +138,22 @@ func TestRenderingCSP(t *testing.T) {
 		t.Fatal("nonce injection")
 	}
 }
+
+func TestRenderingStrictFilterShape(t *testing.T) {
+	for _, entry := range []string{`{"id":"","metadata":{"brand":"a"}}`, `{"id":null,"metadata":{"brand":"a"}}`, `{"metadata":null}`} {
+		raw := json.RawMessage(`{"filters":{"clients":[` + entry + `]}}`)
+		if _, err := Parse("login", "login", raw); err == nil {
+			t.Fatalf("invalid filter accepted: %s", entry)
+		}
+	}
+}
+func TestRenderingURLBounds(t *testing.T) {
+	for _, n := range []int{2048, 2049} {
+		src := "https://cdn.test/" + strings.Repeat("a", n-len("https://cdn.test/"))
+		raw := configRaw([]any{map[string]any{"tag": "script", "attributes": map[string]any{"src": src, "integrity": sri()}}}, nil)
+		_, err := Parse("login", "login", raw)
+		if (err == nil) != (n == 2048) {
+			t.Fatalf("URL %d: %v", n, err)
+		}
+	}
+}

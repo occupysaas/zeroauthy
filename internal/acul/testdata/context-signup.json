@@ -1,0 +1,24 @@
+{
+  "client": {
+    "id": "",
+    "name": ""
+  },
+  "prompt": {
+    "name": "signup"
+  },
+  "screen": {
+    "data": {
+      "email": "person@example.test",
+      "phone_number": "",
+      "username": ""
+    },
+    "links": {
+      "login": "/u/login"
+    },
+    "name": "signup"
+  },
+  "transaction": {
+    "locale": "en",
+    "state": "state"
+  }
+}

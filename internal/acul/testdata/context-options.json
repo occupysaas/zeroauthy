@@ -1,0 +1,173 @@
+{
+  "branding.settings": {
+    "branding": {
+      "settings": {
+        "logo_url": "https://img.test/logo"
+      }
+    }
+  },
+  "branding.themes.default": {
+    "branding": {
+      "themes": {
+        "default": {
+          "colors": {
+            "primary": "blue"
+          }
+        }
+      }
+    }
+  },
+  "client.description": {
+    "client": {
+      "description": "App description"
+    }
+  },
+  "client.logo_uri": {
+    "client": {
+      "logo_uri": "https://img.test/logo"
+    }
+  },
+  "client.metadata.brand": {
+    "client": {
+      "metadata": {
+        "brand": "blue"
+      }
+    }
+  },
+  "country_codes": {
+    "country_codes": {
+      "available": [
+        {
+          "code": "US",
+          "dial_code": "+1",
+          "label": "United States"
+        }
+      ]
+    }
+  },
+  "experiment": {},
+  "organization.branding": {
+    "organization": {
+      "branding": {
+        "logo_url": "https://img.test/org"
+      }
+    }
+  },
+  "organization.display_name": {
+    "organization": {
+      "display_name": "Example"
+    }
+  },
+  "organization.metadata.brand": {
+    "organization": {
+      "metadata": {
+        "brand": "blue"
+      }
+    }
+  },
+  "screen.texts": {
+    "screen": {
+      "texts": {
+        "title": "Welcome"
+      }
+    }
+  },
+  "tenant.enabled_locales": {
+    "tenant": {
+      "enabled_locales": [
+        "en"
+      ]
+    }
+  },
+  "tenant.friendly_name": {
+    "tenant": {
+      "friendly_name": "Example"
+    }
+  },
+  "tenant.logo_url": {
+    "tenant": {
+      "logo_url": "https://img.test/tenant"
+    }
+  },
+  "tenant.name": {
+    "tenant": {
+      "name": "example"
+    }
+  },
+  "transaction.custom_domain.domain": {
+    "transaction": {
+      "custom_domain": {
+        "domain": "login.example.test"
+      }
+    }
+  },
+  "transaction.custom_domain.domain_metadata.brand": {
+    "transaction": {
+      "custom_domain": {
+        "domain_metadata": {
+          "brand": "blue"
+        }
+      }
+    }
+  },
+  "untrusted_data.authorization_params.ext-brand": {
+    "untrusted_data": {
+      "authorization_params": {
+        "ext-brand": "blue"
+      }
+    }
+  },
+  "untrusted_data.authorization_params.login_hint": {
+    "untrusted_data": {
+      "authorization_params": {
+        "login_hint": "person@example.test"
+      }
+    }
+  },
+  "untrusted_data.authorization_params.screen_hint": {
+    "untrusted_data": {
+      "authorization_params": {
+        "screen_hint": "signup"
+      }
+    }
+  },
+  "untrusted_data.authorization_params.ui_locales": {
+    "untrusted_data": {
+      "authorization_params": {
+        "ui_locales": "en"
+      }
+    }
+  },
+  "untrusted_data.submitted_form_data": {
+    "untrusted_data": {
+      "submitted_form_data": {
+        "ulp_color": "blue",
+        "username": "person@example.test"
+      }
+    }
+  },
+  "user.app_metadata.role": {
+    "user": {
+      "app_metadata": {
+        "role": "reader"
+      }
+    }
+  },
+  "user.organizations": {
+    "user": {
+      "organizations": [
+        {
+          "id": "org",
+          "name": "example"
+        }
+      ]
+    }
+  },
+  "user.user_metadata.color": {
+    "user": {
+      "user_metadata": {
+        "color": "blue"
+      }
+    }
+  }
+}
