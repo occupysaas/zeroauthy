@@ -539,6 +539,8 @@ const ja: MessageSchema = {
   account: "アカウント",
   language: "言語",
   languageBeta: "ベータ版",
+  serverVersion: "{product} {version}",
+  changelog: "変更履歴",
   signOut: "サインアウト",
   signingIn: "サインインしています…",
   signInFailed: "サインインに失敗しました",

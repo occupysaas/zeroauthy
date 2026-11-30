@@ -539,6 +539,8 @@ const es: Translated<MessageSchema> = {
   account: "cuenta",
   language: "Idioma",
   languageBeta: "beta",
+  serverVersion: "{product} {version}",
+  changelog: "Registro de cambios",
   signOut: "Cerrar sesión",
   signingIn: "Registrándote...",
   signInFailed: "Error al iniciar sesión",

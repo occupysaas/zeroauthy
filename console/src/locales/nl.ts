@@ -539,6 +539,8 @@ const nl: Translated<MessageSchema> = {
   account: "Rekening",
   language: "Taal",
   languageBeta: "bèta",
+  serverVersion: "{product} {version}",
+  changelog: "Wijzigingslogboek",
   signOut: "Meld u af",
   signingIn: "U wordt aangemeld…",
   signInFailed: "Inloggen is mislukt",

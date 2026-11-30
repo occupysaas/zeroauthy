@@ -538,7 +538,9 @@ const zh: MessageSchema = {
 
   account: "账户",
   language: "语言",
-  languageBeta: "贝塔",
+  languageBeta: "测试版",
+  serverVersion: "{product} {version}",
+  changelog: "更新日志",
   signOut: "退出",
   signingIn: "正在为您签名...",
   signInFailed: "登录失败",

@@ -539,6 +539,8 @@ const tr: MessageSchema = {
   account: "Hesap",
   language: "Dil",
   languageBeta: "beta",
+  serverVersion: "{product} {version}",
+  changelog: "Değişiklik günlüğü",
   signOut: "Oturumu kapat",
   signingIn: "Oturumunuz açılıyor…",
   signInFailed: "Oturum açma başarısız oldu",

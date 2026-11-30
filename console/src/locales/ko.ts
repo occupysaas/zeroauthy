@@ -539,6 +539,8 @@ const ko: MessageSchema = {
   account: "계정",
   language: "언어",
   languageBeta: "베타",
+  serverVersion: "{product} {version}",
+  changelog: "변경 로그",
   signOut: "로그아웃",
   signingIn: "로그인 중…",
   signInFailed: "로그인 실패",

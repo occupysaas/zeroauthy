@@ -19,11 +19,16 @@ describe('savedLocale', () => {
 
   it('matches a browser language by its primary subtag', () => {
     languages(['fr-FR', 'en-GB'])
-    expect(savedLocale()).toBe('en')
+    expect(savedLocale()).toBe('fr')
+  })
+
+  it('takes the first supported browser language', () => {
+    languages(['xx-XX', 'de-AT', 'fr-FR'])
+    expect(savedLocale()).toBe('de')
   })
 
   it('falls back to English when nothing matches', () => {
-    languages(['fr-FR'])
+    languages(['xx-XX', 'yy'])
     expect(savedLocale()).toBe('en')
   })
 

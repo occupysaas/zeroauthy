@@ -539,6 +539,8 @@ const sv: Translated<MessageSchema> = {
   account: "konto",
   language: "Språk",
   languageBeta: "beta",
+  serverVersion: "{product} {version}",
+  changelog: "Ändringslogg",
   signOut: "Logga ut",
   signingIn: "Loggar in dig...",
   signInFailed: "Inloggningen misslyckades",
