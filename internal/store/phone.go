@@ -40,6 +40,8 @@ type PhoneSupporter interface {
 }
 
 type Phone interface {
+	// ReservePhoneBackoff atomically claims one MFA phone send slot.
+	ReservePhoneBackoff(context.Context, string, string, time.Time) (ProtectionAdmission, error)
 	ListPhoneProviders(ctx context.Context, tid string) ([]PhoneProvider, error)
 	GetPhoneProvider(ctx context.Context, tid, id string) (*PhoneProvider, error)
 	CreatePhoneProvider(ctx context.Context, p *PhoneProvider) error // ErrConflict if tenant already has one (Auth0: one provider); ErrNotFound if tenant missing
@@ -120,4 +122,8 @@ func (UnimplementedPhone) PurgePhone(ctx context.Context, before time.Time, limi
 }
 func (UnimplementedPhone) DeleteTenantPhone(ctx context.Context, tid string) error {
 	return ErrPhoneUnavailable
+}
+
+func (UnimplementedPhone) ReservePhoneBackoff(context.Context, string, string, time.Time) (ProtectionAdmission, error) {
+	return ProtectionAdmission{}, ErrPhoneUnavailable
 }

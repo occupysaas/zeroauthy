@@ -332,7 +332,7 @@ Scripts are limited as in D-0022 (Auth0 accepts larger ones).
 operator tokens on the system host (not the Management API; Auth0 has no
 equivalent). Body `{"args": […]}` with the script's arguments; the answer is
 `{"result", "error": {"name", "message"}, "logs", "duration_ms"}`. Ten tries
-per minute per operator (`429`). Arguments and results are not written to the
+per minute per operator and tenant (`429` with `Retry-After`; Action test runs, `POST /api/v2/actions/actions/{id}/test`, share the limit per caller and tenant, Plan 45c). Arguments and results are not written to the
 log.
 
 - **Masking:** configuration values are replaced with `■■■■■■■■` in the

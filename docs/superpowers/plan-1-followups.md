@@ -1091,3 +1091,13 @@ Management API gaps (D-0240). Check each against Auth0.
 - **G7** Assessor names `clear` accepts (the OpenAPI lists only `new-device`).
 - **G8** Rules and hooks writes, reads and deletes on a tenant without them.
 - **G9** The `/clients` `q` syntax Auth0 supports.
+
+## Plan 45c observation points
+
+Infrastructure hardening (D-0280). Check each against Auth0.
+
+- **I1** Where Auth0 publishes custom signing keys (zeroauthy: marked custom domains only, LR45c-2).
+- **I2** Whether the Plan 17 MySQL gap-lock case shares the Actions deploy fix.
+- **I3** The backoff key before a user exists; whether passwordless and signup sends back off.
+- **I4** Auth0's immediate-retry count and wait steps (zeroauthy: LR45c-3).
+- **I5** The `/mfa/challenge` answer while backed off (zeroauthy: `429 too_many_requests` with `Retry-After`).

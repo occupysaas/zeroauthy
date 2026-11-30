@@ -507,6 +507,7 @@ const (
 	StoreService_SocialFederationSupported_FullMethodName                     = "/zeroauthy.store.v1.StoreService/SocialFederationSupported"
 	StoreService_RefreshIISetCodeBinding_FullMethodName                       = "/zeroauthy.store.v1.StoreService/RefreshIISetCodeBinding"
 	StoreService_RefreshIISessionTokenOwners_FullMethodName                   = "/zeroauthy.store.v1.StoreService/RefreshIISessionTokenOwners"
+	StoreService_PhoneReserveBackoff_FullMethodName                           = "/zeroauthy.store.v1.StoreService/PhoneReserveBackoff"
 )
 
 // StoreServiceClient is the client API for StoreService service.
@@ -1125,6 +1126,7 @@ type StoreServiceClient interface {
 	SocialFederationSupported(ctx context.Context, in *SocialFederationCapabilitiesRequest, opts ...grpc.CallOption) (*Result, error)
 	RefreshIISetCodeBinding(ctx context.Context, in *CodeBindingRequest, opts ...grpc.CallOption) (*Result, error)
 	RefreshIISessionTokenOwners(ctx context.Context, in *ScopedKey, opts ...grpc.CallOption) (*SessionTokenOwnersResult, error)
+	PhoneReserveBackoff(ctx context.Context, in *PhoneCodeKeyRequest, opts ...grpc.CallOption) (*ProtectionResult, error)
 }
 
 type storeServiceClient struct {
@@ -6036,6 +6038,16 @@ func (c *storeServiceClient) RefreshIISessionTokenOwners(ctx context.Context, in
 	return out, nil
 }
 
+func (c *storeServiceClient) PhoneReserveBackoff(ctx context.Context, in *PhoneCodeKeyRequest, opts ...grpc.CallOption) (*ProtectionResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ProtectionResult)
+	err := c.cc.Invoke(ctx, StoreService_PhoneReserveBackoff_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // StoreServiceServer is the server API for StoreService service.
 // All implementations must embed UnimplementedStoreServiceServer
 // for forward compatibility.
@@ -6652,6 +6664,7 @@ type StoreServiceServer interface {
 	SocialFederationSupported(context.Context, *SocialFederationCapabilitiesRequest) (*Result, error)
 	RefreshIISetCodeBinding(context.Context, *CodeBindingRequest) (*Result, error)
 	RefreshIISessionTokenOwners(context.Context, *ScopedKey) (*SessionTokenOwnersResult, error)
+	PhoneReserveBackoff(context.Context, *PhoneCodeKeyRequest) (*ProtectionResult, error)
 	mustEmbedUnimplementedStoreServiceServer()
 }
 
@@ -8125,6 +8138,9 @@ func (UnimplementedStoreServiceServer) RefreshIISetCodeBinding(context.Context, 
 }
 func (UnimplementedStoreServiceServer) RefreshIISessionTokenOwners(context.Context, *ScopedKey) (*SessionTokenOwnersResult, error) {
 	return nil, status.Error(codes.Unimplemented, "method RefreshIISessionTokenOwners not implemented")
+}
+func (UnimplementedStoreServiceServer) PhoneReserveBackoff(context.Context, *PhoneCodeKeyRequest) (*ProtectionResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method PhoneReserveBackoff not implemented")
 }
 func (UnimplementedStoreServiceServer) mustEmbedUnimplementedStoreServiceServer() {}
 func (UnimplementedStoreServiceServer) testEmbeddedByValue()                      {}
@@ -16906,6 +16922,24 @@ func _StoreService_RefreshIISessionTokenOwners_Handler(srv interface{}, ctx cont
 	return interceptor(ctx, in, info, handler)
 }
 
+func _StoreService_PhoneReserveBackoff_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PhoneCodeKeyRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(StoreServiceServer).PhoneReserveBackoff(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: StoreService_PhoneReserveBackoff_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(StoreServiceServer).PhoneReserveBackoff(ctx, req.(*PhoneCodeKeyRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // StoreService_ServiceDesc is the grpc.ServiceDesc for StoreService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -18852,6 +18886,10 @@ var StoreService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "RefreshIISessionTokenOwners",
 			Handler:    _StoreService_RefreshIISessionTokenOwners_Handler,
+		},
+		{
+			MethodName: "PhoneReserveBackoff",
+			Handler:    _StoreService_PhoneReserveBackoff_Handler,
 		},
 	},
 	Streams: []grpc.StreamDesc{

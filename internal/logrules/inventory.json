@@ -1911,7 +1911,7 @@
     },
     {
       "type": "limit_phone",
-      "description": "Phone challenge traffic exhausted its send budget.",
+      "description": "Phone challenge traffic exhausted its send budget or is waiting for exponential backoff.",
       "category": "system.notification",
       "emitted": true,
       "plan": 34,

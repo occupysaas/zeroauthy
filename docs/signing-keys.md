@@ -49,8 +49,14 @@ bearer tokens.
 
 Custom JWKS are validated and stored separately. They do not sign tokens,
 appear in the tenant's canonical JWKS, or authorize tokens presented to
-zeroauthy. Import only public JWKs. Public-key publication for custom domains
-is a later milestone.
+zeroauthy. Import only public JWKs.
+
+To publish them for systems that verify tokens you sign yourself behind a
+custom domain, set `domain_metadata.zeroauthy_publish_custom_jwks` to `"true"`
+on that custom domain (Plan 45c, LR45c-2). Its `/.well-known/jwks.json` then
+lists the custom public keys after the managed ones; the canonical host and
+other custom domains do not. Publishing changes nothing about trust: zeroauthy
+still refuses tokens signed by a custom key.
 
 The Settings page has separate **Signing keys** and **Custom signing keys**
 tabs. Rotation, revocation, replacement and deletion require confirmation.

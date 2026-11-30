@@ -20,6 +20,14 @@ var (
 	ErrSendLimit         = errors.Join(ErrThrottled, errors.New("mfa: phone send limit"))
 )
 
+// PhoneBackoffError carries the remaining wait without exposing the identifier.
+type PhoneBackoffError struct{ Wait time.Duration }
+
+func (e *PhoneBackoffError) Error() string { return "mfa: wait before sending another phone code" }
+func (e *PhoneBackoffError) Unwrap() error { return ErrSendLimit }
+func (e *PhoneBackoffError) Seconds() int  { return max(1, int((e.Wait+time.Second-1)/time.Second)) }
+func (e *PhoneBackoffError) Minutes() int  { return max(1, int((e.Wait+time.Minute-1)/time.Minute)) }
+
 type PhoneSender interface {
 	Working(context.Context, string, phone.Route) (bool, error)
 	DeliveryMethods(context.Context, string, phone.Route) ([]string, error)
@@ -129,6 +137,24 @@ func (s *Service) preparePhone(ctx context.Context, tid, uid string, a *store.Au
 		e := logs.Event{TenantID: tid, UserID: uid, Type: "limit_phone", Details: map[string]any{"delivery_method": method}}
 		logs.RecordEvent(ctx, s.Recorder, e)
 		return "", ErrSendLimit
+	}
+	if tenantrules.PhoneSettingsOf(tn).ProviderProtection == "exponential" {
+		key := "user:" + uid
+		if uid == "" {
+			key = "phone:" + a.Phone
+		}
+		backoff, e := s.st.Phone().ReservePhoneBackoff(ctx, tid, key, now)
+		if e != nil || !backoff.Allowed {
+			if refund := s.th.Complete(ctx, admission.Receipt, "refund", now); refund != nil {
+				return "", refund
+			}
+			if e != nil {
+				return "", e
+			}
+			limited := &PhoneBackoffError{Wait: backoff.RetryAt.Sub(now)}
+			logs.RecordEvent(ctx, s.Recorder, logs.Event{TenantID: tid, UserID: uid, Type: "limit_phone", Details: map[string]any{"delivery_method": method, "retry_after": limited.Seconds()}})
+			return "", limited
+		}
 	}
 	if err = s.th.Complete(ctx, admission.Receipt, "failure", now); err != nil {
 		return "", err

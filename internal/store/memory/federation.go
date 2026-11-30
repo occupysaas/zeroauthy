@@ -283,3 +283,20 @@ func (s *Store) GitHubFederationSupported(context.Context) error { return nil }
 
 // SocialFederationSupported reports social.v1 (Plan 39b descriptor identities).
 func (s *Store) SocialFederationSupported(context.Context) error { return nil }
+
+// DeleteOrphanTokens implements store.FederationTokenSweeper (Plan 45c).
+func (r federation) DeleteOrphanTokens(_ context.Context, limit int) (int, error) {
+	r.s.lock()
+	defer r.s.unlock()
+	n := 0
+	for k := range r.s.fedTokens {
+		if n >= limit {
+			break
+		}
+		if _, ok := r.s.fedIdentities[k]; !ok {
+			delete(r.s.fedTokens, k)
+			n++
+		}
+	}
+	return n, nil
+}

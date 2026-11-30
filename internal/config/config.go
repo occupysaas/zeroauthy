@@ -227,17 +227,35 @@ type ACME struct {
 	HostedWildcard HostedWildcard `koanf:"hosted_wildcard"`
 }
 
-// HostedWildcard issues base_domain and *.base_domain through DigitalOcean
-// DNS-01. The token stays in a deployment file, never in tenant state.
+// HostedWildcard issues base_domain and *.base_domain through deployment DNS-01.
+// Provider credentials stay in deployment files, never tenant state.
 type HostedWildcard struct {
-	// Enabled issues the hosted wildcard; it needs server.acme.enabled and
-	// server.base_domain.
+	// Enabled requires server.acme.enabled and server.base_domain.
 	Enabled bool `koanf:"enabled"`
-	// Zone is the DigitalOcean DNS zone containing base_domain.
+	// Zone is the DNS zone the provider controls; it must contain base_domain
+	// or delegation_zone when CNAME delegation is configured.
 	Zone string `koanf:"zone"`
-	// TokenFile is the path of a file holding the DigitalOcean API token;
-	// required when enabled.
+	// Provider selects digitalocean (default), cloudflare, route53 or rfc2136.
+	Provider string `koanf:"provider"`
+	// TokenFile holds a DigitalOcean or Cloudflare API token; required for those providers.
 	TokenFile string `koanf:"token_file"`
+	// ZoneID is the Cloudflare or Route 53 hosted-zone ID; required for those providers.
+	ZoneID string `koanf:"zone_id"`
+	// AccessKeyIDFile holds the Route 53 AWS access-key ID; required for route53.
+	AccessKeyIDFile string `koanf:"access_key_id_file"`
+	// SecretAccessKeyFile holds the Route 53 AWS secret access key; required for route53.
+	SecretAccessKeyFile string `koanf:"secret_access_key_file"`
+	// DNSUpdateServer is the RFC 2136 authoritative server IP:port; required for rfc2136.
+	DNSUpdateServer string `koanf:"dns_update_server"`
+	// DNSUpdateTransport selects udp (default, TCP fallback on truncation) or tcp for rfc2136.
+	DNSUpdateTransport string `koanf:"dns_update_transport"`
+	// TSIGKeyName is the RFC 2136 HMAC-SHA256 key's DNS name; required for rfc2136.
+	TSIGKeyName string `koanf:"tsig_key_name"`
+	// TSIGSecretFile holds the base64 RFC 2136 HMAC-SHA256 secret; required for rfc2136.
+	TSIGSecretFile string `koanf:"tsig_secret_file"`
+	// DelegationZone permits challenge CNAME targets only at or below this
+	// deployment-controlled DNS zone, which must be within zone; empty disables delegation.
+	DelegationZone string `koanf:"delegation_zone"`
 }
 
 // CustomDomains is deployment policy for API custom domains.
@@ -592,11 +610,39 @@ func (s *Server) validateACME() []error {
 			errs = append(errs, errors.New("server.acme.hosted_wildcard needs a portless DNS server.base_domain"))
 		case w.Zone == "" || zerr != nil:
 			errs = append(errs, errors.New("server.acme.hosted_wildcard.zone must name the DNS zone containing base_domain"))
-		case base != zone && !strings.HasSuffix(base, "."+zone):
+		case w.DelegationZone == "" && base != zone && !strings.HasSuffix(base, "."+zone):
 			errs = append(errs, fmt.Errorf("server.base_domain %q is not inside server.acme.hosted_wildcard.zone %q", base, zone))
 		}
-		if w.TokenFile == "" {
-			errs = append(errs, errors.New("server.acme.hosted_wildcard.token_file is required"))
+		if w.DelegationZone != "" {
+			target, e := hostname.NormalizeDNSName(w.DelegationZone)
+			if e != nil || target != zone && !strings.HasSuffix(target, "."+zone) {
+				errs = append(errs, errors.New("server.acme.hosted_wildcard.delegation_zone must be inside zone"))
+			}
+		}
+		switch w.Provider {
+		case "", "digitalocean", "cloudflare":
+			if w.TokenFile == "" {
+				errs = append(errs, errors.New("server.acme.hosted_wildcard.token_file is required"))
+			}
+			if w.Provider == "cloudflare" && w.ZoneID == "" {
+				errs = append(errs, errors.New("server.acme.hosted_wildcard.zone_id is required"))
+			}
+		case "route53":
+			if w.ZoneID == "" || w.AccessKeyIDFile == "" || w.SecretAccessKeyFile == "" {
+				errs = append(errs, errors.New("server.acme.hosted_wildcard route53 requires zone_id, access_key_id_file and secret_access_key_file"))
+			}
+		case "rfc2136":
+			if _, e := netip.ParseAddrPort(w.DNSUpdateServer); e != nil {
+				errs = append(errs, errors.New("server.acme.hosted_wildcard.dns_update_server must be an IP address and port"))
+			}
+			if w.TSIGKeyName == "" || w.TSIGSecretFile == "" {
+				errs = append(errs, errors.New("server.acme.hosted_wildcard rfc2136 requires tsig_key_name and tsig_secret_file"))
+			}
+			if w.DNSUpdateTransport != "" && w.DNSUpdateTransport != "udp" && w.DNSUpdateTransport != "tcp" {
+				errs = append(errs, errors.New("server.acme.hosted_wildcard.dns_update_transport must be udp or tcp"))
+			}
+		default:
+			errs = append(errs, errors.New("server.acme.hosted_wildcard.provider is unsupported"))
 		}
 	}
 	if !a.Enabled {

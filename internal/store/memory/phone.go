@@ -238,8 +238,27 @@ func (r phoneRepo) DeleteTenantPhone(_ context.Context, tid string) error {
 	return nil
 }
 func (s *Store) deleteTenantPhone(tid string) {
+	purge(s.phoneBackoff, tid)
 	purge(s.phoneProviders, tid)
 	purge(s.phoneTemplates, tid)
 	purge(s.passwordlessCodes, tid)
 	purge(s.webauthnSnoozes, tid)
+}
+
+func (r phoneRepo) ReservePhoneBackoff(_ context.Context, tid, id string, now time.Time) (store.ProtectionAdmission, error) {
+	if tid == "" || id == "" || len(id) > 256 || now.IsZero() {
+		return store.ProtectionAdmission{}, store.ErrInvalid
+	}
+	r.s.lock()
+	defer r.s.unlock()
+	if r.s.tenants[tid] == nil {
+		return store.ProtectionAdmission{}, store.ErrNotFound
+	}
+	k := key{tid, id}
+	b := r.s.phoneBackoff[k]
+	if b == nil {
+		b = &store.PhoneBackoff{}
+		r.s.phoneBackoff[k] = b
+	}
+	return b.AdmitPhone(now), nil
 }

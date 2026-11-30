@@ -238,6 +238,9 @@ func pebbleIssue(t *testing.T, challenge, host string) {
 	// The prover must use a live handle as well.
 	domains = customdomain.NewService(st, resolver, customdomain.ServiceConfig{BaseDomain: "auth.example.test", OriginDomain: "auth.example.test", ManagedEnabled: true}, clock.now, rand.Reader)
 	worker = certificates.NewWorker(m, ca, domains, certificates.WorkerConfig{Owner: "restarted", Email: "ops@example.test", Challenge: challenge, Roots: issuedRoots})
+	// The interrupted attempt was reserved durably (Plan 45c): the restarted
+	// worker keeps that schedule, so step past the first retry (1 min ±10 %).
+	clock.add(2 * time.Minute)
 	if err := worker.Reconcile(ctx, certificates.DomainResource(res.Domain)); err != nil {
 		cur, _ := st.CustomDomains().Get(ctx, "acme", d.ID)
 		t.Fatalf("reconcile: %v (domain %+v)", err, cur)
@@ -398,7 +401,7 @@ func TestPebbleDNS01(t *testing.T) {
 	wr, _ := keys.NewLocalWrapper(make([]byte, 32))
 	hosted := &certificates.HostedConfig{
 		BaseDomain: "auth.example.test", Zone: "example.test",
-		Provider: certificates.NewDigitalOcean("dop_v1_fixture", certificates.WithEndpoint("http://127.0.0.1:18080", nil, 10*time.Second)),
+		Provider: certificates.NewDigitalOcean("dop_v1_fixture", certificates.WithEndpoint("http://127.0.0.1:18080", &http.Client{}, 10*time.Second) /* the local fake: the default client refuses loopback */),
 		Resolver: &customdomain.BoundedResolver{Server: "127.0.0.1:8053"}, PollMin: 100 * time.Millisecond, PollMax: time.Second,
 	}
 	var managers [2]*certificates.Manager

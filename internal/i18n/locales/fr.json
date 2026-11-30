@@ -205,6 +205,7 @@
     }
   },
   "zeroauthy": {
+    "common": {"phone-backoff": "Patientez ${minutes} minutes avant de demander un autre code téléphonique."},
     "login-passwordless": {
       "email-description": "Saisissez votre adresse e-mail et nous vous enverrons un code pour vous connecter à ${companyName}.",
       "sms-description": "Saisissez votre numéro de téléphone et nous vous enverrons un code par SMS pour vous connecter à ${companyName}.",

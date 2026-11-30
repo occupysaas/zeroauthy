@@ -247,3 +247,32 @@ func TestPhoneThrottleShared(t *testing.T) {
 		t.Fatalf("missing limit_phone: %v", rec.events)
 	}
 }
+
+func TestPhoneBackoffMessages(t *testing.T) {
+	f, runner := mfaPhoneFixture(t)
+	suffix := f.enrollPhone(t, runner)
+	ctx := context.Background()
+	tid := f.tenantID(t, "acme")
+	tn, err := f.st.Tenants().Get(ctx, tid)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if tn.SettingsExtra == nil {
+		tn.SettingsExtra = map[string]any{}
+	}
+	tn.SettingsExtra["phone_provider_protection"] = "exponential"
+	if err = f.st.Tenants().Update(ctx, tn); err != nil {
+		t.Fatal(err)
+	}
+	tok := f.mfaRequired(t)
+	body, _ := json.Marshal(map[string]string{"mfa_token": tok, "client_id": "ropg", "client_secret": "ropg-secret", "challenge_type": "oob", "authenticator_id": "sms|" + suffix})
+	for i := 0; i < 3; i++ {
+		if status, b := f.phoneChallenge(t, tok, "sms|"+suffix); status != 200 {
+			t.Fatalf("send: %d %v", status, b)
+		}
+	}
+	w, b := f.mfaAPI(t, "POST", "/mfa/challenge", "", string(body))
+	if w.Code != 429 || b["error"] != "too_many_requests" || w.Header().Get("Retry-After") == "" {
+		t.Fatalf("backoff: %d %v %v", w.Code, b, w.Header())
+	}
+}

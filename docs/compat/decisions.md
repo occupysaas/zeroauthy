@@ -4522,3 +4522,31 @@ Plan 45a (§8.2).
 | LR38d-6 | `testdata/auth0-list-params.json` freezes the OpenAPI's GET query parameters; `TestListParameterAudit` fails when a documented parameter of a served route is not declared and not a named gap. |
 
 Observation points G2–G9 are listed in `docs/superpowers/plan-1-followups.md`.
+
+## D-0280 — Plan 45c infrastructure hardening (2026-11-29)
+
+**Status:** implemented on `plan-45c-infrastructure` (2026-11-29); [record](../superpowers/2026-11-16-plan-45c-implementation-record.md).
+
+**Authority:** [Plan 45c design](../superpowers/specs/2026-11-16-zeroauthy-infrastructure-hardening-design.md),
+the Plan 17, 19, 20, 23, 24 and 27 follow-ups, Auth0's "Exponential backoff for SMS" page (read
+2026-11-16), the Cloudflare and Route 53 DNS APIs, RFC 2136, RFC 8945 and RFC 8555 §8.4. No live
+Auth0 call was made.
+
+**Rulings (2026-11-29, delegated by the maintainer to the design's recommendations):**
+Cloudflare, Route 53 and RFC 2136 DNS-01 providers with CNAME delegation (§6.1); the backoff values
+of design §3 (§6.2); the dev-only `@axe-core/playwright` pin for the console accessibility audit.
+
+| Ruling | Contract |
+|---|---|
+| LR45c-1 | Console/system "Try" runs of custom database scripts and Actions: 10 per minute per operator and tenant, then `429` with `Retry-After`. |
+| LR45c-2 | Custom public signing keys are published in `/.well-known/jwks.json` only on custom domains the tenant marks; zeroauthy never verifies its own tokens with them. |
+| LR45c-3 | Phone backoff: 3 immediate MFA sends, then waits of 1, 2, 4, 8, 16 and 32 minutes (cap), ±10 % jitter; an idle period equal to the current wait steps down one level; 24 h without sends resets. |
+| LR45c-4 | RFC 2136 dynamic update and TSIG (HMAC-SHA256) are implemented on the standard library: no DNS module is added. |
+| LR45c-5 | The custom-domain mark is `domain_metadata.zeroauthy_publish_custom_jwks = "true"` (refines LR45c-2). |
+| LR45c-6 | The CORS index is a per-replica cache of each tenant's origins keyed by a client revision that every client write bumps in its transaction; stores without revisions (plugins) keep the scan. |
+| LR45c-7 | Orphaned upstream tokens are those without an identity row; batches of 500, each delete re-checking. |
+| LR45c-8 | Certificate attempts are reserved before network I/O; jitter ±10 % on the 1 min–6 h schedule; an ACME `Retry-After` may exceed the cap. |
+| LR45c-9 | Phone backoff keys `user:<id>` or `phone:<E.164>`; SMS and voice share one schedule; a refused send refunds its fixed-budget reservation. |
+| LR45c-10 | Route 53 takes static access keys only; DNS provider credentials are file references (at most 4 KiB). |
+
+Observation points I1–I5 are listed in `docs/superpowers/plan-1-followups.md`.

@@ -8,6 +8,7 @@ export default defineConfig({
   // its own upstream fixture and tenants. Keep them out of general discovery;
   // run-m39a-apple.sh and run-m39c-github.sh enable their complete lanes.
   testIgnore: [
+    ...(process.env.E2E_A11Y === '1' ? [] : ['m45c-a11y.spec.mjs']),
     ...(process.env.E2E_M41A === '1' ? [] : ['m41a-logout.spec.mjs']),
     ...(process.env.E2E_M37A === '1' ? [] : ['m37a-saml.spec.mjs']),
     ...(process.env.E2E_M37B === '1' ? [] : ['m37b-wsfed.spec.mjs']),

@@ -212,6 +212,17 @@ func (a clientTLSAssets) Put(ctx context.Context, row *store.TLSAsset, expected 
 		return e
 	}
 	if row != nil {
+		data := row.PublicData
+		if row.Kind == store.TLSAssetRetry || data.RetryAttempts != 0 || !data.RetryNext.IsZero() || data.RetryErrorClass != "" {
+			// Pre-retry plugins accept the old RPC but discard new fields.
+			// The echoed model must preserve the reservation before any CA
+			// I/O is allowed. The enclosing fenced transaction rolls back
+			// on this error; there is no process-local retry fallback.
+			echoed, err := tlsAssetFromPB(r.GetValue())
+			if err != nil || echoed == nil || echoed.PublicData.RetryAttempts != data.RetryAttempts || !echoed.PublicData.RetryNext.Equal(data.RetryNext) || echoed.PublicData.RetryErrorClass != data.RetryErrorClass {
+				return store.ErrTLSAssetRepositoryUnavailable
+			}
+		}
 		row.Revision = r.GetValue().GetRevision()
 	}
 	return nil

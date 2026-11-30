@@ -11,6 +11,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/zeroauthy/zeroauthy/internal/events"
 	"github.com/zeroauthy/zeroauthy/internal/store"
 	"github.com/zeroauthy/zeroauthy/internal/store/memory"
 )
@@ -454,5 +455,39 @@ func TestSweepFlowExecutions(t *testing.T) {
 	}
 	if _, err := repo.GetFlowExecution(ctx, "t", "af_1", "afe_new"); err != nil {
 		t.Fatalf("recent execution: %v", err)
+	}
+}
+
+// TestSweepOrphanTokens (Plan 45c item 5): sealed upstream tokens without
+// an identity are removed in batches, through the events wrapper; owned
+// ones stay.
+func TestSweepOrphanTokens(t *testing.T) {
+	ctx := context.Background()
+	st := events.Wrap(memory.New(), events.Config{})
+	if err := st.Tenants().Create(ctx, &store.Tenant{ID: "ten_a", Name: "a", Domains: []string{"a.example.test"}, CanonicalHost: "a.example.test"}); err != nil {
+		t.Fatal(err)
+	}
+	if err := st.Users().Create(ctx, &store.User{TenantID: "ten_a", UserID: "auth0|u", Email: "u@x.test"}); err != nil {
+		t.Fatal(err)
+	}
+	owned := store.FederatedIdentityKey{TenantID: "ten_a", ConnectionID: "con", Subject: "owned"}
+	if err := st.Federation().PutIdentity(ctx, owned, "auth0|u"); err != nil {
+		t.Fatal(err)
+	}
+	keys := []store.FederatedIdentityKey{owned}
+	for i := range orphanBatch + 3 {
+		keys = append(keys, store.FederatedIdentityKey{TenantID: "ten_a", ConnectionID: "con", Subject: fmt.Sprintf("gone-%d", i)})
+	}
+	for _, k := range keys {
+		if err := st.Federation().PutTokens(ctx, k, []byte("sealed")); err != nil {
+			t.Fatal(err)
+		}
+	}
+	n, err := purgeOrphanTokens(ctx, st, time.Now())
+	if err != nil || n != orphanBatch+3 {
+		t.Fatalf("purge = %d, %v; want %d", n, err, orphanBatch+3)
+	}
+	if _, err := st.Federation().GetTokens(ctx, owned); err != nil {
+		t.Fatalf("owned token removed: %v", err)
 	}
 }

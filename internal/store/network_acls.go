@@ -87,3 +87,11 @@ func SortNetworkACLs(list []*NetworkACL) {
 		return cmp.Or(cmp.Compare(a.Priority, b.Priority), strings.Compare(a.ID, b.ID))
 	})
 }
+
+// ClientRevisions is implemented by stores that count each tenant's client
+// writes (Plan 45c): Clients().Create, Update and Delete increment the
+// revision in the same transaction, so a cache of client data keyed by it
+// is never stale. 0 before any write.
+type ClientRevisions interface {
+	ClientRevision(ctx context.Context, tenantID string) (int64, error)
+}

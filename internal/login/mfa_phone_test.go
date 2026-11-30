@@ -258,3 +258,27 @@ func TestHostedPhoneCountryPicker(t *testing.T) {
 		t.Fatalf("enrollment=%d %s", page.Code, page.Body)
 	}
 }
+
+func TestPhoneBackoffMessages(t *testing.T) {
+	f, runner := newPhoneMFAFixture(t, "sms")
+	f.enrolledPhone(t, runner, "sms")
+	f.tn.SettingsExtra["phone_provider_protection"] = "exponential"
+	if err := f.st.Tenants().Update(context.Background(), f.tn); err != nil {
+		t.Fatal(err)
+	}
+	f.begin(t)
+	// Admission starts when exponential is enabled: begin plus two resends.
+	for i := 0; i < 2; i++ {
+		*f.clock = f.clock.Add(30 * time.Second)
+		f.page(t, "/u/mfa-sms-challenge")
+		if r := f.post(t, "/u/mfa-sms-challenge", url.Values{"action": {"resend"}}); r.Code != 200 {
+			t.Fatalf("send: %d %s", r.Code, r.Body)
+		}
+	}
+	*f.clock = f.clock.Add(30 * time.Second)
+	f.page(t, "/u/mfa-sms-challenge")
+	r := f.post(t, "/u/mfa-sms-challenge", url.Values{"action": {"resend"}})
+	if r.Code != 429 || !strings.Contains(r.Body.String(), "minutes before requesting another phone code") {
+		t.Fatalf("backoff message: %d %s", r.Code, r.Body)
+	}
+}

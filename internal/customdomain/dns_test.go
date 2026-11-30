@@ -19,11 +19,12 @@ import (
 // zone is a tiny authoritative-style answerer: it returns the CNAME chain it
 // knows (like a recursive resolver), records at the end and optional padding.
 type zone struct {
-	cname   map[string]string
-	txt     map[string][][]string // name → RRs → chunks
-	a       map[string][]netip.Addr
-	silent  map[string]bool // never answer
-	padding int             // bytes of additional TXT padding per response
+	cname    map[string]string
+	txt      map[string][][]string // name → RRs → chunks
+	a        map[string][]netip.Addr
+	silent   map[string]bool // never answer
+	nxdomain bool
+	padding  int // bytes of additional TXT padding per response
 }
 
 func serveZone(t *testing.T, z *zone) *customdomain.BoundedResolver {
@@ -87,6 +88,9 @@ func (z *zone) answer(q dnsmessage.Message) dnsmessage.Message {
 	}
 	_, known := z.txt[name]
 	if !found && len(resp.Answers) == 0 && !known && z.a[name] == nil {
+		resp.RCode = dnsmessage.RCodeNameError
+	}
+	if z.nxdomain {
 		resp.RCode = dnsmessage.RCodeNameError
 	}
 	for left := z.padding; left > 0; left -= 250 {
@@ -180,5 +184,18 @@ func TestSystemResolver(t *testing.T) {
 		if got != want || (want == "") != (err != nil) {
 			t.Errorf("%q = %q, %v", conf, got, err)
 		}
+	}
+}
+
+// Recursive resolvers can return the alias chain together with NXDOMAIN for
+// the final target before its first challenge TXT exists.
+func TestBoundedResolverCNAMENXDOMAIN(t *testing.T) {
+	r := serveZone(t, &zone{cname: map[string]string{"_acme-challenge.auth.test.": "hosted.delegation.test."}, nxdomain: true})
+	got, err := r.LookupCNAME(context.Background(), "_acme-challenge.auth.test")
+	if err != nil || got != "hosted.delegation.test" {
+		t.Fatalf("CNAME with NXDOMAIN target: %q %v", got, err)
+	}
+	if _, err = r.LookupTXT(context.Background(), "_acme-challenge.auth.test"); !errors.Is(err, customdomain.ErrDNSNotFound) {
+		t.Fatalf("nonexistent TXT target: %v", err)
 	}
 }

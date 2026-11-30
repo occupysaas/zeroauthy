@@ -121,7 +121,8 @@ func tlsPublicDataToPB(v *store.TLSPublicData) (*storev1.TLSPublicData, error) {
 		return nil, nil
 	}
 	return &storev1.TLSPublicData{
-		Version:             int64(v.Version),
+		Version:       int64(v.Version),
+		RetryAttempts: int64(v.RetryAttempts), RetryNext: tsToPB(v.RetryNext), RetryErrorClass: v.RetryErrorClass,
 		DirectoryUrl:        v.DirectoryURL,
 		AccountUrl:          v.AccountURL,
 		OrderUrl:            v.OrderURL,
@@ -143,11 +144,12 @@ func tlsPublicDataFromPB(v *storev1.TLSPublicData) (*store.TLSPublicData, error)
 	if v == nil {
 		return nil, nil
 	}
-	if err := checkTS(v.NotBefore, v.NotAfter); err != nil {
+	if err := checkTS(v.NotBefore, v.NotAfter, v.RetryNext); err != nil {
 		return nil, err
 	}
 	out := &store.TLSPublicData{
-		Version:             int(v.Version),
+		Version:       int(v.Version),
+		RetryAttempts: int(v.RetryAttempts), RetryNext: tsFromPB(v.RetryNext), RetryErrorClass: v.RetryErrorClass,
 		DirectoryURL:        v.DirectoryUrl,
 		AccountURL:          v.AccountUrl,
 		OrderURL:            v.OrderUrl,

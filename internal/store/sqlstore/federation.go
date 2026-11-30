@@ -421,3 +421,42 @@ func (s *Store) GitHubFederationSupported(context.Context) error { return nil }
 
 // SocialFederationSupported reports social.v1 (Plan 39b descriptor identities).
 func (s *Store) SocialFederationSupported(context.Context) error { return nil }
+
+// DeleteOrphanTokens implements store.FederationTokenSweeper (Plan 45c):
+// it selects up to limit token rows without an identity row, then deletes
+// each one only while it is still orphaned, so a token whose identity was
+// re-linked meanwhile stays.
+func (r federation) DeleteOrphanTokens(ctx context.Context, limit int) (int, error) {
+	rows, err := r.s.query(ctx, `SELECT t.tenant_id, t.connection_id, t.subject FROM federated_tokens t
+		WHERE NOT EXISTS (SELECT 1 FROM federated_identities i WHERE i.tenant_id = t.tenant_id AND i.connection_id = t.connection_id AND i.subject = t.subject)
+		ORDER BY t.tenant_id, t.connection_id, t.subject LIMIT ?`, limit)
+	if err != nil {
+		return 0, err
+	}
+	var keys [][3]string
+	for rows.Next() {
+		var k [3]string
+		if err := rows.Scan(&k[0], &k[1], &k[2]); err != nil {
+			rows.Close()
+			return 0, err
+		}
+		keys = append(keys, k)
+	}
+	rows.Close()
+	if err := rows.Err(); err != nil {
+		return 0, err
+	}
+	n := 0
+	for _, k := range keys {
+		res, err := r.s.write(ctx, nil, `DELETE FROM federated_tokens WHERE tenant_id = ? AND connection_id = ? AND subject = ?
+			AND NOT EXISTS (SELECT 1 FROM federated_identities i WHERE i.tenant_id = ? AND i.connection_id = ? AND i.subject = ?)`,
+			k[0], k[1], k[2], k[0], k[1], k[2])
+		if err != nil {
+			return n, err
+		}
+		if c, _ := res.RowsAffected(); c > 0 {
+			n++
+		}
+	}
+	return n, nil
+}

@@ -17,6 +17,7 @@ import (
 // accept an origin only if one of the tenant's clients lists it in
 // allowed_origins or web_origins. Runs after tenant resolution.
 func cors(st store.Store) func(http.Handler) http.Handler {
+	index := newOriginIndex(st)
 	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			myAccount := strings.HasPrefix(r.URL.Path, myaccount.Path+"/") || strings.HasPrefix(r.URL.Path, myorg.Path+"/")
@@ -38,7 +39,7 @@ func cors(st store.Store) func(http.Handler) http.Handler {
 				return
 			}
 			res, ok := tenant.FromContext(r.Context())
-			if !ok || !originAllowed(r, st, res.Tenant.ID, origin) {
+			if !ok || !index.allowed(r, res.Tenant.ID, origin) {
 				if r.Method == http.MethodOptions {
 					w.WriteHeader(http.StatusForbidden)
 					return

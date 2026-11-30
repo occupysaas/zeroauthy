@@ -63,9 +63,9 @@ func (r tlsAssets) Put(ctx context.Context, a *store.TLSAsset, expected int64) e
 			return err
 		}
 		if old == nil {
-			_, err = tx.exec(ctx, `INSERT INTO tls_assets (asset_key,tenant_id,domain_id,revision,expires_at,payload) VALUES (?,?,?,?,?,?)`, c.Key, c.TenantID, c.DomainID, c.Revision, micros(c.ExpiresAt), payload)
+			_, err = tx.exec(ctx, `INSERT INTO tls_assets (asset_key,tenant_id,domain_id,revision,expires_at,payload,retry_next_at) VALUES (?,?,?,?,?,?,?)`, c.Key, c.TenantID, c.DomainID, c.Revision, micros(c.ExpiresAt), payload, micros(c.PublicData.RetryNext))
 		} else {
-			_, err = tx.exec(ctx, `UPDATE tls_assets SET tenant_id=?,domain_id=?,revision=?,expires_at=?,payload=? WHERE asset_key=? AND revision=?`, c.TenantID, c.DomainID, c.Revision, micros(c.ExpiresAt), payload, c.Key, expected)
+			_, err = tx.exec(ctx, `UPDATE tls_assets SET tenant_id=?,domain_id=?,revision=?,expires_at=?,payload=?,retry_next_at=? WHERE asset_key=? AND revision=?`, c.TenantID, c.DomainID, c.Revision, micros(c.ExpiresAt), payload, micros(c.PublicData.RetryNext), c.Key, expected)
 		}
 		return tx.conflict(err)
 	})
