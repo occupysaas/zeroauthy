@@ -4616,3 +4616,4 @@ sample has no CI workflow and is built manually per release.
 | LR46-6 | Console catalogs other than English load on demand, one chunk each; a saved language loads before the first paint. |
 | LR46-7 | Joined text uses messages with placeholders (`sentences`, `labeledValue`, `labelWithNote`, `nameWithNote`), so each language orders the parts; a test refuses `t(...) +`. |
 | LR46-8 | Log type descriptions (`logs.types`, from `internal/logrules/inventory.json`) stay English in every catalog. |
+| LR46-9 | Shipped console languages (all beta, machine-assisted): French, German, Spanish, Italian, Brazilian Portuguese, Dutch, Polish, Swedish, Japanese, Simplified Chinese, Korean, Turkish, Ukrainian, Czech, Danish, Finnish, Norwegian Bokmål, Romanian, Hungarian, Indonesian, Vietnamese, Greek, Bulgarian, Croatian, Slovak, Slovenian, Catalan, Thai and Hindi. Right-to-left languages wait for RTL layout support. |

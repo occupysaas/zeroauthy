@@ -18,7 +18,6 @@ rulings are in the table below):
 | Item | Plan | Blocked on |
 |---|---|---|
 | H1 | 44 ACUL and the remaining Universal Login modes | rulings: Classic Login, security boundary, canonical host, ACUL SDK pin |
-| O5 | 46 release leftovers | rulings: next languages, French reviewer, TV sample CI |
 | X1 | maintainer-only item | maintainer |
 | — | 47 hosted zeroauthy | not designed yet |
 | — | Forms and Flows Phase 2 (vendor integrations, visual builder) | not designed; no vendor chosen (D-0200) |
@@ -56,7 +55,7 @@ per item; items without rulings can start as soon as their track allows.
 | O2 | 45a security hardening (implemented on `plan-45a-security-hardening`, PR pending) | [spec](2026-11-16-zeroauthy-security-hardening-design.md) | none (ruled by delegation 2026-11-29: hierarchy confirmed; sandbox refuses without opt-out; DB TLS warns in 1.x; external KMS a later plan; D-0260) |
 | O3 | 45b flow and API fixes (**merged** 2026-11-18, PR #64) | [spec](2026-11-16-zeroauthy-flow-api-fixes-design.md) | none |
 | O4 | 45c infrastructure (**merged** 2026-11-29, PR #116) | [spec](2026-11-16-zeroauthy-infrastructure-hardening-design.md) | none (ruled by delegation 2026-11-29: Cloudflare, Route 53, RFC 2136 with CNAME delegation; design §3 backoff; `@axe-core/playwright` 4.14.0) |
-| O5 | 46 leftovers | [spec](2026-11-16-zeroauthy-release-leftovers-design.md) | next languages; French reviewer; TV sample CI |
+| O5 | 46 leftovers (implemented on `plan-46-release-leftovers`, PR pending) | [spec](2026-11-16-zeroauthy-release-leftovers-design.md) | none (ruled by delegation 2026-11-29: as many languages as possible, 29 shipped beta; no reviewer yet; TV sample built manually, no CI; D-0290) |
 
 Decision-ID blocks follow the parallel-paths design; migrations in the plans
 carry provisional numbers (0037 onward) and are renumbered at merge.

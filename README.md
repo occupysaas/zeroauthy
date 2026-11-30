@@ -179,7 +179,8 @@ each with its console screens; the full breakdown is in the
   [My Organization API](docs/my-organization-api.md) (42a–b)
 - [Token Vault](docs/token-vault.md) and connected accounts (43);
   [network ACLs](docs/network-acls.md) (38c); [Management API gaps](docs/management-api.md) (38d);
-  infrastructure hardening (45c); security hardening (45a: [encryption keys](docs/encryption-keys.md), runner sandbox, HSTS, database TLS)
+  infrastructure hardening (45c); security hardening (45a: [encryption keys](docs/encryption-keys.md), runner sandbox, HSTS, database TLS);
+  release leftovers (46: the console in 29 more languages (beta), versioned docs links, an [Android TV sample](examples/android-tv/README.md))
 - Flow and API fixes (45b); [refresh tokens II](docs/refresh-tokens.md) (48)
 
 **What is left**
@@ -187,7 +188,6 @@ each with its console screens; the full breakdown is in the
 | Plan | Area | Waiting for |
 |---|---|---|
 | 44 | ACUL and the remaining Universal Login modes | after 46 (rulings delegated) |
-| 46 | Release leftovers (languages, samples) | next (rulings delegated) |
 | 47 | Hosted zeroauthy (multi-tenant SaaS) | design |
 | 38b Phase 2 | Forms and Flows vendor integrations, visual builder | design; no vendor chosen |
 
