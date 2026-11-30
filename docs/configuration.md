@@ -80,6 +80,9 @@ mount a certificate. The [quickstart](quickstart.md) shows a full `docker run`.
 | `server.tls_self_signed` | `ZEROAUTHY_SERVER__TLS_SELF_SIGNED` | bool | `false` | `server.tls_self_signed` serves HTTPS with a certificate from a throwaway CA that is generated in memory at every start. It is for test environments (CI, E2E, docker compose), where Auth0 SDKs need an HTTPS issuer, and cannot be combined with tls_cert_file/tls_key_file or `server.acme`. The certificate covers localhost, 127.0.0.1, ::1, the system host, the base domain and \*.base_domain, tenant domains, and tls_self_signed_hosts; tenant domains added later get a certificate on first connection. |
 | `server.tls_self_signed_ca_file` | `ZEROAUTHY_SERVER__TLS_SELF_SIGNED_CA_FILE` | string | — | `server.tls_self_signed_ca_file` receives the throwaway CA certificate (PEM, never its key) at startup so test clients can trust it, for example through NODE_EXTRA_CA_CERTS or SSL_CERT_FILE. Requires tls_self_signed. |
 | `server.tls_self_signed_hosts` | `ZEROAUTHY_SERVER__TLS_SELF_SIGNED_HOSTS` | list of string | — | `server.tls_self_signed_hosts` lists extra DNS names or IP addresses (no port) the self-signed certificate covers, such as a docker compose service name. Entries may also be comma-separated (one environment variable). Requires tls_self_signed. |
+| `server.hsts` | `ZEROAUTHY_SERVER__HSTS` | bool | `false` | `server.hsts` sends Strict-Transport-Security on every response, for deployments behind a TLS-terminating proxy. Without it the header (max-age one year) goes only on HTTPS that zeroauthy terminates. |
+| `server.hsts_include_subdomains` | `ZEROAUTHY_SERVER__HSTS_INCLUDE_SUBDOMAINS` | bool | `false` | `server.hsts_include_subdomains` adds includeSubDomains to the header: every subdomain of the host must then serve HTTPS for a year. |
+| `server.hsts_preload` | `ZEROAUTHY_SERVER__HSTS_PRELOAD` | bool | `false` | `server.hsts_preload` adds preload (for the browsers' preload lists). Requires hsts_include_subdomains. |
 | `server.replica_url` | `ZEROAUTHY_SERVER__REPLICA_URL` | string | — | `server.replica_url` is this replica's internal https:// base URL, reachable by the other replicas, which forward AD/LDAP Connector requests to the replica holding a connector's socket (Plan 38a). Leave it empty on a single replica. The listener must serve TLS on it. |
 | `server.replica_ca_file` | `ZEROAUTHY_SERVER__REPLICA_CA_FILE` | string | — | `server.replica_ca_file` is a PEM bundle trusted for the other replicas' replica_url certificates; empty uses the system roots. |
 
@@ -135,6 +138,7 @@ mount a certificate. The [quickstart](quickstart.md) shows a full `docker run`.
 | --- | --- | --- | --- | --- |
 | `storage.dsn` | `ZEROAUTHY_STORAGE__DSN` | string, **secret** | — | `storage.dsn` selects the driver: memory://, sqlite://, postgres:// (or postgresql://), mysql://. plugin:// comes with the gRPC plugin host. |
 | `storage.auto_migrate` | `ZEROAUTHY_STORAGE__AUTO_MIGRATE` | bool | `false` | `storage.auto_migrate` applies pending schema migrations at startup. When false, serve refuses to start against a schema that is behind or ahead; run zeroauthy migrate first. |
+| `storage.require_tls` | `ZEROAUTHY_STORAGE__REQUIRE_TLS` | bool | `false` | `storage.require_tls` refuses to start when a PostgreSQL or MySQL `storage.dsn` reaches a non-loopback host without TLS (PostgreSQL sslmode require, verify-ca or verify-full; MySQL tls=true, skip-verify, preferred or a named config). When false such a `storage.dsn` logs a startup warning. |
 
 ### `security`
 

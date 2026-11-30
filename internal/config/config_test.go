@@ -89,6 +89,7 @@ func TestLoadErrors(t *testing.T) {
 		"unknown top env":  {env: []string{"ZEROAUTHY_STORAGE__DSN=memory://", sysHost, "ZEROAUTHY_BOGUS=1"}, want: "bogus"},
 		"unknown file key": {file: writeFile(t, "bad.yaml", "storage:\n  dsn: memory://\nserver:\n  listn: \":1\"\n"), want: "listn"},
 		"missing file":     {file: "/nonexistent/zeroauthy.yaml", want: "no such file"},
+		"preload alone":    {env: []string{"ZEROAUTHY_STORAGE__DSN=memory://", sysHost, "ZEROAUTHY_SERVER__HSTS_PRELOAD=true"}, want: "hsts_preload needs server.hsts_include_subdomains"},
 	}
 	for name, tc := range cases {
 		t.Run(name, func(t *testing.T) {
@@ -127,6 +128,18 @@ func TestMasterKeyBytes(t *testing.T) {
 		t.Fatal("short key accepted")
 	}
 }
+func TestHSTSAndStorageTLSSettings(t *testing.T) {
+	cfg, err := Load("", []string{"ZEROAUTHY_STORAGE__DSN=memory://", sysHost})
+	if err != nil || cfg.Server.HSTS || cfg.Server.HSTSIncludeSubdomains || cfg.Server.HSTSPreload || cfg.Storage.RequireTLS {
+		t.Fatalf("defaults = %+v %+v, %v", cfg.Server, cfg.Storage, err)
+	}
+	cfg, err = Load("", []string{"ZEROAUTHY_STORAGE__DSN=memory://", sysHost, "ZEROAUTHY_SERVER__HSTS=true",
+		"ZEROAUTHY_SERVER__HSTS_INCLUDE_SUBDOMAINS=true", "ZEROAUTHY_SERVER__HSTS_PRELOAD=true", "ZEROAUTHY_STORAGE__REQUIRE_TLS=true"})
+	if err != nil || !cfg.Server.HSTS || !cfg.Server.HSTSIncludeSubdomains || !cfg.Server.HSTSPreload || !cfg.Storage.RequireTLS {
+		t.Fatalf("overrides = %+v %+v, %v", cfg.Server, cfg.Storage, err)
+	}
+}
+
 func TestLoginThrottleSettings(t *testing.T) {
 	cfg, err := Load("", []string{"ZEROAUTHY_STORAGE__DSN=memory://", sysHost})
 	if err != nil || cfg.Security.LoginMaxAttempts != 10 || cfg.Security.LoginLockoutSeconds != 900 {

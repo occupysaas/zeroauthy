@@ -188,7 +188,9 @@ func Open(ctx context.Context, path string, args ...string) (store.Store, error)
 		AutoMTLS:         true,
 		SkipHostEnv:      true,
 		StartTimeout:     StartTimeout,
-		Logger:           hclog.New(&hclog.LoggerOptions{Name: "storage-plugin", Output: os.Stderr, Level: hclog.Warn}),
+		// The plugin's stderr reaches the host log scrubbed, capped and
+		// rate-limited (Plan 45a §7.3).
+		Logger: hclog.New(&hclog.LoggerOptions{Name: "storage-plugin", Output: newStderrSink(os.Stderr, time.Now), Level: hclog.Warn}),
 	})
 	type started struct {
 		rpc plugin.ClientProtocol

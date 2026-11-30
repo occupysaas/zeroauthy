@@ -147,6 +147,16 @@ type Server struct {
 	// Entries may also be comma-separated (one environment variable).
 	// Requires tls_self_signed.
 	TLSSelfSignedHosts []string `koanf:"tls_self_signed_hosts"`
+	// HSTS sends Strict-Transport-Security on every response, for
+	// deployments behind a TLS-terminating proxy. Without it the header
+	// (max-age one year) goes only on HTTPS that zeroauthy terminates.
+	HSTS bool `koanf:"hsts"`
+	// HSTSIncludeSubdomains adds includeSubDomains to the header: every
+	// subdomain of the host must then serve HTTPS for a year.
+	HSTSIncludeSubdomains bool `koanf:"hsts_include_subdomains"`
+	// HSTSPreload adds preload (for the browsers' preload lists). Requires
+	// hsts_include_subdomains.
+	HSTSPreload bool `koanf:"hsts_preload"`
 	// ReplicaURL is this replica's internal https:// base URL, reachable
 	// by the other replicas, which forward AD/LDAP Connector requests to the
 	// replica holding a connector's socket (Plan 38a). Leave it empty on a
@@ -294,6 +304,11 @@ type Storage struct {
 	// serve refuses to start against a schema that is behind or ahead; run
 	// zeroauthy migrate first.
 	AutoMigrate bool `koanf:"auto_migrate"`
+	// RequireTLS refuses to start when a PostgreSQL or MySQL DSN reaches a
+	// non-loopback host without TLS (PostgreSQL sslmode require, verify-ca
+	// or verify-full; MySQL tls=true, skip-verify, preferred or a named
+	// config). When false such a DSN logs a startup warning.
+	RequireTLS bool `koanf:"require_tls"`
 }
 
 // BreachedPasswords configures the breached password checker used by
@@ -742,6 +757,9 @@ func (c *Config) validate() error {
 	}
 	errs = append(errs, c.Server.validateACME()...)
 	errs = append(errs, c.Server.validateSelfSigned()...)
+	if c.Server.HSTSPreload && !c.Server.HSTSIncludeSubdomains {
+		errs = append(errs, errors.New("server.hsts_preload needs server.hsts_include_subdomains"))
+	}
 	if (c.Server.TLSCertFile == "") != (c.Server.TLSKeyFile == "") {
 		errs = append(errs, errors.New("set both server.tls_cert_file and server.tls_key_file, or neither"))
 	}

@@ -32,6 +32,7 @@ import (
 	"github.com/zeroauthy/zeroauthy/internal/eventstream"
 	"github.com/zeroauthy/zeroauthy/internal/federation"
 	"github.com/zeroauthy/zeroauthy/internal/federation/script"
+	"github.com/zeroauthy/zeroauthy/internal/httpx"
 	"github.com/zeroauthy/zeroauthy/internal/identity"
 	"github.com/zeroauthy/zeroauthy/internal/jobs"
 	"github.com/zeroauthy/zeroauthy/internal/keys"
@@ -578,8 +579,10 @@ func (a *App) Handler() http.Handler { return a.handler }
 // cannot hold connections open indefinitely.
 func (a *App) httpServer() *http.Server {
 	return &http.Server{
-		Addr:              a.cfg.Server.Listen,
-		Handler:           a.handler,
+		Addr: a.cfg.Server.Listen,
+		Handler: httpx.HSTS(httpx.HSTSConfig{
+			Proxied: a.cfg.Server.HSTS, IncludeSubDomains: a.cfg.Server.HSTSIncludeSubdomains, Preload: a.cfg.Server.HSTSPreload,
+		}, a.handler),
 		ReadHeaderTimeout: 10 * time.Second,
 		ReadTimeout:       30 * time.Second,
 		WriteTimeout:      30 * time.Second,
