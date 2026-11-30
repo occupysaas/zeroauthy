@@ -32,3 +32,4 @@ CREATE TABLE customer_root_keys (
  UNIQUE (tenant_id, slot),
  FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON DELETE CASCADE
 );
+CREATE INDEX tenant_master_keys_retired ON tenant_master_keys (state, tenant_id);

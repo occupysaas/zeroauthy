@@ -82,6 +82,10 @@ type SealedRecord struct {
 	Kind, ID, TenantID string
 	Data               []byte
 }
+
+// SealedRecordBatchBytes keeps JSON RPC batches below gRPC message limits.
+const SealedRecordBatchBytes = 1 << 20
+
 type SealedRecordStore interface {
 	ListSealedRecords(context.Context, string, string, int) ([]SealedRecord, string, error)
 	CompareAndSwapSealedRecord(context.Context, SealedRecord, []byte) error
@@ -91,7 +95,7 @@ type SealedRecordStore interface {
 // Public profiles, logs and arbitrary user metadata never enter the rewriter.
 func SealedRecordKind(kind string) bool {
 	switch kind {
-	case "auth_transactions", "transactions", "auth_codes", "authCodes", "device_codes", "deviceCodes", "ciba_requests", "cibaRequests", "passwordless_codes", "passwordlessCodes", "directory_provisionings", "directoryProvisionings", "mfa_guardian", "tenants", "clients", "resource_servers", "resourceServers", "signing_keys", "signingKeys", "connections", "connection_keys", "connectionKeys", "actions", "action_versions", "actionVersions", "action_modules", "modules", "action_module_versions", "moduleVersions", "action_jobs", "actionJobs", "action_continues", "continues", "jobs", "email_providers", "emailProviders", "mfa_authenticators", "authenticators", "guardian_settings", "guardian", "phone_providers", "phoneProviders", "tls_assets", "tlsAssets", "flow_vault_connections", "flowVault", "connected_accounts", "connectedAccounts", "connect_sessions", "connectSessions", "federation_attempts", "fedAttempts", "federated_tokens", "fedTokens", "directory_admin_grants", "ad_provisionings", "adProvisionings", "organization_invitations", "orgInvitations", "log_streams", "logStreams", "event_streams", "eventStreams":
+	case "mfa_challenges", "challenges", "auth_transactions", "transactions", "auth_codes", "authCodes", "device_codes", "deviceCodes", "ciba_requests", "cibaRequests", "passwordless_codes", "passwordlessCodes", "directory_provisionings", "directoryProvisionings", "mfa_guardian", "tenants", "clients", "resource_servers", "resourceServers", "signing_keys", "signingKeys", "connections", "connection_keys", "connectionKeys", "actions", "action_versions", "actionVersions", "action_modules", "modules", "action_module_versions", "moduleVersions", "action_jobs", "actionJobs", "action_continues", "continues", "jobs", "email_providers", "emailProviders", "mfa_authenticators", "authenticators", "guardian_settings", "guardian", "phone_providers", "phoneProviders", "tls_assets", "tlsAssets", "flow_vault_connections", "flowVault", "connected_accounts", "connectedAccounts", "connect_sessions", "connectSessions", "federation_attempts", "fedAttempts", "federated_tokens", "fedTokens", "directory_admin_grants", "ad_provisionings", "adProvisionings", "organization_invitations", "orgInvitations", "log_streams", "logStreams", "event_streams", "eventStreams":
 		return true
 	}
 	return false
@@ -101,4 +105,10 @@ func SealedRecordKind(kind string) bool {
 // the caller and rows are stable under ciphertext/revision-only updates.
 type KeyHierarchyPager interface {
 	ListHierarchyKeysPage(context.Context, string, int) ([]*HierarchyKey, string, error)
+}
+
+// KeyHierarchyMaintenance selects only tenants with retired generations, so
+// maintenance does not scan every tenant's encrypted application data.
+type KeyHierarchyMaintenance interface {
+	PendingKeyTenants(context.Context) ([]string, error)
 }

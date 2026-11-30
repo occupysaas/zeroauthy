@@ -143,3 +143,19 @@ func (s *Store) ListHierarchyKeysPage(ctx context.Context, from string, take int
 	}
 	return out, next, nil
 }
+func (s *Store) PendingKeyTenants(ctx context.Context) ([]string, error) {
+	rows, err := s.query(ctx, `SELECT DISTINCT tenant_id FROM tenant_master_keys WHERE state=? ORDER BY tenant_id`, "deactivated")
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := []string{}
+	for rows.Next() {
+		var t string
+		if err = rows.Scan(&t); err != nil {
+			return nil, err
+		}
+		out = append(out, t)
+	}
+	return out, rows.Err()
+}

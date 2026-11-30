@@ -12,7 +12,7 @@ import (
 	"google.golang.org/grpc/status"
 )
 
-// Plan 38c: store.NetworkACLStore over the KeyHierarchyCall RPC (method = Go
+// Plan 45a: store.KeyHierarchyStore over the KeyHierarchyCall RPC (method = Go
 // method name, JSON arguments and results), available when
 // KeyHierarchyCapabilities answers version 1.
 
@@ -29,6 +29,7 @@ type hierarchyResult struct {
 	Keys    []*store.HierarchyKey
 	Records []store.SealedRecord
 	Next    string
+	Tenants []string
 }
 
 func (c *Client) CheckKeyHierarchySupport(ctx context.Context) error {
@@ -121,6 +122,12 @@ func (s *Server) KeyHierarchyCall(ctx context.Context, q *storev1.CIBACallReques
 			return err
 		}
 		switch q.Method {
+		case "PendingKeyTenants":
+			m, ok := st.(store.KeyHierarchyMaintenance)
+			if !ok {
+				return store.ErrKeyHierarchyUnavailable
+			}
+			r.Tenants, err = m.PendingKeyTenants(ctx)
 		case "ListHierarchyKeysPage":
 			p, ok := st.(store.KeyHierarchyPager)
 			if !ok {
@@ -178,4 +185,9 @@ func (c *Client) CompareAndSwapSealedRecord(ctx context.Context, old store.Seale
 func (c *Client) ListHierarchyKeysPage(ctx context.Context, from string, take int) ([]*store.HierarchyKey, string, error) {
 	r, err := c.hierarchyCall(ctx, "ListHierarchyKeysPage", hierarchyArgs{From: from, Take: take})
 	return r.Keys, r.Next, err
+}
+
+func (c *Client) PendingKeyTenants(ctx context.Context) ([]string, error) {
+	r, err := c.hierarchyCall(ctx, "PendingKeyTenants", hierarchyArgs{})
+	return r.Tenants, err
 }

@@ -8,7 +8,10 @@ import (
 	"github.com/zeroauthy/zeroauthy/internal/gen/mgmtapi"
 	"github.com/zeroauthy/zeroauthy/internal/keys"
 	"github.com/zeroauthy/zeroauthy/internal/store"
+	"io"
+	"mime"
 	"net/http"
+	"net/url"
 	"sort"
 )
 
@@ -93,12 +96,40 @@ func (h *Handlers) GetEncryptionKey(w http.ResponseWriter, r *http.Request, id s
 	h.encryptionFail(w, r, store.ErrNotFound)
 }
 func readEncryptionBody(r *http.Request, dst any) error {
-	raw, err := readBodyRaw(r)
-	if err != nil {
-		return err
+
+	var raw []byte
+	var err error
+	if r.Body != nil {
+		raw, err = io.ReadAll(io.LimitReader(r.Body, 8193))
+		if err != nil {
+			return badBody("Invalid encryption key request")
+		}
 	}
-	if !json.Valid(raw) || len(raw) > 8192 {
+	if len(raw) > 8192 {
 		return badBody("Encryption key request is too large")
+	}
+	media, _, _ := mime.ParseMediaType(r.Header.Get("Content-Type"))
+	if media == "application/x-www-form-urlencoded" {
+		values, e := url.ParseQuery(string(raw))
+		if e != nil {
+			return badBody("Invalid encryption key form")
+		}
+		obj := map[string]string{}
+		for k, v := range values {
+			if len(v) != 1 {
+				return badBody("Repeated encryption key property")
+			}
+			obj[k] = v[0]
+		}
+		raw, err = json.Marshal(obj)
+		if err != nil {
+			return badBody("Invalid encryption key form")
+		}
+	} else if len(raw) == 0 {
+		raw = []byte("{}")
+	}
+	if !json.Valid(raw) {
+		return badBody("Invalid encryption key request")
 	}
 	d := json.NewDecoder(bytes.NewReader(raw))
 	d.DisallowUnknownFields()

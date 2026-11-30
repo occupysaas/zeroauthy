@@ -143,9 +143,7 @@ paths:
           description: Too many requests. Check the X-RateLimit-Limit, X-RateLimit-Remaining
             and X-RateLimit-Reset headers.
       operationId: get_encryption_keys
-      security:
-      - managementToken:
-        - read:encryption_keys
+      security: [{managementToken: []}, {operatorToken: []}]
     post:
       summary: Create the new encryption key
       description: Create the new, pre-activated encryption key, without the key material.
@@ -178,9 +176,7 @@ paths:
           description: Too many requests. Check the X-RateLimit-Limit, X-RateLimit-Remaining
             and X-RateLimit-Reset headers.
       operationId: post_encryption
-      security:
-      - managementToken:
-        - create:encryption_keys
+      security: [{managementToken: []}, {operatorToken: []}]
   /api/v2/keys/encryption/rekey:
     post:
       summary: Rekey the key hierarchy
@@ -199,10 +195,7 @@ paths:
           description: Too many requests. Check the X-RateLimit-Limit, X-RateLimit-Remaining
             and X-RateLimit-Reset headers.
       operationId: post_encryption_rekey
-      security:
-      - managementToken:
-        - create:encryption_keys
-        - update:encryption_keys
+      security: [{managementToken: []}, {operatorToken: []}]
   /api/v2/keys/encryption/{kid}:
     get:
       summary: Get the encryption key by its key id
@@ -235,9 +228,7 @@ paths:
           description: Too many requests. Check the X-RateLimit-Limit, X-RateLimit-Remaining
             and X-RateLimit-Reset headers.
       operationId: get_encryption_key
-      security:
-      - managementToken:
-        - read:encryption_keys
+      security: [{managementToken: []}, {operatorToken: []}]
     delete:
       summary: Delete the encryption key by its key id
       description: Delete the custom provided encryption key with the given ID and move
@@ -264,9 +255,7 @@ paths:
           description: Too many requests. Check the X-RateLimit-Limit, X-RateLimit-Remaining
             and X-RateLimit-Reset headers.
       operationId: delete_encryption_key
-      security:
-      - managementToken:
-        - delete:encryption_keys
+      security: [{managementToken: []}, {operatorToken: []}]
     post:
       summary: Import the encryption key
       description: Import wrapped key material and activate encryption key.
@@ -308,9 +297,7 @@ paths:
           description: Too many requests. Check the X-RateLimit-Limit, X-RateLimit-Remaining
             and X-RateLimit-Reset headers.
       operationId: post_encryption_key
-      security:
-      - managementToken:
-        - update:encryption_keys
+      security: [{managementToken: []}, {operatorToken: []}]
   /api/v2/keys/encryption/{kid}/wrapping-key:
     post:
       summary: Create the public wrapping key
@@ -344,9 +331,7 @@ paths:
           description: Too many requests. Check the X-RateLimit-Limit, X-RateLimit-Remaining
             and X-RateLimit-Reset headers.
       operationId: post_encryption_wrapping_key
-      security:
-      - managementToken:
-        - create:encryption_keys
+      security: [{managementToken: []}, {operatorToken: []}]
   /api/v2/event-streams:
     get:
       operationId: ListEventStreams

@@ -58,3 +58,10 @@ func (s *capture) ListHierarchyKeysPage(ctx context.Context, from string, take i
 	}
 	return p.ListHierarchyKeysPage(ctx, from, take)
 }
+func (s *capture) PendingKeyTenants(ctx context.Context) ([]string, error) {
+	m, ok := s.Store.(store.KeyHierarchyMaintenance)
+	if !ok {
+		return nil, store.ErrKeyHierarchyUnavailable
+	}
+	return m.PendingKeyTenants(ctx)
+}

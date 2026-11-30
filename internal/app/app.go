@@ -63,6 +63,7 @@ import (
 )
 
 type App struct {
+	keyHierarchy *keys.TenantWrapper
 	logout       *logout.Service
 	cfg          *config.Config
 	log          *slog.Logger
@@ -452,6 +453,7 @@ func build(ctx context.Context, cfg *config.Config, log *slog.Logger, st store.S
 	buildsOwned = true
 	eventDeliveryWorker := eventstream.NewWorker(st, wrapper, events.Config{AllowPrivateNetworks: cfg.Events.AllowPrivateNetworks, AllowInsecureHTTP: cfg.Events.AllowInsecureHTTP}, nil, eventstream.NewActionRunner(engine), log)
 	return &App{
+		keyHierarchy: wrapper,
 		logout:       logoutService,
 		profiles:     profiles,
 		tls:          tlsManager,

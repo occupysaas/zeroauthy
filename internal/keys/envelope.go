@@ -15,8 +15,10 @@ import (
 type envelope struct {
 	Version int    `json:"v"`
 	TMK     string `json:"tmk,omitempty"`
-	DEK     []byte `json:"dek"` // wrapped DEK
-	CT      []byte `json:"ct"`  // nonce || AES-256-GCM ciphertext under the DEK
+	// v2 prefixes the wrapped DEK with uint32(len(AAD)) || AAD for online
+	// rewrap. Opening still verifies the caller-supplied binding at both layers.
+	DEK []byte `json:"dek"` // wrapped DEK
+	CT  []byte `json:"ct"`  // nonce || AES-256-GCM ciphertext under the DEK
 }
 
 func seal(w Wrapper, plaintext, aad []byte) ([]byte, error) {

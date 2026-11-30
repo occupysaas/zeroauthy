@@ -32,3 +32,4 @@ CREATE TABLE customer_root_keys (
  UNIQUE (tenant_id, slot),
  FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_bin;
+CREATE INDEX tenant_master_keys_retired ON tenant_master_keys (state, tenant_id);

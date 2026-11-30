@@ -37,6 +37,7 @@ var sealedRecordTables = []struct{ name, order string }{
 	{"log_streams", "tenant_id,id"},
 	{"mfa_authenticators", "tenant_id,id"},
 	{"mfa_guardian", "tenant_id"},
+	{"mfa_challenges", "tenant_id,id"},
 	{"organization_invitations", "tenant_id,id"},
 	{"passwordless_codes", "tenant_id,connection_id,identifier,kind"},
 	{"phone_providers", "tenant_id,id"},
@@ -90,6 +91,8 @@ func (s *Store) ListSealedRecords(ctx context.Context, tid, from string, take in
 		}
 		out := []store.SealedRecord{}
 		count := 0
+		batchBytes := 0
+		byteLimit := false
 		for rows.Next() {
 			count++
 			values := make([]any, len(cols))
@@ -135,6 +138,16 @@ func (s *Store) ListSealedRecords(ctx context.Context, tid, from string, take in
 				rows.Close()
 				return nil, "", err
 			}
+			if len(data) > store.SealedRecordBatchBytes {
+				rows.Close()
+				return nil, "", fmt.Errorf("store: encrypted record exceeds RPC migration limit: %w", store.ErrInvalid)
+			}
+			if batchBytes+len(data) > store.SealedRecordBatchBytes {
+				count--
+				byteLimit = true
+				break
+			}
+			batchBytes += len(data)
 			out = append(out, store.SealedRecord{Kind: table.name, TenantID: tenant, Data: data})
 		}
 		err = rows.Err()
@@ -142,7 +155,7 @@ func (s *Store) ListSealedRecords(ctx context.Context, tid, from string, take in
 		if err != nil {
 			return nil, "", err
 		}
-		if count == take {
+		if count == take || byteLimit {
 			return out, fmt.Sprintf("%d:%d", tableIndex, offset+count), nil
 		}
 		tableIndex++

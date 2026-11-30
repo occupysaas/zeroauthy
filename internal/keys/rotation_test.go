@@ -105,3 +105,29 @@ func TestRecordRewrap(t *testing.T) {
 		t.Fatalf("not idempotent: %d %v", n, err)
 	}
 }
+
+func TestRecordCursorByteBudget(t *testing.T) {
+	ctx := context.Background()
+	s := memory.New()
+	s.Tenants().Create(ctx, &store.Tenant{ID: "t", Name: "tenant"})
+	callbacks := make([]string, 128)
+	for i := range callbacks {
+		callbacks[i] = "https://example.test/" + strings.Repeat("x", 240)
+	}
+	for i := 0; i < 45; i++ {
+		if err := s.Clients().Create(ctx, &store.Client{TenantID: "t", ClientID: fmt.Sprintf("c%02d", i), Callbacks: callbacks}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	rows, next, err := s.ListSealedRecords(ctx, "t", "", 100)
+	if err != nil {
+		t.Fatal(err)
+	}
+	size := 0
+	for _, r := range rows {
+		size += len(r.Data)
+	}
+	if size > 1<<20 || next == "" {
+		t.Fatalf("unbounded RPC batch: %d bytes, next=%q", size, next)
+	}
+}

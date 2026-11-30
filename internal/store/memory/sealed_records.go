@@ -57,6 +57,10 @@ func (s *Store) ListSealedRecords(ctx context.Context, tid, from string, take in
 			return err
 		}
 		out = append(out, store.SealedRecord{Kind: kind, ID: id, TenantID: t, Data: b})
+		if len(out) > take+1 {
+			sort.Slice(out, func(i, j int) bool { return out[i].ID < out[j].ID })
+			out = out[:take+1]
+		}
 		return nil
 	}
 	for k, v := range s.connectionKeys {
@@ -66,6 +70,11 @@ func (s *Store) ListSealedRecords(ctx context.Context, tid, from string, take in
 	}
 	for k, v := range s.guardian {
 		if err := add("guardian", k, v); err != nil {
+			return nil, "", err
+		}
+	}
+	for k, v := range s.challenges {
+		if err := add("challenges", k, v); err != nil {
 			return nil, "", err
 		}
 	}
@@ -224,12 +233,26 @@ func (s *Store) ListSealedRecords(ctx context.Context, tid, from string, take in
 			return nil, "", err
 		}
 	}
+
 	sort.Slice(out, func(i, j int) bool { return out[i].ID < out[j].ID })
+	limit := min(len(out), take)
+	size := 0
+	for i, r := range out[:limit] {
+		if len(r.Data) > store.SealedRecordBatchBytes {
+			return nil, "", fmt.Errorf("store: encrypted record exceeds RPC migration limit: %w", store.ErrInvalid)
+		}
+		if size+len(r.Data) > store.SealedRecordBatchBytes {
+			limit = i
+			break
+		}
+		size += len(r.Data)
+	}
 	next := ""
-	if len(out) > take {
-		out = out[:take]
+	if limit < len(out) {
+		out = out[:limit]
 		next = out[len(out)-1].ID
 	}
+
 	return out, next, nil
 }
 func (s *Store) CompareAndSwapSealedRecord(ctx context.Context, old store.SealedRecord, next []byte) error {
@@ -239,6 +262,26 @@ func (s *Store) CompareAndSwapSealedRecord(ctx context.Context, old store.Sealed
 		return err
 	}
 	switch old.Kind {
+	case "challenges":
+		for k, v := range s.challenges {
+			if old.ID != "challenges:"+recordID(k) {
+				continue
+			}
+			b, err := json.Marshal(v)
+			if err != nil {
+				return err
+			}
+			if string(b) != string(old.Data) {
+				return store.ErrConflict
+			}
+			var n store.MFAChallenge
+			if json.Unmarshal(next, &n) != nil {
+				return store.ErrInvalid
+			}
+			s.challenges[k] = &n
+			return nil
+		}
+
 	case "directoryProvisionings":
 		for k, v := range s.directory.provisionings {
 			if old.ID != "directoryProvisionings:"+recordID(k) {

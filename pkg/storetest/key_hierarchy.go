@@ -2,7 +2,9 @@ package storetest
 
 import (
 	"context"
+	"crypto/rand"
 	"errors"
+	"github.com/zeroauthy/zeroauthy/internal/keys"
 	"github.com/zeroauthy/zeroauthy/internal/store"
 	"testing"
 )
@@ -63,4 +65,71 @@ func testKeyHierarchy(t *testing.T, f Factory) {
 	if row.State != "deactivated" {
 		t.Fatal("rollback failed")
 	}
+	// Exercise real encrypted columns, JSON byte slices, and immutable payloads
+	// through the driver's operator cursor and complete-row CAS.
+	mustNoErr(t, s.Tenants().Create(ctx, newTenant("crypto")))
+	root := make([]byte, 32)
+	_, err = rand.Read(root)
+	mustNoErr(t, err)
+	native, err := keys.NewLocalWrapper(root)
+	mustNoErr(t, err)
+	blob, err := keys.SealClientSecret(native, "ten_crypto", "c", "throwaway-secret")
+	mustNoErr(t, err)
+	mustNoErr(t, s.Clients().Create(ctx, &store.Client{TenantID: "ten_crypto", ClientID: "c", Name: "preserved", Secrets: []store.ClientSecret{{Sealed: blob}}}))
+	tw, err := keys.NewTenantWrapper(ctx, s, root, nil)
+	mustNoErr(t, err)
+	count, err := tw.RewrapRecords(ctx, "ten_crypto")
+	mustNoErr(t, err)
+	if count != 1 {
+		t.Fatalf("record conversion count %d", count)
+	}
+	c, err := s.Clients().Get(ctx, "ten_crypto", "c")
+	mustNoErr(t, err)
+	if c.Name != "preserved" {
+		t.Fatal("metadata changed")
+	}
+	plain, err := keys.OpenClientSecret(tw, "ten_crypto", "c", c.Secrets[0].Sealed)
+	mustNoErr(t, err)
+	if plain != "throwaway-secret" {
+		t.Fatal("wrong plaintext")
+	}
+	mustNoErr(t, tw.Rekey(ctx, "ten_crypto"))
+	c, err = s.Clients().Get(ctx, "ten_crypto", "c")
+	mustNoErr(t, err)
+	plain, err = keys.OpenClientSecret(tw, "ten_crypto", "c", c.Secrets[0].Sealed)
+	mustNoErr(t, err)
+	if plain != "throwaway-secret" {
+		t.Fatal("rekey lost secret")
+	}
+	count, err = tw.RewrapRecords(ctx, "ten_crypto")
+	mustNoErr(t, err)
+	if count != 0 {
+		t.Fatal("record conversion not idempotent")
+	}
+
+	for _, id := range []string{"key1", "key2"} {
+		k, err := r.GetHierarchyKey(ctx, "ten_a", id)
+		mustNoErr(t, err)
+		k.State = "destroyed"
+		k.Wrapped = nil
+		mustNoErr(t, r.CompareAndSwapHierarchyKey(ctx, k, k.Revision))
+	}
+	nextRoot := make([]byte, 32)
+	_, err = rand.Read(nextRoot)
+	mustNoErr(t, err)
+	next, err := keys.NewTenantWrapper(ctx, s, nextRoot, [][]byte{root})
+	mustNoErr(t, err)
+	count, err = next.RewrapRoots(ctx)
+	mustNoErr(t, err)
+	if count != 2 {
+		t.Fatalf("root rotation count %d", count)
+	}
+	plain, err = keys.OpenClientSecret(next, "ten_crypto", "c", c.Secrets[0].Sealed)
+	mustNoErr(t, err)
+	if plain != "throwaway-secret" {
+		t.Fatal("root rotation lost secret")
+	}
+
+	mustNoErr(t, next.ContinueRekeys(ctx))
+
 }

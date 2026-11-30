@@ -135,7 +135,7 @@ func (w *TenantWrapper) rewriteRecord(ctx context.Context, row store.SealedRecor
 						return nil, errors.New("keys: malformed encrypted snapshot")
 					}
 					before := n
-					payload, err = walk(payload, ancestors, depth+1, "snapshot")
+					payload, err = walk(payload, ancestors, depth+1, "snapshot/")
 					if err != nil {
 						return nil, err
 					}
@@ -215,7 +215,10 @@ func (w *TenantWrapper) rewriteRecord(ctx context.Context, row store.SealedRecor
 			path := append(ancestors, x)
 			out := make(map[string]any, len(x))
 			for k, v := range x {
-				if depth == 0 && !sealedField(k) {
+				if k != "$bytes" && ((normalized(k) == "binding" && field(x, "Kind") != "my-account") || (depth == 0 && !sealedField(k)) || (strings.HasPrefix(name, "snapshot/") && !snapshotField(k)) ||
+					(normalized(name) == "secrets" && normalized(k) != "sealed") ||
+					((normalized(name) == "payload" || normalized(name) == "data") && !sealedField(k)) ||
+					(normalized(name) == "params" && k != "za_mfa_pending" && k != "za_action_effects")) {
 					out[k] = v
 					continue
 				}
@@ -237,6 +240,9 @@ func (w *TenantWrapper) rewriteRecord(ctx context.Context, row store.SealedRecor
 			}
 			return out, nil
 		case string:
+			if strings.HasPrefix(name, "protection/") && !strings.HasPrefix(x, captchaPrefix) {
+				return x, nil
+			}
 			// Sealed byte slices appear as base64 in Go records, and JSON columns or
 			// raw envelopes as strings in SQL records. Preserve the original encoding.
 			if len(x) > 16*1024*1024 {
@@ -425,6 +431,29 @@ func (w *TenantWrapper) legacyBinding(row store.SealedRecord, env envelope, pare
 				add(label, owner, name)
 			}
 		}
+	case "passwordlesscodes":
+		add("passwordless-link/v1", field(m, "CodeHash"))
+		add("identifier-code/v1", field(m, "ConnectionID"), field(m, "Identifier"), strings.TrimPrefix(field(m, "Kind"), "phone-"))
+	case "transactions", "authtransactions":
+		session := field(m, "SessionID")
+		for _, p := range parents {
+			if sid := field(p, "za_session", "za_session_id", "za_sid", "session_id"); sid != "" {
+				session = sid
+			}
+		}
+		add("action-effects/v1", "consent", id, session, field(m, "ClientID"))
+		add("hosted-mfa/v1", id, session, field(m, "ClientID"), field(m, "Origin"))
+		add("hosted-reset-mfa-pass/v1", id, field(m, "Origin"))
+	case "continues", "actioncontinues":
+		if !strings.HasPrefix(field(m, "SessionID"), "reset:") {
+			if tn, err := w.Store.Tenants().Get(context.Background(), t); err == nil {
+				for _, host := range append([]string{tn.CanonicalHost}, tn.Domains...) {
+					if host != "" {
+						add("action-continue/v1", field(m, "StateHash"), field(m, "SessionID"), "https://"+host)
+					}
+				}
+			}
+		}
 	case "authcodes":
 		add("action-effects/v1", "code", field(m, "CodeHash"))
 	case "devicecodes":
@@ -439,7 +468,7 @@ func (w *TenantWrapper) legacyBinding(row store.SealedRecord, env envelope, pare
 		add("zeroauthy/ad-ticket/v1", field(m, "ConnectionID"))
 		add("zeroauthy/ad-signing-key/v1", field(m, "ConnectionID"))
 	case "connectedaccounts":
-		add("zeroauthy/tokenvault-tokens/v1", field(m, "ConnectionID"), field(m, "AccountKey"))
+		add("zeroauthy/tokenvault-tokens/v1", field(m, "ConnectionID"), store.ConnectedAccountKey(field(m, "Subject"), field(m, "UserID")))
 	case "connectsessions":
 		add("zeroauthy/tokenvault-connect-proof/v1", field(m, "SessionHash"))
 		add("zeroauthy/tokenvault-connect-result/v1", field(m, "SessionHash"))
@@ -497,6 +526,14 @@ func (w *TenantWrapper) legacyBinding(row store.SealedRecord, env envelope, pare
 		}
 	}
 
+	if normalized(row.Kind) == "actionjobs" {
+		for _, p := range parents {
+			if provider := field(p, "Name"); provider != "" && p["SealedCredentials"] != nil {
+				candidates = append(candidates, emailProviderAAD(splitEmailProviderTag, t, provider), emailProviderAAD("email-provider/v1", t, provider))
+			}
+		}
+	}
+
 	for _, a := range candidates {
 		if _, err := w.Unwrap(env.DEK, a); err == nil {
 			return a, nil
@@ -509,11 +546,23 @@ func childName(parent, child string) string {
 	if child == "$bytes" {
 		return parent
 	}
+	if normalized(parent) == "protectionsettings" || strings.HasPrefix(parent, "protection/") {
+		return "protection/" + child
+	}
+	if strings.HasPrefix(parent, "snapshot/") {
+		if child == "$bytes" {
+			return parent
+		}
+		return "snapshot/" + child
+	}
+	if child == "$bytes" {
+		return parent
+	}
 	return child
 }
 func sealedField(name string) bool {
 	switch normalized(name) {
-	case "privatekey", "privatesealed", "admingrant", "actioneffects", "request", "protectionsettings", "secrets", "configurationsealed", "federationsecretssealed", "signingsecretsealed", "sealed", "sealedsecret", "sealedcredentials", "sealedtokens", "sealedproof", "sealedresult", "setupsealed", "wrappedticket", "ticketsealed", "signingkeysealed", "input", "ciphertext", "sealedsecrets", "payload", "protection", "settings", "params":
+	case "binding", "data", "privatekey", "privatesealed", "admingrant", "actioneffects", "request", "protectionsettings", "secrets", "configurationsealed", "federationsecretssealed", "signingsecretsealed", "sealed", "sealedsecret", "sealedcredentials", "sealedtokens", "sealedproof", "sealedresult", "setupsealed", "wrappedticket", "ticketsealed", "signingkeysealed", "input", "ciphertext", "sealedsecrets", "payload", "protection", "settings", "params":
 		return true
 	}
 	return false
@@ -530,11 +579,26 @@ func (w *TenantWrapper) rawLegacyBinding(row store.SealedRecord, parents []map[s
 	}
 	t := row.TenantID
 	kind := normalized(row.Kind)
+	if i := strings.LastIndex(name, "/"); i >= 0 {
+		name = name[i+1:]
+	}
 	name = normalized(name)
 	if (kind == "authenticators" || kind == "mfaauthenticators") && name == "sealedsecret" {
 		a, _ := json.Marshal([]string{"mfa-totp", t, field(m, "UserID"), field(m, "ID")})
 		return a, true, nil
 	}
+	if kind == "actionjobs" && name == "sealedcredentials" {
+		for _, p := range parents {
+			if provider := field(p, "Name"); provider != "" && p["SealedCredentials"] != nil {
+				label := "email-provider/v1"
+				if tag != "" {
+					label = tag
+				}
+				return emailProviderAAD(label, t, provider), true, nil
+			}
+		}
+	}
+
 	if kind == "emailproviders" && name == "sealedcredentials" {
 		label := "email-provider/v1"
 		if tag != "" {
@@ -596,4 +660,12 @@ func bindingLabel(aad []byte) string {
 		return ""
 	}
 	return string(aad[4 : 4+int(n)])
+}
+
+func snapshotField(k string) bool {
+	switch normalized(k) {
+	case "units", "secrets", "moduleversions", "invitation", "provider", "sealedcredentials", "sealed":
+		return true
+	}
+	return false
 }

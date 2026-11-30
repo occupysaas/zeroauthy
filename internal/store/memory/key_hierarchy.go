@@ -108,3 +108,22 @@ func (s *Store) ListHierarchyKeysPage(ctx context.Context, from string, take int
 	}
 	return out, next, nil
 }
+func (s *Store) PendingKeyTenants(ctx context.Context) ([]string, error) {
+	s.readLock()
+	defer s.readUnlock()
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
+	seen := map[string]bool{}
+	for _, k := range s.hierarchyKeys {
+		if k.Type == store.TenantMasterKey && k.State == "deactivated" {
+			seen[k.TenantID] = true
+		}
+	}
+	out := make([]string, 0, len(seen))
+	for t := range seen {
+		out = append(out, t)
+	}
+	slices.Sort(out)
+	return out, nil
+}

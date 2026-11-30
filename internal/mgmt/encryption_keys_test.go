@@ -58,3 +58,25 @@ func TestEncryptionKeysUnavailable(t *testing.T) {
 		t.Fatalf("missing hierarchy wrapper: %d", rec.Code)
 	}
 }
+
+func TestEncryptionKeysFormBody(t *testing.T) {
+	e := newClientsEnv(t)
+	root := make([]byte, 32)
+	rand.Read(root)
+	tw, err := keys.NewTenantWrapper(context.Background(), e.st, root, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	e.h.Wrapper = tw
+	header := http.Header{"Content-Type": {"application/x-www-form-urlencoded"}}
+	for _, body := range []string{"type=customer-provided-root-key&type=customer-provided-root-key", "type=customer-provided-root-key&unexpected=value"} {
+		rec, _ := e.callWith(t, e.tn, m2mCaller("create:encryption_keys"), "POST", "/api/v2/keys/encryption", body, header, e.h.PostEncryption)
+		if rec.Code != 400 {
+			t.Fatalf("invalid form %d", rec.Code)
+		}
+	}
+	rec, _ := e.callWith(t, e.tn, m2mCaller("create:encryption_keys"), "POST", "/api/v2/keys/encryption", "type=customer-provided-root-key", header, e.h.PostEncryption)
+	if rec.Code != 201 {
+		t.Fatalf("form create %d %s", rec.Code, rec.Body)
+	}
+}
