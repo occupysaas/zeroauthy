@@ -180,3 +180,9 @@ export function captureLog(level, args, limit, chars = 2048) {
  if (sink && sink.length < limit) sink.push(level === 'info' ? msg : level + ': ' + msg);
  return msg;
 }
+
+// The host appends this non-secret argument after the runner's own arguments.
+const tempArg = process.argv.find(a => a.startsWith('--zeroauthy-runner-temp='));
+if (tempArg) Object.defineProperty(os, 'tmpdir', {
+ value: () => tempArg.slice('--zeroauthy-runner-temp='.length), writable: false, configurable: false,
+});

@@ -109,7 +109,7 @@ func NewRunner(cfg config.Actions, builds *build.Manager, log *slog.Logger) (*no
 		log = slog.Default()
 	}
 	return noderunner.New(noderunner.Config{
-		Node: cfg.Node, MaxMemoryMB: cfg.MaxMemoryMB, IdleTimeout: cfg.IdleTimeout,
+		Unsandboxed: cfg.Unsandboxed, Node: cfg.Node, MaxMemoryMB: cfg.MaxMemoryMB, IdleTimeout: cfg.IdleTimeout,
 		ReadDirs: func(tenantID string) []string {
 			if builds == nil {
 				return nil

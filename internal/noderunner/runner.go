@@ -61,6 +61,8 @@ const (
 
 // Config configures a Pool. Zero fields take defaults.
 type Config struct {
+	// Unsandboxed explicitly disables Linux kernel confinement; Node permissions remain.
+	Unsandboxed bool
 	Node        string        // Node.js executable; default "node"
 	MaxMemoryMB int           // --max-old-space-size; default 256
 	IdleTimeout time.Duration // idle process lifetime; default 5m
@@ -181,6 +183,11 @@ func New(cfg Config, log *slog.Logger) (*Pool, error) {
 		isolated: map[string]*isolationSlot{}, isolationCapacity: make(chan struct{}, maxInFlight),
 		procs: map[string]*proc{}, live: map[*proc]struct{}{}, stop: make(chan struct{}), reaperDone: make(chan struct{}),
 	}
+	// Probe at pool startup; keep optional runners constructible when Node is
+	// absent, but cache refusal so no tenant process can start unconfined.
+	if err := p.Probe(); err != nil {
+		log.Warn("runner unavailable", "runner", cfg.Name, "error", err)
+	}
 	go p.reaper()
 	return p, nil
 }
@@ -192,6 +199,11 @@ func (p *Pool) Probe() error {
 	p.probeOnce.Do(func() {
 		rt, err := detect(p.cfg.Node, p.dir)
 		p.probeErr, p.allowNet = err, rt.AllowNet
+		if err == nil {
+			p.probeErr = probeSandbox(p.cfg, p.dir)
+		} else {
+			recordSandbox(SandboxReport{Runner: p.cfg.Name, Mode: "unavailable", Network: "javascript (unix sockets only; TCP unrestricted)"})
+		}
 	})
 	return p.probeErr
 }
@@ -209,6 +221,7 @@ type proc struct {
 	state  any // from Config.OnStart
 	cmd    *exec.Cmd
 	sem    chan struct{} // in-flight request slots
+	temp   string        // private per-process writable directory
 	done   chan struct{} // closed when the process has exited
 
 	wmu   sync.Mutex // serialises stdin writes
@@ -536,8 +549,30 @@ func (p *Pool) start(tenant string) (*proc, error) {
 	if p.cfg.Args != nil {
 		args = append(args, p.cfg.Args(tenant)...)
 	}
+	temp, err := os.MkdirTemp("", "zeroauthy-runner-temp-")
+	if err != nil {
+		return nil, fmt.Errorf("%w: creating runner temp: %v", ErrUnavailable, err)
+	}
+	resolvedTemp, err := filepath.EvalSymlinks(temp)
+	if err != nil {
+		_ = os.RemoveAll(temp)
+		return nil, err
+	}
+	temp = resolvedTemp
+	started := false
+	defer func() {
+		if !started {
+			_ = os.RemoveAll(temp)
+		}
+	}()
+	args = append(args, "--zeroauthy-runner-temp="+temp)
 	cmd := exec.Command(p.cfg.Node, args...)
-	Sandbox(cmd, reads, nil, p.allowNet)
+	Sandbox(cmd, append(reads, temp), []string{temp}, p.allowNet)
+	if !p.cfg.Unsandboxed {
+		if err := confineRunner(cmd, reads, temp, p.cfg.MaxMemoryMB); err != nil {
+			return nil, fmt.Errorf("%w: %v", ErrUnavailable, err)
+		}
+	}
 	cmd.Dir = p.dir
 	stdin, err := cmd.StdinPipe()
 	if err != nil {
@@ -555,13 +590,14 @@ func (p *Pool) start(tenant string) (*proc, error) {
 		return nil, fmt.Errorf("%w: starting node: %v", ErrUnavailable, err)
 	}
 	pr := &proc{
-		tenant: tenant, cmd: cmd, stdin: stdin,
+		tenant: tenant, cmd: cmd, stdin: stdin, temp: temp,
 		sem: make(chan struct{}, maxInFlight), done: make(chan struct{}),
 		pending: map[int64]chan []byte{}, lastUsed: time.Now(),
 	}
 	if p.cfg.OnStart != nil {
 		pr.state = p.cfg.OnStart(tenant)
 	}
+	started = true
 	p.live[pr] = struct{}{}
 	var readers sync.WaitGroup
 	readers.Add(2)
@@ -671,6 +707,7 @@ func (p *Pool) exited(pr *proc) {
 	p.mu.Lock()
 	delete(p.live, pr)
 	p.mu.Unlock()
+	_ = os.RemoveAll(pr.temp)
 	close(pr.done)
 }
 

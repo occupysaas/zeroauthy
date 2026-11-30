@@ -3,9 +3,11 @@ package server
 
 import (
 	"context"
+	"encoding/json"
 	"github.com/zeroauthy/zeroauthy/internal/adhub"
 	"github.com/zeroauthy/zeroauthy/internal/flows"
 	"github.com/zeroauthy/zeroauthy/internal/forms"
+	"github.com/zeroauthy/zeroauthy/internal/noderunner"
 	"github.com/zeroauthy/zeroauthy/internal/samlidp"
 	"io/fs"
 	"log/slog"
@@ -591,6 +593,11 @@ func New(d Deps) http.Handler {
 	// raw query here so generated page binding cannot reject ignored values.
 	mr.Get("/api/v2/logs", func(w http.ResponseWriter, r *http.Request) {
 		scopedAll(w, r, mh.ListLogs, "read:logs")
+	})
+	// Minimal operator read; kernel self-test status has no tenant data.
+	mr.Get("/api/system/runner-sandbox", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_ = json.NewEncoder(w).Encode(noderunner.SandboxStatus())
 	})
 	mr.NotFound(mgmtNotFound)
 	mr.MethodNotAllowed(mgmtNotFound)

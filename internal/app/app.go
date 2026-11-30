@@ -333,6 +333,8 @@ func build(ctx context.Context, cfg *config.Config, log *slog.Logger, st store.S
 	}
 
 	// The runner starts no Node process until a script runs.
+	cfg.CustomDB.Unsandboxed = cfg.Runner.Unsandboxed
+	cfg.Actions.Unsandboxed = cfg.Runner.Unsandboxed
 	runner, err := customdb.NewNodeRunner(cfg.CustomDB, log)
 	if err != nil {
 		return nil, err

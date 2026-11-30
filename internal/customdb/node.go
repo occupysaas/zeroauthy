@@ -77,7 +77,7 @@ func NewNodeRunner(cfg config.CustomDB, log *slog.Logger) (*NodeRunner, error) {
 	r := &NodeRunner{log: log, maxDuration: MaxDuration, reapGrace: 5 * time.Second, procs: map[string]*proc{}}
 	modules := cfg.ModulesDir
 	pool, err := noderunner.New(noderunner.Config{
-		Node: cfg.Node, MaxMemoryMB: cfg.MaxMemoryMB, IdleTimeout: cfg.IdleTimeout,
+		Unsandboxed: cfg.Unsandboxed, Node: cfg.Node, MaxMemoryMB: cfg.MaxMemoryMB, IdleTimeout: cfg.IdleTimeout,
 		ReadDirs: func(string) []string { return []string{modules} },
 		Args:     func(string) []string { return []string{modules} },
 		Script:   runnerJS, Name: "custom database",
