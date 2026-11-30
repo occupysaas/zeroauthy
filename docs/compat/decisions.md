@@ -4620,7 +4620,7 @@ sample has no CI workflow and is built manually per release.
 
 ## D-0230 — Plan 44 ACUL and the remaining Universal Login modes (2026-11-30)
 
-**Status:** implemented on `plan-44-acul` (2026-11-30); [record](../superpowers/2026-11-16-plan-44-implementation-record.md), [guide](../acul.md).
+**Status:** merged 2026-11-30 (PR #120); [record](../superpowers/2026-11-16-plan-44-implementation-record.md), [guide](../acul.md).
 
 **Authority:** [Plan 44 design](../superpowers/specs/2026-11-16-zeroauthy-acul-design.md), Auth0's
 Management OpenAPI (`/prompts/rendering`, `/prompts/{prompt}/screen/{screen}/rendering`, the `Acul*`
@@ -4654,7 +4654,7 @@ Observation points Z1–Z6 are listed in `docs/superpowers/plan-1-followups.md`.
 
 ## D-0201 — Plan 38e Forms and Flows Phase 2 (2026-11-30)
 
-**Status:** implemented on `plan-38e-forms-flows-phase2` (2026-11-30); [record](../superpowers/2026-11-29-plan-38e-implementation-record.md).
+**Status:** merged 2026-11-30 (PR #121); [record](../superpowers/2026-11-29-plan-38e-implementation-record.md).
 
 **Authority:** [Phase 2 design](../superpowers/specs/2026-11-29-zeroauthy-forms-flows-phase2-design.md),
 brainstormed with the maintainer 2026-11-29; the frozen Phase 1 catalog (`internal/ffschema/catalog.json`, D-0200);

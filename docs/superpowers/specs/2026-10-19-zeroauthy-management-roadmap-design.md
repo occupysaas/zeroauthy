@@ -19,7 +19,7 @@ rulings are in the table below):
 |---|---|---|
 | X1 | maintainer-only item | maintainer |
 | — | 47 hosted zeroauthy | not designed yet |
-| — | 38e Forms and Flows Phase 2 (implemented on `plan-38e-forms-flows-phase2`, PR pending) | vendor steps, CUSTOM/FILE/SOCIAL deferred, built on request (D-0201) |
+| — | 38e Forms and Flows Phase 2 (**merged** 2026-11-30, PR #121) | vendor steps, CUSTOM/FILE/SOCIAL deferred, built on request (D-0201) |
 
 Open follow-ups from the merged plans are in their implementation records
 and in [plan-1-followups.md](../plan-1-followups.md) (observation points).
@@ -48,7 +48,7 @@ per item; items without rulings can start as soon as their track allows.
 | A2 | 38b Forms and Flows, Phase 1 (**merged** 2026-11-29, PR #111) | [spec](2026-11-16-zeroauthy-forms-flows-design.md) | none (ruled 2026-11-28: structured JSON console, no visual builder; vendor integrations deferred, no vendor chosen; LR38b-4, -8, -9 confirmed) |
 | U1 | 42a My Account API (**merged** 2026-11-26, PR #98) | [spec](2026-11-16-zeroauthy-my-account-api-design.md) | none (seed shorthand optional) |
 | U2 | 42b My Organization API (**merged** 2026-11-26: Phase A PR #99, Phase B PR #100) | [spec](2026-11-16-zeroauthy-my-organization-api-design.md) | none (ruled 2026-11-25: build while Early Access; Phase B requested 2026-11-26) |
-| H1 | 44 ACUL (implemented on `plan-44-acul`, PR pending) | [spec](2026-11-16-zeroauthy-acul-design.md) | none (ruled by delegation 2026-11-30: no Classic Login; §6 boundary; canonical host allowed; SDK 1.11.0 E2E only; D-0230) |
+| H1 | 44 ACUL (**merged** 2026-11-30, PR #120) | [spec](2026-11-16-zeroauthy-acul-design.md) | none (ruled by delegation 2026-11-30: no Classic Login; §6 boundary; canonical host allowed; SDK 1.11.0 E2E only; D-0230) |
 | M1 | 38d Management gaps (**merged** 2026-11-29, PR #115) | [spec](2026-11-16-zeroauthy-management-gaps-design.md) | none (ruled by delegation 2026-11-29: verifiable-credential templates not planned; `/keys/encryption` is Plan 45a's) |
 | O1 | 38c network ACLs (**merged** 2026-11-29, PR #114) | [spec](2026-11-16-zeroauthy-network-acls-design.md) | none (ruled by delegation 2026-11-29: geo/ASN stored, never match; system tenant exempt) |
 | O2 | 45a security hardening (**merged** 2026-11-29, PR #117) | [spec](2026-11-16-zeroauthy-security-hardening-design.md) | none (ruled by delegation 2026-11-29: hierarchy confirmed; sandbox refuses without opt-out; DB TLS warns in 1.x; external KMS a later plan; D-0260) |
