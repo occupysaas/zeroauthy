@@ -139,6 +139,8 @@ type ClientSecret struct {
 
 // Client is an application registered in a tenant.
 type Client struct {
+	// Metadata is the public client_metadata used by ACUL filters.
+	Metadata map[string]string
 	// Addons are the application add-ons (Plan 37a); nil means none.
 	Addons *ClientAddons
 	// ClientAliases are the realms accepted as wtrealm besides the client

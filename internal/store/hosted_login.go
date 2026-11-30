@@ -70,6 +70,10 @@ type HostedLoginState struct {
 	FormFields                     map[string]string
 	Revision, FormConfigRevision   int64
 	FormScreen, FormLanguage       string
+	// ACULScreen is the Auth0 screen whose advanced (ACUL) rendering served
+	// the transaction's current page, or empty for a standard page. Its
+	// posts carry no CSRF field (Plan 44, LR44-6).
+	ACULScreen string
 }
 
 func (s HostedLoginState) Clone() HostedLoginState {

@@ -84,7 +84,8 @@ func Preview(ctx context.Context, config *store.HostedLoginConfig, screen, langu
 	prompt, promptScreen := promptForPage(name)
 	if name == "login" || name == "login_id" || name == "login_password" || name == "signup" {
 		partials, err := hostedlogin.RenderPartials(ctx, c.Partials[prompt][promptScreen], map[string]any{
-			"tenant": map[string]any{"name": "Example tenant"}, "application": map[string]any{"name": "Example application"}, "locale": map[string]any{"language": language},
+			"transaction": TransactionVariables(view),
+			"tenant":      map[string]any{"name": "Example tenant"}, "application": map[string]any{"name": "Example application"}, "locale": map[string]any{"language": language},
 			"prompt": map[string]any{"name": prompt, "screen": map[string]any{"name": promptScreen, "text": view.L.ScreenText(prompt, promptScreen)}},
 		}, nil, "")
 		if err == nil {

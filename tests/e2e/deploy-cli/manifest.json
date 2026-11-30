@@ -185,8 +185,8 @@
     {
       "name": "prompts",
       "status": "included",
-      "owner": "Plan 22",
-      "reason": "Prompt settings, recognized future text and partials migrate; ACUL remains unavailable and excluded.",
+      "owner": "Plan 22 / Plan 44",
+      "reason": "Prompt settings, recognized future text, partials and ACUL screenRenderers migrate in all four cells.",
       "fixture": "fixtures/prompts.json"
     },
     {

@@ -91,6 +91,13 @@ func ProjectContext(input map[string]any) map[string]any {
 				v["branding"] = public
 			}
 		}
+		if root == "transaction" {
+			if domain, ok := m["custom_domain"].(map[string]any); ok {
+				if name, ok := domain["domain"].(string); ok {
+					v["custom_domain"] = map[string]any{"domain": name}
+				}
+			}
+		}
 		if root == "custom_domain" {
 			// Public metadata values only (strings), never other domain state.
 			if md, ok := m["domain_metadata"].(map[string]string); ok {

@@ -13,6 +13,8 @@ import (
 
 	"github.com/zeroauthy/zeroauthy/internal/mfa"
 	"github.com/zeroauthy/zeroauthy/internal/phone"
+	"github.com/zeroauthy/zeroauthy/internal/secrets"
+	"github.com/zeroauthy/zeroauthy/internal/session"
 	"github.com/zeroauthy/zeroauthy/internal/store"
 	"github.com/zeroauthy/zeroauthy/internal/tenant"
 )
@@ -280,5 +282,70 @@ func TestPhoneBackoffMessages(t *testing.T) {
 	r := f.post(t, "/u/mfa-sms-challenge", url.Values{"action": {"resend"}})
 	if r.Code != 429 || !strings.Contains(r.Body.String(), "minutes before requesting another phone code") {
 		t.Fatalf("backoff message: %d %s", r.Code, r.Body)
+	}
+}
+
+func TestPhoneEnrollmentTicket(t *testing.T) {
+	f, runner := newPhoneMFAFixture(t, "sms")
+	raw := secrets.RandomString(32)
+	if err := f.st.MFA().CreateTicket(t.Context(), &store.EnrollmentTicket{TenantID: f.tn.ID, UserID: f.uid, Hash: secrets.HashToken(raw), Factor: "phone", ExpiresAt: f.clock.Add(time.Hour)}); err != nil {
+		t.Fatal(err)
+	}
+	rec := f.b.do(t, "GET", "/u/mfa-enroll-ticket?ticket="+raw, nil)
+	if rec.Code != 303 {
+		t.Fatalf("ticket: %d %s", rec.Code, rec.Body)
+	}
+	loc, _ := url.Parse(rec.Header().Get("Location"))
+	f.state = loc.Query().Get("state")
+	f.page(t, "/u/mfa-phone-enrollment")
+	rec = f.post(t, "/u/mfa-phone-enrollment", url.Values{"phone_number": {"+14155550100"}})
+	if rec.Code != 303 || f.location(t, rec) != "/u/mfa-sms-challenge" {
+		t.Fatalf("phone: %d %s", rec.Code, rec.Body)
+	}
+	if runner.last(t).Message.DeliveryMethod != "text" {
+		t.Fatal("ticket did not send SMS")
+	}
+	f.page(t, "/u/mfa-sms-challenge")
+	rec = f.post(t, "/u/mfa-sms-challenge", url.Values{"code": {runner.last(t).Message.Code}})
+	if rec.Code != 200 || f.b.cookies[session.CookieName] != nil {
+		t.Fatalf("proof: %d %s", rec.Code, rec.Body)
+	}
+	methods, err := f.st.MFA().ListAuthenticators(t.Context(), f.tn.ID, f.uid)
+	if err != nil {
+		t.Fatal(err)
+	}
+	found := false
+	for _, a := range methods {
+		if a.Type == "phone" && a.Confirmed && a.PhoneMethod == "sms" {
+			found = true
+		}
+	}
+	if !found {
+		t.Fatal("no confirmed SMS authenticator")
+	}
+	rec = f.b.do(t, "GET", "/u/mfa-enroll-ticket?ticket="+raw, nil)
+	if rec.Code < 400 {
+		t.Fatal("ticket reusable after proof")
+	}
+}
+
+func TestPhoneTicketRequiresWorkingFactor(t *testing.T) {
+	for _, disabled := range []string{"factor", "delivery"} {
+		t.Run(disabled, func(t *testing.T) {
+			f, _ := newPhoneMFAFixture(t, "sms")
+			if disabled == "factor" {
+				f.policy(t, "otp")
+			} else {
+				f.h.MFA.Phone = nil
+			}
+			raw := secrets.RandomString(32)
+			if err := f.st.MFA().CreateTicket(t.Context(), &store.EnrollmentTicket{TenantID: f.tn.ID, UserID: f.uid, Hash: secrets.HashToken(raw), Factor: "phone", ExpiresAt: f.clock.Add(time.Hour)}); err != nil {
+				t.Fatal(err)
+			}
+			rec := f.b.do(t, "GET", "/u/mfa-enroll-ticket?ticket="+raw, nil)
+			if rec.Code != 400 {
+				t.Fatalf("unavailable phone ticket: %d", rec.Code)
+			}
+		})
 	}
 }

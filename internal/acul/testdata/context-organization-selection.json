@@ -1,0 +1,22 @@
+{
+  "client": {
+    "id": "",
+    "name": ""
+  },
+  "prompt": {
+    "name": "organizations"
+  },
+  "screen": {
+    "data": {
+      "show_email": true,
+      "show_organization_name": true,
+      "show_personal_account": false
+    },
+    "links": {},
+    "name": "organization-selection"
+  },
+  "transaction": {
+    "locale": "en",
+    "state": "state"
+  }
+}

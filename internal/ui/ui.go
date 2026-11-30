@@ -77,6 +77,13 @@ var (
 
 // Tenant is the branding and language of a hosted page.
 type Tenant struct {
+	// Advanced, when set by the login layer, may render the page as an ACUL
+	// host page instead (Plan 44).
+	Advanced AdvancedRenderer
+	// ScreenContext is an optional authorized snapshot for advanced presentation.
+	ScreenContext *ScreenView
+	screenTenant  map[string]any
+
 	Organization *store.Organization
 	Captcha      *Captcha
 	SupportEmail string
@@ -91,6 +98,7 @@ type Tenant struct {
 	HasClientName                           bool
 	FaviconURL, FontURL, BackgroundImageURL string
 	ThemeCSS                                template.CSS
+	SocialButtonsTop                        bool
 	config                                  *store.HostedLoginConfig
 	renderContext                           context.Context
 	Partials                                PartialSlots
@@ -100,11 +108,11 @@ type Tenant struct {
 	CustomDomain *customdomain.PublicDomain
 }
 
-type PartialSlots struct{ FormContentStart, FormContentEnd, FormFooterStart, FormFooterEnd template.HTML }
+type PartialSlots struct{ FormContentStart, FormContentEnd, FormFooterStart, FormFooterEnd, SecondaryActionsStart, SecondaryActionsEnd template.HTML }
 
 // ApplyPartials accepts only the output of the restricted partial renderer.
 func ApplyPartials(t *Tenant, out hostedlogin.PartialOutput) {
-	t.Partials = PartialSlots{template.HTML(out.Slots["form-content-start"]), template.HTML(out.Slots["form-content-end"]), template.HTML(out.Slots["form-footer-start"]), template.HTML(out.Slots["form-footer-end"])}
+	t.Partials = PartialSlots{template.HTML(out.Slots["form-content-start"]), template.HTML(out.Slots["form-content-end"]), template.HTML(out.Slots["form-footer-start"]), template.HTML(out.Slots["form-footer-end"]), template.HTML(out.Slots["secondary-actions-start"]), template.HTML(out.Slots["secondary-actions-end"])}
 	t.partialOrigins = append([]string(nil), out.AssetOrigins...)
 }
 
@@ -114,7 +122,7 @@ func TenantView(t *store.Tenant, l *i18n.Localizer) Tenant {
 	if name == "" {
 		name = t.Name
 	}
-	return Tenant{SupportEmail: t.SupportEmail, SupportURL: t.SupportURL, Name: name, LogoURL: t.Branding.LogoURL, PrimaryColor: t.Branding.PrimaryColor, L: l}
+	return Tenant{screenTenant: map[string]any{"name": t.Name, "friendly_name": t.FriendlyName, "logo_url": t.Branding.LogoURL, "enabled_locales": t.EnabledLocales}, SupportEmail: t.SupportEmail, SupportURL: t.SupportURL, Name: name, LogoURL: t.Branding.LogoURL, PrimaryColor: t.Branding.PrimaryColor, L: l}
 }
 
 // RequestTenant adds the request's hosted presentation snapshot. A malformed
@@ -135,6 +143,7 @@ func RequestTenant(r *http.Request, t *store.Tenant, l *i18n.Localizer) Tenant {
 	}
 	view.LogoURL, view.PrimaryColor = theme.LogoURL, theme.PrimaryColor
 	view.FaviconURL, view.FontURL, view.BackgroundImageURL = theme.FaviconURL, theme.FontURL, theme.BackgroundImageURL
+	view.SocialButtonsTop = theme.SocialButtonsLayout == "top"
 	view.ThemeCSS = template.CSS(theme.CSS()) // only fixed properties with typed, validated values
 	return view
 }
@@ -155,6 +164,7 @@ func WithOrganization(view Tenant, org *store.Organization) Tenant {
 	}
 	view.LogoURL, view.PrimaryColor = theme.LogoURL, theme.PrimaryColor
 	view.FaviconURL, view.FontURL, view.BackgroundImageURL = theme.FaviconURL, theme.FontURL, theme.BackgroundImageURL
+	view.SocialButtonsTop = theme.SocialButtonsLayout == "top"
 	view.ThemeCSS = template.CSS(theme.CSS())
 	return view
 }
@@ -295,10 +305,16 @@ func render(w http.ResponseWriter, status int, name string, t Tenant, data any, 
 	if t.L == nil {
 		t.L = i18n.Default()
 	}
+	// An advanced (ACUL) rendering, when the login layer selected one for this
+	// request, replaces the standard page (Plan 44).
+	if t.Advanced != nil && t.Advanced(w, status, name, t, data) {
+		return
+	}
 	nonce := newNonce()
 	t.Partials = PartialSlots{
 		template.HTML(hostedlogin.NonceStyles(string(t.Partials.FormContentStart), nonce)), template.HTML(hostedlogin.NonceStyles(string(t.Partials.FormContentEnd), nonce)),
 		template.HTML(hostedlogin.NonceStyles(string(t.Partials.FormFooterStart), nonce)), template.HTML(hostedlogin.NonceStyles(string(t.Partials.FormFooterEnd), nonce)),
+		template.HTML(hostedlogin.NonceStyles(string(t.Partials.SecondaryActionsStart), nonce)), template.HTML(hostedlogin.NonceStyles(string(t.Partials.SecondaryActionsEnd), nonce)),
 	}
 	var buf bytes.Buffer
 	if err := pages[name].ExecuteTemplate(&buf, "layout", page{Tenant: t, Nonce: nonce, Data: data, WebAuthnScript: template.JS(webAuthnScript)}); err != nil {
@@ -334,31 +350,13 @@ func render(w http.ResponseWriter, status int, name string, t Tenant, data any, 
 		head, _, hasHeadEnd := strings.Cut(head, "</head>")
 		_, widget, hasBody := strings.Cut(body, "<body>")
 		widget, _, hasBodyEnd := strings.Cut(widget, "</body>")
-		ctx := t.renderContext
-		if ctx == nil {
-			ctx = context.Background()
-		}
 		if hasHead && hasHeadEnd && hasBody && hasBodyEnd {
-			prompt, screen := promptForPage(name)
-			out, err := (hostedlogin.Renderer{}).Render(ctx, hostedlogin.RenderInput{Source: *t.config.Template, Head: head, Widget: widget, Nonce: nonce, Variables: map[string]any{
-				"organization": hostedlogin.NewContext(t.Organization).Variables()["organization"],
-				"application":  map[string]any{"name": t.L.ApplicationName()},
-				"tenant":       map[string]any{"name": t.Name, "support_email": t.SupportEmail, "support_url": t.SupportURL},
-				"prompt":       map[string]any{"name": prompt, "screen": map[string]any{"name": screen, "text": t.L.ScreenText(prompt, screen)}}, "locale": map[string]any{"language": t.L.Lang()},
-				"branding":      map[string]any{"logo_url": t.LogoURL, "primary_color": t.PrimaryColor},
-				"custom_domain": customDomainVars(t.CustomDomain),
-			}})
-			if err == nil {
-				body = out.HTML
-				for _, origin := range out.AssetOrigins {
+			if out, origins, err := applyPageTemplate(t, name, nonce, head, widget); err == nil {
+				body = out
+				for _, origin := range origins {
 					if !slices.Contains(imageOrigins, origin) {
 						imageOrigins = append(imageOrigins, origin)
 					}
-				}
-			} else {
-				slog.WarnContext(ctx, "hosted template fallback", "tenant", t.config.TenantID)
-				if t.warnings != nil {
-					*t.warnings = append(*t.warnings, "The page template could not be rendered; the built-in page is shown.")
 				}
 			}
 		}
@@ -728,4 +726,58 @@ func RenderPasswordlessLink(w http.ResponseWriter, t Tenant, d PasswordlessLinkD
 	w.Header().Set("Cache-Control", "no-store")
 	w.Header().Set("Referrer-Policy", "no-referrer")
 	render(w, http.StatusOK, "passwordless_link", t, d, formActionFor(d.RedirectURI))
+}
+
+// AdvancedRenderer renders page as an ACUL host page and reports whether it
+// did; false means the standard page is rendered (Plan 44).
+type AdvancedRenderer func(w http.ResponseWriter, status int, page string, t Tenant, data any) bool
+
+// PageTemplate returns the tenant's Plan 22 page template as a function of
+// the head and body fragments, or nil when the tenant has none.
+func PageTemplate(t Tenant, page, nonce string) func(head, widget string) (string, error) {
+	if t.config == nil || t.config.Template == nil {
+		return nil
+	}
+	return func(head, widget string) (string, error) {
+		out, _, err := applyPageTemplate(t, page, nonce, head, widget)
+		return out, err
+	}
+}
+
+// applyPageTemplate renders the tenant's page template around head and
+// widget; on failure it logs, records the console warning and returns the
+// error so the caller keeps its own page.
+func applyPageTemplate(t Tenant, name, nonce, head, widget string) (string, []string, error) {
+	ctx := t.renderContext
+	if ctx == nil {
+		ctx = context.Background()
+	}
+	prompt, screen := promptForPage(name)
+	out, err := (hostedlogin.Renderer{}).Render(ctx, hostedlogin.RenderInput{Source: *t.config.Template, Head: head, Widget: widget, Nonce: nonce, Variables: map[string]any{
+		"organization": hostedlogin.NewContext(t.Organization).Variables()["organization"],
+		"application":  map[string]any{"name": t.L.ApplicationName()},
+		"tenant":       map[string]any{"name": t.Name, "support_email": t.SupportEmail, "support_url": t.SupportURL},
+		"prompt":       map[string]any{"name": prompt, "screen": map[string]any{"name": screen, "text": t.L.ScreenText(prompt, screen)}}, "locale": map[string]any{"language": t.L.Lang()},
+		"branding":      map[string]any{"logo_url": t.LogoURL, "primary_color": t.PrimaryColor},
+		"custom_domain": customDomainVars(t.CustomDomain),
+		"transaction":   TransactionVariables(t),
+	}})
+	if err != nil {
+		slog.WarnContext(ctx, "hosted template fallback", "tenant", t.config.TenantID)
+		if t.warnings != nil {
+			*t.warnings = append(*t.warnings, "The page template could not be rendered; the built-in page is shown.")
+		}
+		return "", nil, err
+	}
+	return out.HTML, out.AssetOrigins, nil
+}
+
+// TransactionVariables projects the admitted request host only. Canonical hosts
+// have no custom domain; domain metadata and routing state remain private here.
+func TransactionVariables(t Tenant) map[string]any {
+	v := map[string]any{}
+	if t.CustomDomain != nil {
+		v["custom_domain"] = map[string]any{"domain": t.CustomDomain.Domain}
+	}
+	return v
 }

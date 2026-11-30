@@ -3,6 +3,7 @@ import type { MessageSchema } from './en'
 // Danish console catalog: machine-assisted translation, beta until reviewed (LR46-3).
 type Translated<T> = { [K in keyof T]: T[K] extends string ? string : Translated<T[K]> }
 const da: Translated<MessageSchema> = {
+ rendering: {"title": "Gengivelse", "screen": "Skærm", "mode": "Gengivelsestilstand", "standard": "Standard", "advanced": "Avanceret", "stored": "Gemt, vises ikke på zeroauthy", "disableHead": "Deaktiver standardtags", "template": "Brug sideskabelon", "head": "Head-tags", "sriHint": "Beregn hash af den udgivne fil og tilføj præfikset sha384-:", "sriRequired": "En gyldig SRI-hash kræves.", "scriptRequired": "Avanceret gengivelse kræver et script.", "tag": "Tag", "remove": "Fjern", "add": "Tilføj", "context": "Kontekstelementer", "key": "Nøgle", "filters": "Filtre", "match": "Matchtype", "includes": "Medtag ethvert match", "excludes": "Udelad ethvert match", "clients": "Applikationer", "organizations": "Organisationer", "domains": "Domæner", "metadata": "Metadata (JSON-objekt med én nøgle)", "invalid": "Indtast en gyldig værdi."},
  saml37: {
   tab: "SAML2 Web App", enable: "Aktivér tilføjelsen SAML2 Web App", settings: "Indstillinger for tilføjelse (JSON)", settingsHint: "Auth0 SAML2 Web App-felter som audience, mappings, signResponse og nameIdentifierProbes. Et tomt objekt bruger standardværdierne.",
   invalidJSON: "Angiv et JSON-objekt.", usage: "Brug", loginURL: "Identitetsudbyderens login-URL", metadata: "Identitetsudbyderens metadata", logoutURL: "URL til enkeltlogud", issuer: "Udsteder",

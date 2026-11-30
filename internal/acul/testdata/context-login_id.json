@@ -1,0 +1,23 @@
+{
+  "client": {
+    "id": "",
+    "name": ""
+  },
+  "prompt": {
+    "name": "login-id"
+  },
+  "screen": {
+    "data": {
+      "username": ""
+    },
+    "links": {
+      "reset_password": "/u/reset-password/request",
+      "signup": "/u/signup"
+    },
+    "name": "login-id"
+  },
+  "transaction": {
+    "locale": "en",
+    "state": "state"
+  }
+}

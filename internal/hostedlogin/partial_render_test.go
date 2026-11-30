@@ -9,7 +9,7 @@ import (
 )
 
 func TestPartialFieldRedisplay(t *testing.T) {
-	slots := map[string]string{"form-content-start": `<label for="note">{{tenant.name}}</label><input aria-label="Additional information" id="note" name="ulp-note" value="default"><textarea aria-label="Additional information" name="ulp-bio">Default</textarea>`, "form-footer-end": `<p>Footer</p>`, "secondary-actions-start": `<p>Future</p>`}
+	slots := map[string]string{"form-content-start": `<label for="note">{{tenant.name}}</label><input aria-label="Additional information" id="note" name="ulp-note" value="default"><textarea aria-label="Additional information" name="ulp-bio">Default</textarea>`, "form-footer-end": `<p>Footer</p>`, "secondary-actions-start": `<p>Secondary</p>`}
 	out, err := RenderPartials(context.Background(), slots, map[string]any{"tenant": map[string]any{"name": "<Acme>"}}, map[string]string{"ulp-note": `"><script>alert(1)</script>`, "ulp-bio": "<b>Hello</b>"}, "nonce")
 	if err != nil {
 		t.Fatal(err)
@@ -20,8 +20,8 @@ func TestPartialFieldRedisplay(t *testing.T) {
 	if strings.Contains(out.Slots["form-content-start"], "<script>") || !strings.Contains(out.Slots["form-content-start"], "&lt;Acme&gt;") || !strings.Contains(out.Slots["form-content-start"], "&lt;b&gt;Hello&lt;/b&gt;") {
 		t.Fatalf("unsafe redisplay: %s", out.Slots["form-content-start"])
 	}
-	if out.Slots["secondary-actions-start"] != "" {
-		t.Fatal("future slot rendered")
+	if out.Slots["secondary-actions-start"] != "<p>Secondary</p>" {
+		t.Fatal("secondary slot missing")
 	}
 }
 

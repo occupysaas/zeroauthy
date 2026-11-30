@@ -33,7 +33,7 @@ func RenderPartials(parent context.Context, slots map[string]string, variables m
 	out := PartialOutput{Slots: map[string]string{}, Fields: map[string]string{}}
 	vars := ProjectContext(variables)
 	total := 0
-	for _, slot := range []string{"form-content-start", "form-content-end", "form-footer-start", "form-footer-end"} {
+	for _, slot := range []string{"form-content-start", "form-content-end", "form-footer-start", "form-footer-end", "secondary-actions-start", "secondary-actions-end"} {
 		source := slots[slot]
 		if source == "" {
 			continue

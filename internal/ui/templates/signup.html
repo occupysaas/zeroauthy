@@ -22,7 +22,7 @@
 {{.Tenant.Partials.FormContentEnd}}
 <button type="submit">{{t .Tenant.L "signup.signup.buttonText"}}</button>
 </form>
-{{.Tenant.Partials.FormFooterStart}}
+{{.Tenant.Partials.FormFooterStart}}{{.Tenant.Partials.SecondaryActionsStart}}
 <p class="alt">{{t .Tenant.L "signup.signup.loginActionText"}} <a href="{{.Data.LoginURL}}">{{t .Tenant.L "signup.signup.loginActionLinkText"}}</a></p>
-{{.Tenant.Partials.FormFooterEnd}}
+{{.Tenant.Partials.SecondaryActionsEnd}}{{.Tenant.Partials.FormFooterEnd}}
 {{end}}

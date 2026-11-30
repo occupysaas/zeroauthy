@@ -150,7 +150,27 @@ async function exportTo(config, name) {
   const exportPath = format === 'yaml' ? path.join(folder, 'tenant.yaml') : folder;
   await assertNoEmailSecrets(exportPath);
   await assertLogStreamExport(exportPath);
+  await assertRenderingExport(exportPath);
   return exportPath;
+}
+// Provenance: auth0/auth0-deploy-cli v9.1.0, lib/tools/auth0/handlers/prompts.js
+// and lib/context/{yaml,directory}/handlers/prompts.js (MIT): screenRenderers
+// and the referenced screenRenderSettings filenames, confirmed by this lane.
+// No upstream code copied.
+async function assertRenderingExport(exportPath) {
+  const folder = format === 'yaml' ? path.dirname(exportPath) : exportPath;
+  const names = (await readdir(path.join(folder, 'prompts/screenRenderSettings'))).filter(name => name.endsWith('.json'));
+  const rows = await Promise.all(names.map(async name => JSON.parse(await readFile(path.join(folder, 'prompts/screenRenderSettings', name), 'utf8'))));
+  const fixture = JSON.parse(await readFile(path.join(e2e, 'deploy-cli/fixtures/prompts.json'), 'utf8'));
+  assert.deepEqual(rows, fixture.screenRenderers, 'screenRenderers fields were lost in actual CLI export');
+}
+function assertAculCLI() {
+  assert.ok(process.env.AUTH0_BIN, 'AUTH0_BIN must point to auth0-cli 1.37.0');
+  const env = {...process.env, HTTPS_PROXY:'http://127.0.0.1:8098', AUTH0_CLI_ANALYTICS:'false', AUTH0_CLI_AUTH_MODE:'env', AUTH0_DOMAIN:targetConfig.AUTH0_DOMAIN, AUTH0_CLIENT_ID:targetConfig.AUTH0_CLIENT_ID, AUTH0_CLIENT_SECRET:targetConfig.AUTH0_CLIENT_SECRET};
+  const result = spawnSync(process.env.AUTH0_BIN, ['acul','config','list','--prompt','login-id','--screen','login-id','--json','--no-input','--no-color'], {env,encoding:'utf8',timeout:60000});
+  assert.equal(result.status, 0, 'auth0 acul config list failed');
+  const rows = JSON.parse(result.stdout);
+  assert.ok(JSON.stringify(rows).includes('https://assets.example.test/acul.js'), 'acul config list lost head tags');
 }
 async function assertNoEmailSecrets(exportPath) {
   const folder=format==='yaml'?path.dirname(exportPath):exportPath;
@@ -382,8 +402,9 @@ if (process.env.E2E_M20_PHASE === 'prepare') {
   await api(sourceConfig, 'PATCH', 'tenants/settings', { enabled_locales: ['en'] });
   await api(sourceConfig, 'PATCH', 'branding', brandingFixture);
   await api(sourceConfig, 'POST', 'branding/themes', themeFixture);
-  const { customText, partials, ...settings } = promptFixture;
+  const { customText, partials, screenRenderers, ...settings } = promptFixture;
   await api(sourceConfig, 'PATCH', 'prompts', settings);
+  await api(sourceConfig, 'PATCH', 'prompts/rendering', { configs: screenRenderers });
   for (const [lang,prompts] of Object.entries(customText)) for (const [prompt,text] of Object.entries(prompts)) await api(sourceConfig,'PUT',`prompts/${prompt}/custom-text/${lang}`,text);
   for (const [prompt,slots] of Object.entries(partials)) await api(sourceConfig,'PUT',`prompts/${prompt}/partials`,slots);
   await api(sourceConfig,'PUT','branding/templates/universal-login',{template:templateBody});
@@ -479,6 +500,7 @@ assertPrivateEmailCredential();
 let targetPath = await exportTo('target', 'target-first');
 await assertPrivateLogStreamSecrets();
 await assertGuardianExport(targetPath);
+assertAculCLI();
 const firstReport=checkedCompare(sourcePath,targetPath);assert.equal(firstReport.equivalent,true,`first round trip differs: ${JSON.stringify(firstReport)}`);
 const migratedOrganizations=await api(targetConfig,'GET','organizations');assert.equal(migratedOrganizations.length,2,'both organizations must migrate');
 for(const org of migratedOrganizations){const links=await api(targetConfig,'GET',`organizations/${org.id}/enabled_connections`);assert.ok(links.length>0,'organization enabled connections were dropped');}
@@ -619,7 +641,7 @@ for(const header of ['x-azure-clientip','']) {
  await api(sourceConfig,'PATCH',`custom-domains/${row.custom_domain_id}`,{custom_client_ip_header:header});
  assert.equal((await api(sourceConfig,'GET',`custom-domains/${row.custom_domain_id}`)).custom_client_ip_header,header);
 }
-console.log('Plan 23 deploy: staged DNS/API proof, canonical reset and template body round trips passed; x-azure-clientip/empty header tool-unavailable (actual CLI rejection); ACUL excluded.');
+console.log('Plan 23 deploy: staged DNS/API proof, canonical reset and template body round trips passed; x-azure-clientip/empty header tool-unavailable (actual CLI rejection); ACUL screenRenderers and auth0-cli 1.37.0 acul config list passed.');
 process.stdout.write(`Plan 20 deploy-cli: version=9.1.0 format=${format} mode=${mode} lane=local import=passed repeat=passed credentials=passed update=passed targetOnly=passed negative=detected runtime=passed counts=${JSON.stringify(report.counts)}\n`);
 
 console.log('Plan30 deploy: organization metadata, entitlement, third-party policy, application associations and enabled/disabled connections preserved; members, invitations and receipts are not portable; nondefault member access and active grant policy fail offline preflight');

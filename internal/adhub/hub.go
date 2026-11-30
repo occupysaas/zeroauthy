@@ -16,6 +16,7 @@ import (
 	"os"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"github.com/go-jose/go-jose/v4"
@@ -177,15 +178,24 @@ func (h *Hub) serve(ctx context.Context, res tenant.Resolved, ws *websocket.Conn
 	_ = ws.SetReadDeadline(time.Now().Add(h.idleTimeout()))
 	a := &agent{hub: h, id: secrets.RandomHex(16), key: connKey{conn.TenantID, conn.ID}, thumbprint: thumbprint, ws: ws,
 		pending: map[string]*pendingCall{}, done: make(chan struct{})}
+	// Attach before telling the connector it is authenticated: a connector
+	// (or a request routed to it) acting on that frame must find it.
+	h.attach(ctx, a, ip)
+	defer h.detach(a)
 	if err := a.send(frame{N: evAuthenticated}); err != nil {
 		return
 	}
-	h.attach(ctx, a, ip)
-	defer h.detach(a)
+	if hook := afterAuthenticatedSend.Load(); hook != nil {
+		(*hook)()
+	}
 	h.Service.log().InfoContext(ctx, "ad connector connected", "tenant", conn.TenantID, "connection", conn.Name)
 	go a.heartbeat(ctx, ip)
 	a.readLoop()
 }
+
+// afterAuthenticatedSend is a test hook run right after the connector is
+// told it is authenticated; nil in production.
+var afterAuthenticatedSend atomic.Pointer[func()]
 
 func (h *Hub) reject(ws *websocket.Conn) {
 	b, _ := json.Marshal(frame{N: evAuthenticationFailure})

@@ -4,6 +4,7 @@ import type { MessageSchema } from './en'
 // English uses literal types; widen the values while checking every key below.
 type Catalog<T> = { [K in keyof T]: T[K] extends string ? string : Catalog<T[K]> }
 const zh: MessageSchema = {
+ rendering: {"title": "渲染", "screen": "屏幕", "mode": "渲染模式", "standard": "标准", "advanced": "高级", "stored": "已存储，zeroauthy 不提供此屏幕", "disableHead": "禁用默认头部标签", "template": "使用页面模板", "head": "头部标签", "sriHint": "计算已部署文件的哈希值，然后加上 sha384- 前缀：", "sriRequired": "必须提供有效的 SRI 哈希值。", "scriptRequired": "高级渲染需要脚本。", "tag": "标签", "remove": "删除", "add": "添加", "context": "上下文项目", "key": "键", "filters": "筛选器", "match": "匹配类型", "includes": "包含任意匹配", "excludes": "排除任意匹配", "clients": "应用", "organizations": "组织", "domains": "域名", "metadata": "元数据（包含一个键的 JSON 对象）", "invalid": "请输入有效值。"},
  saml37: {
   tab: "SAML2 Web App", enable: "启用 SAML2 Web App 附加组件", settings: "附加设置 (JSON)", settingsHint: "Auth0 SAML2 Web App 成员，例如 audience、mappings、signResponse 和 nameIdentifierProbes。空对象使用默认值。",
   invalidJSON: "输入一个 JSON 对象。", usage: "用途", loginURL: "身份提供商登录 URL", metadata: "身份提供商元数据", logoutURL: "单点注销 URL", issuer: "签发者",

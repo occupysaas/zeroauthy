@@ -52,6 +52,11 @@ func (h *Handlers) preparePasskey(r *http.Request, f *flow, data *ui.LoginStageD
 	if err != nil {
 		return err
 	}
+	// Passkey-first offers both entry points before password continuation. It
+	// does not bypass the connection, RP ID or storage prerequisites above.
+	if f.config != nil && f.config.Prompts["webauthn_platform_first_factor"] == true {
+		p.ChallengeUI = "both"
+	}
 	data.Passkey = &ui.WebAuthnData{ChallengeID: issued.ID, PublicKey: json.RawMessage(options), Mediation: p.ChallengeUI}
 	return nil
 }
@@ -263,7 +268,7 @@ func (h *Handlers) postedPasskeyTxn(w http.ResponseWriter, r *http.Request) (*fl
 			}
 		}
 	}
-	if err == nil && subtle.ConstantTimeCompare([]byte(r.PostForm.Get("csrf")), []byte(f.txn.CSRFToken)) != 1 {
+	if err == nil && !formAuthentic(r, f) {
 		err = errTxn
 	}
 	if err != nil {

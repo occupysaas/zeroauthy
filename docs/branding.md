@@ -115,7 +115,7 @@ arbitrary Markdown HTML is not. Empty maps restore the catalog fallback.
 Partials use `{ "screen": { "slot": "Liquid HTML" } }`. Four slots are active
 on combined login, identifier login, password login and signup:
 `form-content-start`, `form-content-end`, `form-footer-start`, `form-footer-end`.
-Secondary-action slots and recognized future prompt groups are stored only.
+Secondary-action slots render on login, login-id, login-password and signup (Plan 44), with the same control rules as the other slots; recognized future prompt groups are stored only.
 Only form-content slots may contain controls. Every control needs an accessible
 label, and its name must start with `ulp-`. Password/file/hidden controls,
 buttons, nested forms and attributes that change trusted form routing are
@@ -151,10 +151,12 @@ in its terminal authenticating state; start again rather than replaying it.
 Shared-store CAS ensures concurrent password submissions cannot authenticate
 twice. Change-identifier resets identity and transient fields.
 
-`universal_login_experience: classic` and
-`webauthn_platform_first_factor: true` are stored for compatibility and do not
-activate Classic or WebAuthn flows. ACUL, arbitrary tenant JavaScript and
-additional Actions hooks remain separate work.
+`universal_login_experience: classic` is stored for compatibility and does not
+activate Classic Login (not built, D-0230). `webauthn_platform_first_factor:
+true` offers the passkey ceremony on the identifier page, with password as the
+fallback (Plan 44). `widget.social_buttons_layout` places the social buttons
+`top` or `bottom` (default). A screen can also be served by your own UI with
+[ACUL](acul.md).
 
 ## Preview, migration and storage upgrades
 
@@ -189,7 +191,7 @@ and partials in YAML/directory exports with generated or preserved credentials.
 Its branding handler requires custom-domain discovery and omits page templates
 when that prerequisite is unavailable. This limitation is explicitly asserted;
 no domain is fabricated and missing templates are not normalized away. ACUL
-screen-renderer discovery is unavailable. See [Deploy CLI guidance](deploy-cli.md).
+screen renderers (`prompts.screenRenderers`) round-trip (Plan 44). See [Deploy CLI guidance](deploy-cli.md).
 
 The tenant page-template API supersedes the earlier template-override-directory
 follow-up. There is no filesystem template loading path. Evidence and local
@@ -202,8 +204,9 @@ upstream parity observation or certification is claimed.
 Plan 23 adds public `custom_domain.domain` and bounded `custom_domain.metadata`
 to full hosted-page templates and notification email. Private origin aliases,
 proof, keys and certificate material are excluded. Synthetic preview uses an
-example domain without DNS resolution. Partial templates currently do not
-receive this context. ACUL remains excluded.
+example domain without DNS resolution. Partials and page templates also get
+`transaction.custom_domain.domain` on custom hosts only (Plan 44); ACUL screens
+can opt in to it as a context item.
 
 Template GET now returns documented `body` plus the existing `template` alias;
 PUT still accepts `template`. The Deploy CLI's nonempty custom-domain inventory

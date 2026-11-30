@@ -10,8 +10,12 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/zeroauthy/zeroauthy/internal/customdomain"
+	"github.com/zeroauthy/zeroauthy/internal/hostedlogin"
+	"github.com/zeroauthy/zeroauthy/internal/i18n"
 	"github.com/zeroauthy/zeroauthy/internal/store"
 	"github.com/zeroauthy/zeroauthy/internal/store/sqlstore"
+	"github.com/zeroauthy/zeroauthy/internal/ui"
 )
 
 func setPartials(t *testing.T, e *env, partials map[string]map[string]map[string]string) {
@@ -253,6 +257,27 @@ func TestPartialInvalidStoredFragmentKeepsWidget(t *testing.T) {
 		txn, err := e.st.AuthTransactions().Get(context.Background(), mustTenant(t, e, "acme").ID, state)
 		if err != nil || len(txn.HostedState.FormFields) != 0 {
 			t.Fatalf("fallback declared controls: %+v %v", txn, err)
+		}
+	}
+}
+
+func TestPartialTransactionCustomDomain(t *testing.T) {
+	for _, custom := range []bool{false, true} {
+		view := ui.Tenant{Name: "Tenant", L: i18n.Default()}
+		if custom {
+			view.CustomDomain = &customdomain.PublicDomain{Domain: "id.example.test"}
+		}
+		vars := formVariables(&flow{view: view}, "login", "login")
+		out, err := hostedlogin.RenderPartials(t.Context(), map[string]string{"secondary-actions-start": `<p>[{{transaction.custom_domain.domain}}|{{transaction.custom_domain.origin_host}}]</p>`}, vars, nil, "")
+		if err != nil {
+			t.Fatal(err)
+		}
+		want := "<p>[|]</p>"
+		if custom {
+			want = "<p>[id.example.test|]</p>"
+		}
+		if out.Slots["secondary-actions-start"] != want {
+			t.Fatalf("custom=%v output=%s", custom, out.Slots["secondary-actions-start"])
 		}
 	}
 }

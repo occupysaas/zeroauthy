@@ -1110,3 +1110,14 @@ Security hardening (D-0260). Check each against Auth0.
 - **K2** How Auth0 lists `tenant-encryption-key` entries (one per tenant master key, or only the active one).
 - **K3** Concurrent pre-activation customer keys: whether a second `create` replaces or refuses the first.
 - **K4** Kernel-level outbound address filtering without a seccomp user notifier (zeroauthy: the runner's JavaScript guard stays).
+
+## Plan 44 observation points
+
+ACUL and the remaining Universal Login modes (D-0230). Check each against Auth0.
+
+- **Z1** Which unblock and email-identifier screens exist on zeroauthy.
+- **Z2** Auth0's answer for an unknown prompt/screen pair.
+- **Z3** Auth0's head-tag and filter limits.
+- **Z4** Context members learned only from the SDK.
+- **Z5** `social_buttons_layout` default.
+- **Z6** Passkey-first behaviour details with identifier-first.
