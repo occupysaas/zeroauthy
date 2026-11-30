@@ -26,6 +26,7 @@ export const locales: readonly { code: string; name: string; beta?: boolean }[] 
   { code: 'nb', name: 'Norsk bokmål', beta: true },
   { code: 'ro', name: 'Română', beta: true },
   { code: 'hu', name: 'Magyar', beta: true },
+  { code: 'id', name: 'Bahasa Indonesia', beta: true },
 ]
 
 export type Locale = string
