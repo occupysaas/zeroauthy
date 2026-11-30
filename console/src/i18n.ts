@@ -24,6 +24,7 @@ export const locales: readonly { code: string; name: string; beta?: boolean }[] 
   { code: 'hr', name: 'Hrvatski', beta: true },
   { code: 'sk', name: 'Slovenčina', beta: true },
   { code: 'sl', name: 'Slovenščina', beta: true },
+  { code: 'ca', name: 'Català', beta: true },
 ]
 
 export type Locale = string
