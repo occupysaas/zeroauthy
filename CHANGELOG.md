@@ -6,6 +6,23 @@ All notable changes to zeroauthy are recorded here. The format follows
 
 ## [Unreleased]
 
+## [1.0.0-rc.2]
+
+The second release candidate. Since rc.1: Forms and Flows with a visual
+builder, ACUL and the remaining Universal Login modes, passkeys and WebAuthn,
+token exchange, Token Vault, CIBA,
+dynamic client registration, the My Account and My Organization APIs,
+SAML, WS-Federation, SCIM, AD/LDAP, network ACLs, per-tenant master keys
+with key rotation and customer-provided keys, a Linux sandbox for tenant
+code, and the console in 29 more languages (beta).
+
+**Before upgrading, read [upgrading](docs/upgrading.md).** This version
+migrates the database (up to migration 0063) and seals new secrets in a new
+envelope format under per-tenant master keys: rolling back past it means
+restoring the pre-upgrade backup. On Linux, Actions and custom database
+runners refuse to start when the sandbox cannot be applied, unless
+`ZEROAUTHY_RUNNER__UNSANDBOXED=1`.
+
 ### Fixed
 
 - Actions and custom database scripts on Linux could not resolve hostnames:
@@ -296,5 +313,6 @@ lists what comes next (Plans 35 onward).
 - Auth0 Deploy CLI 9.x cannot export Guardian factor providers because of a
   bug in the tool itself; the server's provider API works (D-0059).
 
-[Unreleased]: https://github.com/occupysaas/zeroauthy/compare/v1.0.0-rc.1...HEAD
+[Unreleased]: https://github.com/occupysaas/zeroauthy/compare/v1.0.0-rc.2...HEAD
+[1.0.0-rc.2]: https://github.com/occupysaas/zeroauthy/releases/tag/v1.0.0-rc.2
 [1.0.0-rc.1]: https://github.com/occupysaas/zeroauthy/releases/tag/v1.0.0-rc.1
