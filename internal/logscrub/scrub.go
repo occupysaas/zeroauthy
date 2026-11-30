@@ -27,7 +27,7 @@ func SensitiveKey(name string) bool {
 	if strings.Contains(name, "backchannellogouturl") {
 		return true
 	}
-	if name == "code" || name == "ticket" || name == "cookie" || name == "bindingcode" || name == "sessionmetadata" || name == "claims" {
+	if name == "wrappedkey" || name == "wrappingprivate" || name == "masterkey" || name == "previousmasterkeys" || name == "code" || name == "ticket" || name == "cookie" || name == "bindingcode" || name == "sessionmetadata" || name == "claims" {
 		return true
 	}
 	for _, part := range [...]string{"dpop", "proof", "nonce", "jti", "userinfo", "password", "passwd", "pwd", "secret", "token", "authorization", "apikey", "accesskey", "privatekey", "credential", "otp", "recoverycode", "mfacode", "oobcode", "challenge", "enrollmentticket", "rememberbrowsercookie", "authnresponse", "authsession", "attestationobject", "authenticatordata", "clientdatajson", "signature", "userhandle", "assertion", "wresult", "signingkey", "provisioningticket", "authreqid", "verifier"} {
