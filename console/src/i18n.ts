@@ -7,6 +7,7 @@ import en from './locales/en'
 // locales/<code>.ts, translate it and list it here (docs/i18n.md).
 export const locales: readonly { code: string; name: string; beta?: boolean }[] = [
   { code: 'en', name: 'English' },
+  { code: 'fr', name: 'Français', beta: true },
 ]
 
 export type Locale = string
