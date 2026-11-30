@@ -666,6 +666,54 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v2/prompts/rendering": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get render setting configurations for all screens
+         * @description Get render setting configurations for all screens.
+         */
+        get: operations["get_all_rendering"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Update render settings for multiple screens
+         * @description Learn more about [configuring render settings](https://auth0.com/docs/customize/login-pages/advanced-customizations/getting-started/configure-acul-screens) for advanced customization.
+         */
+        patch: operations["patch_bulk_rendering"];
+        trace?: never;
+    };
+    "/api/v2/prompts/{prompt}/screen/{screen}/rendering": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get render settings for a screen
+         * @description Get render settings for a screen.
+         */
+        get: operations["get_rendering"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Update render settings for a screen
+         * @description Learn more about [configuring render settings](https://auth0.com/docs/customize/login-pages/advanced-customizations/getting-started/configure-acul-screens) for advanced customization.
+         */
+        patch: operations["patch_rendering"];
+        trace?: never;
+    };
     "/api/v2/attack-protection/brute-force-protection": {
         parameters: {
             query?: never;
@@ -5908,6 +5956,231 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** @description Client array filter items */
+        AculClientFilter: components["schemas"]["AculClientFilterById"] | components["schemas"]["AculClientFilterByMetadata"];
+        AculClientFilterById: {
+            /** @description Client ID */
+            id: string;
+        };
+        AculClientFilterByMetadata: {
+            metadata: components["schemas"]["AculClientMetadata"];
+        };
+        /** @description Client metadata key/value pairs */
+        AculClientMetadata: {
+            [key: string]: unknown;
+        };
+        /** @description Array of screen configurations to update */
+        AculConfigs: {
+            prompt: components["schemas"]["PromptGroupNameEnum"];
+            screen: components["schemas"]["ScreenGroupNameEnum"];
+            /** @description Rendering mode */
+            rendering_mode?: components["schemas"]["AculRenderingModeEnum"];
+            context_configuration?: components["schemas"]["AculContextConfiguration"];
+            /**
+             * @description Override Universal Login default head tags
+             * @default false
+             */
+            default_head_tags_disabled?: boolean | null;
+            /**
+             * @description Use page template with ACUL
+             * @default false
+             */
+            use_page_template?: boolean | null;
+            /** @description An array of head tags */
+            head_tags?: components["schemas"]["AculHeadTag"][] | null;
+            filters?: components["schemas"]["AculFilters"];
+        }[];
+        /** @description Context values to make available */
+        AculContextConfiguration: components["schemas"]["AculContextConfigurationItem"][] | null;
+        AculContextConfigurationItem: components["schemas"]["AculContextEnum"] | string;
+        /**
+         * @description Static context values
+         * @enum {string}
+         */
+        AculContextEnum: "branding.settings" | "branding.themes.default" | "country_codes" | "client.logo_uri" | "client.description" | "organization.display_name" | "organization.branding" | "screen.texts" | "tenant.name" | "tenant.friendly_name" | "tenant.logo_url" | "tenant.enabled_locales" | "untrusted_data.submitted_form_data" | "untrusted_data.authorization_params.login_hint" | "untrusted_data.authorization_params.screen_hint" | "untrusted_data.authorization_params.ui_locales" | "user.organizations" | "transaction.custom_domain.domain" | "experiment";
+        /** @description Domains array filter items */
+        AculDomainFilter: components["schemas"]["AculDomainFilterById"] | components["schemas"]["AculDomainFilterByMetadata"];
+        AculDomainFilterById: {
+            /** @description Domain ID */
+            id: string;
+        };
+        AculDomainFilterByMetadata: {
+            metadata: components["schemas"]["AculDomainMetadata"];
+        };
+        /** @description Domain metadata key/value pairs */
+        AculDomainMetadata: {
+            [key: string]: unknown;
+        };
+        /** @description Optional filters to apply rendering rules to specific entities */
+        AculFilters: {
+            match_type?: components["schemas"]["AculMatchTypeEnum"];
+            /** @description Clients filter */
+            clients?: components["schemas"]["AculClientFilter"][];
+            /** @description Organizations filter */
+            organizations?: components["schemas"]["AculOrganizationFilter"][];
+            /** @description Domains filter */
+            domains?: components["schemas"]["AculDomainFilter"][];
+        } | null;
+        AculHeadTag: {
+            /** @description Any HTML element valid for use in the head tag */
+            tag?: string;
+            attributes?: components["schemas"]["AculHeadTagAttributes"];
+            content?: components["schemas"]["AculHeadTagContent"];
+        } & {
+            [key: string]: unknown;
+        };
+        /** @description Attributes of the HTML tag. See <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes"> MDN documentation</a> for valid attributes. */
+        AculHeadTagAttributes: {
+            [key: string]: unknown;
+        };
+        /**
+         * @description Text or markup between the element’s opening and closing tags.
+         *     You can use <a href="https://auth0.com/docs/customize/login-pages/advanced-customizations/getting-started/configure-acul-screens">context variables</a> to display dynamic values.
+         */
+        AculHeadTagContent: string;
+        /**
+         * @description Type of match to apply
+         * @enum {string}
+         */
+        AculMatchTypeEnum: "includes_any" | "excludes_any";
+        /** @description Organizations array filter items */
+        AculOrganizationFilter: components["schemas"]["AculOrganizationFilterById"] | components["schemas"]["AculOrganizationFilterByMetadata"];
+        AculOrganizationFilterById: {
+            /** @description Organization ID */
+            id: string;
+        };
+        AculOrganizationFilterByMetadata: {
+            metadata: components["schemas"]["AculOrganizationMetadata"];
+        };
+        /** @description Organization metadata key/value pairs */
+        AculOrganizationMetadata: {
+            [key: string]: unknown;
+        };
+        /**
+         * @description Rendering mode to filter by
+         * @enum {string}
+         */
+        AculRenderingModeEnum: "advanced" | "standard";
+        /** @description Bulk update render settings for multiple screens */
+        BulkUpdateAculRequestContent: {
+            configs: components["schemas"]["AculConfigs"];
+        };
+        BulkUpdateAculResponseContent: {
+            configs: components["schemas"]["AculConfigs"];
+        } & {
+            [key: string]: unknown;
+        };
+        GetAculResponseContent: {
+            /** @description Tenant ID */
+            tenant?: string;
+            /** @description Name of the prompt */
+            prompt?: string;
+            /** @description Name of the screen */
+            screen?: string;
+            /** @description Rendering mode */
+            rendering_mode?: components["schemas"]["AculRenderingModeEnum"];
+            context_configuration?: components["schemas"]["AculContextConfiguration"];
+            /**
+             * @description Override Universal Login default head tags
+             * @default false
+             */
+            default_head_tags_disabled?: boolean | null;
+            /**
+             * @description Use page template with ACUL
+             * @default false
+             */
+            use_page_template?: boolean | null;
+            /** @description An array of head tags */
+            head_tags?: components["schemas"]["AculHeadTag"][] | null;
+            filters?: components["schemas"]["AculFilters"];
+        } & {
+            [key: string]: unknown;
+        };
+        ListAculsOffsetPaginatedResponseContent: {
+            configs?: components["schemas"]["ListAculsResponseContentItem"][];
+            /** @description the index of the first configuration in the response (before filtering) */
+            start?: number;
+            /** @description the maximum number of configurations shown per page (before filtering) */
+            limit?: number;
+            /** @description the total number of configurations on this tenant */
+            total?: number;
+        };
+        ListAculsResponseContent: components["schemas"]["ListAculsResponseContentItem"][] | components["schemas"]["ListAculsOffsetPaginatedResponseContent"];
+        ListAculsResponseContentItem: {
+            /** @description Tenant ID */
+            tenant?: string;
+            /** @description Name of the prompt */
+            prompt?: string;
+            /** @description Name of the screen */
+            screen?: string;
+            /** @description Rendering mode */
+            rendering_mode?: components["schemas"]["AculRenderingModeEnum"];
+            context_configuration?: components["schemas"]["AculContextConfiguration"];
+            /**
+             * @description Override Universal Login default head tags
+             * @default false
+             */
+            default_head_tags_disabled?: boolean | null;
+            /**
+             * @description Use page template with ACUL
+             * @default false
+             */
+            use_page_template?: boolean | null;
+            /** @description An array of head tags */
+            head_tags?: components["schemas"]["AculHeadTag"][] | null;
+            filters?: components["schemas"]["AculFilters"];
+        } & {
+            [key: string]: unknown;
+        };
+        /**
+         * @description Name of the prompt
+         * @enum {string}
+         */
+        PromptGroupNameEnum: "login" | "login-id" | "login-password" | "login-passwordless" | "login-email-verification" | "signup" | "signup-id" | "signup-password" | "phone-identifier-enrollment" | "phone-identifier-challenge" | "email-identifier-challenge" | "reset-password" | "custom-form" | "consent" | "customized-consent" | "logout" | "mfa-push" | "mfa-otp" | "mfa-voice" | "mfa-phone" | "mfa-webauthn" | "mfa-sms" | "mfa-email" | "mfa-recovery-code" | "mfa" | "status" | "device-flow" | "email-verification" | "email-otp-challenge" | "organizations" | "invitation" | "common" | "passkeys" | "captcha" | "brute-force-protection" | "async-approval-flow" | "confirmation";
+        /**
+         * @description Name of the screen
+         * @enum {string}
+         */
+        ScreenGroupNameEnum: "login" | "login-id" | "login-password" | "login-passwordless-email-code" | "login-passwordless-email-link" | "login-passwordless-sms-otp" | "login-email-verification" | "signup" | "signup-id" | "signup-password" | "phone-identifier-enrollment" | "phone-identifier-challenge" | "email-identifier-challenge" | "reset-password-request" | "reset-password-email" | "reset-password" | "reset-password-success" | "reset-password-error" | "reset-password-mfa-email-challenge" | "reset-password-mfa-otp-challenge" | "reset-password-mfa-phone-challenge" | "reset-password-mfa-push-challenge-push" | "reset-password-mfa-recovery-code-challenge" | "reset-password-mfa-sms-challenge" | "reset-password-mfa-voice-challenge" | "reset-password-mfa-webauthn-platform-challenge" | "reset-password-mfa-webauthn-roaming-challenge" | "custom-form" | "consent" | "consent-tenant-scopes" | "pending-consent" | "customized-consent" | "logout" | "logout-complete" | "logout-aborted" | "mfa-push-welcome" | "mfa-push-enrollment-qr" | "mfa-push-enrollment-code" | "mfa-push-success" | "mfa-push-challenge-push" | "mfa-push-list" | "mfa-otp-enrollment-qr" | "mfa-otp-enrollment-code" | "mfa-otp-challenge" | "mfa-voice-enrollment" | "mfa-voice-challenge" | "mfa-phone-challenge" | "mfa-phone-enrollment" | "mfa-webauthn-platform-enrollment" | "mfa-webauthn-roaming-enrollment" | "mfa-webauthn-platform-challenge" | "mfa-webauthn-roaming-challenge" | "mfa-webauthn-change-key-nickname" | "mfa-webauthn-enrollment-success" | "mfa-webauthn-error" | "mfa-webauthn-not-available-error" | "mfa-country-codes" | "mfa-sms-enrollment" | "mfa-sms-challenge" | "mfa-sms-list" | "mfa-email-challenge" | "mfa-email-list" | "mfa-recovery-code-enrollment" | "mfa-recovery-code-challenge-new-code" | "mfa-recovery-code-challenge" | "mfa-detect-browser-capabilities" | "mfa-enroll-result" | "mfa-login-options" | "mfa-begin-enroll-options" | "status" | "device-code-activation" | "device-code-activation-allowed" | "device-code-activation-denied" | "device-code-confirmation" | "email-verification-result" | "email-otp-challenge" | "organization-selection" | "organization-picker" | "pre-login-organization-picker" | "accept-invitation" | "redeem-ticket" | "passkey-enrollment" | "passkey-enrollment-local" | "interstitial-captcha" | "brute-force-protection-unblock" | "brute-force-protection-unblock-success" | "brute-force-protection-unblock-failure" | "async-approval-error" | "async-approval-accepted" | "async-approval-denied" | "confirmation" | "async-approval-wrong-user";
+        /** @description Render settings for the given screen */
+        UpdateAculRequestContent: {
+            /** @description Rendering mode */
+            rendering_mode?: components["schemas"]["AculRenderingModeEnum"];
+            context_configuration?: components["schemas"]["AculContextConfiguration"];
+            /**
+             * @description Override Universal Login default head tags
+             * @default false
+             */
+            default_head_tags_disabled?: boolean | null;
+            /**
+             * @description Use page template with ACUL
+             * @default false
+             */
+            use_page_template?: boolean | null;
+            /** @description An array of head tags */
+            head_tags?: components["schemas"]["AculHeadTag"][] | null;
+            filters?: components["schemas"]["AculFilters"];
+        };
+        UpdateAculResponseContent: {
+            /** @description Rendering mode */
+            rendering_mode?: components["schemas"]["AculRenderingModeEnum"];
+            context_configuration?: components["schemas"]["AculContextConfiguration"];
+            /**
+             * @description Override Universal Login default head tags
+             * @default false
+             */
+            default_head_tags_disabled?: boolean | null;
+            /**
+             * @description Use page template with ACUL
+             * @default false
+             */
+            use_page_template?: boolean | null;
+            /** @description An array of head tags */
+            head_tags?: components["schemas"]["AculHeadTag"][] | null;
+            filters?: components["schemas"]["AculFilters"];
+        } & {
+            [key: string]: unknown;
+        };
         CreateEncryptionKeyPublicWrappingResponseContent: {
             /** @description Public wrapping key in PEM format */
             public_key: string;
@@ -11485,8 +11758,10 @@ export interface components {
             description?: unknown;
             /** @description Accepted and ignored. */
             logo_uri?: unknown;
-            /** @description Accepted and ignored. */
-            client_metadata?: unknown;
+            /** @description Public application metadata used by ACUL filters. */
+            client_metadata?: {
+                [key: string]: string;
+            };
             /** @description Accepted and ignored. */
             sso?: unknown;
             /** @description Accepted and ignored. */
@@ -11601,6 +11876,9 @@ export interface components {
         };
         /** @description An application. */
         Client: {
+            client_metadata?: {
+                [key: string]: string;
+            };
             native_social_login?: components["schemas"]["NativeSocialLogin"];
             mobile?: components["schemas"]["ClientMobile"];
             /**
@@ -16886,6 +17164,270 @@ export interface operations {
             400: components["responses"]["BadRequest"];
             401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
+        };
+    };
+    get_all_rendering: {
+        parameters: {
+            query?: {
+                /** @description Comma-separated list of fields to include or exclude (based on value provided for include_fields) in the result. Leave empty to retrieve all fields. */
+                fields?: string;
+                /** @description Whether specified fields are to be included (default: true) or excluded (false). */
+                include_fields?: boolean;
+                /** @description Page index of the results to return. First page is 0. */
+                page?: number;
+                /** @description Number of results per page. Maximum value is 100, default value is 50. */
+                per_page?: number;
+                /** @description Return results inside an object that contains the total configuration count (true) or as a direct array of results (false, default). */
+                include_totals?: boolean;
+                /** @description Name of the prompt to filter by */
+                prompt?: string;
+                /** @description Name of the screen to filter by */
+                screen?: string;
+                /** @description Rendering mode to filter by */
+                rendering_mode?: components["schemas"]["AculRenderingModeEnum"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description ACUL settings successfully retrieved. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ListAculsResponseContent"];
+                };
+            };
+            /** @description Invalid request query string. The message will vary depending on the cause. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Invalid token. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description A paid subscription is required to use Advanced Customizations. */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Insufficient scope; expected any of: read:prompts. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Too many requests. Check the X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset headers. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    patch_bulk_rendering: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["BulkUpdateAculRequestContent"];
+                "application/x-www-form-urlencoded": components["schemas"]["BulkUpdateAculRequestContent"];
+            };
+        };
+        responses: {
+            /** @description ACUL settings successfully updated. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BulkUpdateAculResponseContent"];
+                };
+            };
+            /** @description Invalid request body. The message will vary depending on the cause. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Invalid token. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description A paid subscription is required to use Advanced Customizations. */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Insufficient scope; expected any of: update:prompts. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Too many requests. Check the X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset headers. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    get_rendering: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Name of the prompt */
+                prompt: components["schemas"]["PromptGroupNameEnum"];
+                /** @description Name of the screen */
+                screen: components["schemas"]["ScreenGroupNameEnum"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description ACUL settings successfully retrieved. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetAculResponseContent"];
+                };
+            };
+            /** @description Invalid request URI. The message will vary depending on the cause. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Invalid token. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description A paid subscription is required to use Advanced Customizations. */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Insufficient scope; expected any of: read:prompts. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description The prompt does not exist. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Too many requests. Check the X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset headers. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    patch_rendering: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Name of the prompt */
+                prompt: components["schemas"]["PromptGroupNameEnum"];
+                /** @description Name of the screen */
+                screen: components["schemas"]["ScreenGroupNameEnum"];
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["UpdateAculRequestContent"];
+                "application/x-www-form-urlencoded": components["schemas"]["UpdateAculRequestContent"];
+            };
+        };
+        responses: {
+            /** @description ACUL settings successfully updated. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UpdateAculResponseContent"];
+                };
+            };
+            /** @description Invalid request body. The message will vary depending on the cause. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Invalid token. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description A paid subscription is required to use Advanced Customizations. */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Insufficient scope; expected any of: update:prompts. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Too many requests. Check the X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset headers. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
         };
     };
     GetBruteForceProtection: {
