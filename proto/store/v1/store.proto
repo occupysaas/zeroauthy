@@ -164,6 +164,9 @@ service StoreService {
   // network_acls.v1 (Plan 38c): tenant network ACLs. NetworkACLsCall
   // invokes one store.NetworkACLStore method with JSON arguments in the
   // CIBACall messages (see internal/store/grpcstore/network_acls.go).
+  // key_hierarchy.v1: opaque sealed hierarchy records and revision CAS.
+  rpc KeyHierarchyCapabilities(PingRequest) returns (EventsCapabilitiesResult);
+  rpc KeyHierarchyCall(CIBACallRequest) returns (CIBACallResult);
   rpc NetworkACLsCapabilities(PingRequest) returns (EventsCapabilitiesResult);
   rpc NetworkACLsCall(CIBACallRequest) returns (CIBACallResult);
   // device_credentials.v1: public key storage only.

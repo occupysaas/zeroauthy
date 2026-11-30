@@ -97,6 +97,8 @@ const (
 	StoreService_FormsFlowsCall_FullMethodName                                = "/zeroauthy.store.v1.StoreService/FormsFlowsCall"
 	StoreService_TokenVaultCapabilities_FullMethodName                        = "/zeroauthy.store.v1.StoreService/TokenVaultCapabilities"
 	StoreService_TokenVaultCall_FullMethodName                                = "/zeroauthy.store.v1.StoreService/TokenVaultCall"
+	StoreService_KeyHierarchyCapabilities_FullMethodName                      = "/zeroauthy.store.v1.StoreService/KeyHierarchyCapabilities"
+	StoreService_KeyHierarchyCall_FullMethodName                              = "/zeroauthy.store.v1.StoreService/KeyHierarchyCall"
 	StoreService_NetworkACLsCapabilities_FullMethodName                       = "/zeroauthy.store.v1.StoreService/NetworkACLsCapabilities"
 	StoreService_NetworkACLsCall_FullMethodName                               = "/zeroauthy.store.v1.StoreService/NetworkACLsCall"
 	StoreService_DeviceCredentialsCapabilities_FullMethodName                 = "/zeroauthy.store.v1.StoreService/DeviceCredentialsCapabilities"
@@ -676,6 +678,9 @@ type StoreServiceClient interface {
 	// network_acls.v1 (Plan 38c): tenant network ACLs. NetworkACLsCall
 	// invokes one store.NetworkACLStore method with JSON arguments in the
 	// CIBACall messages (see internal/store/grpcstore/network_acls.go).
+	// key_hierarchy.v1: opaque sealed hierarchy records and revision CAS.
+	KeyHierarchyCapabilities(ctx context.Context, in *PingRequest, opts ...grpc.CallOption) (*EventsCapabilitiesResult, error)
+	KeyHierarchyCall(ctx context.Context, in *CIBACallRequest, opts ...grpc.CallOption) (*CIBACallResult, error)
 	NetworkACLsCapabilities(ctx context.Context, in *PingRequest, opts ...grpc.CallOption) (*EventsCapabilitiesResult, error)
 	NetworkACLsCall(ctx context.Context, in *CIBACallRequest, opts ...grpc.CallOption) (*CIBACallResult, error)
 	// device_credentials.v1: public key storage only.
@@ -1911,6 +1916,26 @@ func (c *storeServiceClient) TokenVaultCall(ctx context.Context, in *CIBACallReq
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(CIBACallResult)
 	err := c.cc.Invoke(ctx, StoreService_TokenVaultCall_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *storeServiceClient) KeyHierarchyCapabilities(ctx context.Context, in *PingRequest, opts ...grpc.CallOption) (*EventsCapabilitiesResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(EventsCapabilitiesResult)
+	err := c.cc.Invoke(ctx, StoreService_KeyHierarchyCapabilities_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *storeServiceClient) KeyHierarchyCall(ctx context.Context, in *CIBACallRequest, opts ...grpc.CallOption) (*CIBACallResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CIBACallResult)
+	err := c.cc.Invoke(ctx, StoreService_KeyHierarchyCall_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -6214,6 +6239,9 @@ type StoreServiceServer interface {
 	// network_acls.v1 (Plan 38c): tenant network ACLs. NetworkACLsCall
 	// invokes one store.NetworkACLStore method with JSON arguments in the
 	// CIBACall messages (see internal/store/grpcstore/network_acls.go).
+	// key_hierarchy.v1: opaque sealed hierarchy records and revision CAS.
+	KeyHierarchyCapabilities(context.Context, *PingRequest) (*EventsCapabilitiesResult, error)
+	KeyHierarchyCall(context.Context, *CIBACallRequest) (*CIBACallResult, error)
 	NetworkACLsCapabilities(context.Context, *PingRequest) (*EventsCapabilitiesResult, error)
 	NetworkACLsCall(context.Context, *CIBACallRequest) (*CIBACallResult, error)
 	// device_credentials.v1: public key storage only.
@@ -6908,6 +6936,12 @@ func (UnimplementedStoreServiceServer) TokenVaultCapabilities(context.Context, *
 }
 func (UnimplementedStoreServiceServer) TokenVaultCall(context.Context, *CIBACallRequest) (*CIBACallResult, error) {
 	return nil, status.Error(codes.Unimplemented, "method TokenVaultCall not implemented")
+}
+func (UnimplementedStoreServiceServer) KeyHierarchyCapabilities(context.Context, *PingRequest) (*EventsCapabilitiesResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method KeyHierarchyCapabilities not implemented")
+}
+func (UnimplementedStoreServiceServer) KeyHierarchyCall(context.Context, *CIBACallRequest) (*CIBACallResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method KeyHierarchyCall not implemented")
 }
 func (UnimplementedStoreServiceServer) NetworkACLsCapabilities(context.Context, *PingRequest) (*EventsCapabilitiesResult, error) {
 	return nil, status.Error(codes.Unimplemented, "method NetworkACLsCapabilities not implemented")
@@ -9563,6 +9597,42 @@ func _StoreService_TokenVaultCall_Handler(srv interface{}, ctx context.Context, 
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(StoreServiceServer).TokenVaultCall(ctx, req.(*CIBACallRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _StoreService_KeyHierarchyCapabilities_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PingRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(StoreServiceServer).KeyHierarchyCapabilities(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: StoreService_KeyHierarchyCapabilities_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(StoreServiceServer).KeyHierarchyCapabilities(ctx, req.(*PingRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _StoreService_KeyHierarchyCall_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CIBACallRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(StoreServiceServer).KeyHierarchyCall(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: StoreService_KeyHierarchyCall_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(StoreServiceServer).KeyHierarchyCall(ctx, req.(*CIBACallRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -17258,6 +17328,14 @@ var StoreService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "TokenVaultCall",
 			Handler:    _StoreService_TokenVaultCall_Handler,
+		},
+		{
+			MethodName: "KeyHierarchyCapabilities",
+			Handler:    _StoreService_KeyHierarchyCapabilities_Handler,
+		},
+		{
+			MethodName: "KeyHierarchyCall",
+			Handler:    _StoreService_KeyHierarchyCall_Handler,
 		},
 		{
 			MethodName: "NetworkACLsCapabilities",
