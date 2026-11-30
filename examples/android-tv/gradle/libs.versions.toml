@@ -1,0 +1,19 @@
+[versions]
+agp = "8.7.3"
+kotlin = "2.0.21"
+compose = "1.7.6"
+tv = "1.0.0"
+activity = "1.9.3"
+zxing = "3.5.3"
+junit = "4.13.2"
+[libraries]
+compose-ui = { module = "androidx.compose.ui:ui", version.ref = "compose" }
+compose-foundation = { module = "androidx.compose.foundation:foundation", version.ref = "compose" }
+tv-material = { module = "androidx.tv:tv-material", version.ref = "tv" }
+activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activity" }
+zxing = { module = "com.google.zxing:core", version.ref = "zxing" }
+junit = { module = "junit:junit", version.ref = "junit" }
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
