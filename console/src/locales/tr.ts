@@ -760,7 +760,7 @@ const tr: MessageSchema = {
     cibaChannel: { email: "E-posta", 'guardian-push': "Guardian push (depolandı, teslim edilmedi)", 'my-account': "My Account (saklandı, teslim edilmedi)" },
     authMethod: "Belirteç uç nokta kimlik doğrulaması",
     authMethods: {
-      none: "Yok (kamu başvurusu)",
+      none: "Yok (genel istemci uygulaması)",
       client_secret_post: "İstek gövdesindeki müşteri sırrı",
       client_secret_basic: "HTTP Temel ile istemci sırrı",
       private_key_jwt: "Özel Anahtar JWT",
@@ -1737,7 +1737,7 @@ const tr: MessageSchema = {
     dnsName: "Ad",
     dnsValue: "Değer",
     dnsManaged: "Ardından etki alanını şu dağıtıma yönlendirin: aynı adresler için CNAME ila {target} veya A/AAAA kayıtları.",
-    dnsProxy: "Proxy'nizi HTTPS üzerinden (Host ve SNI olarak) {target}'e bağlanacak ve doğrulamadan sonra gösterilen proxy anahtarını bir kez gönderecek şekilde yapılandırın.",
+    dnsProxy: "Proxy’nizi HTTPS üzerinden {target} hedefine bağlanacak (Host ve SNI olarak kullanarak) ve doğrulamadan sonra yalnızca bir kez gösterilen proxy anahtarını gönderecek şekilde yapılandırın.",
     verification: "Mülkiyet",
     verificationLabel: { verified: "Doğrulandı", pending: "Henüz doğrulanmadı", failed: "Doğrulama durduruldu" },
     verify: "Şimdi doğrula",
@@ -1893,7 +1893,7 @@ const tr: MessageSchema = {
   rt48: {
     refresh: "Belirteçleri yenile", leeway: "Döndürme çakışması (saniye)", leewayHint: "Bu süre zarfında yalnızca hemen önceki jeton yeniden denenebilir. Eski bir tokenın yeniden kullanılması aileyi iptal eder.", absolute: "Mutlak jeton ömrü (saniye)", idle: "Boşta belirteç ömrü (saniye)",
     mrrt: "Çoklu kaynak yenileme belirteçleri", mrrtHint: "Birinci taraf uygulamalar en fazla 10 API politikası yapılandırabilir. Her API, onayın atlanmasına izin vermelidir. İlk yenileme belirteci yetkilendirmesi değişmez.", api: "API izleyici", chooseApi: "Bir API seçin", addPolicy: "API politikası ekle", removePolicy: "Politikayı kaldır", invalidPolicies: "Her politika için benzersiz bir API seçin ve kitle ve kapsam değerlerini kendi sınırları dahilinde tutun.", invalidSeconds: "Negatif olmayan bir tam saniye sayısı girin.",
-    proof: "Göndereni kısıtlıyor", requireProof: "Sahiplik kanıtı iste", publicHint: "Genel uygulamalar, çevrimiçi yenileme belirteçlerini kullanmak için DPoP kanıtları göndermeli ve tek seferlik zorlukların üstesinden gelmelidir. API erişim belirteçleri yalnızca API DPoP'yi etkinleştirdiğinde bağlanır.", mechanism: "Kanıt yöntemi", noProof: "Yok (yapılandırmayı temizle)", dpop: "DPoP", required: "DPoP gerektir", requiredFor: "Şunun için gerekli:", allClients: "Tüm uygulamalar", publicClients: "Genel istemci uygulamaları", online: "Çevrimiçi erişime izin ver", ephemeral: "Geçici oturumlarla çevrimiçi erişime izin verin", onlineHint: "Çevrimiçi yenileme belirteçleri, oturum açma oturumuyla sona erer, dönüşümlü değildir ve yalnızca boşta kalma zaman aşımını uzatır. online_access ve offline_access'i birlikte istemeyin.",
+    proof: "Göndereni kısıtlıyor", requireProof: "Sahiplik kanıtı iste", publicHint: "Genel istemci uygulamaları, çevrimiçi yenileme belirteçlerini kullanmak için DPoP kanıtları göndermeli ve nonce doğrulama isteklerini işlemelidir. API erişim belirteçleri yalnızca ilgili API için DPoP etkinleştirildiğinde bağlanır.", mechanism: "Kanıt yöntemi", noProof: "Yok (yapılandırmayı temizle)", dpop: "DPoP", required: "DPoP gerektir", requiredFor: "Şunun için gerekli:", allClients: "Tüm uygulamalar", publicClients: "Genel istemci uygulamaları", online: "Çevrimiçi erişime izin ver", ephemeral: "Geçici oturumlarla çevrimiçi erişime izin verin", onlineHint: "Çevrimiçi yenileme belirteçleri, oturum açma oturumuyla sona erer, dönüşümlü değildir ve yalnızca boşta kalma zaman aşımını uzatır. online_access ve offline_access'i birlikte istemeyin.",
     partialQuota: "Limiti boş bırakmak kayıtlı limiti korur. Bireysel kiracı varsayılanlarını veya sınırlarını kaldırmak için önce tüm varsayılanları kaldırın, ardından kalan sınırları yapılandırın.", defaultRemoval: "Kaydedilen konuları sıfırlamak için Tüm kiracı varsayılanlarını kaldır seçeneğini kullanın, ardından korumak istediğiniz varsayılanları yapılandırın.", removeDefaults: "Tüm kiracı varsayılanlarını kaldırın", removeDefaultsHint: "Hem uygulamanın hem de kuruluşun varsayılan kotalarını kaldırın. Uygulama ve organizasyon geçersiz kılmaları yapılandırılmış olarak kalır.",
     defaultQuotaHint: "Auth0 tarihinde Erken Erişim. Sınırlar, UTC saat/gün pencerelerindeki başarılı istemci kimlik bilgileri belirteçlerini sayar. Boş sınırlar kayıtlı değerleri korur.", configureDefault: "Varsayılan kotayı yapılandırma",
     quotaHint: "Auth0 tarihinde Erken Erişim. Sınırlar, UTC saat/gün pencerelerindeki başarılı istemci kimlik bilgileri belirteçlerini sayar. Boş sınırlar kayıtlı değerleri korur. Sıfırlamak için geçersiz kılmayı kaldırın ve kiracı varsayılanlarını kullanın.", overrideQuota: "Kota geçersiz kılma ayarlama", enforce: "Sınırları uygulayın", hour: "Saat başına jeton", day: "Günlük jetonlar", appQuota: "Uygulama jetonu kotası", orgQuota: "Kuruluş belirteci kotası", defaults: "Varsayılan belirteç kotaları", clientDefaults: "Varsayılan uygulama kotası", orgDefaults: "Varsayılan organizasyon kotası",
