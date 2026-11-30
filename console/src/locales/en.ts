@@ -119,6 +119,8 @@ const en = {
   forms: {
     builder: {
       structureHint: 'This document cannot be shown in Builder. Edit it in Advanced (JSON), or save it to see server validation.',
+      condition: 'Condition', conditionMode: 'Condition format', expression: 'Expression', rules: 'Rules', boolean: 'Boolean', operator: 'Operator', operand: 'Operand {n}', operandHint: 'Enter an expression or a JSON value (quote literal strings such as "true").', removeRule: 'Remove rule',
+      addAction: 'Add action', noConnection: 'No vault connection', missingConnection: '{id} (unavailable connection)', vendorUnavailable: 'not available — use the HTTP step', vendorGuide: 'Vendor steps: use HTTP or request support', flowMoveHint: 'Focus a move handle: Space picks up or drops, Up/Down changes position, Escape cancels.',
       builder: 'Builder', advanced: 'Advanced (JSON)', outline: 'Outline', properties: 'Properties', start: 'Start', ending: 'Ending', settings: 'Form settings',
       addNode: 'Add {kind}', addComponent: 'Add component', duplicate: 'Duplicate', undo: 'Undo', unreachable: '(unreachable)',
       group: { BLOCK: 'Blocks', FIELD: 'Fields', WIDGET: 'Widgets' },

@@ -8,6 +8,7 @@ import Outline from './Outline.vue'
 import Diagram from './Diagram.vue'
 import Picker from './Picker.vue'
 import SchemaForm from './SchemaForm.vue'
+import ConditionEditor from './ConditionEditor.vue'
 import Modal from '../../../ui/Modal.vue'
 type Obj=Record<string,unknown>
 const props=defineProps<{model:FormModel;catalog:Catalog;serverError?:(Located & {message:string})}>()
@@ -61,10 +62,10 @@ function addRule() {
  toRaw(props.model).set(['nodes',nodeIndex.value,'config','rules'],[...rules.value,{id:newId(ids,'rule'),condition:'',next_node:ENDING}]);changed()
 }
 function ruleSet(i:number,p:string[],v:unknown) {toRaw(props.model).set(['nodes',nodeIndex.value,'config','rules',i,...p],v);changed()}
-function ruleField() {const f=fieldsFor(props.catalog,'FormRouterRule');return {...f,children:f.children?.filter(c=>!['id','next_node'].includes(c.path.at(-1)!))}}
+function ruleField() {const f=fieldsFor(props.catalog,'FormRouterRule');return {...f,children:f.children?.filter(c=>!['id','next_node','condition'].includes(c.path.at(-1)!))}}
 function moveTo(stepId:string) {if(component.value)move(component.value,{stepId,index:((nodes.value.find(n=>n.id===stepId)?.config as Obj)?.components as unknown[]|undefined)?.length??0})}
 watch(()=>props.model,()=>{selected.value='$start';revision.value++})
-watch(()=>props.serverError,async e=>{if(!e)return;select(e.itemId);await nextTick();const id=['property',...e.path].join('-');(document.getElementById(id)??document.getElementById(id+'-json'))?.focus()})
+watch(()=>props.serverError,async e=>{if(!e)return;select(e.itemId);await nextTick();const id=['property',...e.path].join('-');(document.getElementById(id)??document.getElementById(id+'-json')??document.getElementById(id+'-operator')??document.getElementById(id+'-mode'))?.focus()})
 </script>
 <template>
  <section class="stack" :aria-label="t('forms.builder.builder')">
@@ -76,11 +77,11 @@ watch(()=>props.serverError,async e=>{if(!e)return;select(e.itemId);await nextTi
     <p v-if="component && ['PAYMENT','GMAPS_ADDRESS','AUTH0_VERIFIABLE_CREDENTIALS','CUSTOM','FILE','SOCIAL'].includes(String(component.value.type))">{{ t('forms.builder.unavailableComponent') }}</p>
     <SchemaForm :key="selected" :catalog="catalog" :field="field" :value="value" id-prefix="property" :server-error="serverError?.itemId===selected ? serverError : undefined" @set="set" />
     <label v-for="p in pointers" :key="p.kind+String(p.rule)" class="stack">{{ t('forms.builder.pointer', {kind:p.kind}) }}
-     <select :data-pointer="p.kind" :value="p.target" @change="pointer(p,($event.target as HTMLSelectElement).value)"><option :value="ENDING">{{ t('forms.builder.ending') }}</option><option v-for="n in nodes" :key="String(n.id)" :value="n.id">{{ n.alias || n.id }}</option></select>
+     <select :id="['property', ...(p.kind==='start'?['next_node']:p.kind==='router-rule'?['config','rules',String(p.rule),'next_node']:p.kind==='router-fallback'?['config','fallback']:['config','next_node'])].join('-')" :data-pointer="p.kind" :value="p.target" @change="pointer(p,($event.target as HTMLSelectElement).value)"><option :value="ENDING">{{ t('forms.builder.ending') }}</option><option v-for="n in nodes" :key="String(n.id)" :value="n.id">{{ n.alias || n.id }}</option></select>
     </label>
     <template v-if="node?.type==='ROUTER'">
      <button type="button" data-add-rule @click="addRule">{{ t('forms.builder.addRule') }}</button>
-     <div v-for="(r,i) in rules" :key="String(r.id)" class="stack"><h3>{{ r.id }}</h3><SchemaForm :catalog="catalog" :field="ruleField()" :value="r" :id-prefix="'rule-'+i" @set="(p,v)=>ruleSet(i,p,v)" /><button type="button" @click="set(['config','rules'],rules.filter((_,j)=>j!==i))">{{ t('forms.delete') }}</button></div>
+     <div v-for="(r,i) in rules" :key="String(r.id)" class="stack"><h3>{{ r.id }}</h3><SchemaForm :catalog="catalog" :field="ruleField()" :value="r" :id-prefix="'property-config-rules-'+i" @set="(p,v)=>ruleSet(i,p,v)" /><ConditionEditor :value="r.condition" :id-prefix="'property-config-rules-'+i+'-condition'" @set="v=>ruleSet(i,['condition'],v)" /><button type="button" @click="set(['config','rules'],rules.filter((_,j)=>j!==i))">{{ t('forms.delete') }}</button></div>
     </template>
     <div v-if="node || component" class="row"><button type="button" @click="duplicate">{{ t('forms.builder.duplicate') }}</button><button type="button" data-remove @click="remove">{{ t('forms.delete') }}</button></div>
     <label v-if="component">{{ t('forms.builder.moveTo') }}<select value="" @change="moveTo(($event.target as HTMLSelectElement).value)"><option value="" disabled>{{ t('forms.builder.chooseStep') }}</option><option v-for="n in nodes.filter(n=>n.type==='STEP'&&n.id!==component?.stepId)" :key="String(n.id)" :value="n.id">{{ n.alias || n.id }}</option></select></label>
