@@ -1101,3 +1101,12 @@ Infrastructure hardening (D-0280). Check each against Auth0.
 - **I3** The backoff key before a user exists; whether passwordless and signup sends back off.
 - **I4** Auth0's immediate-retry count and wait steps (zeroauthy: LR45c-3).
 - **I5** The `/mfa/challenge` answer while backed off (zeroauthy: `429 too_many_requests` with `Retry-After`).
+
+## Plan 45a observation points
+
+Security hardening (D-0260). Check each against Auth0.
+
+- **K1** Auth0's wrapping algorithm and imported key format for customer-managed keys (zeroauthy: see D-0260).
+- **K2** How Auth0 lists `tenant-encryption-key` entries (one per tenant master key, or only the active one).
+- **K3** Concurrent pre-activation customer keys: whether a second `create` replaces or refuses the first.
+- **K4** Kernel-level outbound address filtering without a seccomp user notifier (zeroauthy: the runner's JavaScript guard stays).

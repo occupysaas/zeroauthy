@@ -4550,3 +4550,34 @@ of design §3 (§6.2); the dev-only `@axe-core/playwright` pin for the console a
 | LR45c-10 | Route 53 takes static access keys only; DNS provider credentials are file references (at most 4 KiB). |
 
 Observation points I1–I5 are listed in `docs/superpowers/plan-1-followups.md`.
+
+## D-0260 — Plan 45a security hardening (2026-11-29)
+
+**Status:** in progress on `plan-45a-security-hardening` (2026-11-29); record to follow.
+
+**Authority:** [Plan 45a design](../superpowers/specs/2026-11-16-zeroauthy-security-hardening-design.md),
+Auth0's Management API OpenAPI (`/keys/encryption*`), RFC 6797 (HSTS), RFC 5649 (AES key wrap with
+padding), the Linux Landlock and seccomp documentation, the PostgreSQL `sslmode` and MySQL driver
+`tls` parameters. No live Auth0 call was made.
+
+**Rulings (2026-11-29, delegated by the maintainer to the design's recommendations):**
+§9.1 the key hierarchy is confirmed: server root → per-tenant master key (TMK) → per-record data
+key, sealed in envelope v2; v1 envelopes stay readable. §9.2 when Landlock or seccomp cannot be
+applied on Linux the runner refuses to start unless `ZEROAUTHY_RUNNER__UNSANDBOXED=1`. §9.3 an
+unencrypted database connection warns in 1.x; `storage.require_tls=true` refuses it. §9.4 an
+external KMS as root is a later plan.
+
+| Ruling | Contract |
+|---|---|
+| LR45a-1 | Root kid = first 16 hex characters of SHA-256 of the key. |
+| LR45a-2 | Startup refuses, naming the kid, when a referenced root key is missing. |
+| LR45a-3 | An imported customer root replaces the server root for that tenant. |
+| LR45a-4 | Rekey deactivates the old TMK, then destroys it once no value uses it. |
+| LR45a-5 | Outbound runner policy is enforced in the kernel where feasible (K4). |
+| LR45a-6 | `Strict-Transport-Security: max-age=31536000` only on TLS zeroauthy terminates, or on every response with `server.hsts`; `includeSubDomains` and `preload` are opt-in, and `preload` needs `includeSubDomains`. |
+| LR45a-7 | Storage plugins without `key_hierarchy.v1` stay on v1 envelopes and the keys API answers `501`. |
+| LR45a-8 | `server.hsts` sends the header whatever the request's scheme: browsers ignore it over plain HTTP (RFC 6797 §8.1), so it needs no proxy-header trust. |
+| LR45a-9 | Database TLS: PostgreSQL `sslmode` missing (or `PGSSLMODE`), `disable`, `allow` or `prefer`, and MySQL `tls` missing, `false` or `preferred`, are clear-text risks unless every host is loopback or a unix socket. Messages never quote the DSN. |
+| LR45a-10 | A storage plugin's stderr reaches the log through `logscrub.ScrubLine` (sensitive key pairs, bearer and basic credentials, JWTs), cut at 8 KiB per line and limited to 100 lines per 10 s; suppressed lines are counted. |
+
+Observation points K1–K4 are listed in `docs/superpowers/plan-1-followups.md`.
