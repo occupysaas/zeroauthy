@@ -9,8 +9,8 @@ is not affiliated with Auth0 or Okta.
 ## Before you start
 
 - Check the [compatibility page](compatibility.md) against the features your
-  tenant uses. Rules and Hooks are not supported (move them to Actions first,
-  on Auth0); SAML, WebAuthn and enterprise directories are not in 1.0.
+  tenant uses ([FEATURES.md](../FEATURES.md) lists what is at parity). Rules
+  and Hooks are not supported (move them to Actions first, on Auth0).
 - Set up zeroauthy with persistent storage, a master key and TLS
   ([deployment](deployment.md)), and create the destination tenant. Run it on
   port 443: the Auth0 CLI and Deploy CLI assume `https://<domain>` without a

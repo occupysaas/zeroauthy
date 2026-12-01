@@ -17,10 +17,11 @@ as an OpenID Connect Provider for the Basic OP, Config OP and Form Post OP
 profiles (commit `38b4229`, October 2026). See [docs/conformance.md](docs/conformance.md).
 
 > **Status: 1.0 early preview.** zeroauthy covers what most Auth0 tenants
-> use, but not everything yet. Try it, and check the
-> [compatibility page](docs/compatibility.md) for the gaps (Advanced
-> Customizations for Universal Login, Forms and Flows vendor
-> integrations and more) before relying on it.
+> use, but not everything yet. Try it, and check
+> [FEATURES.md](FEATURES.md) for what is at parity and the
+> [compatibility page](docs/compatibility.md) for the gaps (Guardian push
+> and Duo MFA, Forms and Flows vendor integrations, implicit and hybrid
+> flows and more) before relying on it.
 
 **Use it for testing.** zeroauthy also makes a disposable, Auth0-compatible
 login server for end-to-end tests: one container seeded with known tenants,
@@ -56,8 +57,9 @@ the [changelog](CHANGELOG.md).
 ## Roadmap
 
 zeroauthy aims to be a 1:1, drop-in replacement for Auth0's Authentication
-API and Management API; the [compatibility page](docs/compatibility.md) lists
-what is still missing. The Authentication API side is complete apart from what the
+API and Management API; [FEATURES.md](FEATURES.md) lists every feature at
+parity and the [compatibility page](docs/compatibility.md) lists what is still
+missing. The Authentication API side is complete apart from what the
 features below add. The Management API is being built resource by resource,
 each with its console screens; the full breakdown is in the
 [Management API roadmap](docs/superpowers/specs/2026-10-19-zeroauthy-management-roadmap-design.md).
@@ -130,8 +132,8 @@ each with its console screens; the full breakdown is in the
   changes; guarded webhooks and durable `event-stream` Actions; retries,
   failed-delivery inspection, redelivery and auto-disable; resumable SSE,
   console controls, seed and Deploy CLI support.
-- EventBridge configurations are stored disabled, and group events await
-  Plan 38. See [Event streams](docs/event-streams.md) for payloads, retention
+- EventBridge configurations are stored disabled, and group events are not
+  emitted yet. See [Event streams](docs/event-streams.md) for payloads, retention
   and other limits, and the [validation report](docs/superpowers/2026-11-02-plan-32-postfix-validation.md)
   for actual results, skips and conformance outcomes.
 
@@ -140,7 +142,7 @@ each with its console screens; the full breakdown is in the
 - One-time passwords, email codes, recovery codes, MFA policies,
   remember-browser, hosted MFA prompts, the MFA API and grants, Guardian and
   user authentication-method APIs, and Actions `multifactor` /
-  `challengeWith*`. WebAuthn and passkeys move to Plan 33b. See [MFA](docs/mfa.md).
+  `challengeWith*`. WebAuthn and passkeys followed in Plan 33b. See [MFA](docs/mfa.md).
 
 **Passwordless and phone (Plan 34)**
 
@@ -195,8 +197,9 @@ each with its console screens; the full breakdown is in the
 Each item's open rulings are in the roadmap's
 [status table](docs/superpowers/specs/2026-10-19-zeroauthy-management-roadmap-design.md#0-where-we-are-2026-11-29).
 
-The roadmap tracks 42 resource groupings; its [coverage table](docs/superpowers/specs/2026-10-19-zeroauthy-management-roadmap-design.md#management-api-coverage-by-resource) records completed and remaining work. Four groups are not planned (Rules, Hooks and
-rules-configs, which Auth0 is retiring, and customer-managed encryption keys).
+The roadmap tracks 42 resource groupings; its [coverage table](docs/superpowers/specs/2026-10-19-zeroauthy-management-roadmap-design.md#management-api-coverage-by-resource) records completed and remaining work. Three groups are not planned: Rules, Hooks and
+rules-configs, which Auth0 has retired. Customer-managed encryption keys
+arrived with Plan 45a ([encryption keys](docs/encryption-keys.md)).
 
 ## Quick start
 
