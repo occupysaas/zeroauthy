@@ -81,7 +81,7 @@ Rules worth knowing:
   equal the endpoint it was sent to.
 - **Metadata needs an explicit mapping.** `app_metadata` and
   `user_metadata` reach the assertion only through explicit dotted mappings,
-  for example `"mappings":{"dept":"app_metadata.department"}`.
+  for example `"mappings":{"app_metadata.department":"dept"}` (profile field or path, then attribute name).
 - **Errors after the ACS is validated** go back to the service provider as a
   signed SAML error `Response`: `AuthnFailed` for denied or required login,
   otherwise `Responder`.
@@ -230,6 +230,86 @@ when it names this browser's upstream session.
 - `options.debug` is stored only; SAML responses are never logged.
 - `options.deflate: false` is stored, but HTTP-Redirect requests are always
   deflated, as SAML Bindings §3.4.4 requires.
+
+## GitHub Enterprise
+
+GitHub Enterprise Cloud and GitHub Enterprise Server can sign people in
+through zeroauthy with the SAML2 Web App add-on, GitHub being the service
+provider. (To sign users in to your applications *with* a GitHub Enterprise
+account instead, see [social connections](social-connections.md#github-enterprise).)
+Auth0 no longer publishes its own GitHub SAML guides; the values below come
+from GitHub's SAML configuration reference (D-0183).
+
+Create an application with this body (`POST /api/v2/clients`). For
+**GitHub Enterprise Server**, replace `ghe.example.com` with your server's
+host name:
+
+<!-- recipe:ghes-samlp -->
+
+```json
+{
+  "name": "GitHub Enterprise",
+  "app_type": "regular_web",
+  "callbacks": [
+    "https://ghe.example.com/saml/consume"
+  ],
+  "addons": {
+    "samlp": {
+      "audience": "https://ghe.example.com",
+      "recipient": "https://ghe.example.com/saml/consume",
+      "destination": "https://ghe.example.com/saml/consume",
+      "nameIdentifierFormat": "urn:oasis:names:tc:SAML:2.0:nameid-format:persistent",
+      "nameIdentifierProbes": [
+        "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier"
+      ],
+      "signatureAlgorithm": "rsa-sha256",
+      "digestAlgorithm": "sha256",
+      "mappings": {
+        "nickname": "username",
+        "name": "full_name",
+        "email": "emails"
+      }
+    }
+  }
+}
+```
+
+For **GitHub Enterprise Cloud**, use the same body with GitHub's values in
+`callbacks`, `recipient`, `destination` and `audience`:
+
+| Target | ACS (`callbacks`, `recipient`, `destination`) | `audience` |
+|---|---|---|
+| GitHub Enterprise Server | `https://HOST/saml/consume` | `https://HOST` |
+| Cloud, organization | `https://github.com/orgs/ORGANIZATION/saml/consume` | `https://github.com/orgs/ORGANIZATION` |
+| Cloud, enterprise | `https://github.com/enterprises/ENTERPRISE/saml/consume` | `https://github.com/enterprises/ENTERPRISE` |
+
+Then enter zeroauthy's values in GitHub's SAML settings:
+
+| GitHub field | Value |
+|---|---|
+| Sign on URL (Server: Single sign-on URL) | `https://<tenant host>/samlp/<client_id>` |
+| Issuer | `urn:<tenant host>` |
+| Public certificate (Server: Verification certificate) | The certificate in `https://<tenant host>/samlp/metadata/<client_id>` |
+| Signature Method and Digest Method | RSA-SHA256 and SHA256, matching `signatureAlgorithm` and `digestAlgorithm` |
+| Name Identifier Format (Server) | Persistent |
+
+How the user appears on GitHub:
+
+- **NameID** is the zeroauthy `user_id` (for example `auth0|…`), a persistent
+  identifier as GitHub requires. Keep it stable: GitHub links accounts by it.
+- **`username`** comes from the user's `nickname`. GitHub Enterprise Server
+  normalizes it into the GitHub login; without a `username` attribute it uses
+  the NameID instead.
+- **`full_name`** and **`emails`** come from `name` and `email`.
+- To make some users Server site administrators, add an `administrator`
+  attribute from metadata, for example
+  `"mappings":{…, "app_metadata.github_admin":"administrator"}` with
+  `app_metadata.github_admin` set to `true`.
+
+`make e2e-saml` signs in through this exact application, with a GitHub
+Enterprise Server-shaped service provider, and checks the NameID format and
+value, the three attributes, the signature and digest algorithms, the
+destination, the recipient and the audience.
 
 ## Testing
 
