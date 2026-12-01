@@ -13,7 +13,7 @@ types. zeroauthy emits user created/updated/deleted; organization CRUD, membersh
 member-role and enabled-connection changes; and enterprise connection CRUD for
 supported catalog strategies (`oidc` and `waad` today). Database and social
 connection CRUD produces no connection events. Group and organization group-role
-events await Plan 38; synthetic tests can use all catalog types.
+events are not emitted yet; synthetic tests can use all catalog types.
 
 Every event includes CloudEvents 1.0 `specversion`, `id` (`evt_` plus 22
 alphanumeric characters), `type`, `source`, `time`, `a0tenant` and `data`.
