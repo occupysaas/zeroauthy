@@ -6,6 +6,22 @@ All notable changes to zeroauthy are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- GitHub Enterprise recipes (Plan 39e): a documented `oauth2` connection for
+  signing in with GitHub Enterprise Server and GHE.com accounts, and a
+  documented SAML2 Web App add-on setup for GitHub Enterprise Cloud and
+  Server signing people in through zeroauthy. Both are tested verbatim from
+  the guides in `make e2e-github` and `make e2e-saml`. As on Auth0, the
+  `github` connection itself stays github.com only. See
+  [social connections](docs/social-connections.md#github-enterprise) and
+  [SAML](docs/saml.md#github-enterprise).
+
+### Fixed
+
+- The SAML guide's mapping example had the profile path and the attribute
+  name the wrong way round.
+
 ## [1.0.0-rc.2]
 
 The second release candidate. Since rc.1: Forms and Flows with a visual

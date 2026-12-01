@@ -22,7 +22,7 @@ Auth0 or Okta.
 | CIBA | Guardian push, ping and push delivery (the email channel and poll mode work) | not scheduled |
 | SAML and WS-Federation | SAML artifact binding, SOAP and ECP; WS-Trust active endpoints; WS-Fed JWT tokens | not scheduled |
 | AD/LDAP | A native LDAP bind and the hosted forgot-password flow for `ad` users (the AD/LDAP Connector works) | not scheduled |
-| Social login | GitHub Enterprise, GitHub device flow and token refresh; Fitbit and Instagram sign-in (retired by the providers) | not planned |
+| Social login | GitHub device flow and token refresh (GitHub Enterprise works through [documented recipes](social-connections.md#github-enterprise)); Fitbit and Instagram sign-in (retired by the providers) | not planned |
 | Universal Login | Classic Login (`universal_login_experience: classic` is stored only); arbitrary page JavaScript | not planned |
 | Forms and Flows | Vendor flow actions and vault apps (stored, not run; use an HTTP step); `PAYMENT`, Google Maps, verifiable credentials, `CUSTOM`, `FILE` and `SOCIAL` form components (stored, rendered unavailable) | built on request |
 | Network ACLs | Geo, ASN and Auth0-managed list signals (stored, never match); HTTP message signatures and `/keys/network-acls` | not scheduled |

@@ -4670,3 +4670,37 @@ Stripe's public `POST /v1/customers` API. No live Auth0 or Stripe call in tests.
 | LRFF2-6 | Console checks never reject what the server's catalog validation accepts. |
 | LRFF2-7 | The builder imports the frozen catalog directly as a lazy chunk (no generator script), so it cannot drift from the server's copy. |
 | LRFF2-8 | Arrays inside a property panel are edited as JSON; a step's components and a flow's actions have their own outline editors. |
+
+## D-0183 — Plan 39e GitHub Enterprise recipes (2026-12-01)
+
+Auth0's GitHub connection (`github`) has no GitHub Enterprise support: its
+guide covers github.com only and the connection takes no host or base URL
+(read 2026-12-01,
+<https://auth0.com/docs/authenticate/identity-providers/social-identity-providers/github>).
+Auth0 customers reach GitHub Enterprise through a custom social connection
+(`oauth2`) or through the SAML2 Web App add-on. Auth0's own GitHub SAML
+guides are no longer published (the old pages redirect to an index or 404,
+2026-12-01). Spec: `docs/superpowers/specs/2026-12-01-zeroauthy-github-enterprise-design.md`.
+
+| Ruling | Contract |
+|---|---|
+| No `github` host options | `github` keeps refusing `authorizationURL`, `tokenURL`, `api_host`, `github_enterprise_url` and `device_flow` (D-0181 unchanged). An enterprise option would go beyond Auth0 and let an operator-supplied host reach the outbound transport. |
+| `oauth2` recipe | Documented in `docs/social-connections.md#github-enterprise` for GitHub Enterprise Server (`https://HOST/login/oauth/*`, API `https://HOST/api/v3`) and GHE.com (API `https://api.SUBDOMAIN.ghe.com`). User ID is GitHub's numeric `id` (`oauth2|<connection>|<id>`, not `github|<id>`); only the verified primary email is used; `User-Agent: zeroauthy` and no `X-GitHub-Api-Version` (Server releases differ). |
+| GHE.com web URLs | GitHub documents the GHE.com API host but not the OAuth app authorize and token URLs; the recipe assumes `https://SUBDOMAIN.ghe.com/login/oauth/*` and the guide says to check them. Unconfirmed. |
+| SAML recipe | Documented in `docs/saml.md#github-enterprise`: persistent NameID from `user_id`, `nickname`→`username`, `name`→`full_name`, `email`→`emails`, RSA-SHA256/SHA-256. ACS and audience per GitHub: Server `https://HOST/saml/consume` and `https://HOST`; Cloud organization `https://github.com/orgs/ORGANIZATION/saml/consume` and `https://github.com/orgs/ORGANIZATION`; Cloud enterprise `https://github.com/enterprises/ENTERPRISE/saml/consume` and `https://github.com/enterprises/ENTERPRISE`. GitHub's pages name the Signature and Digest Method fields but not their options; RSA-SHA256/SHA-256 is zeroauthy's default and the guide says to match it. |
+| Private networks | A GitHub Enterprise Server reachable only on a private address can't be used: the guarded outbound client calls public addresses only, as Auth0's cloud can't reach a private host. |
+| Tests | Both lanes load the recipe blocks verbatim from the guides (`tests/e2e/social/recipe.mjs`) against fixture hosts; no live GitHub call. |
+
+GitHub pages read on 2026-12-01:
+
+- <https://docs.github.com/en/enterprise-server@latest/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps>
+- <https://docs.github.com/en/enterprise-cloud@latest/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps>
+- <https://docs.github.com/en/enterprise-cloud@latest/admin/data-residency/network-details-for-ghecom>
+- <https://docs.github.com/en/enterprise-cloud@latest/admin/data-residency/about-github-enterprise-cloud-with-data-residency>
+- <https://docs.github.com/en/enterprise-cloud@latest/admin/data-residency/feature-overview-for-github-enterprise-cloud-with-data-residency>
+- <https://docs.github.com/en/rest/using-the-rest-api/getting-started-with-the-rest-api> (User-Agent required)
+- <https://docs.github.com/en/rest/users/emails> (`user:email` scope)
+- <https://docs.github.com/en/enterprise-server@latest/admin/managing-iam/iam-configuration-reference/saml-configuration-reference>
+- <https://docs.github.com/en/enterprise-cloud@latest/admin/managing-iam/iam-configuration-reference/saml-configuration-reference>
+- <https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-saml-single-sign-on-for-your-organization/enabling-and-testing-saml-single-sign-on-for-your-organization>
+- <https://docs.github.com/en/enterprise-server@latest/admin/managing-iam/using-saml-for-enterprise-iam/configuring-saml-single-sign-on-for-your-enterprise>
