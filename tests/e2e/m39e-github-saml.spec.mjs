@@ -17,6 +17,15 @@ const origin='https://localhost:9543',host='https://127.0.0.1:9653',acs=`${host}
 const credentials=work?JSON.parse(await readFile(`${work}/private-credentials.json`,'utf8')):{};
 const PERSISTENT='urn:oasis:names:tc:SAML:2.0:nameid-format:persistent';
 let server,saml;
+// attr returns an attribute of the first <tag> or <prefix:tag> element. It
+// finds the opening tag, then reads only up to its '>', so the response XML is
+// scanned linearly (no backtracking regex over the whole document).
+function attr(xml,tag,name){
+ const at=xml.search(new RegExp(`<(?:[A-Za-z0-9]+:)?${tag}[\\s>]`));
+ if(at<0)return undefined;
+ const open=xml.slice(at,xml.indexOf('>',at)+1);
+ return open.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1];
+}
 
 async function adminToken(){
  const r=await fetch(`${origin}/oauth/token`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({grant_type:'client_credentials',client_id:'m37a-admin',client_secret:credentials.admin,audience:`${origin}/api/v2/`})});
@@ -34,9 +43,9 @@ test.beforeAll(async()=>{
    const {profile}=await saml.validatePostResponseAsync(req.body);
    const xml=Buffer.from(req.body.SAMLResponse,'base64').toString('utf8');
    res.json({nameID:profile.nameID,nameIDFormat:profile.nameIDFormat,username:profile.username,full_name:profile.full_name,emails:profile.emails,
-    signature:xml.match(/SignatureMethod Algorithm="([^"]+)"/)?.[1],digest:xml.match(/DigestMethod Algorithm="([^"]+)"/)?.[1],
-    destination:xml.match(/<(?:samlp:)?Response[^>]*\sDestination="([^"]+)"/)?.[1],recipient:xml.match(/SubjectConfirmationData[^>]*\sRecipient="([^"]+)"/)?.[1],
-    audience:xml.match(/<(?:saml:)?Audience>([^<]+)</)?.[1]});
+    signature:attr(xml,'SignatureMethod','Algorithm'),digest:attr(xml,'DigestMethod','Algorithm'),
+    destination:attr(xml,'Response','Destination'),recipient:attr(xml,'SubjectConfirmationData','Recipient'),
+    audience:xml.slice(xml.indexOf('Audience>')+9,xml.indexOf('</',xml.indexOf('Audience>')))});
   }catch(e){res.status(400).json({error:String(e.message)})}
  });
  server=https.createServer({key:await readFile(`${work}/key.pem`),cert:await readFile(`${work}/cert.pem`)},app).listen(9653,'127.0.0.1');
