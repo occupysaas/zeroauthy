@@ -155,6 +155,7 @@ chmod 755 /usr/local/bin/zeroauthy
 server:
   listen: "127.0.0.1:8080"     # loopback only: Caddy is the only client
   trust_proxy_headers: true    # Caddy sets X-Forwarded-Host and X-Forwarded-For
+  trusted_proxy_cidrs: ["127.0.0.1/32", "::1/128"] # only Caddy on loopback
   system_host: system.localhost # the console's tenant; required without base_domain.
                                 # Caddy never sends this host, so the console stays unreachable.
 storage:
@@ -163,6 +164,9 @@ storage:
 security:
   master_key_file: /etc/zeroauthy/master.key
 seed: /etc/zeroauthy/seed.yaml
+seed_mode: create_only         # keep the fixture data written by tests/conformance/prepare:
+                               # the default mode re-applies the seed at startup and clears
+                               # the users' picture, which fails the profile scope checks
 log:
   level: info
   format: json
