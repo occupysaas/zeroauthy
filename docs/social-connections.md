@@ -397,8 +397,8 @@ the identity key. Email never links accounts.
 A **GitHub App** works for sign-in only: its permissions come from its own
 registration, so the scope flags have no effect, and `/user/emails` needs the
 app's "Email addresses" read permission. Without it the login is refused (see
-below). GitHub Enterprise, the device flow, and endpoint or host overrides are
-not supported and are rejected.
+below). GitHub Enterprise hosts, the device flow, and endpoint or host overrides
+are rejected on this strategy; see [GitHub Enterprise](#github-enterprise).
 
 ### Email is required
 
@@ -437,9 +437,99 @@ GitHub tokens may expire (when the OAuth app forces expiring tokens); zeroauthy
 stores the expiry, **does not refresh** them, and clears a stored refresh token
 when a login returns none. Users sign in again to get a new token.
 
+### GitHub Enterprise
+
+Auth0's `github` connection signs in through github.com only, and so does
+zeroauthy's. Auth0 customers reach GitHub Enterprise in two other ways, and
+both work here:
+
+- **Sign in with a GitHub Enterprise account:** a custom OAuth 2 connection
+  (`oauth2`) pointed at the enterprise host, below.
+- **GitHub Enterprise signs people in through zeroauthy:** the SAML2 Web App
+  add-on with GitHub as the service provider; see
+  [SAML: GitHub Enterprise](saml.md#github-enterprise).
+
+For the `oauth2` connection, create an OAuth app on the enterprise host
+(Settings, Developer settings, OAuth Apps) and register
+`https://<tenant host>/login/callback` for every host users sign in on. Then
+create the connection with the block for your host, replacing the client
+placeholders and the host. For **GitHub Enterprise Server**, replace
+`ghe.example.com` with your server's host name:
+
+<!-- recipe:ghes-oauth2 -->
+
+```json
+{
+  "strategy": "oauth2",
+  "name": "github-enterprise",
+  "options": {
+    "client_id": "<OAuth app client ID>",
+    "client_secret": "<OAuth app client secret>",
+    "authorizationURL": "https://ghe.example.com/login/oauth/authorize",
+    "tokenURL": "https://ghe.example.com/login/oauth/access_token",
+    "scope": "read:user user:email",
+    "scripts": {
+      "fetchUserProfile": "function fetchUserProfile(accessToken, context, callback) { var headers = {Authorization: 'Bearer ' + accessToken, Accept: 'application/vnd.github+json', 'User-Agent': 'zeroauthy'}; request.get({url: 'https://ghe.example.com/api/v3/user', headers: headers, json: true}, function (err, resp, user) { if (err || resp.statusCode !== 200) return callback(new Error('profile')); request.get({url: 'https://ghe.example.com/api/v3/user/emails?per_page=100', headers: headers, json: true}, function (err2, resp2, emails) { if (err2 || resp2.statusCode !== 200) return callback(new Error('profile')); var primary = (Array.isArray(emails) ? emails : []).filter(function (e) { return e.primary === true && e.verified === true; })[0]; var profile = {user_id: String(user.id), nickname: user.login, name: user.name || user.login, picture: user.avatar_url}; if (primary) { profile.email = primary.email; profile.email_verified = true; } callback(null, profile); }); }); }"
+    }
+  }
+}
+```
+
+For **GHE.com** (GitHub Enterprise Cloud with data residency), replace
+`example` with your enterprise's subdomain. The API is on
+`api.<subdomain>.ghe.com`. GitHub does not document the OAuth app URLs on
+GHE.com; the block assumes they follow GitHub Enterprise Server's
+`/login/oauth/…` paths on `<subdomain>.ghe.com`, so check them against your
+OAuth app's page.
+
+<!-- recipe:ghecom-oauth2 -->
+
+```json
+{
+  "strategy": "oauth2",
+  "name": "github-enterprise",
+  "options": {
+    "client_id": "<OAuth app client ID>",
+    "client_secret": "<OAuth app client secret>",
+    "authorizationURL": "https://example.ghe.com/login/oauth/authorize",
+    "tokenURL": "https://example.ghe.com/login/oauth/access_token",
+    "scope": "read:user user:email",
+    "scripts": {
+      "fetchUserProfile": "function fetchUserProfile(accessToken, context, callback) { var headers = {Authorization: 'Bearer ' + accessToken, Accept: 'application/vnd.github+json', 'User-Agent': 'zeroauthy'}; request.get({url: 'https://api.example.ghe.com/user', headers: headers, json: true}, function (err, resp, user) { if (err || resp.statusCode !== 200) return callback(new Error('profile')); request.get({url: 'https://api.example.ghe.com/user/emails?per_page=100', headers: headers, json: true}, function (err2, resp2, emails) { if (err2 || resp2.statusCode !== 200) return callback(new Error('profile')); var primary = (Array.isArray(emails) ? emails : []).filter(function (e) { return e.primary === true && e.verified === true; })[0]; var profile = {user_id: String(user.id), nickname: user.login, name: user.name || user.login, picture: user.avatar_url}; if (primary) { profile.email = primary.email; profile.email_verified = true; } callback(null, profile); }); }); }"
+    }
+  }
+}
+```
+
+The script calls `/user` and `/user/emails` (two of the four calls the runtime
+allows) with the `User-Agent` GitHub requires, and follows the `github`
+connection's rules:
+
+- The user ID is GitHub's numeric `id`, so users are
+  `oauth2|github-enterprise|<id>`, not `github|<id>`. Moving users between a
+  `github` connection and this one needs [account linking](#identities-profile-sync-and-linking)
+  or a [user import](user-import.md).
+- Only the verified primary address becomes the user's email, with
+  `email_verified: true`. Without one, the user signs in with no email. To
+  refuse such logins instead, as the `github` connection does, replace
+  `if (primary) { … }` with
+  `if (!primary) return callback(new Error('email')); profile.email = primary.email; profile.email_verified = true;`.
+- A failed or refused GitHub call (for example a token without `user:email`)
+  ends the login with the generic provider error. GitHub's message is never
+  shown to the user.
+- IDs above 2⁵³ would lose precision in the script's JSON; GitHub's IDs are
+  far below that.
+
+The enterprise host must be reachable over public HTTPS with a publicly
+trusted certificate. zeroauthy calls only public addresses, so a server
+reachable only on a private network can't be used, just as Auth0's cloud
+can't reach one. `make e2e-github` runs both blocks, as written here, against
+a fixture GitHub Enterprise server.
+
 ### Not supported
 
-GitHub Enterprise Server and GHE.com, the device flow, token refresh and
+GitHub Enterprise Server and GHE.com on the `github` strategy (use
+[GitHub Enterprise](#github-enterprise) instead), the device flow, token refresh and
 revocation of login tokens, and an application-supplied `redirect_uri`.
 [Token Vault](token-vault.md) (`connected_accounts`) is supported; GitHub has
 no revocation endpoint, so disconnecting removes the stored token only.
