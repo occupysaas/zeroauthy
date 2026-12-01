@@ -299,7 +299,13 @@ How the user appears on GitHub:
   identifier as GitHub requires. Keep it stable: GitHub links accounts by it.
 - **`username`** comes from the user's `nickname`. GitHub Enterprise Server
   normalizes it into the GitHub login; without a `username` attribute it uses
-  the NameID instead.
+  the NameID instead. **`nickname` is not unique in zeroauthy:** a database
+  user without one gets the local part of their email (`john@a.example` and
+  `john@b.example` are both `john`), and social connections copy the
+  provider's chosen name. If users come from more than one connection or
+  email domain, map `username` from a value you keep unique instead, for
+  example `"mappings":{…, "app_metadata.github_username":"username"}`, and
+  drop the `nickname` mapping.
 - **`full_name`** and **`emails`** come from `name` and `email`.
 - To make some users Server site administrators, add an `administrator`
   attribute from metadata, for example

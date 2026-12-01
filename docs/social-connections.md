@@ -453,7 +453,9 @@ For the `oauth2` connection, create an OAuth app on the enterprise host
 (Settings, Developer settings, OAuth Apps) and register
 `https://<tenant host>/login/callback` for every host users sign in on. Then
 create the connection with the block for your host, replacing the client
-placeholders and the host. For **GitHub Enterprise Server**, replace
+placeholders and the host, and enable it for your applications (add
+`"enabled_clients": ["<client_id>", …]` to the body, or use
+`PATCH /api/v2/connections/{id}/clients` afterwards). For **GitHub Enterprise Server**, replace
 `ghe.example.com` with your server's host name:
 
 <!-- recipe:ghes-oauth2 -->
@@ -510,8 +512,11 @@ connection's rules:
   `github` connection and this one needs [account linking](#identities-profile-sync-and-linking)
   or a [user import](user-import.md).
 - Only the verified primary address becomes the user's email, with
-  `email_verified: true`. Without one, the user signs in with no email. To
-  refuse such logins instead, as the `github` connection does, replace
+  `email_verified: true`. Without one, a new user signs in with no email.
+  A returning user keeps the email stored earlier, still marked verified,
+  because a profile that leaves a field out never erases it. If you rely on
+  `email_verified`, refuse such logins instead, as the `github` connection
+  does: replace
   `if (primary) { … }` with
   `if (!primary) return callback(new Error('email')); profile.email = primary.email; profile.email_verified = true;`.
 - A failed or refused GitHub call (for example a token without `user:email`)
