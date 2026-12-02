@@ -58,6 +58,8 @@ import RoleDetail from './pages/roles/Detail.vue'
 import GroupList from './pages/groups/List.vue'
 import SelfServiceList from './pages/self-service/List.vue'
 import SelfServiceDetail from './pages/self-service/Detail.vue'
+import SelfServiceCreate from './pages/self-service/CreateProfile.vue'
+import ConnectionProfileCreate from './pages/self-service/CreateConnectionProfile.vue'
 import GroupDetail from './pages/groups/Detail.vue'
 import UserCreate from './pages/users/Create.vue'
 import UserDetail from './pages/users/Detail.vue'
@@ -143,7 +145,11 @@ export const routes: RouteRecordRaw[] = [
     path: '/t/:tenant/self-service',
     name: 'self-service',
     component: SelfServiceList,
-    children: [{ path: ':id', name: 'self-service-profile', component: SelfServiceDetail }],
+    children: [
+      { path: 'new', name: 'self-service-new', component: SelfServiceCreate },
+      { path: 'connection-profiles/new', name: 'connection-profile-new', component: ConnectionProfileCreate },
+      { path: ':id', name: 'self-service-profile', component: SelfServiceDetail },
+    ],
   },
   {
     path: '/t/:tenant/groups',
