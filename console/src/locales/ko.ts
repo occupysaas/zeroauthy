@@ -227,7 +227,7 @@ const ko: MessageSchema = {
     executionLiveHint: "최신 실행이 먼저 나타납니다. 실시간 확인은 2초마다 실행을 지속합니다.",
     name: "이름", status: "상태", delivery: "배송", controls: "컨트롤", createStream: "로그 스트림 생성", editStream: "로그 스트림 편집",
     healthFailed: "배달 상태를 로드할 수 없습니다.", lastSuccess: "마지막으로 성공한 전송(UTC)", nextAttempt: "다음 시도(UTC)", neverDelivered: "아직 성공적인 배송이 없습니다.", notScheduled: "예정된 시도가 없습니다.", failedAttempts: "{count} 시도 실패", lastError: "마지막 오류 클래스", notDelivered: "저장만 가능합니다. 배달되지 않음", workerDelivery: "백그라운드 전달", deliveryHint: "전달은 각 스트림의 저장된 체크포인트를 따릅니다. 재개하면 체크포인트가 보존되고 전달이 다시 시도됩니다.",
-    pause: "일시중지", resume: "전송 재개", delete: "삭제", deleteTitle: "이 로그 스트림을 삭제하시겠습니까?", deleteHint: "이렇게 하면 스트림과 해당 배달 체크포인트가 제거됩니다. 저장된 로그는 보존됩니다.", noStreams: "구성된 로그 스트림이 없습니다.", backStreams: "로그 스트림으로 돌아가기",
+    pause: "일시중지", resume: "전송 재개", delete: "삭제", deleteTitle: "이 로그 스트림을 삭제하시겠습니까?", deleteHint: "이렇게 하면 스트림과 해당 배달 체크포인트가 제거됩니다. 저장된 로그는 보존됩니다.", noStreams: "구성된 로그 스트림이 없습니다.",
     cloudHint: "EventBridge 및 EventGrid 구성은 저장만 되며 전달되지 않습니다. 이러한 스트림은 일시 중지된 상태로 유지되며 재개할 수 없습니다.",
     secretHint: "자격 증명 필드는 쓰기 전용입니다. 저장된 비밀은 이 양식에 로드되지 않습니다.", keepSecret: "저장된 자격 증명을 유지하려면 비워 두세요. 대체할 경우에만 값을 입력하세요.", newSecret: "전달을 구성하려면 자격 증명을 입력하세요.",
     requiredField: "{field}을 입력합니다.", markerInput: "새 자격 증명을 입력하거나 필드를 비워 두어 저장된 값을 유지하세요.", headersInvalid: "사용자 정의 헤더는 문자열 header 및 value 필드가 있는 객체의 JSON 배열이어야 합니다.",

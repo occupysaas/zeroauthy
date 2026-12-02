@@ -227,7 +227,7 @@ const ja: MessageSchema = {
     executionLiveHint: "最新の実行が最初に表示されます。ライブチェックは 2 秒ごとに実行を継続します。",
     name: "名前", status: "ステータス", delivery: "配送", controls: "コントロール", createStream: "ログストリームの作成", editStream: "ログストリームの編集",
     healthFailed: "デリバリーヘルスを読み込むことができませんでした。", lastSuccess: "最後に成功した配信 (UTC)", nextAttempt: "次の試行 (UTC)", neverDelivered: "まだ配信が成功していません", notScheduled: "予定された試行はありません", failedAttempts: "{count} 回の試行が失敗しました", lastError: "最後のエラークラス", notDelivered: "保管のみ。配達されていない", workerDelivery: "バックグラウンド配信", deliveryHint: "配信は、各ストリームに保存されたチェックポイントに従います。再開するとチェックポイントが保持され、配信が再試行されます。",
-    pause: "一時停止", resume: "再開", delete: "削除", deleteTitle: "このログ ストリームを削除しますか?", deleteHint: "これにより、ストリームとその配信チェックポイントが削除されます。保存されたログは保存されます。", noStreams: "ログ ストリームが構成されていません。", backStreams: "ログストリームに戻る",
+    pause: "一時停止", resume: "再開", delete: "削除", deleteTitle: "このログ ストリームを削除しますか?", deleteHint: "これにより、ストリームとその配信チェックポイントが削除されます。保存されたログは保存されます。", noStreams: "ログ ストリームが構成されていません。",
     cloudHint: "EventBridge および EventGrid の構成は保存されるだけで、配信されません。これらのストリームは中断されたままで、再開できません。",
     secretHint: "資格情報フィールドは書き込み専用です。保存されたシークレットがこのフォームに読み込まれることはありません。", keepSecret: "保存された資格情報を保持するには、空白のままにします。値を入力すると、値が置き換えられます。", newSecret: "認証情報を入力して配信を構成します。",
     requiredField: "{field} と入力します。", markerInput: "新しい資格情報を入力するか、フィールドを空白のままにして保存された値を保持します。", headersInvalid: "カスタム ヘッダーは、文字列 header および value フィールドを持つオブジェクトの JSON 配列である必要があります。",

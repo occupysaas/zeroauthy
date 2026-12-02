@@ -227,7 +227,7 @@ const zh: MessageSchema = {
     executionLiveHint: "最新的处决首先出现。每 2 秒实时检查持续执行情况。",
     name: "名称", status: "状态", delivery: "发货", controls: "控制", createStream: "创建日志流", editStream: "编辑日志流",
     healthFailed: "无法加载交付健康状况。", lastSuccess: "上次成功交付 (UTC)", nextAttempt: "下次尝试 (UTC)", neverDelivered: "尚未成功发货", notScheduled: "没有安排尝试", failedAttempts: "{count} 尝试失败", lastError: "最后的错误类别", notDelivered: "仅存储；未交付", workerDelivery: "后台交付", deliveryHint: "交付遵循每个流存储的检查点。恢复会保留检查点并重试传送。",
-    pause: "暂停", resume: "恢复传输", delete: "删除", deleteTitle: "删除这个日志流吗？", deleteHint: "这将删除流及其传送检查点。保存已存储的日志。", noStreams: "未配置日志流。", backStreams: "返回日志流",
+    pause: "暂停", resume: "恢复传输", delete: "删除", deleteTitle: "删除这个日志流吗？", deleteHint: "这将删除流及其传送检查点。保存已存储的日志。", noStreams: "未配置日志流。",
     cloudHint: "EventBridge 和 EventGrid 配置仅存储且不传递。这些流仍处于暂停状态且无法恢复。",
     secretHint: "凭证字段是只写的。存储的秘密永远不会加载到此表单中。", keepSecret: "留空以保留存储的凭据。输入一个值仅用于替换它。", newSecret: "输入凭据以配置交付。",
     requiredField: "输入{field}。", markerInput: "输入新凭证或将该字段留空以保留存储的值。", headersInvalid: "自定义标头必须是包含字符串 header 和 value 字段的 JSON 对象数组。",
