@@ -102,6 +102,10 @@ func (p *Provider) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		p.serveApple(w, r)
 		return
 	}
+	if strings.HasPrefix(r.URL.Path, "/ghes/") || strings.HasPrefix(r.URL.Path, "/ghecom/") || strings.HasPrefix(r.URL.Path, "/ghecom-api/") {
+		p.serveGitHubEnterprise(w, r)
+		return
+	}
 	if strings.HasPrefix(r.URL.Path, "/github/") {
 		p.serveGitHub(w, r)
 		return

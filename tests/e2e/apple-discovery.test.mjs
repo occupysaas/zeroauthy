@@ -17,6 +17,8 @@ test('general browser discovery succeeds without loading the Apple fixture suite
  assert.ok(suites.some(s=>s.file==='m4-spa-login.spec.mjs'),'general browser SDK suite must still be selected');
  assert.ok(!suites.some(s=>s.file==='m39a-apple.spec.mjs'));
  assert.ok(!suites.some(s=>s.file==='m39c-github.spec.mjs'),'the GitHub lane needs its own fixture');
+ assert.ok(!suites.some(s=>s.file==='m39e-github-enterprise.spec.mjs'),'the GitHub Enterprise recipes run in the GitHub lane');
+ assert.ok(!suites.some(s=>s.file==='m39e-github-saml.spec.mjs'),'the GitHub Enterprise SAML recipe runs in the SAML lane');
 });
 test('Apple mode discovers all four required browser cases',()=>{
  const apple=collect(true).filter(s=>s.file==='m39a-apple.spec.mjs');

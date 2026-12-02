@@ -11,6 +11,7 @@ export GOTOOLCHAIN="${GOTOOLCHAIN:-go1.26.11}"
 export E2E_M39C=1 E2E_GITHUB_BASE='https://idp.e2e.test/github'
 export E2E_CHROMIUM="${E2E_CHROMIUM:-$(command -v chromium || true)}"
 node --version | grep -qE '^v(2[5-9]|[3-9][0-9])\.' || { echo 'e2e-github needs Node 25+' >&2; exit 1; }
+node --test tests/e2e/social/recipe.test.mjs
 exec 9>/tmp/zeroauthy-e2e-social.lock
 flock 9
 umask 077
@@ -64,5 +65,6 @@ for _ in $(seq 1 150); do
 done
 curl -fsS http://127.0.0.1:9173/healthz >/dev/null || { echo 'GitHub harness startup failed; inspect protected server.log' >&2; exit 1; }
 (cd tests/e2e && ./node_modules/.bin/playwright test m39c-github.spec.mjs --config playwright.config.mjs --output "$work/playwright-results") | tee "$work/browser.log"
+(cd tests/e2e && ./node_modules/.bin/playwright test m39e-github-enterprise.spec.mjs --config playwright.config.mjs --output "$work/playwright-enterprise") | tee "$work/browser-enterprise.log"
 for format in yaml directory; do E2E_GITHUB_FORMAT="$format" node tests/e2e/m39c-github-deploy.mjs | tee "$work/deploy-$format.log"; done
-echo 'GitHub acceptance: browser lane and Deploy CLI YAML/directory lanes passed (no optional lanes or skips)'
+echo 'GitHub acceptance: browser lane, GitHub Enterprise recipes and Deploy CLI YAML/directory lanes passed (no optional lanes or skips)'

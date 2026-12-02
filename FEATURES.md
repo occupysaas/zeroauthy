@@ -135,10 +135,12 @@ Auth0 or Okta.
     Online, Planning Center, SoundCloud, 37signals, Untappd, VK, Weibo,
     WordPress.com, Yandex
   - Generic `oauth2` and `oauth1`
+  - GitHub Enterprise Server and GHE.com through a documented `oauth2`
+    recipe, as on Auth0, whose `github` connection is github.com only
+    ([GitHub Enterprise](docs/social-connections.md#github-enterprise))
 
   *Fitbit and Instagram connections are stored, but sign-in is refused
-  because those providers retired their APIs. GitHub Enterprise isn't
-  supported.* [Social connections](docs/social-connections.md)
+  because those providers retired their APIs.* [Social connections](docs/social-connections.md)
 - **Enterprise**:
   - OIDC and Okta: front and back channel, claim mapping, PAR, encrypted ID
     tokens, connection keys, home realm discovery.
@@ -157,8 +159,9 @@ Auth0 or Okta.
 ## Identity provider add-ons
 
 - **SAML2 Web App** (`addons.samlp`): zeroauthy acts as a SAML identity
-  provider, with `api.samlResponse` in Actions and single logout.
-  [SAML](docs/saml.md)
+  provider, with `api.samlResponse` in Actions and single logout, including
+  for GitHub Enterprise Cloud and Server
+  ([GitHub Enterprise](docs/saml.md#github-enterprise)). [SAML](docs/saml.md)
 - **WS-Fed Web App** (`addons.wsfed`): SAML 1.1 tokens, federation metadata,
   sign-out. *No WS-Trust and no JWT tokens.* [WS-Federation](docs/ws-federation.md)
 
@@ -350,7 +353,7 @@ These run unchanged against zeroauthy in the test suites:
 | CIBA | Guardian push, ping and push delivery modes |
 | SAML / WS-Fed | Artifact binding, SOAP and ECP; WS-Trust; WS-Fed JWT tokens |
 | AD/LDAP | A native LDAP bind; hosted forgot-password for `ad` users |
-| Social | GitHub Enterprise, GitHub device flow and token refresh |
+| Social | GitHub device flow and token refresh |
 | Forms and Flows | Vendor actions and vault apps; `PAYMENT`, Google Maps, verifiable credentials, `CUSTOM`, `FILE` and `SOCIAL` components |
 | Network ACLs | Geo, ASN and Auth0-managed list signals |
 | Attack protection | Administrator notification emails, unblock links, Arkose and Auth Challenge CAPTCHA |

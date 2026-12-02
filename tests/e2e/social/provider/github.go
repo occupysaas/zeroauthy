@@ -58,7 +58,7 @@ func (p *Provider) serveGitHub(w http.ResponseWriter, r *http.Request) {
 	case "login/oauth/authorize":
 		switch r.Method {
 		case http.MethodGet:
-			p.gitHubAuthorizePage(w, r)
+			p.gitHubAuthorizePage(w, r, "/github")
 		case http.MethodPost:
 			p.gitHubAuthorizeSubmit(w, r)
 		default:
@@ -71,9 +71,9 @@ func (p *Provider) serveGitHub(w http.ResponseWriter, r *http.Request) {
 		}
 		p.gitHubToken(w, r)
 	case "api/user":
-		p.gitHubUser(w, r)
+		p.gitHubUser(w, r, true)
 	case "api/user/emails":
-		p.gitHubEmails(w, r)
+		p.gitHubEmails(w, r, true)
 	default:
 		http.NotFound(w, r)
 	}
@@ -89,7 +89,9 @@ func gitHubCallback(raw string) (*url.URL, bool) {
 	return u, true
 }
 
-func (p *Provider) gitHubAuthorizePage(w http.ResponseWriter, r *http.Request) {
+// prefix is the route the request came in on (/github or a GitHub
+// Enterprise prefix); the form posts back to it.
+func (p *Provider) gitHubAuthorizePage(w http.ResponseWriter, r *http.Request, prefix string) {
 	q := r.URL.Query()
 	_, cbOK := gitHubCallback(q.Get("redirect_uri"))
 	// GitHub has no nonce or ID token; the adapter never sends login.
@@ -103,7 +105,7 @@ func (p *Provider) gitHubAuthorizePage(w http.ResponseWriter, r *http.Request) {
 		hidden[k] = q.Get(k)
 	}
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
-	_ = form.Execute(w, map[string]any{"Flavor": "GitHub", "Action": p.Base + "/github/login/oauth/authorize", "Hidden": hidden})
+	_ = form.Execute(w, map[string]any{"Flavor": "GitHub", "Action": p.Base + prefix + "/login/oauth/authorize", "Hidden": hidden})
 }
 
 func (p *Provider) gitHubAuthorizeSubmit(w http.ResponseWriter, r *http.Request) {
@@ -179,13 +181,15 @@ func (p *Provider) gitHubToken(w http.ResponseWriter, r *http.Request) {
 }
 
 // gitHubAPI checks the REST headers and bearer token and returns the account
-// and the token's granted scopes.
-func (p *Provider) gitHubAPI(w http.ResponseWriter, r *http.Request) (GitHubAccount, []string, bool) {
+// and the token's granted scopes. requireVersion is false on the GitHub
+// Enterprise routes: Server releases accept different API versions, so the
+// documented recipe sends none.
+func (p *Provider) gitHubAPI(w http.ResponseWriter, r *http.Request, requireVersion bool) (GitHubAccount, []string, bool) {
 	if r.Method != http.MethodGet {
 		w.WriteHeader(http.StatusMethodNotAllowed)
 		return GitHubAccount{}, nil, false
 	}
-	if r.Header.Get("Accept") != "application/vnd.github+json" || r.Header.Get("X-GitHub-Api-Version") != GitHubAPIVersion || r.Header.Get("User-Agent") != "zeroauthy" {
+	if r.Header.Get("Accept") != "application/vnd.github+json" || (requireVersion && r.Header.Get("X-GitHub-Api-Version") != GitHubAPIVersion) || r.Header.Get("User-Agent") != "zeroauthy" {
 		w.WriteHeader(http.StatusBadRequest)
 		writeJSON(w, map[string]string{"message": "fixture: GitHub REST headers missing or wrong"})
 		return GitHubAccount{}, nil, false
@@ -203,8 +207,8 @@ func (p *Provider) gitHubAPI(w http.ResponseWriter, r *http.Request) (GitHubAcco
 	return a, strings.Fields(t.scope), true
 }
 
-func (p *Provider) gitHubUser(w http.ResponseWriter, r *http.Request) {
-	a, _, ok := p.gitHubAPI(w, r)
+func (p *Provider) gitHubUser(w http.ResponseWriter, r *http.Request, requireVersion bool) {
+	a, _, ok := p.gitHubAPI(w, r, requireVersion)
 	if !ok {
 		return
 	}
@@ -217,8 +221,8 @@ func (p *Provider) gitHubUser(w http.ResponseWriter, r *http.Request) {
 		"html_url": "https://github.com/" + login, "public_repos": 3, "followers": 1, "created_at": "2020-01-02T03:04:05Z"})
 }
 
-func (p *Provider) gitHubEmails(w http.ResponseWriter, r *http.Request) {
-	a, scopes, ok := p.gitHubAPI(w, r)
+func (p *Provider) gitHubEmails(w http.ResponseWriter, r *http.Request, requireVersion bool) {
+	a, scopes, ok := p.gitHubAPI(w, r, requireVersion)
 	if !ok {
 		return
 	}
