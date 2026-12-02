@@ -197,7 +197,7 @@ const cs: Translated<MessageSchema> = {
     setup: "Nastavení (JSON, pouze pro zápis)", setupHint: "Přihlašovací údaje jsou zašifrovány a už se nezobrazí. Pro zachování uloženého nastavení ponechte prázdné.",
   },
   events: {
-    title: "Proudy událostí", create: "Vytvořit proud událostí", edit: "Upravit proud událostí", back: "Zpět na proudy událostí", backStream: "Zpět na proud", name: "Název", destination: "Cíl", status: "Stav", failures: "Neúspěšná doručení", controls: "Ovládání",
+    title: "Proudy událostí", create: "Vytvořit proud událostí", edit: "Upravit proud událostí", backStream: "Zpět na proud", name: "Název", destination: "Cíl", status: "Stav", failures: "Neúspěšná doručení", controls: "Ovládání",
     listHint: "Přihlaste se k odběru změn tenanta a doručujte je do webhooku nebo Action. Počty chyb zahrnují pouze uchovaná neúspěšná doručení.",
     unavailable: "Tento poskytovatel úložiště nepodporuje proudy událostí ani doručení.", empty: "Nejsou nastaveny žádné proudy událostí.",
     destinations: { webhook: 'Webhook', action: "Akce", eventbridge: 'Amazon EventBridge' }, statuses: { enabled: "Povoleno", disabled: "Zakázáno", failed: "Selhalo", success: "Úspěch" },

@@ -197,7 +197,7 @@ const ro: Translated<MessageSchema> = {
     setup: "Configurare (JSON, doar scriere)", setupHint: "Acreditările sunt sigilate și nu mai sunt afișate. Lăsați necompletat pentru a păstra configurația stocată.",
   },
   events: {
-    title: "Fluxuri de evenimente", create: "Creați un flux de evenimente", edit: "Editați fluxul de evenimente", back: "Înapoi la fluxurile de evenimente", backStream: "Înapoi la flux", name: "Nume", destination: "Destinație", status: "Stare", failures: "Livrări eșuate", controls: "Comenzi",
+    title: "Fluxuri de evenimente", create: "Creați un flux de evenimente", edit: "Editați fluxul de evenimente", backStream: "Înapoi la flux", name: "Nume", destination: "Destinație", status: "Stare", failures: "Livrări eșuate", controls: "Comenzi",
     listHint: "Abonați-vă la modificările entității găzduite și livrați-le unui webhook sau unei Actions. Numărul eșecurilor include numai livrările eșuate păstrate.",
     unavailable: "Acest furnizor de stocare nu acceptă fluxuri de evenimente sau livrări.", empty: "Niciun flux de evenimente configurat.",
     destinations: { webhook: "Webhook", action: "Action", eventbridge: "Amazon EventBridge" }, statuses: { enabled: "Activat", disabled: "Dezactivat", failed: "Eșuat", success: "Reușit" },

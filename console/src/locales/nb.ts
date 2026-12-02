@@ -197,7 +197,7 @@ const nb: Translated<MessageSchema> = {
     setup: "Oppsett (JSON, bare skriving)", setupHint: "Påloggingsinformasjon forsegles og vises aldri igjen. La feltet stå tomt for å beholde det lagrede oppsettet.",
   },
   events: {
-    title: "Hendelsesstrømmer", create: "Opprett hendelsesstrøm", edit: "Rediger hendelsesstrøm", back: "Tilbake til hendelsesstrømmer", backStream: "Tilbake til strøm", name: "Navn", destination: "Mål", status: "Status", failures: "Mislykkede leveringer", controls: "Kontroller",
+    title: "Hendelsesstrømmer", create: "Opprett hendelsesstrøm", edit: "Rediger hendelsesstrøm", backStream: "Tilbake til strøm", name: "Navn", destination: "Mål", status: "Status", failures: "Mislykkede leveringer", controls: "Kontroller",
     listHint: "Abonner på leietakerendringer og lever dem til en webhook eller Action. Feilantall omfatter bare beholdte mislykkede leveringer.",
     unavailable: "Denne lagringsleverandøren støtter ikke hendelsesstrømmer eller leveringer.", empty: "Ingen hendelsesstrømmer konfigurert.",
     destinations: { webhook: "Webhook", action: "Action", eventbridge: "Amazon EventBridge" }, statuses: { enabled: "Aktivert", disabled: "Deaktivert", failed: "Mislyktes", success: "Vellykket" },

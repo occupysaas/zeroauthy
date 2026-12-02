@@ -197,7 +197,7 @@ const vi: Translated<MessageSchema> = {
     setup: "Thiết lập (JSON, chỉ ghi)", setupHint: "Thông tin xác thực được niêm phong và không bao giờ hiển thị lại. Để trống để giữ thiết lập đã lưu.",
   },
   events: {
-    title: "Luồng sự kiện", create: "Tạo luồng sự kiện", edit: "Chỉnh sửa luồng sự kiện", back: "Quay lại luồng sự kiện", backStream: "Quay lại luồng", name: "Tên", destination: "Đích đến", status: "Trạng thái", failures: "Lần gửi thất bại", controls: "Điều khiển",
+    title: "Luồng sự kiện", create: "Tạo luồng sự kiện", edit: "Chỉnh sửa luồng sự kiện", backStream: "Quay lại luồng", name: "Tên", destination: "Đích đến", status: "Trạng thái", failures: "Lần gửi thất bại", controls: "Điều khiển",
     listHint: "Đăng ký thay đổi tenant và gửi chúng tới webhook hoặc Action. Số lần thất bại chỉ bao gồm những lần gửi thất bại còn được giữ.",
     unavailable: "Nhà cung cấp lưu trữ này không hỗ trợ luồng sự kiện hoặc việc gửi.", empty: "Chưa cấu hình luồng sự kiện.",
     destinations: { webhook: "Webhook", action: "Action", eventbridge: "Amazon EventBridge" }, statuses: { enabled: "Đã bật", disabled: "Đã tắt", failed: "Thất bại", success: "Thành công" },

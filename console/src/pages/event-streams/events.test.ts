@@ -2,7 +2,7 @@ import { afterEach, expect, it } from 'vitest'
 import { flushPromises, type VueWrapper } from '@vue/test-utils'
 import type { Component } from 'vue'
 import { routes } from '../../router'
-import { mountAt, apiError, confirmPrompt } from '../../test/mount'
+import { mountAt, apiError, confirmPrompt, routeNamed } from '../../test/mount'
 import type { Call, Reply } from '../../test/services'
 import { triggerCode, eventTemplates } from '../actions/templates'
 const sid = 'est_1234567890123456789012', eid = 'evt_1234567890123456789012'
@@ -11,7 +11,7 @@ const delivery = () => ({ id: eid, event_stream_id: sid, status: 'failed', event
 const ok = (body: unknown): Reply => ({ status: 200, body })
 const wrappers: VueWrapper[] = []
 async function setup(name: string, suffix: string, handler: (c: Call) => Reply | Promise<Reply>) {
- const route = routes.find(r => r.name === name); expect(route, 'Event stream route exists').toBeDefined()
+ const route = routeNamed(name); expect(route, 'Event stream route exists').toBeDefined()
  const r = await mountAt(route!.component as Component, '/t/acme/event-streams' + suffix, handler); wrappers.push(r.wrapper); return r
 }
 async function click(w: VueWrapper, label: string) { const b = w.findAll('button').find(b => b.text() === label); expect(b, label).toBeDefined(); await b!.trigger('click'); await flushPromises() }

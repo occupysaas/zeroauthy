@@ -198,7 +198,7 @@ const ja: MessageSchema = {
     setup: "セットアップ (JSON、書き込み専用)", setupHint: "資格情報は封印され、二度と表示されることはありません。保存された設定を保持するには、空白のままにします。",
   },
   events: {
-    title: "イベントストリーム", create: "イベントストリームの作成", edit: "イベントストリームを編集する", back: "イベントストリームに戻る", backStream: "ストリームに戻る", name: "名前", destination: "目的地", status: "ステータス", failures: "配信の失敗", controls: "コントロール",
+    title: "イベントストリーム", create: "イベントストリームの作成", edit: "イベントストリームを編集する", backStream: "ストリームに戻る", name: "名前", destination: "目的地", status: "ステータス", failures: "配信の失敗", controls: "コントロール",
     listHint: "テナントの変更をサブスクライブし、Webhook またはアクションに配信します。失敗数には、保持された失敗した配信のみが含まれます。",
     unavailable: "このストレージ プロバイダーは、イベント ストリームや配信をサポートしていません。", empty: "イベント ストリームが構成されていません。",
     destinations: { webhook: "Webhook", action: "アクション", eventbridge: "Amazon イベントブリッジ" }, statuses: { enabled: "有効", disabled: "無効", failed: "失敗しました", success: "成功" },

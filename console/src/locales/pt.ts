@@ -198,7 +198,7 @@ const pt: Translated<MessageSchema> = {
     setup: "Configuração (JSON, somente gravação)", setupHint: "As credenciais são lacradas e nunca mais mostradas. Deixe em branco para manter a configuração armazenada.",
   },
   events: {
-    title: "Fluxos de eventos", create: "Criar fluxo de eventos", edit: "Editar fluxo de eventos", back: "Voltar às transmissões de eventos", backStream: "Voltar à transmissão", name: "Nome", destination: "Destino", status: "Estado", failures: "Entregas falhadas", controls: "Controles",
+    title: "Fluxos de eventos", create: "Criar fluxo de eventos", edit: "Editar fluxo de eventos", backStream: "Voltar à transmissão", name: "Nome", destination: "Destino", status: "Estado", failures: "Entregas falhadas", controls: "Controles",
     listHint: "Assine as alterações do locatário e entregue-as em um webhook ou ação. As contagens de falhas incluem apenas entregas com falha retidas.",
     unavailable: "Este provedor de armazenamento não oferece suporte a fluxos de eventos ou entregas.", empty: "Nenhum fluxo de eventos configurado.",
     destinations: { webhook: "Webhook", action: "Ação", eventbridge: "Amazon Event Bridge" }, statuses: { enabled: "Habilitado", disabled: "Desativado", failed: "Falha", success: "Sucesso" },

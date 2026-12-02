@@ -197,7 +197,7 @@ const sk: Translated<MessageSchema> = {
     setup: "Nastavenie (JSON, iba na zápis)", setupHint: "Prihlasovacie údaje sú zašifrované a už sa nikdy nezobrazia. Ak chcete zachovať uložené nastavenie, nechajte pole prázdne.",
   },
   events: {
-    title: "Toky udalostí", create: "Vytvoriť tok udalostí", edit: "Upraviť tok udalostí", back: "Späť na toky udalostí", backStream: "Späť na tok", name: "Názov", destination: "Cieľ", status: "Stav", failures: "Neúspešné doručenia", controls: "Ovládacie prvky",
+    title: "Toky udalostí", create: "Vytvoriť tok udalostí", edit: "Upraviť tok udalostí", backStream: "Späť na tok", name: "Názov", destination: "Cieľ", status: "Stav", failures: "Neúspešné doručenia", controls: "Ovládacie prvky",
     listHint: "Prihláste sa na odber zmien nájomníka a doručujte ich webhooku alebo akcii. Počty zlyhaní zahŕňajú iba uchované neúspešné doručenia.",
     unavailable: "Tento poskytovateľ úložiska nepodporuje toky udalostí ani doručovanie.", empty: "Nie sú nakonfigurované žiadne toky udalostí.",
     destinations: { webhook: "Webhook", action: "Akcia", eventbridge: "Amazon EventBridge" }, statuses: { enabled: "Povolené", disabled: "Zakázané", failed: "Zlyhalo", success: "Úspech" },

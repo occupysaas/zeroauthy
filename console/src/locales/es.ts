@@ -198,7 +198,7 @@ const es: Translated<MessageSchema> = {
     setup: "Configuración (JSON, solo escritura)", setupHint: "Las credenciales están selladas y nunca más se muestran. Déjelo en blanco para conservar la configuración almacenada.",
   },
   events: {
-    title: "Flujos de eventos", create: "Crear flujo de eventos", edit: "Editar flujo de eventos", back: "Volver a transmisiones de eventos", backStream: "Volver a la corriente", name: "Nombre", destination: "Destino", status: "Estado", failures: "Entregas fallidas", controls: "Controles",
+    title: "Flujos de eventos", create: "Crear flujo de eventos", edit: "Editar flujo de eventos", backStream: "Volver a la corriente", name: "Nombre", destination: "Destino", status: "Estado", failures: "Entregas fallidas", controls: "Controles",
     listHint: "Suscríbase a los cambios de inquilinos y entréguelos a un webhook o acción. Los recuentos de errores incluyen únicamente las entregas fallidas retenidas.",
     unavailable: "Este proveedor de almacenamiento no admite transmisiones ni entregas de eventos.", empty: "No hay transmisiones de eventos configuradas.",
     destinations: { webhook: "gancho web", action: "Acción", eventbridge: "Puente de eventos de Amazon" }, statuses: { enabled: "Habilitado", disabled: "Discapacitado", failed: "Fallido", success: "Éxito" },

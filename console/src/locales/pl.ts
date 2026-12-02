@@ -198,7 +198,7 @@ const pl: Translated<MessageSchema> = {
     setup: "Konfiguracja (JSON, tylko do zapisu)", setupHint: "Dane uwierzytelniające są zapieczętowane i nigdy więcej nie pokazywane. Pozostaw puste, aby zachować zapisaną konfigurację.",
   },
   events: {
-    title: "Strumienie wydarzeń", create: "Utwórz strumień zdarzeń", edit: "Edytuj strumień wydarzeń", back: "Powrót do transmisji wydarzeń", backStream: "Powrót do transmisji", name: "Nazwa", destination: "Miejsce docelowe", status: "Stan", failures: "Nieudane dostawy", controls: "Sterowanie",
+    title: "Strumienie wydarzeń", create: "Utwórz strumień zdarzeń", edit: "Edytuj strumień wydarzeń", backStream: "Powrót do transmisji", name: "Nazwa", destination: "Miejsce docelowe", status: "Stan", failures: "Nieudane dostawy", controls: "Sterowanie",
     listHint: "Subskrybuj zmiany dzierżawy i dostarczaj je do elementu webhook lub akcji. Liczba niepowodzeń obejmuje wyłącznie zachowane, nieudane dostawy.",
     unavailable: "Ten dostawca pamięci masowej nie obsługuje strumieni ani dostaw zdarzeń.", empty: "Nie skonfigurowano żadnych strumieni zdarzeń.",
     destinations: { webhook: "Webhook", action: "Akcja", eventbridge: "Most zdarzeń Amazona" }, statuses: { enabled: "Włączone", disabled: "Niepełnosprawny", failed: "Nie udało się", success: "Sukces" },

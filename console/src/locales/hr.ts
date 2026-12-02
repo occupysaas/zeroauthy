@@ -197,7 +197,7 @@ const hr: Translated<MessageSchema> = {
     setup: "Postavljanje (JSON, samo zapisivanje)", setupHint: "Vjerodajnice su zaštićene i više se nikad ne prikazuju. Ostavite prazno kako biste zadržali pohranjene postavke.",
   },
   events: {
-    title: "Tokovi događaja", create: "Stvori tok događaja", edit: "Uredi tok događaja", back: "Natrag na tokove događaja", backStream: "Natrag na tok", name: "Naziv", destination: "Odredište", status: "Status", failures: "Neuspjele dostave", controls: "Kontrole",
+    title: "Tokovi događaja", create: "Stvori tok događaja", edit: "Uredi tok događaja", backStream: "Natrag na tok", name: "Naziv", destination: "Odredište", status: "Status", failures: "Neuspjele dostave", controls: "Kontrole",
     listHint: "Pretplatite se na promjene zakupca i dostavljajte ih webhooku ili Actionu. Broj neuspjeha uključuje samo zadržane neuspjele dostave.",
     unavailable: "Ovaj davatelj pohrane ne podržava tokove događaja ni dostave.", empty: "Nema konfiguriranih tokova događaja.",
     destinations: { webhook: "Webhook", action: "Radnja", eventbridge: "Amazon EventBridge" }, statuses: { enabled: "Omogućeno", disabled: "Onemogućeno", failed: "Neuspjelo", success: "Uspjeh" },

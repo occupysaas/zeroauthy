@@ -198,7 +198,7 @@ const sv: Translated<MessageSchema> = {
     setup: "Installation (JSON, skrivbara)", setupHint: "Inloggningsuppgifter är förseglade och visas aldrig igen. Lämna tomt för att behålla den lagrade inställningen.",
   },
   events: {
-    title: "Händelseströmmar", create: "Skapa händelseström", edit: "Redigera händelseström", back: "Tillbaka till händelseströmmar", backStream: "Tillbaka till stream", name: "Namn", destination: "Destination", status: "Status", failures: "Misslyckade leveranser", controls: "Kontroller",
+    title: "Händelseströmmar", create: "Skapa händelseström", edit: "Redigera händelseström", backStream: "Tillbaka till stream", name: "Namn", destination: "Destination", status: "Status", failures: "Misslyckade leveranser", controls: "Kontroller",
     listHint: "Prenumerera på klientorganisationändringar och leverera dem till en webhook eller Action. Antalet misslyckanden inkluderar endast behållna misslyckade leveranser.",
     unavailable: "Den här lagringsleverantören stöder inte händelseströmmar eller leveranser.", empty: "Inga händelseströmmar har konfigurerats.",
     destinations: { webhook: "Webhook", action: "Åtgärd", eventbridge: "Amazon EventBridge" }, statuses: { enabled: "Aktiverad", disabled: "Inaktiverad", failed: "Misslyckades", success: "Framgång" },

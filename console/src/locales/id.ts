@@ -197,7 +197,7 @@ const id: Translated<MessageSchema> = {
     setup: "Penyiapan (JSON, hanya tulis)", setupHint: "Kredensial disegel dan tidak pernah ditampilkan lagi. Biarkan kosong untuk mempertahankan penyiapan tersimpan.",
   },
   events: {
-    title: "Aliran peristiwa", create: "Buat aliran peristiwa", edit: "Edit aliran peristiwa", back: "Kembali ke aliran peristiwa", backStream: "Kembali ke aliran", name: "Nama", destination: "Tujuan", status: "Status", failures: "Pengiriman gagal", controls: "Kontrol",
+    title: "Aliran peristiwa", create: "Buat aliran peristiwa", edit: "Edit aliran peristiwa", backStream: "Kembali ke aliran", name: "Nama", destination: "Tujuan", status: "Status", failures: "Pengiriman gagal", controls: "Kontrol",
     listHint: "Berlangganan perubahan tenant dan kirimkan ke webhook atau Action. Jumlah kegagalan hanya mencakup pengiriman gagal yang masih disimpan.",
     unavailable: "Penyedia penyimpanan ini tidak mendukung aliran peristiwa atau pengiriman.", empty: "Belum ada aliran peristiwa yang dikonfigurasikan.",
     destinations: { webhook: "Webhook", action: "Action", eventbridge: "Amazon EventBridge" }, statuses: { enabled: "Aktif", disabled: "Nonaktif", failed: "Gagal", success: "Berhasil" },

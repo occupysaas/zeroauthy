@@ -197,7 +197,7 @@ const th: Translated<MessageSchema> = {
     setup: "การตั้งค่า (JSON เขียนได้อย่างเดียว)", setupHint: "ข้อมูลรับรองถูกปิดผนึกและไม่แสดงอีก เว้นว่างเพื่อเก็บการตั้งค่าเดิม",
   },
   events: {
-    title: "สตรีมเหตุการณ์", create: "สร้างสตรีมเหตุการณ์", edit: "แก้ไขสตรีมเหตุการณ์", back: "กลับไปยังสตรีมเหตุการณ์", backStream: "กลับไปยังสตรีม", name: "ชื่อ", destination: "ปลายทาง", status: "สถานะ", failures: "การส่งที่ล้มเหลว", controls: "การควบคุม",
+    title: "สตรีมเหตุการณ์", create: "สร้างสตรีมเหตุการณ์", edit: "แก้ไขสตรีมเหตุการณ์", backStream: "กลับไปยังสตรีม", name: "ชื่อ", destination: "ปลายทาง", status: "สถานะ", failures: "การส่งที่ล้มเหลว", controls: "การควบคุม",
     listHint: "สมัครรับการเปลี่ยนแปลงเทนเนนต์และส่งไปยัง webhook หรือ Action จำนวนความล้มเหลวนับเฉพาะการส่งที่ล้มเหลวซึ่งยังเก็บไว้",
     unavailable: "ผู้ให้บริการจัดเก็บข้อมูลนี้ไม่รองรับสตรีมเหตุการณ์หรือการส่ง", empty: "ยังไม่ได้กำหนดค่าสตรีมเหตุการณ์",
     destinations: { webhook: "Webhook", action: "การดำเนินการ", eventbridge: "Amazon EventBridge" }, statuses: { enabled: "เปิดใช้งาน", disabled: "ปิดใช้งาน", failed: "ล้มเหลว", success: "สำเร็จ" },

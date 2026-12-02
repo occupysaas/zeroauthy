@@ -198,7 +198,7 @@ const it: Translated<MessageSchema> = {
     setup: "Configurazione (JSON, sola scrittura)", setupHint: "Le credenziali sono sigillate e mai più mostrate. Lasciare vuoto per mantenere la configurazione memorizzata.",
   },
   events: {
-    title: "Flussi di eventi", create: "Crea flusso di eventi", edit: "Modifica flusso di eventi", back: "Torniamo agli streaming degli eventi", backStream: "Torna allo streaming", name: "Nome", destination: "Destinazione", status: "Stato", failures: "Consegne fallite", controls: "Controlli",
+    title: "Flussi di eventi", create: "Crea flusso di eventi", edit: "Modifica flusso di eventi", backStream: "Torna allo streaming", name: "Nome", destination: "Destinazione", status: "Stato", failures: "Consegne fallite", controls: "Controlli",
     listHint: "Sottoscrivere le modifiche del tenant e consegnarle a un webhook o a un'azione. I conteggi degli errori includono solo le consegne non riuscite conservate.",
     unavailable: "Questo provider di archiviazione non supporta flussi di eventi o consegne.", empty: "Nessun flusso di eventi configurato.",
     destinations: { webhook: "Webhook", action: "Azione", eventbridge: "Amazon EventBridge" }, statuses: { enabled: "Abilitato", disabled: "Disabilitato", failed: "Fallito", success: "Successo" },

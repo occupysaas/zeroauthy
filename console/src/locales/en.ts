@@ -148,7 +148,7 @@ const en = {
     setup: 'Setup (JSON, write-only)', setupHint: 'Credentials are sealed and never shown again. Leave blank to keep the stored setup.',
   },
   events: {
-    title: 'Event streams', create: 'Create event stream', edit: 'Edit event stream', back: 'Back to event streams', backStream: 'Back to stream', name: 'Name', destination: 'Destination', status: 'Status', failures: 'Failed deliveries', controls: 'Controls',
+    title: 'Event streams', create: 'Create event stream', edit: 'Edit event stream', backStream: 'Back to stream', name: 'Name', destination: 'Destination', status: 'Status', failures: 'Failed deliveries', controls: 'Controls',
     listHint: 'Subscribe to tenant changes and deliver them to a webhook or Action. Failure counts include retained failed deliveries only.',
     unavailable: 'This storage provider does not support event streams or deliveries.', empty: 'No event streams configured.',
     destinations: { webhook: 'Webhook', action: 'Action', eventbridge: 'Amazon EventBridge' }, statuses: { enabled: 'Enabled', disabled: 'Disabled', failed: 'Failed', success: 'Success' },

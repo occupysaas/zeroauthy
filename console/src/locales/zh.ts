@@ -198,7 +198,7 @@ const zh: MessageSchema = {
     setup: "设置（JSON，只写）", setupHint: "凭据将被密封，并且不会再次显示。留空以保留存储的设置。",
   },
   events: {
-    title: "事件流", create: "创建事件流", edit: "编辑事件流", back: "返回事件流", backStream: "返回直播", name: "名称", destination: "目的地", status: "状态", failures: "交货失败", controls: "控制",
+    title: "事件流", create: "创建事件流", edit: "编辑事件流", backStream: "返回直播", name: "名称", destination: "目的地", status: "状态", failures: "交货失败", controls: "控制",
     listHint: "订阅租户更改并将其传递到 Webhook 或 Action。失败计数仅包括保留的失败交付。",
     unavailable: "此存储提供程序不支持事件流或传输。", empty: "未配置事件流。",
     destinations: { webhook: "网络钩子", action: "操作", eventbridge: "Amazon 事件桥" }, statuses: { enabled: "已启用", disabled: "已禁用", failed: "失败", success: "成功" },

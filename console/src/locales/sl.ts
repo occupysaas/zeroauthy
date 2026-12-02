@@ -197,7 +197,7 @@ const sl: Translated<MessageSchema> = {
     setup: "Nastavitev (JSON, samo zapisovanje)", setupHint: "Poverilnice so zapečatene in nikoli več prikazane. Pustite prazno, da ohranite shranjeno nastavitev.",
   },
   events: {
-    title: "Tokovi dogodkov", create: "Ustvari tok dogodkov", edit: "Uredi tok dogodkov", back: "Nazaj na tokove dogodkov", backStream: "Nazaj na tok", name: "Ime", destination: "Cilj", status: "Stanje", failures: "Neuspele dostave", controls: "Upravljanje",
+    title: "Tokovi dogodkov", create: "Ustvari tok dogodkov", edit: "Uredi tok dogodkov", backStream: "Nazaj na tok", name: "Ime", destination: "Cilj", status: "Stanje", failures: "Neuspele dostave", controls: "Upravljanje",
     listHint: "Naročite se na spremembe najemnika in jih dostavljajte spletnemu kavlju ali dejanju. Število napak vključuje samo ohranjene neuspele dostave.",
     unavailable: "Ta ponudnik shrambe ne podpira tokov dogodkov ali dostav.", empty: "Ni nastavljenih tokov dogodkov.",
     destinations: { webhook: "Spletni kavelj", action: "Dejanje", eventbridge: "Amazon EventBridge" }, statuses: { enabled: "Omogočeno", disabled: "Onemogočeno", failed: "Neuspešno", success: "Uspešno" },

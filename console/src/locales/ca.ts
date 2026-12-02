@@ -197,7 +197,7 @@ const ca: Translated<MessageSchema> = {
     setup: "Configuració (JSON, només d’escriptura)", setupHint: "Les credencials se segellen i no es tornen a mostrar. Deixeu el camp buit per conservar la configuració desada.",
   },
   events: {
-    title: "Fluxos d’esdeveniments", create: "Crea un flux d’esdeveniments", edit: "Edita el flux d’esdeveniments", back: "Torna als fluxos d’esdeveniments", backStream: "Torna al flux", name: "Nom", destination: "Destinació", status: "Estat", failures: "Enviaments fallits", controls: "Controls",
+    title: "Fluxos d’esdeveniments", create: "Crea un flux d’esdeveniments", edit: "Edita el flux d’esdeveniments", backStream: "Torna al flux", name: "Nom", destination: "Destinació", status: "Estat", failures: "Enviaments fallits", controls: "Controls",
     listHint: "Subscriviu-vos als canvis del tenant i envieu-los a un webhook o una Action. Els recomptes d’errors només inclouen els enviaments fallits conservats.",
     unavailable: "Aquest proveïdor d’emmagatzematge no admet fluxos d’esdeveniments ni enviaments.", empty: "No hi ha cap flux d’esdeveniments configurat.",
     destinations: { webhook: "Webhook", action: "Acció", eventbridge: "Amazon EventBridge" }, statuses: { enabled: "Activat", disabled: "Desactivat", failed: "Ha fallat", success: "Èxit" },

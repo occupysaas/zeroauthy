@@ -197,7 +197,7 @@ const hi: Translated<MessageSchema> = {
     setup: "सेटअप (JSON, केवल लिखने योग्य)", setupHint: "क्रेडेंशियल सील किए जाते हैं और दोबारा कभी नहीं दिखाए जाते। संग्रहीत सेटअप रखने के लिए खाली छोड़ें।",
   },
   events: {
-    title: "इवेंट स्ट्रीम", create: "इवेंट स्ट्रीम बनाएँ", edit: "इवेंट स्ट्रीम संपादित करें", back: "इवेंट स्ट्रीम पर लौटें", backStream: "स्ट्रीम पर लौटें", name: "नाम", destination: "गंतव्य", status: "स्थिति", failures: "विफल डिलीवरी", controls: "नियंत्रण",
+    title: "इवेंट स्ट्रीम", create: "इवेंट स्ट्रीम बनाएँ", edit: "इवेंट स्ट्रीम संपादित करें", backStream: "स्ट्रीम पर लौटें", name: "नाम", destination: "गंतव्य", status: "स्थिति", failures: "विफल डिलीवरी", controls: "नियंत्रण",
     listHint: "टेनेंट परिवर्तनों की सदस्यता लें और उन्हें webhook या Action पर भेजें। विफलता की गिनती में केवल रखी गई विफल डिलीवरी शामिल हैं।",
     unavailable: "यह स्टोरेज प्रदाता इवेंट स्ट्रीम या डिलीवरी का समर्थन नहीं करता।", empty: "कोई इवेंट स्ट्रीम कॉन्फ़िगर नहीं है।",
     destinations: { webhook: "वेबहुक", action: "कार्रवाई", eventbridge: "Amazon EventBridge" }, statuses: { enabled: "सक्षम", disabled: "अक्षम", failed: "विफल", success: "सफल" },

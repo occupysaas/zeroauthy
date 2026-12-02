@@ -197,7 +197,7 @@ const da: Translated<MessageSchema> = {
     setup: "Opsætning (JSON, kun skrivning)", setupHint: "Legitimationsoplysninger forsegles og vises aldrig igen. Lad feltet være tomt for at beholde den gemte opsætning.",
   },
   events: {
-    title: "Hændelsesstrømme", create: "Opret hændelsesstrøm", edit: "Redigér hændelsesstrøm", back: "Tilbage til hændelsesstrømme", backStream: "Tilbage til strøm", name: "Navn", destination: "Destination", status: "Status", failures: "Mislykkede leveringer", controls: "Kontroller",
+    title: "Hændelsesstrømme", create: "Opret hændelsesstrøm", edit: "Redigér hændelsesstrøm", backStream: "Tilbage til strøm", name: "Navn", destination: "Destination", status: "Status", failures: "Mislykkede leveringer", controls: "Kontroller",
     listHint: "Abonnér på tenantændringer, og lever dem til en webhook eller Action. Fejlantal medtager kun bevarede mislykkede leveringer.",
     unavailable: "Denne lagerudbyder understøtter ikke hændelsesstrømme eller leveringer.", empty: "Ingen hændelsesstrømme konfigureret.",
     destinations: { webhook: "Webhook", action: "Action", eventbridge: "Amazon EventBridge" }, statuses: { enabled: "Aktiveret", disabled: "Deaktiveret", failed: "Mislykket", success: "Lykkedes" },

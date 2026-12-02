@@ -198,7 +198,7 @@ const ko: MessageSchema = {
     setup: "설정(JSON, 쓰기 전용)", setupHint: "자격 증명은 봉인되어 다시 표시되지 않습니다. 저장된 설정을 유지하려면 비워 두세요.",
   },
   events: {
-    title: "이벤트 스트림", create: "이벤트 스트림 생성", edit: "이벤트 스트림 편집", back: "이벤트 스트림으로 돌아가기", backStream: "스트림으로 돌아가기", name: "이름", destination: "목적지", status: "상태", failures: "배달 실패", controls: "컨트롤",
+    title: "이벤트 스트림", create: "이벤트 스트림 생성", edit: "이벤트 스트림 편집", backStream: "스트림으로 돌아가기", name: "이름", destination: "목적지", status: "상태", failures: "배달 실패", controls: "컨트롤",
     listHint: "테넌트 변경 사항을 구독하고 웹후크 또는 작업에 전달합니다. 실패 횟수에는 보관된 실패한 전달만 포함됩니다.",
     unavailable: "이 스토리지 제공자는 이벤트 스트림이나 전달을 지원하지 않습니다.", empty: "구성된 이벤트 스트림이 없습니다.",
     destinations: { webhook: "웹훅", action: "작업", eventbridge: "Amazon 이벤트브리지" }, statuses: { enabled: "사용", disabled: "사용 안 함", failed: "실패", success: "성공" },

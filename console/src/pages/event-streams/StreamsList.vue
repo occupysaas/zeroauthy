@@ -7,7 +7,10 @@ import { unavailable, useEventContext } from './shared'
 import Banner from '../../ui/Banner.vue'
 import Button from '../../ui/Button.vue'
 import ConfirmDialog from '../../ui/ConfirmDialog.vue'
-const { t } = useI18n(), { api, tenant, key, capture, current } = useEventContext()
+import CreateLink from '../../ui/CreateLink.vue'
+import PageHeader from '../../ui/PageHeader.vue'
+import { onModalClosed } from '../../ui/routeModal'
+const { t } = useI18n(), { api, tenant, key, capture, current } = useEventContext({ list: true })
 const items = ref<EventStream[]>([]), error = ref(''), notice = ref(''), missing = ref(false), busy = ref(false), next = ref<string>(), cursors = ref<(string | undefined)[]>([undefined]), page = ref(0)
 const deleting = ref<EventStream>(), confirm = ref(false)
 let sequence = 0
@@ -21,6 +24,7 @@ async function load() {
  finally { if(current(c) && seq === sequence) busy.value = false }
 }
 watch(key, () => { ++sequence; items.value = []; next.value = undefined; page.value = 0; cursors.value = [undefined]; deleting.value = undefined; deletionContext = undefined; confirm.value = false; notice.value = ''; busy.value = false; void load() }, { immediate: true })
+onModalClosed(load)
 function goto(forward: boolean) { if(busy.value) return; if(forward && next.value) { cursors.value[++page.value] = next.value } else if(!forward && page.value) --page.value; else return; void load() }
 async function status(s: EventStream) {
  const c = capture(), seq = sequence; if(!c || !s.id || busy.value || s.destination?.type === 'eventbridge') return
@@ -39,12 +43,13 @@ async function remove() {
 </script>
 <template>
  <div v-if="tenant" class="stack">
-  <div class="row"><h1>{{ t('events.title') }}</h1><span class="flex-1" /><RouterLink :to="{ name: 'event-stream-new', params: { tenant: tenant.name } }">{{ t('events.create') }}</RouterLink></div>
+  <PageHeader :title="t('events.title')"><CreateLink :to="{ name: 'event-stream-new', params: { tenant: tenant.name } }">{{ t('events.create') }}</CreateLink></PageHeader>
   <p class="muted">{{ t('events.listHint') }}</p><Banner v-if="missing" kind="warn">{{ t('events.unavailable') }}</Banner><Banner v-else-if="error" kind="error">{{ error }}</Banner><Banner v-if="notice">{{ notice }}</Banner><p v-if="busy" role="status">{{ t('loading') }}</p>
   <div class="overflow-x-auto"><table class="data"><thead><tr><th scope="col">{{ t('events.name') }}</th><th scope="col">{{ t('events.destination') }}</th><th scope="col">{{ t('events.status') }}</th><th scope="col">{{ t('events.failures') }}</th><th scope="col">{{ t('events.controls') }}</th></tr></thead><tbody>
   <tr v-for="s in items" :key="s.id"><td><RouterLink :to="{ name: 'event-stream-edit', params: { tenant: tenant.name, id: s.id } }">{{ s.name }}</RouterLink></td><td>{{ t(`events.destinations.${s.destination?.type}`) }}<p v-if="s.destination?.type === 'eventbridge'">{{ t('events.cloudHint') }}</p></td><td>{{ t(`events.statuses.${s.status}`) }}</td><td>{{ s.total_failures ?? 0 }}</td><td><div class="row flex-wrap"><RouterLink :to="{ name: 'event-deliveries', params: { tenant: tenant.name, id: s.id } }">{{ t('events.deliveries') }}</RouterLink><Button v-if="s.destination?.type !== 'eventbridge'" :disabled="busy" @click="status(s)">{{ t(s.status === 'enabled' ? 'events.disable' : 'events.enable') }}</Button><Button variant="danger" :disabled="busy" @click="askDelete(s)">{{ t('events.delete') }}</Button></div></td></tr>
   <tr v-if="!items.length && !busy && !missing"><td colspan="5">{{ t('events.empty') }}</td></tr></tbody></table></div>
   <div class="row"><Button :disabled="busy || !page" @click="goto(false)">{{ t('previous') }}</Button><Button :disabled="busy || !next" @click="goto(true)">{{ t('next') }}</Button><Button v-if="error || missing" :disabled="busy" @click="load">{{ t('retry') }}</Button></div>
   <ConfirmDialog v-model:open="confirm" :title="t('events.deleteTitle')" :description="t('events.deleteHint')" :confirm-label="t('events.delete')" :busy="busy" :error="error" @confirm="remove" />
+ <RouterView />
  </div><Banner v-else kind="error">{{ t('unknownTenant') }}</Banner>
 </template>

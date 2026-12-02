@@ -197,7 +197,7 @@ const fi: Translated<MessageSchema> = {
     setup: "Määritys (JSON, vain kirjoitus)", setupHint: "Tunnistetiedot salataan eikä niitä näytetä uudelleen. Säilytä tallennettu määritys jättämällä kenttä tyhjäksi.",
   },
   events: {
-    title: "Tapahtumavirrat", create: "Luo tapahtumavirta", edit: "Muokkaa tapahtumavirtaa", back: "Takaisin tapahtumavirtoihin", backStream: "Takaisin virtaan", name: "Nimi", destination: "Kohde", status: "Tila", failures: "Epäonnistuneet toimitukset", controls: "Hallinta",
+    title: "Tapahtumavirrat", create: "Luo tapahtumavirta", edit: "Muokkaa tapahtumavirtaa", backStream: "Takaisin virtaan", name: "Nimi", destination: "Kohde", status: "Tila", failures: "Epäonnistuneet toimitukset", controls: "Hallinta",
     listHint: "Tilaa vuokraajan muutokset ja toimita ne webhookiin tai Actioniin. Virhemäärät sisältävät vain säilytetyt epäonnistuneet toimitukset.",
     unavailable: "Tämä tallennuspalveluntarjoaja ei tue tapahtumavirtoja tai toimituksia.", empty: "Tapahtumavirtoja ei ole määritetty.",
     destinations: { webhook: "Webhook", action: "Action", eventbridge: "Amazon EventBridge" }, statuses: { enabled: "Käytössä", disabled: "Poistettu käytöstä", failed: "Epäonnistunut", success: "Onnistui" },

@@ -198,7 +198,7 @@ const nl: Translated<MessageSchema> = {
     setup: "Installatie (JSON, alleen schrijven)", setupHint: "Inloggegevens worden verzegeld en nooit meer getoond. Laat dit leeg om de opgeslagen instellingen te behouden.",
   },
   events: {
-    title: "Gebeurtenisstreams", create: "Maak een evenementenstream", edit: "Gebeurtenisstream bewerken", back: "Terug naar evenementenstreams", backStream: "Terug naar streamen", name: "Naam", destination: "Bestemming", status: "Status", failures: "Mislukte leveringen", controls: "Controles",
+    title: "Gebeurtenisstreams", create: "Maak een evenementenstream", edit: "Gebeurtenisstream bewerken", backStream: "Terug naar streamen", name: "Naam", destination: "Bestemming", status: "Status", failures: "Mislukte leveringen", controls: "Controles",
     listHint: "Abonneer u op tenantwijzigingen en lever deze af op een webhook of Action. Het aantal mislukte leveringen omvat uitsluitend de behouden mislukte leveringen.",
     unavailable: "Deze opslagprovider ondersteunt geen gebeurtenisstreams of leveringen.", empty: "Geen gebeurtenisstreams geconfigureerd.",
     destinations: { webhook: "Webhook", action: "Actie", eventbridge: "Amazon EventBridge" }, statuses: { enabled: "Ingeschakeld", disabled: "Uitgeschakeld", failed: "Mislukt", success: "Succes" },

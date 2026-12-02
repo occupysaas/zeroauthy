@@ -198,7 +198,7 @@ const de: Translated<MessageSchema> = {
     setup: "Setup (JSON, nur beschreibbar)", setupHint: "Die Ausweise werden versiegelt und nie wieder gezeigt. Lassen Sie das Feld leer, um das gespeicherte Setup beizubehalten.",
   },
   events: {
-    title: "Ereignisströme", create: "Erstellen Sie einen Ereignisstream", edit: "Ereignisstream bearbeiten", back: "Zurück zu den Event-Streams", backStream: "Zurück zum Stream", name: "Name", destination: "Ziel", status: "Status", failures: "Fehlgeschlagene Lieferungen", controls: "Kontrollen",
+    title: "Ereignisströme", create: "Erstellen Sie einen Ereignisstream", edit: "Ereignisstream bearbeiten", backStream: "Zurück zum Stream", name: "Name", destination: "Ziel", status: "Status", failures: "Fehlgeschlagene Lieferungen", controls: "Kontrollen",
     listHint: "Abonnieren Sie Mandantenänderungen und übermitteln Sie sie an einen Webhook oder eine Aktion. Die Anzahl der Fehler umfasst nur zurückbehaltene fehlgeschlagene Lieferungen.",
     unavailable: "Dieser Speicheranbieter unterstützt keine Ereignisströme oder Lieferungen.", empty: "Keine Ereignisströme konfiguriert.",
     destinations: { webhook: "Webhook", action: "Aktion", eventbridge: "Amazon EventBridge" }, statuses: { enabled: "Aktiviert", disabled: "Deaktiviert", failed: "Fehlgeschlagen", success: "Erfolg" },

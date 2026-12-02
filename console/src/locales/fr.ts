@@ -198,7 +198,7 @@ const fr: Translated<MessageSchema> = {
     setup: "Configuration (JSON, écriture seule)", setupHint: "Les informations d'identification sont scellées et ne sont plus jamais affichées. Laissez vide pour conserver la configuration stockée.",
   },
   events: {
-    title: "Flux d'événements", create: "Créer un flux d'événements", edit: "Modifier le flux d'événements", back: "Retour aux flux d'événements", backStream: "Retour au flux", name: "Nom", destination: "Destination", status: "Statut", failures: "Livraisons échouées", controls: "Contrôles",
+    title: "Flux d'événements", create: "Créer un flux d'événements", edit: "Modifier le flux d'événements", backStream: "Retour au flux", name: "Nom", destination: "Destination", status: "Statut", failures: "Livraisons échouées", controls: "Contrôles",
     listHint: "Abonnez-vous aux modifications apportées aux locataires et envoyez-les à un webhook ou à une action. Le nombre d’échecs inclut uniquement les livraisons ayant échoué conservées.",
     unavailable: "Ce fournisseur de stockage ne prend pas en charge les flux d'événements ou les diffusions.", empty: "Aucun flux d'événements configuré.",
     destinations: { webhook: "Webhook", action: "Action", eventbridge: "Amazon EventBridge" }, statuses: { enabled: "Activé", disabled: "Désactivé", failed: "Échec", success: "Succès" },

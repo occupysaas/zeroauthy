@@ -198,7 +198,7 @@ const tr: MessageSchema = {
     setup: "Kurulum (JSON, salt yazılır)", setupHint: "Kimlik bilgileri mühürlenir ve bir daha asla gösterilmez. Saklanan kurulumu korumak için boş bırakın.",
   },
   events: {
-    title: "Etkinlik akışları", create: "Etkinlik akışı oluştur", edit: "Etkinlik akışını düzenle", back: "Etkinlik akışlarına geri dön", backStream: "Akışa geri dön", name: "Ad", destination: "Hedef", status: "Durum", failures: "Başarısız teslimatlar", controls: "Kontroller",
+    title: "Etkinlik akışları", create: "Etkinlik akışı oluştur", edit: "Etkinlik akışını düzenle", backStream: "Akışa geri dön", name: "Ad", destination: "Hedef", status: "Durum", failures: "Başarısız teslimatlar", controls: "Kontroller",
     listHint: "Kiracı değişikliklerine abone olun ve bunları bir web kancasına veya Eyleme teslim edin. Başarısızlık sayıları yalnızca tutulan başarısız teslimatları içerir.",
     unavailable: "Bu depolama sağlayıcısı olay akışlarını veya teslimatlarını desteklemiyor.", empty: "Hiçbir olay akışı yapılandırılmadı.",
     destinations: { webhook: "Web kancası", action: "Eylem", eventbridge: "Amazon EventBridge" }, statuses: { enabled: "Etkin", disabled: "Devre dışı", failed: "Başarısız", success: "Başarı" },

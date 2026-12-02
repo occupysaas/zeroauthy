@@ -197,7 +197,7 @@ const hu: Translated<MessageSchema> = {
     setup: "Beállítás (JSON, csak írható)", setupHint: "A hitelesítő adatok lezárva tárolódnak, és többé nem jelennek meg. Hagyja üresen a tárolt beállítás megtartásához.",
   },
   events: {
-    title: "Eseményfolyamok", create: "Eseményfolyam létrehozása", edit: "Eseményfolyam szerkesztése", back: "Vissza az eseményfolyamokhoz", backStream: "Vissza a folyamhoz", name: "Név", destination: "Cél", status: "Állapot", failures: "Sikertelen kézbesítések", controls: "Vezérlők",
+    title: "Eseményfolyamok", create: "Eseményfolyam létrehozása", edit: "Eseményfolyam szerkesztése", backStream: "Vissza a folyamhoz", name: "Név", destination: "Cél", status: "Állapot", failures: "Sikertelen kézbesítések", controls: "Vezérlők",
     listHint: "Iratkozzon fel a bérlő módosításaira, és kézbesítse őket webhooknak vagy Actionnek. A hibaszámok csak a megőrzött sikertelen kézbesítéseket tartalmazzák.",
     unavailable: "Ez a tárolószolgáltató nem támogatja az eseményfolyamokat és kézbesítéseket.", empty: "Nincs beállított eseményfolyam.",
     destinations: { webhook: "Webhook", action: "Action", eventbridge: "Amazon EventBridge" }, statuses: { enabled: "Engedélyezve", disabled: "Letiltva", failed: "Sikertelen", success: "Sikeres" },
