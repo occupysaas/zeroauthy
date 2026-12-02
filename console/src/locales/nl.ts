@@ -184,7 +184,7 @@ const nl: Translated<MessageSchema> = {
     },
     title: "Formulieren", hint: "Formulieren verzamelen informatie tijdens het inloggen: een actie roept api.prompt.render(formId) aan en wordt hervat met event.prompt. Stromen worden tussen de stappen uitgevoerd. Definities gebruiken de JSON van Auth0 en worden gevalideerd aan de hand van de schema's wanneer u opslaat.",
     unavailable: "Deze opslagprovider ondersteunt geen formulieren en stromen.", forms: "Formulieren", flows: "Stromen", vault: "Kluisverbindingen",
-    createForm: "Formulier maken", editForm: "Formulier bewerken", createFlow: "Creëer stroom", editFlow: "Stroom bewerken", createVault: "Maak een kluisverbinding", editVault: "Kluisverbinding bewerken", back: "Terug naar formulieren",
+    createForm: "Formulier maken", editForm: "Formulier bewerken", createFlow: "Creëer stroom", editFlow: "Stroom bewerken", createVault: "Maak een kluisverbinding", editVault: "Kluisverbinding bewerken",
     name: "Naam", id: "ID", updated: "Bijgewerkt", executed: "Laatst geëxecuteerd", never: "Nooit", controls: "Controles", app: "App", ready: "Klaar", yes: "Ja", no: "Nee", status: "Status", created: "Gemaakt",
     noForms: "Nog geen formulieren.", noFlows: "Nog geen stromen.", noVault: "Nog geen kluisverbindingen.", storedOnly: "alleen opgeslagen",
     delete: "Verwijderen", deleted: "Verwijderd.", deleteTitle: "{name} verwijderen?", deleteHint: "Dit kan niet ongedaan worden gemaakt. Een stroom die een formulier nog steeds uitvoert, kan niet worden verwijderd.", saved: "Opgeslagen.", save: "Opslaan",

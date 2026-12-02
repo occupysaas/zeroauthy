@@ -171,13 +171,21 @@ export const routes: RouteRecordRaw[] = [
     component: EventStreamsList,
     children: [{ path: 'new', name: 'event-stream-new', component: EventStreamEdit }, { path: ':id', name: 'event-stream-edit', component: EventStreamEdit }],
   },
-  { path: '/t/:tenant/forms', name: 'forms', component: FormsHome },
-  { path: '/t/:tenant/forms/new', name: 'form-new', component: FormEdit },
-  { path: '/t/:tenant/forms/:id', name: 'form-edit', component: FormEdit },
-  { path: '/t/:tenant/flows/new', name: 'flow-new', component: FlowEdit },
-  { path: '/t/:tenant/flows/vault/new', name: 'vault-new', component: VaultEdit },
-  { path: '/t/:tenant/flows/vault/:id', name: 'vault-edit', component: VaultEdit },
-  { path: '/t/:tenant/flows/:id', name: 'flow-edit', component: FlowEdit },
+  {
+    // Flows and vault connections keep their own URLs: the children's
+    // absolute paths open them as modals over the Forms page.
+    path: '/t/:tenant/forms',
+    name: 'forms',
+    component: FormsHome,
+    children: [
+      { path: '/t/:tenant/forms/new', name: 'form-new', component: FormEdit },
+      { path: '/t/:tenant/forms/:id', name: 'form-edit', component: FormEdit },
+      { path: '/t/:tenant/flows/new', name: 'flow-new', component: FlowEdit },
+      { path: '/t/:tenant/flows/vault/new', name: 'vault-new', component: VaultEdit },
+      { path: '/t/:tenant/flows/vault/:id', name: 'vault-edit', component: VaultEdit },
+      { path: '/t/:tenant/flows/:id', name: 'flow-edit', component: FlowEdit },
+    ],
+  },
   { path: '/t/:tenant/event-streams/:id/deliveries', name: 'event-deliveries', component: EventDeliveries },
   { path: '/t/:tenant/actions-logs', name: 'actions-logs', component: ActionsLogs },
   { path: '/t/:tenant/actions/executions/:id', name: 'execution-view', component: ExecutionView },

@@ -183,7 +183,7 @@ const ca: Translated<MessageSchema> = {
     },
     title: "Formularis", hint: "Els formularis recullen informació durant l’inici de sessió: una Action crida api.prompt.render(formId) i es reprèn amb event.prompt. Els fluxos s’executen entre passos. Les definicions fan servir el JSON d’Auth0 i es validen amb els seus esquemes en desar.",
     unavailable: "Aquest proveïdor d’emmagatzematge no admet formularis ni fluxos.", forms: "Formularis", flows: "Fluxos", vault: "Connexions del magatzem segur",
-    createForm: "Crea un formulari", editForm: "Edita el formulari", createFlow: "Crea un flux", editFlow: "Edita el flux", createVault: "Crea una connexió del magatzem segur", editVault: "Edita la connexió del magatzem segur", back: "Torna als formularis",
+    createForm: "Crea un formulari", editForm: "Edita el formulari", createFlow: "Crea un flux", editFlow: "Edita el flux", createVault: "Crea una connexió del magatzem segur", editVault: "Edita la connexió del magatzem segur",
     name: "Nom", id: "ID", updated: "Actualitzat", executed: "Última execució", never: "Mai", controls: "Controls", app: "Aplicació", ready: "A punt", yes: "Sí", no: "No", status: "Estat", created: "Creat",
     noForms: "Encara no hi ha formularis.", noFlows: "Encara no hi ha fluxos.", noVault: "Encara no hi ha connexions del magatzem segur.", storedOnly: "només desat",
     delete: "Suprimeix", deleted: "Suprimit.", deleteTitle: "Voleu suprimir {name}?", deleteHint: "Aquesta acció no es pot desfer. No es pot suprimir un flux que encara executi un formulari.", saved: "Desat.", save: "Desa",

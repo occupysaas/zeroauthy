@@ -184,7 +184,7 @@ const sv: Translated<MessageSchema> = {
     },
     title: "Blanketter", hint: "Formulär samlar in information under inloggning: en åtgärd anropar api.prompt.render(formId) och återupptas med event.prompt.. Flöden körs mellan stegen. Definitioner använder Auth0:s JSON och valideras mot dess scheman när du sparar.",
     unavailable: "Denna lagringsleverantör stöder inte formulär och flöden.", forms: "Blanketter", flows: "Flöden", vault: "Valvanslutningar",
-    createForm: "Skapa formulär", editForm: "Redigera formulär", createFlow: "Skapa flöde", editFlow: "Redigera flöde", createVault: "Skapa valv-anslutning", editVault: "Redigera valv-anslutning", back: "Tillbaka till formulär",
+    createForm: "Skapa formulär", editForm: "Redigera formulär", createFlow: "Skapa flöde", editFlow: "Redigera flöde", createVault: "Skapa valv-anslutning", editVault: "Redigera valv-anslutning",
     name: "Namn", id: "ID", updated: "Uppdaterad", executed: "Senast avrättad", never: "Aldrig", controls: "Kontroller", app: "App", ready: "Klar", yes: "Ja", no: "Nej", status: "Status", created: "Skapad",
     noForms: "Inga formulär ännu.", noFlows: "Inga flöden än.", noVault: "Inga valvanslutningar än.", storedOnly: "endast lagras",
     delete: "Ta bort", deleted: "Raderad.", deleteTitle: "Ta bort {name}?", deleteHint: "Detta kan inte ångras. Ett flöde som ett formulär fortfarande kör kan inte tas bort.", saved: "Sparad.", save: "Spara",

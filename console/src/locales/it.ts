@@ -184,7 +184,7 @@ const it: Translated<MessageSchema> = {
     },
     title: "Forme", hint: "I moduli raccolgono informazioni durante l'accesso: un'azione richiama api.prompt.render(formId) e riprende con event.prompt. I flussi vengono eseguiti tra i passaggi. Le definizioni utilizzano il JSON di Auth0 e vengono convalidate rispetto ai relativi schemi quando si salva.",
     unavailable: "Questo provider di archiviazione non supporta moduli e flussi.", forms: "Forme", flows: "Flussi", vault: "Connessioni del caveau",
-    createForm: "Crea modulo", editForm: "Modifica modulo", createFlow: "Crea flusso", editFlow: "Modifica flusso", createVault: "Crea connessione al vault", editVault: "Modifica la connessione del vault", back: "Torniamo ai moduli",
+    createForm: "Crea modulo", editForm: "Modifica modulo", createFlow: "Crea flusso", editFlow: "Modifica flusso", createVault: "Crea connessione al vault", editVault: "Modifica la connessione del vault",
     name: "Nome", id: "ID", updated: "Aggiornato", executed: "Ultimo giustiziato", never: "Mai", controls: "Controlli", app: "App", ready: "Pronto", yes: "Sì", no: "No", status: "Stato", created: "Creato",
     noForms: "Nessun modulo ancora.", noFlows: "Nessun flusso ancora.", noVault: "Nessuna connessione al vault ancora.", storedOnly: "solo memorizzato",
     delete: "Elimina", deleted: "Eliminato.", deleteTitle: "Eliminare {name}?", deleteHint: "Questa operazione non può essere annullata. Un flusso ancora in esecuzione in un modulo non può essere eliminato.", saved: "Salvato.", save: "Salva",

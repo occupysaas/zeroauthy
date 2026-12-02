@@ -183,7 +183,7 @@ const ro: Translated<MessageSchema> = {
     },
     title: "Formulare", hint: "Formularele colectează informații în timpul autentificării: o Action apelează api.prompt.render(formId) și reia execuția cu event.prompt. Fluxurile rulează între pași. Definițiile folosesc JSON-ul Auth0 și sunt validate față de schemele sale la salvare.",
     unavailable: "Acest furnizor de stocare nu acceptă formulare și fluxuri.", forms: "Formulare", flows: "Fluxuri", vault: "Conexiuni la seif",
-    createForm: "Creați un formular", editForm: "Editați formularul", createFlow: "Creați un flux", editFlow: "Editați fluxul", createVault: "Creați o conexiune la seif", editVault: "Editați conexiunea la seif", back: "Înapoi la formulare",
+    createForm: "Creați un formular", editForm: "Editați formularul", createFlow: "Creați un flux", editFlow: "Editați fluxul", createVault: "Creați o conexiune la seif", editVault: "Editați conexiunea la seif",
     name: "Nume", id: "ID", updated: "Actualizat", executed: "Ultima execuție", never: "Niciodată", controls: "Comenzi", app: "Aplicație", ready: "Pregătit", yes: "Da", no: "Nu", status: "Stare", created: "Creat",
     noForms: "Nu există încă formulare.", noFlows: "Nu există încă fluxuri.", noVault: "Nu există încă conexiuni la seif.", storedOnly: "doar stocat",
     delete: "Ștergeți", deleted: "Șters.", deleteTitle: "Ștergeți {name}?", deleteHint: "Această operație este ireversibilă. Un flux executat încă de un formular nu poate fi șters.", saved: "Salvat.", save: "Salvați",

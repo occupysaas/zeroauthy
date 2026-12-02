@@ -183,7 +183,7 @@ const id: Translated<MessageSchema> = {
     },
     title: "Formulir", hint: "Formulir mengumpulkan informasi saat masuk: Action memanggil api.prompt.render(formId) dan dilanjutkan dengan event.prompt. Alur berjalan di antara langkah. Definisi menggunakan JSON Auth0 dan divalidasi terhadap skemanya saat Anda menyimpan.",
     unavailable: "Penyedia penyimpanan ini tidak mendukung formulir dan alur.", forms: "Formulir", flows: "Alur", vault: "Koneksi vault",
-    createForm: "Buat formulir", editForm: "Edit formulir", createFlow: "Buat alur", editFlow: "Edit alur", createVault: "Buat koneksi vault", editVault: "Edit koneksi vault", back: "Kembali ke formulir",
+    createForm: "Buat formulir", editForm: "Edit formulir", createFlow: "Buat alur", editFlow: "Edit alur", createVault: "Buat koneksi vault", editVault: "Edit koneksi vault",
     name: "Nama", id: "ID", updated: "Diperbarui", executed: "Terakhir dijalankan", never: "Tidak pernah", controls: "Kontrol", app: "Aplikasi", ready: "Siap", yes: "Ya", no: "Tidak", status: "Status", created: "Dibuat",
     noForms: "Belum ada formulir.", noFlows: "Belum ada alur.", noVault: "Belum ada koneksi vault.", storedOnly: "hanya disimpan",
     delete: "Hapus", deleted: "Dihapus.", deleteTitle: "Hapus {name}?", deleteHint: "Tindakan ini tidak dapat diurungkan. Alur yang masih dijalankan formulir tidak dapat dihapus.", saved: "Disimpan.", save: "Simpan",

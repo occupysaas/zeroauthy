@@ -1,28 +1,32 @@
 import { afterEach, expect, it } from 'vitest'
 import { flushPromises, type VueWrapper } from '@vue/test-utils'
 import type { Component } from 'vue'
-import { routes } from '../../router'
-import { mountAt } from '../../test/mount'
+import { mountAt, routeNamed } from '../../test/mount'
 import type { Call, Reply } from '../../test/services'
 import { storedOnly, previewSteps } from './shared'
 const ok = (body: unknown): Reply => ({ status: 200, body })
 const wrappers: VueWrapper[] = []
 async function setup(name: string, path: string, handler: (c: Call) => Reply | Promise<Reply>) {
- const route = routes.find(r => r.name === name); expect(route, name).toBeDefined()
+ const route = routeNamed(name); expect(route, name).toBeDefined()
  const r = await mountAt(route!.component as Component, '/t/acme' + path, handler); wrappers.push(r.wrapper); return r
 }
 afterEach(() => { wrappers.splice(0).forEach(w => w.unmount()); document.body.innerHTML = '' })
 const form = { id: 'ap_1', name: 'Profile', created_at: '2026-11-28T00:00:00Z', updated_at: '2026-11-28T00:00:00Z', start: { next_node: 's1' }, ending: { resume_flow: true },
  nodes: [{ id: 's1', type: 'STEP', config: { components: [{ id: 'first', category: 'FIELD', type: 'TEXT', label: 'First name' }, { id: 'h', category: 'BLOCK', type: 'HTML', config: { content: '<b>Bold</b><script>x()</script>' } }, { id: 'card', category: 'FIELD', type: 'PAYMENT' }] } }] }
 
-it('lists forms, flows and vault connections, marking stored-only apps', async () => {
- const { wrapper: w } = await setup('forms', '/forms', c => {
+it('lists forms, flows and vault connections in their tabs, marking stored-only apps', async () => {
+ const handler = (c: Call) => {
   const u = new URL(c.url)
   if(u.pathname.endsWith('/forms')) return ok([{ id: 'ap_1', name: 'Profile', created_at: 'x', updated_at: 'y' }])
   if(u.pathname.endsWith('/vault/connections')) return ok([{ id: 'ac_1', app_id: 'SLACK', name: 'Chat', ready: false, fingerprint: 'f', created_at: 'x', updated_at: 'y' }])
   return ok([{ id: 'af_1', name: 'Greet', created_at: 'x', updated_at: 'y' }])
- })
- expect(w.text()).toContain('Profile'); expect(w.text()).toContain('Greet'); expect(w.text()).toContain('Chat'); expect(w.text()).toContain('stored only')
+ }
+ const { wrapper: forms } = await setup('forms', '/forms', handler)
+ expect(forms.text()).toContain('Profile')
+ const { wrapper: flows } = await setup('forms', '/forms?tab=flows', handler)
+ expect(flows.text()).toContain('Greet')
+ const { wrapper: vault } = await setup('forms', '/forms?tab=vault', handler)
+ expect(vault.text()).toContain('Chat'); expect(vault.text()).toContain('stored only')
 })
 
 it('edits a form as JSON and previews steps without interpreting HTML', async () => {

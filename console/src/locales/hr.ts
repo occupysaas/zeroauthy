@@ -183,7 +183,7 @@ const hr: Translated<MessageSchema> = {
     },
     title: "Obrasci", hint: "Obrasci prikupljaju podatke tijekom prijave: Action poziva api.prompt.render(formId) i nastavlja s event.prompt. Tijekovi se izvršavaju između koraka. Definicije koriste Auth0 JSON i pri spremanju se provjeravaju prema njegovim shemama.",
     unavailable: "Ovaj davatelj pohrane ne podržava obrasce i tijekove.", forms: "Obrasci", flows: "Tijekovi", vault: "Veze trezora",
-    createForm: "Stvori obrazac", editForm: "Uredi obrazac", createFlow: "Stvori tijek", editFlow: "Uredi tijek", createVault: "Stvori vezu trezora", editVault: "Uredi vezu trezora", back: "Natrag na obrasce",
+    createForm: "Stvori obrazac", editForm: "Uredi obrazac", createFlow: "Stvori tijek", editFlow: "Uredi tijek", createVault: "Stvori vezu trezora", editVault: "Uredi vezu trezora",
     name: "Naziv", id: "ID", updated: "Ažurirano", executed: "Posljednje izvršavanje", never: "Nikada", controls: "Kontrole", app: "Aplikacija", ready: "Spremno", yes: "Da", no: "Ne", status: "Status", created: "Stvoreno",
     noForms: "Još nema obrazaca.", noFlows: "Još nema tijekova.", noVault: "Još nema veza trezora.", storedOnly: "samo pohranjeno",
     delete: "Izbriši", deleted: "Izbrisano.", deleteTitle: "Želite li izbrisati {name}?", deleteHint: "Ovo se ne može poništiti. Tijek koji obrazac još izvršava ne može se izbrisati.", saved: "Spremljeno.", save: "Spremi",

@@ -183,7 +183,7 @@ const sk: Translated<MessageSchema> = {
     },
     title: "Formuláre", hint: "Formuláre zhromažďujú informácie počas prihlásenia: akcia zavolá api.prompt.render(formId) a pokračuje s event.prompt. Toky sa spúšťajú medzi krokmi. Definície používajú JSON Auth0 a pri ukladaní sa overujú podľa jeho schém.",
     unavailable: "Tento poskytovateľ úložiska nepodporuje formuláre a toky.", forms: "Formuláre", flows: "Toky", vault: "Pripojenia trezora",
-    createForm: "Vytvoriť formulár", editForm: "Upraviť formulár", createFlow: "Vytvoriť tok", editFlow: "Upraviť tok", createVault: "Vytvoriť pripojenie trezora", editVault: "Upraviť pripojenie trezora", back: "Späť na formuláre",
+    createForm: "Vytvoriť formulár", editForm: "Upraviť formulár", createFlow: "Vytvoriť tok", editFlow: "Upraviť tok", createVault: "Vytvoriť pripojenie trezora", editVault: "Upraviť pripojenie trezora",
     name: "Názov", id: "ID", updated: "Aktualizované", executed: "Naposledy vykonané", never: "Nikdy", controls: "Ovládacie prvky", app: "Aplikácia", ready: "Pripravené", yes: "Áno", no: "Nie", status: "Stav", created: "Vytvorené",
     noForms: "Zatiaľ žiadne formuláre.", noFlows: "Zatiaľ žiadne toky.", noVault: "Zatiaľ žiadne pripojenia trezora.", storedOnly: "iba uložené",
     delete: "Odstrániť", deleted: "Odstránené.", deleteTitle: "Odstrániť {name}?", deleteHint: "Túto akciu nemožno vrátiť späť. Tok, ktorý formulár stále používa, nemožno odstrániť.", saved: "Uložené.", save: "Uložiť",

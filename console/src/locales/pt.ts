@@ -184,7 +184,7 @@ const pt: Translated<MessageSchema> = {
     },
     title: "Formulários", hint: "Os formulários coletam informações durante o login: uma ação chama api.prompt.render(formId) e retoma com event.prompt. Os fluxos são executados entre as etapas. As definições usam o JSON do Auth0 e são validadas em seus esquemas quando você salva.",
     unavailable: "Este provedor de armazenamento não oferece suporte a formulários e fluxos.", forms: "Formulários", flows: "Fluxos", vault: "Conexões do cofre",
-    createForm: "Criar formulário", editForm: "Editar formulário", createFlow: "Criar fluxo", editFlow: "Editar fluxo", createVault: "Criar conexão de cofre", editVault: "Editar conexão do vault", back: "Voltar aos formulários",
+    createForm: "Criar formulário", editForm: "Editar formulário", createFlow: "Criar fluxo", editFlow: "Editar fluxo", createVault: "Criar conexão de cofre", editVault: "Editar conexão do vault",
     name: "Nome", id: "ID", updated: "Atualizado", executed: "Última execução", never: "Nunca", controls: "Controles", app: "Aplicativo", ready: "Pronto", yes: "Sim", no: "Não", status: "Estado", created: "Criado",
     noForms: "Ainda não há formulários.", noFlows: "Ainda não há fluxos.", noVault: "Ainda não há conexões de cofre.", storedOnly: "armazenado apenas",
     delete: "Excluir", deleted: "Excluído.", deleteTitle: "Excluir {name}?", deleteHint: "Isto não pode ser desfeito. Um fluxo que um formulário ainda executa não pode ser excluído.", saved: "Salvo.", save: "Salvar",

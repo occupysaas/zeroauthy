@@ -184,7 +184,7 @@ const tr: MessageSchema = {
     },
     title: "Formlar", hint: "Formlar oturum açma sırasında bilgi toplar: Bir Eylem api.prompt.render(formId) öğesini çağırır ve event.prompt ile devam eder. Akışlar adımlar arasında çalışır. Tanımlar Auth0'ün JSON'ünü kullanır ve kaydettiğinizde şemalarına göre doğrulanır.",
     unavailable: "Bu depolama sağlayıcısı formları ve akışları desteklemiyor.", forms: "Formlar", flows: "Akışlar", vault: "Kasa bağlantıları",
-    createForm: "Form oluştur", editForm: "Formu düzenle", createFlow: "Akış oluştur", editFlow: "Akışı düzenle", createVault: "Kasa bağlantısı oluştur", editVault: "Kasa bağlantısını düzenle", back: "Formlara geri dön",
+    createForm: "Form oluştur", editForm: "Formu düzenle", createFlow: "Akış oluştur", editFlow: "Akışı düzenle", createVault: "Kasa bağlantısı oluştur", editVault: "Kasa bağlantısını düzenle",
     name: "Ad", id: "ID", updated: "Güncellendi", executed: "Son yürütülen", never: "Asla", controls: "Kontroller", app: "Uygulama", ready: "Hazır", yes: "Evet", no: "Hayır", status: "Durum", created: "Oluşturuldu",
     noForms: "Henüz form yok.", noFlows: "Henüz akış yok.", noVault: "Henüz kasa bağlantısı yok.", storedOnly: "yalnızca saklandı",
     delete: "Sil", deleted: "Silindi.", deleteTitle: "{name} silinsin mi?", deleteHint: "Bu geri alınamaz. Bir formun hâlâ çalıştığı akış silinemez.", saved: "Kaydedildi.", save: "Kaydet",

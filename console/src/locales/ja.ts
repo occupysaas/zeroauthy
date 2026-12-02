@@ -184,7 +184,7 @@ const ja: MessageSchema = {
     },
     title: "フォーム", hint: "フォームはログイン中に情報を収集します。アクションは api.prompt.render(formId) を呼び出し、event.prompt で再開します。フローはステップ間で実行されます。定義は Auth0 の JSON を使用し、保存時にそのスキーマに対して検証されます。",
     unavailable: "このストレージ プロバイダーはフォームとフローをサポートしていません。", forms: "フォーム", flows: "フロー", vault: "ボールト接続",
-    createForm: "フォームの作成", editForm: "フォームの編集", createFlow: "フローの作成", editFlow: "編集フロー", createVault: "ボールト接続の作成", editVault: "ボールト接続の編集", back: "フォームに戻る",
+    createForm: "フォームの作成", editForm: "フォームの編集", createFlow: "フローの作成", editFlow: "編集フロー", createVault: "ボールト接続の作成", editVault: "ボールト接続の編集",
     name: "名前", id: "ID", updated: "更新されました", executed: "最後に実行された", never: "決してしない", controls: "コントロール", app: "アプリ", ready: "準備完了", yes: "はい", no: "いいえ", status: "ステータス", created: "作成されました",
     noForms: "まだフォームがありません。", noFlows: "まだフローはありません。", noVault: "まだボールト接続がありません。", storedOnly: "保管のみ",
     delete: "削除", deleted: "削除されました。", deleteTitle: "{name} を削除しますか?", deleteHint: "これを元に戻すことはできません。フォームがまだ実行中のフローは削除できません。", saved: "保存されました。", save: "保存",

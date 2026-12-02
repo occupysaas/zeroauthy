@@ -184,7 +184,7 @@ const pl: Translated<MessageSchema> = {
     },
     title: "Formularze", hint: "Formularze zbierają informacje podczas logowania: Akcja wywołuje api.prompt.render(formId) i wznawia działanie event.prompt.. Przepływy przebiegają pomiędzy krokami. Definicje korzystają z formatu JSON Auth0 i podczas zapisywania są sprawdzane pod kątem jego schematów.",
     unavailable: "Ten dostawca magazynu nie obsługuje formularzy i przepływów.", forms: "Formularze", flows: "Przepływy", vault: "Połączenia skarbców",
-    createForm: "Utwórz formularz", editForm: "Edytuj formularz", createFlow: "Utwórz przepływ", editFlow: "Edytuj przepływ", createVault: "Utwórz połączenie z skarbcem", editVault: "Edytuj połączenie skarbca", back: "Powrót do formularzy",
+    createForm: "Utwórz formularz", editForm: "Edytuj formularz", createFlow: "Utwórz przepływ", editFlow: "Edytuj przepływ", createVault: "Utwórz połączenie z skarbcem", editVault: "Edytuj połączenie skarbca",
     name: "Nazwa", id: "ID", updated: "Zaktualizowano", executed: "Ostatnia egzekucja", never: "Nigdy", controls: "Sterowanie", app: "Aplikacja", ready: "Gotowy", yes: "Tak", no: "Nie", status: "Stan", created: "Utworzono",
     noForms: "Nie ma jeszcze formularzy.", noFlows: "Nie ma jeszcze żadnych przepływów.", noVault: "Nie ma jeszcze połączeń z skarbcem.", storedOnly: "tylko zapisane",
     delete: "Usuń", deleted: "Usunięto.", deleteTitle: "Usunąć {name}?", deleteHint: "Tego nie można cofnąć. Nie można usunąć przepływu, w którym nadal działa formularz.", saved: "Zapisano.", save: "Zapisz",

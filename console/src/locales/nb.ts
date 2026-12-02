@@ -183,7 +183,7 @@ const nb: Translated<MessageSchema> = {
     },
     title: "Skjemaer", hint: "Skjemaer samler informasjon under innlogging: en Action kaller api.prompt.render(formId) og fortsetter med event.prompt. Flyter kjøres mellom trinnene. Definisjonene bruker Auth0s JSON og valideres mot skjemaene ved lagring.",
     unavailable: "Denne lagringsleverandøren støtter ikke skjemaer og flyter.", forms: "Skjemaer", flows: "Flyter", vault: "Hvelvtilkoblinger",
-    createForm: "Opprett skjema", editForm: "Rediger skjema", createFlow: "Opprett flyt", editFlow: "Rediger flyt", createVault: "Opprett hvelvtilkobling", editVault: "Rediger hvelvtilkobling", back: "Tilbake til skjemaer",
+    createForm: "Opprett skjema", editForm: "Rediger skjema", createFlow: "Opprett flyt", editFlow: "Rediger flyt", createVault: "Opprett hvelvtilkobling", editVault: "Rediger hvelvtilkobling",
     name: "Navn", id: "ID", updated: "Oppdatert", executed: "Sist kjørt", never: "Aldri", controls: "Kontroller", app: "App", ready: "Klar", yes: "Ja", no: "Nei", status: "Status", created: "Opprettet",
     noForms: "Ingen skjemaer ennå.", noFlows: "Ingen flyter ennå.", noVault: "Ingen hvelvtilkoblinger ennå.", storedOnly: "bare lagret",
     delete: "Slett", deleted: "Slettet.", deleteTitle: "Slette {name}?", deleteHint: "Dette kan ikke angres. En flyt som et skjema fortsatt kjører, kan ikke slettes.", saved: "Lagret.", save: "Lagre",

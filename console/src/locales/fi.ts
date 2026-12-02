@@ -183,7 +183,7 @@ const fi: Translated<MessageSchema> = {
     },
     title: "Lomakkeet", hint: "Lomakkeet keräävät tietoja kirjautumisen aikana: Action kutsuu api.prompt.render(formId) ja jatkaa event.prompt-arvolla. Työnkulut suoritetaan vaiheiden välillä. Määritykset käyttävät Auth0:n JSON-muotoa ja ne tarkistetaan sen skeemoja vasten tallennettaessa.",
     unavailable: "Tämä tallennuspalveluntarjoaja ei tue lomakkeita ja työnkulkuja.", forms: "Lomakkeet", flows: "Työnkulut", vault: "Holviyhteydet",
-    createForm: "Luo lomake", editForm: "Muokkaa lomaketta", createFlow: "Luo työnkulku", editFlow: "Muokkaa työnkulkua", createVault: "Luo holviyhteys", editVault: "Muokkaa holviyhteyttä", back: "Takaisin lomakkeisiin",
+    createForm: "Luo lomake", editForm: "Muokkaa lomaketta", createFlow: "Luo työnkulku", editFlow: "Muokkaa työnkulkua", createVault: "Luo holviyhteys", editVault: "Muokkaa holviyhteyttä",
     name: "Nimi", id: "Tunnus", updated: "Päivitetty", executed: "Viimeksi suoritettu", never: "Ei koskaan", controls: "Hallinta", app: "Sovellus", ready: "Valmis", yes: "Kyllä", no: "Ei", status: "Tila", created: "Luotu",
     noForms: "Ei vielä lomakkeita.", noFlows: "Ei vielä työnkulkuja.", noVault: "Ei vielä holviyhteyksiä.", storedOnly: "vain tallennettu",
     delete: "Poista", deleted: "Poistettu.", deleteTitle: "Poistetaanko {name}?", deleteHint: "Tätä ei voi kumota. Lomakkeen yhä käyttämää työnkulkua ei voi poistaa.", saved: "Tallennettu.", save: "Tallenna",

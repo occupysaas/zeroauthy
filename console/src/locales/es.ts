@@ -184,7 +184,7 @@ const es: Translated<MessageSchema> = {
     },
     title: "Formularios", hint: "Los formularios recopilan información durante el inicio de sesión: una acción llama a api.prompt.render(formId) y se reanuda con event.prompt.. Los flujos se ejecutan entre pasos. Las definiciones utilizan JSON de Auth0 y se validan con sus esquemas cuando se guardan.",
     unavailable: "Este proveedor de almacenamiento no admite formularios ni flujos.", forms: "Formularios", flows: "Flujos", vault: "Conexiones de bóveda",
-    createForm: "Crear formulario", editForm: "Editar formulario", createFlow: "Crear flujo", editFlow: "Editar flujo", createVault: "Crear conexión de bóveda", editVault: "Editar conexión de bóveda", back: "Volver a formularios",
+    createForm: "Crear formulario", editForm: "Editar formulario", createFlow: "Crear flujo", editFlow: "Editar flujo", createVault: "Crear conexión de bóveda", editVault: "Editar conexión de bóveda",
     name: "Nombre", id: "ID", updated: "Actualizado", executed: "Última ejecución", never: "nunca", controls: "Controles", app: "Aplicación", ready: "Listo", yes: "si", no: "No", status: "Estado", created: "Creado",
     noForms: "Aún no hay formularios.", noFlows: "Aún no hay flujos.", noVault: "Aún no hay conexiones de bóveda.", storedOnly: "almacenado solamente",
     delete: "Eliminar", deleted: "Eliminado.", deleteTitle: "¿Eliminar {name}?", deleteHint: "Esto no se puede deshacer. Un flujo que aún ejecuta un formulario no se puede eliminar.", saved: "Guardado.", save: "Guardar",

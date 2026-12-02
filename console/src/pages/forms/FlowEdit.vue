@@ -9,6 +9,7 @@ import Banner from '../../ui/Banner.vue'
 import Button from '../../ui/Button.vue'
 import CodeBlock from '../../ui/CodeBlock.vue'
 import Field from '../../ui/Field.vue'
+import RouteModal from '../../ui/RouteModal.vue'
 import FlowBuilder from './builder/FlowBuilder.vue'
 import { FlowModel } from './builder/model'
 import { loadCatalog, type Catalog } from './builder/schema'
@@ -72,9 +73,7 @@ async function save() {
 }
 </script>
 <template>
- <div v-if="tenant" class="stack">
-  <RouterLink :to="{ name: 'forms', params: { tenant: tenant.name } }">{{ t('forms.back') }}</RouterLink>
-  <h1>{{ flowId ? t('forms.editFlow') : t('forms.createFlow') }}</h1>
+ <RouteModal v-if="tenant" v-slot="{ close }" :title="flowId ? t('forms.editFlow') : t('forms.createFlow')" back="forms" :back-query="{ tab: 'flows' }" full><div class="stack">
   <Banner v-if="missing" kind="warn">{{ t('forms.unavailable') }}</Banner><Banner v-else-if="error" kind="error">{{ error }}</Banner><Banner v-if="notice">{{ notice }}</Banner>
   <Banner v-if="vendor.length" kind="warn">{{ t('forms.vendorActions', { actions: vendor.join(', ') }) }}</Banner>
   <form class="stack" data-testid="flow-form" @submit.prevent="save">
@@ -86,7 +85,7 @@ async function save() {
    <Field id="flow-json" :label="t('forms.actions')" :hint="t('forms.actionsHint')"><textarea id="flow-json" v-model="json" @input="syncModel" rows="20" spellcheck="false" class="mono" :aria-invalid="!parsed" /></Field>
    <p v-if="!parsed" role="alert" class="error">{{ t('forms.actionsInvalid') }}</p>
    </div>
-   <div class="row"><Button type="submit" variant="primary" :disabled="busy || !loaded">{{ t('forms.save') }}</Button></div>
+   <div class="row"><Button type="submit" variant="primary" :disabled="busy || !loaded">{{ t('forms.save') }}</Button><Button @click="close">{{ t('cancel') }}</Button></div>
   </form>
   <section v-if="flowId" class="stack" data-testid="flow-executions"><div class="row"><h2>{{ t('forms.executions') }}</h2><span class="flex-1" /><Button @click="loadExecutions()">{{ t('retry') }}</Button></div>
    <p class="muted">{{ t('forms.executionsHint') }}</p><Banner v-if="execError" kind="error">{{ execError }}</Banner>
@@ -96,5 +95,5 @@ async function save() {
    <Button v-if="next" @click="loadExecutions(next)">{{ t('next') }}</Button>
    <div v-if="selected" class="stack"><h3>{{ t('forms.debugFor', { id: selected.id }) }}</h3><CodeBlock :title="t('forms.debug')" :code="JSON.stringify(selected.debug ?? {}, null, 2)" /></div>
   </section>
- </div><Banner v-else kind="error">{{ t('unknownTenant') }}</Banner>
+ </div></RouteModal><Banner v-else kind="error">{{ t('unknownTenant') }}</Banner>
 </template>

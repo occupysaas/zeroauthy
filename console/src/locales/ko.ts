@@ -184,7 +184,7 @@ const ko: MessageSchema = {
     },
     title: "양식", hint: "양식은 로그인 중에 정보를 수집합니다. 작업은 api.prompt.render(formId)을 호출하고 event.prompt로 다시 시작합니다. 흐름은 단계 사이에서 실행됩니다. 정의는 Auth0의 JSON를 사용하며 저장 시 해당 스키마에 대해 유효성이 검사됩니다.",
     unavailable: "이 저장소 공급자는 양식 및 흐름을 지원하지 않습니다.", forms: "양식", flows: "흐름", vault: "Vault 연결",
-    createForm: "양식 만들기", editForm: "양식 편집", createFlow: "흐름 만들기", editFlow: "흐름 편집", createVault: "볼트 연결 생성", editVault: "Vault 연결 편집", back: "양식으로 돌아가기",
+    createForm: "양식 만들기", editForm: "양식 편집", createFlow: "흐름 만들기", editFlow: "흐름 편집", createVault: "볼트 연결 생성", editVault: "Vault 연결 편집",
     name: "이름", id: "ID", updated: "업데이트됨", executed: "마지막으로 실행됨", never: "절대로", controls: "컨트롤", app: "앱", ready: "준비", yes: "예", no: "아니요", status: "상태", created: "생성됨",
     noForms: "아직 양식이 없습니다.", noFlows: "아직 흐름이 없습니다.", noVault: "아직 Vault 연결이 없습니다.", storedOnly: "저장만 됨",
     delete: "삭제", deleted: "삭제되었습니다.", deleteTitle: "{name}을 삭제하시겠습니까?", deleteHint: "이 작업은 취소할 수 없습니다. 양식이 계속 실행 중인 흐름은 삭제할 수 없습니다.", saved: "저장되었습니다.", save: "저장",

@@ -183,7 +183,7 @@ const cs: Translated<MessageSchema> = {
     },
     title: "Formuláře", hint: "Formuláře sbírají informace při přihlášení: Action zavolá api.prompt.render(formId) a pokračuje s event.prompt. Toky běží mezi kroky. Definice používají JSON Auth0 a při uložení se ověřují podle jeho schémat.",
     unavailable: "Tento poskytovatel úložiště nepodporuje formuláře a toky.", forms: "Formuláře", flows: "Toky", vault: "Připojení trezoru",
-    createForm: "Vytvořit formulář", editForm: "Upravit formulář", createFlow: "Vytvořit tok", editFlow: "Upravit tok", createVault: "Vytvořit připojení trezoru", editVault: "Upravit připojení trezoru", back: "Zpět na formuláře",
+    createForm: "Vytvořit formulář", editForm: "Upravit formulář", createFlow: "Vytvořit tok", editFlow: "Upravit tok", createVault: "Vytvořit připojení trezoru", editVault: "Upravit připojení trezoru",
     name: "Název", id: 'ID', updated: "Aktualizováno", executed: "Naposledy spuštěno", never: "Nikdy", controls: "Ovládání", app: "Aplikace", ready: "Připraveno", yes: "Ano", no: "Ne", status: "Stav", created: "Vytvořeno",
     noForms: "Zatím žádné formuláře.", noFlows: "Zatím žádné toky.", noVault: "Zatím žádná připojení trezoru.", storedOnly: "pouze uloženo",
     delete: "Odstranit", deleted: "Odstraněno.", deleteTitle: "Odstranit {name}?", deleteHint: "Tuto akci nelze vrátit. Tok, který stále používá formulář, nelze odstranit.", saved: "Uloženo.", save: "Uložit",

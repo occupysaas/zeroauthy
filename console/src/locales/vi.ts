@@ -183,7 +183,7 @@ const vi: Translated<MessageSchema> = {
     },
     title: "Biểu mẫu", hint: "Biểu mẫu thu thập thông tin trong khi đăng nhập: Action gọi api.prompt.render(formId) và tiếp tục với event.prompt. Luồng chạy giữa các bước. Định nghĩa sử dụng JSON của Auth0 và được xác thực theo lược đồ của Auth0 khi bạn lưu.",
     unavailable: "Nhà cung cấp lưu trữ này không hỗ trợ biểu mẫu và luồng.", forms: "Biểu mẫu", flows: "Luồng", vault: "Kết nối kho bí mật",
-    createForm: "Tạo biểu mẫu", editForm: "Chỉnh sửa biểu mẫu", createFlow: "Tạo luồng", editFlow: "Chỉnh sửa luồng", createVault: "Tạo kết nối kho bí mật", editVault: "Chỉnh sửa kết nối kho bí mật", back: "Quay lại biểu mẫu",
+    createForm: "Tạo biểu mẫu", editForm: "Chỉnh sửa biểu mẫu", createFlow: "Tạo luồng", editFlow: "Chỉnh sửa luồng", createVault: "Tạo kết nối kho bí mật", editVault: "Chỉnh sửa kết nối kho bí mật",
     name: "Tên", id: "ID", updated: "Đã cập nhật", executed: "Thực thi lần cuối", never: "Không bao giờ", controls: "Điều khiển", app: "Ứng dụng", ready: "Sẵn sàng", yes: "Có", no: "Không", status: "Trạng thái", created: "Đã tạo",
     noForms: "Chưa có biểu mẫu.", noFlows: "Chưa có luồng.", noVault: "Chưa có kết nối kho bí mật.", storedOnly: "chỉ lưu",
     delete: "Xóa", deleted: "Đã xóa.", deleteTitle: "Xóa {name}?", deleteHint: "Không thể hoàn tác. Không thể xóa luồng mà biểu mẫu vẫn đang chạy.", saved: "Đã lưu.", save: "Lưu",

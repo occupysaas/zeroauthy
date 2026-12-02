@@ -184,7 +184,7 @@ const fr: Translated<MessageSchema> = {
     },
     title: "Formulaires", hint: "Les formulaires collectent des informations lors de la connexion : une action appelle api.prompt.render(formId) et reprend avec event.prompt.. Les flux s'exécutent entre les étapes. Les définitions utilisent le JSON de Auth0 et sont validées par rapport à ses schémas lorsque vous enregistrez.",
     unavailable: "Ce fournisseur de stockage ne prend pas en charge les formulaires et les flux.", forms: "Formulaires", flows: "Flux", vault: "Connexions au coffre-fort",
-    createForm: "Créer un formulaire", editForm: "Modifier le formulaire", createFlow: "Créer un flux", editFlow: "Modifier le flux", createVault: "Créer une connexion au coffre-fort", editVault: "Modifier la connexion au coffre-fort", back: "Retour aux formulaires",
+    createForm: "Créer un formulaire", editForm: "Modifier le formulaire", createFlow: "Créer un flux", editFlow: "Modifier le flux", createVault: "Créer une connexion au coffre-fort", editVault: "Modifier la connexion au coffre-fort",
     name: "Nom", id: "ID", updated: "Mis à jour", executed: "Dernière exécution", never: "Jamais", controls: "Contrôles", app: "Application", ready: "Prêt", yes: "Oui", no: "Non", status: "Statut", created: "Créé",
     noForms: "Aucun formulaire pour l'instant.", noFlows: "Aucun flux pour l'instant.", noVault: "Aucune connexion au coffre-fort pour l'instant.", storedOnly: "stocké uniquement",
     delete: "Supprimer", deleted: "Supprimé.", deleteTitle: "Supprimer {name} ?", deleteHint: "Cela ne peut pas être annulé. Un flux qu’un formulaire exécute toujours ne peut pas être supprimé.", saved: "Enregistré.", save: "Enregistrer",

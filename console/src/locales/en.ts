@@ -134,7 +134,7 @@ const en = {
     },
     title: 'Forms', hint: 'Forms collect information during login: an Action calls api.prompt.render(formId) and resumes with event.prompt. Flows run between steps. Definitions use Auth0\'s JSON and are validated against its schemas when you save.',
     unavailable: 'This storage provider does not support forms and flows.', forms: 'Forms', flows: 'Flows', vault: 'Vault connections',
-    createForm: 'Create form', editForm: 'Edit form', createFlow: 'Create flow', editFlow: 'Edit flow', createVault: 'Create vault connection', editVault: 'Edit vault connection', back: 'Back to forms',
+    createForm: 'Create form', editForm: 'Edit form', createFlow: 'Create flow', editFlow: 'Edit flow', createVault: 'Create vault connection', editVault: 'Edit vault connection',
     name: 'Name', id: 'ID', updated: 'Updated', executed: 'Last executed', never: 'Never', controls: 'Controls', app: 'App', ready: 'Ready', yes: 'Yes', no: 'No', status: 'Status', created: 'Created',
     noForms: 'No forms yet.', noFlows: 'No flows yet.', noVault: 'No vault connections yet.', storedOnly: 'stored only',
     delete: 'Delete', deleted: 'Deleted.', deleteTitle: 'Delete {name}?', deleteHint: 'This cannot be undone. A flow a form still runs cannot be deleted.', saved: 'Saved.', save: 'Save',

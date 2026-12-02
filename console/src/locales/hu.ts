@@ -183,7 +183,7 @@ const hu: Translated<MessageSchema> = {
     },
     title: "Űrlapok", hint: "Az űrlapok bejelentkezés közben gyűjtenek adatokat: egy Action meghívja az api.prompt.render(formId) függvényt, és az event.prompt értékkel folytatódik. A folyamatok a lépések között futnak. A definíciók az Auth0 JSON-ját használják, és mentéskor a sémái szerint lesznek ellenőrizve.",
     unavailable: "Ez a tárolószolgáltató nem támogatja az űrlapokat és folyamatokat.", forms: "Űrlapok", flows: "Folyamatok", vault: "Széfkapcsolatok",
-    createForm: "Űrlap létrehozása", editForm: "Űrlap szerkesztése", createFlow: "Folyamat létrehozása", editFlow: "Folyamat szerkesztése", createVault: "Széfkapcsolat létrehozása", editVault: "Széfkapcsolat szerkesztése", back: "Vissza az űrlapokhoz",
+    createForm: "Űrlap létrehozása", editForm: "Űrlap szerkesztése", createFlow: "Folyamat létrehozása", editFlow: "Folyamat szerkesztése", createVault: "Széfkapcsolat létrehozása", editVault: "Széfkapcsolat szerkesztése",
     name: "Név", id: "Azonosító", updated: "Frissítve", executed: "Utolsó végrehajtás", never: "Soha", controls: "Vezérlők", app: "Alkalmazás", ready: "Kész", yes: "Igen", no: "Nem", status: "Állapot", created: "Létrehozva",
     noForms: "Még nincsenek űrlapok.", noFlows: "Még nincsenek folyamatok.", noVault: "Még nincsenek széfkapcsolatok.", storedOnly: "csak tárolva",
     delete: "Törlés", deleted: "Törölve.", deleteTitle: "Törli ezt: {name}?", deleteHint: "Ez nem vonható vissza. Az űrlap által még használt folyamat nem törölhető.", saved: "Mentve.", save: "Mentés",

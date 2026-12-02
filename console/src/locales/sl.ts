@@ -183,7 +183,7 @@ const sl: Translated<MessageSchema> = {
     },
     title: "Obrazci", hint: "Obrazci zbirajo podatke med prijavo: dejanje pokliče api.prompt.render(formId) in nadaljuje z event.prompt. Tokovi se izvajajo med koraki. Definicije uporabljajo JSON Auth0 in se ob shranjevanju preverijo glede na njegove sheme.",
     unavailable: "Ta ponudnik shrambe ne podpira obrazcev in tokov.", forms: "Obrazci", flows: "Tokovi", vault: "Povezave s trezorjem",
-    createForm: "Ustvari obrazec", editForm: "Uredi obrazec", createFlow: "Ustvari tok", editFlow: "Uredi tok", createVault: "Ustvari povezavo s trezorjem", editVault: "Uredi povezavo s trezorjem", back: "Nazaj na obrazce",
+    createForm: "Ustvari obrazec", editForm: "Uredi obrazec", createFlow: "Ustvari tok", editFlow: "Uredi tok", createVault: "Ustvari povezavo s trezorjem", editVault: "Uredi povezavo s trezorjem",
     name: "Ime", id: "ID", updated: "Posodobljeno", executed: "Nazadnje izvedeno", never: "Nikoli", controls: "Upravljanje", app: "Aplikacija", ready: "Pripravljeno", yes: "Da", no: "Ne", status: "Stanje", created: "Ustvarjeno",
     noForms: "Obrazcev še ni.", noFlows: "Tokov še ni.", noVault: "Povezav s trezorjem še ni.", storedOnly: "samo shranjeno",
     delete: "Izbriši", deleted: "Izbrisano.", deleteTitle: "Želite izbrisati {name}?", deleteHint: "Tega ni mogoče razveljaviti. Toka, ki ga obrazec še izvaja, ni mogoče izbrisati.", saved: "Shranjeno.", save: "Shrani",

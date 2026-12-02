@@ -184,7 +184,7 @@ const de: Translated<MessageSchema> = {
     },
     title: "Formulare", hint: "Formulare sammeln Informationen während der Anmeldung: Eine Aktion ruft api.prompt.render(formId) auf und wird mit event.prompt. fortgesetzt. Flows werden zwischen den Schritten ausgeführt. Definitionen verwenden den JSON-Code von Auth0 und werden beim Speichern anhand der Schemata validiert.",
     unavailable: "Dieser Speicheranbieter unterstützt keine Formulare und Flows.", forms: "Formulare", flows: "Fließt", vault: "Tresorverbindungen",
-    createForm: "Formular erstellen", editForm: "Formular bearbeiten", createFlow: "Flow erzeugen", editFlow: "Ablauf bearbeiten", createVault: "Tresorverbindung erstellen", editVault: "Tresorverbindung bearbeiten", back: "Zurück zu den Formularen",
+    createForm: "Formular erstellen", editForm: "Formular bearbeiten", createFlow: "Flow erzeugen", editFlow: "Ablauf bearbeiten", createVault: "Tresorverbindung erstellen", editVault: "Tresorverbindung bearbeiten",
     name: "Name", id: "ID", updated: "Aktualisiert", executed: "Zuletzt ausgeführt", never: "Niemals", controls: "Kontrollen", app: "App", ready: "Bereit", yes: "Ja", no: "Nein", status: "Status", created: "Erstellt",
     noForms: "Noch keine Formulare.", noFlows: "Noch keine Flows.", noVault: "Noch keine Tresorverbindungen.", storedOnly: "nur gespeichert",
     delete: "Löschen", deleted: "Gelöscht.", deleteTitle: "{name} löschen?", deleteHint: "Dies kann nicht rückgängig gemacht werden. Ein Flow, der von einem Formular noch ausgeführt wird, kann nicht gelöscht werden.", saved: "Gespeichert.", save: "Speichern",

@@ -184,7 +184,7 @@ const zh: MessageSchema = {
     },
     title: "表格", hint: "表单在登录期间收集信息：操作调用 api.prompt.render(formId) 并以 event.prompt 继续。流程在步骤之间运行。定义使用 Auth0 的 JSON，并在保存时根据其架构进行验证。",
     unavailable: "该存储提供商不支持表单和流程。", forms: "表格", flows: "流量", vault: "保险库连接",
-    createForm: "创建表格", editForm: "编辑表格", createFlow: "创建流程", editFlow: "编辑流程", createVault: "创建保管库连接", editVault: "编辑保管库连接", back: "返回表格",
+    createForm: "创建表格", editForm: "编辑表格", createFlow: "创建流程", editFlow: "编辑流程", createVault: "创建保管库连接", editVault: "编辑保管库连接",
     name: "名称", id: "ID", updated: "已更新", executed: "最后执行", never: "从来没有", controls: "控制", app: "应用程序", ready: "准备好", yes: "是", no: "否", status: "状态", created: "已创建",
     noForms: "还没有表格。", noFlows: "还没有流量。", noVault: "还没有库连接。", storedOnly: "仅存储",
     delete: "删除", deleted: "已删除。", deleteTitle: "删除{name}？", deleteHint: "此操作无法撤消。无法删除表单仍在运行的流程。", saved: "已保存。", save: "保存",

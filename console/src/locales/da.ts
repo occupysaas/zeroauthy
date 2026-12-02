@@ -183,7 +183,7 @@ const da: Translated<MessageSchema> = {
     },
     title: "Formularer", hint: "Formularer indsamler oplysninger under login: en Action kalder api.prompt.render(formId) og fortsætter med event.prompt. Forløb kører mellem trin. Definitioner bruger Auth0's JSON og valideres mod dets skemaer, når De gemmer.",
     unavailable: "Denne lagerudbyder understøtter ikke formularer og forløb.", forms: "Formularer", flows: "Forløb", vault: "Boksforbindelser",
-    createForm: "Opret formular", editForm: "Redigér formular", createFlow: "Opret forløb", editFlow: "Redigér forløb", createVault: "Opret boksforbindelse", editVault: "Redigér boksforbindelse", back: "Tilbage til formularer",
+    createForm: "Opret formular", editForm: "Redigér formular", createFlow: "Opret forløb", editFlow: "Redigér forløb", createVault: "Opret boksforbindelse", editVault: "Redigér boksforbindelse",
     name: "Navn", id: "ID", updated: "Opdateret", executed: "Sidst udført", never: "Aldrig", controls: "Kontroller", app: "App", ready: "Klar", yes: "Ja", no: "Nej", status: "Status", created: "Oprettet",
     noForms: "Ingen formularer endnu.", noFlows: "Ingen forløb endnu.", noVault: "Ingen boksforbindelser endnu.", storedOnly: "kun gemt",
     delete: "Slet", deleted: "Slettet.", deleteTitle: "Slet {name}?", deleteHint: "Dette kan ikke fortrydes. Et forløb, som en formular stadig kører, kan ikke slettes.", saved: "Gemt.", save: "Gem",
