@@ -4,11 +4,14 @@ import { useServices, useTenant } from '../../context'
 
 // Each asynchronous operation captures both the resource and tenant. An epoch
 // also rejects A→B→A replies; comparing only the final route would accept them.
-export function useActionContext() {
+// A list page under which create and edit modals open passes { list: true }:
+// its key is the tenant alone, so a modal's route neither reloads the list
+// nor discards its replies.
+export function useActionContext(opts: { list?: boolean } = {}) {
   const route = useRoute(), tenant = useTenant(), { api } = useServices()
   const id = computed(() => String(route.params.id ?? ''))
   const trigger = computed(() => String(route.params.trigger ?? ''))
-  const key = computed(() => JSON.stringify([route.fullPath, tenant.value]))
+  const key = computed(() => JSON.stringify([opts.list ? '' : route.fullPath, tenant.value]))
   let epoch = 0, alive = true
   watch(key, () => { ++epoch }, { flush: 'sync' })
   onBeforeUnmount(() => { alive = false; ++epoch })

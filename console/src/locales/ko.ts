@@ -108,7 +108,7 @@ const ko: MessageSchema = {
   },
   acl: {
     title: "네트워크 ACL", hint: "모든 요청에 대해 오름차순 우선순위로 평가되는 이 테넌트 호스트에 대한 액세스 제어 목록입니다. 첫 번째 일치가 적용됩니다. 모니터링(로그) 규칙은 일치 항목을 계산하고 평가를 계속합니다. 콘솔과 시스템 API은 영향을 받지 않습니다.",
-    unavailable: "이 스토리지 제공자는 네트워크 ACL을 지원하지 않습니다.", create: "ACL 생성", edit: "편집 ACL", back: "네트워크 ACL로 돌아가기",
+    unavailable: "이 스토리지 제공자는 네트워크 ACL을 지원하지 않습니다.", create: "ACL 생성", edit: "편집 ACL",
     priority: "우선순위", description: "설명", action: "작업", scope: "범위", active: "활성", controls: "컨트롤", yes: "예", no: "아니요",
     none: "아직 ACL이 없습니다.", delete: "삭제", deleteTitle: "ACL \"{name}\"을 삭제하시겠습니까?", deleteHint: "일치하는 요청은 나머지 규칙과 동시에 평가됩니다.", deleted: "ACL이 삭제되었습니다.", saved: "ACL 저장되었습니다.", save: "저장",
     neverMatches: "일치하지 않음: {signals}이 저장되었지만 zeroauthy에는 이를 평가할 데이터가 없습니다.", rule: "규칙(JSON)", ruleHint: "Auth0의 규칙 형태: action, scope 및 match, not_match 또는 match_all.",
@@ -184,7 +184,7 @@ const ko: MessageSchema = {
     },
     title: "양식", hint: "양식은 로그인 중에 정보를 수집합니다. 작업은 api.prompt.render(formId)을 호출하고 event.prompt로 다시 시작합니다. 흐름은 단계 사이에서 실행됩니다. 정의는 Auth0의 JSON를 사용하며 저장 시 해당 스키마에 대해 유효성이 검사됩니다.",
     unavailable: "이 저장소 공급자는 양식 및 흐름을 지원하지 않습니다.", forms: "양식", flows: "흐름", vault: "Vault 연결",
-    createForm: "양식 만들기", editForm: "양식 편집", createFlow: "흐름 만들기", editFlow: "흐름 편집", createVault: "볼트 연결 생성", editVault: "Vault 연결 편집", back: "양식으로 돌아가기",
+    createForm: "양식 만들기", editForm: "양식 편집", createFlow: "흐름 만들기", editFlow: "흐름 편집", createVault: "볼트 연결 생성", editVault: "Vault 연결 편집",
     name: "이름", id: "ID", updated: "업데이트됨", executed: "마지막으로 실행됨", never: "절대로", controls: "컨트롤", app: "앱", ready: "준비", yes: "예", no: "아니요", status: "상태", created: "생성됨",
     noForms: "아직 양식이 없습니다.", noFlows: "아직 흐름이 없습니다.", noVault: "아직 Vault 연결이 없습니다.", storedOnly: "저장만 됨",
     delete: "삭제", deleted: "삭제되었습니다.", deleteTitle: "{name}을 삭제하시겠습니까?", deleteHint: "이 작업은 취소할 수 없습니다. 양식이 계속 실행 중인 흐름은 삭제할 수 없습니다.", saved: "저장되었습니다.", save: "저장",
@@ -198,7 +198,7 @@ const ko: MessageSchema = {
     setup: "설정(JSON, 쓰기 전용)", setupHint: "자격 증명은 봉인되어 다시 표시되지 않습니다. 저장된 설정을 유지하려면 비워 두세요.",
   },
   events: {
-    title: "이벤트 스트림", create: "이벤트 스트림 생성", edit: "이벤트 스트림 편집", back: "이벤트 스트림으로 돌아가기", backStream: "스트림으로 돌아가기", name: "이름", destination: "목적지", status: "상태", failures: "배달 실패", controls: "컨트롤",
+    title: "이벤트 스트림", create: "이벤트 스트림 생성", edit: "이벤트 스트림 편집", backStream: "스트림으로 돌아가기", name: "이름", destination: "목적지", status: "상태", failures: "배달 실패", controls: "컨트롤",
     listHint: "테넌트 변경 사항을 구독하고 웹후크 또는 작업에 전달합니다. 실패 횟수에는 보관된 실패한 전달만 포함됩니다.",
     unavailable: "이 스토리지 제공자는 이벤트 스트림이나 전달을 지원하지 않습니다.", empty: "구성된 이벤트 스트림이 없습니다.",
     destinations: { webhook: "웹훅", action: "작업", eventbridge: "Amazon 이벤트브리지" }, statuses: { enabled: "사용", disabled: "사용 안 함", failed: "실패", success: "성공" },
@@ -227,7 +227,7 @@ const ko: MessageSchema = {
     executionLiveHint: "최신 실행이 먼저 나타납니다. 실시간 확인은 2초마다 실행을 지속합니다.",
     name: "이름", status: "상태", delivery: "배송", controls: "컨트롤", createStream: "로그 스트림 생성", editStream: "로그 스트림 편집",
     healthFailed: "배달 상태를 로드할 수 없습니다.", lastSuccess: "마지막으로 성공한 전송(UTC)", nextAttempt: "다음 시도(UTC)", neverDelivered: "아직 성공적인 배송이 없습니다.", notScheduled: "예정된 시도가 없습니다.", failedAttempts: "{count} 시도 실패", lastError: "마지막 오류 클래스", notDelivered: "저장만 가능합니다. 배달되지 않음", workerDelivery: "백그라운드 전달", deliveryHint: "전달은 각 스트림의 저장된 체크포인트를 따릅니다. 재개하면 체크포인트가 보존되고 전달이 다시 시도됩니다.",
-    pause: "일시중지", resume: "전송 재개", delete: "삭제", deleteTitle: "이 로그 스트림을 삭제하시겠습니까?", deleteHint: "이렇게 하면 스트림과 해당 배달 체크포인트가 제거됩니다. 저장된 로그는 보존됩니다.", noStreams: "구성된 로그 스트림이 없습니다.", backStreams: "로그 스트림으로 돌아가기",
+    pause: "일시중지", resume: "전송 재개", delete: "삭제", deleteTitle: "이 로그 스트림을 삭제하시겠습니까?", deleteHint: "이렇게 하면 스트림과 해당 배달 체크포인트가 제거됩니다. 저장된 로그는 보존됩니다.", noStreams: "구성된 로그 스트림이 없습니다.",
     cloudHint: "EventBridge 및 EventGrid 구성은 저장만 되며 전달되지 않습니다. 이러한 스트림은 일시 중지된 상태로 유지되며 재개할 수 없습니다.",
     secretHint: "자격 증명 필드는 쓰기 전용입니다. 저장된 비밀은 이 양식에 로드되지 않습니다.", keepSecret: "저장된 자격 증명을 유지하려면 비워 두세요. 대체할 경우에만 값을 입력하세요.", newSecret: "전달을 구성하려면 자격 증명을 입력하세요.",
     requiredField: "{field}을 입력합니다.", markerInput: "새 자격 증명을 입력하거나 필드를 비워 두어 저장된 값을 유지하세요.", headersInvalid: "사용자 정의 헤더는 문자열 header 및 value 필드가 있는 객체의 JSON 배열이어야 합니다.",
@@ -635,6 +635,8 @@ const ko: MessageSchema = {
   appCount: "{count} 애플리케이션",
   planned: "예정",
   menu: "메뉴",
+  sidebar: { collapse: "사이드바 닫기", open: "사이드바 열기" },
+  unsaved: { title: "저장하지 않은 변경 사항을 버리시겠습니까?", hint: "여기서 수정한 내용은 아직 저장되지 않았습니다. 닫으면 사라집니다.", discard: "변경 사항 버리기" },
   plannedWhen: { slice4: "슬라이스 4", slice5: "슬라이스 5", slice6: "슬라이스 6", later: "나중에" },
   plannedBanner: {
     label: "예정 · {when}",
@@ -1534,6 +1536,7 @@ const ko: MessageSchema = {
     nameRequired: "이름을 입력하세요.",
     nameInvalid: "문자와 숫자 사이에 단일 하이픈을 사용하세요.",
     strategy: "제공자 유형",
+    typeSearch: "연결 유형 검색", typeNone: "일치하는 연결 유형이 없습니다", typePick: "구성할 연결 유형을 선택하세요.",
     strategies: {
       'google-oauth2': "Google",
       oauth2: "커스텀 OAuth 2",

@@ -107,7 +107,7 @@ const fi: Translated<MessageSchema> = {
   },
   acl: {
     title: "Verkon ACL-luettelot", hint: "Vuokraajan isäntien käyttöoikeusluettelot arvioidaan jokaisella pyynnöllä nousevassa prioriteettijärjestyksessä; ensimmäinen osuma pätee. Seurantasäännöt (log) laskevat osumat ja jatkavat arviointia. Konsoliin ja järjestelmä-API:in ei koskaan vaikuteta.",
-    unavailable: "Tämä tallennuspalveluntarjoaja ei tue verkon ACL-luetteloita.", create: "Luo ACL", edit: "Muokkaa ACL:ää", back: "Takaisin verkon ACL-luetteloihin",
+    unavailable: "Tämä tallennuspalveluntarjoaja ei tue verkon ACL-luetteloita.", create: "Luo ACL", edit: "Muokkaa ACL:ää",
     priority: "Prioriteetti", description: "Kuvaus", action: "Toiminto", scope: "Oikeusalue", active: "Aktiivinen", controls: "Hallinta", yes: "Kyllä", no: "Ei",
     none: "Ei vielä ACL-luetteloita.", delete: "Poista", deleteTitle: "Poistetaanko ACL ”{name}”?", deleteHint: "Siihen osuneet pyynnöt arvioidaan heti jäljellä olevien sääntöjen perusteella.", deleted: "ACL poistettu.", saved: "ACL tallennettu.", save: "Tallenna",
     neverMatches: "Ei koskaan osumaa: {signals} tallennetaan, mutta zeroauthylla ei ole tietoja niiden arviointiin.", rule: "Sääntö (JSON)", ruleHint: "Auth0:n sääntömuoto: action, scope ja match, not_match tai match_all.",
@@ -183,7 +183,7 @@ const fi: Translated<MessageSchema> = {
     },
     title: "Lomakkeet", hint: "Lomakkeet keräävät tietoja kirjautumisen aikana: Action kutsuu api.prompt.render(formId) ja jatkaa event.prompt-arvolla. Työnkulut suoritetaan vaiheiden välillä. Määritykset käyttävät Auth0:n JSON-muotoa ja ne tarkistetaan sen skeemoja vasten tallennettaessa.",
     unavailable: "Tämä tallennuspalveluntarjoaja ei tue lomakkeita ja työnkulkuja.", forms: "Lomakkeet", flows: "Työnkulut", vault: "Holviyhteydet",
-    createForm: "Luo lomake", editForm: "Muokkaa lomaketta", createFlow: "Luo työnkulku", editFlow: "Muokkaa työnkulkua", createVault: "Luo holviyhteys", editVault: "Muokkaa holviyhteyttä", back: "Takaisin lomakkeisiin",
+    createForm: "Luo lomake", editForm: "Muokkaa lomaketta", createFlow: "Luo työnkulku", editFlow: "Muokkaa työnkulkua", createVault: "Luo holviyhteys", editVault: "Muokkaa holviyhteyttä",
     name: "Nimi", id: "Tunnus", updated: "Päivitetty", executed: "Viimeksi suoritettu", never: "Ei koskaan", controls: "Hallinta", app: "Sovellus", ready: "Valmis", yes: "Kyllä", no: "Ei", status: "Tila", created: "Luotu",
     noForms: "Ei vielä lomakkeita.", noFlows: "Ei vielä työnkulkuja.", noVault: "Ei vielä holviyhteyksiä.", storedOnly: "vain tallennettu",
     delete: "Poista", deleted: "Poistettu.", deleteTitle: "Poistetaanko {name}?", deleteHint: "Tätä ei voi kumota. Lomakkeen yhä käyttämää työnkulkua ei voi poistaa.", saved: "Tallennettu.", save: "Tallenna",
@@ -197,7 +197,7 @@ const fi: Translated<MessageSchema> = {
     setup: "Määritys (JSON, vain kirjoitus)", setupHint: "Tunnistetiedot salataan eikä niitä näytetä uudelleen. Säilytä tallennettu määritys jättämällä kenttä tyhjäksi.",
   },
   events: {
-    title: "Tapahtumavirrat", create: "Luo tapahtumavirta", edit: "Muokkaa tapahtumavirtaa", back: "Takaisin tapahtumavirtoihin", backStream: "Takaisin virtaan", name: "Nimi", destination: "Kohde", status: "Tila", failures: "Epäonnistuneet toimitukset", controls: "Hallinta",
+    title: "Tapahtumavirrat", create: "Luo tapahtumavirta", edit: "Muokkaa tapahtumavirtaa", backStream: "Takaisin virtaan", name: "Nimi", destination: "Kohde", status: "Tila", failures: "Epäonnistuneet toimitukset", controls: "Hallinta",
     listHint: "Tilaa vuokraajan muutokset ja toimita ne webhookiin tai Actioniin. Virhemäärät sisältävät vain säilytetyt epäonnistuneet toimitukset.",
     unavailable: "Tämä tallennuspalveluntarjoaja ei tue tapahtumavirtoja tai toimituksia.", empty: "Tapahtumavirtoja ei ole määritetty.",
     destinations: { webhook: "Webhook", action: "Action", eventbridge: "Amazon EventBridge" }, statuses: { enabled: "Käytössä", disabled: "Poistettu käytöstä", failed: "Epäonnistunut", success: "Onnistui" },
@@ -226,7 +226,7 @@ const fi: Translated<MessageSchema> = {
     executionLiveHint: "Uusimmat suoritukset näkyvät ensin. Reaaliaikainen tila tarkistaa tallennetut suoritukset 2 sekunnin välein.",
     name: "Nimi", status: "Tila", delivery: "Toimitus", controls: "Hallinta", createStream: "Luo lokivirta", editStream: "Muokkaa lokivirtaa",
     healthFailed: "Toimituksen tilan lataaminen epäonnistui.", lastSuccess: "Viimeisin onnistunut toimitus (UTC)", nextAttempt: "Seuraava yritys (UTC)", neverDelivered: "Ei vielä onnistuneita toimituksia", notScheduled: "Ei ajoitettua yritystä", failedAttempts: "{count} epäonnistunutta yritystä", lastError: "Viimeisin virheluokka", notDelivered: "Vain tallennettu; ei toimiteta", workerDelivery: "Taustatoimitus", deliveryHint: "Toimitus noudattaa kunkin virran tallennettua tarkistuspistettä. Jatkaminen säilyttää tarkistuspisteen ja yrittää toimitusta uudelleen.",
-    pause: "Keskeytä", resume: "Jatka", delete: "Poista", deleteTitle: "Poistetaanko tämä lokivirta?", deleteHint: "Tämä poistaa virran ja sen toimituksen tarkistuspisteen. Tallennetut lokit säilytetään.", noStreams: "Lokivirtoja ei ole määritetty.", backStreams: "Takaisin lokivirtoihin",
+    pause: "Keskeytä", resume: "Jatka", delete: "Poista", deleteTitle: "Poistetaanko tämä lokivirta?", deleteHint: "Tämä poistaa virran ja sen toimituksen tarkistuspisteen. Tallennetut lokit säilytetään.", noStreams: "Lokivirtoja ei ole määritetty.",
     cloudHint: "EventBridge- ja EventGrid-määritykset vain tallennetaan eikä niitä toimiteta. Nämä virrat pysyvät pysäytettyinä eikä niitä voi jatkaa.",
     secretHint: "Tunnistetietokenttiä voi vain kirjoittaa. Tallennettuja salaisuuksia ei koskaan ladata tähän lomakkeeseen.", keepSecret: "Säilytä tallennettu tunnistetieto jättämällä kenttä tyhjäksi. Syötä arvo vain korvataksesi sen.", newSecret: "Syötä tunnistetieto toimituksen määrittämiseksi.",
     requiredField: "Syötä {field}.", markerInput: "Syötä uusi tunnistetieto tai säilytä tallennettu arvo jättämällä kenttä tyhjäksi.", headersInvalid: "Mukautettujen otsakkeiden on oltava JSON-taulukko objekteista, joissa on merkkijonokentät header ja value.",
@@ -633,6 +633,8 @@ const fi: Translated<MessageSchema> = {
   appCount: "{count} sovellusta",
   planned: "Suunniteltu",
   menu: "Valikko",
+  sidebar: { collapse: "Sulje sivupalkki", open: "Avaa sivupalkki" },
+  unsaved: { title: "Hylätäänkö tallentamattomat muutokset?", hint: "Muutoksiasi ei ole vielä tallennettu. Sulkeminen hylkää ne.", discard: "Hylkää muutokset" },
   plannedWhen: { slice4: "osa 4", slice5: "osa 5", slice6: "osa 6", later: "myöhemmin" },
   plannedBanner: {
     label: "Suunniteltu · {when}",
@@ -1532,6 +1534,7 @@ const fi: Translated<MessageSchema> = {
     nameRequired: "Syötä nimi.",
     nameInvalid: "Käytä kirjaimia ja numeroita yksittäisillä yhdysmerkeillä erotettuina.",
     strategy: "Palveluntarjoajan tyyppi",
+    typeSearch: "Hae yhteystyyppejä", typeNone: "Ei vastaavaa yhteystyyppiä", typePick: "Valitse yhteystyyppi määrittääksesi sen.",
     strategies: {
       'google-oauth2': "Google",
       oauth2: "Mukautettu OAuth 2",

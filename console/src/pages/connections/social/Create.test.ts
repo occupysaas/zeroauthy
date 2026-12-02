@@ -1,6 +1,6 @@
 import { flushPromises } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
-import { apiError, mountAt } from '../../../test/mount'
+import { apiError, mountAt, chooseStrategy } from '../../../test/mount'
 import { client, connection, type Call } from '../../../test/services'
 import Create from './Create.vue'
 import { appleKey } from '../../../test/apple'
@@ -59,7 +59,7 @@ describe('Create social connection', () => {
 
   it('creates an OIDC connection once and opens it', async () => {
     const { wrapper, calls, router } = await mountAt(Create, '/t/acme/enterprise/new', (c) => apps(c) ?? { status: 201, body: connection('con_new', { strategy: 'oidc' }) })
-    await wrapper.find('input[value="oidc"]').setValue(true)
+    await chooseStrategy(wrapper, 'oidc')
     await wrapper.find('#social-name').setValue('corp')
     await wrapper.find('#social-client-id').setValue('cid')
     await wrapper.find('#social-client-secret').setValue('s3cret')

@@ -8,6 +8,14 @@ All notable changes to zeroauthy are recorded here. The format follows
 
 ### Added
 
+- Console layout polish: sidebar groups collapse and expand independently
+  (headings in bold red, remembered per browser), the sidebar closes with
+  ‹ and reopens with ☰, every create action is a button beside the page
+  title, network ACLs, log streams, event streams, forms, flows, vault
+  connections and self-service SSO create and edit in modals at their
+  existing addresses, Self-service SSO and Forms use tabs kept in the
+  address, and the enterprise connection type is a typeahead. See
+  [console](docs/console.md#screens).
 - GitHub Enterprise recipes (Plan 39e): a documented `oauth2` connection for
   signing in with GitHub Enterprise Server and GHE.com accounts, and a
   documented SAML2 Web App add-on setup for GitHub Enterprise Cloud and

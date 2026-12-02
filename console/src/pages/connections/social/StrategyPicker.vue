@@ -1,0 +1,55 @@
+<script setup lang="ts">
+import { ComboboxAnchor, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxRoot, ComboboxViewport } from 'reka-ui'
+import { computed, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
+// A typeahead over connection types: it filters on the translated name and
+// the strategy id as the operator types, and stays empty until a type is
+// chosen. Each option's body is the `item` slot, so a caller can show more
+// than the name (a provider's button, for instance).
+const props = defineProps<{ id: string; strategies: readonly string[]; label: string }>()
+const model = defineModel<string>({ required: true })
+const search = ref('')
+
+const labelOf = (s: string) => t(`social.strategies.${s}`)
+const shown = computed(() => {
+  const q = search.value.trim().toLowerCase()
+  if (!q || (model.value && q === labelOf(model.value).toLowerCase())) return props.strategies
+  return props.strategies.filter((s) => s.includes(q) || labelOf(s).toLowerCase().includes(q))
+})
+</script>
+
+<template>
+  <div class="stack">
+    <label :for="id" class="font-bold">{{ label }}</label>
+    <ComboboxRoot v-model="model" ignore-filter open-on-focus open-on-click class="relative">
+      <ComboboxAnchor class="flex">
+        <ComboboxInput
+          :id="id"
+          v-model="search"
+          class="w-full"
+          autocomplete="off"
+          spellcheck="false"
+          :placeholder="t('social.typeSearch')"
+          :display-value="(v: string) => (v ? labelOf(v) : '')"
+        />
+      </ComboboxAnchor>
+      <ComboboxContent class="absolute z-10 mt-1 max-h-72 w-full overflow-y-auto rounded border border-rule bg-surface shadow-lg" position="inline">
+        <ComboboxViewport>
+          <ComboboxEmpty class="px-3 py-2 muted">{{ t('social.typeNone') }}</ComboboxEmpty>
+          <ComboboxItem
+            v-for="s in shown"
+            :key="s"
+            :value="s"
+            :data-strategy="s"
+            class="cursor-pointer px-3 py-2 data-[highlighted]:bg-active data-[state=checked]:font-bold"
+          >
+            <slot name="item" :strategy="s" :label="labelOf(s)">{{ labelOf(s) }}</slot>
+          </ComboboxItem>
+        </ComboboxViewport>
+      </ComboboxContent>
+    </ComboboxRoot>
+  </div>
+</template>

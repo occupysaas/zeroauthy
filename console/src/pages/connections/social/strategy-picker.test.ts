@@ -1,0 +1,77 @@
+import { flushPromises, type VueWrapper } from '@vue/test-utils'
+import { afterEach, describe, expect, it } from 'vitest'
+import type { Component } from 'vue'
+import { chooseStrategy, mountAt, routeNamed } from '../../../test/mount'
+import type { Call, Reply } from '../../../test/services'
+
+const apps = (c: Call): Reply => (new URL(c.url).pathname.endsWith('/clients') ? { status: 200, body: { clients: [], total: 0 } } : { status: 404 })
+const wrappers: VueWrapper[] = []
+afterEach(() => {
+  wrappers.splice(0).forEach((w) => w.unmount())
+  document.body.innerHTML = ''
+})
+async function open(path: string) {
+  const r = await mountAt(routeNamed('enterprise-new')!.component as Component, '/t/acme' + path, apps)
+  wrappers.push(r.wrapper)
+  return r
+}
+const options = (w: VueWrapper) => w.findAll('[role=option]').map((o) => o.text())
+
+describe('enterprise connection type typeahead', () => {
+  it('shows only the picker until a type is chosen', async () => {
+    const { wrapper: w } = await open('/enterprise/new')
+    expect(w.find('input[role=combobox]').exists()).toBe(true)
+    expect(w.find('input[name=strategy]').exists()).toBe(false)
+    expect(w.find('#social-name').exists()).toBe(false)
+    expect(w.text()).toContain('Choose a connection type to configure it.')
+    expect(w.find('button[type=submit]').exists()).toBe(false)
+  })
+
+  it('filters as the user types and reveals the fields once chosen', async () => {
+    const { wrapper: w } = await open('/enterprise/new')
+    await w.get('input[role=combobox]').setValue('saml')
+    await flushPromises()
+    expect(options(w)).toEqual(['SAML'])
+    await w.get('[role=option]').trigger('click')
+    await flushPromises()
+    expect(w.find('#social-name').exists()).toBe(true)
+    expect(w.find('#saml-source').exists()).toBe(true)
+  })
+
+  it('shows an empty row when nothing matches', async () => {
+    const { wrapper: w } = await open('/enterprise/new')
+    await w.get('input[role=combobox]').setValue('zzz')
+    await flushPromises()
+    expect(options(w)).toEqual([])
+    expect(w.text()).toContain('No matching connection type')
+    expect(w.find('#social-name').exists()).toBe(false)
+  })
+
+  it('chooses with the keyboard', async () => {
+    const { wrapper: w } = await open('/enterprise/new')
+    const input = w.get('input[role=combobox]')
+    const highlighted = () => w.findAll('[data-highlighted]').map((o) => o.attributes('data-strategy'))
+    await input.trigger('focus')
+    await flushPromises()
+    expect(highlighted()).toEqual(['oidc'])
+    await input.trigger('keydown', { key: 'ArrowDown' })
+    await flushPromises()
+    expect(highlighted()).toEqual(['okta'])
+    await input.trigger('keydown', { key: 'Enter' })
+    await flushPromises()
+    expect(w.find('#okta-domain').exists()).toBe(true)
+  })
+
+  it('works through the shared test helper', async () => {
+    const { wrapper: w } = await open('/enterprise/new')
+    await chooseStrategy(w, 'okta')
+    expect(w.find('#okta-domain').exists()).toBe(true)
+  })
+
+  it('leaves social create on its radio list', async () => {
+    const r = await mountAt(routeNamed('social-new')!.component as Component, '/t/acme/social/new', apps)
+    wrappers.push(r.wrapper)
+    expect((r.wrapper.get('input[value="google-oauth2"]').element as HTMLInputElement).checked).toBe(true)
+    expect(r.wrapper.find('input[role=combobox]').exists()).toBe(false)
+  })
+})

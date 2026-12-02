@@ -12,6 +12,7 @@ import ScriptEditor from './ScriptEditor.vue'
 import MicrosoftOptions from './MicrosoftOptions.vue'
 import GitHubOptions from './GitHubOptions.vue'
 import DescriptorOptions from './DescriptorOptions.vue'
+import StrategyPicker from './StrategyPicker.vue'
 import { adfsCallback, adfsRealm, applePEM, githubFlagOptions, samlACS, samlCertificate, APPLE_IDENTIFIER, callbackURLs, defaultScript, httpsURL, MAX_SCRIPT_BYTES, NAME, socialStrategies, enterpriseStrategies, MICROSOFT_GUID, microsoftTenant, utf8Bytes, descriptorFlagsOf, descriptorOf, descriptorOptions, freeformList, type Options, type FederatedStrategy } from './social'
 
 const { t } = useI18n()
@@ -26,7 +27,8 @@ const strategies = computed(() => enterprise.value ? enterpriseStrategies : soci
 // The draft lives only in memory: the client secret is never persisted in
 // the browser.
 const draft = reactive({
-  strategy: (enterprise.value ? 'oidc' : 'google-oauth2') as FederatedStrategy,
+  // Enterprise starts with no type: its fields show once one is chosen.
+  strategy: (enterprise.value ? '' : 'google-oauth2') as FederatedStrategy | '',
   name: '',
   displayName: '',
   clientId: '',
@@ -61,7 +63,7 @@ const draft = reactive({
   freeScope: '',
   baseUrl: '',
 })
-const descriptor = computed(() => descriptorOf(draft.strategy))
+const descriptor = computed(() => (draft.strategy ? descriptorOf(draft.strategy) : undefined))
 watch(() => draft.strategy, () => {
   const d = descriptor.value
   if (d) draft.descFlags = descriptorFlagsOf(d, {})
@@ -73,7 +75,7 @@ const busy = ref(false)
 const clients = ref<Client[]>([])
 const chosen = ref<string[]>([])
 const clientsError = ref('')
-const callbacks = computed(() => (tenant.value ? callbackURLs(tenant.value, draft.strategy) : []))
+const callbacks = computed(() => (tenant.value && draft.strategy ? callbackURLs(tenant.value, draft.strategy) : []))
 
 onMounted(async () => {
   const tn = tenant.value
@@ -97,6 +99,7 @@ function need(key: string, value: string) {
 
 function validate(): boolean {
   for (const k of Object.keys(errors)) delete errors[k]
+  if (!draft.strategy) return false
   const n = draft.name.trim()
   if (!n) errors.name = t('social.nameRequired')
   else if (n.length > 128 || !NAME.test(n)) errors.name = t('social.nameInvalid')
@@ -232,15 +235,18 @@ function describedBy(id: string, key: string, hint = false): string {
     <form class="stack" novalidate @submit.prevent="submit">
       <Banner v-if="general" kind="error">{{ general }}</Banner>
       <Banner v-if="uncertain" kind="warn">{{ t('social.uncertainCreate') }}</Banner>
-      <fieldset class="stack m-0 border-0 p-0">
+      <StrategyPicker v-if="enterprise" id="enterprise-type" v-model="draft.strategy" :strategies="strategies" :label="t('social.strategy')" />
+      <fieldset v-else class="stack m-0 border-0 p-0">
         <legend class="p-0 font-bold">{{ t('social.strategy') }}</legend>
         <label v-for="s in strategies" :key="s" class="check">
           <input v-model="draft.strategy" type="radio" name="strategy" :value="s" />
           <span>{{ t(`social.strategies.${s}`) }}</span>
         </label>
-        <p v-if="draft.strategy === 'oidc'" class="muted" data-testid="oidc-subset">{{ t('social.oidcSubset') }}</p>
       </fieldset>
+      <p v-if="draft.strategy === 'oidc'" class="muted" data-testid="oidc-subset">{{ t('social.oidcSubset') }}</p>
       <RouterLink v-if="!enterprise" :to="{ name: 'enterprise-new', params: { tenant: tenant.name } }">{{ t('social.enterpriseLink') }}</RouterLink>
+      <p v-if="!draft.strategy" class="muted" data-testid="type-pick">{{ t('social.typePick') }}</p>
+      <template v-else>
       <MicrosoftOptions v-if="draft.strategy === 'windowslive' || draft.strategy === 'waad'" v-model:mode="draft.microsoftMode" v-model:tenant-domain="draft.tenantDomain" :strategy="draft.strategy" :error="errors.tenantDomain" />
       <Field id="social-name" :label="t('social.name')" :hint="t('social.nameHint')" :error="errors.name">
         <input id="social-name" v-model="draft.name" type="text" maxlength="128" autocomplete="off" spellcheck="false" :aria-invalid="!!errors.name" :aria-describedby="describedBy('social-name', 'name', true)" />
@@ -326,8 +332,9 @@ function describedBy(id: string, key: string, hint = false): string {
           <span>{{ c.name }}</span>
         </label>
       </fieldset>
+      </template>
       <div class="row">
-        <Button variant="primary" type="submit" :disabled="busy">{{ busy ? t('creating') : t('social.createSubmit') }}</Button>
+        <Button v-if="draft.strategy" variant="primary" type="submit" :disabled="busy">{{ busy ? t('creating') : t('social.createSubmit') }}</Button>
         <Button @click="close">{{ t('cancel') }}</Button>
       </div>
     </form>

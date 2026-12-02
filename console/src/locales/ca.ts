@@ -107,7 +107,7 @@ const ca: Translated<MessageSchema> = {
   },
   acl: {
     title: "ACL de xarxa", hint: "Llistes de control d’accés per als amfitrions d’aquest tenant, avaluades en cada sol·licitud per ordre ascendent de prioritat; s’aplica la primera coincidència. Les regles de monitoratge (log) compten les coincidències i permeten continuar l’avaluació. La consola i l’API del sistema mai no es veuen afectades.",
-    unavailable: "Aquest proveïdor d’emmagatzematge no admet ACL de xarxa.", create: "Crea una ACL", edit: "Edita l’ACL", back: "Torna a les ACL de xarxa",
+    unavailable: "Aquest proveïdor d’emmagatzematge no admet ACL de xarxa.", create: "Crea una ACL", edit: "Edita l’ACL",
     priority: "Prioritat", description: "Descripció", action: "Acció", scope: "Àmbit", active: "Actiu", controls: "Controls", yes: "Sí", no: "No",
     none: "Encara no hi ha ACL.", delete: "Suprimeix", deleteTitle: "Voleu suprimir l’ACL «{name}»?", deleteHint: "Les sol·licituds amb què coincidia s’avaluen immediatament amb les regles restants.", deleted: "ACL suprimida.", saved: "ACL desada.", save: "Desa",
     neverMatches: "Mai no coincideix: {signals} es desen, però zeroauthy no té dades per avaluar-los.", rule: "Regla (JSON)", ruleHint: "Format de regla d’Auth0: action, scope i match, not_match o match_all.",
@@ -183,7 +183,7 @@ const ca: Translated<MessageSchema> = {
     },
     title: "Formularis", hint: "Els formularis recullen informació durant l’inici de sessió: una Action crida api.prompt.render(formId) i es reprèn amb event.prompt. Els fluxos s’executen entre passos. Les definicions fan servir el JSON d’Auth0 i es validen amb els seus esquemes en desar.",
     unavailable: "Aquest proveïdor d’emmagatzematge no admet formularis ni fluxos.", forms: "Formularis", flows: "Fluxos", vault: "Connexions del magatzem segur",
-    createForm: "Crea un formulari", editForm: "Edita el formulari", createFlow: "Crea un flux", editFlow: "Edita el flux", createVault: "Crea una connexió del magatzem segur", editVault: "Edita la connexió del magatzem segur", back: "Torna als formularis",
+    createForm: "Crea un formulari", editForm: "Edita el formulari", createFlow: "Crea un flux", editFlow: "Edita el flux", createVault: "Crea una connexió del magatzem segur", editVault: "Edita la connexió del magatzem segur",
     name: "Nom", id: "ID", updated: "Actualitzat", executed: "Última execució", never: "Mai", controls: "Controls", app: "Aplicació", ready: "A punt", yes: "Sí", no: "No", status: "Estat", created: "Creat",
     noForms: "Encara no hi ha formularis.", noFlows: "Encara no hi ha fluxos.", noVault: "Encara no hi ha connexions del magatzem segur.", storedOnly: "només desat",
     delete: "Suprimeix", deleted: "Suprimit.", deleteTitle: "Voleu suprimir {name}?", deleteHint: "Aquesta acció no es pot desfer. No es pot suprimir un flux que encara executi un formulari.", saved: "Desat.", save: "Desa",
@@ -197,7 +197,7 @@ const ca: Translated<MessageSchema> = {
     setup: "Configuració (JSON, només d’escriptura)", setupHint: "Les credencials se segellen i no es tornen a mostrar. Deixeu el camp buit per conservar la configuració desada.",
   },
   events: {
-    title: "Fluxos d’esdeveniments", create: "Crea un flux d’esdeveniments", edit: "Edita el flux d’esdeveniments", back: "Torna als fluxos d’esdeveniments", backStream: "Torna al flux", name: "Nom", destination: "Destinació", status: "Estat", failures: "Enviaments fallits", controls: "Controls",
+    title: "Fluxos d’esdeveniments", create: "Crea un flux d’esdeveniments", edit: "Edita el flux d’esdeveniments", backStream: "Torna al flux", name: "Nom", destination: "Destinació", status: "Estat", failures: "Enviaments fallits", controls: "Controls",
     listHint: "Subscriviu-vos als canvis del tenant i envieu-los a un webhook o una Action. Els recomptes d’errors només inclouen els enviaments fallits conservats.",
     unavailable: "Aquest proveïdor d’emmagatzematge no admet fluxos d’esdeveniments ni enviaments.", empty: "No hi ha cap flux d’esdeveniments configurat.",
     destinations: { webhook: "Webhook", action: "Acció", eventbridge: "Amazon EventBridge" }, statuses: { enabled: "Activat", disabled: "Desactivat", failed: "Ha fallat", success: "Èxit" },
@@ -226,7 +226,7 @@ const ca: Translated<MessageSchema> = {
     executionLiveHint: "Les execucions més recents apareixen primer. En directe comprova les execucions desades cada 2 segons.",
     name: "Nom", status: "Estat", delivery: "Enviament", controls: "Controls", createStream: "Crea un flux de registres", editStream: "Edita el flux de registres",
     healthFailed: "No s’ha pogut carregar l’estat dels enviaments.", lastSuccess: "Últim enviament correcte (UTC)", nextAttempt: "Proper intent (UTC)", neverDelivered: "Encara no hi ha cap enviament correcte", notScheduled: "No hi ha cap intent programat", failedAttempts: "{count} intents fallits", lastError: "Classe de l’últim error", notDelivered: "Només desat; no s’envia", workerDelivery: "Enviament en segon pla", deliveryHint: "L’enviament segueix el punt de control desat de cada flux. En reprendre’l es conserva el punt de control i es torna a intentar l’enviament.",
-    pause: "Pausa", resume: "Reprèn", delete: "Suprimeix", deleteTitle: "Voleu suprimir aquest flux de registres?", deleteHint: "Això elimina el flux i el seu punt de control d’enviament. Els registres desats es conserven.", noStreams: "No hi ha cap flux de registres configurat.", backStreams: "Torna als fluxos de registres",
+    pause: "Pausa", resume: "Reprèn", delete: "Suprimeix", deleteTitle: "Voleu suprimir aquest flux de registres?", deleteHint: "Això elimina el flux i el seu punt de control d’enviament. Els registres desats es conserven.", noStreams: "No hi ha cap flux de registres configurat.",
     cloudHint: "Les configuracions d’EventBridge i EventGrid només es desen i no s’hi fan enviaments. Aquests fluxos continuen suspesos i no es poden reprendre.",
     secretHint: "Els camps de credencials són només d’escriptura. Els secrets desats mai no es carreguen en aquest formulari.", keepSecret: "Deixeu el camp buit per conservar la credencial desada. Introduïu un valor només per substituir-la.", newSecret: "Introduïu la credencial per configurar l’enviament.",
     requiredField: "Introduïu {field}.", markerInput: "Introduïu una credencial nova o deixeu el camp buit per conservar el valor desat.", headersInvalid: "Les capçaleres personalitzades han de ser una matriu JSON d’objectes amb camps header i value de tipus cadena.",
@@ -633,6 +633,8 @@ const ca: Translated<MessageSchema> = {
   appCount: "{count} aplicacions",
   planned: "Planificat",
   menu: "Menú",
+  sidebar: { collapse: "Tanca la barra lateral", open: "Obre la barra lateral" },
+  unsaved: { title: "Voleu descartar els canvis no desats?", hint: "Les vostres modificacions encara no s'han desat. Si tanqueu, es perdran.", discard: "Descarta els canvis" },
   plannedWhen: { slice4: "part 4", slice5: "part 5", slice6: "part 6", later: "més endavant" },
   plannedBanner: {
     label: "Planificat · {when}",
@@ -1532,6 +1534,7 @@ const ca: Translated<MessageSchema> = {
     nameRequired: "Introduïu un nom.",
     nameInvalid: "Utilitzeu lletres i dígits amb guionets simples entre ells.",
     strategy: "Tipus de proveïdor",
+    typeSearch: "Cerca tipus de connexió", typeNone: "Cap tipus de connexió coincident", typePick: "Trieu un tipus de connexió per configurar-lo.",
     strategies: {
       'google-oauth2': "Google",
       oauth2: "OAuth 2 personalitzat",

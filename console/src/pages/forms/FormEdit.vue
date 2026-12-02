@@ -8,6 +8,8 @@ import { parseObject, previewSteps, unavailable, useFormsContext, type PreviewSt
 import Banner from '../../ui/Banner.vue'
 import Button from '../../ui/Button.vue'
 import Field from '../../ui/Field.vue'
+import RouteModal from '../../ui/RouteModal.vue'
+import { useUnsaved } from '../../ui/unsaved'
 import FormBuilder from './builder/FormBuilder.vue'
 import { FormModel } from './builder/model'
 import { loadCatalog, type Catalog } from './builder/schema'
@@ -29,6 +31,8 @@ const members = ['messages', 'languages', 'translations', 'nodes', 'start', 'end
 const starter = { start: { next_node: 'step_1' }, nodes: [{ id: 'step_1', type: 'STEP', config: { next_node: '$ending', components: [{ id: 'full_name', category: 'FIELD', type: 'TEXT', label: 'Full name', required: true }, { id: 'next', category: 'BLOCK', type: 'NEXT_BUTTON', config: { text: 'Continue' } }] } }], ending: { resume_flow: true } }
 const name = ref(''), json = ref(''), busy = ref(false), loaded = ref(false), error = ref(''), missing = ref(false), notice = ref(''), formId = ref(''), step = ref('')
 let sequence = 0
+// The builder holds the draft while it is the open tab, the JSON otherwise.
+const unsaved = useUnsaved(loaded, () => { let doc: unknown; try { doc = tab.value === 'json' ? parseObject(json.value) : model.value.doc() } catch { doc = json.value } return JSON.stringify([name.value, doc]) })
 const steps = computed<PreviewStep[]>(() => { try { return previewSteps(parseObject(json.value)) } catch { return [] } })
 const shown = computed(() => steps.value.find(s => s.id === step.value) ?? steps.value[0])
 const jsonError = computed(() => { try { parseObject(json.value); return '' } catch(e) { return t((e as Error).message) } })
@@ -60,7 +64,7 @@ async function save() {
   if(c.id) {
    const patch: Record<string, unknown> = { name: name.value, ...body }
    for(const k of members) if(!(k in body)) patch[k] = null
-   const f = await api.updateForm(c.tenant, c.id, patch); if(current(c) && seq === sequence) { apply(f); notice.value = t('forms.saved') }
+   const f = await api.updateForm(c.tenant, c.id, patch); if(current(c) && seq === sequence) { apply(f); unsaved.markClean(); notice.value = t('forms.saved') }
   } else {
    const f = await api.createForm(c.tenant, { name: name.value, ...body }); if(current(c) && seq === sequence) await router.push({ name: 'form-edit', params: { tenant: c.tenant.name, id: f.id } })
   }
@@ -69,9 +73,7 @@ async function save() {
 }
 </script>
 <template>
- <div v-if="tenant" class="stack">
-  <RouterLink :to="{ name: 'forms', params: { tenant: tenant.name } }">{{ t('forms.back') }}</RouterLink>
-  <h1>{{ formId ? t('forms.editForm') : t('forms.createForm') }}</h1>
+ <RouteModal v-if="tenant" v-slot="{ close }" :title="formId ? t('forms.editForm') : t('forms.createForm')" back="forms" full :confirm-close="unsaved.isDirty"><div class="stack">
   <p v-if="formId" class="muted">{{ t('forms.renderHint', { id: formId }) }}</p>
   <Banner v-if="missing" kind="warn">{{ t('forms.unavailable') }}</Banner><Banner v-else-if="error" kind="error">{{ error }}</Banner><Banner v-if="notice">{{ notice }}</Banner>
   <form class="stack" data-testid="form-form" @submit.prevent="save">
@@ -82,7 +84,7 @@ async function save() {
    <Field id="form-json" :label="t('forms.definition')" :hint="t('forms.definitionHint')"><textarea id="form-json" v-model="json" @input="syncModel" rows="22" spellcheck="false" class="mono" :aria-invalid="!!jsonError" /></Field>
    <p v-if="jsonError" role="alert" class="error">{{ jsonError }}</p>
    </div>
-   <div class="row"><Button type="submit" variant="primary" :disabled="busy || !loaded">{{ t('forms.save') }}</Button></div>
+   <div class="row"><Button type="submit" variant="primary" :disabled="busy || !loaded">{{ t('forms.save') }}</Button><Button @click="close">{{ t('cancel') }}</Button></div>
   </form>
   <section class="stack" data-testid="form-preview"><h2>{{ t('forms.preview') }}</h2><p class="muted">{{ t('forms.previewHint') }}</p>
    <label v-if="steps.length > 1">{{ t('forms.step') }} <select v-model="step"><option v-for="s in steps" :key="s.id" :value="s.id">{{ s.id }}</option></select></label>
@@ -94,5 +96,5 @@ async function save() {
     <p v-else>{{ c.text }}</p>
    </template></div><p v-else class="muted">{{ t('forms.noSteps') }}</p>
   </section>
- </div><Banner v-else kind="error">{{ t('unknownTenant') }}</Banner>
+ </div></RouteModal><Banner v-else kind="error">{{ t('unknownTenant') }}</Banner>
 </template>

@@ -107,7 +107,7 @@ const nb: Translated<MessageSchema> = {
   },
   acl: {
     title: "Nettverks-ACL-er", hint: "Tilgangskontrollister for denne leietakerens verter, evaluert ved hver forespørsel i stigende prioritet; første treff gjelder. Overvåkingsregler (log) teller treff og lar evalueringen fortsette. Konsollen og system-API-et påvirkes aldri.",
-    unavailable: "Denne lagringsleverandøren støtter ikke nettverks-ACL-er.", create: "Opprett ACL", edit: "Rediger ACL", back: "Tilbake til nettverks-ACL-er",
+    unavailable: "Denne lagringsleverandøren støtter ikke nettverks-ACL-er.", create: "Opprett ACL", edit: "Rediger ACL",
     priority: "Prioritet", description: "Beskrivelse", action: "Handling", scope: "Tilgangsområde", active: "Aktiv", controls: "Kontroller", yes: "Ja", no: "Nei",
     none: "Ingen ACL-er ennå.", delete: "Slett", deleteTitle: "Slette ACL-en «{name}»?", deleteHint: "Forespørsler den traff, evalueres straks mot de gjenværende reglene.", deleted: "ACL slettet.", saved: "ACL lagret.", save: "Lagre",
     neverMatches: "Treffer aldri: {signals} lagres, men zeroauthy har ingen data til å evaluere dem.", rule: "Regel (JSON)", ruleHint: "Auth0s regelform: action, scope og match, not_match eller match_all.",
@@ -183,7 +183,7 @@ const nb: Translated<MessageSchema> = {
     },
     title: "Skjemaer", hint: "Skjemaer samler informasjon under innlogging: en Action kaller api.prompt.render(formId) og fortsetter med event.prompt. Flyter kjøres mellom trinnene. Definisjonene bruker Auth0s JSON og valideres mot skjemaene ved lagring.",
     unavailable: "Denne lagringsleverandøren støtter ikke skjemaer og flyter.", forms: "Skjemaer", flows: "Flyter", vault: "Hvelvtilkoblinger",
-    createForm: "Opprett skjema", editForm: "Rediger skjema", createFlow: "Opprett flyt", editFlow: "Rediger flyt", createVault: "Opprett hvelvtilkobling", editVault: "Rediger hvelvtilkobling", back: "Tilbake til skjemaer",
+    createForm: "Opprett skjema", editForm: "Rediger skjema", createFlow: "Opprett flyt", editFlow: "Rediger flyt", createVault: "Opprett hvelvtilkobling", editVault: "Rediger hvelvtilkobling",
     name: "Navn", id: "ID", updated: "Oppdatert", executed: "Sist kjørt", never: "Aldri", controls: "Kontroller", app: "App", ready: "Klar", yes: "Ja", no: "Nei", status: "Status", created: "Opprettet",
     noForms: "Ingen skjemaer ennå.", noFlows: "Ingen flyter ennå.", noVault: "Ingen hvelvtilkoblinger ennå.", storedOnly: "bare lagret",
     delete: "Slett", deleted: "Slettet.", deleteTitle: "Slette {name}?", deleteHint: "Dette kan ikke angres. En flyt som et skjema fortsatt kjører, kan ikke slettes.", saved: "Lagret.", save: "Lagre",
@@ -197,7 +197,7 @@ const nb: Translated<MessageSchema> = {
     setup: "Oppsett (JSON, bare skriving)", setupHint: "Påloggingsinformasjon forsegles og vises aldri igjen. La feltet stå tomt for å beholde det lagrede oppsettet.",
   },
   events: {
-    title: "Hendelsesstrømmer", create: "Opprett hendelsesstrøm", edit: "Rediger hendelsesstrøm", back: "Tilbake til hendelsesstrømmer", backStream: "Tilbake til strøm", name: "Navn", destination: "Mål", status: "Status", failures: "Mislykkede leveringer", controls: "Kontroller",
+    title: "Hendelsesstrømmer", create: "Opprett hendelsesstrøm", edit: "Rediger hendelsesstrøm", backStream: "Tilbake til strøm", name: "Navn", destination: "Mål", status: "Status", failures: "Mislykkede leveringer", controls: "Kontroller",
     listHint: "Abonner på leietakerendringer og lever dem til en webhook eller Action. Feilantall omfatter bare beholdte mislykkede leveringer.",
     unavailable: "Denne lagringsleverandøren støtter ikke hendelsesstrømmer eller leveringer.", empty: "Ingen hendelsesstrømmer konfigurert.",
     destinations: { webhook: "Webhook", action: "Action", eventbridge: "Amazon EventBridge" }, statuses: { enabled: "Aktivert", disabled: "Deaktivert", failed: "Mislyktes", success: "Vellykket" },
@@ -226,7 +226,7 @@ const nb: Translated<MessageSchema> = {
     executionLiveHint: "Nyeste kjøringer vises først. Direkte kontrollerer lagrede kjøringer hvert 2. sekund.",
     name: "Navn", status: "Status", delivery: "Levering", controls: "Kontroller", createStream: "Opprett loggstrøm", editStream: "Rediger loggstrøm",
     healthFailed: "Leveringsstatus kunne ikke lastes.", lastSuccess: "Siste vellykkede levering (UTC)", nextAttempt: "Neste forsøk (UTC)", neverDelivered: "Ingen vellykket levering ennå", notScheduled: "Ingen forsøk planlagt", failedAttempts: "{count} mislykkede forsøk", lastError: "Siste feilklasse", notDelivered: "Bare lagret; ikke levert", workerDelivery: "Bakgrunnslevering", deliveryHint: "Levering følger det lagrede kontrollpunktet for hver strøm. Gjenopptaking beholder kontrollpunktet og prøver levering på nytt.",
-    pause: "Sett på pause", resume: "Gjenoppta", delete: "Slett", deleteTitle: "Slette denne loggstrømmen?", deleteHint: "Dette fjerner strømmen og leveringskontrollpunktet. Lagrede logger beholdes.", noStreams: "Ingen loggstrømmer konfigurert.", backStreams: "Tilbake til loggstrømmer",
+    pause: "Sett på pause", resume: "Gjenoppta", delete: "Slett", deleteTitle: "Slette denne loggstrømmen?", deleteHint: "Dette fjerner strømmen og leveringskontrollpunktet. Lagrede logger beholdes.", noStreams: "Ingen loggstrømmer konfigurert.",
     cloudHint: "EventBridge- og EventGrid-konfigurasjoner lagres bare og leveres ikke. Disse strømmene forblir suspendert og kan ikke gjenopptas.",
     secretHint: "Felt for påloggingsinformasjon kan bare skrives. Lagrede hemmeligheter lastes aldri inn i dette skjemaet.", keepSecret: "La feltet stå tomt for å beholde lagret påloggingsinformasjon. Skriv inn en verdi bare for å erstatte den.", newSecret: "Skriv inn påloggingsinformasjon for å konfigurere levering.",
     requiredField: "Skriv inn {field}.", markerInput: "Skriv inn ny påloggingsinformasjon eller la feltet stå tomt for å beholde den lagrede verdien.", headersInvalid: "Egendefinerte headere må være en JSON-matrise med objekter med strengfeltene header og value.",
@@ -633,6 +633,8 @@ const nb: Translated<MessageSchema> = {
   appCount: "{count} applikasjoner",
   planned: "Planlagt",
   menu: "Meny",
+  sidebar: { collapse: "Lukk sidefeltet", open: "Åpne sidefeltet" },
+  unsaved: { title: "Forkaste ulagrede endringer?", hint: "Endringene dine her er ikke lagret ennå. Lukker du, går de tapt.", discard: "Forkast endringer" },
   plannedWhen: { slice4: "del 4", slice5: "del 5", slice6: "del 6", later: "senere" },
   plannedBanner: {
     label: "Planlagt · {when}",
@@ -1532,6 +1534,7 @@ const nb: Translated<MessageSchema> = {
     nameRequired: "Skriv inn et navn.",
     nameInvalid: "Bruk bokstaver og sifre med enkle bindestreker mellom.",
     strategy: "Leverandørtype",
+    typeSearch: "Søk i tilkoblingstyper", typeNone: "Ingen samsvarende tilkoblingstype", typePick: "Velg en tilkoblingstype for å konfigurere den.",
     strategies: {
       'google-oauth2': "Google",
       oauth2: "Egendefinert OAuth 2",

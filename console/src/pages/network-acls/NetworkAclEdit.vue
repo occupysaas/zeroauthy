@@ -9,6 +9,7 @@ import { unevaluable } from './acl'
 import Banner from '../../ui/Banner.vue'
 import Button from '../../ui/Button.vue'
 import Field from '../../ui/Field.vue'
+import RouteModal from '../../ui/RouteModal.vue'
 const { t } = useI18n(), router = useRouter(), { api, tenant, key, capture, current } = useActionContext()
 const starter = '{\n  "action": { "block": true },\n  "scope": "tenant",\n  "match": { "ipv4_cidrs": ["198.51.100.0/24"] }\n}'
 const description = ref(''), active = ref(true), priority = ref(50), rule = ref(starter), editing = ref(false)
@@ -39,23 +40,23 @@ async function save() {
  busy.value = true
  try {
   if(c.id) { const a = await api.replaceNetworkAcl(c.tenant, c.id, body); if(current(c) && seq === sequence) { warn.value = unevaluable(a.rule); notice.value = t('acl.saved') } }
-  else { const a = await api.createNetworkAcl(c.tenant, body); if(current(c) && seq === sequence) await router.push({ name: 'network-acl-edit', params: { tenant: c.tenant.name, id: a.id } }) }
+  else { await api.createNetworkAcl(c.tenant, body); if(current(c) && seq === sequence) await router.push({ name: 'network-acls', params: { tenant: c.tenant.name } }) }
  } catch(e) { if(current(c) && seq === sequence) error.value = errorMessage(e) }
  finally { if(current(c) && seq === sequence) busy.value = false }
 }
 </script>
 <template>
- <div v-if="tenant" class="stack">
-  <RouterLink :to="{ name: 'network-acls', params: { tenant: tenant.name } }">{{ t('acl.back') }}</RouterLink>
-  <h1>{{ editing ? t('acl.edit') : t('acl.create') }}</h1>
-  <Banner v-if="missing" kind="warn">{{ t('acl.unavailable') }}</Banner><Banner v-else-if="error" kind="error">{{ error }}</Banner><Banner v-if="notice">{{ notice }}</Banner>
-  <Banner v-if="warn.length" kind="warn" data-testid="never-matches">{{ t('acl.neverMatches', { signals: warn.join(', ') }) }}</Banner>
-  <form class="stack" data-testid="acl-form" @submit.prevent="save">
-   <Field id="acl-description" :label="t('acl.description')"><input id="acl-description" v-model="description" required maxlength="255"></Field>
-   <Field id="acl-priority" :label="t('acl.priority')"><input id="acl-priority" v-model.number="priority" type="number" min="1" max="100" step="1" required></Field>
-   <label class="row"><input id="acl-active" v-model="active" type="checkbox"> {{ t('acl.active') }}</label>
-   <Field id="acl-rule" :label="t('acl.rule')" :hint="t('acl.ruleHint')"><textarea id="acl-rule" v-model="rule" rows="12" spellcheck="false" autocomplete="off" class="mono" /></Field>
-   <div class="row"><Button type="submit" variant="primary" :disabled="busy || !loaded">{{ t('acl.save') }}</Button></div>
-  </form>
- </div><Banner v-else kind="error">{{ t('unknownTenant') }}</Banner>
+ <RouteModal v-if="tenant" v-slot="{ close }" :title="editing ? t('acl.edit') : t('acl.create')" back="network-acls">
+  <div class="stack">
+   <Banner v-if="missing" kind="warn">{{ t('acl.unavailable') }}</Banner><Banner v-else-if="error" kind="error">{{ error }}</Banner><Banner v-if="notice">{{ notice }}</Banner>
+   <Banner v-if="warn.length" kind="warn" data-testid="never-matches">{{ t('acl.neverMatches', { signals: warn.join(', ') }) }}</Banner>
+   <form class="stack" data-testid="acl-form" @submit.prevent="save">
+    <Field id="acl-description" :label="t('acl.description')"><input id="acl-description" v-model="description" required maxlength="255"></Field>
+    <Field id="acl-priority" :label="t('acl.priority')"><input id="acl-priority" v-model.number="priority" type="number" min="1" max="100" step="1" required></Field>
+    <label class="row"><input id="acl-active" v-model="active" type="checkbox"> {{ t('acl.active') }}</label>
+    <Field id="acl-rule" :label="t('acl.rule')" :hint="t('acl.ruleHint')"><textarea id="acl-rule" v-model="rule" rows="12" spellcheck="false" autocomplete="off" class="mono" /></Field>
+    <div class="row"><Button type="submit" variant="primary" :disabled="busy || !loaded">{{ t('acl.save') }}</Button><Button @click="close">{{ t('cancel') }}</Button></div>
+   </form>
+  </div>
+ </RouteModal><Banner v-else kind="error">{{ t('unknownTenant') }}</Banner>
 </template>

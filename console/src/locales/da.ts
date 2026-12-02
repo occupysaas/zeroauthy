@@ -107,7 +107,7 @@ const da: Translated<MessageSchema> = {
   },
   acl: {
     title: "Netværks-ACL'er", hint: "Adgangskontrollister for denne tenants værter, evalueret ved hver anmodning i stigende prioritet; første match gælder. Overvågningsregler (log) tæller match og lader evalueringen fortsætte. Konsollen og system-API'en påvirkes aldrig.",
-    unavailable: "Denne lagerudbyder understøtter ikke netværks-ACL'er.", create: "Opret ACL", edit: "Redigér ACL", back: "Tilbage til netværks-ACL'er",
+    unavailable: "Denne lagerudbyder understøtter ikke netværks-ACL'er.", create: "Opret ACL", edit: "Redigér ACL",
     priority: "Prioritet", description: "Beskrivelse", action: "Handling", scope: "Scope", active: "Aktiv", controls: "Kontroller", yes: "Ja", no: "Nej",
     none: "Ingen ACL'er endnu.", delete: "Slet", deleteTitle: "Slet ACL'en \"{name}\"?", deleteHint: "Anmodninger, den matchede, evalueres straks mod de resterende regler.", deleted: "ACL slettet.", saved: "ACL gemt.", save: "Gem",
     neverMatches: "Matcher aldrig: {signals} gemmes, men zeroauthy har ingen data til at evaluere dem.", rule: "Regel (JSON)", ruleHint: "Auth0's regelformat: action, scope og match, not_match eller match_all.",
@@ -183,7 +183,7 @@ const da: Translated<MessageSchema> = {
     },
     title: "Formularer", hint: "Formularer indsamler oplysninger under login: en Action kalder api.prompt.render(formId) og fortsætter med event.prompt. Forløb kører mellem trin. Definitioner bruger Auth0's JSON og valideres mod dets skemaer, når De gemmer.",
     unavailable: "Denne lagerudbyder understøtter ikke formularer og forløb.", forms: "Formularer", flows: "Forløb", vault: "Boksforbindelser",
-    createForm: "Opret formular", editForm: "Redigér formular", createFlow: "Opret forløb", editFlow: "Redigér forløb", createVault: "Opret boksforbindelse", editVault: "Redigér boksforbindelse", back: "Tilbage til formularer",
+    createForm: "Opret formular", editForm: "Redigér formular", createFlow: "Opret forløb", editFlow: "Redigér forløb", createVault: "Opret boksforbindelse", editVault: "Redigér boksforbindelse",
     name: "Navn", id: "ID", updated: "Opdateret", executed: "Sidst udført", never: "Aldrig", controls: "Kontroller", app: "App", ready: "Klar", yes: "Ja", no: "Nej", status: "Status", created: "Oprettet",
     noForms: "Ingen formularer endnu.", noFlows: "Ingen forløb endnu.", noVault: "Ingen boksforbindelser endnu.", storedOnly: "kun gemt",
     delete: "Slet", deleted: "Slettet.", deleteTitle: "Slet {name}?", deleteHint: "Dette kan ikke fortrydes. Et forløb, som en formular stadig kører, kan ikke slettes.", saved: "Gemt.", save: "Gem",
@@ -197,7 +197,7 @@ const da: Translated<MessageSchema> = {
     setup: "Opsætning (JSON, kun skrivning)", setupHint: "Legitimationsoplysninger forsegles og vises aldrig igen. Lad feltet være tomt for at beholde den gemte opsætning.",
   },
   events: {
-    title: "Hændelsesstrømme", create: "Opret hændelsesstrøm", edit: "Redigér hændelsesstrøm", back: "Tilbage til hændelsesstrømme", backStream: "Tilbage til strøm", name: "Navn", destination: "Destination", status: "Status", failures: "Mislykkede leveringer", controls: "Kontroller",
+    title: "Hændelsesstrømme", create: "Opret hændelsesstrøm", edit: "Redigér hændelsesstrøm", backStream: "Tilbage til strøm", name: "Navn", destination: "Destination", status: "Status", failures: "Mislykkede leveringer", controls: "Kontroller",
     listHint: "Abonnér på tenantændringer, og lever dem til en webhook eller Action. Fejlantal medtager kun bevarede mislykkede leveringer.",
     unavailable: "Denne lagerudbyder understøtter ikke hændelsesstrømme eller leveringer.", empty: "Ingen hændelsesstrømme konfigureret.",
     destinations: { webhook: "Webhook", action: "Action", eventbridge: "Amazon EventBridge" }, statuses: { enabled: "Aktiveret", disabled: "Deaktiveret", failed: "Mislykket", success: "Lykkedes" },
@@ -226,7 +226,7 @@ const da: Translated<MessageSchema> = {
     executionLiveHint: "Nyeste udførelser vises først. Live kontrollerer gemte udførelser hvert 2. sekund.",
     name: "Navn", status: "Status", delivery: "Levering", controls: "Kontroller", createStream: "Opret logstrøm", editStream: "Redigér logstrøm",
     healthFailed: "Leveringstilstanden kunne ikke indlæses.", lastSuccess: "Seneste vellykkede levering (UTC)", nextAttempt: "Næste forsøg (UTC)", neverDelivered: "Ingen vellykket levering endnu", notScheduled: "Intet forsøg planlagt", failedAttempts: "{count} mislykkede forsøg", lastError: "Seneste fejlklasse", notDelivered: "Kun gemt; ikke leveret", workerDelivery: "Baggrundslevering", deliveryHint: "Levering følger hver strøms gemte kontrolpunkt. Genoptagelse bevarer kontrolpunktet og forsøger levering igen.",
-    pause: "Sæt på pause", resume: "Genoptag", delete: "Slet", deleteTitle: "Slet denne logstrøm?", deleteHint: "Dette fjerner strømmen og dens leveringskontrolpunkt. Gemte logge bevares.", noStreams: "Ingen logstrømme konfigureret.", backStreams: "Tilbage til logstrømme",
+    pause: "Sæt på pause", resume: "Genoptag", delete: "Slet", deleteTitle: "Slet denne logstrøm?", deleteHint: "Dette fjerner strømmen og dens leveringskontrolpunkt. Gemte logge bevares.", noStreams: "Ingen logstrømme konfigureret.",
     cloudHint: "EventBridge- og EventGrid-konfigurationer gemmes kun og leveres ikke. Disse strømme forbliver suspenderet og kan ikke genoptages.",
     secretHint: "Legitimationsfelter kan kun skrives. Gemte hemmeligheder indlæses aldrig i denne formular.", keepSecret: "Lad feltet være tomt for at beholde de gemte oplysninger. Angiv kun en værdi for at erstatte dem.", newSecret: "Angiv legitimationsoplysningerne for at konfigurere levering.",
     requiredField: "Angiv {field}.", markerInput: "Angiv nye legitimationsoplysninger, eller lad feltet være tomt for at beholde den gemte værdi.", headersInvalid: "Brugerdefinerede headere skal være en JSON-array af objekter med strengfelterne header og value.",
@@ -633,6 +633,8 @@ const da: Translated<MessageSchema> = {
   appCount: "{count} applikationer",
   planned: "Planlagt",
   menu: "Menu",
+  sidebar: { collapse: "Luk sidepanelet", open: "Åbn sidepanelet" },
+  unsaved: { title: "Kassér ikke-gemte ændringer?", hint: "Dine ændringer her er ikke gemt endnu. Lukker du, går de tabt.", discard: "Kassér ændringer" },
   plannedWhen: { slice4: "Del 4", slice5: "Del 5", slice6: "Del 6", later: "Senere" },
   plannedBanner: {
     label: "Planlagt · {when}",
@@ -1532,6 +1534,7 @@ const da: Translated<MessageSchema> = {
     nameRequired: "Angiv et navn.",
     nameInvalid: "Brug bogstaver og cifre med enkelte bindestreger imellem.",
     strategy: "Udbydertype",
+    typeSearch: "Søg i forbindelsestyper", typeNone: "Ingen matchende forbindelsestype", typePick: "Vælg en forbindelsestype for at konfigurere den.",
     strategies: {
       'google-oauth2': 'Google',
       oauth2: "Brugerdefineret OAuth 2",

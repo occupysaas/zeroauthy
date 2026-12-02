@@ -307,6 +307,13 @@
     max-height: 92vh;
   }
 
+  /* Visual builders take nearly the whole window. */
+  .dialog.full {
+    top: 2vh;
+    width: calc(100vw - 2rem);
+    max-height: 96vh;
+  }
+
   .dialog-head {
     display: flex;
     align-items: flex-start;

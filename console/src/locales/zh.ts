@@ -108,7 +108,7 @@ const zh: MessageSchema = {
   },
   acl: {
     title: "网络 ACL", hint: "该租户主机的访问控制列表，按优先级升序对每个请求进行评估；第一个匹配适用。监控（记录）规则对匹配项进行计数并让评估继续进行。控制台和系统 API 永远不会受到影响。",
-    unavailable: "此存储提供商不支持网络 ACL。", create: "创建ACL", edit: "编辑ACL", back: "返回网络 ACL",
+    unavailable: "此存储提供商不支持网络 ACL。", create: "创建ACL", edit: "编辑ACL",
     priority: "优先级", description: "描述", action: "操作", scope: "权限范围", active: "活跃", controls: "控制", yes: "是", no: "否",
     none: "还没有 ACL。", delete: "删除", deleteTitle: "删除ACL“{name}”？", deleteHint: "立即根据其余规则评估其匹配的请求。", deleted: "ACL已删除。", saved: "ACL已保存。", save: "保存",
     neverMatches: "从不匹配：{signals} 已存储，但 zeroauthy 没有数据来评估它们。", rule: "规则 (JSON)", ruleHint: "Auth0的规则形状：action、scope和match、not_match或match_all。",
@@ -184,7 +184,7 @@ const zh: MessageSchema = {
     },
     title: "表格", hint: "表单在登录期间收集信息：操作调用 api.prompt.render(formId) 并以 event.prompt 继续。流程在步骤之间运行。定义使用 Auth0 的 JSON，并在保存时根据其架构进行验证。",
     unavailable: "该存储提供商不支持表单和流程。", forms: "表格", flows: "流量", vault: "保险库连接",
-    createForm: "创建表格", editForm: "编辑表格", createFlow: "创建流程", editFlow: "编辑流程", createVault: "创建保管库连接", editVault: "编辑保管库连接", back: "返回表格",
+    createForm: "创建表格", editForm: "编辑表格", createFlow: "创建流程", editFlow: "编辑流程", createVault: "创建保管库连接", editVault: "编辑保管库连接",
     name: "名称", id: "ID", updated: "已更新", executed: "最后执行", never: "从来没有", controls: "控制", app: "应用程序", ready: "准备好", yes: "是", no: "否", status: "状态", created: "已创建",
     noForms: "还没有表格。", noFlows: "还没有流量。", noVault: "还没有库连接。", storedOnly: "仅存储",
     delete: "删除", deleted: "已删除。", deleteTitle: "删除{name}？", deleteHint: "此操作无法撤消。无法删除表单仍在运行的流程。", saved: "已保存。", save: "保存",
@@ -198,7 +198,7 @@ const zh: MessageSchema = {
     setup: "设置（JSON，只写）", setupHint: "凭据将被密封，并且不会再次显示。留空以保留存储的设置。",
   },
   events: {
-    title: "事件流", create: "创建事件流", edit: "编辑事件流", back: "返回事件流", backStream: "返回直播", name: "名称", destination: "目的地", status: "状态", failures: "交货失败", controls: "控制",
+    title: "事件流", create: "创建事件流", edit: "编辑事件流", backStream: "返回直播", name: "名称", destination: "目的地", status: "状态", failures: "交货失败", controls: "控制",
     listHint: "订阅租户更改并将其传递到 Webhook 或 Action。失败计数仅包括保留的失败交付。",
     unavailable: "此存储提供程序不支持事件流或传输。", empty: "未配置事件流。",
     destinations: { webhook: "网络钩子", action: "操作", eventbridge: "Amazon 事件桥" }, statuses: { enabled: "已启用", disabled: "已禁用", failed: "失败", success: "成功" },
@@ -227,7 +227,7 @@ const zh: MessageSchema = {
     executionLiveHint: "最新的处决首先出现。每 2 秒实时检查持续执行情况。",
     name: "名称", status: "状态", delivery: "发货", controls: "控制", createStream: "创建日志流", editStream: "编辑日志流",
     healthFailed: "无法加载交付健康状况。", lastSuccess: "上次成功交付 (UTC)", nextAttempt: "下次尝试 (UTC)", neverDelivered: "尚未成功发货", notScheduled: "没有安排尝试", failedAttempts: "{count} 尝试失败", lastError: "最后的错误类别", notDelivered: "仅存储；未交付", workerDelivery: "后台交付", deliveryHint: "交付遵循每个流存储的检查点。恢复会保留检查点并重试传送。",
-    pause: "暂停", resume: "恢复传输", delete: "删除", deleteTitle: "删除这个日志流吗？", deleteHint: "这将删除流及其传送检查点。保存已存储的日志。", noStreams: "未配置日志流。", backStreams: "返回日志流",
+    pause: "暂停", resume: "恢复传输", delete: "删除", deleteTitle: "删除这个日志流吗？", deleteHint: "这将删除流及其传送检查点。保存已存储的日志。", noStreams: "未配置日志流。",
     cloudHint: "EventBridge 和 EventGrid 配置仅存储且不传递。这些流仍处于暂停状态且无法恢复。",
     secretHint: "凭证字段是只写的。存储的秘密永远不会加载到此表单中。", keepSecret: "留空以保留存储的凭据。输入一个值仅用于替换它。", newSecret: "输入凭据以配置交付。",
     requiredField: "输入{field}。", markerInput: "输入新凭证或将该字段留空以保留存储的值。", headersInvalid: "自定义标头必须是包含字符串 header 和 value 字段的 JSON 对象数组。",
@@ -635,6 +635,8 @@ const zh: MessageSchema = {
   appCount: "{count}申请",
   planned: "计划中",
   menu: "菜单",
+  sidebar: { collapse: "关闭侧边栏", open: "打开侧边栏" },
+  unsaved: { title: "放弃未保存的更改?", hint: "您在此处的修改尚未保存。关闭后将丢失。", discard: "放弃更改" },
   plannedWhen: { slice4: "切片 4", slice5: "切片 5", slice6: "切片 6", later: "后来" },
   plannedBanner: {
     label: "计划中·{when}",
@@ -1534,6 +1536,7 @@ const zh: MessageSchema = {
     nameRequired: "输入名称。",
     nameInvalid: "使用字母和数字，并在它们之间使用单个连字符。",
     strategy: "提供商类型",
+    typeSearch: "搜索连接类型", typeNone: "没有匹配的连接类型", typePick: "选择一个连接类型进行配置。",
     strategies: {
       'google-oauth2': "Google",
       oauth2: "定制 OAuth 2",

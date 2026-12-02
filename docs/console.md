@@ -56,7 +56,7 @@ session.
 - **Header:** the brand (black bar, "authy" in red), the tenant switcher
   (with "Create tenant"), links to the docs and the source, the language
   menu (globe icon) and the account menu (theme, sign out). Below 768px the
-  sidebar moves behind a Menu button in the header (a drawer; Escape or a
+  sidebar moves behind a ☰ menu button in the header (a drawer; Escape or a
   link closes it); the Docs and Source links move to the bottom of the drawer and
   the tenant and account chips shorten, so the header never scrolls sideways.
 - **Sidebar:** one list of sections in groups: Home; Applications
@@ -67,20 +67,35 @@ session.
   templates, Custom domains); Monitoring (Logs, Log streams, Event streams,
   Actions logs); Settings (Tenant settings); System (Operators, system tenant
   only). Every section is live. The current section stays marked on its
-  detail and create screens too. Feature guides: [Actions](actions.md),
+  detail and create screens too. Each group heading (bold, in red) collapses
+  or expands its group without touching the others; the group holding the
+  current page always shows. On wide screens the ‹ button beside Home closes
+  the sidebar and a ☰ button in the header reopens it. The browser remembers
+  both choices. Feature guides: [Actions](actions.md),
   [MFA](mfa.md), [passwordless](passwordless.md),
   [phone providers](phone-providers.md), [organizations](organizations.md),
   [roles](rbac.md), [logs](logs.md), [event streams](event-streams.md).
 - **Modals:** creating, editing and deleting happen in modals over the
-  section's list, so the sidebar keeps its place. Applications, APIs,
-  database, social and enterprise connections, users, roles, organizations
-  and custom domains open their create form and their detail (edit) screen
-  as a modal at its own address (`/t/<tenant>/users/new`,
+  section's list, so the sidebar keeps its place. Create actions are
+  buttons at the right of the page title. Applications, APIs, database,
+  social and enterprise connections, users, roles, organizations, custom
+  domains, self-service SSO profiles, network ACLs, forms, flows and vault
+  connections, log streams and event streams open their create form and
+  their detail (edit) screen as a modal at its own address (connection
+  profiles have a create modal only) (`/t/<tenant>/users/new`,
   `/t/<tenant>/users/<id>`), so direct links still work; closing it returns
   to the list, which reloads. A modal closes only with its X, its Cancel
   button or Escape, never with a click outside it, and focus returns to
   what opened it. Deletes and other consequential actions ask in a modal
-  rather than a browser prompt.
+  rather than a browser prompt. The form and flow builders open in a modal
+  that fills nearly the whole window, and closing one with unsaved changes
+  asks before discarding them.
+- **Tabs:** Self-service SSO (Profiles, Connection profiles) and Forms
+  (Forms, Flows, Vault connections) split their lists into tabs; the
+  selected tab is kept in the address (`?tab=flows`), so a reload or a link
+  returns to it.
+- **Connection types:** a new enterprise connection starts with a search
+  box of connection types; its settings appear once a type is chosen.
 - **Actions:** the Actions library (create, edit, build, deploy and test
   Actions), trigger flows, Modules and Token exchange profiles (a subject
   token type bound to a deployed `custom-token-exchange` Action); see

@@ -107,7 +107,7 @@ const hu: Translated<MessageSchema> = {
   },
   acl: {
     title: "Hálózati ACL-ek", hint: "A bérlő gépneveihez tartozó hozzáférés-vezérlési listák minden kérésnél növekvő prioritás szerint kerülnek kiértékelésre; az első találat érvényesül. A megfigyelési (log) szabályok számolják a találatokat, és engedik a kiértékelés folytatását. A konzol és a rendszer-API sosem érintett.",
-    unavailable: "Ez a tárolószolgáltató nem támogatja a hálózati ACL-eket.", create: "ACL létrehozása", edit: "ACL szerkesztése", back: "Vissza a hálózati ACL-ekhez",
+    unavailable: "Ez a tárolószolgáltató nem támogatja a hálózati ACL-eket.", create: "ACL létrehozása", edit: "ACL szerkesztése",
     priority: "Prioritás", description: "Leírás", action: "Művelet", scope: "Hatókör", active: "Aktív", controls: "Vezérlők", yes: "Igen", no: "Nem",
     none: "Még nincsenek ACL-ek.", delete: "Törlés", deleteTitle: "Törli a(z) „{name}” ACL-t?", deleteHint: "A rá illeszkedő kérések azonnal a fennmaradó szabályok szerint lesznek kiértékelve.", deleted: "ACL törölve.", saved: "ACL mentve.", save: "Mentés",
     neverMatches: "Soha nem illeszkedik: a(z) {signals} tárolva van, de a zeroauthy nem rendelkezik adatokkal a kiértékeléséhez.", rule: "Szabály (JSON)", ruleHint: "Az Auth0 szabályszerkezete: action, scope és match, not_match vagy match_all.",
@@ -183,7 +183,7 @@ const hu: Translated<MessageSchema> = {
     },
     title: "Űrlapok", hint: "Az űrlapok bejelentkezés közben gyűjtenek adatokat: egy Action meghívja az api.prompt.render(formId) függvényt, és az event.prompt értékkel folytatódik. A folyamatok a lépések között futnak. A definíciók az Auth0 JSON-ját használják, és mentéskor a sémái szerint lesznek ellenőrizve.",
     unavailable: "Ez a tárolószolgáltató nem támogatja az űrlapokat és folyamatokat.", forms: "Űrlapok", flows: "Folyamatok", vault: "Széfkapcsolatok",
-    createForm: "Űrlap létrehozása", editForm: "Űrlap szerkesztése", createFlow: "Folyamat létrehozása", editFlow: "Folyamat szerkesztése", createVault: "Széfkapcsolat létrehozása", editVault: "Széfkapcsolat szerkesztése", back: "Vissza az űrlapokhoz",
+    createForm: "Űrlap létrehozása", editForm: "Űrlap szerkesztése", createFlow: "Folyamat létrehozása", editFlow: "Folyamat szerkesztése", createVault: "Széfkapcsolat létrehozása", editVault: "Széfkapcsolat szerkesztése",
     name: "Név", id: "Azonosító", updated: "Frissítve", executed: "Utolsó végrehajtás", never: "Soha", controls: "Vezérlők", app: "Alkalmazás", ready: "Kész", yes: "Igen", no: "Nem", status: "Állapot", created: "Létrehozva",
     noForms: "Még nincsenek űrlapok.", noFlows: "Még nincsenek folyamatok.", noVault: "Még nincsenek széfkapcsolatok.", storedOnly: "csak tárolva",
     delete: "Törlés", deleted: "Törölve.", deleteTitle: "Törli ezt: {name}?", deleteHint: "Ez nem vonható vissza. Az űrlap által még használt folyamat nem törölhető.", saved: "Mentve.", save: "Mentés",
@@ -197,7 +197,7 @@ const hu: Translated<MessageSchema> = {
     setup: "Beállítás (JSON, csak írható)", setupHint: "A hitelesítő adatok lezárva tárolódnak, és többé nem jelennek meg. Hagyja üresen a tárolt beállítás megtartásához.",
   },
   events: {
-    title: "Eseményfolyamok", create: "Eseményfolyam létrehozása", edit: "Eseményfolyam szerkesztése", back: "Vissza az eseményfolyamokhoz", backStream: "Vissza a folyamhoz", name: "Név", destination: "Cél", status: "Állapot", failures: "Sikertelen kézbesítések", controls: "Vezérlők",
+    title: "Eseményfolyamok", create: "Eseményfolyam létrehozása", edit: "Eseményfolyam szerkesztése", backStream: "Vissza a folyamhoz", name: "Név", destination: "Cél", status: "Állapot", failures: "Sikertelen kézbesítések", controls: "Vezérlők",
     listHint: "Iratkozzon fel a bérlő módosításaira, és kézbesítse őket webhooknak vagy Actionnek. A hibaszámok csak a megőrzött sikertelen kézbesítéseket tartalmazzák.",
     unavailable: "Ez a tárolószolgáltató nem támogatja az eseményfolyamokat és kézbesítéseket.", empty: "Nincs beállított eseményfolyam.",
     destinations: { webhook: "Webhook", action: "Action", eventbridge: "Amazon EventBridge" }, statuses: { enabled: "Engedélyezve", disabled: "Letiltva", failed: "Sikertelen", success: "Sikeres" },
@@ -226,7 +226,7 @@ const hu: Translated<MessageSchema> = {
     executionLiveHint: "A legújabb végrehajtások jelennek meg először. Az Élő mód 2 másodpercenként ellenőrzi a tárolt végrehajtásokat.",
     name: "Név", status: "Állapot", delivery: "Kézbesítés", controls: "Vezérlők", createStream: "Naplófolyam létrehozása", editStream: "Naplófolyam szerkesztése",
     healthFailed: "A kézbesítés állapota nem tölthető be.", lastSuccess: "Utolsó sikeres kézbesítés (UTC)", nextAttempt: "Következő próbálkozás (UTC)", neverDelivered: "Még nem volt sikeres kézbesítés", notScheduled: "Nincs ütemezett próbálkozás", failedAttempts: "{count} sikertelen próbálkozás", lastError: "Utolsó hibaosztály", notDelivered: "Csak tárolva; nincs kézbesítés", workerDelivery: "Háttérbeli kézbesítés", deliveryHint: "A kézbesítés az egyes folyamok tárolt ellenőrzőpontját követi. A folytatás megtartja az ellenőrzőpontot, és újrapróbálja a kézbesítést.",
-    pause: "Szüneteltetés", resume: "Folytatás", delete: "Törlés", deleteTitle: "Törli ezt a naplófolyamot?", deleteHint: "Ez eltávolítja a folyamot és kézbesítési ellenőrzőpontját. A tárolt naplók megmaradnak.", noStreams: "Nincs beállított naplófolyam.", backStreams: "Vissza a naplófolyamokhoz",
+    pause: "Szüneteltetés", resume: "Folytatás", delete: "Törlés", deleteTitle: "Törli ezt a naplófolyamot?", deleteHint: "Ez eltávolítja a folyamot és kézbesítési ellenőrzőpontját. A tárolt naplók megmaradnak.", noStreams: "Nincs beállított naplófolyam.",
     cloudHint: "Az EventBridge- és EventGrid-konfigurációk csak tárolva vannak, kézbesítés nem történik. Ezek a folyamok felfüggesztve maradnak, és nem folytathatók.",
     secretHint: "A hitelesítőadat-mezők csak írhatók. A tárolt titkok soha nem töltődnek be ebbe az űrlapba.", keepSecret: "Hagyja üresen a tárolt hitelesítő adat megtartásához. Csak a cseréjéhez adjon meg értéket.", newSecret: "Adja meg a hitelesítő adatot a kézbesítés beállításához.",
     requiredField: "Adja meg ezt: {field}.", markerInput: "Adjon meg új hitelesítő adatot, vagy hagyja üresen a mezőt a tárolt érték megtartásához.", headersInvalid: "Az egyéni fejléceknek header és value karakterláncmezőket tartalmazó objektumok JSON-tömbjének kell lenniük.",
@@ -633,6 +633,8 @@ const hu: Translated<MessageSchema> = {
   appCount: "{count} alkalmazás",
   planned: "Tervezett",
   menu: "Menü",
+  sidebar: { collapse: "Oldalsáv bezárása", open: "Oldalsáv megnyitása" },
+  unsaved: { title: "Elveti a nem mentett módosításokat?", hint: "Az itteni módosításai még nincsenek mentve. Bezáráskor elvesznek.", discard: "Módosítások elvetése" },
   plannedWhen: { slice4: "4. szakasz", slice5: "5. szakasz", slice6: "6. szakasz", later: "később" },
   plannedBanner: {
     label: "Tervezett · {when}",
@@ -1532,6 +1534,7 @@ const hu: Translated<MessageSchema> = {
     nameRequired: "Adjon meg egy nevet.",
     nameInvalid: "Használjon betűket és számjegyeket, közöttük egyes kötőjelekkel.",
     strategy: "Szolgáltató típusa",
+    typeSearch: "Kapcsolattípusok keresése", typeNone: "Nincs egyező kapcsolattípus", typePick: "Válasszon kapcsolattípust a beállításához.",
     strategies: {
       'google-oauth2': "Google",
       oauth2: "Egyéni OAuth 2",

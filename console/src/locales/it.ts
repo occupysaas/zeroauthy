@@ -108,7 +108,7 @@ const it: Translated<MessageSchema> = {
   },
   acl: {
     title: "ACL di rete", hint: "Elenchi di controllo degli accessi per gli host di questo tenant, valutati su ogni richiesta con priorità crescente; si applica la prima corrispondenza. Le regole di monitoraggio (registrazione) contano le corrispondenze e consentono la continuazione della valutazione. La console e l'API di sistema non vengono mai influenzate.",
-    unavailable: "Questo provider di archiviazione non supporta gli ACL di rete.", create: "Crea ACL", edit: "Modifica ACL", back: "Torniamo alle ACL di rete",
+    unavailable: "Questo provider di archiviazione non supporta gli ACL di rete.", create: "Crea ACL", edit: "Modifica ACL",
     priority: "Priorità", description: "Descrizione", action: "Azione", scope: "Ambito", active: "Attivo", controls: "Controlli", yes: "Sì", no: "No",
     none: "Nessun ACL ancora.", delete: "Elimina", deleteTitle: "Eliminare l'ACL \"{name}\"?", deleteHint: "Le richieste con cui corrisponde vengono valutate contemporaneamente rispetto alle regole rimanenti.", deleted: "ACL eliminato.", saved: "ACL salvato.", save: "Salva",
     neverMatches: "Non corrisponde mai: {signals} sono memorizzati, ma zeroauthy non ha dati per valutarli.", rule: "Regola (JSON)", ruleHint: "Struttura delle regole Auth0: action, scope e match, not_match o match_all.",
@@ -184,7 +184,7 @@ const it: Translated<MessageSchema> = {
     },
     title: "Forme", hint: "I moduli raccolgono informazioni durante l'accesso: un'azione richiama api.prompt.render(formId) e riprende con event.prompt. I flussi vengono eseguiti tra i passaggi. Le definizioni utilizzano il JSON di Auth0 e vengono convalidate rispetto ai relativi schemi quando si salva.",
     unavailable: "Questo provider di archiviazione non supporta moduli e flussi.", forms: "Forme", flows: "Flussi", vault: "Connessioni del caveau",
-    createForm: "Crea modulo", editForm: "Modifica modulo", createFlow: "Crea flusso", editFlow: "Modifica flusso", createVault: "Crea connessione al vault", editVault: "Modifica la connessione del vault", back: "Torniamo ai moduli",
+    createForm: "Crea modulo", editForm: "Modifica modulo", createFlow: "Crea flusso", editFlow: "Modifica flusso", createVault: "Crea connessione al vault", editVault: "Modifica la connessione del vault",
     name: "Nome", id: "ID", updated: "Aggiornato", executed: "Ultimo giustiziato", never: "Mai", controls: "Controlli", app: "App", ready: "Pronto", yes: "Sì", no: "No", status: "Stato", created: "Creato",
     noForms: "Nessun modulo ancora.", noFlows: "Nessun flusso ancora.", noVault: "Nessuna connessione al vault ancora.", storedOnly: "solo memorizzato",
     delete: "Elimina", deleted: "Eliminato.", deleteTitle: "Eliminare {name}?", deleteHint: "Questa operazione non può essere annullata. Un flusso ancora in esecuzione in un modulo non può essere eliminato.", saved: "Salvato.", save: "Salva",
@@ -198,7 +198,7 @@ const it: Translated<MessageSchema> = {
     setup: "Configurazione (JSON, sola scrittura)", setupHint: "Le credenziali sono sigillate e mai più mostrate. Lasciare vuoto per mantenere la configurazione memorizzata.",
   },
   events: {
-    title: "Flussi di eventi", create: "Crea flusso di eventi", edit: "Modifica flusso di eventi", back: "Torniamo agli streaming degli eventi", backStream: "Torna allo streaming", name: "Nome", destination: "Destinazione", status: "Stato", failures: "Consegne fallite", controls: "Controlli",
+    title: "Flussi di eventi", create: "Crea flusso di eventi", edit: "Modifica flusso di eventi", backStream: "Torna allo streaming", name: "Nome", destination: "Destinazione", status: "Stato", failures: "Consegne fallite", controls: "Controlli",
     listHint: "Sottoscrivere le modifiche del tenant e consegnarle a un webhook o a un'azione. I conteggi degli errori includono solo le consegne non riuscite conservate.",
     unavailable: "Questo provider di archiviazione non supporta flussi di eventi o consegne.", empty: "Nessun flusso di eventi configurato.",
     destinations: { webhook: "Webhook", action: "Azione", eventbridge: "Amazon EventBridge" }, statuses: { enabled: "Abilitato", disabled: "Disabilitato", failed: "Fallito", success: "Successo" },
@@ -227,7 +227,7 @@ const it: Translated<MessageSchema> = {
     executionLiveHint: "Le esecuzioni più recenti vengono visualizzate per prime. I controlli in tempo reale hanno mantenuto le esecuzioni ogni 2 secondi.",
     name: "Nome", status: "Stato", delivery: "Consegna", controls: "Controlli", createStream: "Crea flusso di log", editStream: "Modifica flusso di log",
     healthFailed: "Impossibile caricare l'integrità della consegna.", lastSuccess: "Ultima consegna andata a buon fine (UTC)", nextAttempt: "Prossimo tentativo (UTC)", neverDelivered: "Nessuna consegna riuscita ancora", notScheduled: "Nessun tentativo programmato", failedAttempts: "{count} tentativi falliti", lastError: "Ultima classe di errore", notDelivered: "Solo memorizzato; non consegnato", workerDelivery: "Consegna in background", deliveryHint: "La consegna segue il checkpoint memorizzato di ciascun flusso. La ripresa preserva il checkpoint e riprova la consegna.",
-    pause: "Pausa", resume: "Riprendi", delete: "Elimina", deleteTitle: "Eliminare questo flusso di log?", deleteHint: "Ciò rimuove il flusso e il relativo checkpoint di consegna. I registri archiviati vengono conservati.", noStreams: "Nessun flusso di log configurato.", backStreams: "Torniamo ai flussi di log",
+    pause: "Pausa", resume: "Riprendi", delete: "Elimina", deleteTitle: "Eliminare questo flusso di log?", deleteHint: "Ciò rimuove il flusso e il relativo checkpoint di consegna. I registri archiviati vengono conservati.", noStreams: "Nessun flusso di log configurato.",
     cloudHint: "Le configurazioni EventBridge ed EventGrid vengono solo archiviate e non vengono consegnate. Questi flussi rimangono sospesi e non possono essere ripresi.",
     secretHint: "I campi delle credenziali sono di sola scrittura. I segreti archiviati non vengono mai caricati in questo modulo.", keepSecret: "Lasciare vuoto per mantenere le credenziali archiviate. Immettere un valore solo per sostituirlo.", newSecret: "Inserisca la credenziale per configurare la consegna.",
     requiredField: "Inserisca {field}.", markerInput: "Inserisca una nuova credenziale o lasci il campo vuoto per mantenere il valore memorizzato.", headersInvalid: "Le intestazioni personalizzate devono essere un array JSON di oggetti con i campi stringa header e value.",
@@ -635,6 +635,8 @@ const it: Translated<MessageSchema> = {
   appCount: "Applicazioni {count}",
   planned: "Pianificato",
   menu: "Menù",
+  sidebar: { collapse: "Chiudi la barra laterale", open: "Apri la barra laterale" },
+  unsaved: { title: "Scartare le modifiche non salvate?", hint: "Le modifiche qui non sono ancora salvate. Chiudendo andranno perse.", discard: "Scarta modifiche" },
   plannedWhen: { slice4: "fetta 4", slice5: "fetta 5", slice6: "fetta 6", later: "più tardi" },
   plannedBanner: {
     label: "Progettato · {when}",
@@ -1534,6 +1536,7 @@ const it: Translated<MessageSchema> = {
     nameRequired: "Inserisca un nome.",
     nameInvalid: "Utilizza lettere e cifre separate da trattini singoli.",
     strategy: "Tipo di fornitore",
+    typeSearch: "Cerca tipi di connessione", typeNone: "Nessun tipo di connessione corrispondente", typePick: "Scegli un tipo di connessione per configurarlo.",
     strategies: {
       'google-oauth2': "Google",
       oauth2: "Personalizzato OAuth 2",

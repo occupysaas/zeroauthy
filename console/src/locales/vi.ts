@@ -107,7 +107,7 @@ const vi: Translated<MessageSchema> = {
   },
   acl: {
     title: "ACL mạng", hint: "Danh sách kiểm soát truy cập cho các máy chủ tenant này, được đánh giá ở mỗi yêu cầu theo ưu tiên tăng dần; kết quả khớp đầu tiên được áp dụng. Quy tắc giám sát (log) đếm kết quả khớp và cho phép tiếp tục đánh giá. Bảng điều khiển và API hệ thống không bao giờ bị ảnh hưởng.",
-    unavailable: "Nhà cung cấp lưu trữ này không hỗ trợ ACL mạng.", create: "Tạo ACL", edit: "Chỉnh sửa ACL", back: "Quay lại ACL mạng",
+    unavailable: "Nhà cung cấp lưu trữ này không hỗ trợ ACL mạng.", create: "Tạo ACL", edit: "Chỉnh sửa ACL",
     priority: "Ưu tiên", description: "Mô tả", action: "Hành động", scope: "Phạm vi", active: "Hoạt động", controls: "Điều khiển", yes: "Có", no: "Không",
     none: "Chưa có ACL.", delete: "Xóa", deleteTitle: "Xóa ACL \"{name}\"?", deleteHint: "Các yêu cầu từng khớp sẽ được đánh giá ngay theo các quy tắc còn lại.", deleted: "Đã xóa ACL.", saved: "Đã lưu ACL.", save: "Lưu",
     neverMatches: "Không bao giờ khớp: {signals} được lưu, nhưng zeroauthy không có dữ liệu để đánh giá chúng.", rule: "Quy tắc (JSON)", ruleHint: "Cấu trúc quy tắc Auth0: action, scope và match, not_match hoặc match_all.",
@@ -183,7 +183,7 @@ const vi: Translated<MessageSchema> = {
     },
     title: "Biểu mẫu", hint: "Biểu mẫu thu thập thông tin trong khi đăng nhập: Action gọi api.prompt.render(formId) và tiếp tục với event.prompt. Luồng chạy giữa các bước. Định nghĩa sử dụng JSON của Auth0 và được xác thực theo lược đồ của Auth0 khi bạn lưu.",
     unavailable: "Nhà cung cấp lưu trữ này không hỗ trợ biểu mẫu và luồng.", forms: "Biểu mẫu", flows: "Luồng", vault: "Kết nối kho bí mật",
-    createForm: "Tạo biểu mẫu", editForm: "Chỉnh sửa biểu mẫu", createFlow: "Tạo luồng", editFlow: "Chỉnh sửa luồng", createVault: "Tạo kết nối kho bí mật", editVault: "Chỉnh sửa kết nối kho bí mật", back: "Quay lại biểu mẫu",
+    createForm: "Tạo biểu mẫu", editForm: "Chỉnh sửa biểu mẫu", createFlow: "Tạo luồng", editFlow: "Chỉnh sửa luồng", createVault: "Tạo kết nối kho bí mật", editVault: "Chỉnh sửa kết nối kho bí mật",
     name: "Tên", id: "ID", updated: "Đã cập nhật", executed: "Thực thi lần cuối", never: "Không bao giờ", controls: "Điều khiển", app: "Ứng dụng", ready: "Sẵn sàng", yes: "Có", no: "Không", status: "Trạng thái", created: "Đã tạo",
     noForms: "Chưa có biểu mẫu.", noFlows: "Chưa có luồng.", noVault: "Chưa có kết nối kho bí mật.", storedOnly: "chỉ lưu",
     delete: "Xóa", deleted: "Đã xóa.", deleteTitle: "Xóa {name}?", deleteHint: "Không thể hoàn tác. Không thể xóa luồng mà biểu mẫu vẫn đang chạy.", saved: "Đã lưu.", save: "Lưu",
@@ -197,7 +197,7 @@ const vi: Translated<MessageSchema> = {
     setup: "Thiết lập (JSON, chỉ ghi)", setupHint: "Thông tin xác thực được niêm phong và không bao giờ hiển thị lại. Để trống để giữ thiết lập đã lưu.",
   },
   events: {
-    title: "Luồng sự kiện", create: "Tạo luồng sự kiện", edit: "Chỉnh sửa luồng sự kiện", back: "Quay lại luồng sự kiện", backStream: "Quay lại luồng", name: "Tên", destination: "Đích đến", status: "Trạng thái", failures: "Lần gửi thất bại", controls: "Điều khiển",
+    title: "Luồng sự kiện", create: "Tạo luồng sự kiện", edit: "Chỉnh sửa luồng sự kiện", backStream: "Quay lại luồng", name: "Tên", destination: "Đích đến", status: "Trạng thái", failures: "Lần gửi thất bại", controls: "Điều khiển",
     listHint: "Đăng ký thay đổi tenant và gửi chúng tới webhook hoặc Action. Số lần thất bại chỉ bao gồm những lần gửi thất bại còn được giữ.",
     unavailable: "Nhà cung cấp lưu trữ này không hỗ trợ luồng sự kiện hoặc việc gửi.", empty: "Chưa cấu hình luồng sự kiện.",
     destinations: { webhook: "Webhook", action: "Action", eventbridge: "Amazon EventBridge" }, statuses: { enabled: "Đã bật", disabled: "Đã tắt", failed: "Thất bại", success: "Thành công" },
@@ -226,7 +226,7 @@ const vi: Translated<MessageSchema> = {
     executionLiveHint: "Các lần thực thi mới nhất xuất hiện trước. Trực tiếp kiểm tra các lần thực thi đã lưu mỗi 2 giây.",
     name: "Tên", status: "Trạng thái", delivery: "Gửi", controls: "Điều khiển", createStream: "Tạo luồng nhật ký", editStream: "Chỉnh sửa luồng nhật ký",
     healthFailed: "Không thể tải tình trạng gửi.", lastSuccess: "Lần gửi thành công gần nhất (UTC)", nextAttempt: "Lần thử tiếp theo (UTC)", neverDelivered: "Chưa có lần gửi thành công", notScheduled: "Chưa lên lịch lần thử nào", failedAttempts: "{count} lần thử thất bại", lastError: "Loại lỗi gần nhất", notDelivered: "Chỉ lưu; không gửi", workerDelivery: "Gửi trong nền", deliveryHint: "Việc gửi tuân theo điểm kiểm tra đã lưu của từng luồng. Tiếp tục giữ nguyên điểm kiểm tra và thử gửi lại.",
-    pause: "Tạm dừng", resume: "Tiếp tục", delete: "Xóa", deleteTitle: "Xóa luồng nhật ký này?", deleteHint: "Thao tác này xóa luồng và điểm kiểm tra gửi của luồng. Nhật ký đã lưu được giữ nguyên.", noStreams: "Chưa cấu hình luồng nhật ký.", backStreams: "Quay lại luồng nhật ký",
+    pause: "Tạm dừng", resume: "Tiếp tục", delete: "Xóa", deleteTitle: "Xóa luồng nhật ký này?", deleteHint: "Thao tác này xóa luồng và điểm kiểm tra gửi của luồng. Nhật ký đã lưu được giữ nguyên.", noStreams: "Chưa cấu hình luồng nhật ký.",
     cloudHint: "Cấu hình EventBridge và EventGrid chỉ được lưu và không được gửi. Các luồng này vẫn bị đình chỉ và không thể tiếp tục.",
     secretHint: "Các trường thông tin xác thực chỉ có thể ghi. Bí mật đã lưu không bao giờ được tải vào biểu mẫu này.", keepSecret: "Để trống để giữ thông tin xác thực đã lưu. Chỉ nhập giá trị để thay thế.", newSecret: "Nhập thông tin xác thực để cấu hình việc gửi.",
     requiredField: "Nhập {field}.", markerInput: "Nhập thông tin xác thực mới hoặc để trống trường để giữ giá trị đã lưu.", headersInvalid: "Tiêu đề tùy chỉnh phải là mảng JSON gồm các đối tượng với trường header và value dạng chuỗi.",
@@ -633,6 +633,8 @@ const vi: Translated<MessageSchema> = {
   appCount: "{count} ứng dụng",
   planned: "Đã lên kế hoạch",
   menu: "Trình đơn",
+  sidebar: { collapse: "Đóng thanh bên", open: "Mở thanh bên" },
+  unsaved: { title: "Hủy các thay đổi chưa lưu?", hint: "Các chỉnh sửa của bạn ở đây chưa được lưu. Đóng sẽ làm mất chúng.", discard: "Hủy thay đổi" },
   plannedWhen: { slice4: "phần 4", slice5: "phần 5", slice6: "phần 6", later: "sau" },
   plannedBanner: {
     label: "Đã lên kế hoạch · {when}",
@@ -1532,6 +1534,7 @@ const vi: Translated<MessageSchema> = {
     nameRequired: "Nhập tên.",
     nameInvalid: "Sử dụng chữ cái và chữ số với dấu gạch nối đơn ở giữa.",
     strategy: "Loại nhà cung cấp",
+    typeSearch: "Tìm loại kết nối", typeNone: "Không có loại kết nối phù hợp", typePick: "Chọn một loại kết nối để cấu hình.",
     strategies: {
       'google-oauth2': "Google",
       oauth2: "OAuth 2 tùy chỉnh",

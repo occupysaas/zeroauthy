@@ -107,7 +107,7 @@ const sk: Translated<MessageSchema> = {
   },
   acl: {
     title: "Sieťové ACL", hint: "Zoznamy riadenia prístupu pre hostiteľov tohto nájomníka, vyhodnocované pri každej požiadavke podľa rastúcej priority; platí prvá zhoda. Monitorovacie pravidlá (log) počítajú zhody a umožňujú pokračovať vo vyhodnocovaní. Konzola a systémové API nie sú nikdy ovplyvnené.",
-    unavailable: "Tento poskytovateľ úložiska nepodporuje sieťové ACL.", create: "Vytvoriť ACL", edit: "Upraviť ACL", back: "Späť na sieťové ACL",
+    unavailable: "Tento poskytovateľ úložiska nepodporuje sieťové ACL.", create: "Vytvoriť ACL", edit: "Upraviť ACL",
     priority: "Priorita", description: "Popis", action: "Akcia", scope: "Rozsah", active: "Aktívne", controls: "Ovládacie prvky", yes: "Áno", no: "Nie",
     none: "Zatiaľ žiadne ACL.", delete: "Odstrániť", deleteTitle: "Odstrániť ACL „{name}“?", deleteHint: "Zodpovedajúce požiadavky sa ihneď vyhodnotia podľa zostávajúcich pravidiel.", deleted: "ACL odstránené.", saved: "ACL uložené.", save: "Uložiť",
     neverMatches: "Nikdy nenastane zhoda: {signals} sú uložené, ale zeroauthy nemá údaje na ich vyhodnotenie.", rule: "Pravidlo (JSON)", ruleHint: "Štruktúra pravidla Auth0: action, scope a match, not_match alebo match_all.",
@@ -183,7 +183,7 @@ const sk: Translated<MessageSchema> = {
     },
     title: "Formuláre", hint: "Formuláre zhromažďujú informácie počas prihlásenia: akcia zavolá api.prompt.render(formId) a pokračuje s event.prompt. Toky sa spúšťajú medzi krokmi. Definície používajú JSON Auth0 a pri ukladaní sa overujú podľa jeho schém.",
     unavailable: "Tento poskytovateľ úložiska nepodporuje formuláre a toky.", forms: "Formuláre", flows: "Toky", vault: "Pripojenia trezora",
-    createForm: "Vytvoriť formulár", editForm: "Upraviť formulár", createFlow: "Vytvoriť tok", editFlow: "Upraviť tok", createVault: "Vytvoriť pripojenie trezora", editVault: "Upraviť pripojenie trezora", back: "Späť na formuláre",
+    createForm: "Vytvoriť formulár", editForm: "Upraviť formulár", createFlow: "Vytvoriť tok", editFlow: "Upraviť tok", createVault: "Vytvoriť pripojenie trezora", editVault: "Upraviť pripojenie trezora",
     name: "Názov", id: "ID", updated: "Aktualizované", executed: "Naposledy vykonané", never: "Nikdy", controls: "Ovládacie prvky", app: "Aplikácia", ready: "Pripravené", yes: "Áno", no: "Nie", status: "Stav", created: "Vytvorené",
     noForms: "Zatiaľ žiadne formuláre.", noFlows: "Zatiaľ žiadne toky.", noVault: "Zatiaľ žiadne pripojenia trezora.", storedOnly: "iba uložené",
     delete: "Odstrániť", deleted: "Odstránené.", deleteTitle: "Odstrániť {name}?", deleteHint: "Túto akciu nemožno vrátiť späť. Tok, ktorý formulár stále používa, nemožno odstrániť.", saved: "Uložené.", save: "Uložiť",
@@ -197,7 +197,7 @@ const sk: Translated<MessageSchema> = {
     setup: "Nastavenie (JSON, iba na zápis)", setupHint: "Prihlasovacie údaje sú zašifrované a už sa nikdy nezobrazia. Ak chcete zachovať uložené nastavenie, nechajte pole prázdne.",
   },
   events: {
-    title: "Toky udalostí", create: "Vytvoriť tok udalostí", edit: "Upraviť tok udalostí", back: "Späť na toky udalostí", backStream: "Späť na tok", name: "Názov", destination: "Cieľ", status: "Stav", failures: "Neúspešné doručenia", controls: "Ovládacie prvky",
+    title: "Toky udalostí", create: "Vytvoriť tok udalostí", edit: "Upraviť tok udalostí", backStream: "Späť na tok", name: "Názov", destination: "Cieľ", status: "Stav", failures: "Neúspešné doručenia", controls: "Ovládacie prvky",
     listHint: "Prihláste sa na odber zmien nájomníka a doručujte ich webhooku alebo akcii. Počty zlyhaní zahŕňajú iba uchované neúspešné doručenia.",
     unavailable: "Tento poskytovateľ úložiska nepodporuje toky udalostí ani doručovanie.", empty: "Nie sú nakonfigurované žiadne toky udalostí.",
     destinations: { webhook: "Webhook", action: "Akcia", eventbridge: "Amazon EventBridge" }, statuses: { enabled: "Povolené", disabled: "Zakázané", failed: "Zlyhalo", success: "Úspech" },
@@ -226,7 +226,7 @@ const sk: Translated<MessageSchema> = {
     executionLiveHint: "Najnovšie vykonania sa zobrazujú ako prvé. Zobrazenie Naživo kontroluje uložené vykonania každé 2 sekundy.",
     name: "Názov", status: "Stav", delivery: "Doručovanie", controls: "Ovládacie prvky", createStream: "Vytvoriť tok denníkov", editStream: "Upraviť tok denníkov",
     healthFailed: "Stav doručovania sa nepodarilo načítať.", lastSuccess: "Posledné úspešné doručenie (UTC)", nextAttempt: "Ďalší pokus (UTC)", neverDelivered: "Zatiaľ žiadne úspešné doručenie", notScheduled: "Nie je naplánovaný žiadny pokus", failedAttempts: "{count} neúspešných pokusov", lastError: "Trieda poslednej chyby", notDelivered: "Iba uložené; nedoručuje sa", workerDelivery: "Doručovanie na pozadí", deliveryHint: "Doručovanie sleduje uložený kontrolný bod každého toku. Obnovenie zachová kontrolný bod a zopakuje doručovanie.",
-    pause: "Pozastaviť", resume: "Pokračovať", delete: "Odstrániť", deleteTitle: "Odstrániť tento tok denníkov?", deleteHint: "Odstráni sa tok a jeho kontrolný bod doručovania. Uložené denníky zostanú zachované.", noStreams: "Nie sú nakonfigurované žiadne toky denníkov.", backStreams: "Späť na toky denníkov",
+    pause: "Pozastaviť", resume: "Pokračovať", delete: "Odstrániť", deleteTitle: "Odstrániť tento tok denníkov?", deleteHint: "Odstráni sa tok a jeho kontrolný bod doručovania. Uložené denníky zostanú zachované.", noStreams: "Nie sú nakonfigurované žiadne toky denníkov.",
     cloudHint: "Konfigurácie EventBridge a EventGrid sa iba ukladajú a nedoručujú. Tieto toky zostávajú pozastavené a nemožno ich obnoviť.",
     secretHint: "Polia prihlasovacích údajov možno iba zapisovať. Uložené tajné údaje sa do tohto formulára nikdy nenačítajú.", keepSecret: "Ak chcete zachovať uložený prihlasovací údaj, nechajte pole prázdne. Hodnotu zadajte iba na jeho nahradenie.", newSecret: "Zadajte prihlasovací údaj na konfiguráciu doručovania.",
     requiredField: "Zadajte {field}.", markerInput: "Zadajte nový prihlasovací údaj alebo nechajte pole prázdne, aby sa zachovala uložená hodnota.", headersInvalid: "Vlastné hlavičky musia byť pole JSON objektov s reťazcovými poľami header a value.",
@@ -633,6 +633,8 @@ const sk: Translated<MessageSchema> = {
   appCount: "{count} aplikácií",
   planned: "Plánované",
   menu: "Ponuka",
+  sidebar: { collapse: "Zavrieť bočný panel", open: "Otvoriť bočný panel" },
+  unsaved: { title: "Zahodiť neuložené zmeny?", hint: "Vaše úpravy tu ešte nie sú uložené. Zatvorením sa stratia.", discard: "Zahodiť zmeny" },
   plannedWhen: { slice4: "časť 4", slice5: "časť 5", slice6: "časť 6", later: "neskôr" },
   plannedBanner: {
     label: "Plánované · {when}",
@@ -1532,6 +1534,7 @@ const sk: Translated<MessageSchema> = {
     nameRequired: "Zadajte názov.",
     nameInvalid: "Použite písmená a číslice s jednotlivými spojovníkmi medzi nimi.",
     strategy: "Typ poskytovateľa",
+    typeSearch: "Hľadať typy pripojení", typeNone: "Žiadny zodpovedajúci typ pripojenia", typePick: "Vyberte typ pripojenia, ktorý chcete nastaviť.",
     strategies: {
       'google-oauth2': "Google",
       oauth2: "Vlastné OAuth 2",

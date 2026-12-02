@@ -1,6 +1,6 @@
 import { createPinia, setActivePinia } from 'pinia'
 import { reactive } from 'vue'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { fakeServices, tenant } from '../test/services'
 import { createConsoleI18n } from '../i18n'
 import { usePreferencesStore } from './preferences'
@@ -78,5 +78,37 @@ describe('session store', () => {
     expect(s.email).toBe('x@y.test')
     expect(s.sub).toBe('auth0|a')
     expect(s.authenticated).toBe(true)
+  })
+})
+
+describe('preferences sidebar state', () => {
+  it('survives unavailable storage, defaulting to open', () => {
+    const get = vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new Error('denied')
+    })
+    const set = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('denied')
+    })
+    try {
+      setActivePinia(createPinia())
+      const p = usePreferencesStore()
+      expect(p.sidebarCollapsed).toBe(false)
+      expect(p.collapsedGroups).toEqual([])
+      expect(() => p.toggleGroup('navGroup.security')).not.toThrow()
+      expect(p.collapsedGroups).toEqual(['navGroup.security'])
+      expect(() => p.setSidebarCollapsed(true)).not.toThrow()
+    } finally {
+      get.mockRestore()
+      set.mockRestore()
+    }
+  })
+
+  it('reads malformed group state as none collapsed', () => {
+    window.localStorage.setItem('zeroauthy.console.navGroups', '{"x":1}')
+    setActivePinia(createPinia())
+    expect(usePreferencesStore().collapsedGroups).toEqual([])
+    window.localStorage.setItem('zeroauthy.console.navGroups', '[1,"navGroup.security"]')
+    setActivePinia(createPinia())
+    expect(usePreferencesStore().collapsedGroups).toEqual([])
   })
 })

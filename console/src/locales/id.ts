@@ -107,7 +107,7 @@ const id: Translated<MessageSchema> = {
   },
   acl: {
     title: "ACL jaringan", hint: "Daftar kontrol akses untuk host tenant ini, dievaluasi pada setiap permintaan menurut prioritas menaik; kecocokan pertama diterapkan. Aturan pemantauan (log) menghitung kecocokan dan melanjutkan evaluasi. Konsol dan API sistem tidak pernah terpengaruh.",
-    unavailable: "Penyedia penyimpanan ini tidak mendukung ACL jaringan.", create: "Buat ACL", edit: "Edit ACL", back: "Kembali ke ACL jaringan",
+    unavailable: "Penyedia penyimpanan ini tidak mendukung ACL jaringan.", create: "Buat ACL", edit: "Edit ACL",
     priority: "Prioritas", description: "Deskripsi", action: "Tindakan", scope: "Cakupan", active: "Aktif", controls: "Kontrol", yes: "Ya", no: "Tidak",
     none: "Belum ada ACL.", delete: "Hapus", deleteTitle: "Hapus ACL \"{name}\"?", deleteHint: "Permintaan yang cocok segera dievaluasi terhadap aturan yang tersisa.", deleted: "ACL dihapus.", saved: "ACL disimpan.", save: "Simpan",
     neverMatches: "Tidak pernah cocok: {signals} disimpan, tetapi zeroauthy tidak memiliki data untuk mengevaluasinya.", rule: "Aturan (JSON)", ruleHint: "Bentuk aturan Auth0: action, scope dan match, not_match atau match_all.",
@@ -183,7 +183,7 @@ const id: Translated<MessageSchema> = {
     },
     title: "Formulir", hint: "Formulir mengumpulkan informasi saat masuk: Action memanggil api.prompt.render(formId) dan dilanjutkan dengan event.prompt. Alur berjalan di antara langkah. Definisi menggunakan JSON Auth0 dan divalidasi terhadap skemanya saat Anda menyimpan.",
     unavailable: "Penyedia penyimpanan ini tidak mendukung formulir dan alur.", forms: "Formulir", flows: "Alur", vault: "Koneksi vault",
-    createForm: "Buat formulir", editForm: "Edit formulir", createFlow: "Buat alur", editFlow: "Edit alur", createVault: "Buat koneksi vault", editVault: "Edit koneksi vault", back: "Kembali ke formulir",
+    createForm: "Buat formulir", editForm: "Edit formulir", createFlow: "Buat alur", editFlow: "Edit alur", createVault: "Buat koneksi vault", editVault: "Edit koneksi vault",
     name: "Nama", id: "ID", updated: "Diperbarui", executed: "Terakhir dijalankan", never: "Tidak pernah", controls: "Kontrol", app: "Aplikasi", ready: "Siap", yes: "Ya", no: "Tidak", status: "Status", created: "Dibuat",
     noForms: "Belum ada formulir.", noFlows: "Belum ada alur.", noVault: "Belum ada koneksi vault.", storedOnly: "hanya disimpan",
     delete: "Hapus", deleted: "Dihapus.", deleteTitle: "Hapus {name}?", deleteHint: "Tindakan ini tidak dapat diurungkan. Alur yang masih dijalankan formulir tidak dapat dihapus.", saved: "Disimpan.", save: "Simpan",
@@ -197,7 +197,7 @@ const id: Translated<MessageSchema> = {
     setup: "Penyiapan (JSON, hanya tulis)", setupHint: "Kredensial disegel dan tidak pernah ditampilkan lagi. Biarkan kosong untuk mempertahankan penyiapan tersimpan.",
   },
   events: {
-    title: "Aliran peristiwa", create: "Buat aliran peristiwa", edit: "Edit aliran peristiwa", back: "Kembali ke aliran peristiwa", backStream: "Kembali ke aliran", name: "Nama", destination: "Tujuan", status: "Status", failures: "Pengiriman gagal", controls: "Kontrol",
+    title: "Aliran peristiwa", create: "Buat aliran peristiwa", edit: "Edit aliran peristiwa", backStream: "Kembali ke aliran", name: "Nama", destination: "Tujuan", status: "Status", failures: "Pengiriman gagal", controls: "Kontrol",
     listHint: "Berlangganan perubahan tenant dan kirimkan ke webhook atau Action. Jumlah kegagalan hanya mencakup pengiriman gagal yang masih disimpan.",
     unavailable: "Penyedia penyimpanan ini tidak mendukung aliran peristiwa atau pengiriman.", empty: "Belum ada aliran peristiwa yang dikonfigurasikan.",
     destinations: { webhook: "Webhook", action: "Action", eventbridge: "Amazon EventBridge" }, statuses: { enabled: "Aktif", disabled: "Nonaktif", failed: "Gagal", success: "Berhasil" },
@@ -226,7 +226,7 @@ const id: Translated<MessageSchema> = {
     executionLiveHint: "Eksekusi terbaru muncul lebih dahulu. Langsung memeriksa eksekusi tersimpan setiap 2 detik.",
     name: "Nama", status: "Status", delivery: "Pengiriman", controls: "Kontrol", createStream: "Buat aliran log", editStream: "Edit aliran log",
     healthFailed: "Kesehatan pengiriman tidak dapat dimuat.", lastSuccess: "Pengiriman berhasil terakhir (UTC)", nextAttempt: "Percobaan berikutnya (UTC)", neverDelivered: "Belum ada pengiriman berhasil", notScheduled: "Belum ada percobaan terjadwal", failedAttempts: "{count} percobaan gagal", lastError: "Kelas kesalahan terakhir", notDelivered: "Hanya disimpan; tidak dikirimkan", workerDelivery: "Pengiriman latar belakang", deliveryHint: "Pengiriman mengikuti checkpoint tersimpan setiap aliran. Melanjutkan mempertahankan checkpoint dan mencoba mengirim ulang.",
-    pause: "Jeda", resume: "Lanjutkan", delete: "Hapus", deleteTitle: "Hapus aliran log ini?", deleteHint: "Ini menghapus aliran dan checkpoint pengirimannya. Log tersimpan dipertahankan.", noStreams: "Belum ada aliran log yang dikonfigurasikan.", backStreams: "Kembali ke aliran log",
+    pause: "Jeda", resume: "Lanjutkan", delete: "Hapus", deleteTitle: "Hapus aliran log ini?", deleteHint: "Ini menghapus aliran dan checkpoint pengirimannya. Log tersimpan dipertahankan.", noStreams: "Belum ada aliran log yang dikonfigurasikan.",
     cloudHint: "Konfigurasi EventBridge dan EventGrid hanya disimpan dan tidak dikirimkan. Aliran ini tetap ditangguhkan dan tidak dapat dilanjutkan.",
     secretHint: "Kolom kredensial hanya dapat ditulis. Rahasia tersimpan tidak pernah dimuat ke formulir ini.", keepSecret: "Biarkan kosong untuk mempertahankan kredensial tersimpan. Masukkan nilai hanya untuk menggantinya.", newSecret: "Masukkan kredensial untuk mengonfigurasikan pengiriman.",
     requiredField: "Masukkan {field}.", markerInput: "Masukkan kredensial baru atau biarkan kolom kosong untuk mempertahankan nilai tersimpan.", headersInvalid: "Header kustom harus berupa larik objek JSON dengan kolom header dan value berupa string.",
@@ -633,6 +633,8 @@ const id: Translated<MessageSchema> = {
   appCount: "{count} aplikasi",
   planned: "Direncanakan",
   menu: "Menu",
+  sidebar: { collapse: "Tutup bilah sisi", open: "Buka bilah sisi" },
+  unsaved: { title: "Buang perubahan yang belum disimpan?", hint: "Suntingan Anda di sini belum disimpan. Menutup akan membuangnya.", discard: "Buang perubahan" },
   plannedWhen: { slice4: "bagian 4", slice5: "bagian 5", slice6: "bagian 6", later: "nanti" },
   plannedBanner: {
     label: "Direncanakan · {when}",
@@ -1532,6 +1534,7 @@ const id: Translated<MessageSchema> = {
     nameRequired: "Masukkan nama.",
     nameInvalid: "Gunakan huruf dan angka dengan tanda hubung tunggal di antaranya.",
     strategy: "Jenis penyedia",
+    typeSearch: "Cari jenis koneksi", typeNone: "Tidak ada jenis koneksi yang cocok", typePick: "Pilih jenis koneksi untuk mengonfigurasinya.",
     strategies: {
       'google-oauth2': "Google",
       oauth2: "OAuth 2 kustom",

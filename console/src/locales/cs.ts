@@ -107,7 +107,7 @@ const cs: Translated<MessageSchema> = {
   },
   acl: {
     title: "Síťové ACL", hint: "Seznamy řízení přístupu pro hostitele tohoto tenanta, vyhodnocované při každém požadavku podle vzestupné priority; platí první shoda. Monitorovací pravidla (log) počítají shody a pokračují ve vyhodnocování. Konzole a systémové API nejsou nikdy ovlivněny.",
-    unavailable: "Tento poskytovatel úložiště nepodporuje síťové ACL.", create: "Vytvořit ACL", edit: "Upravit ACL", back: "Zpět na síťové ACL",
+    unavailable: "Tento poskytovatel úložiště nepodporuje síťové ACL.", create: "Vytvořit ACL", edit: "Upravit ACL",
     priority: "Priorita", description: "Popis", action: "Akce", scope: "Rozsah", active: "Aktivní", controls: "Ovládání", yes: "Ano", no: "Ne",
     none: "Zatím žádné ACL.", delete: "Odstranit", deleteTitle: "Odstranit ACL „{name}“?", deleteHint: "Odpovídající požadavky se okamžitě začnou vyhodnocovat podle zbývajících pravidel.", deleted: "ACL odstraněno.", saved: "ACL uloženo.", save: "Uložit",
     neverMatches: "Nikdy neodpovídá: {signals} jsou uloženy, ale zeroauthy nemá data pro jejich vyhodnocení.", rule: "Pravidlo (JSON)", ruleHint: "Formát pravidla Auth0: action, scope a match, not_match nebo match_all.",
@@ -183,7 +183,7 @@ const cs: Translated<MessageSchema> = {
     },
     title: "Formuláře", hint: "Formuláře sbírají informace při přihlášení: Action zavolá api.prompt.render(formId) a pokračuje s event.prompt. Toky běží mezi kroky. Definice používají JSON Auth0 a při uložení se ověřují podle jeho schémat.",
     unavailable: "Tento poskytovatel úložiště nepodporuje formuláře a toky.", forms: "Formuláře", flows: "Toky", vault: "Připojení trezoru",
-    createForm: "Vytvořit formulář", editForm: "Upravit formulář", createFlow: "Vytvořit tok", editFlow: "Upravit tok", createVault: "Vytvořit připojení trezoru", editVault: "Upravit připojení trezoru", back: "Zpět na formuláře",
+    createForm: "Vytvořit formulář", editForm: "Upravit formulář", createFlow: "Vytvořit tok", editFlow: "Upravit tok", createVault: "Vytvořit připojení trezoru", editVault: "Upravit připojení trezoru",
     name: "Název", id: 'ID', updated: "Aktualizováno", executed: "Naposledy spuštěno", never: "Nikdy", controls: "Ovládání", app: "Aplikace", ready: "Připraveno", yes: "Ano", no: "Ne", status: "Stav", created: "Vytvořeno",
     noForms: "Zatím žádné formuláře.", noFlows: "Zatím žádné toky.", noVault: "Zatím žádná připojení trezoru.", storedOnly: "pouze uloženo",
     delete: "Odstranit", deleted: "Odstraněno.", deleteTitle: "Odstranit {name}?", deleteHint: "Tuto akci nelze vrátit. Tok, který stále používá formulář, nelze odstranit.", saved: "Uloženo.", save: "Uložit",
@@ -197,7 +197,7 @@ const cs: Translated<MessageSchema> = {
     setup: "Nastavení (JSON, pouze pro zápis)", setupHint: "Přihlašovací údaje jsou zašifrovány a už se nezobrazí. Pro zachování uloženého nastavení ponechte prázdné.",
   },
   events: {
-    title: "Proudy událostí", create: "Vytvořit proud událostí", edit: "Upravit proud událostí", back: "Zpět na proudy událostí", backStream: "Zpět na proud", name: "Název", destination: "Cíl", status: "Stav", failures: "Neúspěšná doručení", controls: "Ovládání",
+    title: "Proudy událostí", create: "Vytvořit proud událostí", edit: "Upravit proud událostí", backStream: "Zpět na proud", name: "Název", destination: "Cíl", status: "Stav", failures: "Neúspěšná doručení", controls: "Ovládání",
     listHint: "Přihlaste se k odběru změn tenanta a doručujte je do webhooku nebo Action. Počty chyb zahrnují pouze uchovaná neúspěšná doručení.",
     unavailable: "Tento poskytovatel úložiště nepodporuje proudy událostí ani doručení.", empty: "Nejsou nastaveny žádné proudy událostí.",
     destinations: { webhook: 'Webhook', action: "Akce", eventbridge: 'Amazon EventBridge' }, statuses: { enabled: "Povoleno", disabled: "Zakázáno", failed: "Selhalo", success: "Úspěch" },
@@ -226,7 +226,7 @@ const cs: Translated<MessageSchema> = {
     executionLiveHint: "Nejnovější spuštění jsou první. Živý režim kontroluje uložená spuštění každé 2 sekundy.",
     name: "Název", status: "Stav", delivery: "Doručení", controls: "Ovládání", createStream: "Vytvořit proud protokolů", editStream: "Upravit proud protokolů",
     healthFailed: "Stav doručování se nepodařilo načíst.", lastSuccess: "Poslední úspěšné doručení (UTC)", nextAttempt: "Další pokus (UTC)", neverDelivered: "Zatím žádné úspěšné doručení", notScheduled: "Žádný naplánovaný pokus", failedAttempts: "{count} neúspěšných pokusů", lastError: "Třída poslední chyby", notDelivered: "Pouze uloženo; nedoručuje se", workerDelivery: "Doručování na pozadí", deliveryHint: "Doručování sleduje uložený kontrolní bod každého proudu. Obnovení zachová kontrolní bod a zkusí doručení znovu.",
-    pause: "Pozastavit", resume: "Pokračovat", delete: "Odstranit", deleteTitle: "Odstranit tento proud protokolů?", deleteHint: "Odstraní proud a jeho kontrolní bod doručování. Uložené protokoly zůstanou zachovány.", noStreams: "Nejsou nastaveny žádné proudy protokolů.", backStreams: "Zpět na proudy protokolů",
+    pause: "Pozastavit", resume: "Pokračovat", delete: "Odstranit", deleteTitle: "Odstranit tento proud protokolů?", deleteHint: "Odstraní proud a jeho kontrolní bod doručování. Uložené protokoly zůstanou zachovány.", noStreams: "Nejsou nastaveny žádné proudy protokolů.",
     cloudHint: "Konfigurace EventBridge a EventGrid se pouze ukládají a nedoručují. Tyto proudy zůstávají zastaveny a nelze je obnovit.",
     secretHint: "Pole přihlašovacích údajů jsou pouze pro zápis. Uložené tajné údaje se do tohoto formuláře nikdy nenačítají.", keepSecret: "Pro zachování uložených přihlašovacích údajů ponechte prázdné. Hodnotu zadejte jen pro nahrazení.", newSecret: "Pro nastavení doručování zadejte přihlašovací údaje.",
     requiredField: "Zadejte {field}.", markerInput: "Zadejte nové přihlašovací údaje nebo ponechte pole prázdné pro zachování uložené hodnoty.", headersInvalid: "Vlastní hlavičky musí být pole JSON objektů s řetězcovými poli header a value.",
@@ -633,6 +633,8 @@ const cs: Translated<MessageSchema> = {
   appCount: "Aplikace: {count}",
   planned: "Plánováno",
   menu: "Nabídka",
+  sidebar: { collapse: "Zavřít postranní panel", open: "Otevřít postranní panel" },
+  unsaved: { title: "Zahodit neuložené změny?", hint: "Vaše úpravy zde ještě nejsou uložené. Zavřením se ztratí.", discard: "Zahodit změny" },
   plannedWhen: { slice4: "etapa 4", slice5: "etapa 5", slice6: "etapa 6", later: "později" },
   plannedBanner: {
     label: "Plánováno · {when}",
@@ -1532,6 +1534,7 @@ const cs: Translated<MessageSchema> = {
     nameRequired: "Zadejte název.",
     nameInvalid: "Použijte písmena a číslice s jednotlivými spojovníky mezi nimi.",
     strategy: "Typ poskytovatele",
+    typeSearch: "Hledat typy připojení", typeNone: "Žádný odpovídající typ připojení", typePick: "Vyberte typ připojení, který chcete nastavit.",
     strategies: {
       'google-oauth2': 'Google',
       oauth2: "Vlastní OAuth 2",

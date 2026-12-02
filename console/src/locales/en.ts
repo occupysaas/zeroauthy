@@ -106,7 +106,7 @@ const en = {
   },
   acl: {
     title: 'Network ACLs', hint: 'Access control lists for this tenant\'s hosts, evaluated on every request in ascending priority; the first match applies. Monitoring (log) rules count matches and let evaluation continue. The console and the system API are never affected.',
-    unavailable: 'This storage provider does not support network ACLs.', create: 'Create ACL', edit: 'Edit ACL', back: 'Back to network ACLs',
+    unavailable: 'This storage provider does not support network ACLs.', create: 'Create ACL', edit: 'Edit ACL',
     priority: 'Priority', description: 'Description', action: 'Action', scope: 'Scope', active: 'Active', controls: 'Controls', yes: 'Yes', no: 'No',
     none: 'No ACLs yet.', delete: 'Delete', deleteTitle: 'Delete the ACL "{name}"?', deleteHint: 'Requests it matched are evaluated against the remaining rules at once.', deleted: 'ACL deleted.', saved: 'ACL saved.', save: 'Save',
     neverMatches: 'Never matches: {signals} are stored, but zeroauthy has no data to evaluate them.', rule: 'Rule (JSON)', ruleHint: 'Auth0\'s rule shape: action, scope and match, not_match or match_all.',
@@ -134,7 +134,7 @@ const en = {
     },
     title: 'Forms', hint: 'Forms collect information during login: an Action calls api.prompt.render(formId) and resumes with event.prompt. Flows run between steps. Definitions use Auth0\'s JSON and are validated against its schemas when you save.',
     unavailable: 'This storage provider does not support forms and flows.', forms: 'Forms', flows: 'Flows', vault: 'Vault connections',
-    createForm: 'Create form', editForm: 'Edit form', createFlow: 'Create flow', editFlow: 'Edit flow', createVault: 'Create vault connection', editVault: 'Edit vault connection', back: 'Back to forms',
+    createForm: 'Create form', editForm: 'Edit form', createFlow: 'Create flow', editFlow: 'Edit flow', createVault: 'Create vault connection', editVault: 'Edit vault connection',
     name: 'Name', id: 'ID', updated: 'Updated', executed: 'Last executed', never: 'Never', controls: 'Controls', app: 'App', ready: 'Ready', yes: 'Yes', no: 'No', status: 'Status', created: 'Created',
     noForms: 'No forms yet.', noFlows: 'No flows yet.', noVault: 'No vault connections yet.', storedOnly: 'stored only',
     delete: 'Delete', deleted: 'Deleted.', deleteTitle: 'Delete {name}?', deleteHint: 'This cannot be undone. A flow a form still runs cannot be deleted.', saved: 'Saved.', save: 'Save',
@@ -148,7 +148,7 @@ const en = {
     setup: 'Setup (JSON, write-only)', setupHint: 'Credentials are sealed and never shown again. Leave blank to keep the stored setup.',
   },
   events: {
-    title: 'Event streams', create: 'Create event stream', edit: 'Edit event stream', back: 'Back to event streams', backStream: 'Back to stream', name: 'Name', destination: 'Destination', status: 'Status', failures: 'Failed deliveries', controls: 'Controls',
+    title: 'Event streams', create: 'Create event stream', edit: 'Edit event stream', backStream: 'Back to stream', name: 'Name', destination: 'Destination', status: 'Status', failures: 'Failed deliveries', controls: 'Controls',
     listHint: 'Subscribe to tenant changes and deliver them to a webhook or Action. Failure counts include retained failed deliveries only.',
     unavailable: 'This storage provider does not support event streams or deliveries.', empty: 'No event streams configured.',
     destinations: { webhook: 'Webhook', action: 'Action', eventbridge: 'Amazon EventBridge' }, statuses: { enabled: 'Enabled', disabled: 'Disabled', failed: 'Failed', success: 'Success' },
@@ -177,7 +177,7 @@ const en = {
     executionLiveHint: 'Newest executions appear first. Live checks persisted executions every 2 seconds.',
     name: 'Name', status: 'Status', delivery: 'Delivery', controls: 'Controls', createStream: 'Create log stream', editStream: 'Edit log stream',
     healthFailed: 'Delivery health could not be loaded.', lastSuccess: 'Last successful delivery (UTC)', nextAttempt: 'Next attempt (UTC)', neverDelivered: 'No successful delivery yet', notScheduled: 'No attempt scheduled', failedAttempts: '{count} failed attempts', lastError: 'Last error class', notDelivered: 'Stored only; not delivered', workerDelivery: 'Background delivery', deliveryHint: 'Delivery follows each stream’s stored checkpoint. Resuming preserves the checkpoint and retries delivery.',
-    pause: 'Pause', resume: 'Resume', delete: 'Delete', deleteTitle: 'Delete this log stream?', deleteHint: 'This removes the stream and its delivery checkpoint. Stored logs are preserved.', noStreams: 'No log streams configured.', backStreams: 'Back to log streams',
+    pause: 'Pause', resume: 'Resume', delete: 'Delete', deleteTitle: 'Delete this log stream?', deleteHint: 'This removes the stream and its delivery checkpoint. Stored logs are preserved.', noStreams: 'No log streams configured.',
     cloudHint: 'EventBridge and EventGrid configurations are stored only and are not delivered. These streams remain suspended and cannot be resumed.',
     secretHint: 'Credential fields are write-only. Stored secrets are never loaded into this form.', keepSecret: 'Leave blank to keep the stored credential. Enter a value only to replace it.', newSecret: 'Enter the credential to configure delivery.',
     requiredField: 'Enter {field}.', markerInput: 'Enter a new credential or leave the field blank to keep the stored value.', headersInvalid: 'Custom headers must be a JSON array of objects with string header and value fields.',
@@ -584,6 +584,8 @@ const en = {
   appCount: '{count} applications',
   planned: 'Planned',
   menu: 'Menu',
+  sidebar: { collapse: 'Close sidebar', open: 'Open sidebar' },
+  unsaved: { title: 'Discard unsaved changes?', hint: 'Your edits here are not saved yet. Closing throws them away.', discard: 'Discard changes' },
   plannedWhen: { slice4: 'slice 4', slice5: 'slice 5', slice6: 'slice 6', later: 'later' },
   plannedBanner: {
     label: 'Planned · {when}',
@@ -1483,6 +1485,7 @@ const en = {
     nameRequired: 'Enter a name.',
     nameInvalid: 'Use letters and digits with single hyphens between them.',
     strategy: 'Provider type',
+    typeSearch: 'Search connection types', typeNone: 'No matching connection type', typePick: 'Choose a connection type to configure it.',
     strategies: {
       'google-oauth2': 'Google',
       oauth2: 'Custom OAuth 2',

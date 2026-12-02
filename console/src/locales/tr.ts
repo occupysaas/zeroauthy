@@ -108,7 +108,7 @@ const tr: MessageSchema = {
   },
   acl: {
     title: "Ağ ACL'leri", hint: "Bu kiracının ana bilgisayarlarına yönelik erişim kontrol listeleri, her istekte artan önceliğe göre değerlendirilir; ilk maç geçerlidir. İzleme (günlük) kuralları eşleşmeleri sayar ve değerlendirmenin devam etmesine izin verir. Konsol ve sistem API hiçbir zaman etkilenmez.",
-    unavailable: "Bu depolama sağlayıcısı ağ ACL'lerini desteklemiyor.", create: "ACL oluştur", edit: "Düzenle ACL", back: "Ağ ACL'lerine geri dön",
+    unavailable: "Bu depolama sağlayıcısı ağ ACL'lerini desteklemiyor.", create: "ACL oluştur", edit: "Düzenle ACL",
     priority: "Öncelik", description: "Açıklama", action: "Eylem", scope: "Kapsam", active: "Aktif", controls: "Kontroller", yes: "Evet", no: "Hayır",
     none: "Henüz ACL yok.", delete: "Sil", deleteTitle: "ACL \"{name}\" silinsin mi?", deleteHint: "Eşleştiği istekler, kalan kurallara göre tek seferde değerlendirilir.", deleted: "ACL silindi.", saved: "ACL kaydedildi.", save: "Kaydet",
     neverMatches: "Hiçbir zaman eşleşmez: {signals} depolanır, ancak zeroauthy'in bunları değerlendirecek verisi yoktur.", rule: "Kural (JSON)", ruleHint: "Auth0'in kural şekli: action, scope ve match, not_match veya match_all.",
@@ -184,7 +184,7 @@ const tr: MessageSchema = {
     },
     title: "Formlar", hint: "Formlar oturum açma sırasında bilgi toplar: Bir Eylem api.prompt.render(formId) öğesini çağırır ve event.prompt ile devam eder. Akışlar adımlar arasında çalışır. Tanımlar Auth0'ün JSON'ünü kullanır ve kaydettiğinizde şemalarına göre doğrulanır.",
     unavailable: "Bu depolama sağlayıcısı formları ve akışları desteklemiyor.", forms: "Formlar", flows: "Akışlar", vault: "Kasa bağlantıları",
-    createForm: "Form oluştur", editForm: "Formu düzenle", createFlow: "Akış oluştur", editFlow: "Akışı düzenle", createVault: "Kasa bağlantısı oluştur", editVault: "Kasa bağlantısını düzenle", back: "Formlara geri dön",
+    createForm: "Form oluştur", editForm: "Formu düzenle", createFlow: "Akış oluştur", editFlow: "Akışı düzenle", createVault: "Kasa bağlantısı oluştur", editVault: "Kasa bağlantısını düzenle",
     name: "Ad", id: "ID", updated: "Güncellendi", executed: "Son yürütülen", never: "Asla", controls: "Kontroller", app: "Uygulama", ready: "Hazır", yes: "Evet", no: "Hayır", status: "Durum", created: "Oluşturuldu",
     noForms: "Henüz form yok.", noFlows: "Henüz akış yok.", noVault: "Henüz kasa bağlantısı yok.", storedOnly: "yalnızca saklandı",
     delete: "Sil", deleted: "Silindi.", deleteTitle: "{name} silinsin mi?", deleteHint: "Bu geri alınamaz. Bir formun hâlâ çalıştığı akış silinemez.", saved: "Kaydedildi.", save: "Kaydet",
@@ -198,7 +198,7 @@ const tr: MessageSchema = {
     setup: "Kurulum (JSON, salt yazılır)", setupHint: "Kimlik bilgileri mühürlenir ve bir daha asla gösterilmez. Saklanan kurulumu korumak için boş bırakın.",
   },
   events: {
-    title: "Etkinlik akışları", create: "Etkinlik akışı oluştur", edit: "Etkinlik akışını düzenle", back: "Etkinlik akışlarına geri dön", backStream: "Akışa geri dön", name: "Ad", destination: "Hedef", status: "Durum", failures: "Başarısız teslimatlar", controls: "Kontroller",
+    title: "Etkinlik akışları", create: "Etkinlik akışı oluştur", edit: "Etkinlik akışını düzenle", backStream: "Akışa geri dön", name: "Ad", destination: "Hedef", status: "Durum", failures: "Başarısız teslimatlar", controls: "Kontroller",
     listHint: "Kiracı değişikliklerine abone olun ve bunları bir web kancasına veya Eyleme teslim edin. Başarısızlık sayıları yalnızca tutulan başarısız teslimatları içerir.",
     unavailable: "Bu depolama sağlayıcısı olay akışlarını veya teslimatlarını desteklemiyor.", empty: "Hiçbir olay akışı yapılandırılmadı.",
     destinations: { webhook: "Web kancası", action: "Eylem", eventbridge: "Amazon EventBridge" }, statuses: { enabled: "Etkin", disabled: "Devre dışı", failed: "Başarısız", success: "Başarı" },
@@ -227,7 +227,7 @@ const tr: MessageSchema = {
     executionLiveHint: "En yeni infazlar ilk önce görünür. Canlı kontroller her 2 saniyede bir yürütmeyi sürdürdü.",
     name: "Ad", status: "Durum", delivery: "Teslimat", controls: "Kontroller", createStream: "Günlük akışı oluştur", editStream: "Günlük akışını düzenle",
     healthFailed: "Teslimat durumu yüklenemedi.", lastSuccess: "Son başarılı teslimat (UTC)", nextAttempt: "Sonraki deneme (UTC)", neverDelivered: "Henüz başarılı teslimat yok", notScheduled: "Planlanmış deneme yok", failedAttempts: "{count} başarısız denemeler", lastError: "Son hata sınıfı", notDelivered: "Yalnızca saklanan; teslim edilmedi", workerDelivery: "Arka planda teslimat", deliveryHint: "Teslimat, her akışın depolanan kontrol noktasını takip eder. Devam ettirildiğinde denetim noktası korunur ve teslimat yeniden denenir.",
-    pause: "Duraklat", resume: "Devam et", delete: "Sil", deleteTitle: "Bu günlük akışı silinsin mi?", deleteHint: "Bu, akışı ve dağıtım kontrol noktasını kaldırır. Saklanan günlükler korunur.", noStreams: "Hiçbir günlük akışı yapılandırılmadı.", backStreams: "Günlük akışlarına geri dön",
+    pause: "Duraklat", resume: "Devam et", delete: "Sil", deleteTitle: "Bu günlük akışı silinsin mi?", deleteHint: "Bu, akışı ve dağıtım kontrol noktasını kaldırır. Saklanan günlükler korunur.", noStreams: "Hiçbir günlük akışı yapılandırılmadı.",
     cloudHint: "EventBridge ve EventGrid yapılandırmaları yalnızca depolanır ve teslim edilmez. Bu akışlar askıya alınmış durumda kalır ve devam ettirilemez.",
     secretHint: "Kimlik bilgisi alanları salt yazılır. Saklanan sırlar hiçbir zaman bu forma yüklenmez.", keepSecret: "Saklanan kimlik bilgilerini korumak için boş bırakın. Yalnızca değiştirmek için bir değer girin.", newSecret: "Teslimatı yapılandırmak için kimlik bilgilerini girin.",
     requiredField: "{field} girin.", markerInput: "Yeni bir kimlik bilgisi girin veya saklanan değeri korumak için alanı boş bırakın.", headersInvalid: "Özel başlıklar, dize header ve value alanlarına sahip bir JSON nesne dizisi olmalıdır.",
@@ -635,6 +635,8 @@ const tr: MessageSchema = {
   appCount: "{count} başvuru",
   planned: "Planlanan",
   menu: "Menü",
+  sidebar: { collapse: "Kenar çubuğunu kapat", open: "Kenar çubuğunu aç" },
+  unsaved: { title: "Kaydedilmemiş değişiklikler atılsın mı?", hint: "Buradaki düzenlemeleriniz henüz kaydedilmedi. Kapatırsanız kaybolur.", discard: "Değişiklikleri at" },
   plannedWhen: { slice4: "dilim 4", slice5: "dilim 5", slice6: "dilim 6", later: "daha sonra" },
   plannedBanner: {
     label: "Planlandı · {when}",
@@ -1534,6 +1536,7 @@ const tr: MessageSchema = {
     nameRequired: "Bir ad girin.",
     nameInvalid: "Harfleri ve rakamları, aralarında tek kısa çizgi olacak şekilde kullanın.",
     strategy: "Sağlayıcı türü",
+    typeSearch: "Bağlantı türlerinde ara", typeNone: "Eşleşen bağlantı türü yok", typePick: "Yapılandırmak için bir bağlantı türü seçin.",
     strategies: {
       'google-oauth2': "Google",
       oauth2: "Özel OAuth 2",

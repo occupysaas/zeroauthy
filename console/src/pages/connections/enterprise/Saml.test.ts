@@ -1,7 +1,7 @@
 import { mount, flushPromises } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import { servicesKey } from '../../../context'
-import { mountAt } from '../../../test/mount'
+import { mountAt, chooseStrategy } from '../../../test/mount'
 import { fakeServices, connection, tenant } from '../../../test/services'
 import SamlSettings from './SamlSettings.vue'
 import Create from './Create.vue'
@@ -19,7 +19,7 @@ async function create() {
 describe('SAML connections', () => {
  it('creates from a metadata URL without OAuth credentials', async () => {
   const { wrapper, calls } = await create()
-  await wrapper.find('input[value="samlp"]').setValue(true)
+  await chooseStrategy(wrapper, 'samlp')
   expect(wrapper.find('#social-client-id').exists()).toBe(false)
   expect(wrapper.find('#social-client-secret').exists()).toBe(false)
   await wrapper.find('#social-name').setValue('corp-saml')
@@ -31,7 +31,7 @@ describe('SAML connections', () => {
  })
  it('creates manually and refuses a missing certificate', async () => {
   const { wrapper, calls } = await create()
-  await wrapper.find('input[value="samlp"]').setValue(true)
+  await chooseStrategy(wrapper, 'samlp')
   await wrapper.find('#social-name').setValue('corp-saml')
   await wrapper.find('#saml-source').setValue('manual')
   await wrapper.find('#saml-signin').setValue('https://idp.example/sso')

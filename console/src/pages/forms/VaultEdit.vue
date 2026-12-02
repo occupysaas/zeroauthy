@@ -8,6 +8,7 @@ import { coreApps, parseObject, unavailable, useFormsContext, vaultApps } from '
 import Banner from '../../ui/Banner.vue'
 import Button from '../../ui/Button.vue'
 import Field from '../../ui/Field.vue'
+import RouteModal from '../../ui/RouteModal.vue'
 const { t } = useI18n(), router = useRouter(), { api, tenant, key, capture, current } = useFormsContext()
 const name = ref(''), app = ref('HTTP'), setup = ref(''), current_ = ref<VaultConnection>(), busy = ref(false), loaded = ref(false), error = ref(''), missing = ref(false), notice = ref('')
 let sequence = 0
@@ -37,9 +38,7 @@ async function save() {
 }
 </script>
 <template>
- <div v-if="tenant" class="stack">
-  <RouterLink :to="{ name: 'forms', params: { tenant: tenant.name } }">{{ t('forms.back') }}</RouterLink>
-  <h1>{{ current_ ? t('forms.editVault') : t('forms.createVault') }}</h1>
+ <RouteModal v-if="tenant" v-slot="{ close }" :title="current_ ? t('forms.editVault') : t('forms.createVault')" back="forms" :back-query="{ tab: 'vault' }" wide><div class="stack">
   <Banner v-if="missing" kind="warn">{{ t('forms.unavailable') }}</Banner><Banner v-else-if="error" kind="error">{{ error }}</Banner><Banner v-if="notice">{{ notice }}</Banner>
   <Banner v-if="!coreApps.includes(app)" kind="warn">{{ t('forms.vaultStored') }}</Banner>
   <p v-if="current_" class="muted">{{ t('forms.fingerprint', { fp: current_.fingerprint }) }} · {{ current_.ready ? t('forms.readyYes') : t('forms.readyNo') }}</p>
@@ -47,7 +46,7 @@ async function save() {
    <Field id="vault-name" :label="t('forms.name')"><input id="vault-name" v-model="name" required maxlength="150"></Field>
    <Field id="vault-app" :label="t('forms.app')"><select id="vault-app" v-model="app" :disabled="!!current_"><option v-for="a in vaultApps" :key="a" :value="a">{{ coreApps.includes(a) ? a : t('labelWithNote', { label: a, note: t('forms.storedOnly') }) }}</option></select></Field>
    <Field id="vault-setup" :label="t('forms.setup')" :hint="t('forms.setupHint')"><textarea id="vault-setup" v-model="setup" rows="8" spellcheck="false" autocomplete="off" class="mono" /></Field>
-   <div class="row"><Button type="submit" variant="primary" :disabled="busy || !loaded">{{ t('forms.save') }}</Button></div>
+   <div class="row"><Button type="submit" variant="primary" :disabled="busy || !loaded">{{ t('forms.save') }}</Button><Button @click="close">{{ t('cancel') }}</Button></div>
   </form>
- </div><Banner v-else kind="error">{{ t('unknownTenant') }}</Banner>
+ </div></RouteModal><Banner v-else kind="error">{{ t('unknownTenant') }}</Banner>
 </template>

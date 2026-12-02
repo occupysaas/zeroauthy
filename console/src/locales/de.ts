@@ -108,7 +108,7 @@ const de: Translated<MessageSchema> = {
   },
   acl: {
     title: "Netzwerk-ACLs", hint: "Zugriffskontrolllisten für die Hosts dieses Mandanten, ausgewertet bei jeder Anfrage in aufsteigender Priorität; Es gilt das erste Spiel. Überwachungsregeln (Protokoll) zählen Übereinstimmungen und lassen die Auswertung weiterlaufen. Die Konsole und die System-API sind niemals betroffen.",
-    unavailable: "Dieser Speicheranbieter unterstützt keine Netzwerk-ACLs.", create: "ACL erstellen", edit: "ACL bearbeiten", back: "Zurück zu den Netzwerk-ACLs",
+    unavailable: "Dieser Speicheranbieter unterstützt keine Netzwerk-ACLs.", create: "ACL erstellen", edit: "ACL bearbeiten",
     priority: "Priorität", description: "Beschreibung", action: "Aktion", scope: "Berechtigungsbereich", active: "Aktiv", controls: "Kontrollen", yes: "Ja", no: "Nein",
     none: "Noch keine ACLs.", delete: "Löschen", deleteTitle: "ACL „{name}“ löschen?", deleteHint: "Übereinstimmende Anforderungen werden sofort anhand der übrigen Regeln ausgewertet.", deleted: "ACL gelöscht.", saved: "ACL gespeichert.", save: "Speichern",
     neverMatches: "Passt nie: {signals} werden gespeichert, aber zeroauthy verfügt über keine Daten, um sie auszuwerten.", rule: "Regel (JSON)", ruleHint: "Auth0-Regelstruktur: action, scope und match, not_match oder match_all.",
@@ -184,7 +184,7 @@ const de: Translated<MessageSchema> = {
     },
     title: "Formulare", hint: "Formulare sammeln Informationen während der Anmeldung: Eine Aktion ruft api.prompt.render(formId) auf und wird mit event.prompt. fortgesetzt. Flows werden zwischen den Schritten ausgeführt. Definitionen verwenden den JSON-Code von Auth0 und werden beim Speichern anhand der Schemata validiert.",
     unavailable: "Dieser Speicheranbieter unterstützt keine Formulare und Flows.", forms: "Formulare", flows: "Fließt", vault: "Tresorverbindungen",
-    createForm: "Formular erstellen", editForm: "Formular bearbeiten", createFlow: "Flow erzeugen", editFlow: "Ablauf bearbeiten", createVault: "Tresorverbindung erstellen", editVault: "Tresorverbindung bearbeiten", back: "Zurück zu den Formularen",
+    createForm: "Formular erstellen", editForm: "Formular bearbeiten", createFlow: "Flow erzeugen", editFlow: "Ablauf bearbeiten", createVault: "Tresorverbindung erstellen", editVault: "Tresorverbindung bearbeiten",
     name: "Name", id: "ID", updated: "Aktualisiert", executed: "Zuletzt ausgeführt", never: "Niemals", controls: "Kontrollen", app: "App", ready: "Bereit", yes: "Ja", no: "Nein", status: "Status", created: "Erstellt",
     noForms: "Noch keine Formulare.", noFlows: "Noch keine Flows.", noVault: "Noch keine Tresorverbindungen.", storedOnly: "nur gespeichert",
     delete: "Löschen", deleted: "Gelöscht.", deleteTitle: "{name} löschen?", deleteHint: "Dies kann nicht rückgängig gemacht werden. Ein Flow, der von einem Formular noch ausgeführt wird, kann nicht gelöscht werden.", saved: "Gespeichert.", save: "Speichern",
@@ -198,7 +198,7 @@ const de: Translated<MessageSchema> = {
     setup: "Setup (JSON, nur beschreibbar)", setupHint: "Die Ausweise werden versiegelt und nie wieder gezeigt. Lassen Sie das Feld leer, um das gespeicherte Setup beizubehalten.",
   },
   events: {
-    title: "Ereignisströme", create: "Erstellen Sie einen Ereignisstream", edit: "Ereignisstream bearbeiten", back: "Zurück zu den Event-Streams", backStream: "Zurück zum Stream", name: "Name", destination: "Ziel", status: "Status", failures: "Fehlgeschlagene Lieferungen", controls: "Kontrollen",
+    title: "Ereignisströme", create: "Erstellen Sie einen Ereignisstream", edit: "Ereignisstream bearbeiten", backStream: "Zurück zum Stream", name: "Name", destination: "Ziel", status: "Status", failures: "Fehlgeschlagene Lieferungen", controls: "Kontrollen",
     listHint: "Abonnieren Sie Mandantenänderungen und übermitteln Sie sie an einen Webhook oder eine Aktion. Die Anzahl der Fehler umfasst nur zurückbehaltene fehlgeschlagene Lieferungen.",
     unavailable: "Dieser Speicheranbieter unterstützt keine Ereignisströme oder Lieferungen.", empty: "Keine Ereignisströme konfiguriert.",
     destinations: { webhook: "Webhook", action: "Aktion", eventbridge: "Amazon EventBridge" }, statuses: { enabled: "Aktiviert", disabled: "Deaktiviert", failed: "Fehlgeschlagen", success: "Erfolg" },
@@ -227,7 +227,7 @@ const de: Translated<MessageSchema> = {
     executionLiveHint: "Die neuesten Ausführungen werden zuerst angezeigt. Live-Überprüfungen dauern alle 2 Sekunden.",
     name: "Name", status: "Status", delivery: "Lieferung", controls: "Kontrollen", createStream: "Erstellen Sie einen Protokollstream", editStream: "Protokollstream bearbeiten",
     healthFailed: "Der Lieferzustand konnte nicht geladen werden.", lastSuccess: "Letzte erfolgreiche Zustellung (UTC)", nextAttempt: "Nächster Versuch (UTC)", neverDelivered: "Noch keine erfolgreiche Lieferung", notScheduled: "Kein Versuch geplant", failedAttempts: "{count} fehlgeschlagene Versuche", lastError: "Letzte Fehlerklasse", notDelivered: "Nur gespeichert; nicht geliefert", workerDelivery: "Hintergrundübermittlung", deliveryHint: "Die Zustellung folgt dem gespeicherten Prüfpunkt jedes Streams. Beim Fortsetzen bleibt der Prüfpunkt erhalten und die Zustellung wird erneut versucht.",
-    pause: "Pause", resume: "Fortsetzen", delete: "Löschen", deleteTitle: "Diesen Protokollstream löschen?", deleteHint: "Dadurch werden der Stream und sein Zustellungskontrollpunkt entfernt. Gespeicherte Protokolle bleiben erhalten.", noStreams: "Keine Protokollstreams konfiguriert.", backStreams: "Zurück zu den Protokollstreams",
+    pause: "Pause", resume: "Fortsetzen", delete: "Löschen", deleteTitle: "Diesen Protokollstream löschen?", deleteHint: "Dadurch werden der Stream und sein Zustellungskontrollpunkt entfernt. Gespeicherte Protokolle bleiben erhalten.", noStreams: "Keine Protokollstreams konfiguriert.",
     cloudHint: "EventBridge- und EventGrid-Konfigurationen werden nur gespeichert und nicht übermittelt. Diese Streams bleiben ausgesetzt und können nicht fortgesetzt werden.",
     secretHint: "Anmeldeinformationsfelder sind nur beschreibbar. Gespeicherte Geheimnisse werden niemals in dieses Formular geladen.", keepSecret: "Lassen Sie das Feld leer, um die gespeicherten Anmeldeinformationen beizubehalten. Geben Sie nur einen Wert ein, um ihn zu ersetzen.", newSecret: "Geben Sie die Anmeldeinformationen ein, um die Zustellung zu konfigurieren.",
     requiredField: "Geben Sie {field} ein.", markerInput: "Geben Sie einen neuen Berechtigungsnachweis ein oder lassen Sie das Feld leer, um den gespeicherten Wert beizubehalten.", headersInvalid: "Benutzerdefinierte Header müssen ein JSON-Array von Objekten mit den Zeichenfolgenfeldern header und value sein.",
@@ -635,6 +635,8 @@ const de: Translated<MessageSchema> = {
   appCount: "{count}-Anwendungen",
   planned: "Geplant",
   menu: "Menü",
+  sidebar: { collapse: "Seitenleiste schließen", open: "Seitenleiste öffnen" },
+  unsaved: { title: "Ungespeicherte Änderungen verwerfen?", hint: "Ihre Änderungen hier sind noch nicht gespeichert. Beim Schließen gehen sie verloren.", discard: "Änderungen verwerfen" },
   plannedWhen: { slice4: "Scheibe 4", slice5: "Scheibe 5", slice6: "Scheibe 6", later: "später" },
   plannedBanner: {
     label: "Geplant · {when}",
@@ -1534,6 +1536,7 @@ const de: Translated<MessageSchema> = {
     nameRequired: "Geben Sie einen Namen ein.",
     nameInvalid: "Verwenden Sie Buchstaben und Ziffern mit einzelnen Bindestrichen dazwischen.",
     strategy: "Anbietertyp",
+    typeSearch: "Verbindungstypen durchsuchen", typeNone: "Kein passender Verbindungstyp", typePick: "Wählen Sie einen Verbindungstyp, um ihn zu konfigurieren.",
     strategies: {
       'google-oauth2': "Google",
       oauth2: "Benutzerdefinierte OAuth 2",

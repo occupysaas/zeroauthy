@@ -107,7 +107,7 @@ const sl: Translated<MessageSchema> = {
   },
   acl: {
     title: "Omrežni ACL-ji", hint: "Seznami za nadzor dostopa do gostiteljev tega najemnika, ovrednoteni pri vsaki zahtevi po naraščajoči prednosti; velja prvo ujemanje. Pravila spremljanja (log) štejejo ujemanja in omogočijo nadaljnje vrednotenje. Konzola in sistemski API nikoli nista prizadeta.",
-    unavailable: "Ta ponudnik shrambe ne podpira omrežnih ACL-jev.", create: "Ustvari ACL", edit: "Uredi ACL", back: "Nazaj na omrežne ACL-je",
+    unavailable: "Ta ponudnik shrambe ne podpira omrežnih ACL-jev.", create: "Ustvari ACL", edit: "Uredi ACL",
     priority: "Prednost", description: "Opis", action: "Dejanje", scope: "Obseg", active: "Aktivno", controls: "Upravljanje", yes: "Da", no: "Ne",
     none: "ACL-jev še ni.", delete: "Izbriši", deleteTitle: "Želite izbrisati ACL »{name}«?", deleteHint: "Zahteve, ki so se z njim ujemale, se takoj ovrednotijo po preostalih pravilih.", deleted: "ACL je izbrisan.", saved: "ACL je shranjen.", save: "Shrani",
     neverMatches: "Nikoli se ne ujema: {signals} se shranijo, vendar zeroauthy nima podatkov za njihovo vrednotenje.", rule: "Pravilo (JSON)", ruleHint: "Oblika pravila Auth0: action, scope in match, not_match ali match_all.",
@@ -183,7 +183,7 @@ const sl: Translated<MessageSchema> = {
     },
     title: "Obrazci", hint: "Obrazci zbirajo podatke med prijavo: dejanje pokliče api.prompt.render(formId) in nadaljuje z event.prompt. Tokovi se izvajajo med koraki. Definicije uporabljajo JSON Auth0 in se ob shranjevanju preverijo glede na njegove sheme.",
     unavailable: "Ta ponudnik shrambe ne podpira obrazcev in tokov.", forms: "Obrazci", flows: "Tokovi", vault: "Povezave s trezorjem",
-    createForm: "Ustvari obrazec", editForm: "Uredi obrazec", createFlow: "Ustvari tok", editFlow: "Uredi tok", createVault: "Ustvari povezavo s trezorjem", editVault: "Uredi povezavo s trezorjem", back: "Nazaj na obrazce",
+    createForm: "Ustvari obrazec", editForm: "Uredi obrazec", createFlow: "Ustvari tok", editFlow: "Uredi tok", createVault: "Ustvari povezavo s trezorjem", editVault: "Uredi povezavo s trezorjem",
     name: "Ime", id: "ID", updated: "Posodobljeno", executed: "Nazadnje izvedeno", never: "Nikoli", controls: "Upravljanje", app: "Aplikacija", ready: "Pripravljeno", yes: "Da", no: "Ne", status: "Stanje", created: "Ustvarjeno",
     noForms: "Obrazcev še ni.", noFlows: "Tokov še ni.", noVault: "Povezav s trezorjem še ni.", storedOnly: "samo shranjeno",
     delete: "Izbriši", deleted: "Izbrisano.", deleteTitle: "Želite izbrisati {name}?", deleteHint: "Tega ni mogoče razveljaviti. Toka, ki ga obrazec še izvaja, ni mogoče izbrisati.", saved: "Shranjeno.", save: "Shrani",
@@ -197,7 +197,7 @@ const sl: Translated<MessageSchema> = {
     setup: "Nastavitev (JSON, samo zapisovanje)", setupHint: "Poverilnice so zapečatene in nikoli več prikazane. Pustite prazno, da ohranite shranjeno nastavitev.",
   },
   events: {
-    title: "Tokovi dogodkov", create: "Ustvari tok dogodkov", edit: "Uredi tok dogodkov", back: "Nazaj na tokove dogodkov", backStream: "Nazaj na tok", name: "Ime", destination: "Cilj", status: "Stanje", failures: "Neuspele dostave", controls: "Upravljanje",
+    title: "Tokovi dogodkov", create: "Ustvari tok dogodkov", edit: "Uredi tok dogodkov", backStream: "Nazaj na tok", name: "Ime", destination: "Cilj", status: "Stanje", failures: "Neuspele dostave", controls: "Upravljanje",
     listHint: "Naročite se na spremembe najemnika in jih dostavljajte spletnemu kavlju ali dejanju. Število napak vključuje samo ohranjene neuspele dostave.",
     unavailable: "Ta ponudnik shrambe ne podpira tokov dogodkov ali dostav.", empty: "Ni nastavljenih tokov dogodkov.",
     destinations: { webhook: "Spletni kavelj", action: "Dejanje", eventbridge: "Amazon EventBridge" }, statuses: { enabled: "Omogočeno", disabled: "Onemogočeno", failed: "Neuspešno", success: "Uspešno" },
@@ -226,7 +226,7 @@ const sl: Translated<MessageSchema> = {
     executionLiveHint: "Najnovejše izvedbe so prikazane najprej. Pogled v živo preverja shranjene izvedbe vsaki 2 sekundi.",
     name: "Ime", status: "Stanje", delivery: "Dostava", controls: "Upravljanje", createStream: "Ustvari tok dnevnikov", editStream: "Uredi tok dnevnikov",
     healthFailed: "Stanja dostave ni bilo mogoče naložiti.", lastSuccess: "Zadnja uspešna dostava (UTC)", nextAttempt: "Naslednji poskus (UTC)", neverDelivered: "Uspešne dostave še ni", notScheduled: "Ni načrtovanega poskusa", failedAttempts: "{count} neuspelih poskusov", lastError: "Razred zadnje napake", notDelivered: "Samo shranjeno; se ne dostavlja", workerDelivery: "Dostava v ozadju", deliveryHint: "Dostava sledi shranjeni kontrolni točki posameznega toka. Nadaljevanje ohrani kontrolno točko in znova poskusi dostavo.",
-    pause: "Začasno ustavi", resume: "Nadaljuj", delete: "Izbriši", deleteTitle: "Želite izbrisati ta tok dnevnikov?", deleteHint: "To odstrani tok in njegovo kontrolno točko dostave. Shranjeni dnevniki se ohranijo.", noStreams: "Ni nastavljenih tokov dnevnikov.", backStreams: "Nazaj na tokove dnevnikov",
+    pause: "Začasno ustavi", resume: "Nadaljuj", delete: "Izbriši", deleteTitle: "Želite izbrisati ta tok dnevnikov?", deleteHint: "To odstrani tok in njegovo kontrolno točko dostave. Shranjeni dnevniki se ohranijo.", noStreams: "Ni nastavljenih tokov dnevnikov.",
     cloudHint: "Konfiguraciji EventBridge in EventGrid se samo shranita in se ne dostavljata. Ta tokova ostaneta ustavljena in ju ni mogoče nadaljevati.",
     secretHint: "Polja s poverilnicami omogočajo samo zapisovanje. Shranjene skrivnosti se nikoli ne naložijo v ta obrazec.", keepSecret: "Pustite prazno, da ohranite shranjeno poverilnico. Vrednost vnesite le za zamenjavo.", newSecret: "Vnesite poverilnico za nastavitev dostave.",
     requiredField: "Vnesite {field}.", markerInput: "Vnesite novo poverilnico ali pustite polje prazno, da ohranite shranjeno vrednost.", headersInvalid: "Glave po meri morajo biti polje JSON objektov z nizovnima poljema header in value.",
@@ -633,6 +633,8 @@ const sl: Translated<MessageSchema> = {
   appCount: "{count} aplikacij",
   planned: "Načrtovano",
   menu: "Meni",
+  sidebar: { collapse: "Zapri stransko vrstico", open: "Odpri stransko vrstico" },
+  unsaved: { title: "Zavrži neshranjene spremembe?", hint: "Vaše spremembe tukaj še niso shranjene. Z zaprtjem se izgubijo.", discard: "Zavrzi spremembe" },
   plannedWhen: { slice4: "sklop 4", slice5: "sklop 5", slice6: "sklop 6", later: "pozneje" },
   plannedBanner: {
     label: "Načrtovano · {when}",
@@ -1532,6 +1534,7 @@ const sl: Translated<MessageSchema> = {
     nameRequired: "Vnesite ime.",
     nameInvalid: "Uporabite črke in števke z enojnimi vezaji med njimi.",
     strategy: "Vrsta ponudnika",
+    typeSearch: "Iskanje vrst povezav", typeNone: "Ni ustrezne vrste povezave", typePick: "Izberite vrsto povezave, da jo nastavite.",
     strategies: {
       'google-oauth2': "Google",
       oauth2: "OAuth 2 po meri",

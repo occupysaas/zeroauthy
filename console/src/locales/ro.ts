@@ -107,7 +107,7 @@ const ro: Translated<MessageSchema> = {
   },
   acl: {
     title: "ACL-uri de rețea", hint: "Liste de control al accesului pentru gazdele acestei entități găzduite, evaluate la fiecare cerere în ordinea crescătoare a priorității; se aplică prima potrivire. Regulile de monitorizare (log) numără potrivirile și permit continuarea evaluării. Consola și API-ul de sistem nu sunt niciodată afectate.",
-    unavailable: "Acest furnizor de stocare nu acceptă ACL-uri de rețea.", create: "Creați un ACL", edit: "Editați ACL-ul", back: "Înapoi la ACL-urile de rețea",
+    unavailable: "Acest furnizor de stocare nu acceptă ACL-uri de rețea.", create: "Creați un ACL", edit: "Editați ACL-ul",
     priority: "Prioritate", description: "Descriere", action: "Acțiune", scope: "Domeniu de acces", active: "Activ", controls: "Comenzi", yes: "Da", no: "Nu",
     none: "Nu există încă ACL-uri.", delete: "Ștergeți", deleteTitle: "Ștergeți ACL-ul „{name}”?", deleteHint: "Cererile care corespundeau acestuia sunt evaluate imediat față de regulile rămase.", deleted: "ACL șters.", saved: "ACL salvat.", save: "Salvați",
     neverMatches: "Nu corespunde niciodată: {signals} sunt stocate, dar zeroauthy nu are date pentru a le evalua.", rule: "Regulă (JSON)", ruleHint: "Structura regulii Auth0: action, scope și match, not_match sau match_all.",
@@ -183,7 +183,7 @@ const ro: Translated<MessageSchema> = {
     },
     title: "Formulare", hint: "Formularele colectează informații în timpul autentificării: o Action apelează api.prompt.render(formId) și reia execuția cu event.prompt. Fluxurile rulează între pași. Definițiile folosesc JSON-ul Auth0 și sunt validate față de schemele sale la salvare.",
     unavailable: "Acest furnizor de stocare nu acceptă formulare și fluxuri.", forms: "Formulare", flows: "Fluxuri", vault: "Conexiuni la seif",
-    createForm: "Creați un formular", editForm: "Editați formularul", createFlow: "Creați un flux", editFlow: "Editați fluxul", createVault: "Creați o conexiune la seif", editVault: "Editați conexiunea la seif", back: "Înapoi la formulare",
+    createForm: "Creați un formular", editForm: "Editați formularul", createFlow: "Creați un flux", editFlow: "Editați fluxul", createVault: "Creați o conexiune la seif", editVault: "Editați conexiunea la seif",
     name: "Nume", id: "ID", updated: "Actualizat", executed: "Ultima execuție", never: "Niciodată", controls: "Comenzi", app: "Aplicație", ready: "Pregătit", yes: "Da", no: "Nu", status: "Stare", created: "Creat",
     noForms: "Nu există încă formulare.", noFlows: "Nu există încă fluxuri.", noVault: "Nu există încă conexiuni la seif.", storedOnly: "doar stocat",
     delete: "Ștergeți", deleted: "Șters.", deleteTitle: "Ștergeți {name}?", deleteHint: "Această operație este ireversibilă. Un flux executat încă de un formular nu poate fi șters.", saved: "Salvat.", save: "Salvați",
@@ -197,7 +197,7 @@ const ro: Translated<MessageSchema> = {
     setup: "Configurare (JSON, doar scriere)", setupHint: "Acreditările sunt sigilate și nu mai sunt afișate. Lăsați necompletat pentru a păstra configurația stocată.",
   },
   events: {
-    title: "Fluxuri de evenimente", create: "Creați un flux de evenimente", edit: "Editați fluxul de evenimente", back: "Înapoi la fluxurile de evenimente", backStream: "Înapoi la flux", name: "Nume", destination: "Destinație", status: "Stare", failures: "Livrări eșuate", controls: "Comenzi",
+    title: "Fluxuri de evenimente", create: "Creați un flux de evenimente", edit: "Editați fluxul de evenimente", backStream: "Înapoi la flux", name: "Nume", destination: "Destinație", status: "Stare", failures: "Livrări eșuate", controls: "Comenzi",
     listHint: "Abonați-vă la modificările entității găzduite și livrați-le unui webhook sau unei Actions. Numărul eșecurilor include numai livrările eșuate păstrate.",
     unavailable: "Acest furnizor de stocare nu acceptă fluxuri de evenimente sau livrări.", empty: "Niciun flux de evenimente configurat.",
     destinations: { webhook: "Webhook", action: "Action", eventbridge: "Amazon EventBridge" }, statuses: { enabled: "Activat", disabled: "Dezactivat", failed: "Eșuat", success: "Reușit" },
@@ -226,7 +226,7 @@ const ro: Translated<MessageSchema> = {
     executionLiveHint: "Execuțiile cele mai noi apar primele. Modul în direct verifică execuțiile persistate la fiecare 2 secunde.",
     name: "Nume", status: "Stare", delivery: "Livrare", controls: "Comenzi", createStream: "Creați un flux de jurnale", editStream: "Editați fluxul de jurnale",
     healthFailed: "Starea livrării nu a putut fi încărcată.", lastSuccess: "Ultima livrare reușită (UTC)", nextAttempt: "Următoarea încercare (UTC)", neverDelivered: "Nicio livrare reușită încă", notScheduled: "Nicio încercare programată", failedAttempts: "{count} încercări eșuate", lastError: "Clasa ultimei erori", notDelivered: "Doar stocat; nelivrat", workerDelivery: "Livrare în fundal", deliveryHint: "Livrarea urmează punctul de control stocat al fiecărui flux. Reluarea păstrează punctul de control și reîncearcă livrarea.",
-    pause: "Întrerupeți", resume: "Reluați", delete: "Ștergeți", deleteTitle: "Ștergeți acest flux de jurnale?", deleteHint: "Se elimină fluxul și punctul său de control pentru livrare. Jurnalele stocate sunt păstrate.", noStreams: "Niciun flux de jurnale configurat.", backStreams: "Înapoi la fluxurile de jurnale",
+    pause: "Întrerupeți", resume: "Reluați", delete: "Ștergeți", deleteTitle: "Ștergeți acest flux de jurnale?", deleteHint: "Se elimină fluxul și punctul său de control pentru livrare. Jurnalele stocate sunt păstrate.", noStreams: "Niciun flux de jurnale configurat.",
     cloudHint: "Configurațiile EventBridge și EventGrid sunt doar stocate și nu sunt livrate. Aceste fluxuri rămân suspendate și nu pot fi reluate.",
     secretHint: "Câmpurile de acreditări permit doar scrierea. Secretele stocate nu sunt încărcate niciodată în acest formular.", keepSecret: "Lăsați necompletat pentru a păstra acreditarea stocată. Introduceți o valoare numai pentru a o înlocui.", newSecret: "Introduceți acreditarea pentru a configura livrarea.",
     requiredField: "Introduceți {field}.", markerInput: "Introduceți o acreditare nouă sau lăsați câmpul necompletat pentru a păstra valoarea stocată.", headersInvalid: "Antetele personalizate trebuie să fie o matrice JSON de obiecte cu câmpurile șir header și value.",
@@ -633,6 +633,8 @@ const ro: Translated<MessageSchema> = {
   appCount: "{count} aplicații",
   planned: "Planificat",
   menu: "Meniu",
+  sidebar: { collapse: "Închide bara laterală", open: "Deschide bara laterală" },
+  unsaved: { title: "Renunțați la modificările nesalvate?", hint: "Modificările de aici nu sunt încă salvate. Închiderea le pierde.", discard: "Renunță la modificări" },
   plannedWhen: { slice4: "etapa 4", slice5: "etapa 5", slice6: "etapa 6", later: "ulterior" },
   plannedBanner: {
     label: "Planificat · {when}",
@@ -1532,6 +1534,7 @@ const ro: Translated<MessageSchema> = {
     nameRequired: "Introduceți un nume.",
     nameInvalid: "Folosiți litere și cifre cu cratime simple între ele.",
     strategy: "Tip de furnizor",
+    typeSearch: "Caută tipuri de conexiune", typeNone: "Niciun tip de conexiune potrivit", typePick: "Alegeți un tip de conexiune pentru a-l configura.",
     strategies: {
       'google-oauth2': "Google",
       oauth2: "OAuth 2 personalizat",

@@ -58,6 +58,8 @@ import RoleDetail from './pages/roles/Detail.vue'
 import GroupList from './pages/groups/List.vue'
 import SelfServiceList from './pages/self-service/List.vue'
 import SelfServiceDetail from './pages/self-service/Detail.vue'
+import SelfServiceCreate from './pages/self-service/CreateProfile.vue'
+import ConnectionProfileCreate from './pages/self-service/CreateConnectionProfile.vue'
 import GroupDetail from './pages/groups/Detail.vue'
 import UserCreate from './pages/users/Create.vue'
 import UserDetail from './pages/users/Detail.vue'
@@ -143,7 +145,11 @@ export const routes: RouteRecordRaw[] = [
     path: '/t/:tenant/self-service',
     name: 'self-service',
     component: SelfServiceList,
-    children: [{ path: ':id', name: 'self-service-profile', component: SelfServiceDetail }],
+    children: [
+      { path: 'new', name: 'self-service-new', component: SelfServiceCreate },
+      { path: 'connection-profiles/new', name: 'connection-profile-new', component: ConnectionProfileCreate },
+      { path: ':id', name: 'self-service-profile', component: SelfServiceDetail },
+    ],
   },
   {
     path: '/t/:tenant/groups',
@@ -159,19 +165,33 @@ export const routes: RouteRecordRaw[] = [
   },
   { path: '/t/:tenant/users/import-export', name: 'users-import-export', component: UserImportExport },
   { path: '/t/:tenant/logs', name: 'logs', component: LogsList, children: [{ path: ':id', name: 'log', component: LogDetail }] },
-  { path: '/t/:tenant/log-streams', name: 'log-streams', component: StreamsList },
-  { path: '/t/:tenant/log-streams/new', name: 'stream-new', component: StreamEdit },
-  { path: '/t/:tenant/log-streams/:id', name: 'stream-edit', component: StreamEdit },
-  { path: '/t/:tenant/event-streams', name: 'event-streams', component: EventStreamsList },
-  { path: '/t/:tenant/forms', name: 'forms', component: FormsHome },
-  { path: '/t/:tenant/forms/new', name: 'form-new', component: FormEdit },
-  { path: '/t/:tenant/forms/:id', name: 'form-edit', component: FormEdit },
-  { path: '/t/:tenant/flows/new', name: 'flow-new', component: FlowEdit },
-  { path: '/t/:tenant/flows/vault/new', name: 'vault-new', component: VaultEdit },
-  { path: '/t/:tenant/flows/vault/:id', name: 'vault-edit', component: VaultEdit },
-  { path: '/t/:tenant/flows/:id', name: 'flow-edit', component: FlowEdit },
-  { path: '/t/:tenant/event-streams/new', name: 'event-stream-new', component: EventStreamEdit },
-  { path: '/t/:tenant/event-streams/:id', name: 'event-stream-edit', component: EventStreamEdit },
+  {
+    path: '/t/:tenant/log-streams',
+    name: 'log-streams',
+    component: StreamsList,
+    children: [{ path: 'new', name: 'stream-new', component: StreamEdit }, { path: ':id', name: 'stream-edit', component: StreamEdit }],
+  },
+  {
+    path: '/t/:tenant/event-streams',
+    name: 'event-streams',
+    component: EventStreamsList,
+    children: [{ path: 'new', name: 'event-stream-new', component: EventStreamEdit }, { path: ':id', name: 'event-stream-edit', component: EventStreamEdit }],
+  },
+  {
+    // Flows and vault connections keep their own URLs: the children's
+    // absolute paths open them as modals over the Forms page.
+    path: '/t/:tenant/forms',
+    name: 'forms',
+    component: FormsHome,
+    children: [
+      { path: '/t/:tenant/forms/new', name: 'form-new', component: FormEdit },
+      { path: '/t/:tenant/forms/:id', name: 'form-edit', component: FormEdit },
+      { path: '/t/:tenant/flows/new', name: 'flow-new', component: FlowEdit },
+      { path: '/t/:tenant/flows/vault/new', name: 'vault-new', component: VaultEdit },
+      { path: '/t/:tenant/flows/vault/:id', name: 'vault-edit', component: VaultEdit },
+      { path: '/t/:tenant/flows/:id', name: 'flow-edit', component: FlowEdit },
+    ],
+  },
   { path: '/t/:tenant/event-streams/:id/deliveries', name: 'event-deliveries', component: EventDeliveries },
   { path: '/t/:tenant/actions-logs', name: 'actions-logs', component: ActionsLogs },
   { path: '/t/:tenant/actions/executions/:id', name: 'execution-view', component: ExecutionView },
@@ -180,9 +200,12 @@ export const routes: RouteRecordRaw[] = [
   { path: '/t/:tenant/settings', name: 'settings', component: Settings },
   { path: '/t/:tenant/mfa', name: 'mfa', component: Mfa },
   { path: '/t/:tenant/attack-protection', name: 'attack-protection', component: AttackProtection },
-  { path: '/t/:tenant/network-acls', name: 'network-acls', component: NetworkAcls },
-  { path: '/t/:tenant/network-acls/new', name: 'network-acl-new', component: NetworkAclEdit },
-  { path: '/t/:tenant/network-acls/:id', name: 'network-acl-edit', component: NetworkAclEdit },
+  {
+    path: '/t/:tenant/network-acls',
+    name: 'network-acls',
+    component: NetworkAcls,
+    children: [{ path: 'new', name: 'network-acl-new', component: NetworkAclEdit }, { path: ':id', name: 'network-acl-edit', component: NetworkAclEdit }],
+  },
   { path: '/t/:tenant/encryption-keys', name: 'encryption-keys', component: EncryptionKeys },
   { path: '/t/:tenant/emails', name: 'emails', component: EmailSettings },
   { path: '/t/:tenant/branding', name: 'branding', component: Branding },

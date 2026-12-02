@@ -108,7 +108,7 @@ const pl: Translated<MessageSchema> = {
   },
   acl: {
     title: "Sieciowe listy ACL", hint: "Listy kontroli dostępu dla hostów tej dzierżawy, oceniane przy każdym żądaniu z rosnącym priorytetem; obowiązuje pierwszy mecz. Reguły monitorowania (logowania) zliczają dopasowania i pozwalają na kontynuację oceny. Nie ma to żadnego wpływu na konsolę i systemowe API.",
-    unavailable: "Ten dostawca pamięci masowej nie obsługuje sieciowych list ACL.", create: "Utwórz listę ACL", edit: "Edytuj listę ACL", back: "Powrót do sieciowych list ACL",
+    unavailable: "Ten dostawca pamięci masowej nie obsługuje sieciowych list ACL.", create: "Utwórz listę ACL", edit: "Edytuj listę ACL",
     priority: "Priorytet", description: "Opis", action: "Akcja", scope: "Zakres", active: "Aktywny", controls: "Sterowanie", yes: "Tak", no: "Nie",
     none: "Nie ma jeszcze list ACL.", delete: "Usuń", deleteTitle: "Usunąć listę ACL „{name}”?", deleteHint: "Dopasowane żądania są jednocześnie oceniane pod kątem pozostałych reguł.", deleted: "Lista ACL usunięta.", saved: "Lista ACL zapisana.", save: "Zapisz",
     neverMatches: "Nigdy nie pasuje: {signals} są przechowywane, ale zeroauthy nie ma danych do ich oceny.", rule: "Reguła (JSON)", ruleHint: "Struktura reguł Auth0: action, scope i match, not_match lub match_all.",
@@ -184,7 +184,7 @@ const pl: Translated<MessageSchema> = {
     },
     title: "Formularze", hint: "Formularze zbierają informacje podczas logowania: Akcja wywołuje api.prompt.render(formId) i wznawia działanie event.prompt.. Przepływy przebiegają pomiędzy krokami. Definicje korzystają z formatu JSON Auth0 i podczas zapisywania są sprawdzane pod kątem jego schematów.",
     unavailable: "Ten dostawca magazynu nie obsługuje formularzy i przepływów.", forms: "Formularze", flows: "Przepływy", vault: "Połączenia skarbców",
-    createForm: "Utwórz formularz", editForm: "Edytuj formularz", createFlow: "Utwórz przepływ", editFlow: "Edytuj przepływ", createVault: "Utwórz połączenie z skarbcem", editVault: "Edytuj połączenie skarbca", back: "Powrót do formularzy",
+    createForm: "Utwórz formularz", editForm: "Edytuj formularz", createFlow: "Utwórz przepływ", editFlow: "Edytuj przepływ", createVault: "Utwórz połączenie z skarbcem", editVault: "Edytuj połączenie skarbca",
     name: "Nazwa", id: "ID", updated: "Zaktualizowano", executed: "Ostatnia egzekucja", never: "Nigdy", controls: "Sterowanie", app: "Aplikacja", ready: "Gotowy", yes: "Tak", no: "Nie", status: "Stan", created: "Utworzono",
     noForms: "Nie ma jeszcze formularzy.", noFlows: "Nie ma jeszcze żadnych przepływów.", noVault: "Nie ma jeszcze połączeń z skarbcem.", storedOnly: "tylko zapisane",
     delete: "Usuń", deleted: "Usunięto.", deleteTitle: "Usunąć {name}?", deleteHint: "Tego nie można cofnąć. Nie można usunąć przepływu, w którym nadal działa formularz.", saved: "Zapisano.", save: "Zapisz",
@@ -198,7 +198,7 @@ const pl: Translated<MessageSchema> = {
     setup: "Konfiguracja (JSON, tylko do zapisu)", setupHint: "Dane uwierzytelniające są zapieczętowane i nigdy więcej nie pokazywane. Pozostaw puste, aby zachować zapisaną konfigurację.",
   },
   events: {
-    title: "Strumienie wydarzeń", create: "Utwórz strumień zdarzeń", edit: "Edytuj strumień wydarzeń", back: "Powrót do transmisji wydarzeń", backStream: "Powrót do transmisji", name: "Nazwa", destination: "Miejsce docelowe", status: "Stan", failures: "Nieudane dostawy", controls: "Sterowanie",
+    title: "Strumienie wydarzeń", create: "Utwórz strumień zdarzeń", edit: "Edytuj strumień wydarzeń", backStream: "Powrót do transmisji", name: "Nazwa", destination: "Miejsce docelowe", status: "Stan", failures: "Nieudane dostawy", controls: "Sterowanie",
     listHint: "Subskrybuj zmiany dzierżawy i dostarczaj je do elementu webhook lub akcji. Liczba niepowodzeń obejmuje wyłącznie zachowane, nieudane dostawy.",
     unavailable: "Ten dostawca pamięci masowej nie obsługuje strumieni ani dostaw zdarzeń.", empty: "Nie skonfigurowano żadnych strumieni zdarzeń.",
     destinations: { webhook: "Webhook", action: "Akcja", eventbridge: "Most zdarzeń Amazona" }, statuses: { enabled: "Włączone", disabled: "Niepełnosprawny", failed: "Nie udało się", success: "Sukces" },
@@ -227,7 +227,7 @@ const pl: Translated<MessageSchema> = {
     executionLiveHint: "Jako pierwsze pojawiają się najnowsze egzekucje. Kontrole na żywo utrwalały wykonania co 2 sekundy.",
     name: "Nazwa", status: "Stan", delivery: "Dostawa", controls: "Sterowanie", createStream: "Utwórz strumień dziennika", editStream: "Edytuj strumień dziennika",
     healthFailed: "Nie można wczytać stanu dostawy.", lastSuccess: "Ostatnia udana dostawa (UTC)", nextAttempt: "Następna próba (UTC)", neverDelivered: "Nie udało się jeszcze dostarczyć", notScheduled: "Nie zaplanowano żadnej próby", failedAttempts: "{count} nieudane próby", lastError: "Ostatnia klasa błędu", notDelivered: "Tylko przechowywane; nie dostarczone", workerDelivery: "Dostawa w tle", deliveryHint: "Dostawa następuje po zapisanym punkcie kontrolnym każdego strumienia. Wznowienie powoduje zachowanie punktu kontrolnego i ponowną próbę dostarczenia.",
-    pause: "Pauza", resume: "Wznów", delete: "Usuń", deleteTitle: "Usunąć ten strumień dziennika?", deleteHint: "Spowoduje to usunięcie strumienia i punktu kontrolnego jego dostarczania. Przechowywane dzienniki są zachowywane.", noStreams: "Nie skonfigurowano żadnych strumieni logów.", backStreams: "Powrót do rejestrowania strumieni",
+    pause: "Pauza", resume: "Wznów", delete: "Usuń", deleteTitle: "Usunąć ten strumień dziennika?", deleteHint: "Spowoduje to usunięcie strumienia i punktu kontrolnego jego dostarczania. Przechowywane dzienniki są zachowywane.", noStreams: "Nie skonfigurowano żadnych strumieni logów.",
     cloudHint: "Konfiguracje EventBridge i EventGrid są przechowywane i nie są dostarczane. Te transmisje pozostają zawieszone i nie można ich wznowić.",
     secretHint: "Pola danych logowania są przeznaczone tylko do zapisu. Przechowywane sekrety nigdy nie są ładowane do tego formularza.", keepSecret: "Proszę pozostawić puste, aby zachować zapisane dane uwierzytelniające. Wprowadź wartość, aby ją zastąpić.", newSecret: "Proszę wprowadzić dane uwierzytelniające, aby skonfigurować dostawę.",
     requiredField: "Wpisz {field}.", markerInput: "Proszę wprowadzić nowe dane uwierzytelniające lub pozostaw pole puste, aby zachować zapisaną wartość.", headersInvalid: "Niestandardowe header muszą być tablicą obiektów JSON z polami typu string header i value.",
@@ -635,6 +635,8 @@ const pl: Translated<MessageSchema> = {
   appCount: "Aplikacje {count}",
   planned: "Planowane",
   menu: "Menu",
+  sidebar: { collapse: "Zamknij pasek boczny", open: "Otwórz pasek boczny" },
+  unsaved: { title: "Odrzucić niezapisane zmiany?", hint: "Twoje zmiany nie zostały jeszcze zapisane. Zamknięcie je odrzuci.", discard: "Odrzuć zmiany" },
   plannedWhen: { slice4: "plasterek 4", slice5: "plasterek 5", slice6: "plasterek 6", later: "później" },
   plannedBanner: {
     label: "Planowane · {when}",
@@ -1534,6 +1536,7 @@ const pl: Translated<MessageSchema> = {
     nameRequired: "Wpisz nazwę.",
     nameInvalid: "Używaj liter i cyfr oddzielanych pojedynczymi myślnikami.",
     strategy: "Typ dostawcy",
+    typeSearch: "Szukaj typów połączeń", typeNone: "Brak pasującego typu połączenia", typePick: "Wybierz typ połączenia, aby go skonfigurować.",
     strategies: {
       'google-oauth2': "Google",
       oauth2: "Niestandardowy OAuth 2",

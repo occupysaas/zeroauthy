@@ -108,7 +108,7 @@ const es: Translated<MessageSchema> = {
   },
   acl: {
     title: "ACL de red", hint: "Listas de control de acceso para los hosts de este inquilino, evaluadas en cada solicitud en prioridad ascendente; se aplica el primer partido. Las reglas de monitoreo (registro) cuentan las coincidencias y permiten que la evaluación continúe. La consola y la API del sistema nunca se ven afectadas.",
-    unavailable: "Este proveedor de almacenamiento no admite ACL de red.", create: "Crear lista de control de acceso (ACL)", edit: "Editar lista de control de acceso (LCA)", back: "Volver a las ACL de red",
+    unavailable: "Este proveedor de almacenamiento no admite ACL de red.", create: "Crear lista de control de acceso (ACL)", edit: "Editar lista de control de acceso (LCA)",
     priority: "Prioridad", description: "Descripción", action: "Acción", scope: "Alcance", active: "Activo", controls: "Controles", yes: "si", no: "No",
     none: "Aún no hay ACL.", delete: "Eliminar", deleteTitle: "¿Eliminar la ACL \"{name}\"?", deleteHint: "Las solicitudes que coincidieron se evalúan con respecto a las reglas restantes a la vez.", deleted: "ACL eliminada.", saved: "ACL guardada.", save: "Guardar",
     neverMatches: "Nunca coincide: {signals} están almacenados, pero zeroauthy no tiene datos para evaluarlos.", rule: "Regla (JSON)", ruleHint: "Estructura de reglas de Auth0: action, scope y match, not_match o match_all.",
@@ -184,7 +184,7 @@ const es: Translated<MessageSchema> = {
     },
     title: "Formularios", hint: "Los formularios recopilan información durante el inicio de sesión: una acción llama a api.prompt.render(formId) y se reanuda con event.prompt.. Los flujos se ejecutan entre pasos. Las definiciones utilizan JSON de Auth0 y se validan con sus esquemas cuando se guardan.",
     unavailable: "Este proveedor de almacenamiento no admite formularios ni flujos.", forms: "Formularios", flows: "Flujos", vault: "Conexiones de bóveda",
-    createForm: "Crear formulario", editForm: "Editar formulario", createFlow: "Crear flujo", editFlow: "Editar flujo", createVault: "Crear conexión de bóveda", editVault: "Editar conexión de bóveda", back: "Volver a formularios",
+    createForm: "Crear formulario", editForm: "Editar formulario", createFlow: "Crear flujo", editFlow: "Editar flujo", createVault: "Crear conexión de bóveda", editVault: "Editar conexión de bóveda",
     name: "Nombre", id: "ID", updated: "Actualizado", executed: "Última ejecución", never: "nunca", controls: "Controles", app: "Aplicación", ready: "Listo", yes: "si", no: "No", status: "Estado", created: "Creado",
     noForms: "Aún no hay formularios.", noFlows: "Aún no hay flujos.", noVault: "Aún no hay conexiones de bóveda.", storedOnly: "almacenado solamente",
     delete: "Eliminar", deleted: "Eliminado.", deleteTitle: "¿Eliminar {name}?", deleteHint: "Esto no se puede deshacer. Un flujo que aún ejecuta un formulario no se puede eliminar.", saved: "Guardado.", save: "Guardar",
@@ -198,7 +198,7 @@ const es: Translated<MessageSchema> = {
     setup: "Configuración (JSON, solo escritura)", setupHint: "Las credenciales están selladas y nunca más se muestran. Déjelo en blanco para conservar la configuración almacenada.",
   },
   events: {
-    title: "Flujos de eventos", create: "Crear flujo de eventos", edit: "Editar flujo de eventos", back: "Volver a transmisiones de eventos", backStream: "Volver a la corriente", name: "Nombre", destination: "Destino", status: "Estado", failures: "Entregas fallidas", controls: "Controles",
+    title: "Flujos de eventos", create: "Crear flujo de eventos", edit: "Editar flujo de eventos", backStream: "Volver a la corriente", name: "Nombre", destination: "Destino", status: "Estado", failures: "Entregas fallidas", controls: "Controles",
     listHint: "Suscríbase a los cambios de inquilinos y entréguelos a un webhook o acción. Los recuentos de errores incluyen únicamente las entregas fallidas retenidas.",
     unavailable: "Este proveedor de almacenamiento no admite transmisiones ni entregas de eventos.", empty: "No hay transmisiones de eventos configuradas.",
     destinations: { webhook: "gancho web", action: "Acción", eventbridge: "Puente de eventos de Amazon" }, statuses: { enabled: "Habilitado", disabled: "Discapacitado", failed: "Fallido", success: "Éxito" },
@@ -227,7 +227,7 @@ const es: Translated<MessageSchema> = {
     executionLiveHint: "Las ejecuciones más recientes aparecen primero. Las comprobaciones en vivo persistieron en las ejecuciones cada 2 segundos.",
     name: "Nombre", status: "Estado", delivery: "Entrega", controls: "Controles", createStream: "Crear flujo de registro", editStream: "Editar flujo de registro",
     healthFailed: "No se pudo cargar el estado de entrega.", lastSuccess: "Última entrega exitosa (UTC)", nextAttempt: "Próximo intento (UTC)", neverDelivered: "Aún no se ha realizado una entrega exitosa", notScheduled: "No hay intento programado", failedAttempts: "{count} intentos fallidos", lastError: "Última clase de error", notDelivered: "Sólo almacenado; no entregado", workerDelivery: "Entrega en segundo plano", deliveryHint: "La entrega sigue el punto de control almacenado de cada flujo. La reanudación conserva el punto de control y vuelva a intentar la entrega.",
-    pause: "Pausa", resume: "Currículum", delete: "Eliminar", deleteTitle: "¿Eliminar este flujo de registro?", deleteHint: "Esto elimina la transmisión y su punto de control de entrega. Los registros almacenados se conservan.", noStreams: "No hay flujos de registro configurados.", backStreams: "Volver a registrar secuencias",
+    pause: "Pausa", resume: "Currículum", delete: "Eliminar", deleteTitle: "¿Eliminar este flujo de registro?", deleteHint: "Esto elimina la transmisión y su punto de control de entrega. Los registros almacenados se conservan.", noStreams: "No hay flujos de registro configurados.",
     cloudHint: "Las configuraciones de EventBridge y EventGrid solo se almacenan y no se entregan. Estas transmisiones permanecen suspendidas y no se pueden reanudar.",
     secretHint: "Los campos de credenciales son de sólo escritura. Los secretos almacenados nunca se cargan en este formulario.", keepSecret: "Déjelo en blanco para conservar la credencial almacenada. Ingrese un valor solo para reemplazarlo.", newSecret: "Ingrese la credencial para configurar la entrega.",
     requiredField: "Introduzca {field}.", markerInput: "Ingrese una nueva credencial o deje el campo en blanco para conservar el valor almacenado.", headersInvalid: "Los encabezados personalizados deben ser una matriz JSON de objetos con los campos de cadena header y value.",
@@ -635,6 +635,8 @@ const es: Translated<MessageSchema> = {
   appCount: "Aplicaciones {count}",
   planned: "planeado",
   menu: "Menú",
+  sidebar: { collapse: "Cerrar la barra lateral", open: "Abrir la barra lateral" },
+  unsaved: { title: "¿Descartar los cambios sin guardar?", hint: "Sus cambios aún no se han guardado. Al cerrar se perderán.", discard: "Descartar cambios" },
   plannedWhen: { slice4: "rebanada 4", slice5: "rebanada 5", slice6: "rebanada 6", later: "mas tarde" },
   plannedBanner: {
     label: "Planificado · {when}",
@@ -1534,6 +1536,7 @@ const es: Translated<MessageSchema> = {
     nameRequired: "Introduzca un nombre.",
     nameInvalid: "Utilice letras y dígitos con guiones simples entre ellos.",
     strategy: "Provider type",
+    typeSearch: "Buscar tipos de conexión", typeNone: "Ningún tipo de conexión coincide", typePick: "Elija un tipo de conexión para configurarlo.",
     strategies: {
       'google-oauth2': "Google",
       oauth2: "Custom OAuth 2",

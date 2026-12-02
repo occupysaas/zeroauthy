@@ -108,7 +108,7 @@ const sv: Translated<MessageSchema> = {
   },
   acl: {
     title: "Nätverks ACL:er", hint: "Åtkomstkontrollistor för denna klientorganisations värdar, utvärderade på varje begäran i stigande prioritet; första matchen gäller. Övervakningsregler (loggar) räknar matchningar och låter utvärderingen fortsätta. Konsolen och systemets API påverkas aldrig.",
-    unavailable: "Den här lagringsleverantören stöder inte ACL:er för nätverk.", create: "Skapa ACL", edit: "Redigera ACL", back: "Tillbaka till nätverkets ACL:er",
+    unavailable: "Den här lagringsleverantören stöder inte ACL:er för nätverk.", create: "Skapa ACL", edit: "Redigera ACL",
     priority: "Prioritet", description: "Beskrivning", action: "Åtgärd", scope: "Omfattning", active: "Aktiv", controls: "Kontroller", yes: "Ja", no: "Nej",
     none: "Inga ACL än.", delete: "Ta bort", deleteTitle: "Ta bort ACL \"{name}\"?", deleteHint: "Förfrågningar som matchade utvärderas mot de återstående reglerna på en gång.", deleted: "ACL raderad.", saved: "ACL sparad.", save: "Spara",
     neverMatches: "Matchar aldrig: {signals} lagras, men zeroauthy har inga data för att utvärdera dem.", rule: "Regel (JSON)", ruleHint: "Regelstruktur i Auth0: action, scope och match, not_match eller match_all.",
@@ -184,7 +184,7 @@ const sv: Translated<MessageSchema> = {
     },
     title: "Blanketter", hint: "Formulär samlar in information under inloggning: en åtgärd anropar api.prompt.render(formId) och återupptas med event.prompt.. Flöden körs mellan stegen. Definitioner använder Auth0:s JSON och valideras mot dess scheman när du sparar.",
     unavailable: "Denna lagringsleverantör stöder inte formulär och flöden.", forms: "Blanketter", flows: "Flöden", vault: "Valvanslutningar",
-    createForm: "Skapa formulär", editForm: "Redigera formulär", createFlow: "Skapa flöde", editFlow: "Redigera flöde", createVault: "Skapa valv-anslutning", editVault: "Redigera valv-anslutning", back: "Tillbaka till formulär",
+    createForm: "Skapa formulär", editForm: "Redigera formulär", createFlow: "Skapa flöde", editFlow: "Redigera flöde", createVault: "Skapa valv-anslutning", editVault: "Redigera valv-anslutning",
     name: "Namn", id: "ID", updated: "Uppdaterad", executed: "Senast avrättad", never: "Aldrig", controls: "Kontroller", app: "App", ready: "Klar", yes: "Ja", no: "Nej", status: "Status", created: "Skapad",
     noForms: "Inga formulär ännu.", noFlows: "Inga flöden än.", noVault: "Inga valvanslutningar än.", storedOnly: "endast lagras",
     delete: "Ta bort", deleted: "Raderad.", deleteTitle: "Ta bort {name}?", deleteHint: "Detta kan inte ångras. Ett flöde som ett formulär fortfarande kör kan inte tas bort.", saved: "Sparad.", save: "Spara",
@@ -198,7 +198,7 @@ const sv: Translated<MessageSchema> = {
     setup: "Installation (JSON, skrivbara)", setupHint: "Inloggningsuppgifter är förseglade och visas aldrig igen. Lämna tomt för att behålla den lagrade inställningen.",
   },
   events: {
-    title: "Händelseströmmar", create: "Skapa händelseström", edit: "Redigera händelseström", back: "Tillbaka till händelseströmmar", backStream: "Tillbaka till stream", name: "Namn", destination: "Destination", status: "Status", failures: "Misslyckade leveranser", controls: "Kontroller",
+    title: "Händelseströmmar", create: "Skapa händelseström", edit: "Redigera händelseström", backStream: "Tillbaka till stream", name: "Namn", destination: "Destination", status: "Status", failures: "Misslyckade leveranser", controls: "Kontroller",
     listHint: "Prenumerera på klientorganisationändringar och leverera dem till en webhook eller Action. Antalet misslyckanden inkluderar endast behållna misslyckade leveranser.",
     unavailable: "Den här lagringsleverantören stöder inte händelseströmmar eller leveranser.", empty: "Inga händelseströmmar har konfigurerats.",
     destinations: { webhook: "Webhook", action: "Åtgärd", eventbridge: "Amazon EventBridge" }, statuses: { enabled: "Aktiverad", disabled: "Inaktiverad", failed: "Misslyckades", success: "Framgång" },
@@ -227,7 +227,7 @@ const sv: Translated<MessageSchema> = {
     executionLiveHint: "De senaste körningarna visas först. Livekontroller fortsatte att köras varannan sekund.",
     name: "Namn", status: "Status", delivery: "Leverans", controls: "Kontroller", createStream: "Skapa loggström", editStream: "Redigera loggström",
     healthFailed: "Leveranshälsa kunde inte laddas.", lastSuccess: "Senaste lyckade leverans (UTC)", nextAttempt: "Nästa försök (UTC)", neverDelivered: "Ingen lyckad leverans ännu", notScheduled: "Inget försök schemalagt", failedAttempts: "{count} misslyckade försök", lastError: "Senaste felklassen", notDelivered: "Endast lagrad; inte levereras", workerDelivery: "Bakgrundsleverans", deliveryHint: "Leveransen följer varje ströms lagrade kontrollpunkt. Återuppta bevarar kontrollpunkten och provar leverans igen.",
-    pause: "Pausa", resume: "Återuppta", delete: "Ta bort", deleteTitle: "Vill du ta bort den här loggströmmen?", deleteHint: "Detta tar bort strömmen och dess leveranskontrollpunkt. Lagrade loggar bevaras.", noStreams: "Inga loggströmmar har konfigurerats.", backStreams: "Tillbaka till loggströmmar",
+    pause: "Pausa", resume: "Återuppta", delete: "Ta bort", deleteTitle: "Vill du ta bort den här loggströmmen?", deleteHint: "Detta tar bort strömmen och dess leveranskontrollpunkt. Lagrade loggar bevaras.", noStreams: "Inga loggströmmar har konfigurerats.",
     cloudHint: "EventBridge- och EventGrid-konfigurationer lagras endast och levereras inte. Dessa strömmar förblir avstängda och kan inte återupptas.",
     secretHint: "Autentiseringsfält är skrivbara. Lagrade hemligheter laddas aldrig in i detta formulär.", keepSecret: "Lämna tomt för att behålla den lagrade referensen. Ange endast ett värde för att ersätta det.", newSecret: "Ange autentiseringsuppgifterna för att konfigurera leverans.",
     requiredField: "Ange {field}.", markerInput: "Ange en ny autentiseringsinformation eller lämna fältet tomt för att behålla det lagrade värdet.", headersInvalid: "Anpassade header måste vara en JSON-array av objekt med strängarna header och value.",
@@ -635,6 +635,8 @@ const sv: Translated<MessageSchema> = {
   appCount: "{count} applikationer",
   planned: "Planerad",
   menu: "Meny",
+  sidebar: { collapse: "Stäng sidofältet", open: "Öppna sidofältet" },
+  unsaved: { title: "Ignorera osparade ändringar?", hint: "Dina ändringar här är inte sparade än. Om du stänger försvinner de.", discard: "Ignorera ändringar" },
   plannedWhen: { slice4: "skiva 4", slice5: "skiva 5", slice6: "skiva 6", later: "senare" },
   plannedBanner: {
     label: "Planerad · {when}",
@@ -1534,6 +1536,7 @@ const sv: Translated<MessageSchema> = {
     nameRequired: "Ange ett namn.",
     nameInvalid: "Använd bokstäver och siffror med enstaka bindestreck mellan dem.",
     strategy: "Typ av leverantör",
+    typeSearch: "Sök anslutningstyper", typeNone: "Ingen matchande anslutningstyp", typePick: "Välj en anslutningstyp för att konfigurera den.",
     strategies: {
       'google-oauth2': "Google",
       oauth2: "Anpassad OAuth 2",

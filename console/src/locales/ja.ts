@@ -108,7 +108,7 @@ const ja: MessageSchema = {
   },
   acl: {
     title: "ネットワークACL", hint: "このテナントのホストのアクセス制御リスト。リクエストごとに優先順位の昇順で評価されます。最初の一致が適用されます。監視 (ログ) ルールは一致をカウントし、評価を続行します。コンソールとシステム API は影響を受けません。",
-    unavailable: "このストレージ プロバイダーはネットワーク ACL をサポートしていません。", create: "ACL を作成する", edit: "ACLを編集", back: "ネットワーク ACL に戻る",
+    unavailable: "このストレージ プロバイダーはネットワーク ACL をサポートしていません。", create: "ACL を作成する", edit: "ACLを編集",
     priority: "優先順位", description: "説明", action: "アクション", scope: "スコープ", active: "アクティブ", controls: "コントロール", yes: "はい", no: "いいえ",
     none: "ACL はまだありません。", delete: "削除", deleteTitle: "ACL「{name}」を削除しますか?", deleteHint: "一致したリクエストは、残りのルールに対して一度に評価されます。", deleted: "ACL が削除されました。", saved: "ACL が保存されました。", save: "保存",
     neverMatches: "決して一致しません: {signals} は保存されていますが、zeroauthy にはそれらを評価するデータがありません。", rule: "ルール (JSON)", ruleHint: "Auth0 のルール形状: action、scope、および match、not_match、または match_all。",
@@ -184,7 +184,7 @@ const ja: MessageSchema = {
     },
     title: "フォーム", hint: "フォームはログイン中に情報を収集します。アクションは api.prompt.render(formId) を呼び出し、event.prompt で再開します。フローはステップ間で実行されます。定義は Auth0 の JSON を使用し、保存時にそのスキーマに対して検証されます。",
     unavailable: "このストレージ プロバイダーはフォームとフローをサポートしていません。", forms: "フォーム", flows: "フロー", vault: "ボールト接続",
-    createForm: "フォームの作成", editForm: "フォームの編集", createFlow: "フローの作成", editFlow: "編集フロー", createVault: "ボールト接続の作成", editVault: "ボールト接続の編集", back: "フォームに戻る",
+    createForm: "フォームの作成", editForm: "フォームの編集", createFlow: "フローの作成", editFlow: "編集フロー", createVault: "ボールト接続の作成", editVault: "ボールト接続の編集",
     name: "名前", id: "ID", updated: "更新されました", executed: "最後に実行された", never: "決してしない", controls: "コントロール", app: "アプリ", ready: "準備完了", yes: "はい", no: "いいえ", status: "ステータス", created: "作成されました",
     noForms: "まだフォームがありません。", noFlows: "まだフローはありません。", noVault: "まだボールト接続がありません。", storedOnly: "保管のみ",
     delete: "削除", deleted: "削除されました。", deleteTitle: "{name} を削除しますか?", deleteHint: "これを元に戻すことはできません。フォームがまだ実行中のフローは削除できません。", saved: "保存されました。", save: "保存",
@@ -198,7 +198,7 @@ const ja: MessageSchema = {
     setup: "セットアップ (JSON、書き込み専用)", setupHint: "資格情報は封印され、二度と表示されることはありません。保存された設定を保持するには、空白のままにします。",
   },
   events: {
-    title: "イベントストリーム", create: "イベントストリームの作成", edit: "イベントストリームを編集する", back: "イベントストリームに戻る", backStream: "ストリームに戻る", name: "名前", destination: "目的地", status: "ステータス", failures: "配信の失敗", controls: "コントロール",
+    title: "イベントストリーム", create: "イベントストリームの作成", edit: "イベントストリームを編集する", backStream: "ストリームに戻る", name: "名前", destination: "目的地", status: "ステータス", failures: "配信の失敗", controls: "コントロール",
     listHint: "テナントの変更をサブスクライブし、Webhook またはアクションに配信します。失敗数には、保持された失敗した配信のみが含まれます。",
     unavailable: "このストレージ プロバイダーは、イベント ストリームや配信をサポートしていません。", empty: "イベント ストリームが構成されていません。",
     destinations: { webhook: "Webhook", action: "アクション", eventbridge: "Amazon イベントブリッジ" }, statuses: { enabled: "有効", disabled: "無効", failed: "失敗しました", success: "成功" },
@@ -227,7 +227,7 @@ const ja: MessageSchema = {
     executionLiveHint: "最新の実行が最初に表示されます。ライブチェックは 2 秒ごとに実行を継続します。",
     name: "名前", status: "ステータス", delivery: "配送", controls: "コントロール", createStream: "ログストリームの作成", editStream: "ログストリームの編集",
     healthFailed: "デリバリーヘルスを読み込むことができませんでした。", lastSuccess: "最後に成功した配信 (UTC)", nextAttempt: "次の試行 (UTC)", neverDelivered: "まだ配信が成功していません", notScheduled: "予定された試行はありません", failedAttempts: "{count} 回の試行が失敗しました", lastError: "最後のエラークラス", notDelivered: "保管のみ。配達されていない", workerDelivery: "バックグラウンド配信", deliveryHint: "配信は、各ストリームに保存されたチェックポイントに従います。再開するとチェックポイントが保持され、配信が再試行されます。",
-    pause: "一時停止", resume: "再開", delete: "削除", deleteTitle: "このログ ストリームを削除しますか?", deleteHint: "これにより、ストリームとその配信チェックポイントが削除されます。保存されたログは保存されます。", noStreams: "ログ ストリームが構成されていません。", backStreams: "ログストリームに戻る",
+    pause: "一時停止", resume: "再開", delete: "削除", deleteTitle: "このログ ストリームを削除しますか?", deleteHint: "これにより、ストリームとその配信チェックポイントが削除されます。保存されたログは保存されます。", noStreams: "ログ ストリームが構成されていません。",
     cloudHint: "EventBridge および EventGrid の構成は保存されるだけで、配信されません。これらのストリームは中断されたままで、再開できません。",
     secretHint: "資格情報フィールドは書き込み専用です。保存されたシークレットがこのフォームに読み込まれることはありません。", keepSecret: "保存された資格情報を保持するには、空白のままにします。値を入力すると、値が置き換えられます。", newSecret: "認証情報を入力して配信を構成します。",
     requiredField: "{field} と入力します。", markerInput: "新しい資格情報を入力するか、フィールドを空白のままにして保存された値を保持します。", headersInvalid: "カスタム ヘッダーは、文字列 header および value フィールドを持つオブジェクトの JSON 配列である必要があります。",
@@ -635,6 +635,8 @@ const ja: MessageSchema = {
   appCount: "{count} アプリケーション",
   planned: "計画済み",
   menu: "メニュー",
+  sidebar: { collapse: "サイドバーを閉じる", open: "サイドバーを開く" },
+  unsaved: { title: "保存されていない変更を破棄しますか?", hint: "ここでの編集はまだ保存されていません。閉じると失われます。", discard: "変更を破棄" },
   plannedWhen: { slice4: "スライス4", slice5: "スライス5", slice6: "スライス6", later: "後で" },
   plannedBanner: {
     label: "予定・{when}",
@@ -1534,6 +1536,7 @@ const ja: MessageSchema = {
     nameRequired: "名前を入力します。",
     nameInvalid: "文字と数字の間には 1 つのハイフンを入れて使用してください。",
     strategy: "プロバイダーの種類",
+    typeSearch: "接続タイプを検索", typeNone: "一致する接続タイプはありません", typePick: "設定する接続タイプを選択してください。",
     strategies: {
       'google-oauth2': "Google",
       oauth2: "カスタム OAuth 2",
