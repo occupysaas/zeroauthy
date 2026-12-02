@@ -1,7 +1,7 @@
 import { mount, flushPromises } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import { servicesKey } from '../../../context'
-import { mountAt } from '../../../test/mount'
+import { mountAt, chooseStrategy } from '../../../test/mount'
 import { fakeServices, connection, tenant } from '../../../test/services'
 import AdSettings from './AdSettings.vue'
 import Create from './Create.vue'
@@ -18,7 +18,7 @@ async function settings(online: boolean) {
 describe('AD/LDAP connections', () => {
  it('creates without OAuth credentials or callbacks', async () => {
   const { wrapper, calls } = await mountAt(Create, '/t/acme/enterprise/new', c => new URL(c.url).pathname.endsWith('/clients') ? { status: 200, body: { clients: [], total: 0 } } : { status: 201, body: item })
-  await wrapper.find('input[value="ad"]').setValue(true)
+  await chooseStrategy(wrapper, 'ad')
   expect(wrapper.find('#social-client-id').exists()).toBe(false)
   expect(wrapper.find('#social-client-secret').exists()).toBe(false)
   await wrapper.find('#social-name').setValue('corp-ad')

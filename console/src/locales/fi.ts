@@ -1533,6 +1533,7 @@ const fi: Translated<MessageSchema> = {
     nameRequired: "Syötä nimi.",
     nameInvalid: "Käytä kirjaimia ja numeroita yksittäisillä yhdysmerkeillä erotettuina.",
     strategy: "Palveluntarjoajan tyyppi",
+    typeSearch: "Hae yhteystyyppejä", typeNone: "Ei vastaavaa yhteystyyppiä", typePick: "Valitse yhteystyyppi määrittääksesi sen.",
     strategies: {
       'google-oauth2': "Google",
       oauth2: "Mukautettu OAuth 2",

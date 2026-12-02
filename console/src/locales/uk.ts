@@ -1533,6 +1533,7 @@ const uk: Translated<MessageSchema> = {
     nameRequired: "Введіть назву.",
     nameInvalid: "Використовуйте літери й цифри з одиночними дефісами між ними.",
     strategy: "Тип постачальника",
+    typeSearch: "Пошук типів підключень", typeNone: "Немає відповідного типу підключення", typePick: "Виберіть тип підключення, щоб налаштувати його.",
     strategies: {
       'google-oauth2': 'Google',
       oauth2: "Власний OAuth 2",

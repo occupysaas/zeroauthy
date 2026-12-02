@@ -1533,6 +1533,7 @@ const ca: Translated<MessageSchema> = {
     nameRequired: "Introduïu un nom.",
     nameInvalid: "Utilitzeu lletres i dígits amb guionets simples entre ells.",
     strategy: "Tipus de proveïdor",
+    typeSearch: "Cerca tipus de connexió", typeNone: "Cap tipus de connexió coincident", typePick: "Trieu un tipus de connexió per configurar-lo.",
     strategies: {
       'google-oauth2': "Google",
       oauth2: "OAuth 2 personalitzat",

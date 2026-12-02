@@ -1535,6 +1535,7 @@ const ko: MessageSchema = {
     nameRequired: "이름을 입력하세요.",
     nameInvalid: "문자와 숫자 사이에 단일 하이픈을 사용하세요.",
     strategy: "제공자 유형",
+    typeSearch: "연결 유형 검색", typeNone: "일치하는 연결 유형이 없습니다", typePick: "구성할 연결 유형을 선택하세요.",
     strategies: {
       'google-oauth2': "Google",
       oauth2: "커스텀 OAuth 2",

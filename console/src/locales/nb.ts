@@ -1533,6 +1533,7 @@ const nb: Translated<MessageSchema> = {
     nameRequired: "Skriv inn et navn.",
     nameInvalid: "Bruk bokstaver og sifre med enkle bindestreker mellom.",
     strategy: "Leverandørtype",
+    typeSearch: "Søk i tilkoblingstyper", typeNone: "Ingen samsvarende tilkoblingstype", typePick: "Velg en tilkoblingstype for å konfigurere den.",
     strategies: {
       'google-oauth2': "Google",
       oauth2: "Egendefinert OAuth 2",

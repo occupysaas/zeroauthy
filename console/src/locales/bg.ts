@@ -1533,6 +1533,7 @@ const bg: Translated<MessageSchema> = {
     nameRequired: "Въведете име.",
     nameInvalid: "Използвайте букви и цифри с единични тирета между тях.",
     strategy: "Тип доставчик",
+    typeSearch: "Търсене на типове връзки", typeNone: "Няма съвпадащ тип връзка", typePick: "Изберете тип връзка, за да я настроите.",
     strategies: {
       'google-oauth2': "Google",
       oauth2: "Персонализиран OAuth 2",

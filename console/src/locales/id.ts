@@ -1533,6 +1533,7 @@ const id: Translated<MessageSchema> = {
     nameRequired: "Masukkan nama.",
     nameInvalid: "Gunakan huruf dan angka dengan tanda hubung tunggal di antaranya.",
     strategy: "Jenis penyedia",
+    typeSearch: "Cari jenis koneksi", typeNone: "Tidak ada jenis koneksi yang cocok", typePick: "Pilih jenis koneksi untuk mengonfigurasinya.",
     strategies: {
       'google-oauth2': "Google",
       oauth2: "OAuth 2 kustom",

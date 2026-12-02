@@ -1533,6 +1533,7 @@ const vi: Translated<MessageSchema> = {
     nameRequired: "Nhập tên.",
     nameInvalid: "Sử dụng chữ cái và chữ số với dấu gạch nối đơn ở giữa.",
     strategy: "Loại nhà cung cấp",
+    typeSearch: "Tìm loại kết nối", typeNone: "Không có loại kết nối phù hợp", typePick: "Chọn một loại kết nối để cấu hình.",
     strategies: {
       'google-oauth2': "Google",
       oauth2: "OAuth 2 tùy chỉnh",

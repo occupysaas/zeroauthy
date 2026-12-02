@@ -1533,6 +1533,7 @@ const hr: Translated<MessageSchema> = {
     nameRequired: "Unesite naziv.",
     nameInvalid: "Koristite slova i znamenke s pojedinačnim spojnicama između njih.",
     strategy: "Vrsta davatelja usluge",
+    typeSearch: "Pretraži vrste veza", typeNone: "Nema odgovarajuće vrste veze", typePick: "Odaberite vrstu veze da biste je konfigurirali.",
     strategies: {
       'google-oauth2': "Google",
       oauth2: "Prilagođeni OAuth 2",

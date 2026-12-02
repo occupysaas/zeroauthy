@@ -1,6 +1,6 @@
 import { flushPromises } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
-import { mountAt } from '../../../test/mount'
+import { mountAt, chooseStrategy } from '../../../test/mount'
 import { connection } from '../../../test/services'
 import Create from './Create.vue'
 
@@ -8,7 +8,7 @@ async function open() {
   return mountAt(Create, '/t/acme/enterprise/new', c => new URL(c.url).pathname.endsWith('/clients') ? { status: 200, body: { clients: [], total: 0 } } : { status: 201, body: connection('con_work', { strategy: 'waad' }) })
 }
 async function credentials(wrapper: Awaited<ReturnType<typeof open>>['wrapper']) {
-  await wrapper.find('input[value="waad"]').setValue(true)
+  await chooseStrategy(wrapper, 'waad')
   await wrapper.find('#social-name').setValue('work')
   await wrapper.find('#social-client-id').setValue('AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE')
   await wrapper.find('#social-client-secret').setValue('secret')
@@ -17,7 +17,10 @@ async function credentials(wrapper: Awaited<ReturnType<typeof open>>['wrapper'])
 describe('Enterprise setup', () => {
   it('offers generic OIDC and Microsoft work/school without duplicating Google', async () => {
     const { wrapper } = await open()
-    expect(wrapper.findAll('input[name="strategy"]').map(i => (i.element as HTMLInputElement).value)).toEqual(['oidc', 'okta', 'waad', 'samlp', 'adfs', 'google-apps', 'ad'])
+    await wrapper.find('input[role=combobox]').trigger('focus')
+    await flushPromises()
+    expect(wrapper.findAll('[role=option]').map(o => o.attributes('data-strategy'))).toEqual(['oidc', 'okta', 'waad', 'samlp', 'adfs', 'google-apps', 'ad'])
+    await chooseStrategy(wrapper, 'oidc')
     expect(wrapper.find('[data-testid="oidc-subset"]').text()).toContain('Enterprise OIDC')
     expect(wrapper.find('#social-discovery').exists()).toBe(true)
     wrapper.unmount()
@@ -65,6 +68,7 @@ describe('Enterprise setup', () => {
 
 it('creates front-channel OIDC without storing an unused secret', async () => {
  const {wrapper,calls}=await open()
+ await chooseStrategy(wrapper, 'oidc')
  await wrapper.find('#social-name').setValue('front')
  await wrapper.find('#social-client-id').setValue('client')
  await wrapper.find('#social-discovery').setValue('https://idp.example/discovery')
@@ -77,7 +81,7 @@ it('creates front-channel OIDC without storing an unused secret', async () => {
 })
 it('creates an Okta connection from its domain',async()=>{
  const {wrapper,calls}=await open()
- await wrapper.find('input[value="okta"]').setValue(true)
+ await chooseStrategy(wrapper, 'okta')
  await wrapper.find('#social-name').setValue('workforce')
  await wrapper.find('#social-client-id').setValue('client')
  await wrapper.find('#social-client-secret').setValue('fixture')
@@ -91,7 +95,7 @@ it('creates an Okta connection from its domain',async()=>{
 describe('Google Workspace setup', () => {
   it('sends the Workspace domain and shows the directory consent callback', async () => {
     const { wrapper, calls } = await open()
-    await wrapper.find('input[value="google-apps"]').setValue(true)
+    await chooseStrategy(wrapper, 'google-apps')
     await wrapper.find('#social-name').setValue('workspace')
     await wrapper.find('#social-client-id').setValue('ws-client')
     await wrapper.find('#social-client-secret').setValue('secret')

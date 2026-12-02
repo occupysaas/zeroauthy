@@ -1535,6 +1535,7 @@ const nl: Translated<MessageSchema> = {
     nameRequired: "Voer een naam in.",
     nameInvalid: "Gebruik letters en cijfers met enkele koppeltekens ertussen.",
     strategy: "Type aanbieder",
+    typeSearch: "Verbindingstypen zoeken", typeNone: "Geen overeenkomend verbindingstype", typePick: "Kies een verbindingstype om het te configureren.",
     strategies: {
       'google-oauth2': "Google",
       oauth2: "Aangepaste OAuth 2",

@@ -1533,6 +1533,7 @@ const cs: Translated<MessageSchema> = {
     nameRequired: "Zadejte název.",
     nameInvalid: "Použijte písmena a číslice s jednotlivými spojovníky mezi nimi.",
     strategy: "Typ poskytovatele",
+    typeSearch: "Hledat typy připojení", typeNone: "Žádný odpovídající typ připojení", typePick: "Vyberte typ připojení, který chcete nastavit.",
     strategies: {
       'google-oauth2': 'Google',
       oauth2: "Vlastní OAuth 2",

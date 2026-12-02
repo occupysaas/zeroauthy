@@ -1533,6 +1533,7 @@ const el: Translated<MessageSchema> = {
     nameRequired: "Εισαγάγετε όνομα.",
     nameInvalid: "Χρησιμοποιήστε γράμματα και ψηφία με μονές παύλες μεταξύ τους.",
     strategy: "Τύπος παρόχου",
+    typeSearch: "Αναζήτηση τύπων σύνδεσης", typeNone: "Δεν υπάρχει αντίστοιχος τύπος σύνδεσης", typePick: "Επιλέξτε έναν τύπο σύνδεσης για να τον ρυθμίσετε.",
     strategies: {
       'google-oauth2': "Google",
       oauth2: "Προσαρμοσμένο OAuth 2",

@@ -1535,6 +1535,7 @@ const tr: MessageSchema = {
     nameRequired: "Bir ad girin.",
     nameInvalid: "Harfleri ve rakamları, aralarında tek kısa çizgi olacak şekilde kullanın.",
     strategy: "Sağlayıcı türü",
+    typeSearch: "Bağlantı türlerinde ara", typeNone: "Eşleşen bağlantı türü yok", typePick: "Yapılandırmak için bir bağlantı türü seçin.",
     strategies: {
       'google-oauth2': "Google",
       oauth2: "Özel OAuth 2",

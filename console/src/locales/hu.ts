@@ -1533,6 +1533,7 @@ const hu: Translated<MessageSchema> = {
     nameRequired: "Adjon meg egy nevet.",
     nameInvalid: "Használjon betűket és számjegyeket, közöttük egyes kötőjelekkel.",
     strategy: "Szolgáltató típusa",
+    typeSearch: "Kapcsolattípusok keresése", typeNone: "Nincs egyező kapcsolattípus", typePick: "Válasszon kapcsolattípust a beállításához.",
     strategies: {
       'google-oauth2': "Google",
       oauth2: "Egyéni OAuth 2",

@@ -1484,6 +1484,7 @@ const en = {
     nameRequired: 'Enter a name.',
     nameInvalid: 'Use letters and digits with single hyphens between them.',
     strategy: 'Provider type',
+    typeSearch: 'Search connection types', typeNone: 'No matching connection type', typePick: 'Choose a connection type to configure it.',
     strategies: {
       'google-oauth2': 'Google',
       oauth2: 'Custom OAuth 2',

@@ -1535,6 +1535,7 @@ const sv: Translated<MessageSchema> = {
     nameRequired: "Ange ett namn.",
     nameInvalid: "Använd bokstäver och siffror med enstaka bindestreck mellan dem.",
     strategy: "Typ av leverantör",
+    typeSearch: "Sök anslutningstyper", typeNone: "Ingen matchande anslutningstyp", typePick: "Välj en anslutningstyp för att konfigurera den.",
     strategies: {
       'google-oauth2': "Google",
       oauth2: "Anpassad OAuth 2",

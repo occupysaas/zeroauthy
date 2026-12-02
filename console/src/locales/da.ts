@@ -1533,6 +1533,7 @@ const da: Translated<MessageSchema> = {
     nameRequired: "Angiv et navn.",
     nameInvalid: "Brug bogstaver og cifre med enkelte bindestreger imellem.",
     strategy: "Udbydertype",
+    typeSearch: "Søg i forbindelsestyper", typeNone: "Ingen matchende forbindelsestype", typePick: "Vælg en forbindelsestype for at konfigurere den.",
     strategies: {
       'google-oauth2': 'Google',
       oauth2: "Brugerdefineret OAuth 2",

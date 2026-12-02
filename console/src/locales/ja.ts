@@ -1535,6 +1535,7 @@ const ja: MessageSchema = {
     nameRequired: "名前を入力します。",
     nameInvalid: "文字と数字の間には 1 つのハイフンを入れて使用してください。",
     strategy: "プロバイダーの種類",
+    typeSearch: "接続タイプを検索", typeNone: "一致する接続タイプはありません", typePick: "設定する接続タイプを選択してください。",
     strategies: {
       'google-oauth2': "Google",
       oauth2: "カスタム OAuth 2",

@@ -78,3 +78,12 @@ export function routeNamed(name: string): import('vue-router').RouteRecordRaw | 
   }
   return walk(routes)
 }
+
+// chooseStrategy picks a connection type in the create form's typeahead,
+// the way an operator does: type, then click the option.
+export async function chooseStrategy(w: Pick<VueWrapper, 'get'>, strategy: string): Promise<void> {
+  await w.get('input[role=combobox]').setValue(strategy)
+  await flushPromises()
+  await w.get(`[role=option][data-strategy="${strategy}"]`).trigger('click')
+  await flushPromises()
+}

@@ -1535,6 +1535,7 @@ const es: Translated<MessageSchema> = {
     nameRequired: "Introduzca un nombre.",
     nameInvalid: "Utilice letras y dígitos con guiones simples entre ellos.",
     strategy: "Provider type",
+    typeSearch: "Buscar tipos de conexión", typeNone: "Ningún tipo de conexión coincide", typePick: "Elija un tipo de conexión para configurarlo.",
     strategies: {
       'google-oauth2': "Google",
       oauth2: "Custom OAuth 2",

@@ -1533,6 +1533,7 @@ const hi: Translated<MessageSchema> = {
     nameRequired: "नाम दर्ज करें।",
     nameInvalid: "अक्षर और अंक उपयोग करें, उनके बीच एकल हाइफ़न।",
     strategy: "प्रदाता प्रकार",
+    typeSearch: "कनेक्शन प्रकार खोजें", typeNone: "कोई मेल खाता कनेक्शन प्रकार नहीं", typePick: "कॉन्फ़िगर करने के लिए एक कनेक्शन प्रकार चुनें।",
     strategies: {
       'google-oauth2': "Google",
       oauth2: "कस्टम OAuth 2",

@@ -1533,6 +1533,7 @@ const sl: Translated<MessageSchema> = {
     nameRequired: "Vnesite ime.",
     nameInvalid: "Uporabite črke in števke z enojnimi vezaji med njimi.",
     strategy: "Vrsta ponudnika",
+    typeSearch: "Iskanje vrst povezav", typeNone: "Ni ustrezne vrste povezave", typePick: "Izberite vrsto povezave, da jo nastavite.",
     strategies: {
       'google-oauth2': "Google",
       oauth2: "OAuth 2 po meri",

@@ -1533,6 +1533,7 @@ const ro: Translated<MessageSchema> = {
     nameRequired: "Introduceți un nume.",
     nameInvalid: "Folosiți litere și cifre cu cratime simple între ele.",
     strategy: "Tip de furnizor",
+    typeSearch: "Caută tipuri de conexiune", typeNone: "Niciun tip de conexiune potrivit", typePick: "Alegeți un tip de conexiune pentru a-l configura.",
     strategies: {
       'google-oauth2': "Google",
       oauth2: "OAuth 2 personalizat",

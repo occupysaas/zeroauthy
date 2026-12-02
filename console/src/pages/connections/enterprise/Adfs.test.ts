@@ -1,7 +1,7 @@
 import { mount, flushPromises } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import { servicesKey } from '../../../context'
-import { mountAt } from '../../../test/mount'
+import { mountAt, chooseStrategy } from '../../../test/mount'
 import { fakeServices, connection, tenant } from '../../../test/services'
 import AdfsSettings from './AdfsSettings.vue'
 import Create from './Create.vue'
@@ -18,7 +18,7 @@ async function create() {
 describe('ADFS connections', () => {
  it('creates from an ADFS server without OAuth credentials', async () => {
   const { wrapper, calls } = await create()
-  await wrapper.find('input[value="adfs"]').setValue(true)
+  await chooseStrategy(wrapper, 'adfs')
   expect(wrapper.find('#social-client-id').exists()).toBe(false)
   expect(wrapper.find('#social-client-secret').exists()).toBe(false)
   await wrapper.find('#social-name').setValue('corp-adfs')
@@ -34,7 +34,7 @@ describe('ADFS connections', () => {
  })
  it('creates from a metadata document', async () => {
   const { wrapper, calls } = await create()
-  await wrapper.find('input[value="adfs"]').setValue(true)
+  await chooseStrategy(wrapper, 'adfs')
   await wrapper.find('#social-name').setValue('corp-adfs')
   await wrapper.find('#adfs-source').setValue('xml')
   await wrapper.find('#adfs-xml').setValue('<EntityDescriptor/>')

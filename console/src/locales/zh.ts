@@ -1535,6 +1535,7 @@ const zh: MessageSchema = {
     nameRequired: "输入名称。",
     nameInvalid: "使用字母和数字，并在它们之间使用单个连字符。",
     strategy: "提供商类型",
+    typeSearch: "搜索连接类型", typeNone: "没有匹配的连接类型", typePick: "选择一个连接类型进行配置。",
     strategies: {
       'google-oauth2': "Google",
       oauth2: "定制 OAuth 2",

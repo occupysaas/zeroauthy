@@ -1533,6 +1533,7 @@ const th: Translated<MessageSchema> = {
     nameRequired: "กรุณาป้อนชื่อ",
     nameInvalid: "ใช้อักษรและตัวเลขคั่นด้วยขีดกลางเดี่ยว",
     strategy: "ประเภทผู้ให้บริการ",
+    typeSearch: "ค้นหาประเภทการเชื่อมต่อ", typeNone: "ไม่มีประเภทการเชื่อมต่อที่ตรงกัน", typePick: "เลือกประเภทการเชื่อมต่อเพื่อกำหนดค่า",
     strategies: {
       'google-oauth2': "Google",
       oauth2: "OAuth 2 กำหนดเอง",
