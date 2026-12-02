@@ -634,7 +634,8 @@ const nl: Translated<MessageSchema> = {
   navPages: "Pagina's",
   appCount: "{count}-toepassingen",
   planned: "Gepland",
-  menu: "Menukaart",
+  menu: "Menu",
+  sidebar: { collapse: "Zijbalk sluiten", open: "Zijbalk openen" },
   plannedWhen: { slice4: "plak 4", slice5: "plak 5", slice6: "plak 6", later: "later" },
   plannedBanner: {
     label: "Gepland · {when}",

@@ -633,6 +633,7 @@ const fi: Translated<MessageSchema> = {
   appCount: "{count} sovellusta",
   planned: "Suunniteltu",
   menu: "Valikko",
+  sidebar: { collapse: "Sulje sivupalkki", open: "Avaa sivupalkki" },
   plannedWhen: { slice4: "osa 4", slice5: "osa 5", slice6: "osa 6", later: "myöhemmin" },
   plannedBanner: {
     label: "Suunniteltu · {when}",

@@ -635,6 +635,7 @@ const ko: MessageSchema = {
   appCount: "{count} 애플리케이션",
   planned: "예정",
   menu: "메뉴",
+  sidebar: { collapse: "사이드바 닫기", open: "사이드바 열기" },
   plannedWhen: { slice4: "슬라이스 4", slice5: "슬라이스 5", slice6: "슬라이스 6", later: "나중에" },
   plannedBanner: {
     label: "예정 · {when}",

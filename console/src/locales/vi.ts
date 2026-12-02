@@ -633,6 +633,7 @@ const vi: Translated<MessageSchema> = {
   appCount: "{count} ứng dụng",
   planned: "Đã lên kế hoạch",
   menu: "Trình đơn",
+  sidebar: { collapse: "Đóng thanh bên", open: "Mở thanh bên" },
   plannedWhen: { slice4: "phần 4", slice5: "phần 5", slice6: "phần 6", later: "sau" },
   plannedBanner: {
     label: "Đã lên kế hoạch · {when}",

@@ -635,6 +635,7 @@ const tr: MessageSchema = {
   appCount: "{count} başvuru",
   planned: "Planlanan",
   menu: "Menü",
+  sidebar: { collapse: "Kenar çubuğunu kapat", open: "Kenar çubuğunu aç" },
   plannedWhen: { slice4: "dilim 4", slice5: "dilim 5", slice6: "dilim 6", later: "daha sonra" },
   plannedBanner: {
     label: "Planlandı · {when}",

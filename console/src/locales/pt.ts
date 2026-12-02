@@ -634,7 +634,8 @@ const pt: Translated<MessageSchema> = {
   navPages: "Páginas",
   appCount: "Aplicações {count}",
   planned: "Planejado",
-  menu: "Cardápio",
+  menu: "Menu",
+  sidebar: { collapse: "Fechar barra lateral", open: "Abrir barra lateral" },
   plannedWhen: { slice4: "fatia 4", slice5: "fatia 5", slice6: "fatia 6", later: "mais tarde" },
   plannedBanner: {
     label: "Planejado · {when}",

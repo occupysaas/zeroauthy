@@ -3,6 +3,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, useTemplateRef, wa
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
 import { useTenant } from '../context'
+import { usePreferencesStore } from '../stores/preferences'
 import { docsTreeURL, productParts, sourceURL } from '../links'
 import Tag from '../ui/Tag.vue'
 import AccountMenu from './AccountMenu.vue'
@@ -43,6 +44,20 @@ function tip(s: Section): string | undefined {
   return isPlanned(s) ? t('plannedTip', { when: t(plannedWhenKey(s.status)), apis: s.status.api.join(', ') }) : undefined
 }
 
+// Groups collapse one at a time and stay as the operator left them; the
+// group holding the current page always shows, so its mark is never hidden.
+const prefs = usePreferencesStore()
+function groupOpen(g: { group?: string; items: Section[] }): boolean {
+  return !g.group || !prefs.collapsedGroups.includes(g.group) || g.items.some((s) => s.key === current.value)
+}
+
+// On wide screens the sidebar can be closed; the header's ☰ reopens it.
+async function openSidebar() {
+  prefs.setSidebarCollapsed(false)
+  await nextTick()
+  sidebar.value?.querySelector('a')?.focus()
+}
+
 const open = ref(false)
 const button = useTemplateRef<HTMLButtonElement>('menuButton')
 const sidebar = useTemplateRef<HTMLElement>('sidebar')
@@ -78,9 +93,22 @@ watch(() => route.fullPath, close)
       class="rounded border border-header-chip bg-transparent px-2.5 py-1 text-header-text md:hidden"
       aria-controls="sections-nav"
       :aria-expanded="open"
+      :aria-label="t('menu')"
       @click="toggle"
     >
-      {{ t('menu') }}
+      ☰
+    </button>
+    <button
+      v-if="tenant && prefs.sidebarCollapsed"
+      type="button"
+      class="rounded border border-header-chip bg-transparent px-2.5 py-1 text-header-text max-md:hidden"
+      aria-controls="sections-nav"
+      aria-expanded="false"
+      :aria-label="t('sidebar.open')"
+      :title="t('sidebar.open')"
+      @click="openSidebar"
+    >
+      ☰
     </button>
     <RouterLink class="text-lg font-bold tracking-widest text-header-text uppercase no-underline hover:text-header-text" to="/">{{ productParts[0] }}<span class="text-header-accent">{{ productParts[1] }}</span></RouterLink>
     <TenantSwitcher />
@@ -98,27 +126,64 @@ watch(() => route.fullPath, close)
       id="sections-nav"
       ref="sidebar"
       class="w-56 shrink-0 border-r-[3px] border-rule px-2 py-4 max-md:w-auto max-md:border-r-0 max-md:border-b-[3px]"
-      :class="{ 'max-md:hidden': !open }"
+      :class="{ 'max-md:hidden': !open, 'md:hidden': prefs.sidebarCollapsed }"
       :aria-label="t('navSections')"
     >
       <ul class="m-0 grid list-none gap-0.5 p-0">
-        <template v-for="g in groups" :key="g.group ?? ''">
+        <template v-for="(g, i) in groups" :key="g.group ?? ''">
           <li v-if="g.group">
-            <h2 class="mt-4 mb-1 px-3 text-xs font-normal tracking-widest text-muted uppercase">{{ t(g.group) }}</h2>
+            <h2 class="m-0 mt-3">
+              <button
+                type="button"
+                class="flex w-full cursor-pointer items-center gap-2 border-0 bg-transparent px-3 py-1.5 text-left text-xs font-bold tracking-widest text-accent uppercase hover:bg-active"
+                :aria-expanded="groupOpen(g)"
+                :aria-controls="'nav-group-' + i"
+                @click="prefs.toggleGroup(g.group)"
+              ><span class="flex-1">{{ t(g.group) }}</span><svg aria-hidden="true" class="size-3 shrink-0 transition-transform" :class="{ '-rotate-90': !groupOpen(g) }" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" /></svg></button>
+            </h2>
+            <ul v-show="groupOpen(g)" :id="'nav-group-' + i" class="m-0 grid list-none gap-0.5 p-0">
+              <li v-for="s in g.items" :key="s.key">
+                <RouterLink
+                  class="flex items-center gap-2 border-l-[3px] border-transparent px-3 py-2 font-bold text-text no-underline hover:bg-active aria-[current=page]:border-accent aria-[current=page]:bg-active"
+                  :to="{ name: s.key, params: { tenant: tenant.name } }"
+                  :class="{ 'border-accent bg-active': s.key === current }"
+                  :title="tip(s)"
+                  active-class=""
+                  exact-active-class="active"
+                >
+                  <span>{{ t(s.label) }}</span>
+                  <Tag v-if="isPlanned(s)">{{ t('planned') }}</Tag>
+                </RouterLink>
+              </li>
+            </ul>
           </li>
-          <li v-for="s in g.items" :key="s.key">
-            <RouterLink
-              class="flex items-center gap-2 border-l-[3px] border-transparent px-3 py-2 font-bold text-text no-underline hover:bg-active aria-[current=page]:border-accent aria-[current=page]:bg-active"
-              :to="{ name: s.key, params: { tenant: tenant.name } }"
-              :class="{ 'border-accent bg-active': s.key === current }"
-              :title="tip(s)"
-              active-class=""
-              exact-active-class="active"
-            >
-              <span>{{ t(s.label) }}</span>
-              <Tag v-if="isPlanned(s)">{{ t('planned') }}</Tag>
-            </RouterLink>
-          </li>
+          <template v-else>
+            <li v-for="s in g.items" :key="s.key" class="flex items-stretch">
+              <RouterLink
+                class="flex flex-1 items-center gap-2 border-l-[3px] border-transparent px-3 py-2 font-bold text-text no-underline hover:bg-active aria-[current=page]:border-accent aria-[current=page]:bg-active"
+                :to="{ name: s.key, params: { tenant: tenant.name } }"
+                :class="{ 'border-accent bg-active': s.key === current }"
+                :title="tip(s)"
+                active-class=""
+                exact-active-class="active"
+              >
+                <span>{{ t(s.label) }}</span>
+                <Tag v-if="isPlanned(s)">{{ t('planned') }}</Tag>
+              </RouterLink>
+              <button
+                v-if="s.key === 'home'"
+                type="button"
+                class="cursor-pointer rounded border-0 bg-transparent px-2.5 text-lg text-text hover:bg-active max-md:hidden"
+                aria-controls="sections-nav"
+                aria-expanded="true"
+                :aria-label="t('sidebar.collapse')"
+                :title="t('sidebar.collapse')"
+                @click="prefs.setSidebarCollapsed(true)"
+              >
+                <span aria-hidden="true">‹</span>
+              </button>
+            </li>
+          </template>
         </template>
         <li class="mt-4 border-t border-rule pt-2 md:hidden">
           <a class="block px-3 py-2 font-bold text-text no-underline hover:bg-active" :href="docsTreeURL()" target="_blank" rel="noopener noreferrer">{{ t('docs') }}</a>

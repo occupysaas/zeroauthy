@@ -633,6 +633,7 @@ const sk: Translated<MessageSchema> = {
   appCount: "{count} aplikácií",
   planned: "Plánované",
   menu: "Ponuka",
+  sidebar: { collapse: "Zavrieť bočný panel", open: "Otvoriť bočný panel" },
   plannedWhen: { slice4: "časť 4", slice5: "časť 5", slice6: "časť 6", later: "neskôr" },
   plannedBanner: {
     label: "Plánované · {when}",

@@ -633,6 +633,7 @@ const ro: Translated<MessageSchema> = {
   appCount: "{count} aplicații",
   planned: "Planificat",
   menu: "Meniu",
+  sidebar: { collapse: "Închide bara laterală", open: "Deschide bara laterală" },
   plannedWhen: { slice4: "etapa 4", slice5: "etapa 5", slice6: "etapa 6", later: "ulterior" },
   plannedBanner: {
     label: "Planificat · {when}",

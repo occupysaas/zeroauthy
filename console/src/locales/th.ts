@@ -633,6 +633,7 @@ const th: Translated<MessageSchema> = {
   appCount: "{count} แอปพลิเคชัน",
   planned: "วางแผนไว้",
   menu: "เมนู",
+  sidebar: { collapse: "ปิดแถบด้านข้าง", open: "เปิดแถบด้านข้าง" },
   plannedWhen: { slice4: "ส่วนที่ 4", slice5: "ส่วนที่ 5", slice6: "ส่วนที่ 6", later: "ภายหลัง" },
   plannedBanner: {
     label: "วางแผนไว้ · {when}",

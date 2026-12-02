@@ -635,6 +635,7 @@ const ja: MessageSchema = {
   appCount: "{count} アプリケーション",
   planned: "計画済み",
   menu: "メニュー",
+  sidebar: { collapse: "サイドバーを閉じる", open: "サイドバーを開く" },
   plannedWhen: { slice4: "スライス4", slice5: "スライス5", slice6: "スライス6", later: "後で" },
   plannedBanner: {
     label: "予定・{when}",

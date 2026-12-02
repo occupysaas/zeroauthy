@@ -633,6 +633,7 @@ const nb: Translated<MessageSchema> = {
   appCount: "{count} applikasjoner",
   planned: "Planlagt",
   menu: "Meny",
+  sidebar: { collapse: "Lukk sidefeltet", open: "Åpne sidefeltet" },
   plannedWhen: { slice4: "del 4", slice5: "del 5", slice6: "del 6", later: "senere" },
   plannedBanner: {
     label: "Planlagt · {when}",

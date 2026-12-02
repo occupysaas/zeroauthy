@@ -635,6 +635,7 @@ const sv: Translated<MessageSchema> = {
   appCount: "{count} applikationer",
   planned: "Planerad",
   menu: "Meny",
+  sidebar: { collapse: "Stäng sidofältet", open: "Öppna sidofältet" },
   plannedWhen: { slice4: "skiva 4", slice5: "skiva 5", slice6: "skiva 6", later: "senare" },
   plannedBanner: {
     label: "Planerad · {when}",

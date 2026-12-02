@@ -633,6 +633,7 @@ const el: Translated<MessageSchema> = {
   appCount: "{count} εφαρμογές",
   planned: "Προγραμματισμένο",
   menu: "Μενού",
+  sidebar: { collapse: "Κλείσιμο πλευρικής στήλης", open: "Άνοιγμα πλευρικής στήλης" },
   plannedWhen: { slice4: "τμήμα 4", slice5: "τμήμα 5", slice6: "τμήμα 6", later: "αργότερα" },
   plannedBanner: {
     label: "Προγραμματισμένο · {when}",

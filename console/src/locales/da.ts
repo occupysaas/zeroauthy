@@ -633,6 +633,7 @@ const da: Translated<MessageSchema> = {
   appCount: "{count} applikationer",
   planned: "Planlagt",
   menu: "Menu",
+  sidebar: { collapse: "Luk sidepanelet", open: "Åbn sidepanelet" },
   plannedWhen: { slice4: "Del 4", slice5: "Del 5", slice6: "Del 6", later: "Senere" },
   plannedBanner: {
     label: "Planlagt · {when}",

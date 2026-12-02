@@ -633,6 +633,7 @@ const sl: Translated<MessageSchema> = {
   appCount: "{count} aplikacij",
   planned: "Načrtovano",
   menu: "Meni",
+  sidebar: { collapse: "Zapri stransko vrstico", open: "Odpri stransko vrstico" },
   plannedWhen: { slice4: "sklop 4", slice5: "sklop 5", slice6: "sklop 6", later: "pozneje" },
   plannedBanner: {
     label: "Načrtovano · {when}",

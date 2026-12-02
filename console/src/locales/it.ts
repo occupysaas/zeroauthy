@@ -635,6 +635,7 @@ const it: Translated<MessageSchema> = {
   appCount: "Applicazioni {count}",
   planned: "Pianificato",
   menu: "Menù",
+  sidebar: { collapse: "Chiudi la barra laterale", open: "Apri la barra laterale" },
   plannedWhen: { slice4: "fetta 4", slice5: "fetta 5", slice6: "fetta 6", later: "più tardi" },
   plannedBanner: {
     label: "Progettato · {when}",

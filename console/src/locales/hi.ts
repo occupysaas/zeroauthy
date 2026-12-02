@@ -633,6 +633,7 @@ const hi: Translated<MessageSchema> = {
   appCount: "{count} एप्लिकेशन",
   planned: "नियोजित",
   menu: "मेनू",
+  sidebar: { collapse: "साइडबार बंद करें", open: "साइडबार खोलें" },
   plannedWhen: { slice4: "भाग 4", slice5: "भाग 5", slice6: "भाग 6", later: "बाद में" },
   plannedBanner: {
     label: "नियोजित · {when}",

@@ -633,6 +633,7 @@ const uk: Translated<MessageSchema> = {
   appCount: "Застосунків: {count}",
   planned: "Заплановано",
   menu: "Меню",
+  sidebar: { collapse: "Закрити бічну панель", open: "Відкрити бічну панель" },
   plannedWhen: { slice4: "етап 4", slice5: "етап 5", slice6: "етап 6", later: "пізніше" },
   plannedBanner: {
     label: "Заплановано · {when}",

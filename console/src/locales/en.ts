@@ -584,6 +584,7 @@ const en = {
   appCount: '{count} applications',
   planned: 'Planned',
   menu: 'Menu',
+  sidebar: { collapse: 'Close sidebar', open: 'Open sidebar' },
   plannedWhen: { slice4: 'slice 4', slice5: 'slice 5', slice6: 'slice 6', later: 'later' },
   plannedBanner: {
     label: 'Planned · {when}',

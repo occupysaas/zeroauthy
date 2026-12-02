@@ -633,6 +633,7 @@ const hu: Translated<MessageSchema> = {
   appCount: "{count} alkalmazás",
   planned: "Tervezett",
   menu: "Menü",
+  sidebar: { collapse: "Oldalsáv bezárása", open: "Oldalsáv megnyitása" },
   plannedWhen: { slice4: "4. szakasz", slice5: "5. szakasz", slice6: "6. szakasz", later: "később" },
   plannedBanner: {
     label: "Tervezett · {when}",
