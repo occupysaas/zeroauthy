@@ -122,7 +122,9 @@ test('an operator manages applications in the console', async ({ page }) => {
   await page.waitForURL(/\/admin\/t\/e2e\/network-acls\/new$/);
   const aclDialog = page.getByRole('dialog', { name: 'Create ACL', exact: true });
   await expect(aclDialog).toBeVisible();
-  await expect(page.getByRole('heading', { level: 1, name: 'Network ACLs' })).toBeAttached();
+  // The open modal hides the page behind it from the accessibility tree, so
+  // the list heading is checked in the DOM.
+  await expect(page.locator('main h1')).toHaveText('Network ACLs');
   await aclDialog.getByRole('button', { name: 'Cancel' }).click();
   await page.waitForURL(/\/admin\/t\/e2e\/network-acls$/);
   await sections.getByRole('link', { name: 'Forms' }).click();
