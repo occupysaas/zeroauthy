@@ -9,7 +9,7 @@ const { t } = useI18n()
 // and description are announced. Only the X, Escape or the caller's own
 // cancel button close it: a click outside never throws a form away. The
 // header stays put while a long body scrolls.
-const props = defineProps<{ title: string; description?: string; wide?: boolean }>()
+const props = defineProps<{ title: string; description?: string; wide?: boolean; full?: boolean }>()
 const open = defineModel<boolean>('open', { required: true })
 // closed follows a close once the dialog is gone and focus is back.
 const emit = defineEmits<{ closed: [] }>()
@@ -22,7 +22,7 @@ watch(open, (v) => { if (v) returnTo = document.activeElement instanceof HTMLEle
 // whole edit pages, so they start at the top.
 const body = useTemplateRef<HTMLElement>('body')
 function focusFirstField(e: Event) {
-  if (props.wide) return
+  if (props.wide || props.full) return
   const field = body.value?.querySelector<HTMLElement>('input:not([type=hidden]):not([type=radio]):not([type=checkbox]):not([disabled]):not([readonly]), select:not([disabled]), textarea:not([disabled])')
   if (!field) return
   e.preventDefault()
@@ -41,7 +41,7 @@ function restoreFocus(e: Event) {
   <DialogRoot v-model:open="open">
     <DialogPortal>
       <DialogOverlay class="overlay" />
-      <DialogContent class="dialog" :class="{ wide }" @interact-outside.prevent @open-auto-focus="focusFirstField" @close-auto-focus="restoreFocus">
+      <DialogContent class="dialog" :class="{ wide, full }" @interact-outside.prevent @open-auto-focus="focusFirstField" @close-auto-focus="restoreFocus">
         <div class="dialog-head">
           <DialogTitle as="h2">{{ title }}</DialogTitle>
           <DialogClose class="dialog-close" :aria-label="t('close')"><span aria-hidden="true">×</span></DialogClose>
