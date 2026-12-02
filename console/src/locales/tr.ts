@@ -108,7 +108,7 @@ const tr: MessageSchema = {
   },
   acl: {
     title: "Ağ ACL'leri", hint: "Bu kiracının ana bilgisayarlarına yönelik erişim kontrol listeleri, her istekte artan önceliğe göre değerlendirilir; ilk maç geçerlidir. İzleme (günlük) kuralları eşleşmeleri sayar ve değerlendirmenin devam etmesine izin verir. Konsol ve sistem API hiçbir zaman etkilenmez.",
-    unavailable: "Bu depolama sağlayıcısı ağ ACL'lerini desteklemiyor.", create: "ACL oluştur", edit: "Düzenle ACL", back: "Ağ ACL'lerine geri dön",
+    unavailable: "Bu depolama sağlayıcısı ağ ACL'lerini desteklemiyor.", create: "ACL oluştur", edit: "Düzenle ACL",
     priority: "Öncelik", description: "Açıklama", action: "Eylem", scope: "Kapsam", active: "Aktif", controls: "Kontroller", yes: "Evet", no: "Hayır",
     none: "Henüz ACL yok.", delete: "Sil", deleteTitle: "ACL \"{name}\" silinsin mi?", deleteHint: "Eşleştiği istekler, kalan kurallara göre tek seferde değerlendirilir.", deleted: "ACL silindi.", saved: "ACL kaydedildi.", save: "Kaydet",
     neverMatches: "Hiçbir zaman eşleşmez: {signals} depolanır, ancak zeroauthy'in bunları değerlendirecek verisi yoktur.", rule: "Kural (JSON)", ruleHint: "Auth0'in kural şekli: action, scope ve match, not_match veya match_all.",

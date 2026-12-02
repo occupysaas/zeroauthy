@@ -107,7 +107,7 @@ const vi: Translated<MessageSchema> = {
   },
   acl: {
     title: "ACL mạng", hint: "Danh sách kiểm soát truy cập cho các máy chủ tenant này, được đánh giá ở mỗi yêu cầu theo ưu tiên tăng dần; kết quả khớp đầu tiên được áp dụng. Quy tắc giám sát (log) đếm kết quả khớp và cho phép tiếp tục đánh giá. Bảng điều khiển và API hệ thống không bao giờ bị ảnh hưởng.",
-    unavailable: "Nhà cung cấp lưu trữ này không hỗ trợ ACL mạng.", create: "Tạo ACL", edit: "Chỉnh sửa ACL", back: "Quay lại ACL mạng",
+    unavailable: "Nhà cung cấp lưu trữ này không hỗ trợ ACL mạng.", create: "Tạo ACL", edit: "Chỉnh sửa ACL",
     priority: "Ưu tiên", description: "Mô tả", action: "Hành động", scope: "Phạm vi", active: "Hoạt động", controls: "Điều khiển", yes: "Có", no: "Không",
     none: "Chưa có ACL.", delete: "Xóa", deleteTitle: "Xóa ACL \"{name}\"?", deleteHint: "Các yêu cầu từng khớp sẽ được đánh giá ngay theo các quy tắc còn lại.", deleted: "Đã xóa ACL.", saved: "Đã lưu ACL.", save: "Lưu",
     neverMatches: "Không bao giờ khớp: {signals} được lưu, nhưng zeroauthy không có dữ liệu để đánh giá chúng.", rule: "Quy tắc (JSON)", ruleHint: "Cấu trúc quy tắc Auth0: action, scope và match, not_match hoặc match_all.",

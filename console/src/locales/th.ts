@@ -107,7 +107,7 @@ const th: Translated<MessageSchema> = {
   },
   acl: {
     title: "ACL เครือข่าย", hint: "รายการควบคุมการเข้าถึงสำหรับโฮสต์ของเทนเนนต์นี้ ประเมินทุกคำขอตามลำดับความสำคัญจากน้อยไปมากและใช้กฎแรกที่ตรง กฎเฝ้าติดตาม (log) จะนับรายการที่ตรงและประเมินต่อ คอนโซลและ API ระบบไม่ได้รับผลกระทบ",
-    unavailable: "ผู้ให้บริการจัดเก็บข้อมูลนี้ไม่รองรับ ACL เครือข่าย", create: "สร้าง ACL", edit: "แก้ไข ACL", back: "กลับไปยัง ACL เครือข่าย",
+    unavailable: "ผู้ให้บริการจัดเก็บข้อมูลนี้ไม่รองรับ ACL เครือข่าย", create: "สร้าง ACL", edit: "แก้ไข ACL",
     priority: "ลำดับความสำคัญ", description: "คำอธิบาย", action: "การดำเนินการ", scope: "ขอบเขต", active: "ใช้งานอยู่", controls: "การควบคุม", yes: "ใช่", no: "ไม่",
     none: "ยังไม่มี ACL", delete: "ลบ", deleteTitle: "ลบ ACL “{name}” หรือไม่?", deleteHint: "คำขอที่เคยตรงกับกฎนี้จะถูกประเมินด้วยกฎที่เหลือทันที", deleted: "ลบ ACL แล้ว", saved: "บันทึก ACL แล้ว", save: "บันทึก",
     neverMatches: "ไม่ตรงเลย: เก็บ {signals} ไว้แล้ว แต่ zeroauthy ไม่มีข้อมูลสำหรับประเมิน", rule: "กฎ (JSON)", ruleHint: "โครงสร้างกฎของ Auth0: action, scope และ match, not_match หรือ match_all",

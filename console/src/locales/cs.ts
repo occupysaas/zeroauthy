@@ -107,7 +107,7 @@ const cs: Translated<MessageSchema> = {
   },
   acl: {
     title: "Síťové ACL", hint: "Seznamy řízení přístupu pro hostitele tohoto tenanta, vyhodnocované při každém požadavku podle vzestupné priority; platí první shoda. Monitorovací pravidla (log) počítají shody a pokračují ve vyhodnocování. Konzole a systémové API nejsou nikdy ovlivněny.",
-    unavailable: "Tento poskytovatel úložiště nepodporuje síťové ACL.", create: "Vytvořit ACL", edit: "Upravit ACL", back: "Zpět na síťové ACL",
+    unavailable: "Tento poskytovatel úložiště nepodporuje síťové ACL.", create: "Vytvořit ACL", edit: "Upravit ACL",
     priority: "Priorita", description: "Popis", action: "Akce", scope: "Rozsah", active: "Aktivní", controls: "Ovládání", yes: "Ano", no: "Ne",
     none: "Zatím žádné ACL.", delete: "Odstranit", deleteTitle: "Odstranit ACL „{name}“?", deleteHint: "Odpovídající požadavky se okamžitě začnou vyhodnocovat podle zbývajících pravidel.", deleted: "ACL odstraněno.", saved: "ACL uloženo.", save: "Uložit",
     neverMatches: "Nikdy neodpovídá: {signals} jsou uloženy, ale zeroauthy nemá data pro jejich vyhodnocení.", rule: "Pravidlo (JSON)", ruleHint: "Formát pravidla Auth0: action, scope a match, not_match nebo match_all.",

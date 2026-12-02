@@ -9,7 +9,10 @@ import Banner from '../../ui/Banner.vue'
 import Button from '../../ui/Button.vue'
 import ConfirmDialog from '../../ui/ConfirmDialog.vue'
 import Field from '../../ui/Field.vue'
-const { t } = useI18n(), { api, tenant, key, capture, current } = useActionContext()
+import CreateLink from '../../ui/CreateLink.vue'
+import PageHeader from '../../ui/PageHeader.vue'
+import { onModalClosed } from '../../ui/routeModal'
+const { t } = useI18n(), { api, tenant, key, capture, current } = useActionContext({ list: true })
 const acls = ref<NetworkAcl[]>([]), busy = ref(false), error = ref(''), missing = ref(false), notice = ref(''), confirm = ref(false)
 const deleting = ref<NetworkAcl>()
 const sample = ref<Sample>({ ip: '', host: '', userAgent: '', scope: 'authentication' }), outcome = ref<Outcome>()
@@ -31,11 +34,12 @@ async function remove() {
  catch(e) { if(current(c) && seq === sequence) error.value = errorMessage(e) }
  finally { if(current(c) && seq === sequence) busy.value = false }
 }
+onModalClosed(load)
 function run() { outcome.value = evaluate(acls.value, sample.value) }
 </script>
 <template>
  <div v-if="tenant" class="stack">
-  <div class="row"><h1>{{ t('acl.title') }}</h1><span class="flex-1" /><RouterLink v-if="!missing && acls.length < 10" :to="{ name: 'network-acl-new', params: { tenant: tenant.name } }">{{ t('acl.create') }}</RouterLink></div>
+  <PageHeader :title="t('acl.title')"><CreateLink v-if="!missing" :to="{ name: 'network-acl-new', params: { tenant: tenant.name } }" :disabled="acls.length >= 10">{{ t('acl.create') }}</CreateLink></PageHeader>
   <p class="muted">{{ t('acl.hint') }}</p>
   <Banner v-if="missing" kind="warn">{{ t('acl.unavailable') }}</Banner><Banner v-else-if="error" kind="error">{{ error }}</Banner><Banner v-if="notice">{{ notice }}</Banner>
   <Banner v-if="acls.length >= 10" kind="info">{{ t('acl.limit') }}</Banner><p v-if="busy" role="status">{{ t('loading') }}</p>
@@ -60,5 +64,6 @@ function run() { outcome.value = evaluate(acls.value, sample.value) }
    <p v-if="outcome" role="status" data-testid="acl-outcome">{{ outcome.rule ? t('acl.outcome', { rule: outcome.rule, action: outcome.action }) : t('acl.outcomeNone') }}<template v-if="outcome.monitored.length"> {{ t('acl.monitoredBy', { rules: outcome.monitored.join(', ') }) }}</template></p>
   </section>
   <ConfirmDialog v-model:open="confirm" :title="t('acl.deleteTitle', { name: deleting?.description ?? '' })" :description="t('acl.deleteHint')" :confirm-label="t('acl.delete')" :busy="busy" :error="error" @confirm="remove" />
+ <RouterView />
  </div><Banner v-else kind="error">{{ t('unknownTenant') }}</Banner>
 </template>

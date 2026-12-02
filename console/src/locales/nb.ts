@@ -107,7 +107,7 @@ const nb: Translated<MessageSchema> = {
   },
   acl: {
     title: "Nettverks-ACL-er", hint: "Tilgangskontrollister for denne leietakerens verter, evaluert ved hver forespørsel i stigende prioritet; første treff gjelder. Overvåkingsregler (log) teller treff og lar evalueringen fortsette. Konsollen og system-API-et påvirkes aldri.",
-    unavailable: "Denne lagringsleverandøren støtter ikke nettverks-ACL-er.", create: "Opprett ACL", edit: "Rediger ACL", back: "Tilbake til nettverks-ACL-er",
+    unavailable: "Denne lagringsleverandøren støtter ikke nettverks-ACL-er.", create: "Opprett ACL", edit: "Rediger ACL",
     priority: "Prioritet", description: "Beskrivelse", action: "Handling", scope: "Tilgangsområde", active: "Aktiv", controls: "Kontroller", yes: "Ja", no: "Nei",
     none: "Ingen ACL-er ennå.", delete: "Slett", deleteTitle: "Slette ACL-en «{name}»?", deleteHint: "Forespørsler den traff, evalueres straks mot de gjenværende reglene.", deleted: "ACL slettet.", saved: "ACL lagret.", save: "Lagre",
     neverMatches: "Treffer aldri: {signals} lagres, men zeroauthy har ingen data til å evaluere dem.", rule: "Regel (JSON)", ruleHint: "Auth0s regelform: action, scope og match, not_match eller match_all.",

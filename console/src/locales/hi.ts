@@ -107,7 +107,7 @@ const hi: Translated<MessageSchema> = {
   },
   acl: {
     title: "नेटवर्क ACL", hint: "इस टेनेंट के होस्ट की ऐक्सेस नियंत्रण सूचियाँ हर अनुरोध पर बढ़ती प्राथमिकता में जाँची जाती हैं; पहला मिलान लागू होता है। निगरानी (log) नियम मिलान गिनते हैं और मूल्यांकन जारी रहने देते हैं। कंसोल और सिस्टम API कभी प्रभावित नहीं होते।",
-    unavailable: "यह स्टोरेज प्रदाता नेटवर्क ACL का समर्थन नहीं करता।", create: "ACL बनाएँ", edit: "ACL संपादित करें", back: "नेटवर्क ACL पर लौटें",
+    unavailable: "यह स्टोरेज प्रदाता नेटवर्क ACL का समर्थन नहीं करता।", create: "ACL बनाएँ", edit: "ACL संपादित करें",
     priority: "प्राथमिकता", description: "विवरण", action: "कार्रवाई", scope: "स्कोप", active: "सक्रिय", controls: "नियंत्रण", yes: "हाँ", no: "नहीं",
     none: "अभी कोई ACL नहीं है।", delete: "हटाएँ", deleteTitle: "ACL \"{name}\" हटाएँ?", deleteHint: "जिन अनुरोधों से इसका मिलान होता था, वे तुरंत बाकी नियमों के अनुसार जाँचे जाएँगे।", deleted: "ACL हटाया गया।", saved: "ACL सहेजा गया।", save: "सहेजें",
     neverMatches: "कभी मिलान नहीं होता: {signals} संग्रहीत हैं, लेकिन zeroauthy के पास उनके मूल्यांकन के लिए डेटा नहीं है।", rule: "नियम (JSON)", ruleHint: "Auth0 की नियम संरचना: action, scope और match, not_match या match_all।",

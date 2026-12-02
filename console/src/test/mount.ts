@@ -6,6 +6,7 @@ import RouteModal from '../ui/RouteModal.vue'
 import { viewDepthKey } from 'vue-router'
 import type { SystemTenant } from '../api/client'
 import { fakeServices, memoryRouter, tenant, type Call, type Reply } from './services'
+import { routes } from '../router'
 
 // mountAt mounts page at path, signed in, with the API answered by handler
 // (the tenant list included).
@@ -62,4 +63,18 @@ export async function confirmPrompt() {
 
 export function apiError(status: number, errorCode: string, message: string) {
   return { status, body: { statusCode: status, error: 'Error', errorCode, message } }
+}
+
+// routeNamed finds a route by name, a list's child create or edit route
+// included.
+export function routeNamed(name: string): import('vue-router').RouteRecordRaw | undefined {
+  const walk = (rs: import('vue-router').RouteRecordRaw[]): import('vue-router').RouteRecordRaw | undefined => {
+    for (const r of rs) {
+      if (r.name === name) return r
+      const c = r.children && walk(r.children)
+      if (c) return c
+    }
+    return undefined
+  }
+  return walk(routes)
 }

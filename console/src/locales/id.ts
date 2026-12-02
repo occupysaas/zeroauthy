@@ -107,7 +107,7 @@ const id: Translated<MessageSchema> = {
   },
   acl: {
     title: "ACL jaringan", hint: "Daftar kontrol akses untuk host tenant ini, dievaluasi pada setiap permintaan menurut prioritas menaik; kecocokan pertama diterapkan. Aturan pemantauan (log) menghitung kecocokan dan melanjutkan evaluasi. Konsol dan API sistem tidak pernah terpengaruh.",
-    unavailable: "Penyedia penyimpanan ini tidak mendukung ACL jaringan.", create: "Buat ACL", edit: "Edit ACL", back: "Kembali ke ACL jaringan",
+    unavailable: "Penyedia penyimpanan ini tidak mendukung ACL jaringan.", create: "Buat ACL", edit: "Edit ACL",
     priority: "Prioritas", description: "Deskripsi", action: "Tindakan", scope: "Cakupan", active: "Aktif", controls: "Kontrol", yes: "Ya", no: "Tidak",
     none: "Belum ada ACL.", delete: "Hapus", deleteTitle: "Hapus ACL \"{name}\"?", deleteHint: "Permintaan yang cocok segera dievaluasi terhadap aturan yang tersisa.", deleted: "ACL dihapus.", saved: "ACL disimpan.", save: "Simpan",
     neverMatches: "Tidak pernah cocok: {signals} disimpan, tetapi zeroauthy tidak memiliki data untuk mengevaluasinya.", rule: "Aturan (JSON)", ruleHint: "Bentuk aturan Auth0: action, scope dan match, not_match atau match_all.",

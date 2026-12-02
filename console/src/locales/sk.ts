@@ -107,7 +107,7 @@ const sk: Translated<MessageSchema> = {
   },
   acl: {
     title: "Sieťové ACL", hint: "Zoznamy riadenia prístupu pre hostiteľov tohto nájomníka, vyhodnocované pri každej požiadavke podľa rastúcej priority; platí prvá zhoda. Monitorovacie pravidlá (log) počítajú zhody a umožňujú pokračovať vo vyhodnocovaní. Konzola a systémové API nie sú nikdy ovplyvnené.",
-    unavailable: "Tento poskytovateľ úložiska nepodporuje sieťové ACL.", create: "Vytvoriť ACL", edit: "Upraviť ACL", back: "Späť na sieťové ACL",
+    unavailable: "Tento poskytovateľ úložiska nepodporuje sieťové ACL.", create: "Vytvoriť ACL", edit: "Upraviť ACL",
     priority: "Priorita", description: "Popis", action: "Akcia", scope: "Rozsah", active: "Aktívne", controls: "Ovládacie prvky", yes: "Áno", no: "Nie",
     none: "Zatiaľ žiadne ACL.", delete: "Odstrániť", deleteTitle: "Odstrániť ACL „{name}“?", deleteHint: "Zodpovedajúce požiadavky sa ihneď vyhodnotia podľa zostávajúcich pravidiel.", deleted: "ACL odstránené.", saved: "ACL uložené.", save: "Uložiť",
     neverMatches: "Nikdy nenastane zhoda: {signals} sú uložené, ale zeroauthy nemá údaje na ich vyhodnotenie.", rule: "Pravidlo (JSON)", ruleHint: "Štruktúra pravidla Auth0: action, scope a match, not_match alebo match_all.",

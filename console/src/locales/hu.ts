@@ -107,7 +107,7 @@ const hu: Translated<MessageSchema> = {
   },
   acl: {
     title: "Hálózati ACL-ek", hint: "A bérlő gépneveihez tartozó hozzáférés-vezérlési listák minden kérésnél növekvő prioritás szerint kerülnek kiértékelésre; az első találat érvényesül. A megfigyelési (log) szabályok számolják a találatokat, és engedik a kiértékelés folytatását. A konzol és a rendszer-API sosem érintett.",
-    unavailable: "Ez a tárolószolgáltató nem támogatja a hálózati ACL-eket.", create: "ACL létrehozása", edit: "ACL szerkesztése", back: "Vissza a hálózati ACL-ekhez",
+    unavailable: "Ez a tárolószolgáltató nem támogatja a hálózati ACL-eket.", create: "ACL létrehozása", edit: "ACL szerkesztése",
     priority: "Prioritás", description: "Leírás", action: "Művelet", scope: "Hatókör", active: "Aktív", controls: "Vezérlők", yes: "Igen", no: "Nem",
     none: "Még nincsenek ACL-ek.", delete: "Törlés", deleteTitle: "Törli a(z) „{name}” ACL-t?", deleteHint: "A rá illeszkedő kérések azonnal a fennmaradó szabályok szerint lesznek kiértékelve.", deleted: "ACL törölve.", saved: "ACL mentve.", save: "Mentés",
     neverMatches: "Soha nem illeszkedik: a(z) {signals} tárolva van, de a zeroauthy nem rendelkezik adatokkal a kiértékeléséhez.", rule: "Szabály (JSON)", ruleHint: "Az Auth0 szabályszerkezete: action, scope és match, not_match vagy match_all.",

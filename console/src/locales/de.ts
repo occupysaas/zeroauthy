@@ -108,7 +108,7 @@ const de: Translated<MessageSchema> = {
   },
   acl: {
     title: "Netzwerk-ACLs", hint: "Zugriffskontrolllisten für die Hosts dieses Mandanten, ausgewertet bei jeder Anfrage in aufsteigender Priorität; Es gilt das erste Spiel. Überwachungsregeln (Protokoll) zählen Übereinstimmungen und lassen die Auswertung weiterlaufen. Die Konsole und die System-API sind niemals betroffen.",
-    unavailable: "Dieser Speicheranbieter unterstützt keine Netzwerk-ACLs.", create: "ACL erstellen", edit: "ACL bearbeiten", back: "Zurück zu den Netzwerk-ACLs",
+    unavailable: "Dieser Speicheranbieter unterstützt keine Netzwerk-ACLs.", create: "ACL erstellen", edit: "ACL bearbeiten",
     priority: "Priorität", description: "Beschreibung", action: "Aktion", scope: "Berechtigungsbereich", active: "Aktiv", controls: "Kontrollen", yes: "Ja", no: "Nein",
     none: "Noch keine ACLs.", delete: "Löschen", deleteTitle: "ACL „{name}“ löschen?", deleteHint: "Übereinstimmende Anforderungen werden sofort anhand der übrigen Regeln ausgewertet.", deleted: "ACL gelöscht.", saved: "ACL gespeichert.", save: "Speichern",
     neverMatches: "Passt nie: {signals} werden gespeichert, aber zeroauthy verfügt über keine Daten, um sie auszuwerten.", rule: "Regel (JSON)", ruleHint: "Auth0-Regelstruktur: action, scope und match, not_match oder match_all.",

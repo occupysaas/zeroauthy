@@ -107,7 +107,7 @@ const hr: Translated<MessageSchema> = {
   },
   acl: {
     title: "Mrežni ACL-ovi", hint: "Popisi kontrole pristupa za glavna računala ovog zakupca, koji se procjenjuju pri svakom zahtjevu uzlazno prema prioritetu; primjenjuje se prvo podudaranje. Pravila nadzora (log) broje podudaranja i dopuštaju nastavak procjene. Konzola i sistemski API nikada nisu obuhvaćeni.",
-    unavailable: "Ovaj davatelj pohrane ne podržava mrežne ACL-ove.", create: "Stvori ACL", edit: "Uredi ACL", back: "Natrag na mrežne ACL-ove",
+    unavailable: "Ovaj davatelj pohrane ne podržava mrežne ACL-ove.", create: "Stvori ACL", edit: "Uredi ACL",
     priority: "Prioritet", description: "Opis", action: "Radnja", scope: "Opseg", active: "Aktivno", controls: "Kontrole", yes: "Da", no: "Ne",
     none: "Još nema ACL-ova.", delete: "Izbriši", deleteTitle: "Želite li izbrisati ACL „{name}”?", deleteHint: "Zahtjevi koje je obuhvaćao odmah se procjenjuju prema preostalim pravilima.", deleted: "ACL izbrisan.", saved: "ACL spremljen.", save: "Spremi",
     neverMatches: "Nikad se ne podudara: {signals} su pohranjeni, ali zeroauthy nema podatke za njihovu procjenu.", rule: "Pravilo (JSON)", ruleHint: "Oblik pravila Auth0: action, scope i match, not_match ili match_all.",

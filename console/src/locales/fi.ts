@@ -107,7 +107,7 @@ const fi: Translated<MessageSchema> = {
   },
   acl: {
     title: "Verkon ACL-luettelot", hint: "Vuokraajan isäntien käyttöoikeusluettelot arvioidaan jokaisella pyynnöllä nousevassa prioriteettijärjestyksessä; ensimmäinen osuma pätee. Seurantasäännöt (log) laskevat osumat ja jatkavat arviointia. Konsoliin ja järjestelmä-API:in ei koskaan vaikuteta.",
-    unavailable: "Tämä tallennuspalveluntarjoaja ei tue verkon ACL-luetteloita.", create: "Luo ACL", edit: "Muokkaa ACL:ää", back: "Takaisin verkon ACL-luetteloihin",
+    unavailable: "Tämä tallennuspalveluntarjoaja ei tue verkon ACL-luetteloita.", create: "Luo ACL", edit: "Muokkaa ACL:ää",
     priority: "Prioriteetti", description: "Kuvaus", action: "Toiminto", scope: "Oikeusalue", active: "Aktiivinen", controls: "Hallinta", yes: "Kyllä", no: "Ei",
     none: "Ei vielä ACL-luetteloita.", delete: "Poista", deleteTitle: "Poistetaanko ACL ”{name}”?", deleteHint: "Siihen osuneet pyynnöt arvioidaan heti jäljellä olevien sääntöjen perusteella.", deleted: "ACL poistettu.", saved: "ACL tallennettu.", save: "Tallenna",
     neverMatches: "Ei koskaan osumaa: {signals} tallennetaan, mutta zeroauthylla ei ole tietoja niiden arviointiin.", rule: "Sääntö (JSON)", ruleHint: "Auth0:n sääntömuoto: action, scope ja match, not_match tai match_all.",

@@ -108,7 +108,7 @@ const nl: Translated<MessageSchema> = {
   },
   acl: {
     title: "Netwerk-ACL's", hint: "Toegangscontrolelijsten voor de hosts van deze tenant, geëvalueerd bij elk verzoek in oplopende prioriteit; de eerste wedstrijd is van toepassing. Monitoring (log)regels tellen wedstrijden en laten de evaluatie doorgaan. De console en de systeem-API worden nooit beïnvloed.",
-    unavailable: "Deze opslagprovider ondersteunt geen netwerk-ACL's.", create: "ACL maken", edit: "Bewerk ACL", back: "Terug naar netwerk-ACL's",
+    unavailable: "Deze opslagprovider ondersteunt geen netwerk-ACL's.", create: "ACL maken", edit: "Bewerk ACL",
     priority: "Prioriteit", description: "Beschrijving", action: "Actie", scope: "Reikwijdte", active: "Actief", controls: "Controles", yes: "Ja", no: "Nee",
     none: "Nog geen ACL's.", delete: "Verwijderen", deleteTitle: "De ACL \"{name}\" verwijderen?", deleteHint: "Verzoeken die hieraan voldoen, worden in één keer geëvalueerd aan de hand van de resterende regels.", deleted: "ACL verwijderd.", saved: "ACL opgeslagen.", save: "Opslaan",
     neverMatches: "Komt nooit overeen: {signals} worden opgeslagen, maar zeroauthy heeft geen gegevens om ze te evalueren.", rule: "Regel (JSON)", ruleHint: "Regelstructuur van Auth0: action, scope en match, not_match of match_all.",

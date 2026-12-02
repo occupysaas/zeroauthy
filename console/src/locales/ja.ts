@@ -108,7 +108,7 @@ const ja: MessageSchema = {
   },
   acl: {
     title: "ネットワークACL", hint: "このテナントのホストのアクセス制御リスト。リクエストごとに優先順位の昇順で評価されます。最初の一致が適用されます。監視 (ログ) ルールは一致をカウントし、評価を続行します。コンソールとシステム API は影響を受けません。",
-    unavailable: "このストレージ プロバイダーはネットワーク ACL をサポートしていません。", create: "ACL を作成する", edit: "ACLを編集", back: "ネットワーク ACL に戻る",
+    unavailable: "このストレージ プロバイダーはネットワーク ACL をサポートしていません。", create: "ACL を作成する", edit: "ACLを編集",
     priority: "優先順位", description: "説明", action: "アクション", scope: "スコープ", active: "アクティブ", controls: "コントロール", yes: "はい", no: "いいえ",
     none: "ACL はまだありません。", delete: "削除", deleteTitle: "ACL「{name}」を削除しますか?", deleteHint: "一致したリクエストは、残りのルールに対して一度に評価されます。", deleted: "ACL が削除されました。", saved: "ACL が保存されました。", save: "保存",
     neverMatches: "決して一致しません: {signals} は保存されていますが、zeroauthy にはそれらを評価するデータがありません。", rule: "ルール (JSON)", ruleHint: "Auth0 のルール形状: action、scope、および match、not_match、または match_all。",

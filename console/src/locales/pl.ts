@@ -108,7 +108,7 @@ const pl: Translated<MessageSchema> = {
   },
   acl: {
     title: "Sieciowe listy ACL", hint: "Listy kontroli dostępu dla hostów tej dzierżawy, oceniane przy każdym żądaniu z rosnącym priorytetem; obowiązuje pierwszy mecz. Reguły monitorowania (logowania) zliczają dopasowania i pozwalają na kontynuację oceny. Nie ma to żadnego wpływu na konsolę i systemowe API.",
-    unavailable: "Ten dostawca pamięci masowej nie obsługuje sieciowych list ACL.", create: "Utwórz listę ACL", edit: "Edytuj listę ACL", back: "Powrót do sieciowych list ACL",
+    unavailable: "Ten dostawca pamięci masowej nie obsługuje sieciowych list ACL.", create: "Utwórz listę ACL", edit: "Edytuj listę ACL",
     priority: "Priorytet", description: "Opis", action: "Akcja", scope: "Zakres", active: "Aktywny", controls: "Sterowanie", yes: "Tak", no: "Nie",
     none: "Nie ma jeszcze list ACL.", delete: "Usuń", deleteTitle: "Usunąć listę ACL „{name}”?", deleteHint: "Dopasowane żądania są jednocześnie oceniane pod kątem pozostałych reguł.", deleted: "Lista ACL usunięta.", saved: "Lista ACL zapisana.", save: "Zapisz",
     neverMatches: "Nigdy nie pasuje: {signals} są przechowywane, ale zeroauthy nie ma danych do ich oceny.", rule: "Reguła (JSON)", ruleHint: "Struktura reguł Auth0: action, scope i match, not_match lub match_all.",

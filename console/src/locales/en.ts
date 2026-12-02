@@ -106,7 +106,7 @@ const en = {
   },
   acl: {
     title: 'Network ACLs', hint: 'Access control lists for this tenant\'s hosts, evaluated on every request in ascending priority; the first match applies. Monitoring (log) rules count matches and let evaluation continue. The console and the system API are never affected.',
-    unavailable: 'This storage provider does not support network ACLs.', create: 'Create ACL', edit: 'Edit ACL', back: 'Back to network ACLs',
+    unavailable: 'This storage provider does not support network ACLs.', create: 'Create ACL', edit: 'Edit ACL',
     priority: 'Priority', description: 'Description', action: 'Action', scope: 'Scope', active: 'Active', controls: 'Controls', yes: 'Yes', no: 'No',
     none: 'No ACLs yet.', delete: 'Delete', deleteTitle: 'Delete the ACL "{name}"?', deleteHint: 'Requests it matched are evaluated against the remaining rules at once.', deleted: 'ACL deleted.', saved: 'ACL saved.', save: 'Save',
     neverMatches: 'Never matches: {signals} are stored, but zeroauthy has no data to evaluate them.', rule: 'Rule (JSON)', ruleHint: 'Auth0\'s rule shape: action, scope and match, not_match or match_all.',

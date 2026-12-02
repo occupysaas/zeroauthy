@@ -1,13 +1,12 @@
 import { afterEach, expect, it } from 'vitest'
 import { flushPromises, type VueWrapper } from '@vue/test-utils'
 import type { Component } from 'vue'
-import { routes } from '../../router'
-import { mountAt } from '../../test/mount'
+import { mountAt, routeNamed } from '../../test/mount'
 import type { Call, Reply } from '../../test/services'
 const ok = (body: unknown, status = 200): Reply => ({ status, body })
 const wrappers: VueWrapper[] = []
 async function setup(name: string, path: string, handler: (c: Call) => Reply | Promise<Reply>) {
- const route = routes.find(r => r.name === name); expect(route, name).toBeDefined()
+ const route = routeNamed(name); expect(route, name).toBeDefined()
  const r = await mountAt(route!.component as Component, '/t/acme' + path, handler); wrappers.push(r.wrapper); return r
 }
 afterEach(() => { wrappers.splice(0).forEach(w => w.unmount()); document.body.innerHTML = '' })

@@ -108,7 +108,7 @@ const zh: MessageSchema = {
   },
   acl: {
     title: "网络 ACL", hint: "该租户主机的访问控制列表，按优先级升序对每个请求进行评估；第一个匹配适用。监控（记录）规则对匹配项进行计数并让评估继续进行。控制台和系统 API 永远不会受到影响。",
-    unavailable: "此存储提供商不支持网络 ACL。", create: "创建ACL", edit: "编辑ACL", back: "返回网络 ACL",
+    unavailable: "此存储提供商不支持网络 ACL。", create: "创建ACL", edit: "编辑ACL",
     priority: "优先级", description: "描述", action: "操作", scope: "权限范围", active: "活跃", controls: "控制", yes: "是", no: "否",
     none: "还没有 ACL。", delete: "删除", deleteTitle: "删除ACL“{name}”？", deleteHint: "立即根据其余规则评估其匹配的请求。", deleted: "ACL已删除。", saved: "ACL已保存。", save: "保存",
     neverMatches: "从不匹配：{signals} 已存储，但 zeroauthy 没有数据来评估它们。", rule: "规则 (JSON)", ruleHint: "Auth0的规则形状：action、scope和match、not_match或match_all。",

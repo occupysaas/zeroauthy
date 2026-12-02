@@ -108,7 +108,7 @@ const sv: Translated<MessageSchema> = {
   },
   acl: {
     title: "Nätverks ACL:er", hint: "Åtkomstkontrollistor för denna klientorganisations värdar, utvärderade på varje begäran i stigande prioritet; första matchen gäller. Övervakningsregler (loggar) räknar matchningar och låter utvärderingen fortsätta. Konsolen och systemets API påverkas aldrig.",
-    unavailable: "Den här lagringsleverantören stöder inte ACL:er för nätverk.", create: "Skapa ACL", edit: "Redigera ACL", back: "Tillbaka till nätverkets ACL:er",
+    unavailable: "Den här lagringsleverantören stöder inte ACL:er för nätverk.", create: "Skapa ACL", edit: "Redigera ACL",
     priority: "Prioritet", description: "Beskrivning", action: "Åtgärd", scope: "Omfattning", active: "Aktiv", controls: "Kontroller", yes: "Ja", no: "Nej",
     none: "Inga ACL än.", delete: "Ta bort", deleteTitle: "Ta bort ACL \"{name}\"?", deleteHint: "Förfrågningar som matchade utvärderas mot de återstående reglerna på en gång.", deleted: "ACL raderad.", saved: "ACL sparad.", save: "Spara",
     neverMatches: "Matchar aldrig: {signals} lagras, men zeroauthy har inga data för att utvärdera dem.", rule: "Regel (JSON)", ruleHint: "Regelstruktur i Auth0: action, scope och match, not_match eller match_all.",

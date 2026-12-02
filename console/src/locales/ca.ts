@@ -107,7 +107,7 @@ const ca: Translated<MessageSchema> = {
   },
   acl: {
     title: "ACL de xarxa", hint: "Llistes de control d’accés per als amfitrions d’aquest tenant, avaluades en cada sol·licitud per ordre ascendent de prioritat; s’aplica la primera coincidència. Les regles de monitoratge (log) compten les coincidències i permeten continuar l’avaluació. La consola i l’API del sistema mai no es veuen afectades.",
-    unavailable: "Aquest proveïdor d’emmagatzematge no admet ACL de xarxa.", create: "Crea una ACL", edit: "Edita l’ACL", back: "Torna a les ACL de xarxa",
+    unavailable: "Aquest proveïdor d’emmagatzematge no admet ACL de xarxa.", create: "Crea una ACL", edit: "Edita l’ACL",
     priority: "Prioritat", description: "Descripció", action: "Acció", scope: "Àmbit", active: "Actiu", controls: "Controls", yes: "Sí", no: "No",
     none: "Encara no hi ha ACL.", delete: "Suprimeix", deleteTitle: "Voleu suprimir l’ACL «{name}»?", deleteHint: "Les sol·licituds amb què coincidia s’avaluen immediatament amb les regles restants.", deleted: "ACL suprimida.", saved: "ACL desada.", save: "Desa",
     neverMatches: "Mai no coincideix: {signals} es desen, però zeroauthy no té dades per avaluar-los.", rule: "Regla (JSON)", ruleHint: "Format de regla d’Auth0: action, scope i match, not_match o match_all.",

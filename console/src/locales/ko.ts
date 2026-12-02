@@ -108,7 +108,7 @@ const ko: MessageSchema = {
   },
   acl: {
     title: "네트워크 ACL", hint: "모든 요청에 대해 오름차순 우선순위로 평가되는 이 테넌트 호스트에 대한 액세스 제어 목록입니다. 첫 번째 일치가 적용됩니다. 모니터링(로그) 규칙은 일치 항목을 계산하고 평가를 계속합니다. 콘솔과 시스템 API은 영향을 받지 않습니다.",
-    unavailable: "이 스토리지 제공자는 네트워크 ACL을 지원하지 않습니다.", create: "ACL 생성", edit: "편집 ACL", back: "네트워크 ACL로 돌아가기",
+    unavailable: "이 스토리지 제공자는 네트워크 ACL을 지원하지 않습니다.", create: "ACL 생성", edit: "편집 ACL",
     priority: "우선순위", description: "설명", action: "작업", scope: "범위", active: "활성", controls: "컨트롤", yes: "예", no: "아니요",
     none: "아직 ACL이 없습니다.", delete: "삭제", deleteTitle: "ACL \"{name}\"을 삭제하시겠습니까?", deleteHint: "일치하는 요청은 나머지 규칙과 동시에 평가됩니다.", deleted: "ACL이 삭제되었습니다.", saved: "ACL 저장되었습니다.", save: "저장",
     neverMatches: "일치하지 않음: {signals}이 저장되었지만 zeroauthy에는 이를 평가할 데이터가 없습니다.", rule: "규칙(JSON)", ruleHint: "Auth0의 규칙 형태: action, scope 및 match, not_match 또는 match_all.",

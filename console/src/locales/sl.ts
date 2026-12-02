@@ -107,7 +107,7 @@ const sl: Translated<MessageSchema> = {
   },
   acl: {
     title: "Omrežni ACL-ji", hint: "Seznami za nadzor dostopa do gostiteljev tega najemnika, ovrednoteni pri vsaki zahtevi po naraščajoči prednosti; velja prvo ujemanje. Pravila spremljanja (log) štejejo ujemanja in omogočijo nadaljnje vrednotenje. Konzola in sistemski API nikoli nista prizadeta.",
-    unavailable: "Ta ponudnik shrambe ne podpira omrežnih ACL-jev.", create: "Ustvari ACL", edit: "Uredi ACL", back: "Nazaj na omrežne ACL-je",
+    unavailable: "Ta ponudnik shrambe ne podpira omrežnih ACL-jev.", create: "Ustvari ACL", edit: "Uredi ACL",
     priority: "Prednost", description: "Opis", action: "Dejanje", scope: "Obseg", active: "Aktivno", controls: "Upravljanje", yes: "Da", no: "Ne",
     none: "ACL-jev še ni.", delete: "Izbriši", deleteTitle: "Želite izbrisati ACL »{name}«?", deleteHint: "Zahteve, ki so se z njim ujemale, se takoj ovrednotijo po preostalih pravilih.", deleted: "ACL je izbrisan.", saved: "ACL je shranjen.", save: "Shrani",
     neverMatches: "Nikoli se ne ujema: {signals} se shranijo, vendar zeroauthy nima podatkov za njihovo vrednotenje.", rule: "Pravilo (JSON)", ruleHint: "Oblika pravila Auth0: action, scope in match, not_match ali match_all.",

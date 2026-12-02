@@ -107,7 +107,7 @@ const da: Translated<MessageSchema> = {
   },
   acl: {
     title: "Netværks-ACL'er", hint: "Adgangskontrollister for denne tenants værter, evalueret ved hver anmodning i stigende prioritet; første match gælder. Overvågningsregler (log) tæller match og lader evalueringen fortsætte. Konsollen og system-API'en påvirkes aldrig.",
-    unavailable: "Denne lagerudbyder understøtter ikke netværks-ACL'er.", create: "Opret ACL", edit: "Redigér ACL", back: "Tilbage til netværks-ACL'er",
+    unavailable: "Denne lagerudbyder understøtter ikke netværks-ACL'er.", create: "Opret ACL", edit: "Redigér ACL",
     priority: "Prioritet", description: "Beskrivelse", action: "Handling", scope: "Scope", active: "Aktiv", controls: "Kontroller", yes: "Ja", no: "Nej",
     none: "Ingen ACL'er endnu.", delete: "Slet", deleteTitle: "Slet ACL'en \"{name}\"?", deleteHint: "Anmodninger, den matchede, evalueres straks mod de resterende regler.", deleted: "ACL slettet.", saved: "ACL gemt.", save: "Gem",
     neverMatches: "Matcher aldrig: {signals} gemmes, men zeroauthy har ingen data til at evaluere dem.", rule: "Regel (JSON)", ruleHint: "Auth0's regelformat: action, scope og match, not_match eller match_all.",

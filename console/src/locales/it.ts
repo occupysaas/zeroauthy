@@ -108,7 +108,7 @@ const it: Translated<MessageSchema> = {
   },
   acl: {
     title: "ACL di rete", hint: "Elenchi di controllo degli accessi per gli host di questo tenant, valutati su ogni richiesta con priorità crescente; si applica la prima corrispondenza. Le regole di monitoraggio (registrazione) contano le corrispondenze e consentono la continuazione della valutazione. La console e l'API di sistema non vengono mai influenzate.",
-    unavailable: "Questo provider di archiviazione non supporta gli ACL di rete.", create: "Crea ACL", edit: "Modifica ACL", back: "Torniamo alle ACL di rete",
+    unavailable: "Questo provider di archiviazione non supporta gli ACL di rete.", create: "Crea ACL", edit: "Modifica ACL",
     priority: "Priorità", description: "Descrizione", action: "Azione", scope: "Ambito", active: "Attivo", controls: "Controlli", yes: "Sì", no: "No",
     none: "Nessun ACL ancora.", delete: "Elimina", deleteTitle: "Eliminare l'ACL \"{name}\"?", deleteHint: "Le richieste con cui corrisponde vengono valutate contemporaneamente rispetto alle regole rimanenti.", deleted: "ACL eliminato.", saved: "ACL salvato.", save: "Salva",
     neverMatches: "Non corrisponde mai: {signals} sono memorizzati, ma zeroauthy non ha dati per valutarli.", rule: "Regola (JSON)", ruleHint: "Struttura delle regole Auth0: action, scope e match, not_match o match_all.",

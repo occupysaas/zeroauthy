@@ -107,7 +107,7 @@ const ro: Translated<MessageSchema> = {
   },
   acl: {
     title: "ACL-uri de rețea", hint: "Liste de control al accesului pentru gazdele acestei entități găzduite, evaluate la fiecare cerere în ordinea crescătoare a priorității; se aplică prima potrivire. Regulile de monitorizare (log) numără potrivirile și permit continuarea evaluării. Consola și API-ul de sistem nu sunt niciodată afectate.",
-    unavailable: "Acest furnizor de stocare nu acceptă ACL-uri de rețea.", create: "Creați un ACL", edit: "Editați ACL-ul", back: "Înapoi la ACL-urile de rețea",
+    unavailable: "Acest furnizor de stocare nu acceptă ACL-uri de rețea.", create: "Creați un ACL", edit: "Editați ACL-ul",
     priority: "Prioritate", description: "Descriere", action: "Acțiune", scope: "Domeniu de acces", active: "Activ", controls: "Comenzi", yes: "Da", no: "Nu",
     none: "Nu există încă ACL-uri.", delete: "Ștergeți", deleteTitle: "Ștergeți ACL-ul „{name}”?", deleteHint: "Cererile care corespundeau acestuia sunt evaluate imediat față de regulile rămase.", deleted: "ACL șters.", saved: "ACL salvat.", save: "Salvați",
     neverMatches: "Nu corespunde niciodată: {signals} sunt stocate, dar zeroauthy nu are date pentru a le evalua.", rule: "Regulă (JSON)", ruleHint: "Structura regulii Auth0: action, scope și match, not_match sau match_all.",
