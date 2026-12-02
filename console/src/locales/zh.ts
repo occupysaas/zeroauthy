@@ -636,6 +636,7 @@ const zh: MessageSchema = {
   planned: "计划中",
   menu: "菜单",
   sidebar: { collapse: "关闭侧边栏", open: "打开侧边栏" },
+  unsaved: { title: "放弃未保存的更改?", hint: "您在此处的修改尚未保存。关闭后将丢失。", discard: "放弃更改" },
   plannedWhen: { slice4: "切片 4", slice5: "切片 5", slice6: "切片 6", later: "后来" },
   plannedBanner: {
     label: "计划中·{when}",

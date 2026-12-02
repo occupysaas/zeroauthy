@@ -634,6 +634,7 @@ const ca: Translated<MessageSchema> = {
   planned: "Planificat",
   menu: "Menú",
   sidebar: { collapse: "Tanca la barra lateral", open: "Obre la barra lateral" },
+  unsaved: { title: "Voleu descartar els canvis no desats?", hint: "Les vostres modificacions encara no s'han desat. Si tanqueu, es perdran.", discard: "Descarta els canvis" },
   plannedWhen: { slice4: "part 4", slice5: "part 5", slice6: "part 6", later: "més endavant" },
   plannedBanner: {
     label: "Planificat · {when}",

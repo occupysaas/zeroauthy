@@ -634,6 +634,7 @@ const th: Translated<MessageSchema> = {
   planned: "วางแผนไว้",
   menu: "เมนู",
   sidebar: { collapse: "ปิดแถบด้านข้าง", open: "เปิดแถบด้านข้าง" },
+  unsaved: { title: "ทิ้งการเปลี่ยนแปลงที่ยังไม่ได้บันทึก?", hint: "การแก้ไขของคุณที่นี่ยังไม่ได้บันทึก การปิดจะทำให้หายไป", discard: "ทิ้งการเปลี่ยนแปลง" },
   plannedWhen: { slice4: "ส่วนที่ 4", slice5: "ส่วนที่ 5", slice6: "ส่วนที่ 6", later: "ภายหลัง" },
   plannedBanner: {
     label: "วางแผนไว้ · {when}",

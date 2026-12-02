@@ -72,3 +72,39 @@ it('returns to the tab a modal came from', async () => {
   expect(router.currentRoute.value.name).toBe('forms')
   expect(router.currentRoute.value.query.tab).toBe('flows')
 })
+
+it('asks before an unsaved form edit is thrown away, and closes at once when nothing changed', async () => {
+  const { wrapper: w, router } = await at('/forms/ap_1')
+  document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+  await flushPromises()
+  expect(router.currentRoute.value.name).toBe('forms')
+
+  await router.push('/t/acme/forms/ap_1')
+  await flushPromises()
+  await w.get('#form-name').setValue('Changed')
+  await w.get('.dialog.full .dialog-close').trigger('click')
+  await flushPromises()
+  expect(router.currentRoute.value.name).toBe('form-edit')
+  const confirm = w.findAll('[role=dialog]').find((d) => d.text().includes('Discard unsaved changes?'))!
+  expect(confirm).toBeDefined()
+  await confirm.findAll('button').find((b) => b.text() === 'Cancel')!.trigger('click')
+  await flushPromises()
+  expect(router.currentRoute.value.name).toBe('form-edit')
+  expect((w.get('#form-name').element as HTMLInputElement).value).toBe('Changed')
+
+  await w.get('.dialog.full .dialog-close').trigger('click')
+  await flushPromises()
+  const again = w.findAll('[role=dialog]').find((d) => d.text().includes('Discard unsaved changes?'))!
+  await again.get('button[type=submit]').trigger('click')
+  await flushPromises()
+  expect(router.currentRoute.value.name).toBe('forms')
+})
+
+it('asks before an unsaved flow edit is thrown away', async () => {
+  const { wrapper: w, router } = await at('/flows/af_1')
+  await w.get('#flow-name').setValue('Changed')
+  await w.get('[role=dialog] .dialog-close').trigger('click')
+  await flushPromises()
+  expect(router.currentRoute.value.name).toBe('flow-edit')
+  expect(w.text()).toContain('Discard unsaved changes?')
+})

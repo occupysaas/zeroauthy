@@ -634,6 +634,7 @@ const fi: Translated<MessageSchema> = {
   planned: "Suunniteltu",
   menu: "Valikko",
   sidebar: { collapse: "Sulje sivupalkki", open: "Avaa sivupalkki" },
+  unsaved: { title: "Hylätäänkö tallentamattomat muutokset?", hint: "Muutoksiasi ei ole vielä tallennettu. Sulkeminen hylkää ne.", discard: "Hylkää muutokset" },
   plannedWhen: { slice4: "osa 4", slice5: "osa 5", slice6: "osa 6", later: "myöhemmin" },
   plannedBanner: {
     label: "Suunniteltu · {when}",

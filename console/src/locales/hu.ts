@@ -634,6 +634,7 @@ const hu: Translated<MessageSchema> = {
   planned: "Tervezett",
   menu: "Menü",
   sidebar: { collapse: "Oldalsáv bezárása", open: "Oldalsáv megnyitása" },
+  unsaved: { title: "Elveti a nem mentett módosításokat?", hint: "Az itteni módosításai még nincsenek mentve. Bezáráskor elvesznek.", discard: "Módosítások elvetése" },
   plannedWhen: { slice4: "4. szakasz", slice5: "5. szakasz", slice6: "6. szakasz", later: "később" },
   plannedBanner: {
     label: "Tervezett · {when}",

@@ -636,6 +636,7 @@ const sv: Translated<MessageSchema> = {
   planned: "Planerad",
   menu: "Meny",
   sidebar: { collapse: "Stäng sidofältet", open: "Öppna sidofältet" },
+  unsaved: { title: "Ignorera osparade ändringar?", hint: "Dina ändringar här är inte sparade än. Om du stänger försvinner de.", discard: "Ignorera ändringar" },
   plannedWhen: { slice4: "skiva 4", slice5: "skiva 5", slice6: "skiva 6", later: "senare" },
   plannedBanner: {
     label: "Planerad · {when}",

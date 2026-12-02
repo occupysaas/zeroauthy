@@ -634,6 +634,7 @@ const ro: Translated<MessageSchema> = {
   planned: "Planificat",
   menu: "Meniu",
   sidebar: { collapse: "Închide bara laterală", open: "Deschide bara laterală" },
+  unsaved: { title: "Renunțați la modificările nesalvate?", hint: "Modificările de aici nu sunt încă salvate. Închiderea le pierde.", discard: "Renunță la modificări" },
   plannedWhen: { slice4: "etapa 4", slice5: "etapa 5", slice6: "etapa 6", later: "ulterior" },
   plannedBanner: {
     label: "Planificat · {when}",

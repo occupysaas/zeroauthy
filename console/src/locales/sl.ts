@@ -634,6 +634,7 @@ const sl: Translated<MessageSchema> = {
   planned: "Načrtovano",
   menu: "Meni",
   sidebar: { collapse: "Zapri stransko vrstico", open: "Odpri stransko vrstico" },
+  unsaved: { title: "Zavrži neshranjene spremembe?", hint: "Vaše spremembe tukaj še niso shranjene. Z zaprtjem se izgubijo.", discard: "Zavrzi spremembe" },
   plannedWhen: { slice4: "sklop 4", slice5: "sklop 5", slice6: "sklop 6", later: "pozneje" },
   plannedBanner: {
     label: "Načrtovano · {when}",

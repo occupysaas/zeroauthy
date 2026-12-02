@@ -10,6 +10,7 @@ import Button from '../../ui/Button.vue'
 import CodeBlock from '../../ui/CodeBlock.vue'
 import Field from '../../ui/Field.vue'
 import RouteModal from '../../ui/RouteModal.vue'
+import { useUnsaved } from '../../ui/unsaved'
 import FlowBuilder from './builder/FlowBuilder.vue'
 import { FlowModel } from './builder/model'
 import { loadCatalog, type Catalog } from './builder/schema'
@@ -34,6 +35,8 @@ const executions = ref<FlowExecution[]>([]), next = ref<string>(), selected = re
 let sequence = 0
 const parsed = computed<unknown[] | undefined>(() => { try { const v = JSON.parse(json.value || '[]'); return Array.isArray(v) ? v : undefined } catch { return undefined } })
 const vendor = computed(() => storedOnly(parsed.value))
+// The builder holds the draft while it is the open tab, the JSON otherwise.
+const unsaved = useUnsaved(loaded, () => JSON.stringify([name.value, tab.value === 'json' ? (parsed.value ?? json.value) : model.value.actions()]))
 async function loadExecutions(from?: string) {
  const c = capture(), seq = sequence; if(!c || !c.id) return
  execError.value = ''
@@ -66,14 +69,14 @@ async function save() {
  if(!name.value.trim()) { error.value = t('forms.nameRequired'); return }
  busy.value = true
  try {
-  if(c.id) { const f = await api.updateFlow(c.tenant, c.id, { name: name.value, actions: model.value.actions() }); if(current(c) && seq === sequence) { apply(f); notice.value = t('forms.saved') } }
+  if(c.id) { const f = await api.updateFlow(c.tenant, c.id, { name: name.value, actions: model.value.actions() }); if(current(c) && seq === sequence) { apply(f); unsaved.markClean(); notice.value = t('forms.saved') } }
   else { const f = await api.createFlow(c.tenant, { name: name.value, actions: model.value.actions() }); if(current(c) && seq === sequence) await router.push({ name: 'flow-edit', params: { tenant: c.tenant.name, id: f.id } }) }
  } catch(e) { if(current(c) && seq === sequence) {error.value=errorMessage(e);const at=locate(error.value,model.value.doc());if(at){tab.value=canBuild.value?'builder':'json';if(!canBuild.value)void nextTick(()=>document.getElementById('flow-json')?.focus());serverError.value={...at,message:error.value}}} }
  finally { if(current(c) && seq === sequence) busy.value = false }
 }
 </script>
 <template>
- <RouteModal v-if="tenant" v-slot="{ close }" :title="flowId ? t('forms.editFlow') : t('forms.createFlow')" back="forms" :back-query="{ tab: 'flows' }" full><div class="stack">
+ <RouteModal v-if="tenant" v-slot="{ close }" :title="flowId ? t('forms.editFlow') : t('forms.createFlow')" back="forms" :back-query="{ tab: 'flows' }" full :confirm-close="unsaved.isDirty"><div class="stack">
   <Banner v-if="missing" kind="warn">{{ t('forms.unavailable') }}</Banner><Banner v-else-if="error" kind="error">{{ error }}</Banner><Banner v-if="notice">{{ notice }}</Banner>
   <Banner v-if="vendor.length" kind="warn">{{ t('forms.vendorActions', { actions: vendor.join(', ') }) }}</Banner>
   <form class="stack" data-testid="flow-form" @submit.prevent="save">

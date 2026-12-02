@@ -636,6 +636,7 @@ const de: Translated<MessageSchema> = {
   planned: "Geplant",
   menu: "Menü",
   sidebar: { collapse: "Seitenleiste schließen", open: "Seitenleiste öffnen" },
+  unsaved: { title: "Ungespeicherte Änderungen verwerfen?", hint: "Ihre Änderungen hier sind noch nicht gespeichert. Beim Schließen gehen sie verloren.", discard: "Änderungen verwerfen" },
   plannedWhen: { slice4: "Scheibe 4", slice5: "Scheibe 5", slice6: "Scheibe 6", later: "später" },
   plannedBanner: {
     label: "Geplant · {when}",

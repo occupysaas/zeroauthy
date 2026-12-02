@@ -634,6 +634,7 @@ const da: Translated<MessageSchema> = {
   planned: "Planlagt",
   menu: "Menu",
   sidebar: { collapse: "Luk sidepanelet", open: "Åbn sidepanelet" },
+  unsaved: { title: "Kassér ikke-gemte ændringer?", hint: "Dine ændringer her er ikke gemt endnu. Lukker du, går de tabt.", discard: "Kassér ændringer" },
   plannedWhen: { slice4: "Del 4", slice5: "Del 5", slice6: "Del 6", later: "Senere" },
   plannedBanner: {
     label: "Planlagt · {when}",

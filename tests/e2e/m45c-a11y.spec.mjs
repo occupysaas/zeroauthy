@@ -49,7 +49,8 @@ for (const theme of ['light', 'dark']) {
       let path = route.replace(':tenant', route.endsWith('/operators') ? 'system' : 'e2e').replace(':trigger?', 'post-login');
       if (path.includes(':id')) {
         const list = path.split('/:id')[0];
-        const source = list.includes('/flows') ? '/t/e2e/forms' : list.endsWith('/actions/executions') ? '/t/e2e/actions-logs' : list;
+        // Flows and vault connections are tabs of the Forms page; only the open tab's links are on it.
+        const source = list.endsWith('/flows/vault') ? '/t/e2e/forms?tab=vault' : list.endsWith('/flows') ? '/t/e2e/forms?tab=flows' : list.endsWith('/actions/executions') ? '/t/e2e/actions-logs' : list;
         await page.goto(ADMIN + source);
         await page.waitForLoadState('networkidle');
         const links = await page.locator('main a[href]').evaluateAll(nodes => nodes.map(n => n.getAttribute('href')));

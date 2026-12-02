@@ -79,16 +79,17 @@ session.
   section's list, so the sidebar keeps its place. Create actions are
   buttons at the right of the page title. Applications, APIs, database,
   social and enterprise connections, users, roles, organizations, custom
-  domains, self-service SSO profiles and connection profiles, network ACLs,
-  forms, flows and vault connections, log streams and event streams open
-  their create form and their detail (edit) screen as a modal at its own
-  address (`/t/<tenant>/users/new`,
+  domains, self-service SSO profiles, network ACLs, forms, flows and vault
+  connections, log streams and event streams open their create form and
+  their detail (edit) screen as a modal at its own address (connection
+  profiles have a create modal only) (`/t/<tenant>/users/new`,
   `/t/<tenant>/users/<id>`), so direct links still work; closing it returns
   to the list, which reloads. A modal closes only with its X, its Cancel
   button or Escape, never with a click outside it, and focus returns to
   what opened it. Deletes and other consequential actions ask in a modal
   rather than a browser prompt. The form and flow builders open in a modal
-  that fills nearly the whole window.
+  that fills nearly the whole window, and closing one with unsaved changes
+  asks before discarding them.
 - **Tabs:** Self-service SSO (Profiles, Connection profiles) and Forms
   (Forms, Flows, Vault connections) split their lists into tabs; the
   selected tab is kept in the address (`?tab=flows`), so a reload or a link

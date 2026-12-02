@@ -9,6 +9,7 @@ import Banner from '../../ui/Banner.vue'
 import Button from '../../ui/Button.vue'
 import Field from '../../ui/Field.vue'
 import RouteModal from '../../ui/RouteModal.vue'
+import { useUnsaved } from '../../ui/unsaved'
 import FormBuilder from './builder/FormBuilder.vue'
 import { FormModel } from './builder/model'
 import { loadCatalog, type Catalog } from './builder/schema'
@@ -30,6 +31,8 @@ const members = ['messages', 'languages', 'translations', 'nodes', 'start', 'end
 const starter = { start: { next_node: 'step_1' }, nodes: [{ id: 'step_1', type: 'STEP', config: { next_node: '$ending', components: [{ id: 'full_name', category: 'FIELD', type: 'TEXT', label: 'Full name', required: true }, { id: 'next', category: 'BLOCK', type: 'NEXT_BUTTON', config: { text: 'Continue' } }] } }], ending: { resume_flow: true } }
 const name = ref(''), json = ref(''), busy = ref(false), loaded = ref(false), error = ref(''), missing = ref(false), notice = ref(''), formId = ref(''), step = ref('')
 let sequence = 0
+// The builder holds the draft while it is the open tab, the JSON otherwise.
+const unsaved = useUnsaved(loaded, () => { let doc: unknown; try { doc = tab.value === 'json' ? parseObject(json.value) : model.value.doc() } catch { doc = json.value } return JSON.stringify([name.value, doc]) })
 const steps = computed<PreviewStep[]>(() => { try { return previewSteps(parseObject(json.value)) } catch { return [] } })
 const shown = computed(() => steps.value.find(s => s.id === step.value) ?? steps.value[0])
 const jsonError = computed(() => { try { parseObject(json.value); return '' } catch(e) { return t((e as Error).message) } })
@@ -61,7 +64,7 @@ async function save() {
   if(c.id) {
    const patch: Record<string, unknown> = { name: name.value, ...body }
    for(const k of members) if(!(k in body)) patch[k] = null
-   const f = await api.updateForm(c.tenant, c.id, patch); if(current(c) && seq === sequence) { apply(f); notice.value = t('forms.saved') }
+   const f = await api.updateForm(c.tenant, c.id, patch); if(current(c) && seq === sequence) { apply(f); unsaved.markClean(); notice.value = t('forms.saved') }
   } else {
    const f = await api.createForm(c.tenant, { name: name.value, ...body }); if(current(c) && seq === sequence) await router.push({ name: 'form-edit', params: { tenant: c.tenant.name, id: f.id } })
   }
@@ -70,7 +73,7 @@ async function save() {
 }
 </script>
 <template>
- <RouteModal v-if="tenant" v-slot="{ close }" :title="formId ? t('forms.editForm') : t('forms.createForm')" back="forms" full><div class="stack">
+ <RouteModal v-if="tenant" v-slot="{ close }" :title="formId ? t('forms.editForm') : t('forms.createForm')" back="forms" full :confirm-close="unsaved.isDirty"><div class="stack">
   <p v-if="formId" class="muted">{{ t('forms.renderHint', { id: formId }) }}</p>
   <Banner v-if="missing" kind="warn">{{ t('forms.unavailable') }}</Banner><Banner v-else-if="error" kind="error">{{ error }}</Banner><Banner v-if="notice">{{ notice }}</Banner>
   <form class="stack" data-testid="form-form" @submit.prevent="save">

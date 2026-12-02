@@ -634,6 +634,7 @@ const sk: Translated<MessageSchema> = {
   planned: "Plánované",
   menu: "Ponuka",
   sidebar: { collapse: "Zavrieť bočný panel", open: "Otvoriť bočný panel" },
+  unsaved: { title: "Zahodiť neuložené zmeny?", hint: "Vaše úpravy tu ešte nie sú uložené. Zatvorením sa stratia.", discard: "Zahodiť zmeny" },
   plannedWhen: { slice4: "časť 4", slice5: "časť 5", slice6: "časť 6", later: "neskôr" },
   plannedBanner: {
     label: "Plánované · {when}",

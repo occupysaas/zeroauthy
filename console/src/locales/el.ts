@@ -634,6 +634,7 @@ const el: Translated<MessageSchema> = {
   planned: "Προγραμματισμένο",
   menu: "Μενού",
   sidebar: { collapse: "Κλείσιμο πλευρικής στήλης", open: "Άνοιγμα πλευρικής στήλης" },
+  unsaved: { title: "Απόρριψη μη αποθηκευμένων αλλαγών;", hint: "Οι αλλαγές σας εδώ δεν έχουν αποθηκευτεί ακόμη. Με το κλείσιμο θα χαθούν.", discard: "Απόρριψη αλλαγών" },
   plannedWhen: { slice4: "τμήμα 4", slice5: "τμήμα 5", slice6: "τμήμα 6", later: "αργότερα" },
   plannedBanner: {
     label: "Προγραμματισμένο · {when}",

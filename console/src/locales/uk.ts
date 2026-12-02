@@ -634,6 +634,7 @@ const uk: Translated<MessageSchema> = {
   planned: "Заплановано",
   menu: "Меню",
   sidebar: { collapse: "Закрити бічну панель", open: "Відкрити бічну панель" },
+  unsaved: { title: "Скасувати незбережені зміни?", hint: "Ваші зміни тут ще не збережено. Після закриття вони зникнуть.", discard: "Скасувати зміни" },
   plannedWhen: { slice4: "етап 4", slice5: "етап 5", slice6: "етап 6", later: "пізніше" },
   plannedBanner: {
     label: "Заплановано · {when}",

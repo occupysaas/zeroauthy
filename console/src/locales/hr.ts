@@ -634,6 +634,7 @@ const hr: Translated<MessageSchema> = {
   planned: "Planirano",
   menu: "Izbornik",
   sidebar: { collapse: "Zatvori bočnu traku", open: "Otvori bočnu traku" },
+  unsaved: { title: "Odbaciti nespremljene promjene?", hint: "Vaše izmjene ovdje još nisu spremljene. Zatvaranjem će se izgubiti.", discard: "Odbaci promjene" },
   plannedWhen: { slice4: "dio 4", slice5: "dio 5", slice6: "dio 6", later: "kasnije" },
   plannedBanner: {
     label: "Planirano · {when}",

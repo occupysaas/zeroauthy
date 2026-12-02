@@ -634,6 +634,7 @@ const bg: Translated<MessageSchema> = {
   planned: "Планирано",
   menu: "Меню",
   sidebar: { collapse: "Затваряне на страничната лента", open: "Отваряне на страничната лента" },
+  unsaved: { title: "Отхвърляне на незапазените промени?", hint: "Промените тук още не са запазени. При затваряне ще бъдат загубени.", discard: "Отхвърляне на промените" },
   plannedWhen: { slice4: "част 4", slice5: "част 5", slice6: "част 6", later: "по-късно" },
   plannedBanner: {
     label: "Планирано · {when}",

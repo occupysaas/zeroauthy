@@ -634,6 +634,7 @@ const vi: Translated<MessageSchema> = {
   planned: "Đã lên kế hoạch",
   menu: "Trình đơn",
   sidebar: { collapse: "Đóng thanh bên", open: "Mở thanh bên" },
+  unsaved: { title: "Hủy các thay đổi chưa lưu?", hint: "Các chỉnh sửa của bạn ở đây chưa được lưu. Đóng sẽ làm mất chúng.", discard: "Hủy thay đổi" },
   plannedWhen: { slice4: "phần 4", slice5: "phần 5", slice6: "phần 6", later: "sau" },
   plannedBanner: {
     label: "Đã lên kế hoạch · {when}",

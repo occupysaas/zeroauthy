@@ -636,6 +636,7 @@ const nl: Translated<MessageSchema> = {
   planned: "Gepland",
   menu: "Menu",
   sidebar: { collapse: "Zijbalk sluiten", open: "Zijbalk openen" },
+  unsaved: { title: "Niet-opgeslagen wijzigingen verwerpen?", hint: "Je wijzigingen hier zijn nog niet opgeslagen. Sluiten gooit ze weg.", discard: "Wijzigingen verwerpen" },
   plannedWhen: { slice4: "plak 4", slice5: "plak 5", slice6: "plak 6", later: "later" },
   plannedBanner: {
     label: "Gepland · {when}",

@@ -636,6 +636,7 @@ const fr: Translated<MessageSchema> = {
   planned: "Prévu",
   menu: "Menu",
   sidebar: { collapse: "Fermer la barre latérale", open: "Ouvrir la barre latérale" },
+  unsaved: { title: "Abandonner les modifications non enregistrées ?", hint: "Vos modifications ne sont pas encore enregistrées. Fermer les supprime.", discard: "Abandonner les modifications" },
   plannedWhen: { slice4: "tranche 4", slice5: "tranche 5", slice6: "tranche 6", later: "plus tard" },
   plannedBanner: {
     label: "Prévu · {when}",

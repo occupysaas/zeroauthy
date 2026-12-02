@@ -52,6 +52,13 @@ function groupOpen(g: { group?: string; items: Section[] }): boolean {
 }
 
 // On wide screens the sidebar can be closed; the header's ☰ reopens it.
+// Focus follows: to the ☰ on close, to the first link on reopen.
+const opener = useTemplateRef<HTMLButtonElement>('openSidebarButton')
+async function closeSidebar() {
+  prefs.setSidebarCollapsed(true)
+  await nextTick()
+  opener.value?.focus()
+}
 async function openSidebar() {
   prefs.setSidebarCollapsed(false)
   await nextTick()
@@ -100,6 +107,7 @@ watch(() => route.fullPath, close)
     </button>
     <button
       v-if="tenant && prefs.sidebarCollapsed"
+      ref="openSidebarButton"
       type="button"
       class="rounded border border-header-chip bg-transparent px-2.5 py-1 text-header-text max-md:hidden"
       aria-controls="sections-nav"
@@ -178,7 +186,7 @@ watch(() => route.fullPath, close)
                 aria-expanded="true"
                 :aria-label="t('sidebar.collapse')"
                 :title="t('sidebar.collapse')"
-                @click="prefs.setSidebarCollapsed(true)"
+                @click="closeSidebar"
               >
                 <span aria-hidden="true">‹</span>
               </button>

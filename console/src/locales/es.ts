@@ -636,6 +636,7 @@ const es: Translated<MessageSchema> = {
   planned: "planeado",
   menu: "Menú",
   sidebar: { collapse: "Cerrar la barra lateral", open: "Abrir la barra lateral" },
+  unsaved: { title: "¿Descartar los cambios sin guardar?", hint: "Sus cambios aún no se han guardado. Al cerrar se perderán.", discard: "Descartar cambios" },
   plannedWhen: { slice4: "rebanada 4", slice5: "rebanada 5", slice6: "rebanada 6", later: "mas tarde" },
   plannedBanner: {
     label: "Planificado · {when}",

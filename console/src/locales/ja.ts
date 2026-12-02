@@ -636,6 +636,7 @@ const ja: MessageSchema = {
   planned: "計画済み",
   menu: "メニュー",
   sidebar: { collapse: "サイドバーを閉じる", open: "サイドバーを開く" },
+  unsaved: { title: "保存されていない変更を破棄しますか?", hint: "ここでの編集はまだ保存されていません。閉じると失われます。", discard: "変更を破棄" },
   plannedWhen: { slice4: "スライス4", slice5: "スライス5", slice6: "スライス6", later: "後で" },
   plannedBanner: {
     label: "予定・{when}",

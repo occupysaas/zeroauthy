@@ -634,6 +634,7 @@ const hi: Translated<MessageSchema> = {
   planned: "नियोजित",
   menu: "मेनू",
   sidebar: { collapse: "साइडबार बंद करें", open: "साइडबार खोलें" },
+  unsaved: { title: "सहेजे न गए बदलाव छोड़ दें?", hint: "यहाँ आपके बदलाव अभी सहेजे नहीं गए हैं। बंद करने पर वे खो जाएँगे।", discard: "बदलाव छोड़ें" },
   plannedWhen: { slice4: "भाग 4", slice5: "भाग 5", slice6: "भाग 6", later: "बाद में" },
   plannedBanner: {
     label: "नियोजित · {when}",

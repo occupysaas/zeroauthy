@@ -636,6 +636,7 @@ const ko: MessageSchema = {
   planned: "예정",
   menu: "메뉴",
   sidebar: { collapse: "사이드바 닫기", open: "사이드바 열기" },
+  unsaved: { title: "저장하지 않은 변경 사항을 버리시겠습니까?", hint: "여기서 수정한 내용은 아직 저장되지 않았습니다. 닫으면 사라집니다.", discard: "변경 사항 버리기" },
   plannedWhen: { slice4: "슬라이스 4", slice5: "슬라이스 5", slice6: "슬라이스 6", later: "나중에" },
   plannedBanner: {
     label: "예정 · {when}",

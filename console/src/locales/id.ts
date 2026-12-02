@@ -634,6 +634,7 @@ const id: Translated<MessageSchema> = {
   planned: "Direncanakan",
   menu: "Menu",
   sidebar: { collapse: "Tutup bilah sisi", open: "Buka bilah sisi" },
+  unsaved: { title: "Buang perubahan yang belum disimpan?", hint: "Suntingan Anda di sini belum disimpan. Menutup akan membuangnya.", discard: "Buang perubahan" },
   plannedWhen: { slice4: "bagian 4", slice5: "bagian 5", slice6: "bagian 6", later: "nanti" },
   plannedBanner: {
     label: "Direncanakan · {when}",

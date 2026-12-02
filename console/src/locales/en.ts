@@ -585,6 +585,7 @@ const en = {
   planned: 'Planned',
   menu: 'Menu',
   sidebar: { collapse: 'Close sidebar', open: 'Open sidebar' },
+  unsaved: { title: 'Discard unsaved changes?', hint: 'Your edits here are not saved yet. Closing throws them away.', discard: 'Discard changes' },
   plannedWhen: { slice4: 'slice 4', slice5: 'slice 5', slice6: 'slice 6', later: 'later' },
   plannedBanner: {
     label: 'Planned · {when}',
