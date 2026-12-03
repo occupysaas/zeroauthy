@@ -3,6 +3,7 @@ package sqlstore
 import (
 	"context"
 	"database/sql/driver"
+	"encoding/json"
 	"fmt"
 	"math"
 	"strconv"
@@ -206,20 +207,31 @@ func (b *queryBuilder) identity(q *store.UserQuery, f store.UserField) (string, 
 		from = "JSON_TABLE(CASE WHEN JSON_TYPE(users.identities) = 'ARRAY' THEN users.identities ELSE '[]' END, " +
 			"'$[*]' COLUMNS (v VARCHAR(1024) PATH '$." + key + "')) AS i"
 	}
-	var cond string
 	if q.Op == store.QueryExists {
-		cond = "COALESCE(" + elem + ", '') <> ''"
-	} else {
-		if q.Value == "" {
-			return never, nil
-		}
-		l := b.lower(elem)
-		if b.d.name == "mysql" {
-			l += " COLLATE utf8mb4_0900_bin" // JSON_TABLE columns default to an accent-insensitive collation
-		}
-		cond = l + " = " + b.arg(strings.ToLower(q.Value))
+		return b.leaf("EXISTS (SELECT 1 FROM " + from + " WHERE COALESCE(" + elem + ", '') <> '')"), nil
 	}
-	return b.leaf("EXISTS (SELECT 1 FROM " + from + " WHERE " + cond + ")"), nil
+	if q.Value == "" {
+		return never, nil
+	}
+	// Placeholders are numbered in the order arguments are added, so the
+	// prefilter's argument comes first, as it does in the SQL.
+	var prefilter string
+	if b.d.name == "postgres" {
+		// Containment over the lowered JSON is a necessary condition the
+		// users_identities GIN index serves: lowering the text lowers each
+		// decoded value alike, and turns the keys lowercase. The exact
+		// EXISTS still decides.
+		probe, err := json.Marshal([]map[string]string{{strings.ToLower(key): strings.ToLower(q.Value)}})
+		if err != nil {
+			return "", err
+		}
+		prefilter = "CAST(LOWER(users.identities) AS jsonb) @> CAST(" + b.arg(string(probe)) + " AS jsonb) AND "
+	}
+	l := b.lower(elem)
+	if b.d.name == "mysql" {
+		l += " COLLATE utf8mb4_0900_bin" // JSON_TABLE columns default to an accent-insensitive collation
+	}
+	return b.leaf(prefilter + "EXISTS (SELECT 1 FROM " + from + " WHERE " + l + " = " + b.arg(strings.ToLower(q.Value)) + ")"), nil
 }
 
 // metadata translates a term or exists on app_metadata/user_metadata. A

@@ -3,6 +3,7 @@ package sqlstore
 import (
 	"context"
 	"database/sql"
+	"encoding/json"
 	"fmt"
 	"net/url"
 	"os"
@@ -222,7 +223,7 @@ func TestSearchQueriesUseIndexes(t *testing.T) {
 	// share most trigrams, so one unusual address carries that case.
 	if _, err := db.Exec(`INSERT INTO users (tenant_id,user_id,email,email_verified,username,name,nickname,picture,given_name,family_name,
 		user_metadata,blocked,identities,last_login,logins_count,created_at,updated_at,app_metadata)
-		VALUES ('ten_x','auth0|rare','zqxjvk@wyvpm.example',false,'','','','','','','{}',false,'[]',NULL,0,0,0,'null')`); err != nil {
+		VALUES ('ten_x','auth0|rare','zqxjvk@wyvpm.example',false,'','','','','','','{}',false,'[{"Connection":"RareConn","Provider":"samlp","UserID":"r"}]',NULL,0,0,0,'null')`); err != nil {
 		t.Fatal(err)
 	}
 	// VACUUM fills in GIN statistics (autovacuum does this in production);
@@ -238,9 +239,70 @@ func TestSearchQueriesUseIndexes(t *testing.T) {
 		{`name:*42garc*`, "users_trgm_name"},
 		{`email:*qxjvk@wyv*`, "users_trgm_email"},
 		{`user42`, "users_search_name"}, // bare term: name fields OR email prefix/suffix
+		{`identities.connection:"rareconn"`, "users_identities"},
+		{`identities.user_id:"42"`, "users_identities"},
 	} {
 		if plan := explainUserSearch(t, s, db, c.q); !strings.Contains(plan, c.index) {
 			t.Errorf("q=%q does not use %s:\n%s", c.q, c.index, plan)
+		}
+	}
+}
+
+func TestIdentitySearchPrefilterKeepsResults(t *testing.T) {
+	dsn := postgresDSN(t)
+	s := mustOpen(t, dsn)
+	db := rawPostgres(t, dsn)
+	ctx := context.Background()
+	now := time.Now()
+	for _, u := range []struct {
+		id   string
+		idts []store.Identity
+	}{
+		{"auth0|g", []store.Identity{{Connection: "Google-OAuth2", Provider: "google-oauth2", UserID: "MiXeD|123"}}},
+		{"auth0|amp", []store.Identity{{Connection: "a<b&c", Provider: "oauth2", UserID: "x"}}},
+		{"auth0|uni", []store.Identity{{Connection: "Ünïcode-Conn", Provider: "samlp", UserID: "Ünï"}}},
+		{"auth0|two", []store.Identity{{Connection: "db", Provider: "auth0", UserID: "1"}, {Connection: "GitHub", Provider: "github", UserID: "2"}}},
+	} {
+		// Inserted directly: Create requires the connections to exist.
+		ids, err := json.Marshal(u.idts)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, err := db.Exec(`INSERT INTO users (tenant_id,user_id,email,email_verified,username,name,nickname,picture,given_name,family_name,
+			user_metadata,blocked,identities,last_login,logins_count,created_at,updated_at,app_metadata)
+			VALUES ('ten_x',$1,'',false,'','','','','','','{}',false,$2,NULL,0,$3,$3,'null')`, u.id, string(ids), now.UnixMicro()); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for _, c := range []struct {
+		q    string
+		want []string
+	}{
+		{`identities.connection:"google-oauth2"`, []string{"auth0|g"}},
+		{`identities.connection:"GOOGLE-OAUTH2"`, []string{"auth0|g"}},
+		{`identities.connection:"A<B&C"`, []string{"auth0|amp"}},
+		{`identities.connection:"ünïcode-conn"`, []string{"auth0|uni"}},
+		{`identities.user_id:"mixed|123"`, []string{"auth0|g"}},
+		{`identities.user_id:"ünï"`, []string{"auth0|uni"}},
+		{`identities.provider:"GITHUB"`, []string{"auth0|two"}},
+		{`identities.connection:"github" AND identities.connection:"db"`, []string{"auth0|two"}},
+		{`NOT identities.connection:"github"`, []string{"auth0|amp", "auth0|g", "auth0|uni"}},
+		{`identities.connection:"missing"`, nil},
+	} {
+		q, err := usersearch.Parse(c.q)
+		if err != nil {
+			t.Fatal(err)
+		}
+		got, _, err := s.Users().List(ctx, "ten_x", q, store.UserSort{Field: "user_id"}, store.Page{Limit: 10})
+		if err != nil {
+			t.Fatalf("%s: %v", c.q, err)
+		}
+		var ids []string
+		for _, u := range got {
+			ids = append(ids, u.UserID)
+		}
+		if strings.Join(ids, ",") != strings.Join(c.want, ",") {
+			t.Errorf("%s = %v, want %v", c.q, ids, c.want)
 		}
 	}
 }
