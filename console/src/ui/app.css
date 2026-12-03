@@ -1,6 +1,10 @@
 /* zeroauthy console: Tailwind, theme tokens and component classes. Light by
    default, dark with the system preference or an explicit choice. */
 @import 'tailwindcss';
+/* The committed build output must not feed class detection: its copied
+   provider SVGs contain words like fill-rule, which made each build differ
+   from the one before. */
+@source not '../../dist';
 
 @font-face {
   font-family: 'Glacial Indifference';
