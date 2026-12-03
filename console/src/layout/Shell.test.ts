@@ -174,14 +174,14 @@ describe('Shell collapsible groups', () => {
     wrapper.unmount()
   })
 
-  it('draws the close-sidebar button as a full left arrow, not a chevron', async () => {
+  it('draws the close-sidebar button as a left arrow into a bar (|←), not a chevron', async () => {
     const { wrapper } = await mountShell('/t/acme/')
     const close = wrapper.get(`${nav} button[aria-label="Close sidebar"]`)
     const chevron = wrapper.get(`${nav} h2 button svg path`).attributes('d')
     expect(close.text()).toBe('')
     expect(close.get('svg').attributes('aria-hidden')).toBe('true')
-    // A shaft from right to left plus the arrowhead.
-    expect(close.get('svg path').attributes('d')).toBe('M14 8H2M7 3L2 8l5 5')
+    // A bar on the left, then a shaft and arrowhead pointing at it.
+    expect(close.get('svg path').attributes('d')).toBe('M2 3v10M14 8H5M9 4L5 8l4 4')
     expect(close.get('svg path').attributes('d')).not.toBe(chevron)
     wrapper.unmount()
   })
