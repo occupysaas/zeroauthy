@@ -369,7 +369,23 @@ func render(w http.ResponseWriter, status int, name string, t Tenant, data any, 
 				imageOrigins = append(imageOrigins, o)
 			}
 		}
-		images := "'self' https:"
+		// Keep configured pages restricted to the exact presentation assets,
+		// including resolved remote icons from every social-button view model.
+		var social []SocialButton
+		switch d := data.(type) {
+		case LoginData:
+			social = d.Social
+		case LoginStageData:
+			social = d.Social
+		case PasswordlessData:
+			social = d.Social
+		}
+		for _, button := range social {
+			if origin := hostedlogin.AssetOrigin(button.Icon); origin != "" && !slices.Contains(imageOrigins, origin) {
+				imageOrigins = append(imageOrigins, origin)
+			}
+		}
+		images := "'self'"
 		if len(imageOrigins) > 0 {
 			images += " " + strings.Join(imageOrigins, " ")
 		}

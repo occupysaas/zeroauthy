@@ -4730,4 +4730,6 @@ back to the existing build version for source archives and development tests
 without VCS metadata. The branding preview replaces exact embedded provider
 asset paths with generated SVG data URLs, so they render in its opaque-origin
 sandbox without network access. Other images remain blocked. Hosted and ACUL
-pages allow same-origin built-in assets and HTTPS connection icon URLs in CSP.
+pages allow same-origin built-in assets in CSP. Configured standard pages
+allow only the exact branding, template and resolved social-icon origins;
+unconfigured standard pages and ACUL retain their HTTPS image policy.
