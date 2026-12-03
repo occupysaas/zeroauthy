@@ -1,4 +1,6 @@
 import { flushPromises, mount } from '@vue/test-utils'
+import { readdirSync, readFileSync } from 'node:fs'
+import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { createI18n } from 'vue-i18n'
 import en from '../../../locales/en'
@@ -72,5 +74,30 @@ describe('provider logos', () => {
     expect(link.element.firstElementChild?.tagName).toBe('IMG')
     expect(link.text()).toBe('Example')
     w.unmount()
+  })
+})
+
+describe('black marks in dark mode', () => {
+  // Built-in marks drawn only in black vanish on the console's dark surfaces;
+  // they carry a class the dark scheme inverts. Derived from the files, so a
+  // new black logo cannot be forgotten.
+  const dir = resolve(process.cwd(), '../internal/ui/assets/providers')
+  const blackOnly = readdirSync(dir).filter((f) => f.endsWith('.svg')).filter((f) => {
+    const colors = [...readFileSync(join(dir, f), 'utf8').matchAll(/(?:fill|stroke|stop-color)\s*[=:]\s*"?\s*([^";\s>]+)/g)].map((m) => m[1].toLowerCase()).filter((c) => c !== 'none')
+    return colors.length > 0 && colors.every((c) => /^(#000|#000000|black)$/.test(c))
+  })
+
+  it('finds the black-only marks', () => {
+    expect(blackOnly.sort()).toEqual(['apple.svg', 'box.svg', 'github.svg', 'okta.svg', 'twitter.svg'])
+  })
+
+  it.each(blackOnly.map((f) => f.replace('.svg', '')))('%s inverts in dark mode', (strategy) => {
+    const w = mount(ProviderLogo, { props: { strategy } })
+    expect(w.get('img').classes()).toContain('provider-logo-mono')
+  })
+
+  it('leaves coloured marks and custom icons alone', () => {
+    expect(mount(ProviderLogo, { props: { strategy: 'google-oauth2' } }).get('img').classes()).not.toContain('provider-logo-mono')
+    expect(mount(ProviderLogo, { props: { strategy: 'github', iconUrl: 'https://cdn.example/x.png' } }).get('img').classes()).not.toContain('provider-logo-mono')
   })
 })

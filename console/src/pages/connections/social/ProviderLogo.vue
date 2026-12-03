@@ -41,6 +41,10 @@ const resolved = computed(() => {
 const failed = ref(0)
 watch(() => [props.strategy, props.iconUrl], () => { failed.value = 0 })
 const src = computed(() => failed.value === 0 ? resolved.value : assetURL(failed.value === 1 ? fileFor(props.strategy) : genericFile(props.strategy)))
+// Built-in marks drawn only in black (provider-logos.test.ts keeps this in
+// step with the files); the dark scheme inverts them so they stay visible.
+const blackOnly = new Set(['apple.svg', 'box.svg', 'github.svg', 'okta.svg', 'twitter.svg'])
+const mono = computed(() => [...blackOnly].some((f) => src.value === assetURL(f)))
 function fallback() {
   // Skip directly to generic when the failed image already was the built-in.
   failed.value = src.value === assetURL(fileFor(props.strategy)) ? 2 : Math.min(2, failed.value + 1)
@@ -48,5 +52,5 @@ function fallback() {
 </script>
 
 <template>
-  <img :src="src" alt="" width="20" height="20" class="shrink-0 object-contain" @error="fallback" />
+  <img :src="src" alt="" width="20" height="20" :class="['shrink-0 object-contain', { 'provider-logo-mono': mono }]" @error="fallback" />
 </template>
