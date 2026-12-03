@@ -45,11 +45,19 @@ func (r connectionIcons) Count(ctx context.Context, tid string) (int, error) {
 	err := r.s.queryRow(ctx, `SELECT COUNT(*) FROM connection_icons WHERE tenant_id=?`, tid).Scan(&n)
 	return n, err
 }
-func (r connectionIcons) ListOlderThan(ctx context.Context, before time.Time, limit int) ([]*store.ConnectionIcon, error) {
-	if limit < 1 {
-		return nil, store.ErrInvalid
+func (r connectionIcons) ListOlderThan(ctx context.Context, before time.Time, after *store.ConnectionIconCursor, limit int) ([]*store.ConnectionIcon, error) {
+	if err := store.ValidateConnectionIconListLimit(limit); err != nil {
+		return nil, err
 	}
-	rows, err := r.s.query(ctx, `SELECT tenant_id,id,content_type,created_at FROM connection_icons WHERE created_at<? ORDER BY created_at,tenant_id,id LIMIT ?`, micros(before), limit)
+	q := `SELECT tenant_id,id,content_type,created_at FROM connection_icons WHERE created_at<?`
+	args := []any{micros(before)}
+	if after != nil {
+		q += ` AND (created_at > ? OR (created_at = ? AND (tenant_id > ? OR (tenant_id = ? AND id > ?))))`
+		args = append(args, micros(after.CreatedAt), micros(after.CreatedAt), after.TenantID, after.TenantID, after.ID)
+	}
+	q += ` ORDER BY created_at,tenant_id,id LIMIT ?`
+	args = append(args, limit)
+	rows, err := r.s.query(ctx, q, args...)
 	if err != nil {
 		return nil, err
 	}

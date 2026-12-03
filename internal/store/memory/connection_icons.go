@@ -51,15 +51,15 @@ func (r connectionIcons) Count(_ context.Context, tid string) (int, error) {
 	}
 	return n, nil
 }
-func (r connectionIcons) ListOlderThan(_ context.Context, before time.Time, limit int) ([]*store.ConnectionIcon, error) {
-	if limit < 1 {
-		return nil, store.ErrInvalid
+func (r connectionIcons) ListOlderThan(_ context.Context, before time.Time, after *store.ConnectionIconCursor, limit int) ([]*store.ConnectionIcon, error) {
+	if err := store.ValidateConnectionIconListLimit(limit); err != nil {
+		return nil, err
 	}
 	r.s.readLock()
 	defer r.s.readUnlock()
 	out := []*store.ConnectionIcon{}
 	for _, v := range r.s.connectionIcons {
-		if v.CreatedAt.Before(before) {
+		if v.CreatedAt.Before(before) && (after == nil || cmp.Or(v.CreatedAt.Compare(after.CreatedAt), cmp.Compare(v.TenantID, after.TenantID), cmp.Compare(v.ID, after.ID)) > 0) {
 			c := *v
 			c.Data = nil
 			out = append(out, &c)

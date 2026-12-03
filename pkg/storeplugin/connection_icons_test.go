@@ -35,7 +35,7 @@ func TestOpenedConnectionIcons(t *testing.T) {
 	if n, err := repo.Count(ctx, icon.TenantID); err != nil || n != 1 {
 		t.Fatalf("count: %d %v", n, err)
 	}
-	if rows, err := repo.ListOlderThan(ctx, time.Unix(2, 0), 1); err != nil || len(rows) != 1 || len(rows[0].Data) != 0 {
+	if rows, err := repo.ListOlderThan(ctx, time.Unix(2, 0), nil, 1); err != nil || len(rows) != 1 || len(rows[0].Data) != 0 {
 		t.Fatalf("list: %v %v", rows, err)
 	}
 	if err := repo.Delete(ctx, icon.TenantID, icon.ID); err != nil {
