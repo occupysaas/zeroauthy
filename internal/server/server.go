@@ -59,6 +59,7 @@ import (
 	"github.com/zeroauthy/zeroauthy/internal/store"
 	"github.com/zeroauthy/zeroauthy/internal/tenant"
 	"github.com/zeroauthy/zeroauthy/internal/tokenvault"
+	"github.com/zeroauthy/zeroauthy/internal/ui"
 )
 
 type Deps struct {
@@ -473,6 +474,7 @@ func New(d Deps) http.Handler {
 			tr.Post(path, lg.MFASubmit)
 		}
 		tr.Get("/u/mfa-enroll-ticket", lg.MFATicket)
+		tr.Get("/u/assets/providers/{file}", ui.ProviderAsset)
 		tr.Get("/u/login", lg.LoginPage)
 		tr.Post("/u/login", lg.LoginSubmit)
 		for _, path := range []string{"/u/login-passwordless-email-code", "/u/login-passwordless-sms-otp"} {

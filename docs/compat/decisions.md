@@ -4704,3 +4704,30 @@ GitHub pages read on 2026-12-01:
 - <https://docs.github.com/en/enterprise-cloud@latest/admin/managing-iam/iam-configuration-reference/saml-configuration-reference>
 - <https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-saml-single-sign-on-for-your-organization/enabling-and-testing-saml-single-sign-on-for-your-organization>
 - <https://docs.github.com/en/enterprise-server@latest/admin/managing-iam/using-saml-for-enterprise-iam/configuring-saml-single-sign-on-for-your-enterprise>
+
+## Provider button icons — ACUL presentation (2026-12-02)
+
+The hosted login resolves each connection's icon from a validated absolute
+HTTPS `options.icon_url`, then its built-in provider mark, then a generic mark.
+ACUL receives that same resolved URL at
+`transaction.alternate_connections[].options.icon_url`. It never receives the
+connection's raw options wholesale.
+
+Auth0's [ACUL SDK reference](https://auth0.com/docs/customize/login-pages/advanced-customizations/reference)
+links its public SDK documentation. The documented
+[enterprise connection options](https://auth0.github.io/universal-login/auth0-acul-js/interfaces/Screens.EnterpriseConnection.html)
+expose `iconUrl`; the public `EnterpriseConnectionContext` interface uses the
+wire key `options.icon_url` (auth0/universal-login,
+commit `1ac6b67dd1d140e321761fd4df93765d25f5a4a2`,
+[`packages/auth0-acul-js/interfaces/models/transaction.ts`](https://github.com/auth0/universal-login/blob/1ac6b67dd1d140e321761fd4df93765d25f5a4a2/packages/auth0-acul-js/interfaces/models/transaction.ts)).
+Its `SocialConnection` interface documents no icon field. Reusing
+`options.icon_url` for social connections is therefore a zeroauthy extension,
+not a claim of documented social SDK parity. No hosted Auth0 page, image,
+template or SDK implementation was used.
+
+Built-in asset URLs use the Go binary's `vcs.revision` build setting, falling
+back to the existing build version for source archives and development tests
+without VCS metadata. The branding preview replaces exact embedded provider
+asset paths with generated SVG data URLs, so they render in its opaque-origin
+sandbox without network access. Other images remain blocked. Hosted and ACUL
+pages allow same-origin built-in assets and HTTPS connection icon URLs in CSP.

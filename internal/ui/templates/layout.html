@@ -28,7 +28,8 @@ input::placeholder,textarea::placeholder { color: var(--za-colors-input-labels-p
 input:focus,select:focus,textarea:focus { outline: 2px solid var(--za-colors-links-focused-components, var(--accent)); border-color: transparent; }
 button { width: 100%; margin-top: 24px; padding: 11px; border: var(--za-borders-button-border-weight, 0px) solid var(--za-colors-primary-button, var(--accent)); border-radius: var(--za-borders-button-border-radius, var(--za-borders-buttons-style, 8px));
   background: var(--za-colors-primary-button, var(--accent)); color: var(--za-colors-primary-button-label, #fff); font: inherit; font-size: var(--za-fonts-buttons-text-size, inherit); font-weight: var(--za-fonts-buttons-text-weight, 600); cursor: pointer; }
-button.secondary { background: transparent; color: var(--za-colors-secondary-button-label, var(--accent)); border: 1px solid var(--za-colors-secondary-button-border, var(--accent)); margin-top: 12px; }
+button.secondary { display: flex; align-items: center; justify-content: center; gap: .5em; background: transparent; color: var(--za-colors-secondary-button-label, var(--accent)); border: 1px solid var(--za-colors-secondary-button-border, var(--accent)); margin-top: 12px; }
+button.secondary img { flex: 0 0 20px; object-fit: contain; }
 ul.scopes { padding-left: 20px; }
 .alert { background: #fdecea; color: var(--za-colors-error, #8a1c13); padding: 10px 12px; border-radius: 8px; font-size: .9rem; }
 .alert::before { content: var(--za-error-icon, ""); color: var(--za-colors-icons, currentColor); font-weight: 700; }

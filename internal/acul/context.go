@@ -104,7 +104,7 @@ func project(m map[string]any, keys ...string) map[string]any {
 func publicConnection(m map[string]any) map[string]any {
 	out := project(m, "name", "strategy")
 	if opts, ok := m["options"].(map[string]any); ok {
-		clean := project(opts, "signup_enabled", "forgot_password_enabled", "username_required", "flexible_identifiers_active")
+		clean := project(opts, "icon_url", "signup_enabled", "forgot_password_enabled", "username_required", "flexible_identifiers_active")
 		// Only the SDK's username validation and password/passkey policy members.
 		if validation, ok := opts["validation"].(map[string]any); ok {
 			if username, ok := validation["username"].(map[string]any); ok {

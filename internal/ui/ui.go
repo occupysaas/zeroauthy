@@ -184,9 +184,10 @@ type LoginData struct {
 }
 
 // SocialButton is one federated connection choice: Label is the display
-// name (or the connection name), shown as original text, never a remote icon.
+// name (or the connection name). Icon is a validated HTTPS URL or a built-in
+// same-origin provider asset; the translated label remains the accessible name.
 type SocialButton struct {
-	Connection, Label string
+	Connection, Label, Icon string
 }
 
 // WebAuthnData is public ceremony configuration; JSON encoding escapes HTML.
@@ -368,11 +369,11 @@ func render(w http.ResponseWriter, status int, name string, t Tenant, data any, 
 				imageOrigins = append(imageOrigins, o)
 			}
 		}
-		images := "'self'"
+		images := "'self' https:"
 		if len(imageOrigins) > 0 {
 			images += " " + strings.Join(imageOrigins, " ")
 		}
-		csp := strings.Replace(w.Header().Get("Content-Security-Policy"), "img-src https:", "img-src "+images, 1)
+		csp := strings.Replace(w.Header().Get("Content-Security-Policy"), "img-src 'self' https:", "img-src "+images, 1)
 		if o := hostedlogin.AssetOrigin(t.FontURL); o != "" {
 			csp += "; font-src " + o
 		}
@@ -467,7 +468,7 @@ func setHeaders(w http.ResponseWriter, nonce, frameAncestors, formAction string)
 	h.Set("X-Content-Type-Options", "nosniff")
 	h.Set("Referrer-Policy", "no-referrer")
 	h.Set("Content-Security-Policy", "default-src 'none'; script-src 'nonce-"+nonce+"'; style-src 'nonce-"+nonce+"'; "+
-		"img-src https:; form-action "+formAction+"; frame-ancestors "+frameAncestors+"; base-uri 'none'")
+		"img-src 'self' https:; form-action "+formAction+"; frame-ancestors "+frameAncestors+"; base-uri 'none'")
 	if frameAncestors == "'none'" {
 		h.Set("X-Frame-Options", "DENY")
 	}

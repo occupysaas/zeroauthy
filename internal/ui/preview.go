@@ -3,17 +3,20 @@ package ui
 import (
 	"bytes"
 	"context"
+	"encoding/base64"
 	"errors"
-	"github.com/zeroauthy/zeroauthy/internal/customdomain"
 	"html"
 	"io"
 	"net/http"
 	"net/url"
 	"strings"
 
+	"github.com/zeroauthy/zeroauthy/internal/buildinfo"
+	"github.com/zeroauthy/zeroauthy/internal/customdomain"
 	"github.com/zeroauthy/zeroauthy/internal/hostedlogin"
 	"github.com/zeroauthy/zeroauthy/internal/i18n"
 	"github.com/zeroauthy/zeroauthy/internal/store"
+	"github.com/zeroauthy/zeroauthy/internal/ui/assets/providers"
 	xhtml "golang.org/x/net/html"
 )
 
@@ -42,9 +45,10 @@ func Preview(ctx context.Context, config *store.HostedLoginConfig, screen, langu
 	if screen == "login-password" {
 		name = "login_password"
 	}
+	social := []SocialButton{{Connection: "google", Label: "Google", Icon: "/u/assets/providers/" + providers.FileFor("google-oauth2") + "?v=" + url.QueryEscape(buildinfo.Revision())}}
 	data := map[string]any{
-		"login":          LoginData{State: "preview-state", CSRF: "preview-csrf", Login: "alex@example.invalid"},
-		"login_id":       LoginStageData{LoginData: LoginData{State: "preview-state", CSRF: "preview-csrf", Login: "alex@example.invalid"}, Revision: 1},
+		"login":          LoginData{State: "preview-state", CSRF: "preview-csrf", Login: "alex@example.invalid", Social: social},
+		"login_id":       LoginStageData{LoginData: LoginData{State: "preview-state", CSRF: "preview-csrf", Login: "alex@example.invalid", Social: social}, Revision: 1},
 		"login_password": LoginStageData{LoginData: LoginData{State: "preview-state", CSRF: "preview-csrf", Login: "alex@example.invalid"}, Revision: 1},
 		"signup":         SignupData{State: "preview-state", CSRF: "preview-csrf", Email: "alex@example.invalid"},
 		"consent":        ConsentData{State: "preview-state", CSRF: "preview-csrf", APIName: "Example API", Scopes: []string{"read:example"}},
@@ -117,7 +121,7 @@ func (w *previewResponse) WriteHeader(status int) { w.status = status }
 func restrictPreview(source string) string {
 	nonce := newNonce()
 	source = hostedlogin.NonceStyles(source, nonce)
-	csp := "default-src 'none'; script-src 'none'; style-src 'nonce-" + nonce + "'; img-src 'none'; font-src 'none'; form-action 'none'; frame-src 'none'; base-uri 'none'"
+	csp := "default-src 'none'; script-src 'none'; style-src 'nonce-" + nonce + "'; img-src data:; font-src 'none'; form-action 'none'; frame-src 'none'; base-uri 'none'"
 	z := xhtml.NewTokenizer(strings.NewReader(source))
 	var out strings.Builder
 	for {
@@ -135,7 +139,28 @@ func restrictPreview(source string) string {
 		}
 		token := z.Token()
 		if token.Data == "img" {
-			out.WriteString(`<span role="img" aria-label="External image blocked">External image blocked</span>`)
+			// srcdoc is sandboxed with an opaque origin. Inline only exact
+			// embedded marks so previews need neither network nor same-origin access.
+			var data []byte
+			for _, attr := range token.Attr {
+				if attr.Key != "src" {
+					continue
+				}
+				u, err := url.Parse(attr.Val)
+				if err != nil || u.Scheme != "" || u.Host != "" || !strings.HasPrefix(u.Path, "/u/assets/providers/") {
+					continue
+				}
+				name := strings.TrimPrefix(u.Path, "/u/assets/providers/")
+				if strings.ContainsAny(name, "/\\") || !strings.HasSuffix(name, ".svg") {
+					continue
+				}
+				data, _ = providers.FS.ReadFile(name)
+			}
+			if len(data) > 0 {
+				out.WriteString(`<img src="data:image/svg+xml;base64,` + base64.StdEncoding.EncodeToString(data) + `" alt="" width="20" height="20">`)
+			} else {
+				out.WriteString(`<span role="img" aria-label="External image blocked">External image blocked</span>`)
+			}
 			continue
 		}
 		attrs := token.Attr[:0]
