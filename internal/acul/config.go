@@ -258,7 +258,7 @@ func (c *Config) CSP(nonce string, formActions []string) string {
 		}
 		return strings.Join(a, " ")
 	}
-	return "default-src 'none'; script-src " + join(append([]string{"'nonce-" + nonce + "'"}, scripts...)) + "; style-src " + join(append(styles, "'nonce-"+nonce+"'")) + "; img-src https: data:; font-src " + join(fonts) + "; connect-src " + join(append([]string{"'self'"}, scripts...)) + "; form-action " + join(callback) + "; frame-ancestors 'none'; base-uri 'none'"
+	return "default-src 'none'; script-src " + join(append([]string{"'nonce-" + nonce + "'"}, scripts...)) + "; style-src " + join(append(styles, "'nonce-"+nonce+"'")) + "; img-src 'self' https: data:; font-src " + join(fonts) + "; connect-src " + join(append([]string{"'self'"}, scripts...)) + "; form-action " + join(callback) + "; frame-ancestors 'none'; base-uri 'none'"
 }
 
 // strictFilterEntries checks each filter entry in the raw document: the

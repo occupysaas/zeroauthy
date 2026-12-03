@@ -232,3 +232,26 @@ func mergeSnapshot(dst, src map[string]any) {
 		}
 	}
 }
+
+func TestSocialConnectionIconContext(t *testing.T) {
+	for _, preserve := range []bool{false, true} {
+		tenant := ui.Tenant{}
+		if preserve {
+			tenant.ScreenContext = &ui.ScreenView{AlternateConnections: []map[string]any{{"name": "google", "strategy": "google-oauth2", "options": map[string]any{"client_secret": "never"}}}}
+		}
+		v := ui.NewScreenView("login", tenant, ui.LoginData{Social: []ui.SocialButton{{Connection: "google", Label: "Google", Icon: "/u/assets/providers/google-oauth2.svg?v=abc123"}}})
+		ctx, err := BuildContext(v, &Config{})
+		if err != nil {
+			t.Fatal(err)
+		}
+		connections := ctx["transaction"].(map[string]any)["alternate_connections"].([]any)
+		options, ok := connections[0].(map[string]any)["options"].(map[string]any)
+		if !ok || options["icon_url"] != "/u/assets/providers/google-oauth2.svg?v=abc123" {
+			t.Fatalf("icon missing: %+v", connections)
+		}
+		b, _ := json.Marshal(ctx)
+		if strings.Contains(string(b), "never") {
+			t.Fatal("secret leaked")
+		}
+	}
+}

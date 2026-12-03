@@ -2,6 +2,7 @@ package ui
 
 import (
 	"encoding/base64"
+	"maps"
 	"net/url"
 	"strings"
 
@@ -77,13 +78,36 @@ func NewScreenView(page string, t Tenant, data any) ScreenView {
 		v.Data["username"] = d.Login
 		putLink(v.Links, "signup", d.SignupURL)
 		putLink(v.Links, "reset_password", d.ForgotURL)
-		if len(v.AlternateConnections) == 0 {
-			// A standard SocialButton has no strategy. Preserve an authorized
-			// caller's full connection snapshot; never infer strategy from its name.
-			for _, b := range d.Social {
-				v.AlternateConnections = append(v.AlternateConnections, map[string]any{"name": b.Connection})
+		// Preserve the caller's authorized connection snapshot and add only the
+		// resolved presentation icon. Copy maps before updating the snapshot.
+		connections := append([]map[string]any(nil), v.AlternateConnections...)
+		for _, b := range d.Social {
+			index := -1
+			for i, conn := range connections {
+				if conn["name"] == b.Connection {
+					index = i
+					break
+				}
 			}
+			if index < 0 {
+				connections = append(connections, map[string]any{"name": b.Connection})
+				index = len(connections) - 1
+			}
+			conn := maps.Clone(connections[index])
+			opts, _ := conn["options"].(map[string]any)
+			opts = maps.Clone(opts)
+			if opts == nil {
+				opts = map[string]any{}
+			}
+			if b.Icon != "" {
+				opts["icon_url"] = b.Icon
+			}
+			if len(opts) > 0 {
+				conn["options"] = opts
+			}
+			connections[index] = conn
 		}
+		v.AlternateConnections = connections
 	}
 	passkey := func(d *WebAuthnData) {
 		if d != nil {

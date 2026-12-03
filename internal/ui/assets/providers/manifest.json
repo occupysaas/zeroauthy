@@ -164,7 +164,7 @@
     "guidelines_url": "https://www.okta.com/newsroom/",
     "retrieved": "2026-12-02",
     "kind": "official",
-    "notes": "Official Okta Aura black RGB PNG from the newsroom kit traced to SVG with potrace (alpha threshold 128), including the wordmark. Original black retained. No Auth0 artwork used."
+    "notes": "Compact aura symbol isolated from the official Okta_Aura Lockup_Black_RGB.png in the newsroom kit, with wordmark omitted. Original aura geometry and black retained; alpha threshold 128 and potrace vector conversion with clear space. Only the Okta asset was extracted; no Auth0 artwork used."
   },
   "paypal": {
     "file": "paypal.svg",

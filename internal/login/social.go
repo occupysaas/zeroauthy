@@ -9,6 +9,7 @@ import (
 	"net/url"
 
 	"github.com/zeroauthy/zeroauthy/internal/authz"
+	"github.com/zeroauthy/zeroauthy/internal/buildinfo"
 	"github.com/zeroauthy/zeroauthy/internal/federation"
 	"github.com/zeroauthy/zeroauthy/internal/httpx"
 	"github.com/zeroauthy/zeroauthy/internal/i18n"
@@ -19,6 +20,7 @@ import (
 	"github.com/zeroauthy/zeroauthy/internal/store"
 	"github.com/zeroauthy/zeroauthy/internal/tenant"
 	"github.com/zeroauthy/zeroauthy/internal/ui"
+	"github.com/zeroauthy/zeroauthy/internal/ui/assets/providers"
 )
 
 // Social login (Plan 24): buttons on the login page post to
@@ -64,7 +66,7 @@ func (h *Handlers) socialButtons(r *http.Request, f *flow) []ui.SocialButton {
 	}
 	out := make([]ui.SocialButton, len(conns))
 	for i, c := range conns {
-		out[i] = ui.SocialButton{Connection: c.Name, Label: federation.ButtonLabel(c)}
+		out[i] = ui.SocialButton{Connection: c.Name, Label: federation.ButtonLabel(c), Icon: IconFor(c, buildinfo.Revision())}
 	}
 	return out
 }
@@ -388,4 +390,15 @@ func (h *Handlers) finishCallback(w http.ResponseWriter, r *http.Request, res te
 		return
 	}
 	h.Authz.Resume(w, r, res, done.Transaction, sess)
+}
+
+// IconFor prefers a validated absolute HTTPS icon URL. All other values fall
+// back to a manifest-selected local mark, never an input-derived file name.
+func IconFor(c *store.Connection, revision string) string {
+	if raw, ok := c.Extra["icon_url"].(string); ok {
+		if u, err := url.Parse(raw); err == nil && u.Scheme == "https" && u.Hostname() != "" && u.Opaque == "" {
+			return raw
+		}
+	}
+	return "/u/assets/providers/" + providers.FileFor(c.Strategy) + "?v=" + url.QueryEscape(revision)
 }
