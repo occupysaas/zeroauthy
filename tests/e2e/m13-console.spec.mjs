@@ -177,6 +177,8 @@ test('an operator manages applications in the console', async ({ page }) => {
   // The settings are a modal over the list; close it before using the header.
   await page.keyboard.press('Escape');
   await page.waitForURL(/\/admin\/t\/e2e\/social$/);
+  await sections.getByRole('link', { name: 'Applications' }).click();
+  await page.waitForURL(/\/admin\/t\/e2e\/applications$/);
 
   // 8. Switch tenant, keeping the section: the system tenant answers on
   //    the console's own host (cli.e2e.test is not resolvable here).
