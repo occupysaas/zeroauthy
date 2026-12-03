@@ -457,6 +457,9 @@ type ClientGrantFilter struct {
 type Page struct {
 	Offset int
 	Limit  int
+	// SkipTotal lets a store skip counting every match, which costs as much
+	// as the search; List then returns total 0. Stores may ignore it.
+	SkipTotal bool
 }
 
 // UserGrant records the scopes a user consented to for a client and an

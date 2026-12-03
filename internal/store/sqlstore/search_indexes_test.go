@@ -306,3 +306,29 @@ func TestIdentitySearchPrefilterKeepsResults(t *testing.T) {
 		}
 	}
 }
+
+func TestListSkipTotal(t *testing.T) {
+	for name, fresh := range dialectsUnderTest(t) {
+		t.Run(name, func(t *testing.T) {
+			s := fresh(t)
+			ctx := context.Background()
+			now := time.Now()
+			if err := s.Connections().Create(ctx, &store.Connection{TenantID: "ten_x", ID: "con_db", Name: "db", Strategy: store.StrategyDatabase, CreatedAt: now}); err != nil {
+				t.Fatal(err)
+			}
+			for _, id := range []string{"auth0|1", "auth0|2"} {
+				if err := s.Users().Create(ctx, &store.User{TenantID: "ten_x", UserID: id, Email: id[6:] + "@example.test",
+					Identities: []store.Identity{{Connection: "db", Provider: "auth0", UserID: id[6:]}}, CreatedAt: now, UpdatedAt: now}); err != nil {
+					t.Fatal(err)
+				}
+			}
+			got, total, err := s.Users().List(ctx, "ten_x", nil, store.UserSort{}, store.Page{Limit: 1, SkipTotal: true})
+			if err != nil || len(got) != 1 || total != 0 {
+				t.Fatalf("SkipTotal: %d users, total %d, %v", len(got), total, err)
+			}
+			if _, total, err = s.Users().List(ctx, "ten_x", nil, store.UserSort{}, store.Page{Limit: 1}); err != nil || total != 2 {
+				t.Fatalf("with total: %d, %v", total, err)
+			}
+		})
+	}
+}

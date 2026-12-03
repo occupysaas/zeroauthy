@@ -345,8 +345,10 @@ func (r users) List(ctx context.Context, tenantID string, q *store.UserQuery, s 
 		where += " AND " + cond
 	}
 	var total int
-	if err := r.s.queryRow(ctx, `SELECT COUNT(*) FROM users WHERE `+where, b.args...).Scan(&total); err != nil {
-		return nil, 0, fmt.Errorf("sqlstore: count users: %w", err)
+	if !p.SkipTotal {
+		if err := r.s.queryRow(ctx, `SELECT COUNT(*) FROM users WHERE `+where, b.args...).Scan(&total); err != nil {
+			return nil, 0, fmt.Errorf("sqlstore: count users: %w", err)
+		}
 	}
 	// Offset and limit are integers built here, never caller text.
 	limit, offset := int64(p.Limit), int64(max(p.Offset, 0))
