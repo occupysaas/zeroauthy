@@ -38,11 +38,15 @@ const resolved = computed(() => {
   }
   return assetURL(fileFor(props.strategy))
 })
-const failed = ref(false)
-watch(() => [props.strategy, props.iconUrl], () => { failed.value = false })
-const src = computed(() => failed.value ? assetURL(genericFile(props.strategy)) : resolved.value)
+const failed = ref(0)
+watch(() => [props.strategy, props.iconUrl], () => { failed.value = 0 })
+const src = computed(() => failed.value === 0 ? resolved.value : assetURL(failed.value === 1 ? fileFor(props.strategy) : genericFile(props.strategy)))
+function fallback() {
+  // Skip directly to generic when the failed image already was the built-in.
+  failed.value = src.value === assetURL(fileFor(props.strategy)) ? 2 : Math.min(2, failed.value + 1)
+}
 </script>
 
 <template>
-  <img :src="src" alt="" width="20" height="20" class="shrink-0 object-contain" @error="failed = true" />
+  <img :src="src" alt="" width="20" height="20" class="shrink-0 object-contain" @error="fallback" />
 </template>

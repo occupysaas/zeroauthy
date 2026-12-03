@@ -6,6 +6,8 @@ import { errorMessage, useServices } from '../../../context'
 import Banner from '../../../ui/Banner.vue'
 import Button from '../../../ui/Button.vue'
 import Field from '../../../ui/Field.vue'
+import IconField from './IconField.vue'
+import ProviderButton from './ProviderButton.vue'
 import ScriptEditor from './ScriptEditor.vue'
 import MicrosoftOptions from './MicrosoftOptions.vue'
 import GitHubOptions from './GitHubOptions.vue'
@@ -22,12 +24,13 @@ const syncModes = ['on_each_login', 'on_first_login', 'never_on_login'] as const
 // The editable draft. It is reset from the connection only when another
 // connection is shown or after a save of ours: a failed reload in the parent
 // never discards edits.
-const draft = reactive({ displayName: '', showAsButton: true, active: true, sync: 'on_each_login', scope: '', scopes: '', email: true, githubFlags: {} as Record<string, boolean>, profile: true, newSecret: '', appleTeam: '', appleKID: '', appleName: true, descFlags: {} as Record<string, boolean>, freeform: '', community: '', protocol: 'oauth2', freeScope: '', baseUrl: '' })
+const draft = reactive({ iconUrl: '', displayName: '', showAsButton: true, active: true, sync: 'on_each_login', scope: '', scopes: '', email: true, githubFlags: {} as Record<string, boolean>, profile: true, newSecret: '', appleTeam: '', appleKID: '', appleName: true, descFlags: {} as Record<string, boolean>, freeform: '', community: '', protocol: 'oauth2', freeScope: '', baseUrl: '' })
 const errors = reactive<Record<string, string>>({})
 const general = ref('')
 const status = ref('')
 const uncertain = ref(false)
 const busy = ref(false)
+const iconBlocked = ref(false)
 
 const strategy = computed(() => props.connection.strategy ?? '')
 const descriptor = computed(() => descriptorOf(strategy.value))
@@ -41,6 +44,7 @@ const callbacks = computed(() => callbackURLs(props.tenant))
 function reset(c: Connection) {
   const o = optionsOf(c)
   const top = c as Record<string, unknown>
+  draft.iconUrl = typeof o.icon_url === 'string' ? o.icon_url : ''
   draft.displayName = typeof top.display_name === 'string' ? top.display_name : ''
   draft.showAsButton = top.show_as_button !== false
   draft.active = (top.authentication as Options | undefined)?.active !== false
@@ -84,11 +88,13 @@ async function save() {
   general.value = ''
   status.value = ''
   uncertain.value = false
-  if (busy.value || !validate()) return
+  if (busy.value || iconBlocked.value || !validate()) return
   // options replaces the stored options whole, so start from every option
   // the connection returned (the immutable ones included); the secret is
   // sent only when replaced.
   const opts: Options = { ...options.value }
+  if (draft.iconUrl.trim()) opts.icon_url = draft.iconUrl.trim()
+  else delete opts.icon_url
   delete opts.client_secret
   delete opts.app_secret
   if (draft.sync === 'on_each_login' && opts.set_user_root_attributes === undefined) delete opts.set_user_root_attributes
@@ -155,6 +161,11 @@ function fixed(key: string): string {
     <p v-if="status" class="muted" role="status">{{ status }}</p>
     <p v-if="strategy === 'oidc'" class="muted" data-testid="oidc-subset">{{ t('social.oidcSubset') }}</p>
 
+    <div class="stack" data-testid="connection-type">
+      <span class="font-bold">{{ t('social.type') }}</span>
+      <ProviderButton :strategy="strategy" :label="t(`social.strategies.${strategy}`)" />
+    </div>
+    <IconField v-model="draft.iconUrl" v-model:blocked="iconBlocked" :tenant="tenant" :strategy="strategy" :label="t(`social.strategies.${strategy}`)" :disabled="busy || tenant.seeded" />
     <Field id="social-display" :label="t('social.displayName')" :hint="t('social.displayNameHint')">
       <input id="social-display" v-model="draft.displayName" type="text" maxlength="128" autocomplete="off" aria-describedby="social-display-hint" />
     </Field>
@@ -221,7 +232,7 @@ function fixed(key: string): string {
       </ul>
     </section>
     <div class="row">
-      <Button variant="primary" type="submit" :disabled="busy">{{ t('social.save') }}</Button>
+      <Button variant="primary" type="submit" :disabled="busy || iconBlocked">{{ t('social.save') }}</Button>
     </div>
   </form>
 </template>
