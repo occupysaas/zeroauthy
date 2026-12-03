@@ -4733,3 +4733,23 @@ sandbox without network access. Other images remain blocked. Hosted and ACUL
 pages allow same-origin built-in assets in CSP. Configured standard pages
 allow only the exact branding, template and resolved social-icon origins;
 unconfigured standard pages and ACUL retain their HTTPS image policy.
+
+## Provider button icon uploads (2026-12-02)
+
+Auth0 documents `options.icon_url` for custom OAuth 2 connections in
+[its public connection documentation](https://auth0.com/docs/authenticate/identity-providers/social-identity-providers/oauth2).
+The system endpoint `POST /api/system/tenants/{tenant}/connection-icons` is
+an original zeroauthy extension, not an Auth0 endpoint. It accepts bounded
+raw PNG, JPEG or WebP bytes with matching declared and sniffed types, uses
+the SHA-256 digest as the immutable image identifier, and returns an absolute
+URL on the tenant's canonical HTTPS host. Re-uploading the same bytes is
+idempotent, including when the tenant has reached the 200-icon limit.
+
+Uploads require a console operator with both signed and persisted target
+tenant grants, following the existing system API authorization model in
+which operators hold every management scope. The handler also checks
+`update:connections`. Serving is public on the owning tenant's hosts, uses
+only the stored raster type, and sends nosniff, an isolated CSP and immutable
+caching headers. Unsupported storage plugins return
+`501 connection_icons_unavailable` on upload and 404 on retrieval. Image bytes
+are never included in upload logs.

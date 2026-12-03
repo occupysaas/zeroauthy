@@ -573,3 +573,21 @@ var ErrNetworkACLLimit = store.ErrNetworkACLLimit
 func CIBA(ctx context.Context, s Store) (CIBAStore, error) { return store.CIBA(ctx, s) }
 
 var ErrDeviceCredentialsUnavailable = store.ErrDeviceCredentialsUnavailable
+
+// Connection icons are an optional tenant-scoped storage capability.
+type (
+	ConnectionIcon           = store.ConnectionIcon
+	ConnectionIcons          = store.ConnectionIcons
+	ConnectionIconsProvider  = store.ConnectionIconsProvider
+	ConnectionIconsSupporter = store.ConnectionIconsSupporter
+)
+
+var ErrConnectionIconsUnavailable = store.ErrConnectionIconsUnavailable
+
+func IconStore(ctx context.Context, s Store) (ConnectionIcons, error) {
+	return store.IconStore(ctx, s)
+}
+
+func ValidateConnectionIcon(icon *ConnectionIcon) error {
+	return store.ValidateConnectionIcon(icon)
+}

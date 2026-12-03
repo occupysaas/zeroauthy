@@ -7662,6 +7662,57 @@ paths:
         "401": {$ref: "#/components/responses/Unauthorized"}
         "403": {$ref: "#/components/responses/Forbidden"}
         "404": {$ref: "#/components/responses/NotFound"}
+  /api/system/tenants/{tenant}/connection-icons:
+    parameters:
+      - name: tenant
+        in: path
+        required: true
+        description: The tenant's name.
+        schema: {type: string}
+    post:
+      x-source:
+        - https://auth0.com/docs/authenticate/identity-providers/social-identity-providers/oauth2
+      operationId: uploadConnectionIcon
+      tags: [system]
+      summary: Upload a tenant connection icon.
+      description: |
+        A zeroauthy-specific extension requiring a console operator with signed
+        and persisted target tenant grants and update:connections access.
+        Accepts raw PNG, JPEG or WebP bytes, at most 256 KiB, whose sniffed type
+        matches Content-Type. Stores at most 200 distinct icons per tenant.
+        Identical uploads return the same URL on the tenant's canonical host.
+      security: [{operatorToken: []}]
+      requestBody:
+        required: true
+        content:
+          image/png:
+            schema: {type: string, format: binary}
+          image/jpeg:
+            schema: {type: string, format: binary}
+          image/webp:
+            schema: {type: string, format: binary}
+      responses:
+        "201":
+          description: The stored connection icon URL.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [icon_url]
+                properties:
+                  icon_url: {type: string, format: uri}
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/NotFound"}
+        "409":
+          description: The tenant has reached its icon limit (too_many_icons).
+        "413":
+          description: The image exceeds 256 KiB.
+        "415":
+          description: Unsupported image type or Content-Type mismatch.
+        "501":
+          description: The storage plugin does not support icons (connection_icons_unavailable).
   /api/system/tenants/{tenant}/branding/preview:
     parameters:
       - name: tenant

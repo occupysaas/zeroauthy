@@ -187,6 +187,11 @@ func (r tenants) Delete(_ context.Context, id string) error {
 	purge(s.connectedAccounts, id)
 	purge(s.deviceCredentials, id)
 	purge(s.hierarchyKeys, id)
+	for k := range s.connectionIcons {
+		if k.tenant == id {
+			delete(s.connectionIcons, k)
+		}
+	}
 	for k := range s.promptRenderings {
 		if k.tenant == id {
 			delete(s.promptRenderings, k)
