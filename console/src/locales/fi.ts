@@ -1523,6 +1523,7 @@ const fi: Translated<MessageSchema> = {
     emptyHint: "Tarjoa kirjautuminen Microsoftin työpaikka- tai oppilaitostilillä tai määritä yleinen OpenID Connect -palveluntarjoaja.",
   },
   social: {
+    continueWith: 'Jatka palvelulla {name}', custom: 'Mukautettu',
     title: "Sosiaaliset yhteydet",
     create: "Luo sosiaalinen yhteys",
     createTitle: "Uusi sosiaalinen yhteys",

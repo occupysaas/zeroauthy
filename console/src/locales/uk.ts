@@ -1523,6 +1523,7 @@ const uk: Translated<MessageSchema> = {
     emptyHint: "Запропонуйте вхід через робочий або навчальний обліковий запис Microsoft чи налаштуйте загального постачальника OpenID Connect.",
   },
   social: {
+    continueWith: 'Продовжити з {name}', custom: 'Власний',
     title: "Соціальні підключення",
     create: "Створити соціальне підключення",
     createTitle: "Нове соціальне підключення",

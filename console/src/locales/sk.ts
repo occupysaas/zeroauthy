@@ -1523,6 +1523,7 @@ const sk: Translated<MessageSchema> = {
     emptyHint: "Ponúknite pracovné alebo školské prihlásenie Microsoft alebo nakonfigurujte všeobecného poskytovateľa OpenID Connect.",
   },
   social: {
+    continueWith: 'Pokračovať s {name}', custom: 'Vlastné',
     title: "Pripojenia sociálnych sietí",
     create: "Vytvoriť pripojenie sociálnej siete",
     createTitle: "Nové pripojenie sociálnej siete",

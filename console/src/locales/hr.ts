@@ -1523,6 +1523,7 @@ const hr: Translated<MessageSchema> = {
     emptyHint: "Ponudite prijavu Microsoft poslovnim ili školskim računom ili konfigurirajte općeg davatelja OpenID Connect.",
   },
   social: {
+    continueWith: 'Nastavi s {name}', custom: 'Prilagođeno',
     title: "Veze društvenih mreža",
     create: "Stvori vezu društvene mreže",
     createTitle: "Nova veza društvene mreže",

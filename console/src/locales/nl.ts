@@ -1525,6 +1525,7 @@ const nl: Translated<MessageSchema> = {
     emptyHint: "Bied Microsoft-werk- of schoolaanmelding aan, of configureer een generieke OpenID Connect-provider.",
   },
   social: {
+    continueWith: 'Doorgaan met {name}', custom: 'Aangepast',
     title: "Sociale verbindingen",
     create: "Creëer sociale verbinding",
     createTitle: "Nieuwe sociale verbinding",

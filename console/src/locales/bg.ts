@@ -1523,6 +1523,7 @@ const bg: Translated<MessageSchema> = {
     emptyHint: "Предложете вход със служебен или учебен акаунт в Microsoft или конфигурирайте общ доставчик на OpenID Connect.",
   },
   social: {
+    continueWith: 'Продължете с {name}', custom: 'Персонализиран',
     title: "Социални връзки",
     create: "Създаване на социална връзка",
     createTitle: "Нова социална връзка",

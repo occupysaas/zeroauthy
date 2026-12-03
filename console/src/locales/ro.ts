@@ -1523,6 +1523,7 @@ const ro: Translated<MessageSchema> = {
     emptyHint: "Oferiți autentificarea Microsoft pentru serviciu sau școală ori configurați un furnizor OpenID Connect generic.",
   },
   social: {
+    continueWith: 'Continuă cu {name}', custom: 'Personalizat',
     title: "Conexiuni sociale",
     create: "Creați o conexiune socială",
     createTitle: "Conexiune socială nouă",

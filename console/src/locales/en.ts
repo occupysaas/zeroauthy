@@ -1474,6 +1474,7 @@ const en = {
     emptyHint: 'Offer Microsoft work or school sign-in, or configure a generic OpenID Connect provider.',
   },
   social: {
+    continueWith: 'Continue with {name}', custom: 'Custom',
     title: 'Social connections',
     create: 'Create social connection',
     createTitle: 'New social connection',

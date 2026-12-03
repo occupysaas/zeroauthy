@@ -1523,6 +1523,7 @@ const ca: Translated<MessageSchema> = {
     emptyHint: "Oferiu l’inici de sessió laboral o educatiu de Microsoft o configureu un proveïdor OpenID Connect genèric.",
   },
   social: {
+    continueWith: 'Continua amb {name}', custom: 'Personalitzat',
     title: "Connexions socials",
     create: "Crea una connexió social",
     createTitle: "Connexió social nova",

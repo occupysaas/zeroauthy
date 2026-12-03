@@ -1525,6 +1525,7 @@ const sv: Translated<MessageSchema> = {
     emptyHint: "Erbjud Microsoft inloggning på jobbet eller skolan eller konfigurera en generisk OpenID Connect-leverantör.",
   },
   social: {
+    continueWith: 'Fortsätt med {name}', custom: 'Anpassad',
     title: "Sociala kontakter",
     create: "Skapa social kontakt",
     createTitle: "Ny social kontakt",

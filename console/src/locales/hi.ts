@@ -1523,6 +1523,7 @@ const hi: Translated<MessageSchema> = {
     emptyHint: "Microsoft कार्यस्थल या विद्यालय साइन इन का विकल्प दें या सामान्य OpenID Connect प्रदाता कॉन्फ़िगर करें।",
   },
   social: {
+    continueWith: '{name} के साथ जारी रखें', custom: 'कस्टम',
     title: "सोशल कनेक्शन",
     create: "सोशल कनेक्शन बनाएँ",
     createTitle: "नया सोशल कनेक्शन",

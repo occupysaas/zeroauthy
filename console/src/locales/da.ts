@@ -1523,6 +1523,7 @@ const da: Translated<MessageSchema> = {
     emptyHint: "Tilbyd login med Microsoft-arbejds- eller skolekonto, eller konfigurér en generisk OpenID Connect-udbyder.",
   },
   social: {
+    continueWith: 'Fortsæt med {name}', custom: 'Brugerdefineret',
     title: "Sociale forbindelser",
     create: "Opret social forbindelse",
     createTitle: "Ny social forbindelse",

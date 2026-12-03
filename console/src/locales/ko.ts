@@ -1525,6 +1525,7 @@ const ko: MessageSchema = {
     emptyHint: "Microsoft 회사 또는 학교 로그인을 제공하거나 일반 OpenID Connect 공급자를 구성하세요.",
   },
   social: {
+    continueWith: '{name}(으)로 계속', custom: '사용자 지정',
     title: "사회적 관계",
     create: "소셜 연결 만들기",
     createTitle: "새로운 사회적 연결",

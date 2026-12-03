@@ -24,6 +24,9 @@ const fontLicense = (): Plugin => ({
 export default defineConfig({
   base: '/admin/',
   plugins: [vue(), tailwindcss(), fontLicense()],
+  server: {
+    fs: { allow: [fileURLToPath(new URL('.', import.meta.url)), fileURLToPath(new URL('../internal/ui/assets/providers', import.meta.url))] },
+  },
   build: {
     outDir: 'dist',
     emptyOutDir: true,
