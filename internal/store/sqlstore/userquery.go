@@ -3,6 +3,7 @@ package sqlstore
 import (
 	"context"
 	"database/sql/driver"
+	"encoding/json"
 	"fmt"
 	"math"
 	"strconv"
@@ -36,8 +37,9 @@ var identityKeys = map[string]string{"connection": "Connection", "provider": "Pr
 // is wrapped so it is strictly true or false, never NULL, which keeps NOT a
 // plain negation. Values are always bound as arguments.
 type queryBuilder struct {
-	d    dialect
-	args []any
+	d       dialect
+	args    []any
+	negated int // depth of enclosing NOTs
 }
 
 func (b *queryBuilder) arg(v any) string {
@@ -52,8 +54,19 @@ func (b *queryBuilder) lower(expr string) string {
 	return "LOWER(" + expr + ")"
 }
 
-// leaf wraps a condition that may be NULL into a strict boolean.
-func leaf(cond string) string { return "(CASE WHEN " + cond + " THEN 1 ELSE 0 END = 1)" }
+// leaf returns a condition that may be NULL. Beneath a NOT it is wrapped
+// into a strict boolean, so NOT stays a plain negation. On PostgreSQL it is
+// otherwise left bare so the planner can use an index: without NOT, AND and
+// OR are monotone and WHERE already treats NULL as false, so the bare form
+// selects the same rows. MySQL and SQLite keep the wrapper everywhere: MySQL
+// turns a bare EXISTS over JSON_TABLE into a semijoin that evaluates
+// JSON_TYPE before it has a row ("The document is empty").
+func (b *queryBuilder) leaf(cond string) string {
+	if b.negated > 0 || b.d.name != "postgres" {
+		return "(CASE WHEN " + cond + " THEN 1 ELSE 0 END = 1)"
+	}
+	return "(" + cond + ")"
+}
 
 const never = "(1 = 0)"
 
@@ -76,7 +89,9 @@ func (b *queryBuilder) build(q *store.UserQuery) (string, error) {
 		}
 		return "(" + strings.Join(parts, sep) + ")", nil
 	case store.QueryNot:
+		b.negated++
 		p, err := b.build(q.Kids[0])
+		b.negated--
 		if err != nil {
 			return "", err
 		}
@@ -97,7 +112,7 @@ func (b *queryBuilder) build(q *store.UserQuery) (string, error) {
 	case store.KindString:
 		switch q.Op {
 		case store.QueryExists:
-			return leaf(col + " <> ''"), nil
+			return b.leaf(col + " <> ''"), nil
 		case store.QueryRange:
 			if f.Name != "user_id" {
 				return "", fmt.Errorf("sqlstore: range is not supported on %q", q.Field)
@@ -121,23 +136,23 @@ func (b *queryBuilder) build(q *store.UserQuery) (string, error) {
 			if len(conds) == 0 {
 				conds = append(conds, col+" <> ''")
 			}
-			return leaf(strings.Join(conds, " AND ")), nil
+			return b.leaf(strings.Join(conds, " AND ")), nil
 		case store.QueryWildcard:
-			return leaf(col + " <> '' AND " + b.lower(col) + " LIKE " + b.arg(likePattern(q.Value)) + " ESCAPE '!'"), nil
+			return b.leaf(col + " <> '' AND " + b.lower(col) + " LIKE " + b.arg(likePattern(q.Value)) + " ESCAPE '!'"), nil
 		}
 		if q.Value == "" {
 			return never, nil
 		}
-		return leaf(b.lower(col) + " = " + b.arg(strings.ToLower(q.Value))), nil
+		return b.leaf(b.lower(col) + " = " + b.arg(strings.ToLower(q.Value))), nil
 	case store.KindBool:
 		if q.Op == store.QueryExists {
 			return "(1 = 1)", nil
 		}
-		return leaf(col + " = " + b.arg(q.Value == "true")), nil
+		return b.leaf(col + " = " + b.arg(q.Value == "true")), nil
 	}
 	if q.Op == store.QueryExists {
 		if f.Name == "last_login" {
-			return leaf(col + " IS NOT NULL"), nil
+			return b.leaf(col + " IS NOT NULL"), nil
 		}
 		return "(1 = 1)", nil
 	}
@@ -164,7 +179,7 @@ func (b *queryBuilder) build(q *store.UserQuery) (string, error) {
 	if len(conds) == 0 {
 		conds = append(conds, col+" IS NOT NULL")
 	}
-	return leaf(strings.Join(conds, " AND ")), nil
+	return b.leaf(strings.Join(conds, " AND ")), nil
 }
 
 // likePattern turns a glob into a LIKE pattern with '!' as the escape
@@ -194,20 +209,31 @@ func (b *queryBuilder) identity(q *store.UserQuery, f store.UserField) (string, 
 		from = "JSON_TABLE(CASE WHEN JSON_TYPE(users.identities) = 'ARRAY' THEN users.identities ELSE '[]' END, " +
 			"'$[*]' COLUMNS (v VARCHAR(1024) PATH '$." + key + "')) AS i"
 	}
-	var cond string
 	if q.Op == store.QueryExists {
-		cond = "COALESCE(" + elem + ", '') <> ''"
-	} else {
-		if q.Value == "" {
-			return never, nil
-		}
-		l := b.lower(elem)
-		if b.d.name == "mysql" {
-			l += " COLLATE utf8mb4_0900_bin" // JSON_TABLE columns default to an accent-insensitive collation
-		}
-		cond = l + " = " + b.arg(strings.ToLower(q.Value))
+		return b.leaf("EXISTS (SELECT 1 FROM " + from + " WHERE COALESCE(" + elem + ", '') <> '')"), nil
 	}
-	return leaf("EXISTS (SELECT 1 FROM " + from + " WHERE " + cond + ")"), nil
+	if q.Value == "" {
+		return never, nil
+	}
+	// Placeholders are numbered in the order arguments are added, so the
+	// prefilter's argument comes first, as it does in the SQL.
+	var prefilter string
+	if b.d.name == "postgres" {
+		// Containment over the lowered JSON is a necessary condition the
+		// users_identities GIN index serves: lowering the text lowers each
+		// decoded value alike, and turns the keys lowercase. The exact
+		// EXISTS still decides.
+		probe, err := json.Marshal([]map[string]string{{strings.ToLower(key): strings.ToLower(q.Value)}})
+		if err != nil {
+			return "", err
+		}
+		prefilter = "CAST(LOWER(users.identities) AS jsonb) @> CAST(" + b.arg(string(probe)) + " AS jsonb) AND "
+	}
+	l := b.lower(elem)
+	if b.d.name == "mysql" {
+		l += " COLLATE utf8mb4_0900_bin" // JSON_TABLE columns default to an accent-insensitive collation
+	}
+	return b.leaf(prefilter + "EXISTS (SELECT 1 FROM " + from + " WHERE " + l + " = " + b.arg(strings.ToLower(q.Value)) + ")"), nil
 }
 
 // metadata translates a term or exists on app_metadata/user_metadata. A
@@ -226,7 +252,7 @@ func (b *queryBuilder) metadata(q *store.UserQuery, f store.UserField) (string, 
 	case "sqlite":
 		path := jsonPath(f.Path)
 		if q.Op == store.QueryExists {
-			return leaf("json_type(" + col + ", " + b.arg(path) + ") <> 'null'"), nil
+			return b.leaf("json_type(" + col + ", " + b.arg(path) + ") <> 'null'"), nil
 		}
 		var typ string
 		var val any
@@ -248,7 +274,7 @@ func (b *queryBuilder) metadata(q *store.UserQuery, f store.UserField) (string, 
 		if val != nil {
 			cond += " AND m.atom = " + b.arg(val)
 		}
-		return leaf(cond + ")"), nil
+		return b.leaf(cond + ")"), nil
 	case "postgres":
 		x := func() string {
 			e := "CAST(" + col + " AS jsonb)"
@@ -258,16 +284,16 @@ func (b *queryBuilder) metadata(q *store.UserQuery, f store.UserField) (string, 
 			return "(" + e + ")"
 		}
 		if q.Op == store.QueryExists {
-			return leaf("jsonb_typeof(" + x() + ") <> 'null'"), nil
+			return b.leaf("jsonb_typeof(" + x() + ") <> 'null'"), nil
 		}
-		return leaf("EXISTS (SELECT 1 FROM jsonb_array_elements(CASE WHEN jsonb_typeof(" + x() + ") = 'array' THEN " + x() +
+		return b.leaf("EXISTS (SELECT 1 FROM jsonb_array_elements(CASE WHEN jsonb_typeof(" + x() + ") = 'array' THEN " + x() +
 			" ELSE jsonb_build_array(" + x() + ") END) AS m(v) WHERE m.v = CAST(" + b.arg(lit) + " AS jsonb))"), nil
 	}
 	x := func() string { return "JSON_EXTRACT(" + col + ", " + b.arg(jsonPath(f.Path)) + ")" }
 	if q.Op == store.QueryExists {
-		return leaf("JSON_TYPE(" + x() + ") <> 'NULL'"), nil
+		return b.leaf("JSON_TYPE(" + x() + ") <> 'NULL'"), nil
 	}
-	return leaf("CASE WHEN JSON_TYPE(" + x() + ") = 'ARRAY' THEN CAST(" + b.arg(lit) + " AS JSON) MEMBER OF (" + x() +
+	return b.leaf("CASE WHEN JSON_TYPE(" + x() + ") = 'ARRAY' THEN CAST(" + b.arg(lit) + " AS JSON) MEMBER OF (" + x() +
 		") ELSE " + x() + " = CAST(" + b.arg(lit) + " AS JSON) END"), nil
 }
 
@@ -321,8 +347,10 @@ func (r users) List(ctx context.Context, tenantID string, q *store.UserQuery, s 
 		where += " AND " + cond
 	}
 	var total int
-	if err := r.s.queryRow(ctx, `SELECT COUNT(*) FROM users WHERE `+where, b.args...).Scan(&total); err != nil {
-		return nil, 0, fmt.Errorf("sqlstore: count users: %w", err)
+	if !p.SkipTotal {
+		if err := r.s.queryRow(ctx, `SELECT COUNT(*) FROM users WHERE `+where, b.args...).Scan(&total); err != nil {
+			return nil, 0, fmt.Errorf("sqlstore: count users: %w", err)
+		}
 	}
 	// Offset and limit are integers built here, never caller text.
 	limit, offset := int64(p.Limit), int64(max(p.Offset, 0))

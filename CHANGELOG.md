@@ -33,6 +33,15 @@ All notable changes to zeroauthy are recorded here. The format follows
   [social connections](docs/social-connections.md#github-enterprise) and
   [SAML](docs/saml.md#github-enterprise).
 
+- PostgreSQL search indexes: user search (default order, exact and prefix
+  matches on email, username and the name fields, identity terms such as
+  the console's connection filter) and log search by user and application
+  name use indexes, built concurrently after migrations; contains searches
+  on email and name use `pg_trgm` when available. The protection-receipt
+  sweep and the Actions job purge are indexed on every driver (migration
+  0065). User searches skip counting matches unless `include_totals=true`.
+  See [deployment](docs/deployment.md#postgresql-search-indexes).
+
 ### Fixed
 
 - The SAML guide's mapping example had the profile path and the attribute

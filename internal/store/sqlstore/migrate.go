@@ -172,7 +172,10 @@ func (s *Store) lock(ctx context.Context) (func(), error) {
 // Migrate applies pending migrations. It refuses a database that is ahead of
 // this binary.
 func (s *Store) Migrate(ctx context.Context) error {
-	return s.migrateTo(ctx, math.MaxInt64)
+	if err := s.migrateTo(ctx, math.MaxInt64); err != nil {
+		return err
+	}
+	return s.ensureSearchIndexes(ctx)
 }
 
 // migrateTo applies pending migrations up to and including version.

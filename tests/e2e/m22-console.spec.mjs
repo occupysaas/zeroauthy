@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { openSection } from './console-nav.mjs';
 const ORIGIN = 'https://localhost:8443';
 const ADMIN = 'https://system.localhost:8443/admin/';
 const PASSWORD = 'Operator-Password-2026';
@@ -213,7 +214,7 @@ test('console edits, sandbox preview and narrow/wide layouts stay isolated', asy
  await page.getByRole('button',{name:'Switch tenant'}).click();
  await page.getByRole('menuitem').filter({hasText:'secondary'}).click();
  await page.waitForURL(/\/admin\/t\/secondary\/$/);
- await page.getByRole('link',{name:'Universal Login',exact:true}).click();
+ await openSection(page,'Universal Login',{exact:true});
  await page.waitForURL(/\/admin\/t\/secondary\/branding/);
  await expect(page.locator('#branding-branding')).toHaveValue('{}');
  releaseOld();await expect(page.locator('#branding-branding')).toHaveValue('{}');
