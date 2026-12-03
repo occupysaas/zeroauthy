@@ -1523,6 +1523,7 @@ const hu: Translated<MessageSchema> = {
     emptyHint: "Biztosítson Microsoft munkahelyi vagy iskolai bejelentkezést, vagy állítson be egy általános OpenID Connect-szolgáltatót.",
   },
   social: {
+    continueWith: 'Folytatás ezzel: {name}', custom: 'Egyéni',
     title: "Közösségi kapcsolatok",
     create: "Közösségi kapcsolat létrehozása",
     createTitle: "Új közösségi kapcsolat",

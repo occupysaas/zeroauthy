@@ -1525,6 +1525,7 @@ const de: Translated<MessageSchema> = {
     emptyHint: "Bieten Sie die Anmeldung bei Microsoft am Arbeitsplatz oder in der Schule an oder konfigurieren Sie einen generischen OpenID Connect-Anbieter.",
   },
   social: {
+    continueWith: 'Weiter mit {name}', custom: 'Benutzerdefiniert',
     title: "Soziale Verbindungen",
     create: "Schaffen Sie eine soziale Verbindung",
     createTitle: "Neue soziale Verbindung",

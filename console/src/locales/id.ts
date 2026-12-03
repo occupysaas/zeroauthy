@@ -1523,6 +1523,7 @@ const id: Translated<MessageSchema> = {
     emptyHint: "Tawarkan masuk dengan akun kerja atau sekolah Microsoft, atau konfigurasikan penyedia OpenID Connect generik.",
   },
   social: {
+    continueWith: 'Lanjutkan dengan {name}', custom: 'Kustom',
     title: "Koneksi sosial",
     create: "Buat koneksi sosial",
     createTitle: "Koneksi sosial baru",

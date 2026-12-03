@@ -9,15 +9,16 @@ const { t } = useI18n()
 // the strategy id as the operator types, and stays empty until a type is
 // chosen. Each option's body is the `item` slot, so a caller can show more
 // than the name (a provider's button, for instance).
-const props = defineProps<{ id: string; strategies: readonly string[]; label: string }>()
+const props = defineProps<{ id: string; strategies: readonly string[]; label: string; pinned?: string }>()
 const model = defineModel<string>({ required: true })
 const search = ref('')
 
 const labelOf = (s: string) => t(`social.strategies.${s}`)
 const shown = computed(() => {
   const q = search.value.trim().toLowerCase()
-  if (!q || (model.value && q === labelOf(model.value).toLowerCase())) return props.strategies
-  return props.strategies.filter((s) => s.includes(q) || labelOf(s).toLowerCase().includes(q))
+  const ordered = props.pinned && props.strategies.includes(props.pinned) ? [props.pinned, ...props.strategies.filter(s => s !== props.pinned)] : props.strategies
+  if (!q || (model.value && q === labelOf(model.value).toLowerCase())) return ordered
+  return ordered.filter((s) => s === props.pinned || s.includes(q) || labelOf(s).toLowerCase().includes(q))
 })
 </script>
 
@@ -43,6 +44,8 @@ const shown = computed(() => {
             v-for="s in shown"
             :key="s"
             :value="s"
+            :text-value="labelOf(s)"
+            :aria-label="labelOf(s)"
             :data-strategy="s"
             class="cursor-pointer px-3 py-2 data-[highlighted]:bg-active data-[state=checked]:font-bold"
           >

@@ -1523,6 +1523,7 @@ const th: Translated<MessageSchema> = {
     emptyHint: "เสนอการเข้าสู่ระบบด้วยบัญชี Microsoft ที่ทำงานหรือโรงเรียน หรือกำหนดค่าผู้ให้บริการ OpenID Connect ทั่วไป",
   },
   social: {
+    continueWith: 'ดำเนินการต่อด้วย {name}', custom: 'กำหนดเอง',
     title: "การเชื่อมต่อโซเชียล",
     create: "สร้างการเชื่อมต่อโซเชียล",
     createTitle: "การเชื่อมต่อโซเชียลใหม่",

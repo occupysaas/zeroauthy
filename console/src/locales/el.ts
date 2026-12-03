@@ -1523,6 +1523,7 @@ const el: Translated<MessageSchema> = {
     emptyHint: "Προσφέρετε σύνδεση Microsoft εργασίας ή σχολείου ή διαμορφώστε γενικό πάροχο OpenID Connect.",
   },
   social: {
+    continueWith: 'Συνέχεια με {name}', custom: 'Προσαρμοσμένο',
     title: "Συνδέσεις κοινωνικών δικτύων",
     create: "Δημιουργία σύνδεσης κοινωνικού δικτύου",
     createTitle: "Νέα σύνδεση κοινωνικού δικτύου",

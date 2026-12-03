@@ -1525,6 +1525,7 @@ const zh: MessageSchema = {
     emptyHint: "提供 Microsoft 工作或学校登录，或配置通用 OpenID Connect 提供商。",
   },
   social: {
+    continueWith: '使用 {name} 继续', custom: '自定义',
     title: "社会关系",
     create: "建立社交联系",
     createTitle: "新的社交联系",

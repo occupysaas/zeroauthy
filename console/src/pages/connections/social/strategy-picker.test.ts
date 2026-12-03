@@ -31,7 +31,7 @@ describe('enterprise connection type typeahead', () => {
     const { wrapper: w } = await open('/enterprise/new')
     await w.get('input[role=combobox]').setValue('saml')
     await flushPromises()
-    expect(options(w)).toEqual(['SAML'])
+    expect(options(w)).toEqual(['Continue with SAML'])
     await w.get('[role=option]').trigger('click')
     await flushPromises()
     expect(w.find('#social-name').exists()).toBe(true)
@@ -68,10 +68,25 @@ describe('enterprise connection type typeahead', () => {
     expect(w.find('#okta-domain').exists()).toBe(true)
   })
 
-  it('leaves social create on its radio list', async () => {
+  it('social create shows only the picker until chosen and pins Custom OAuth 2', async () => {
     const r = await mountAt(routeNamed('social-new')!.component as Component, '/t/acme/social/new', apps)
     wrappers.push(r.wrapper)
-    expect((r.wrapper.get('input[value="google-oauth2"]').element as HTMLInputElement).checked).toBe(true)
-    expect(r.wrapper.find('input[role=combobox]').exists()).toBe(false)
+    const w = r.wrapper
+    expect(w.find('#social-name').exists()).toBe(false)
+    expect(w.find('button[type=submit]').exists()).toBe(false)
+    await w.get('input[role=combobox]').setValue('zzz')
+    await flushPromises()
+    expect(w.findAll('[role=option]').map(o => o.attributes('data-strategy'))).toEqual(['oauth2'])
+    await w.get('input[role=combobox]').setValue('git')
+    await flushPromises()
+    expect(w.findAll('[role=option]').map(o => o.attributes('data-strategy'))).toEqual(['oauth2', 'github'])
+    for (const option of w.findAll('[role=option]')) {
+      expect(option.find('img').exists()).toBe(true)
+      expect(option.text()).toMatch(/^Continue with /)
+      expect(option.find('button').exists()).toBe(false)
+      expect(option.find('[aria-hidden="true"]').exists()).toBe(true)
+    }
+    await chooseStrategy(w, 'github')
+    expect(w.find('#social-name').exists()).toBe(true)
   })
 })

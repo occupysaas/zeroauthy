@@ -13,6 +13,7 @@ import MicrosoftOptions from './MicrosoftOptions.vue'
 import GitHubOptions from './GitHubOptions.vue'
 import DescriptorOptions from './DescriptorOptions.vue'
 import StrategyPicker from './StrategyPicker.vue'
+import ProviderButton from './ProviderButton.vue'
 import { adfsCallback, adfsRealm, applePEM, githubFlagOptions, samlACS, samlCertificate, APPLE_IDENTIFIER, callbackURLs, defaultScript, httpsURL, MAX_SCRIPT_BYTES, NAME, socialStrategies, enterpriseStrategies, MICROSOFT_GUID, microsoftTenant, utf8Bytes, descriptorFlagsOf, descriptorOf, descriptorOptions, freeformList, type Options, type FederatedStrategy } from './social'
 
 const { t } = useI18n()
@@ -27,8 +28,8 @@ const strategies = computed(() => enterprise.value ? enterpriseStrategies : soci
 // The draft lives only in memory: the client secret is never persisted in
 // the browser.
 const draft = reactive({
-  // Enterprise starts with no type: its fields show once one is chosen.
-  strategy: (enterprise.value ? '' : 'google-oauth2') as FederatedStrategy | '',
+  // Configuration fields show once a type is chosen.
+  strategy: '' as FederatedStrategy | '',
   name: '',
   displayName: '',
   clientId: '',
@@ -235,14 +236,11 @@ function describedBy(id: string, key: string, hint = false): string {
     <form class="stack" novalidate @submit.prevent="submit">
       <Banner v-if="general" kind="error">{{ general }}</Banner>
       <Banner v-if="uncertain" kind="warn">{{ t('social.uncertainCreate') }}</Banner>
-      <StrategyPicker v-if="enterprise" id="enterprise-type" v-model="draft.strategy" :strategies="strategies" :label="t('social.strategy')" />
-      <fieldset v-else class="stack m-0 border-0 p-0">
-        <legend class="p-0 font-bold">{{ t('social.strategy') }}</legend>
-        <label v-for="s in strategies" :key="s" class="check">
-          <input v-model="draft.strategy" type="radio" name="strategy" :value="s" />
-          <span>{{ t(`social.strategies.${s}`) }}</span>
-        </label>
-      </fieldset>
+      <StrategyPicker :id="enterprise ? 'enterprise-type' : 'social-type'" v-model="draft.strategy" :strategies="strategies" :pinned="enterprise ? undefined : 'oauth2'" :label="t('social.strategy')">
+        <template #item="{ strategy, label }">
+          <ProviderButton :strategy="strategy" :label="label" aria-hidden="true" />
+        </template>
+      </StrategyPicker>
       <p v-if="draft.strategy === 'oidc'" class="muted" data-testid="oidc-subset">{{ t('social.oidcSubset') }}</p>
       <RouterLink v-if="!enterprise" :to="{ name: 'enterprise-new', params: { tenant: tenant.name } }">{{ t('social.enterpriseLink') }}</RouterLink>
       <p v-if="!draft.strategy" class="muted" data-testid="type-pick">{{ t('social.typePick') }}</p>

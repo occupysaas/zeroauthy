@@ -1523,6 +1523,7 @@ const vi: Translated<MessageSchema> = {
     emptyHint: "Cung cấp đăng nhập Microsoft cơ quan hoặc trường học, hoặc cấu hình nhà cung cấp OpenID Connect chung.",
   },
   social: {
+    continueWith: 'Tiếp tục với {name}', custom: 'Tùy chỉnh',
     title: "Kết nối mạng xã hội",
     create: "Tạo kết nối mạng xã hội",
     createTitle: "Kết nối mạng xã hội mới",

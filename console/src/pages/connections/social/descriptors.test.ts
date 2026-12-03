@@ -1,6 +1,6 @@
 import { flushPromises } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
-import { mountAt } from '../../../test/mount'
+import { mountAt, chooseStrategy } from '../../../test/mount'
 import { client, connection, type Call } from '../../../test/services'
 import Create from './Create.vue'
 import list from './descriptors.json'
@@ -34,7 +34,7 @@ describe('Plan 39b descriptor strategies', () => {
 
 describe('Create a descriptor connection', () => {
   async function fill(wrapper: Awaited<ReturnType<typeof open>>['wrapper'], strategy: string) {
-    await wrapper.find(`input[value="${strategy}"]`).setValue(true)
+    await chooseStrategy(wrapper, strategy)
     await wrapper.find('#social-name').setValue(strategy)
     await wrapper.find('#social-client-id').setValue('client-1')
     await wrapper.find('#social-client-secret').setValue('fixture-secret')
@@ -80,7 +80,7 @@ describe('Create a descriptor connection', () => {
 
   it('explains that Shopify needs the shop as login_hint', async () => {
     const { wrapper } = await open()
-    await wrapper.find('input[value="shopify"]').setValue(true)
+    await chooseStrategy(wrapper, 'shopify')
     expect(wrapper.find('[data-testid="descriptor-login-hint"]').exists()).toBe(true)
     wrapper.unmount()
   })
@@ -107,7 +107,7 @@ describe('Descriptor connection settings', () => {
 
 describe('Plan 39d Tier 2 descriptors', () => {
   async function fill(wrapper: Awaited<ReturnType<typeof open>>['wrapper'], strategy: string) {
-    await wrapper.find(`input[value="${strategy}"]`).setValue(true)
+    await chooseStrategy(wrapper, strategy)
     await wrapper.find('#social-name').setValue(strategy)
     await wrapper.find('#social-client-id').setValue('client-1')
     await wrapper.find('#social-client-secret').setValue('fixture-secret')
@@ -147,7 +147,7 @@ describe('Plan 39d Tier 2 descriptors', () => {
   it('warns that Fitbit and Instagram sign-in is retired but still allows saving', async () => {
     const { wrapper } = await open()
     for (const s of ['fitbit', 'instagram']) {
-      await wrapper.find(`input[value="${s}"]`).setValue(true)
+      await chooseStrategy(wrapper, s)
       expect(wrapper.find('[data-testid="descriptor-retired"]').text()).toMatch(/retired|shut down|turned off/i)
     }
     wrapper.unmount()

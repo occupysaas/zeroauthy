@@ -1525,6 +1525,7 @@ const ja: MessageSchema = {
     emptyHint: "Microsoft 職場または学校のサインインを提供するか、汎用の OpenID Connect プロバイダーを構成します。",
   },
   social: {
+    continueWith: '{name} で続行', custom: 'カスタム',
     title: "社会的なつながり",
     create: "社会的なつながりを作る",
     createTitle: "新しい社会的つながり",

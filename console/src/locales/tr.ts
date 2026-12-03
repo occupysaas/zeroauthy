@@ -1525,6 +1525,7 @@ const tr: MessageSchema = {
     emptyHint: "İş yerinde veya okulda oturum açmayı Microsoft teklif edin veya genel bir OpenID Connect sağlayıcı yapılandırın.",
   },
   social: {
+    continueWith: '{name} ile devam et', custom: 'Özel',
     title: "Sosyal bağlantılar",
     create: "Sosyal bağlantı oluşturun",
     createTitle: "Yeni sosyal bağlantı",

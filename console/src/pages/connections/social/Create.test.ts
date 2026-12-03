@@ -4,7 +4,7 @@ import { apiError, mountAt, chooseStrategy } from '../../../test/mount'
 import { client, connection, type Call } from '../../../test/services'
 import Create from './Create.vue'
 import { appleKey } from '../../../test/apple'
-import { descriptorStrategies, githubScopeFlags } from './social'
+import { socialStrategies, githubScopeFlags } from './social'
 import { appStorageKeys } from '../../../test/storage'
 
 const apps = (c: Call) =>
@@ -17,17 +17,20 @@ async function open(handler: (c: Call) => unknown = () => ({ status: 201, body: 
 describe('Create social connection', () => {
   it('offers social providers once and keeps generic OIDC reachable through Enterprise', async () => {
     const { wrapper } = await open()
-    expect(wrapper.findAll('input[name="strategy"]').map((i) => (i.element as HTMLInputElement).value)).toEqual(['google-oauth2', 'oauth2', 'windowslive', 'apple', 'github', ...descriptorStrategies])
+    expect(wrapper.find('#social-name').exists()).toBe(false)
+    await wrapper.get('input[role=combobox]').trigger('focus')
+    await flushPromises()
+    expect(wrapper.findAll('[role=option]').map(o => o.attributes('data-strategy'))).toEqual(['oauth2', ...socialStrategies.filter(s => s !== 'oauth2')])
     expect(wrapper.find('[data-testid="oidc-subset"]').exists()).toBe(false)
     expect(wrapper.find('a[href="/admin/t/acme/enterprise/new"]').exists()).toBe(true)
-    await wrapper.find('input[value="oauth2"]').setValue(true)
+    await chooseStrategy(wrapper, 'oauth2')
     expect(wrapper.find('#social-script').exists()).toBe(true)
     wrapper.unmount()
   })
 
   it('requires credentials and https endpoints before calling the API', async () => {
     const { wrapper, calls } = await open()
-    await wrapper.find('input[value="oauth2"]').setValue(true)
+    await chooseStrategy(wrapper, 'oauth2')
     await wrapper.find('#social-name').setValue('prov')
     await wrapper.find('#social-authorize').setValue('http://provider.example/a')
     await wrapper.find('form').trigger('submit')
@@ -40,7 +43,7 @@ describe('Create social connection', () => {
 
   it('refuses an oversized script', async () => {
     const { wrapper, calls } = await open()
-    await wrapper.find('input[value="oauth2"]').setValue(true)
+    await chooseStrategy(wrapper, 'oauth2')
     await wrapper.find('#social-script').setValue('x'.repeat(65537))
     expect(wrapper.find('[data-testid="social-script-size"]').text()).toContain('larger than 65536')
     await wrapper.find('form').trigger('submit')
@@ -50,6 +53,7 @@ describe('Create social connection', () => {
 
   it('shows callback URLs for the canonical host and custom domains', async () => {
     const { wrapper } = await open(undefined, { domains: ['login.acme.com'] })
+    await chooseStrategy(wrapper, 'google-oauth2')
     expect(wrapper.findAll('[data-testid="callbacks"] code').map((c) => c.text())).toEqual([
       'https://acme.example.test/login/callback',
       'https://login.acme.com/login/callback',
@@ -84,6 +88,7 @@ describe('Create social connection', () => {
     const { wrapper, router } = await open(() => {
       throw new TypeError('network down')
     })
+    await chooseStrategy(wrapper, 'google-oauth2')
     await wrapper.find('#social-name').setValue('goog')
     await wrapper.find('#social-client-id').setValue('cid')
     await wrapper.find('#social-client-secret').setValue('s')
@@ -97,6 +102,7 @@ describe('Create social connection', () => {
 
   it('shows API validation errors', async () => {
     const { wrapper } = await open(() => apiError(400, 'invalid_body', 'Payload validation error: options.scopes must contain openid'))
+    await chooseStrategy(wrapper, 'google-oauth2')
     await wrapper.find('#social-name').setValue('goog')
     await wrapper.find('#social-client-id').setValue('cid')
     await wrapper.find('#social-client-secret').setValue('s')
@@ -111,7 +117,7 @@ describe('Create social connection', () => {
 describe('Microsoft personal setup', () => {
   it('uses v2 and fixed scopes with no script and lists every callback', async () => {
     const { wrapper, calls } = await open(undefined, { domains: ['login.acme.com', 'other.acme.com'] })
-    await wrapper.find('input[value="windowslive"]').setValue(true)
+    await chooseStrategy(wrapper, 'windowslive')
     expect(wrapper.text()).toContain('Microsoft identity platform v2')
     expect(wrapper.text()).toContain('openid profile email')
     expect(wrapper.text()).toContain('email may be missing')
@@ -129,7 +135,7 @@ describe('Microsoft personal setup', () => {
 
   it('rejects non-GUID client IDs and blank Microsoft secrets', async () => {
     const { wrapper, calls } = await open()
-    await wrapper.find('input[value="windowslive"]').setValue(true)
+    await chooseStrategy(wrapper, 'windowslive')
     await wrapper.find('#social-name').setValue('personal')
     await wrapper.find('#social-client-id').setValue('not-a-guid')
     await wrapper.find('#social-client-secret').setValue('   ')
@@ -144,7 +150,7 @@ describe('Microsoft personal setup', () => {
 describe('Apple setup', () => {
   it('checks the pasted key and sends Apple fields without a client_secret', async () => {
     const { wrapper, calls } = await open()
-    await wrapper.find('input[value="apple"]').setValue(true)
+    await chooseStrategy(wrapper, 'apple')
     await wrapper.find('#social-name').setValue('apple')
     await wrapper.find('#social-client-id').setValue('test.acme.web')
     await wrapper.find('#apple-team').setValue('ABCDE12345')
@@ -164,7 +170,7 @@ describe('Apple setup', () => {
 
 describe('GitHub setup', () => {
   async function fill(wrapper: Awaited<ReturnType<typeof open>>['wrapper']) {
-    await wrapper.find('input[value="github"]').setValue(true)
+    await chooseStrategy(wrapper, 'github')
     await wrapper.find('#social-name').setValue('github')
     await wrapper.find('#social-client-id').setValue('Iv1.testclientid0000')
     await wrapper.find('#social-client-secret').setValue('fixture-secret')
@@ -185,7 +191,7 @@ describe('GitHub setup', () => {
 
   it('requires the secret and allows an empty scope', async () => {
     const { wrapper, calls } = await open()
-    await wrapper.find('input[value="github"]').setValue(true)
+    await chooseStrategy(wrapper, 'github')
     await wrapper.find('#social-name').setValue('github')
     await wrapper.find('#social-client-id').setValue('Iv1.testclientid0000')
     await wrapper.find('form').trigger('submit'); await flushPromises()
@@ -200,7 +206,7 @@ describe('GitHub setup', () => {
 
   it('lists the eighteen flags in order, as native keyboard-operable checkboxes', async () => {
     const { wrapper } = await open()
-    await wrapper.find('input[value="github"]').setValue(true)
+    await chooseStrategy(wrapper, 'github')
     const boxes = wrapper.findAll<HTMLInputElement>('#github-email, [id^="github-scope-"]')
     expect(boxes).toHaveLength(19)
     expect(boxes.slice(1).map(b => b.element.id.replace('github-scope-', ''))).toEqual(githubScopeFlags.map(f => f.option))
@@ -216,7 +222,7 @@ describe('GitHub setup', () => {
 
   it('keeps the form within a narrow viewport', async () => {
     const { wrapper } = await open(undefined, { domains: ['login.acme.com'] })
-    await wrapper.find('input[value="github"]').setValue(true)
+    await chooseStrategy(wrapper, 'github')
     // jsdom has no layout: assert the wrapping classes and the absence of fixed widths.
     const form = wrapper.find('[data-testid="github-options"]')
     expect(form.find('fieldset').classes()).toContain('min-w-0')
@@ -228,7 +234,7 @@ describe('GitHub setup', () => {
 
   it('shows the OAuth app note and the register-every-URL note with one URL per origin', async () => {
     const { wrapper } = await open(undefined, { domains: ['login.acme.com'] })
-    await wrapper.find('input[value="github"]').setValue(true)
+    await chooseStrategy(wrapper, 'github')
     expect(wrapper.find('[data-testid="github-options"]').text()).toContain('GitHub App gets its permissions from its own registration')
     expect(wrapper.find('[data-testid="github-callbacks"]').text()).toContain('Register every listed URL exactly')
     expect(wrapper.findAll('[data-testid="callbacks"] code').map(c => c.text())).toEqual(['https://acme.example.test/login/callback', 'https://login.acme.com/login/callback'])

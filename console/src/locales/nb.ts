@@ -1523,6 +1523,7 @@ const nb: Translated<MessageSchema> = {
     emptyHint: "Tilby innlogging med Microsoft jobb- eller skolekonto, eller konfigurer en generell OpenID Connect-leverandør.",
   },
   social: {
+    continueWith: 'Fortsett med {name}', custom: 'Egendefinert',
     title: "Sosiale tilkoblinger",
     create: "Opprett sosial tilkobling",
     createTitle: "Ny sosial tilkobling",

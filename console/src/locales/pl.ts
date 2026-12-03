@@ -1525,6 +1525,7 @@ const pl: Translated<MessageSchema> = {
     emptyHint: "Zaoferuj logowanie do pracy lub szkoły firmy Microsoft lub skonfiguruj ogólnego dostawcę OpenID Connect.",
   },
   social: {
+    continueWith: 'Kontynuuj z {name}', custom: 'Niestandardowy',
     title: "Połączenia społeczne",
     create: "Utwórz połączenie społeczne",
     createTitle: "Nowe połączenie społecznościowe",
