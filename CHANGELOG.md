@@ -8,6 +8,14 @@ All notable changes to zeroauthy are recorded here. The format follows
 
 ### Added
 
+- Provider logos on login buttons: the hosted login page shows each
+  provider's official logo (or an original look-alike for defunct providers)
+  inside the themed **Continue with …** button, as does the console's new
+  social type typeahead, which previews each button and keeps Custom OAuth 2
+  pinned. Connections take a custom `options.icon_url` or an uploaded PNG,
+  JPEG or WebP icon served from the tenant's host (migration 0064). See
+  [social connections](docs/social-connections.md#connection-icons) and
+  [connection icons](docs/connection-icons.md).
 - Console layout polish: sidebar groups collapse and expand independently
   (headings in bold red, remembered per browser), the sidebar closes with
   ‹ and reopens with ☰, every create action is a button beside the page

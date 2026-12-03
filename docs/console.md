@@ -94,8 +94,16 @@ session.
   (Forms, Flows, Vault connections) split their lists into tabs; the
   selected tab is kept in the address (`?tab=flows`), so a reload or a link
   returns to it.
-- **Connection types:** a new enterprise connection starts with a search
-  box of connection types; its settings appear once a type is chosen.
+- **Connection types:** a new social or enterprise connection starts with a
+  search box of connection types; its settings appear once a type is chosen.
+  Each choice previews the login button with the provider's logo, and Custom
+  OAuth 2 stays first in the social list whatever is typed. The connection
+  lists show each connection's logo.
+- **Connection icons:** a connection's settings show its type and login
+  button read-only (the type cannot change) and an **Icon** field: an HTTPS
+  address, an uploaded PNG, JPEG or WebP image (up to 256 KiB), or nothing
+  for the built-in logo. See
+  [connection icons](social-connections.md#connection-icons).
 - **Actions:** the Actions library (create, edit, build, deploy and test
   Actions), trigger flows, Modules and Token exchange profiles (a subject
   token type bound to a deployed `custom-token-exchange` Action); see
