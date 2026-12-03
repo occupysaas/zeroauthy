@@ -189,7 +189,7 @@ watch(() => route.fullPath, close)
                 :title="t('sidebar.collapse')"
                 @click="closeSidebar"
               >
-                <svg aria-hidden="true" class="size-3 shrink-0 rotate-90" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" /></svg>
+                <svg aria-hidden="true" class="size-4 shrink-0" viewBox="0 0 16 16"><path d="M14 8H2M7 3L2 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
               </button>
             </li>
           </template>
