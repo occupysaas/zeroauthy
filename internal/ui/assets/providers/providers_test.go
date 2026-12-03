@@ -3,6 +3,7 @@ package providers
 import (
 	"bytes"
 	"encoding/xml"
+	"fmt"
 	"io"
 	"io/fs"
 	"net/url"
@@ -181,5 +182,26 @@ func TestSVGsAreInert(t *testing.T) {
 				t.Error("missing svg root")
 			}
 		})
+	}
+}
+
+// A wordmark shrinks the aura beyond recognition in the square login slot.
+func TestOktaUsesCompactMark(t *testing.T) {
+	data, err := FS.ReadFile("okta.svg")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var root struct {
+		ViewBox string `xml:"viewBox,attr"`
+	}
+	if err := xml.Unmarshal(data, &root); err != nil {
+		t.Fatal(err)
+	}
+	var x, y, width, height float64
+	if _, err := fmt.Sscan(root.ViewBox, &x, &y, &width, &height); err != nil {
+		t.Fatal(err)
+	}
+	if width <= 0 || height <= 0 || width/height < 0.9 || width/height > 1.1 {
+		t.Fatalf("Okta mark must fit a square icon slot, viewBox=%q", root.ViewBox)
 	}
 }
