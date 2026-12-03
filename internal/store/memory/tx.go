@@ -173,6 +173,7 @@ func (s *Store) snapshot() *state {
 		connectedAccounts:      cloneMap(s.connectedAccounts, (*store.ConnectedAccount).Clone),
 		deviceCredentials:      cloneMap(s.deviceCredentials, (*store.DeviceCredential).Clone),
 		hierarchyKeys:          cloneMap(s.hierarchyKeys, (*store.HierarchyKey).Clone),
+		connectionIcons:        cloneMap(s.connectionIcons, (*store.ConnectionIcon).Clone),
 		promptRenderings:       cloneMap(s.promptRenderings, (*store.PromptRendering).Clone),
 		networkACLs:            cloneMap(s.networkACLs, (*store.NetworkACL).Clone),
 		networkACLRevisions:    maps.Clone(s.networkACLRevisions),
@@ -233,6 +234,7 @@ func (s *Store) restore(snap *state) {
 	s.connectedAccounts, s.connectSessions = snap.connectedAccounts, snap.connectSessions
 	s.deviceCredentials = snap.deviceCredentials
 	s.hierarchyKeys = snap.hierarchyKeys
+	s.connectionIcons = snap.connectionIcons
 	s.promptRenderings = snap.promptRenderings
 	s.networkACLs, s.networkACLRevisions = snap.networkACLs, snap.networkACLRevisions
 	s.clientRevisions = snap.clientRevisions

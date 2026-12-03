@@ -170,6 +170,9 @@ service StoreService {
   // prompt_rendering.v1: atomic rendering configuration repository.
   rpc PromptRenderingsCapabilities(PingRequest) returns (EventsCapabilitiesResult);
   rpc PromptRenderingsCall(CIBACallRequest) returns (CIBACallResult);
+  // connection_icons.v1: tenant-owned raster image repository.
+  rpc ConnectionIconsCapabilities(PingRequest) returns (EventsCapabilitiesResult);
+  rpc ConnectionIconsCall(CIBACallRequest) returns (CIBACallResult);
   rpc NetworkACLsCapabilities(PingRequest) returns (EventsCapabilitiesResult);
   rpc NetworkACLsCall(CIBACallRequest) returns (CIBACallResult);
   // device_credentials.v1: public key storage only.

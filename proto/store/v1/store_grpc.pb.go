@@ -101,6 +101,8 @@ const (
 	StoreService_KeyHierarchyCall_FullMethodName                              = "/zeroauthy.store.v1.StoreService/KeyHierarchyCall"
 	StoreService_PromptRenderingsCapabilities_FullMethodName                  = "/zeroauthy.store.v1.StoreService/PromptRenderingsCapabilities"
 	StoreService_PromptRenderingsCall_FullMethodName                          = "/zeroauthy.store.v1.StoreService/PromptRenderingsCall"
+	StoreService_ConnectionIconsCapabilities_FullMethodName                   = "/zeroauthy.store.v1.StoreService/ConnectionIconsCapabilities"
+	StoreService_ConnectionIconsCall_FullMethodName                           = "/zeroauthy.store.v1.StoreService/ConnectionIconsCall"
 	StoreService_NetworkACLsCapabilities_FullMethodName                       = "/zeroauthy.store.v1.StoreService/NetworkACLsCapabilities"
 	StoreService_NetworkACLsCall_FullMethodName                               = "/zeroauthy.store.v1.StoreService/NetworkACLsCall"
 	StoreService_DeviceCredentialsCapabilities_FullMethodName                 = "/zeroauthy.store.v1.StoreService/DeviceCredentialsCapabilities"
@@ -686,6 +688,9 @@ type StoreServiceClient interface {
 	// prompt_rendering.v1: atomic rendering configuration repository.
 	PromptRenderingsCapabilities(ctx context.Context, in *PingRequest, opts ...grpc.CallOption) (*EventsCapabilitiesResult, error)
 	PromptRenderingsCall(ctx context.Context, in *CIBACallRequest, opts ...grpc.CallOption) (*CIBACallResult, error)
+	// connection_icons.v1: tenant-owned raster image repository.
+	ConnectionIconsCapabilities(ctx context.Context, in *PingRequest, opts ...grpc.CallOption) (*EventsCapabilitiesResult, error)
+	ConnectionIconsCall(ctx context.Context, in *CIBACallRequest, opts ...grpc.CallOption) (*CIBACallResult, error)
 	NetworkACLsCapabilities(ctx context.Context, in *PingRequest, opts ...grpc.CallOption) (*EventsCapabilitiesResult, error)
 	NetworkACLsCall(ctx context.Context, in *CIBACallRequest, opts ...grpc.CallOption) (*CIBACallResult, error)
 	// device_credentials.v1: public key storage only.
@@ -1961,6 +1966,26 @@ func (c *storeServiceClient) PromptRenderingsCall(ctx context.Context, in *CIBAC
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(CIBACallResult)
 	err := c.cc.Invoke(ctx, StoreService_PromptRenderingsCall_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *storeServiceClient) ConnectionIconsCapabilities(ctx context.Context, in *PingRequest, opts ...grpc.CallOption) (*EventsCapabilitiesResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(EventsCapabilitiesResult)
+	err := c.cc.Invoke(ctx, StoreService_ConnectionIconsCapabilities_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *storeServiceClient) ConnectionIconsCall(ctx context.Context, in *CIBACallRequest, opts ...grpc.CallOption) (*CIBACallResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CIBACallResult)
+	err := c.cc.Invoke(ctx, StoreService_ConnectionIconsCall_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -6270,6 +6295,9 @@ type StoreServiceServer interface {
 	// prompt_rendering.v1: atomic rendering configuration repository.
 	PromptRenderingsCapabilities(context.Context, *PingRequest) (*EventsCapabilitiesResult, error)
 	PromptRenderingsCall(context.Context, *CIBACallRequest) (*CIBACallResult, error)
+	// connection_icons.v1: tenant-owned raster image repository.
+	ConnectionIconsCapabilities(context.Context, *PingRequest) (*EventsCapabilitiesResult, error)
+	ConnectionIconsCall(context.Context, *CIBACallRequest) (*CIBACallResult, error)
 	NetworkACLsCapabilities(context.Context, *PingRequest) (*EventsCapabilitiesResult, error)
 	NetworkACLsCall(context.Context, *CIBACallRequest) (*CIBACallResult, error)
 	// device_credentials.v1: public key storage only.
@@ -6976,6 +7004,12 @@ func (UnimplementedStoreServiceServer) PromptRenderingsCapabilities(context.Cont
 }
 func (UnimplementedStoreServiceServer) PromptRenderingsCall(context.Context, *CIBACallRequest) (*CIBACallResult, error) {
 	return nil, status.Error(codes.Unimplemented, "method PromptRenderingsCall not implemented")
+}
+func (UnimplementedStoreServiceServer) ConnectionIconsCapabilities(context.Context, *PingRequest) (*EventsCapabilitiesResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method ConnectionIconsCapabilities not implemented")
+}
+func (UnimplementedStoreServiceServer) ConnectionIconsCall(context.Context, *CIBACallRequest) (*CIBACallResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method ConnectionIconsCall not implemented")
 }
 func (UnimplementedStoreServiceServer) NetworkACLsCapabilities(context.Context, *PingRequest) (*EventsCapabilitiesResult, error) {
 	return nil, status.Error(codes.Unimplemented, "method NetworkACLsCapabilities not implemented")
@@ -9703,6 +9737,42 @@ func _StoreService_PromptRenderingsCall_Handler(srv interface{}, ctx context.Con
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(StoreServiceServer).PromptRenderingsCall(ctx, req.(*CIBACallRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _StoreService_ConnectionIconsCapabilities_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PingRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(StoreServiceServer).ConnectionIconsCapabilities(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: StoreService_ConnectionIconsCapabilities_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(StoreServiceServer).ConnectionIconsCapabilities(ctx, req.(*PingRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _StoreService_ConnectionIconsCall_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CIBACallRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(StoreServiceServer).ConnectionIconsCall(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: StoreService_ConnectionIconsCall_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(StoreServiceServer).ConnectionIconsCall(ctx, req.(*CIBACallRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -17414,6 +17484,14 @@ var StoreService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "PromptRenderingsCall",
 			Handler:    _StoreService_PromptRenderingsCall_Handler,
+		},
+		{
+			MethodName: "ConnectionIconsCapabilities",
+			Handler:    _StoreService_ConnectionIconsCapabilities_Handler,
+		},
+		{
+			MethodName: "ConnectionIconsCall",
+			Handler:    _StoreService_ConnectionIconsCall_Handler,
 		},
 		{
 			MethodName: "NetworkACLsCapabilities",
