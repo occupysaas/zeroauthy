@@ -149,7 +149,7 @@ test('console edits, sandbox preview and narrow/wide layouts stay isolated', asy
  await page.getByRole('tab', { name: 'Preview', exact: true }).click();
  await page.getByRole('button', { name: 'Render preview', exact: true }).click();
  await expect(page.locator('iframe')).toBeVisible();
- expect(await page.frameLocator('iframe').locator('button[type=submit]').evaluate(el => getComputedStyle(el).backgroundColor)).toBe('rgb(35, 69, 103)');
+ expect(await page.frameLocator('iframe').locator('button[type=submit]:not(.secondary)').evaluate(el => getComputedStyle(el).backgroundColor)).toBe('rgb(35, 69, 103)');
  await page.getByRole('tab', { name: 'Theme', exact: true }).click();
  await page.getByRole('button', { name: 'Create and activate theme' }).click();
  await expect(page.getByText('Changes saved.', { exact: true })).toBeVisible();
