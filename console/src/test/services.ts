@@ -26,6 +26,7 @@ export interface Call {
   method: string
   url: string
   body: unknown
+  contentType?: string
   authorization?: string
   // form is the multipart body of an upload, as name to text or File.
   form?: Record<string, string | File>
@@ -39,8 +40,9 @@ export function fakeServices(handler: (c: Call) => Reply | Promise<Reply>, baseD
     const c: Call = {
       method: init?.method ?? 'GET',
       url: String(url),
+      ...(init?.body instanceof Blob ? { contentType: new Headers(init?.headers).get('Content-Type') ?? undefined } : {}),
       authorization: new Headers(init?.headers).get('Authorization') ?? undefined,
-      body: init?.body && !isForm ? JSON.parse(String(init.body)) : undefined,
+      body: init?.body instanceof Blob ? init.body : init?.body && !isForm ? JSON.parse(String(init.body)) : undefined,
       form: isForm ? (Object.fromEntries((init!.body as FormData).entries()) as Record<string, string | File>) : undefined,
     }
     calls.push(c)

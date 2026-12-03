@@ -6,16 +6,20 @@ import { errorMessage, useServices } from '../../../context'
 import Banner from '../../../ui/Banner.vue'
 import Button from '../../../ui/Button.vue'
 import Field from '../../../ui/Field.vue'
+import IconField from '../social/IconField.vue'
+import ProviderButton from '../social/ProviderButton.vue'
 import { httpsURL, optionsOf, samlACS, samlCertificate, type Options } from '../social/social'
 // samlp connection settings (Plan 37a): zeroauthy is the service provider.
 const props = defineProps<{ tenant: SystemTenant; connection: Connection }>()
 const emit = defineEmits<{ saved: [Connection] }>()
 const { api } = useServices(), { t } = useI18n()
+const iconUrl = ref(''), iconBlocked = ref(false)
 const draft = reactive({ signIn: '', signOut: '', cert: '', signRequest: false, disableSignout: false, idp: false, idpClient: '', idpQuery: '', fields: '{}' })
 const errors = reactive<Record<string, string>>({})
 const error = ref(''), status = ref(''), busy = ref(false)
 watch(() => [props.tenant.name, props.connection] as const, () => {
  const o = optionsOf(props.connection), idp = (o.idpinitiated ?? {}) as Options
+ iconUrl.value = typeof o.icon_url === 'string' ? o.icon_url : ''
  Object.assign(draft, { signIn: String(o.signInEndpoint ?? ''), signOut: String(o.signOutEndpoint ?? ''), cert: '', signRequest: o.signSAMLRequest === true, disableSignout: o.disableSignout === true,
   idp: idp.enabled === true, idpClient: String(idp.client_id ?? ''), idpQuery: String(idp.client_authorizequery ?? ''), fields: JSON.stringify(o.fieldsMap ?? {}, null, 2) })
  for (const k of Object.keys(errors)) delete errors[k]
@@ -25,7 +29,7 @@ const entityID = computed(() => String(optionsOf(props.connection).entityId || `
 const acs = computed(() => samlACS(props.tenant, props.connection.name ?? ''))
 const spMetadata = computed(() => `https://${props.tenant.host}/samlp/metadata?connection=${encodeURIComponent(props.connection.name ?? '')}`)
 async function save() {
- if (busy.value || props.tenant.seeded) return
+ if (busy.value || iconBlocked.value || props.tenant.seeded) return
  for (const k of Object.keys(errors)) delete errors[k]
  error.value = ''; status.value = ''
  if (!httpsURL(draft.signIn.trim())) errors.signIn = t('social.httpsRequired')
@@ -42,6 +46,7 @@ async function save() {
  if (draft.signOut.trim()) options.signOutEndpoint = draft.signOut.trim(); else delete options.signOutEndpoint
  delete options.thumbprints; delete options.thumbprints_sha384
  if (draft.cert.trim()) options.signingCert = draft.cert.trim()
+ if (iconUrl.value.trim()) options.icon_url = iconUrl.value.trim(); else delete options.icon_url
  const tn = props.tenant, id = props.connection.id!
  busy.value = true
  try { const saved = await api.updateConnection(tn, id, { options }); if (props.tenant.name !== tn.name || props.connection.id !== id) return; status.value = t('saved'); emit('saved', saved) }
@@ -51,6 +56,8 @@ async function save() {
 </script>
 <template>
  <form class="stack" data-testid="saml-connection" novalidate @submit.prevent="save">
+  <div class="stack" data-testid="connection-type"><span class="font-bold">{{ t('social.type') }}</span><ProviderButton :strategy="connection.strategy ?? ''" :label="t(`social.strategies.${connection.strategy}`)" /></div>
+  <IconField v-model="iconUrl" v-model:blocked="iconBlocked" :tenant="tenant" :strategy="connection.strategy ?? ''" :label="t(`social.strategies.${connection.strategy}`)" :disabled="busy || tenant.seeded" />
   <Banner v-if="error" kind="error">{{ error }}</Banner>
   <section class="stack" data-testid="saml-sp" aria-labelledby="saml-sp-title">
    <h2 id="saml-sp-title" class="m-0 text-base">{{ t('saml37.sp') }}</h2>
@@ -74,6 +81,6 @@ async function save() {
    <Field id="saml-fields" :label="t('saml37.fieldsMap')" :error="errors.fields"><textarea id="saml-fields" v-model="draft.fields" rows="6" spellcheck="false" :aria-invalid="!!errors.fields" /></Field>
   </fieldset>
   <p v-if="status" role="status">{{ status }}</p>
-  <Button type="submit" variant="primary" :disabled="busy || tenant.seeded">{{ t('save') }}</Button>
+  <Button type="submit" variant="primary" :disabled="busy || tenant.seeded || iconBlocked">{{ t('save') }}</Button>
  </form>
 </template>

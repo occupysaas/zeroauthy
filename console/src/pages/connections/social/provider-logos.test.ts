@@ -45,6 +45,17 @@ describe('provider logos', () => {
     w.unmount()
   })
 
+  it('falls back from a failed override to built-in, then generic, and resets', async () => {
+    const w = mount(ProviderLogo, { props: { strategy: 'github', iconUrl: 'https://cdn.example/missing.png' } })
+    await w.get('img').trigger('error')
+    expect(w.get('img').attributes('src')).toMatch(asset('github.svg'))
+    await w.get('img').trigger('error')
+    expect(w.get('img').attributes('src')).toMatch(asset('generic-oauth2.svg'))
+    await w.setProps({ iconUrl: 'https://cdn.example/new.png' })
+    expect(w.get('img').attributes('src')).toBe('https://cdn.example/new.png')
+    w.unmount()
+  })
+
   it('ProviderButton shows logo then text', () => {
     const w = mount(ProviderButton, { props: { strategy: 'google-oauth2', label: 'Google' }, global: { plugins: [createI18n({ legacy: false, locale: 'en', messages: { en } })] } })
     expect(w.element.tagName).toBe('DIV')

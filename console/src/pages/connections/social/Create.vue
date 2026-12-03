@@ -13,6 +13,7 @@ import MicrosoftOptions from './MicrosoftOptions.vue'
 import GitHubOptions from './GitHubOptions.vue'
 import DescriptorOptions from './DescriptorOptions.vue'
 import StrategyPicker from './StrategyPicker.vue'
+import IconField from './IconField.vue'
 import ProviderButton from './ProviderButton.vue'
 import { adfsCallback, adfsRealm, applePEM, githubFlagOptions, samlACS, samlCertificate, APPLE_IDENTIFIER, callbackURLs, defaultScript, httpsURL, MAX_SCRIPT_BYTES, NAME, socialStrategies, enterpriseStrategies, MICROSOFT_GUID, microsoftTenant, utf8Bytes, descriptorFlagsOf, descriptorOf, descriptorOptions, freeformList, type Options, type FederatedStrategy } from './social'
 
@@ -30,6 +31,7 @@ const strategies = computed(() => enterprise.value ? enterpriseStrategies : soci
 const draft = reactive({
   // Configuration fields show once a type is chosen.
   strategy: '' as FederatedStrategy | '',
+  iconUrl: '',
   name: '',
   displayName: '',
   clientId: '',
@@ -73,6 +75,7 @@ const errors = reactive<Record<string, string>>({})
 const general = ref('')
 const uncertain = ref(false)
 const busy = ref(false)
+const iconBlocked = ref(false)
 const clients = ref<Client[]>([])
 const chosen = ref<string[]>([])
 const clientsError = ref('')
@@ -197,6 +200,7 @@ function body(): ConnectionCreate {
     default:
       if (descriptor.value) Object.assign(options, descriptorOptions(descriptor.value, draft.descFlags, draft.freeform, { community: draft.community, protocol: draft.protocol, scope: draft.freeScope, baseUrl: draft.baseUrl }))
   }
+  if (draft.strategy === 'oauth2' && draft.iconUrl.trim()) options.icon_url = draft.iconUrl.trim()
   const b: Record<string, unknown> = { name: draft.name.trim(), strategy: draft.strategy, options, enabled_clients: chosen.value }
   if (draft.displayName.trim()) b.display_name = draft.displayName.trim()
   return b as ConnectionCreate
@@ -206,7 +210,7 @@ async function submit() {
   const tn = tenant.value
   general.value = ''
   uncertain.value = false
-  if (!tn || busy.value || !validate()) return
+  if (!tn || busy.value || (draft.strategy === 'oauth2' && iconBlocked.value) || !validate()) return
   busy.value = true
   try {
     const c = await api.createConnection(tn, body())
@@ -249,6 +253,7 @@ function describedBy(id: string, key: string, hint = false): string {
       <Field id="social-name" :label="t('social.name')" :hint="t('social.nameHint')" :error="errors.name">
         <input id="social-name" v-model="draft.name" type="text" maxlength="128" autocomplete="off" spellcheck="false" :aria-invalid="!!errors.name" :aria-describedby="describedBy('social-name', 'name', true)" />
       </Field>
+      <IconField v-if="draft.strategy === 'oauth2' && tenant" v-model="draft.iconUrl" v-model:blocked="iconBlocked" :tenant="tenant" :strategy="draft.strategy" :label="draft.displayName || draft.name || t('social.strategies.oauth2')" :disabled="busy" />
       <Field id="social-display" :label="t('social.displayName')" :hint="t('social.displayNameHint')">
         <input id="social-display" v-model="draft.displayName" type="text" maxlength="128" autocomplete="off" aria-describedby="social-display-hint" />
       </Field>
@@ -332,7 +337,7 @@ function describedBy(id: string, key: string, hint = false): string {
       </fieldset>
       </template>
       <div class="row">
-        <Button v-if="draft.strategy" variant="primary" type="submit" :disabled="busy">{{ busy ? t('creating') : t('social.createSubmit') }}</Button>
+        <Button v-if="draft.strategy" variant="primary" type="submit" :disabled="busy || (draft.strategy === 'oauth2' && iconBlocked)">{{ busy ? t('creating') : t('social.createSubmit') }}</Button>
         <Button @click="close">{{ t('cancel') }}</Button>
       </div>
     </form>

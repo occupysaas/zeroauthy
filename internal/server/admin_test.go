@@ -45,7 +45,12 @@ func TestConsoleServedOnSystemHost(t *testing.T) {
 			t.Fatal("preview style nonce not bound to document CSP")
 		}
 
-		for _, want := range []string{"script-src 'self'", "frame-ancestors 'none'", "default-src 'none'"} {
+		wantCSP := "default-src 'none'; script-src 'self'; style-src 'self' 'nonce-" + nonce[1] + "'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://admin.example.test; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; object-src 'none'"
+		if csp != wantCSP {
+			t.Errorf("%s: CSP = %q, want %q", p, csp, wantCSP)
+		}
+
+		for _, want := range []string{"img-src 'self' data: https:;", "script-src 'self'", "frame-ancestors 'none'", "default-src 'none'"} {
 			if !strings.Contains(csp, want) {
 				t.Errorf("%s: CSP %q lacks %q", p, csp, want)
 			}
