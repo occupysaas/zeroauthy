@@ -2,8 +2,10 @@
 import { ComboboxAnchor, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxRoot, ComboboxViewport } from 'reka-ui'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { styleNonce } from '../../../ui/styleNonce'
 
 const { t } = useI18n()
+const nonce = styleNonce()
 
 // A typeahead over connection types: it filters on the translated name and
 // the strategy id as the operator types, and stays empty until a type is
@@ -38,7 +40,7 @@ const shown = computed(() => {
         />
       </ComboboxAnchor>
       <ComboboxContent class="absolute z-10 mt-1 max-h-72 w-full overflow-y-auto rounded border border-rule bg-surface shadow-lg" position="inline">
-        <ComboboxViewport>
+        <ComboboxViewport :nonce="nonce">
           <ComboboxEmpty class="px-3 py-2 muted">{{ t('social.typeNone') }}</ComboboxEmpty>
           <ComboboxItem
             v-for="s in shown"

@@ -18,6 +18,25 @@ async function open(path: string) {
 const options = (w: VueWrapper) => w.findAll('[role=option]').map((o) => o.text())
 
 describe('enterprise connection type typeahead', () => {
+  it("gives the list's injected style the console's CSP nonce", async () => {
+    // The console's style-src allows 'self' and a per-page nonce, published in
+    // this meta tag; reka-ui's viewport adds a <style> element when the list opens.
+    const meta = document.createElement('meta')
+    meta.name = 'zeroauthy-preview-style-nonce'
+    meta.content = 'test-nonce-1234'
+    document.head.append(meta)
+    try {
+      const { wrapper: w } = await open('/enterprise/new')
+      await w.get('input[role=combobox]').setValue('saml')
+      await flushPromises()
+      const styles = [...document.querySelectorAll('style')].filter((el) => el.closest('[role=listbox]') || el.textContent?.includes('reka'))
+      expect(styles.length).toBeGreaterThan(0)
+      for (const el of styles) expect(el.getAttribute('nonce')).toBe('test-nonce-1234')
+    } finally {
+      meta.remove()
+    }
+  })
+
   it('shows only the picker until a type is chosen', async () => {
     const { wrapper: w } = await open('/enterprise/new')
     expect(w.find('input[role=combobox]').exists()).toBe(true)
