@@ -111,6 +111,14 @@ connection.
   database form. `show_as_button: false` hides a button; `/authorize?connection=<name>`
   still selects it. An application with only federated connections gets a
   provider-only page.
+- Each button shows the provider's logo before its translated text. The logo
+  is the connection's `options.icon_url` when that is an absolute `https:` URL,
+  otherwise the built-in mark for its strategy (from the provider's own brand
+  assets, or an original look-alike for providers that publish none; see
+  [connection icons](connection-icons.md)), otherwise a generic mark for SAML,
+  OIDC, OAuth 2 or directory connections. Built-in marks are embedded in the
+  server and served from the login host at `/u/assets/providers/`, so showing
+  them makes no request to the provider. Any other `icon_url` value is ignored.
 - `prompt=none` never starts an upstream interaction. `prompt=login` always
   starts a fresh upstream attempt.
 - Upstream requests use S256 PKCE, a 32-byte state and nonce, and an attempt
@@ -122,6 +130,29 @@ connection.
 - The suspicious-IP pre-login budget is spent when the browser is sent to the
   provider; the registration budget applies to a first login that provisions a
   user. Provider errors never count as bad passwords.
+
+## Connection icons
+
+`options.icon_url` is Auth0's field and stays a plain URL in the Management
+API, exports and the Deploy CLI. Besides linking an image you host, an
+operator can upload one in the console (a connection's **Icon** field):
+
+- PNG, JPEG or WebP only, at most 256 KiB, checked by the file's content (the
+  declared type and the bytes must agree; SVG is refused even when renamed).
+- At most 200 icons per tenant. The same file uploaded twice is stored once.
+- The upload goes to the system API
+  (`POST /api/system/tenants/{tenant}/connection-icons`, operator token with
+  `update:connections`), which answers with the image's address on the
+  tenant's own host (`https://<tenant host>/u/icons/<sha256>.<ext>`); saving
+  the connection stores that address in `icon_url`.
+- The tenant host serves the image only for its own tenant, with its stored
+  type, `X-Content-Type-Options: nosniff` and
+  `Content-Security-Policy: default-src 'none'; sandbox`.
+- An uploaded icon is deleted once no connection of the tenant refers to it
+  (after the connection that used it changes its icon or is deleted). Uploads
+  never saved to a connection are removed after 24 hours.
+- A storage plugin built before this feature answers uploads with 501
+  `connection_icons_unavailable`; linked icons and built-in logos still work.
 
 ## Identities, profile sync and linking
 

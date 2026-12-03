@@ -6,6 +6,7 @@ import { errorMessage, useServices, useTenant } from '../../../context'
 import Banner from '../../../ui/Banner.vue'
 import { onModalClosed } from '../../../ui/routeModal'
 import Button from '../../../ui/Button.vue'
+import ProviderLogo from './ProviderLogo.vue'
 import { useRoute } from 'vue-router'
 import { isEnterpriseConnection, isSocialConnection } from './social'
 
@@ -67,7 +68,9 @@ onModalClosed(load)
         <tbody>
           <tr v-for="c in connections" :key="c.id">
             <td>
-              <RouterLink :to="{ name: enterprise ? 'enterprise-connection' : 'social-connection', params: { tenant: tenant.name, id: c.id } }">{{ c.name }}</RouterLink>
+              <RouterLink class="inline-flex items-center gap-2" :to="{ name: enterprise ? 'enterprise-connection' : 'social-connection', params: { tenant: tenant.name, id: c.id } }"><ProviderLogo :strategy="c.strategy ?? ''" :icon-url="typeof c.options?.icon_url === 'string' ? c.options.icon_url : undefined" />
+                {{ c.name }}
+              </RouterLink>
             </td>
             <td>{{ t(`social.strategies.${c.strategy}`) }}</td>
           </tr>

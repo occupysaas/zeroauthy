@@ -101,6 +101,16 @@
   color-scheme: dark;
 }
 
+/* Black-only provider marks (ProviderLogo) turn white on dark surfaces. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .provider-logo-mono {
+    filter: invert(1);
+  }
+}
+:root[data-theme='dark'] .provider-logo-mono {
+  filter: invert(1);
+}
+
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);

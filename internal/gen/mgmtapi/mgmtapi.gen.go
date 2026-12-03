@@ -35387,6 +35387,9 @@ type ServerInterface interface {
 	// PreviewTenantBranding Preview tenant Universal Login branding.
 	// (POST /api/system/tenants/{tenant}/branding/preview)
 	PreviewTenantBranding(w http.ResponseWriter, r *http.Request, tenant string)
+	// UploadConnectionIcon Upload a tenant connection icon.
+	// (POST /api/system/tenants/{tenant}/connection-icons)
+	UploadConnectionIcon(w http.ResponseWriter, r *http.Request, tenant string)
 	// CreateDirectoryProvisioningConsent Create a Google Workspace administrator consent link for directory provisioning.
 	// (POST /api/system/tenants/{tenant}/connections/{id}/directory-provisioning/consent)
 	CreateDirectoryProvisioningConsent(w http.ResponseWriter, r *http.Request, tenant string, id string)
@@ -36776,6 +36779,12 @@ func (_ Unimplemented) GetTenantActionExecutionAttempt(w http.ResponseWriter, r 
 // PreviewTenantBranding Preview tenant Universal Login branding.
 // (POST /api/system/tenants/{tenant}/branding/preview)
 func (_ Unimplemented) PreviewTenantBranding(w http.ResponseWriter, r *http.Request, tenant string) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// UploadConnectionIcon Upload a tenant connection icon.
+// (POST /api/system/tenants/{tenant}/connection-icons)
+func (_ Unimplemented) UploadConnectionIcon(w http.ResponseWriter, r *http.Request, tenant string) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
@@ -39762,6 +39771,32 @@ func (siw *ServerInterfaceWrapper) PreviewTenantBranding(w http.ResponseWriter, 
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.PreviewTenantBranding(w, r, tenant)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// UploadConnectionIcon operation middleware
+func (siw *ServerInterfaceWrapper) UploadConnectionIcon(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "tenant" -------------
+	var tenant string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "tenant", chi.URLParam(r, "tenant"), &tenant, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "tenant", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.UploadConnectionIcon(w, r, tenant)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -55612,6 +55647,9 @@ func HandlerWithOptions(si ServerInterface, options ChiServerOptions) http.Handl
 	})
 	r.Group(func(r chi.Router) {
 		r.Get(options.BaseURL+"/api/system/tenants/{tenant}/jobs", wrapper.GetTenantJobs)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/api/system/tenants/{tenant}/connection-icons", wrapper.UploadConnectionIcon)
 	})
 	r.Group(func(r chi.Router) {
 		r.Post(options.BaseURL+"/api/system/tenants/{tenant}/branding/preview", wrapper.PreviewTenantBranding)

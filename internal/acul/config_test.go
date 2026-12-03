@@ -130,7 +130,7 @@ func TestRenderingCSP(t *testing.T) {
 		t.Fatal(err)
 	}
 	got := c.CSP("abc123", []string{"https://client.test/callback", "https://evil.test/; script-src 'unsafe-eval'"})
-	want := "default-src 'none'; script-src 'nonce-abc123' https://cdn.example.test; style-src https://styles.test 'nonce-abc123'; img-src https: data:; font-src https://fonts.test; connect-src 'self' https://cdn.example.test; form-action 'self' https://client.test; frame-ancestors 'none'; base-uri 'none'"
+	want := "default-src 'none'; script-src 'nonce-abc123' https://cdn.example.test; style-src https://styles.test 'nonce-abc123'; img-src 'self' https: data:; font-src https://fonts.test; connect-src 'self' https://cdn.example.test; form-action 'self' https://client.test; frame-ancestors 'none'; base-uri 'none'"
 	if got != want {
 		t.Fatalf("CSP:\n%s\nwant:\n%s", got, want)
 	}
