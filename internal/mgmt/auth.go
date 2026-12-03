@@ -140,8 +140,9 @@ func (cfg Config) operatorTarget(ctx context.Context, r *http.Request, base tena
 	passwordlessTry := len(parts) == 8 && parts[4] == "connections" && parts[6] == "passwordless" && parts[7] == "try"
 	directoryConsent := len(parts) == 8 && parts[4] == "connections" && parts[6] == "directory-provisioning" && parts[7] == "consent"
 	consoleMethods := (len(parts) == 7 || len(parts) == 8) && parts[4] == "users" && parts[6] == "authentication-methods"
+	connectionIcons := len(parts) == 5 && parts[4] == "connection-icons"
 	rpStatus := len(parts) == 5 && parts[4] == "relying-party-ids"
-	if len(parts) < 4 || parts[0] != "api" || parts[1] != "system" || parts[2] != "tenants" || !(presentation || attempt || executions || streamStatus || passkeyPrerequisites || passwordlessTry || directoryConsent || roamingSettings || consoleMethods || rpStatus) {
+	if len(parts) < 4 || parts[0] != "api" || parts[1] != "system" || parts[2] != "tenants" || !(presentation || attempt || executions || streamStatus || passkeyPrerequisites || passwordlessTry || directoryConsent || roamingSettings || consoleMethods || rpStatus || connectionIcons) {
 		return base, nil
 	}
 	t, err := cfg.Store.Tenants().GetByName(ctx, parts[3])
