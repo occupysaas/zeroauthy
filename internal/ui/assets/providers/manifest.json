@@ -1,0 +1,185 @@
+{
+  "amazon": {
+    "file": "amazon.svg",
+    "source_url": "https://assets.aboutamazon.com/2e/d7/ac71f1f344c39f8949f48fc89e71/amazon-logo-squid-ink-smile-orange.png",
+    "guidelines_url": "https://press.aboutamazon.com/logos",
+    "retrieved": "2026-12-02",
+    "kind": "official",
+    "notes": "Standalone Amazon logo from its official press library traced to SVG with potrace (alpha threshold 128), with separate ink and smile masks. Original supplied colours #161d26 and #ff6200 and proportions retained; no button artwork."
+  },
+  "apple": {
+    "file": "apple.svg",
+    "source_url": "https://devimages-cdn.apple.com/design/resources/download/Logo-Sign-in-with-Apple.dmg",
+    "guidelines_url": "https://developer.apple.com/design/human-interface-guidelines/sign-in-with-apple",
+    "retrieved": "2026-12-02",
+    "kind": "official",
+    "notes": "Logo-only black PDF in the official design-resource DMG converted to SVG with pdftocairo; white paper background removed and clear space retained around the unchanged black mark."
+  },
+  "baidu": {
+    "file": "baidu.svg",
+    "kind": "lookalike",
+    "notes": "Original blue paw motif, not a trace. Official brand resource archive returned HTTP 403 on retrieval; no usable official vector could be obtained. Checked https://home.baidu.com/media_resource/show_detail/res_id/2/tab_id/1."
+  },
+  "bitbucket": {
+    "file": "bitbucket.svg",
+    "source_url": "https://atlassian.design/assets/a78693273527/logos/bitbucket_app.zip",
+    "guidelines_url": "https://atlassian.design/foundations/logos/",
+    "retrieved": "2026-12-02",
+    "kind": "official",
+    "notes": "Standalone icon from the official app-logo kit."
+  },
+  "bitly": {
+    "file": "bitly.svg",
+    "kind": "lookalike",
+    "notes": "Original orange rounded b; required legacy-provider lookalike, not copied logo artwork."
+  },
+  "box": {
+    "file": "box.svg",
+    "source_url": "https://cdn01.boxcdn.net/_assets/img/favicons/safari-pinned-tab-jyt2W4.svg",
+    "guidelines_url": "https://support.box.com/hc/en-us/articles/360052362674-Box-Branding-101-Guidelines-and-Assets",
+    "retrieved": "2026-12-02",
+    "kind": "official",
+    "notes": "Official monochrome Box wordmark vector linked from the corporate-logo download page https://cloud.app.box.com/v/BoxCorporateLogo; original black retained."
+  },
+  "daccount": {
+    "file": "daccount.svg",
+    "kind": "lookalike",
+    "notes": "Original crimson d account motif. Public DOCOMO brand guidance supplies logo data through a business contact rather than a public asset download; no official mark copied. See https://www.docomo.ne.jp/corporate/about/logo_requirement/."
+  },
+  "dropbox": {
+    "file": "dropbox.svg",
+    "source_url": "https://docs.dropboxapi.com/_fern-files/dropbox-api.docs.buildwithfern.com/1740eccc52a0493e2f2963db2d2144a9a58131726611c65e3b0f5400e53d34ac/docs/assets/dropbox-logo.svg",
+    "guidelines_url": "https://brand.dropbox.com/logo",
+    "retrieved": "2026-12-02",
+    "kind": "official",
+    "notes": "Dropbox symbol from the SVG linked by the official developer branding guide; wordmark paths omitted, symbol geometry and colour unchanged."
+  },
+  "dwolla": {
+    "file": "dwolla.svg",
+    "kind": "lookalike",
+    "notes": "Original orange layered transfer motif; required legacy-provider lookalike, not copied logo artwork."
+  },
+  "evernote": {
+    "file": "evernote.svg",
+    "kind": "lookalike",
+    "notes": "Original green elephant/notebook motif; required legacy-provider lookalike, not traced or copied from Evernote artwork."
+  },
+  "evernote-sandbox": {
+    "alias_of": "evernote",
+    "kind": "lookalike",
+    "notes": "Sandbox uses the same original drawing as evernote."
+  },
+  "exact": {
+    "file": "exact.svg",
+    "source_url": "https://www.exact.com/media/templates/site/exact/images/favicon/favicon.svg",
+    "guidelines_url": "https://www.exact.com/us/news",
+    "retrieved": "2026-12-02",
+    "kind": "official",
+    "notes": "Official red e symbol linked from the Exact press page; nested SVG unwrapped and non-rendering adaptive style omitted."
+  },
+  "facebook": {
+    "file": "facebook.svg",
+    "source_url": "https://scontent-mia3-3.xx.fbcdn.net/v/t39.8562-6/380701377_2250872795121673_2315381206050858273_n.zip/Facebook-Brand-Asset-Pack.zip?sdl=1&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=fcf380&_nc_ohc=VXP5oxWU71QQ7kNvwG739z8&_nc_oc=AdrsnV0Lxcl_rh2jU9lcWH373mYFtpN3qdy5fDLehe2F1wBCjcnx3ALZdbdXWhjfNt9CFPe8sl3Zu0WqisibEjvL&_nc_zt=14&_nc_ht=scontent-mia3-3.xx&_nc_gid=3cZLAvXtGsL2ghn_oYjefQ&_nc_ss=7f30f&oh=00_AQXiE-B8VMf5ywLEAokOCzcsziexBBJgPCEe0YlcaMSZrg&oe=6B16B0DD",
+    "guidelines_url": "https://www.meta.com/brand/resources/facebook/logo/",
+    "retrieved": "2026-12-02",
+    "kind": "official",
+    "notes": "Primary Logo Illustrator PDF converted to SVG with pdftocairo; no geometry or colour changes."
+  },
+  "fitbit": {
+    "file": "fitbit.svg",
+    "kind": "lookalike",
+    "notes": "Original teal activity-dot motif, deliberately distinct from the Fitbit mark. Public developer brand-guidelines paths returned HTTP 404; no usable published logo asset found. Checked https://dev.fitbit.com/legal/brand-guidelines/ and https://dev.fitbit.com/build/reference/web-api/developer-guide/brand-guidelines/."
+  },
+  "generic-directory": {
+    "file": "generic-directory.svg",
+    "kind": "generic",
+    "notes": "Original zeroauthy drawing; no provider trademark."
+  },
+  "generic-oauth2": {
+    "file": "generic-oauth2.svg",
+    "kind": "generic",
+    "notes": "Original zeroauthy drawing; no provider trademark."
+  },
+  "generic-oidc": {
+    "file": "generic-oidc.svg",
+    "kind": "generic",
+    "notes": "Original zeroauthy drawing; no provider trademark."
+  },
+  "generic-saml": {
+    "file": "generic-saml.svg",
+    "kind": "generic",
+    "notes": "Original zeroauthy drawing; no provider trademark."
+  },
+  "github": {
+    "file": "github.svg",
+    "source_url": "https://brand.github.com/GitHub_Logos.zip",
+    "guidelines_url": "https://brand.github.com/foundations/logo",
+    "retrieved": "2026-12-02",
+    "kind": "official",
+    "notes": "Invertocat, black clear-space variant from the official SVG kit; clear space retained."
+  },
+  "google-apps": {
+    "file": "google-apps.svg",
+    "source_url": "https://developers.google.com/static/identity/images/branding_guideline_sample_lt_sq_sl.svg",
+    "guidelines_url": "https://developers.google.com/identity/branding-guidelines",
+    "retrieved": "2026-12-02",
+    "kind": "official",
+    "notes": "Google G identifies the Google Workspace account provider; same official Google sign-in mark, not a separate Workspace product logo."
+  },
+  "google-oauth2": {
+    "file": "google-oauth2.svg",
+    "source_url": "https://developers.google.com/static/identity/images/branding_guideline_sample_lt_sq_sl.svg",
+    "guidelines_url": "https://developers.google.com/identity/branding-guidelines",
+    "retrieved": "2026-12-02",
+    "kind": "official",
+    "notes": "Four-colour G from the SVG sample linked on the official branding page; button rectangles omitted, G paths and clear space retained. The newer downloadable kit contains foreignObject content and is not used."
+  },
+  "instagram": {
+    "file": "instagram.svg",
+    "source_url": "https://scontent-mia5-2.xx.fbcdn.net/v/t39.8562-6/10000000_295565596234104_6752419821643487968_n.zip/IG_brand_asset_pack_2023.zip?sdl=1&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=fcf380&_nc_ohc=rgEQqKKYkIgQ7kNvwE6JWJR&_nc_oc=AdpLWEH0Gpwy-wivDUHeEFSfEfKP_bM6AGZmulfF124pPvBRZP1mhRTRN8X6eXJt8hdNezligDM6wtsZfL7Y2rFr&_nc_zt=14&_nc_ht=scontent-mia5-2.xx&_nc_gid=2Hr55oY9ieIoKucshWA3bA&_nc_ss=7f30f&oh=00_AQXMrmRrQjRGoaScOdvEN58_MSF3AJPXywkWBGdni-7-sA&oe=6B169E07",
+    "guidelines_url": "https://www.meta.com/brand/resources/instagram/instagram-brand/",
+    "retrieved": "2026-12-02",
+    "kind": "official",
+    "notes": "Official black glyph; the gradient SVG contains a large embedded raster and is unsuitable for the inert, under-16-KiB bundle."
+  },
+  "line": {
+    "file": "line.svg",
+    "source_url": "https://www.line.me/static/logo/ai/LINE_Brand_icon_RGB.ai",
+    "guidelines_url": "https://www.line.me/en/logo",
+    "retrieved": "2026-12-02",
+    "kind": "official",
+    "notes": "Brand icon from the official RGB Illustrator PDF, converted with pdftocairo; surrounding sheet labels omitted and clear space included. Geometry and colour unchanged."
+  },
+  "linkedin": {
+    "file": "linkedin.svg",
+    "source_url": "https://content.linkedin.com/content/dam/me/business/en-us/amp/xbu/linkedin-revised-brand-guidelines/logos/in-logo.zip",
+    "guidelines_url": "https://brand.linkedin.com/in-logo",
+    "retrieved": "2026-12-02",
+    "kind": "official",
+    "notes": "Official LI-In-Bug.png from the public in-logo kit traced to SVG with potrace (alpha threshold 128); flat brand blue retained, transparent counters preserved. No third-party artwork."
+  },
+  "okta": {
+    "file": "okta.svg",
+    "source_url": "https://www.okta.com/sites/default/files/2026-11/logos-11062026.zip",
+    "guidelines_url": "https://www.okta.com/newsroom/",
+    "retrieved": "2026-12-02",
+    "kind": "official",
+    "notes": "Official Okta Aura black RGB PNG from the newsroom kit traced to SVG with potrace (alpha threshold 128), including the wordmark. Original black retained. No Auth0 artwork used."
+  },
+  "waad": {
+    "file": "waad.svg",
+    "source_url": "https://learn.microsoft.com/en-us/entra/identity-platform/media/howto-add-branding-in-apps/ms-symbollockup_mssymbol_19.svg",
+    "guidelines_url": "https://learn.microsoft.com/en-us/entra/identity-platform/howto-add-branding-in-apps",
+    "retrieved": "2026-12-02",
+    "kind": "official",
+    "notes": "Official Microsoft four-square sign-in symbol; shared by personal and work or school accounts."
+  },
+  "windowslive": {
+    "file": "windowslive.svg",
+    "source_url": "https://learn.microsoft.com/en-us/entra/identity-platform/media/howto-add-branding-in-apps/ms-symbollockup_mssymbol_19.svg",
+    "guidelines_url": "https://learn.microsoft.com/en-us/entra/identity-platform/howto-add-branding-in-apps",
+    "retrieved": "2026-12-02",
+    "kind": "official",
+    "notes": "Official Microsoft four-square sign-in symbol; shared by personal and work or school accounts."
+  }
+}
