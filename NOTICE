@@ -46,3 +46,5 @@ github.com/jonboulle/clockwork and keeps only Now; SigningContext gains an
 optional DigestHash so the digest and signature algorithms can differ;
 ValidationContext gains IgnoreCertificateValidity; tls_keystore.go is
 gofmt-formatted; the tests were not copied. Each change is marked in a comment.
+
+Provider names and logos are trademarks of their owners and are used only to identify sign-in options.
