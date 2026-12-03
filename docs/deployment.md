@@ -202,7 +202,27 @@ Keep passwords out of the config file (`ZEROAUTHY_STORAGE__DSN`).
 
 Schema changes are applied by `zeroauthy migrate` or by
 `storage.auto_migrate: true`; see [upgrading](upgrading.md). `memory://` is
-for tests only. Storage plugins (`plugin://`) are described in the README.
+for tests only.
+
+### PostgreSQL search indexes
+
+After applying migrations, PostgreSQL also builds the indexes behind user
+search, the console's connection filter and log search by user and
+application name. They are built with `CREATE INDEX CONCURRENTLY`, so the
+first migration after an upgrade can take a while on a large users or logs
+table without blocking sign-ins or writes; later runs find them in place and
+finish at once. An index left invalid by an interrupted build is rebuilt on
+the next run.
+
+Contains searches (`name:*garcia*`, `email:*@example.com`) use the `pg_trgm`
+extension when it is available. zeroauthy uses it when it is installed and
+otherwise tries `CREATE EXTENSION IF NOT EXISTS pg_trgm`; if the server does
+not offer it or the role may not create it, startup logs that once and
+carries on, and only those searches stay slow. A database owner can enable
+it later with `CREATE EXTENSION pg_trgm;` and the next migration builds its
+indexes. Case-insensitive search needs no extension (no `citext`): emails
+and usernames are lowercased when stored and searches compare lowercased
+values. Storage plugins (`plugin://`) are described in the README.
 
 ## Several servers and job workers
 
