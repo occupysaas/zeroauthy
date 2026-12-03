@@ -1,0 +1,121 @@
+{
+  "paypal": {
+    "file": "paypal.svg",
+    "source_url": "https://www.paypalobjects.com/paypal-ui/logos/svg/paypal-mark-color.svg",
+    "guidelines_url": "https://newsroom.paypal-corp.com/media-resources",
+    "retrieved": "2026-12-02",
+    "kind": "official",
+    "notes": "Current full-color monogram from PayPal’s asset CDN, consistent with the 2024 monogram pack on its newsroom media-resources page. Local clipping retained; no wordmark or button."
+  },
+  "paypal-sandbox": {
+    "alias_of": "paypal",
+    "kind": "official",
+    "file": "paypal.svg"
+  },
+  "planningcenter": {
+    "file": "planningcenter.svg",
+    "source_url": "https://planningcenterassets.s3.amazonaws.com/downloads/Planning_Center_Logos--V1.0.3.zip",
+    "guidelines_url": "https://www.planningcenter.com/logos",
+    "retrieved": "2026-12-02",
+    "kind": "official",
+    "notes": "Planning Center/planning-center-full-color.svg from the official logo archive. Isolated the intact shield symbol (white backing and its two original blue paths), omitted adjacent wordmark and page background; viewBox bounds the symbol."
+  },
+  "salesforce": {
+    "file": "salesforce.svg",
+    "source_url": "https://cdn.prod.website-files.com/691f4b0505409df23e191b87/69416b267de7ae6888996981_logo.svg",
+    "guidelines_url": "https://brand.salesforce.com/",
+    "retrieved": "2026-12-02",
+    "kind": "official",
+    "notes": "Cloud logo served by Salesforce Brand Central itself (header image); preserved cloud and internal Salesforce lettering as one mark. Community and sandbox use aliases."
+  },
+  "salesforce-community": {
+    "alias_of": "salesforce",
+    "kind": "official",
+    "file": "salesforce.svg"
+  },
+  "salesforce-sandbox": {
+    "alias_of": "salesforce",
+    "kind": "official",
+    "file": "salesforce.svg"
+  },
+  "shopify": {
+    "file": "shopify.svg",
+    "source_url": "https://shopify-assets.shopifycdn.com/shopifycloud/brochure/assets/brand-assets/shopify-logo-shopping-bag-full-color-66166b2e55d67988b56b4bd28b63c271e2b9713358cb723070a92bde17ad7d63.svg",
+    "guidelines_url": "https://www.shopify.com/brand-assets",
+    "retrieved": "2026-12-02",
+    "kind": "official",
+    "notes": "Official full-color Shopping Bag symbol downloaded from the brand-assets page; standalone bag is allowed where space is extremely limited or the wordmark would be illegible. White S retained. Brand guidelines also require written authorization and a homepage link; inclusion records provenance rather than granting trademark permission."
+  },
+  "soundcloud": {
+    "file": "soundcloud.svg",
+    "source_url": "https://soundcloud.com/company/media-kit/",
+    "guidelines_url": "https://soundcloud.com/company/media-kit/",
+    "retrieved": "2026-12-02",
+    "kind": "lookalike",
+    "notes": "Original seven-bar audio-cloud motif. The current media kit publishes raster PNG/WebP artwork and asks users to contact Press for SVGs; no publicly downloadable official vector found. The kit retires the old orange/13-bar mark. These independently drawn rounded bars use black and are a lookalike, not the official seven-bar cloudmark; no raster tracing or legacy artwork."
+  },
+  "thirtysevensignals": {
+    "file": "thirtysevensignals.svg",
+    "source_url": "https://37signals.com/",
+    "guidelines_url": "https://basecamp.com/about",
+    "retrieved": "2026-12-02",
+    "kind": "lookalike",
+    "notes": "Original smiling green mountain illustration in the spirit of 37signals/Basecamp, as explicitly required for the legacy thirtysevensignals strategy. New geometry drawn here, not official artwork or a tracing."
+  },
+  "twitter": {
+    "file": "twitter.svg",
+    "source_url": "https://cdn.sanity.io/files/kjy2lb0k/production/3bb3c110d1f6fc7c759ea7fafa18c4d7e21f380c.zip?dl=x-logo.zip",
+    "guidelines_url": "https://about.x.com/en/who-we-are/brand-toolkit",
+    "retrieved": "2026-12-02",
+    "kind": "official",
+    "notes": "Current X mark for the legacy twitter strategy identifier. From the current brand toolkit’s x-logo.zip: logo.svg supplies the geometry in white; logo-black.png supplies the official black color variant used here for visibility on light buttons. No geometry changes. The toolkit presents X as the current identity and separates legacy Twitter assets, supporting X for present-day sign-in identification instead of the old bird. No explicit sign-in-specific logo mandate was found. The directly downloadable legacy-path logo.svg also returned the same white geometry; it was not a black variant."
+  },
+  "untappd": {
+    "file": "untappd.svg",
+    "source_url": "https://awards.untappd.com/media-kit/",
+    "guidelines_url": "https://untappd.com/terms/api",
+    "retrieved": "2026-12-02",
+    "kind": "lookalike",
+    "notes": "Original gold circular badge with crossed bottle outlines, independently drawn for sign-in identification. The official awards media kit links https://awards.untappd.com/wp-content/uploads/2025/03/untappd-logo-pack.zip but downloading it returned HTTP 403; the main press endpoint returned 429. No usable official SVG was retrieved. This is a lookalike, not official artwork; API trademark restrictions still apply."
+  },
+  "vkontakte": {
+    "file": "vkontakte.svg",
+    "source_url": "https://corp.vkcdn.ru/media_s3/corp-site-prod/files/logo_vk.zip",
+    "guidelines_url": "https://vk.company.ru/en/press/identity/",
+    "retrieved": "2026-12-02",
+    "kind": "official",
+    "notes": "Official archive linked by the VK press identity page through https://vk.company/data/VK-logo/. Selected Logo_VK/SVG/Blue/VK_logo_Blue_40x40.svg; original blue tile and white monogram retained."
+  },
+  "weibo": {
+    "file": "weibo.svg",
+    "source_url": "https://open.weibo.com/wiki/微博标识下载",
+    "guidelines_url": "https://open.weibo.com/wiki/微博标识",
+    "retrieved": "2026-12-02",
+    "kind": "lookalike",
+    "notes": "Original red speech-eye with orange broadcast arcs, independently drawn. Weibo’s developer branding pages publish PNG logo/icon sizes and button images, but no usable official SVG; did not wrap a PNG, copy a button, or trace the official bitmap. This is a lookalike rather than official Weibo artwork."
+  },
+  "wordpress": {
+    "file": "wordpress.svg",
+    "source_url": "https://s1.wp.com/wp-content/themes/h4/assets/press/brand-kits/SVG/WPCOM-Dark-Logomark.svg",
+    "guidelines_url": "https://wordpress.com/press/",
+    "retrieved": "2026-12-02",
+    "kind": "official",
+    "notes": "Standalone WordPress.com Symbol (dark version) from the WordPress.com press brand kit, appropriate to the WordPress.com OAuth provider. Original paths, color and clipping retained."
+  },
+  "yahoo": {
+    "file": "yahoo.svg",
+    "source_url": "https://cdn.prod.website-files.com/6721939c8726e5c8dc6b9f96/6734d1b6de8c3ac2a443fe9b_yahoo-logo.svg",
+    "guidelines_url": "https://legal.yahoo.com/us/en/yahoo/permissions/",
+    "retrieved": "2026-12-02",
+    "kind": "official",
+    "notes": "Official purple Yahoo wordmark served on Yahoo’s corporate press page (https://www.yahooinc.com/press). Kept the whole mark rather than synthesizing an unofficial y! monogram; no button artwork. Yahoo’s permissions policy applies."
+  },
+  "yandex": {
+    "file": "yandex.svg",
+    "source_url": "https://avatars.mds.yandex.net/get-bunker/50064/01c4e0f77d7eabdc2b495f40a2845362fde24f33/orig",
+    "guidelines_url": "https://yandex.ru/company/rules/logotype",
+    "retrieved": "2026-12-02",
+    "kind": "official",
+    "notes": "Official English vector wordmark preview from Yandex’s logo rules page. Removed the white preview-page rectangle and cropped whitespace; preserved all letter paths and colors. No standalone red Ya SVG is published on that page, so retained the official wordmark."
+  }
+}
