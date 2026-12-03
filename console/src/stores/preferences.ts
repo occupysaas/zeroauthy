@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { activeI18n, rememberLocale, savedLocale, switchLocale, type Locale } from '../i18n'
-import { saveCollapsedGroups, savedCollapsedGroups, savedSidebarCollapsed, saveSidebarCollapsed } from '../layout/sidebarState'
+import { saveOpenGroups, savedOpenGroups, savedSidebarCollapsed, saveSidebarCollapsed } from '../layout/sidebarState'
 import { applyTheme, savedTheme, type Theme } from '../theme'
 
 // Per-browser conveniences: the colour theme, the display language and the
@@ -10,7 +10,7 @@ export const usePreferencesStore = defineStore('preferences', {
     theme: savedTheme() as Theme,
     locale: savedLocale() as Locale,
     sidebarCollapsed: savedSidebarCollapsed(),
-    collapsedGroups: savedCollapsedGroups(),
+    openGroups: savedOpenGroups(),
   }),
   actions: {
     setSidebarCollapsed(v: boolean): void {
@@ -18,10 +18,10 @@ export const usePreferencesStore = defineStore('preferences', {
       saveSidebarCollapsed(v)
     },
 
-    // toggleGroup collapses or expands one sidebar group, leaving the others.
+    // toggleGroup expands or collapses one sidebar group, leaving the others.
     toggleGroup(group: string): void {
-      this.collapsedGroups = this.collapsedGroups.includes(group) ? this.collapsedGroups.filter((g) => g !== group) : [...this.collapsedGroups, group]
-      saveCollapsedGroups(this.collapsedGroups)
+      this.openGroups = this.openGroups.includes(group) ? this.openGroups.filter((g) => g !== group) : [...this.openGroups, group]
+      saveOpenGroups(this.openGroups)
     },
 
     setTheme(t: Theme): void {

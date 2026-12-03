@@ -128,38 +128,60 @@ describe('Shell collapsible groups', () => {
   beforeEach(() => window.localStorage.clear())
   const groupButton = (w: Awaited<ReturnType<typeof mountShell>>['wrapper'], name: string) => w.findAll(`${nav} h2 button`).find((b) => b.text() === name)!
 
-  it('group headings are accent buttons, open by default', async () => {
+  it('group headings are accent buttons, collapsed by default', async () => {
     const { wrapper } = await mountShell('/t/acme/')
     const buttons = wrapper.findAll(`${nav} h2 button`)
     expect(buttons.map((b) => b.text())).toEqual(groups)
     for (const b of buttons) {
       expect(b.classes()).toContain('text-accent')
       expect(b.classes()).toContain('font-bold')
-      expect(b.attributes('aria-expanded')).toBe('true')
-      expect(wrapper.find('#' + b.attributes('aria-controls')).exists()).toBe(true)
+      expect(b.attributes('aria-expanded')).toBe('false')
+      expect(wrapper.get('#' + b.attributes('aria-controls')).isVisible()).toBe(false)
     }
     wrapper.unmount()
   })
 
-  it('collapsing one group leaves the others open', async () => {
+  it('expanding one group leaves the others collapsed, and is remembered', async () => {
     const { wrapper } = await mountShell('/t/acme/')
     const security = groupButton(wrapper, 'Security')
     await security.trigger('click')
-    expect(security.attributes('aria-expanded')).toBe('false')
-    expect(wrapper.get('#' + security.attributes('aria-controls')).isVisible()).toBe(false)
-    expect(groupButton(wrapper, 'Monitoring').attributes('aria-expanded')).toBe('true')
-    expect(JSON.parse(window.localStorage.getItem('zeroauthy.console.navGroups')!)).toEqual(['navGroup.security'])
-    await security.trigger('click')
     expect(security.attributes('aria-expanded')).toBe('true')
+    expect(wrapper.get('#' + security.attributes('aria-controls')).isVisible()).toBe(true)
+    expect(groupButton(wrapper, 'Monitoring').attributes('aria-expanded')).toBe('false')
+    expect(JSON.parse(window.localStorage.getItem('zeroauthy.console.navGroupsOpen')!)).toEqual(['navGroup.security'])
+    wrapper.unmount()
+    const again = await mountShell('/t/acme/')
+    expect(groupButton(again.wrapper, 'Security').attributes('aria-expanded')).toBe('true')
+    await groupButton(again.wrapper, 'Security').trigger('click')
+    expect(groupButton(again.wrapper, 'Security').attributes('aria-expanded')).toBe('false')
+    expect(window.localStorage.getItem('zeroauthy.console.navGroupsOpen')).toBeNull()
+    again.wrapper.unmount()
+  })
+
+  it('ignores the old collapsed-groups preference', async () => {
+    window.localStorage.setItem('zeroauthy.console.navGroups', JSON.stringify(['navGroup.security']))
+    const { wrapper } = await mountShell('/t/acme/')
+    expect(groupButton(wrapper, 'Monitoring').attributes('aria-expanded')).toBe('false')
     wrapper.unmount()
   })
 
   it("keeps the current page's group open", async () => {
-    window.localStorage.setItem('zeroauthy.console.navGroups', JSON.stringify(['navGroup.security']))
     const { wrapper } = await mountShell('/t/acme/network-acls')
     expect(groupButton(wrapper, 'Security').attributes('aria-expanded')).toBe('true')
     const acl = wrapper.findAll(`${nav} a`).find((a) => a.text().startsWith('Network ACLs'))!
     expect(acl.isVisible()).toBe(true)
+    expect(groupButton(wrapper, 'Monitoring').attributes('aria-expanded')).toBe('false')
+    wrapper.unmount()
+  })
+
+  it('draws the close-sidebar button as the groups\' chevron, pointing left', async () => {
+    const { wrapper } = await mountShell('/t/acme/')
+    const close = wrapper.get(`${nav} button[aria-label="Close sidebar"]`)
+    const chevron = wrapper.get(`${nav} h2 button svg path`).attributes('d')
+    expect(close.text()).toBe('')
+    expect(close.get('svg').attributes('aria-hidden')).toBe('true')
+    expect(close.get('svg path').attributes('d')).toBe(chevron)
+    expect(close.get('svg').classes()).toContain('rotate-90')
     wrapper.unmount()
   })
 

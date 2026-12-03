@@ -8,9 +8,9 @@ All notable changes to zeroauthy are recorded here. The format follows
 
 ### Added
 
-- Console layout polish: sidebar groups collapse and expand independently
-  (headings in bold red, remembered per browser), the sidebar closes with
-  ‹ and reopens with ☰, every create action is a button beside the page
+- Console layout polish: sidebar groups start collapsed and expand
+  independently (headings in bold red, remembered per browser), the sidebar
+  closes with a left chevron and reopens with ☰, every create action is a button beside the page
   title, network ACLs, log streams, event streams, forms, flows, vault
   connections and self-service SSO create and edit in modals at their
   existing addresses, Self-service SSO and Forms use tabs kept in the

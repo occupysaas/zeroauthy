@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { openSection } from './console-nav.mjs';
 import { generateKeyPairSync, X509Certificate } from 'node:crypto';
 import { ManagementClient } from 'auth0';
 
@@ -30,7 +31,7 @@ test('operator rotates and revokes a tenant signing key and sees custom-key limi
   const sdkKeys = await management.keys.signing.list();
   expect(sdkKeys.some(key => key.current)).toBe(true);
   await management.keys.signing.get(sdkKeys.find(key => key.current).kid);
-  await page.getByRole('navigation', { name: 'Sections' }).getByRole('link', { name: 'Tenant settings', exact: true }).click();
+  await openSection(page, 'Tenant settings', { exact: true });
   await page.getByRole('tab', { name: 'Signing keys', exact: true }).click();
   await expect(page.getByRole('table')).toContainText('Current');
   await page.getByRole('button', { name: 'Rotate keys' }).click();
@@ -116,7 +117,7 @@ test('operator rotates and revokes a tenant signing key and sees custom-key limi
   await page.getByRole('menuitem', { name: /^system/ }).click();
   release();
   await page.waitForURL(/\/admin\/t\/system\/$/);
-  await page.getByRole('navigation', { name: 'Sections' }).getByRole('link', { name: 'Tenant settings', exact: true }).click();
+  await openSection(page, 'Tenant settings', { exact: true });
   await page.getByRole('tab', { name: 'Signing keys', exact: true }).click();
   await expect(page.getByText('Signing key changes are unavailable for the reserved system tenant.')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Rotate keys' })).toBeDisabled();

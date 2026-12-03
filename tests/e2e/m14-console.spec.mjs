@@ -6,6 +6,7 @@
 // test, removes a permission, deletes the API, then invites an operator and
 // removes them.
 import { test, expect } from '@playwright/test';
+import { openSection } from './console-nav.mjs';
 
 const ADMIN = 'https://system.localhost:8443/admin/';
 const EMAIL = 'operator-m14@e2e.local';
@@ -91,7 +92,7 @@ test('an operator manages APIs, machine-to-machine access and operators', async 
   await page.waitForURL(/\/admin\/t\/e2e\/$/);
 
   // 2. Create an API with two permissions.
-  await nav.getByRole('link', { name: 'APIs' }).click();
+  await openSection(page, 'APIs');
   await page.waitForURL(/\/admin\/t\/e2e\/apis$/);
   await page.getByRole('link', { name: 'Create API' }).click();
   await page.fill('#api-name', 'Console API');
@@ -113,7 +114,7 @@ test('an operator manages APIs, machine-to-machine access and operators', async 
 
   // 3. Create a machine-to-machine application.
   await apiDetail.getByRole('button', { name: 'Close', exact: true }).click();
-  await nav.getByRole('link', { name: 'Applications' }).click();
+  await openSection(page, 'Applications');
   await page.getByRole('link', { name: 'Create application' }).click();
   await page.fill('#app-name', 'Console M2M');
   await page.getByRole('radio', { name: /Machine to machine/ }).check();
@@ -184,7 +185,7 @@ test('an operator manages APIs, machine-to-machine access and operators', async 
   await appDetail.getByRole('button', { name: 'Close', exact: true }).click();
   await page.getByRole('button', { name: 'Switch tenant' }).click();
   await page.getByRole('menuitem', { name: /^system/ }).click();
-  await nav.getByRole('link', { name: 'Operators' }).click();
+  await openSection(page, 'Operators');
   await page.waitForURL(/\/admin\/t\/system\/operators$/);
   await page.getByRole('button', { name: 'Invite operator' }).click();
   await page.fill('#invite-email', 'invited@e2e.local');

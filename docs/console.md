@@ -67,10 +67,11 @@ session.
   templates, Custom domains); Monitoring (Logs, Log streams, Event streams,
   Actions logs); Settings (Tenant settings); System (Operators, system tenant
   only). Every section is live. The current section stays marked on its
-  detail and create screens too. Each group heading (bold, in red) collapses
-  or expands its group without touching the others; the group holding the
-  current page always shows. On wide screens the ‹ button beside Home closes
-  the sidebar and a ☰ button in the header reopens it. The browser remembers
+  detail and create screens too. Groups start collapsed; each group heading
+  (bold, in red, with a chevron) expands or collapses its group without
+  touching the others, and the group holding the current page always shows.
+  On wide screens the left-pointing chevron beside Home closes the sidebar
+  and a ☰ button in the header reopens it. The browser remembers
   both choices. Feature guides: [Actions](actions.md),
   [MFA](mfa.md), [passwordless](passwordless.md),
   [phone providers](phone-providers.md), [organizations](organizations.md),
