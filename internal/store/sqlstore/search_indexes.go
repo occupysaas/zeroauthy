@@ -35,9 +35,10 @@ var searchIndexes = []searchIndex{
 	{"users_search_family_name", `users (tenant_id, LOWER(family_name) text_pattern_ops)`},
 	// Identity terms: the containment prefilter in queryBuilder.identity.
 	{"users_identities", `users USING gin ((CAST(LOWER(identities) AS jsonb)) jsonb_path_ops)`},
-	// Log search by user name and application name (prefix LIKE).
-	{"tenant_logs_user_name", `tenant_logs (tenant_id, (CAST(searchable_body AS jsonb) ->> 'user_name') text_pattern_ops)`},
-	{"tenant_logs_client_name", `tenant_logs (tenant_id, (CAST(searchable_body AS jsonb) ->> 'client_name') text_pattern_ops)`},
+	// Log search by user name and application name: = and prefix LIKE on
+	// COALESCE(field, '') COLLATE "C", as logsearch.SQL writes it.
+	{"tenant_logs_user_name", `tenant_logs (tenant_id, (COALESCE(CAST(searchable_body AS jsonb) ->> 'user_name', '') COLLATE "C"))`},
+	{"tenant_logs_client_name", `tenant_logs (tenant_id, (COALESCE(CAST(searchable_body AS jsonb) ->> 'client_name', '') COLLATE "C"))`},
 }
 
 // trigramIndexes serve contains and suffix matches (LIKE '%x%', the bare

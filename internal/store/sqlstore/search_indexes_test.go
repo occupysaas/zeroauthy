@@ -11,6 +11,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/zeroauthy/zeroauthy/internal/logsearch"
 	"github.com/zeroauthy/zeroauthy/internal/secrets"
 	"github.com/zeroauthy/zeroauthy/internal/store"
 	"github.com/zeroauthy/zeroauthy/internal/usersearch"
@@ -330,5 +331,67 @@ func TestListSkipTotal(t *testing.T) {
 				t.Fatalf("with total: %d, %v", total, err)
 			}
 		})
+	}
+}
+
+// explainPlain returns the plan of sqlText with sequential scans disabled.
+func explainPlain(t *testing.T, db *sql.DB, sqlText string, args ...any) string {
+	t.Helper()
+	ctx := context.Background()
+	conn, err := db.Conn(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer conn.Close()
+	if _, err := conn.ExecContext(ctx, `SET enable_seqscan = off`); err != nil {
+		t.Fatal(err)
+	}
+	rows, err := conn.QueryContext(ctx, `EXPLAIN `+sqlText, args...)
+	if err != nil {
+		t.Fatalf("%s: %v", sqlText, err)
+	}
+	defer rows.Close()
+	var plan []string
+	for rows.Next() {
+		var line string
+		if err := rows.Scan(&line); err != nil {
+			t.Fatal(err)
+		}
+		plan = append(plan, line)
+	}
+	return strings.Join(plan, "\n")
+}
+
+func TestLogSearchUsesIndexes(t *testing.T) {
+	dsn := postgresDSN(t)
+	s := mustOpen(t, dsn)
+	db := rawPostgres(t, dsn)
+	if _, err := db.Exec(`INSERT INTO tenant_logs (tenant_id,date,committed_at,type,user_id,client_id,connection_id,organization_id,ip,body,searchable_body)
+		SELECT 'ten_x', '2026-01-01T00:00:00.000Z', 0, 's', '', '', '', '', '', '{}',
+		json_build_object('user_name', encode(convert_to('user' || g, 'UTF8'), 'hex'), 'client_name', encode(convert_to('app' || g, 'UTF8'), 'hex'))::text
+		FROM generate_series(1, 20000) g`); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := db.Exec(`VACUUM ANALYZE tenant_logs`); err != nil {
+		t.Fatal(err)
+	}
+	for _, c := range []struct{ q, index string }{
+		{`user_name:"user42"`, "tenant_logs_user_name"},
+		{`user_name:user42*`, "tenant_logs_user_name"},
+		{`client_name:"app42"`, "tenant_logs_client_name"},
+		{`client_name:app42*`, "tenant_logs_client_name"},
+	} {
+		q, err := logsearch.Parse(c.q)
+		if err != nil {
+			t.Fatal(err)
+		}
+		where, args, err := logsearch.SQL(q, "postgres")
+		if err != nil {
+			t.Fatal(err)
+		}
+		sqlText := s.d.rebind(`SELECT seq FROM tenant_logs WHERE tenant_id=? AND (` + where + `)`)
+		if plan := explainPlain(t, db, sqlText, append([]any{"ten_x"}, args...)...); !strings.Contains(plan, c.index) {
+			t.Errorf("q=%q does not use %s:\n%s", c.q, c.index, plan)
+		}
 	}
 }
