@@ -577,6 +577,7 @@ var ErrDeviceCredentialsUnavailable = store.ErrDeviceCredentialsUnavailable
 // Connection icons are an optional tenant-scoped storage capability.
 type (
 	ConnectionIcon           = store.ConnectionIcon
+	ConnectionIconCursor     = store.ConnectionIconCursor
 	ConnectionIcons          = store.ConnectionIcons
 	ConnectionIconsProvider  = store.ConnectionIconsProvider
 	ConnectionIconsSupporter = store.ConnectionIconsSupporter
@@ -590,4 +591,8 @@ func IconStore(ctx context.Context, s Store) (ConnectionIcons, error) {
 
 func ValidateConnectionIcon(icon *ConnectionIcon) error {
 	return store.ValidateConnectionIcon(icon)
+}
+
+func ValidateConnectionIconListLimit(limit int) error {
+	return store.ValidateConnectionIconListLimit(limit)
 }

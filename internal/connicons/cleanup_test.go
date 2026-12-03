@@ -1,6 +1,7 @@
 package connicons
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"strings"
@@ -148,4 +149,125 @@ func TestIconCleanupUnavailable(t *testing.T) {
 	if n, err := Sweep(t.Context(), s, time.Now()); err != nil || n != 0 {
 		t.Fatalf("%d %v", n, err)
 	}
+}
+
+// These wrappers measure Sweep's store work while retaining real memory behavior.
+type sweepCountingStore struct {
+	*memory.Store
+	limits []int
+	lists  map[string]int
+}
+
+func (s *sweepCountingStore) ConnectionIcons() store.ConnectionIcons {
+	return sweepCountingIcons{s.Store.ConnectionIcons(), s}
+}
+func (s *sweepCountingStore) Connections() store.Connections {
+	return sweepCountingConnections{s.Store.Connections(), s}
+}
+
+type sweepCountingIcons struct {
+	store.ConnectionIcons
+	s *sweepCountingStore
+}
+
+func (r sweepCountingIcons) ListOlderThan(ctx context.Context, before time.Time, after *store.ConnectionIconCursor, limit int) ([]*store.ConnectionIcon, error) {
+	r.s.limits = append(r.s.limits, limit)
+	return r.ConnectionIcons.ListOlderThan(ctx, before, after, limit)
+}
+
+type sweepCountingConnections struct {
+	store.Connections
+	s *sweepCountingStore
+}
+
+func (r sweepCountingConnections) List(ctx context.Context, tid string, f store.ConnectionFilter, p store.Page) ([]*store.Connection, int, error) {
+	r.s.lists[tid]++
+	return r.Connections.List(ctx, tid, f, p)
+}
+func TestSweepIconBoundedPagesAndTenantReferences(t *testing.T) {
+	s := &sweepCountingStore{Store: memory.New(), lists: map[string]int{}}
+	now := time.Now().UTC()
+	tenants := []*store.Tenant{}
+	for j := 0; j < 5; j++ {
+		tn := &store.Tenant{ID: fmt.Sprint(j), Name: fmt.Sprint(j), CanonicalHost: fmt.Sprintf("t%d.example", j)}
+		tenants = append(tenants, tn)
+		if err := s.Tenants().Create(t.Context(), tn); err != nil {
+			t.Fatal(err)
+		}
+		for i := 0; i < 50; i++ {
+			u := iconFixture(t, s.Store, tn, i, now.Add(-26*time.Hour))
+			if err := s.Connections().Create(t.Context(), &store.Connection{TenantID: tn.ID, ID: fmt.Sprint(i), Name: fmt.Sprint(i), Strategy: "oidc", Extra: map[string]any{"icon_url": u}}); err != nil {
+				t.Fatal(err)
+			}
+		}
+		iconFixture(t, s.Store, tn, 100, now.Add(-25*time.Hour))
+	}
+	n, err := Sweep(t.Context(), s, now)
+	if err != nil || n != 5 {
+		t.Fatalf("sweep=%d %v", n, err)
+	}
+	for _, tn := range tenants {
+		for i := 0; i < 50; i++ {
+			assertIcon(t, s.Store, tn, fmt.Sprintf("https://%s/u/icons/%064x.png", tn.CanonicalHost, i), true)
+		}
+		assertIcon(t, s.Store, tn, fmt.Sprintf("https://%s/u/icons/%064x.png", tn.CanonicalHost, 100), false)
+		if s.lists[tn.ID] != 1 {
+			t.Errorf("tenant %s connection lists=%d, want 1", tn.ID, s.lists[tn.ID])
+		}
+	}
+	for _, limit := range s.limits {
+		if limit > 100 {
+			t.Errorf("icon page limit=%d, want <=100", limit)
+		}
+	}
+	if len(s.limits) != 3 {
+		t.Errorf("icon page calls=%d, want 3", len(s.limits))
+	}
+}
+
+func TestSweepIconOrphanDoesNotStopCleanup(t *testing.T) {
+	s := memory.New()
+	tn := &store.Tenant{ID: "live", Name: "live", CanonicalHost: "live.example"}
+	if err := s.Tenants().Create(t.Context(), tn); err != nil {
+		t.Fatal(err)
+	}
+	now := time.Now().UTC()
+	// A plugin may retain an icon even after its owning tenant has disappeared.
+	orphan := &store.Tenant{ID: "deleted", CanonicalHost: "deleted.example"}
+	orphanURL := iconFixture(t, s, orphan, 1, now.Add(-26*time.Hour))
+	unused := iconFixture(t, s, tn, 2, now.Add(-25*time.Hour))
+	n, err := Sweep(t.Context(), s, now)
+	if err != nil || n != 2 {
+		t.Fatalf("sweep=%d %v", n, err)
+	}
+	assertIcon(t, s, orphan, orphanURL, false)
+	assertIcon(t, s, tn, unused, false)
+}
+
+type tenantLookupFailure struct {
+	*memory.Store
+	err error
+}
+
+func (s tenantLookupFailure) Tenants() store.Tenants {
+	return failingTenantLookup{s.Store.Tenants(), s.err}
+}
+
+type failingTenantLookup struct {
+	store.Tenants
+	err error
+}
+
+func (r failingTenantLookup) Get(context.Context, string) (*store.Tenant, error) { return nil, r.err }
+func TestSweepIconTenantLookupFailurePreservesRows(t *testing.T) {
+	s := memory.New()
+	tn := &store.Tenant{ID: "t", CanonicalHost: "t.example"}
+	now := time.Now().UTC()
+	u := iconFixture(t, s, tn, 1, now.Add(-25*time.Hour))
+	failure := errors.New("tenant lookup failed")
+	n, err := Sweep(t.Context(), tenantLookupFailure{s, failure}, now)
+	if n != 0 || !errors.Is(err, failure) {
+		t.Fatalf("sweep=%d %v", n, err)
+	}
+	assertIcon(t, s, tn, u, true)
 }

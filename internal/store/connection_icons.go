@@ -23,13 +23,21 @@ func (v *ConnectionIcon) Clone() *ConnectionIcon {
 	return &out
 }
 
+// ConnectionIconCursor marks an exclusive position in (created_at, tenant_id, id) order.
+type ConnectionIconCursor struct {
+	CreatedAt    time.Time
+	TenantID, ID string
+}
+
 type ConnectionIcons interface {
 	Put(context.Context, *ConnectionIcon) error
 	Get(context.Context, string, string) (*ConnectionIcon, error)
 	Delete(context.Context, string, string) error
 	Count(context.Context, string) (int, error)
-	// ListOlderThan returns metadata only, oldest first, with a strict cutoff.
-	ListOlderThan(context.Context, time.Time, int) ([]*ConnectionIcon, error)
+	// ListOlderThan returns metadata only in (created_at, tenant_id, id) order,
+	// strictly before the cutoff and after the cursor (nil starts at the beginning).
+	// The limit must be between 1 and 100.
+	ListOlderThan(context.Context, time.Time, *ConnectionIconCursor, int) ([]*ConnectionIcon, error)
 }
 
 var ErrConnectionIconsUnavailable = errors.New("store: connection icons unavailable")
@@ -63,4 +71,12 @@ func ValidateConnectionIcon(v *ConnectionIcon) error {
 		return nil
 	}
 	return ErrInvalid
+}
+
+// ValidateConnectionIconListLimit bounds cleanup pages, including plugin responses.
+func ValidateConnectionIconListLimit(limit int) error {
+	if limit < 1 || limit > 100 {
+		return ErrInvalid
+	}
+	return nil
 }

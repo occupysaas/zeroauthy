@@ -43,10 +43,13 @@ func (r iconProxy) Count(ctx context.Context, tid string) (int, error) {
 	}
 	return p.Count(ctx, tid)
 }
-func (r iconProxy) ListOlderThan(ctx context.Context, before time.Time, limit int) ([]*store.ConnectionIcon, error) {
+func (r iconProxy) ListOlderThan(ctx context.Context, before time.Time, after *store.ConnectionIconCursor, limit int) ([]*store.ConnectionIcon, error) {
+	if err := store.ValidateConnectionIconListLimit(limit); err != nil {
+		return nil, err
+	}
 	p, e := store.IconStore(ctx, r.s)
 	if e != nil {
 		return nil, e
 	}
-	return p.ListOlderThan(ctx, before, limit)
+	return p.ListOlderThan(ctx, before, after, limit)
 }

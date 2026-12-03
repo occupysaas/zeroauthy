@@ -86,49 +86,55 @@ func Sweep(ctx context.Context, s store.Store, now time.Time) (int, error) {
 	if err != nil {
 		return 0, err
 	}
+
 	before := now.Add(-24 * time.Hour)
-	total, retained := 0, 0
+	total := 0
+	var after *store.ConnectionIconCursor
+	type tenantReferences struct {
+		origin  string
+		missing bool
+		urls    map[string]bool
+	}
+	tenants := map[string]tenantReferences{}
 	for {
 		if err := ctx.Err(); err != nil {
 			return total, err
 		}
-		// ListOlderThan has no cursor or offset. Grow the oldest prefix past
-		// retained rows, processing at most 100 new records per batch. A fixed
-		// limit would loop forever on 100 referenced records and starve later ones.
-		limit := retained + 100
-		rows, err := icons.ListOlderThan(ctx, before, limit)
+		rows, err := icons.ListOlderThan(ctx, before, after, 100)
 		if errors.Is(err, store.ErrConnectionIconsUnavailable) {
 			return total, nil
 		}
 		if err != nil {
 			return total, err
 		}
-		if len(rows) <= retained {
-			return total, nil
-		}
-		batch := rows[retained:]
-		done := len(rows) < limit
-		for _, v := range batch {
+		for _, v := range rows {
 			if err := ctx.Err(); err != nil {
 				return total, err
 			}
-			tn, err := s.Tenants().Get(ctx, v.TenantID)
-			if err != nil {
-				return total, err
+			after = &store.ConnectionIconCursor{CreatedAt: v.CreatedAt, TenantID: v.TenantID, ID: v.ID}
+			refs, ok := tenants[v.TenantID]
+			if !ok {
+				tn, err := s.Tenants().Get(ctx, v.TenantID)
+				if errors.Is(err, store.ErrNotFound) {
+					// Plugins may retain rows after a tenant is removed.
+					refs.missing = true
+				} else if err != nil {
+					return total, err
+				} else {
+					refs.origin = tenant.CanonicalOrigin(tn)
+					refs.urls, err = referenceURLs(ctx, s, v.TenantID)
+					if err != nil {
+						return total, err
+					}
+				}
+				tenants[v.TenantID] = refs
 			}
 			ext := map[string]string{"image/png": "png", "image/jpeg": "jpg", "image/webp": "webp"}[v.ContentType]
 			// Unknown types or an absent canonical origin cannot be matched safely.
-			if ext == "" || tenant.CanonicalOrigin(tn) == "" {
-				retained++
+			if !refs.missing && (ext == "" || refs.origin == "") {
 				continue
 			}
-			u := tenant.CanonicalOrigin(tn) + "/u/icons/" + v.ID + "." + ext
-			used, err := referenced(ctx, s, v.TenantID, u)
-			if err != nil {
-				return total, err
-			}
-			if used {
-				retained++
+			if refs.urls[refs.origin+"/u/icons/"+v.ID+"."+ext] {
 				continue
 			}
 			err = icons.Delete(ctx, v.TenantID, v.ID)
@@ -140,8 +146,31 @@ func Sweep(ctx context.Context, s store.Store, now time.Time) (int, error) {
 			}
 			total++
 		}
-		if done {
+		if len(rows) < 100 {
 			return total, nil
+		}
+	}
+}
+
+// referenceURLs loads each page of a tenant's connections once per sweep.
+func referenceURLs(ctx context.Context, s store.Store, tid string) (map[string]bool, error) {
+	urls := map[string]bool{}
+	for offset := 0; ; {
+		if err := ctx.Err(); err != nil {
+			return nil, err
+		}
+		rows, total, err := s.Connections().List(ctx, tid, store.ConnectionFilter{}, store.Page{Offset: offset, Limit: 100})
+		if err != nil {
+			return nil, err
+		}
+		for _, c := range rows {
+			if u, ok := c.Extra["icon_url"].(string); ok {
+				urls[u] = true
+			}
+		}
+		offset += len(rows)
+		if len(rows) == 0 || offset >= total {
+			return urls, nil
 		}
 	}
 }

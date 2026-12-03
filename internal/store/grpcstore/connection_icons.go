@@ -42,6 +42,7 @@ func (c *Client) CheckConnectionIconsSupport(ctx context.Context) error {
 type iconArgs struct {
 	TenantID, ID string
 	Before       time.Time
+	After        *store.ConnectionIconCursor
 	Limit        int
 	Row          *store.ConnectionIcon
 }
@@ -88,8 +89,11 @@ func (r connectionIcons) Count(ctx context.Context, tid string) (int, error) {
 	v, e := r.call(ctx, "Count", iconArgs{TenantID: tid})
 	return v.Total, e
 }
-func (r connectionIcons) ListOlderThan(ctx context.Context, before time.Time, limit int) ([]*store.ConnectionIcon, error) {
-	v, e := r.call(ctx, "ListOlderThan", iconArgs{Before: before, Limit: limit})
+func (r connectionIcons) ListOlderThan(ctx context.Context, before time.Time, after *store.ConnectionIconCursor, limit int) ([]*store.ConnectionIcon, error) {
+	if err := store.ValidateConnectionIconListLimit(limit); err != nil {
+		return nil, err
+	}
+	v, e := r.call(ctx, "ListOlderThan", iconArgs{Before: before, After: after, Limit: limit})
 	return v.Rows, e
 }
 func (s *Server) ConnectionIconsCapabilities(ctx context.Context, _ *storev1.PingRequest) (*storev1.EventsCapabilitiesResult, error) {
@@ -122,7 +126,7 @@ func (s *Server) ConnectionIconsCall(ctx context.Context, q *storev1.CIBACallReq
 		case "Count":
 			out.Total, e = r.Count(ctx, a.TenantID)
 		case "ListOlderThan":
-			out.Rows, e = r.ListOlderThan(ctx, a.Before, a.Limit)
+			out.Rows, e = r.ListOlderThan(ctx, a.Before, a.After, a.Limit)
 		default:
 			return status.Error(codes.Unimplemented, "unknown connection icon method")
 		}
