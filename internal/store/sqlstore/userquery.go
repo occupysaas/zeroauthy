@@ -55,12 +55,14 @@ func (b *queryBuilder) lower(expr string) string {
 }
 
 // leaf returns a condition that may be NULL. Beneath a NOT it is wrapped
-// into a strict boolean, so NOT stays a plain negation. Elsewhere it is left
-// bare so the planner can use an index: without NOT, AND and OR are monotone
-// and WHERE already treats NULL as false, so the bare form selects the same
-// rows.
+// into a strict boolean, so NOT stays a plain negation. On PostgreSQL it is
+// otherwise left bare so the planner can use an index: without NOT, AND and
+// OR are monotone and WHERE already treats NULL as false, so the bare form
+// selects the same rows. MySQL and SQLite keep the wrapper everywhere: MySQL
+// turns a bare EXISTS over JSON_TABLE into a semijoin that evaluates
+// JSON_TYPE before it has a row ("The document is empty").
 func (b *queryBuilder) leaf(cond string) string {
-	if b.negated > 0 {
+	if b.negated > 0 || b.d.name != "postgres" {
 		return "(CASE WHEN " + cond + " THEN 1 ELSE 0 END = 1)"
 	}
 	return "(" + cond + ")"
