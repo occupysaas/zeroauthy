@@ -16,6 +16,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/zeroauthy/zeroauthy/internal/connicons"
 	"github.com/zeroauthy/zeroauthy/internal/connrules"
 	"github.com/zeroauthy/zeroauthy/internal/federation"
 	"github.com/zeroauthy/zeroauthy/internal/federation/rules"
@@ -571,6 +572,7 @@ func (h *Handlers) UpdateConnection(w http.ResponseWriter, r *http.Request, id s
 		}
 	}
 	var out *store.Connection
+	var oldIconURL string
 	err = h.Store.WithTx(r.Context(), func(tx store.Store) error {
 		h := h.withKeyStore(tx)
 		_ = h
@@ -584,6 +586,7 @@ func (h *Handlers) UpdateConnection(w http.ResponseWriter, r *http.Request, id s
 		if err := federation.RequireMicrosoftConnection(r.Context(), tx, c); err != nil {
 			return err
 		}
+		oldIconURL, _ = c.Extra["icon_url"].(string)
 		spec := connrules.FromConnection(c)
 		if set["is_domain_connection"] {
 			spec.IsDomainConnection = patch.IsDomainConnection
@@ -690,6 +693,9 @@ func (h *Handlers) UpdateConnection(w http.ResponseWriter, r *http.Request, id s
 		h.failTx(w, r, "update connection", err)
 		return
 	}
+	if nextIconURL, _ := out.Extra["icon_url"].(string); oldIconURL != nextIconURL {
+		h.releaseConnectionIcon(r, tn, oldIconURL)
+	}
 	view, err := h.connectionView(r, out, false)
 	if err != nil {
 		Fail(w, internalError(h, r, "update connection", err))
@@ -711,13 +717,17 @@ func (h *Handlers) DeleteConnection(w http.ResponseWriter, r *http.Request, id s
 	vaulted := h.connectedAccounts(ctx, tid, func(repo store.TokenVaultStore) ([]*store.ConnectedAccount, error) {
 		return repo.ListConnectedAccountsByConnection(ctx, tid, id)
 	})
-	var snapshot *store.Connection
-	if len(vaulted) > 0 {
-		snapshot, _ = h.Store.Connections().Get(ctx, tid, id)
+	snapshot, snapshotErr := h.Store.Connections().Get(ctx, tid, id)
+	if snapshotErr != nil && !errors.Is(snapshotErr, store.ErrNotFound) {
+		h.log().ErrorContext(ctx, "management API: read connection for icon cleanup", "err", snapshotErr)
 	}
 	err := h.Store.Connections().Delete(ctx, tid, id)
 	if err == nil {
 		h.revokeConnectedAccounts(ctx, vaulted, snapshot)
+		if snapshot != nil {
+			iconURL, _ := snapshot.Extra["icon_url"].(string)
+			h.releaseConnectionIcon(r, resolved(r), iconURL)
+		}
 	}
 	w.Header().Set("Cache-Control", "no-store")
 	switch {
@@ -946,4 +956,11 @@ func (h *Handlers) DeleteConnectionUsersByEmail(w http.ResponseWriter, r *http.R
 	}
 	w.Header().Set("Cache-Control", "no-store")
 	w.WriteHeader(http.StatusNoContent)
+}
+
+// releaseConnectionIcon is best-effort maintenance after a committed mutation.
+func (h *Handlers) releaseConnectionIcon(r *http.Request, t *store.Tenant, iconURL string) {
+	if err := connicons.ReleaseIfUnused(r.Context(), h.Store, t, iconURL); err != nil {
+		h.log().ErrorContext(r.Context(), "management API: release connection icon", "err", err)
+	}
 }

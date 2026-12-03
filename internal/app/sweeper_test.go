@@ -491,3 +491,23 @@ func TestSweepOrphanTokens(t *testing.T) {
 		t.Fatalf("owned token removed: %v", err)
 	}
 }
+
+func TestSweepConnectionIcon(t *testing.T) {
+	st := memory.New()
+	now := time.Now().UTC()
+	tn := &store.Tenant{ID: "icons", Name: "icons", CanonicalHost: "icons.example"}
+	if err := st.Tenants().Create(t.Context(), tn); err != nil {
+		t.Fatal(err)
+	}
+	id := fmt.Sprintf("%064x", 1)
+	if err := st.ConnectionIcons().Put(t.Context(), &store.ConnectionIcon{TenantID: tn.ID, ID: id, ContentType: "image/png", Data: []byte{1}, CreatedAt: now.Add(-25 * time.Hour)}); err != nil {
+		t.Fatal(err)
+	}
+	n, err := sweep(t.Context(), st, now)
+	if err != nil || n != 1 {
+		t.Fatalf("sweep=%d %v", n, err)
+	}
+	if _, err := st.ConnectionIcons().Get(t.Context(), tn.ID, id); !errors.Is(err, store.ErrNotFound) {
+		t.Fatalf("icon retained: %v", err)
+	}
+}
