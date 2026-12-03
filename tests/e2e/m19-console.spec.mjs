@@ -1,5 +1,6 @@
 // Local fallback runtime assertions, not live-observed Auth0 parity.
 import { test, expect } from '@playwright/test';
+import { openSection } from './console-nav.mjs';
 import { ManagementClient } from 'auth0';
 const m = new ManagementClient({ domain: 'localhost:8443', clientId: 'e2e-m17-admin', clientSecret: 'e2e-m17-admin-secret-not-for-production' });
 const tenantSettings = tenant => `https://system.localhost:8443/api/console/tenants/${tenant}/api/v2/tenants/settings`;
@@ -83,12 +84,12 @@ test('settings, automatic blocks, breach refusal and hosted challenge replay', a
       const response = await route.fetch(); received(); await held;
       await route.fulfill({ response }); delivered();
     });
-    await page.getByRole('navigation', { name: 'Sections' }).getByRole('link', { name: 'Tenant settings', exact: true }).click();
+    await openSection(page, 'Tenant settings', { exact: true });
     await started;
     await page.getByRole('button', { name: 'Switch tenant' }).click();
     await page.getByRole('menuitem').filter({ hasText: 'cli' }).click();
     const otherResponse = page.waitForResponse(response => response.url() === tenantSettings('cli') && response.request().method() === 'GET');
-    await page.getByRole('navigation', { name: 'Sections' }).getByRole('link', { name: 'Tenant settings', exact: true }).click();
+    await openSection(page, 'Tenant settings', { exact: true });
     expect((await otherResponse).ok()).toBe(true);
     await expect(page.locator('#friendly_name')).not.toHaveValue('M19 Browser');
     const otherName = await page.locator('#friendly_name').inputValue();

@@ -44,11 +44,12 @@ function tip(s: Section): string | undefined {
   return isPlanned(s) ? t('plannedTip', { when: t(plannedWhenKey(s.status)), apis: s.status.api.join(', ') }) : undefined
 }
 
-// Groups collapse one at a time and stay as the operator left them; the
-// group holding the current page always shows, so its mark is never hidden.
+// Groups start collapsed, expand one at a time and stay as the operator left
+// them; the group holding the current page always shows, so its mark is
+// never hidden.
 const prefs = usePreferencesStore()
 function groupOpen(g: { group?: string; items: Section[] }): boolean {
-  return !g.group || !prefs.collapsedGroups.includes(g.group) || g.items.some((s) => s.key === current.value)
+  return !g.group || prefs.openGroups.includes(g.group) || g.items.some((s) => s.key === current.value)
 }
 
 // On wide screens the sidebar can be closed; the header's ☰ reopens it.
@@ -181,14 +182,14 @@ watch(() => route.fullPath, close)
               <button
                 v-if="s.key === 'home'"
                 type="button"
-                class="cursor-pointer rounded border-0 bg-transparent px-2.5 text-lg text-text hover:bg-active max-md:hidden"
+                class="flex cursor-pointer items-center rounded border-0 bg-transparent px-2.5 text-text hover:bg-active max-md:hidden"
                 aria-controls="sections-nav"
                 aria-expanded="true"
                 :aria-label="t('sidebar.collapse')"
                 :title="t('sidebar.collapse')"
                 @click="closeSidebar"
               >
-                <span aria-hidden="true">‹</span>
+                <svg aria-hidden="true" class="size-4 shrink-0" viewBox="0 0 16 16"><path d="M2 3v10M14 8H5M9 4L5 8l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
               </button>
             </li>
           </template>

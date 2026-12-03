@@ -9,6 +9,7 @@
 // created with "Send a verification email" is read from E2E_MAIL_DIR like
 // m7-reset does.
 import { test, expect } from '@playwright/test';
+import { openSection } from './console-nav.mjs';
 import { readdir, readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 
@@ -87,7 +88,7 @@ test('an operator manages a user in the console', async ({ page, browser }) => {
   await page.waitForURL(/\/admin\/t\/e2e\/$/);
 
   // 2. Create a user, with a verification email.
-  await nav.getByRole('link', { name: 'Users' }).click();
+  await openSection(page, 'Users');
   await page.waitForURL(/\/admin\/t\/e2e\/users$/);
   await page.getByRole('link', { name: 'Create user' }).click();
   await page.waitForURL(/\/admin\/t\/e2e\/users\/new$/);

@@ -1,9 +1,10 @@
 // The sidebar's per-browser state: whether it is closed, and which section
-// groups are collapsed. Like the theme it is a convenience, so storage
-// errors are ignored and a bad value reads as the default (all open).
+// groups the operator expanded. Like the theme it is a convenience, so
+// storage errors are ignored and a bad value reads as the default (all
+// groups collapsed). The older collapsed-groups key is no longer read.
 
 const SIDEBAR = 'zeroauthy.console.sidebar'
-const GROUPS = 'zeroauthy.console.navGroups'
+const GROUPS = 'zeroauthy.console.navGroupsOpen'
 
 export function savedSidebarCollapsed(): boolean {
   try {
@@ -22,7 +23,7 @@ export function saveSidebarCollapsed(v: boolean): void {
   }
 }
 
-export function savedCollapsedGroups(): string[] {
+export function savedOpenGroups(): string[] {
   try {
     const v: unknown = JSON.parse(window.localStorage.getItem(GROUPS) ?? '[]')
     return Array.isArray(v) && v.every((g) => typeof g === 'string') ? v : []
@@ -31,7 +32,7 @@ export function savedCollapsedGroups(): string[] {
   }
 }
 
-export function saveCollapsedGroups(g: string[]): void {
+export function saveOpenGroups(g: string[]): void {
   try {
     if (g.length) window.localStorage.setItem(GROUPS, JSON.stringify(g))
     else window.localStorage.removeItem(GROUPS)

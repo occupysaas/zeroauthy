@@ -1,6 +1,7 @@
 // Plan 18: a real console operator imports hashes, examines errors, exports
 // a file and sends verification mail; imported users sign in through the SPA.
 import { test, expect } from '@playwright/test';
+import { openSection } from './console-nav.mjs';
 import { readFile, readdir } from 'node:fs/promises';
 import { gunzipSync } from 'node:zlib';
 
@@ -21,7 +22,7 @@ test('an operator imports and exports users and sends verification email', async
   await page.fill('#password', 'Operator-Password-2026');
   await page.click('button[type=submit]');
   await page.waitForURL(/\/admin\/t\/e2e\/$/);
-  await page.getByRole('navigation', { name: 'Sections' }).getByRole('link', { name: 'Users' }).click();
+  await openSection(page, 'Users');
   await page.getByRole('link', { name: 'Import and export' }).click();
   await page.locator('#import-file').setInputFiles(fixtureURL.pathname);
   await page.selectOption('#import-connection', { label: 'Username-Password-Authentication' });
@@ -68,7 +69,7 @@ test('an operator imports and exports users and sends verification email', async
   for (const record of fixture.slice(0, 4)) expect(csv).toContain(record.email);
   expect(csv).not.toContain('$2a$');
 
-  await page.getByRole('navigation', { name: 'Sections' }).getByRole('link', { name: 'Users' }).click();
+  await openSection(page, 'Users');
   await page.getByRole('link', { name: fixture[0].email, exact: true }).click();
   await page.getByRole('button', { name: 'Send verification email', exact: true }).click();
   await expect(page.getByRole('status').filter({ hasText: 'Verification email queued' })).toBeVisible();

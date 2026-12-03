@@ -93,9 +93,9 @@ describe('preferences sidebar state', () => {
       setActivePinia(createPinia())
       const p = usePreferencesStore()
       expect(p.sidebarCollapsed).toBe(false)
-      expect(p.collapsedGroups).toEqual([])
+      expect(p.openGroups).toEqual([])
       expect(() => p.toggleGroup('navGroup.security')).not.toThrow()
-      expect(p.collapsedGroups).toEqual(['navGroup.security'])
+      expect(p.openGroups).toEqual(['navGroup.security'])
       expect(() => p.setSidebarCollapsed(true)).not.toThrow()
     } finally {
       get.mockRestore()
@@ -103,12 +103,12 @@ describe('preferences sidebar state', () => {
     }
   })
 
-  it('reads malformed group state as none collapsed', () => {
-    window.localStorage.setItem('zeroauthy.console.navGroups', '{"x":1}')
+  it('reads malformed group state as all collapsed', () => {
+    window.localStorage.setItem('zeroauthy.console.navGroupsOpen', '{"x":1}')
     setActivePinia(createPinia())
-    expect(usePreferencesStore().collapsedGroups).toEqual([])
-    window.localStorage.setItem('zeroauthy.console.navGroups', '[1,"navGroup.security"]')
+    expect(usePreferencesStore().openGroups).toEqual([])
+    window.localStorage.setItem('zeroauthy.console.navGroupsOpen', '[1,"navGroup.security"]')
     setActivePinia(createPinia())
-    expect(usePreferencesStore().collapsedGroups).toEqual([])
+    expect(usePreferencesStore().openGroups).toEqual([])
   })
 })

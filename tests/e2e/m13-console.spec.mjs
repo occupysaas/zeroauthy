@@ -5,6 +5,7 @@
 // reloads a deep link, switches tenant and signs out. Without a base domain
 // the system host comes from server.system_host (system.localhost:8443).
 import { test, expect } from '@playwright/test';
+import { openSection } from './console-nav.mjs';
 
 const ADMIN = 'https://system.localhost:8443/admin/';
 const EMAIL = 'operator@e2e.local';
@@ -43,7 +44,7 @@ test('an operator manages applications in the console', async ({ page }) => {
   const detail = page.getByRole('dialog', { name: 'Console app', exact: true });
 
   // 3. Create an application.
-  await page.getByRole('navigation', { name: 'Sections' }).getByRole('link', { name: 'Applications' }).click();
+  await openSection(page, 'Applications');
   await page.waitForURL(/\/admin\/t\/e2e\/applications$/);
   await expect(page.getByRole('link', { name: 'E2E SPA' })).toBeVisible();
   await page.getByRole('link', { name: 'Create application' }).click();
@@ -98,24 +99,25 @@ test('an operator manages applications in the console', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'E2E SPA' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Console app' })).toHaveCount(0);
 
-  // 7b. The sidebar: groups collapse independently and stay collapsed
-  //     across a reload; the sidebar closes and the header's ☰ reopens it.
+  // 7b. The sidebar: groups start collapsed, expand independently and stay
+  //     expanded across a reload; the sidebar closes and the header's ☰
+  //     reopens it.
   const sections = page.getByRole('navigation', { name: 'Sections' });
   const security = sections.getByRole('button', { name: 'Security', exact: true });
-  await expect(security).toHaveAttribute('aria-expanded', 'true');
-  await security.click();
   await expect(security).toHaveAttribute('aria-expanded', 'false');
   await expect(sections.getByRole('link', { name: 'Network ACLs' })).toBeHidden();
-  await expect(sections.getByRole('button', { name: 'Monitoring', exact: true })).toHaveAttribute('aria-expanded', 'true');
+  await security.click();
+  await expect(security).toHaveAttribute('aria-expanded', 'true');
+  await expect(sections.getByRole('link', { name: 'Network ACLs' })).toBeVisible();
+  await expect(sections.getByRole('button', { name: 'Monitoring', exact: true })).toHaveAttribute('aria-expanded', 'false');
   await page.reload();
-  await expect(security).toHaveAttribute('aria-expanded', 'false');
+  await expect(security).toHaveAttribute('aria-expanded', 'true');
   await sections.getByRole('button', { name: 'Close sidebar' }).click();
   await expect(sections).toBeHidden();
   await page.reload();
   await expect(sections).toBeHidden();
   await page.getByRole('button', { name: 'Open sidebar' }).click();
   await expect(sections).toBeVisible();
-  await security.click();
 
   // 7c. Create actions are standard buttons that open modals over the list,
   //     and tabbed pages keep the tab in the URL.
@@ -129,16 +131,16 @@ test('an operator manages applications in the console', async ({ page }) => {
   await expect(page.locator('main h1')).toHaveText('Network ACLs');
   await aclDialog.getByRole('button', { name: 'Cancel' }).click();
   await page.waitForURL(/\/admin\/t\/e2e\/network-acls$/);
-  await sections.getByRole('link', { name: 'Forms' }).click();
+  await openSection(page, 'Forms');
   await page.getByRole('tab', { name: 'Flows', exact: true }).click();
   await page.waitForURL(/\/admin\/t\/e2e\/forms\?tab=flows$/);
-  await sections.getByRole('link', { name: 'Applications' }).click();
+  await openSection(page, 'Applications');
   await page.waitForURL(/\/admin\/t\/e2e\/applications$/);
 
   // 7d. Provider buttons: the social type typeahead previews each provider's
   //     login button with its logo; the edit view shows the type read-only
   //     and takes an uploaded icon, served from the tenant's own host.
-  await sections.getByRole('link', { name: 'Social', exact: true }).click();
+  await openSection(page, 'Social', { exact: true });
   await page.getByRole('link', { name: 'Create social connection' }).click();
   await page.waitForURL(/\/admin\/t\/e2e\/social\/new$/);
   const socialDialog = page.getByRole('dialog');
@@ -177,7 +179,7 @@ test('an operator manages applications in the console', async ({ page }) => {
   // The settings are a modal over the list; close it before using the header.
   await page.keyboard.press('Escape');
   await page.waitForURL(/\/admin\/t\/e2e\/social$/);
-  await sections.getByRole('link', { name: 'Applications' }).click();
+  await openSection(page, 'Applications');
   await page.waitForURL(/\/admin\/t\/e2e\/applications$/);
 
   // 8. Switch tenant, keeping the section: the system tenant answers on

@@ -7,6 +7,7 @@
 // database `login` script is tried, and the configuration value it prints and
 // returns is masked. Deleting the connection deletes its user.
 import { test, expect } from '@playwright/test';
+import { openSection } from './console-nav.mjs';
 
 const ADMIN = 'https://system.localhost:8443/admin/';
 const EMAIL = 'operator-m15@e2e.local';
@@ -52,7 +53,7 @@ test('an operator manages a database connection and its users', async ({ page })
   await page.waitForURL(/\/admin\/t\/e2e\/$/);
 
   // 2. Create a database connection.
-  await nav.getByRole('link', { name: 'Database' }).click();
+  await openSection(page, 'Database');
   await page.waitForURL(/\/admin\/t\/e2e\/connections$/);
   await expect(page.getByRole('link', { name: 'Username-Password-Authentication' })).toBeVisible();
   await page.getByRole('link', { name: 'Create connection' }).click();
