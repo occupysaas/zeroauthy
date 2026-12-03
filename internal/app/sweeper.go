@@ -6,6 +6,7 @@ import (
 	"time"
 
 	"github.com/zeroauthy/zeroauthy/internal/actions"
+	"github.com/zeroauthy/zeroauthy/internal/connicons"
 	"github.com/zeroauthy/zeroauthy/internal/jobs"
 	"github.com/zeroauthy/zeroauthy/internal/logout"
 	"github.com/zeroauthy/zeroauthy/internal/logs"
@@ -143,6 +144,7 @@ func sweep(ctx context.Context, st store.Store, now time.Time, notifications ...
 		del    func(context.Context, time.Time) (int, error)
 		before time.Time
 	}{
+		{func(ctx context.Context, now time.Time) (int, error) { return connicons.Sweep(ctx, st, now) }, now},
 		{st.AuthTransactions().DeleteExpired, now},
 		{expireSessions, now},
 		{st.AuthCodes().DeleteExpired, now.Add(-codeRetention)},

@@ -1,6 +1,10 @@
 /* zeroauthy console: Tailwind, theme tokens and component classes. Light by
    default, dark with the system preference or an explicit choice. */
 @import 'tailwindcss';
+/* The committed build output must not feed class detection: its copied
+   provider SVGs contain words like fill-rule, which made each build differ
+   from the one before. */
+@source not '../../dist';
 
 @font-face {
   font-family: 'Glacial Indifference';
@@ -95,6 +99,16 @@
   --warn-border: #a37f22;
   --focus: #7aa7ff;
   color-scheme: dark;
+}
+
+/* Black-only provider marks (ProviderLogo) turn white on dark surfaces. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .provider-logo-mono {
+    filter: invert(1);
+  }
+}
+:root[data-theme='dark'] .provider-logo-mono {
+  filter: invert(1);
 }
 
 @theme inline {

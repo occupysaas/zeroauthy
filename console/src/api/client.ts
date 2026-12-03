@@ -227,7 +227,7 @@ export class Api {
     private baseDomain = '',
   ) {}
 
-  // body is JSON, or a FormData sent as multipart (its boundary is the browser's).
+  // body is JSON, a raw Blob, or multipart FormData (with a browser boundary).
   private async request<T>(origin: string, method: string, path: string, opts: RequestOptions = {}): Promise<T> {
     const url = new URL(path, origin)
     for (const [k, v] of Object.entries(opts.query ?? {})) {
@@ -235,11 +235,12 @@ export class Api {
     }
     const headers: Record<string, string> = { Authorization: 'Bearer ' + (await this.token()) }
     const form = typeof FormData !== 'undefined' && opts.body instanceof FormData
-    if (opts.body !== undefined && !form) headers['Content-Type'] = 'application/json'
+    const blob = typeof Blob !== 'undefined' && opts.body instanceof Blob
+    if (opts.body !== undefined && !form) headers['Content-Type'] = blob ? (opts.body as Blob).type : 'application/json'
     const res = await this.fetchFn(url.toString(), {
       method,
       headers,
-      body: opts.body === undefined ? undefined : form ? (opts.body as FormData) : JSON.stringify(opts.body),
+      body: opts.body === undefined ? undefined : form || blob ? (opts.body as FormData | Blob) : JSON.stringify(opts.body),
     })
     if (res.status === 204) return undefined as T
     const body = (await res.json().catch(() => null)) as unknown
@@ -984,6 +985,10 @@ export class Api {
 
   createConnection(t: SystemTenant, body: ConnectionCreate): Promise<Connection> {
     return this.tenantRequest(t, 'POST', '/api/v2/connections', { body })
+  }
+
+  uploadConnectionIcon(t: SystemTenant, file: File): Promise<{ icon_url: string }> {
+    return this.request(this.systemOrigin, 'POST', `/api/system/tenants/${encodeURIComponent(t.name)}/connection-icons`, { body: file })
   }
 
   updateConnection(t: SystemTenant, id: string, body: ConnectionUpdate): Promise<Connection> {

@@ -46,7 +46,13 @@ func TestRenderLogin(t *testing.T) {
 	}
 	csp := h.Get("Content-Security-Policy")
 	checkNonce(t, csp, body)
-	for _, want := range []string{"default-src 'none'", "frame-ancestors 'none'", "form-action 'self'", "img-src https:"} {
+	nonce := nonceAttr.FindStringSubmatch(body)[1]
+	wantCSP := "default-src 'none'; script-src 'nonce-" + nonce + "'; style-src 'nonce-" + nonce + "'; img-src 'self' https:; form-action 'self'; frame-ancestors 'none'; base-uri 'none'"
+	if csp != wantCSP {
+		t.Fatalf("CSP=%q want %q", csp, wantCSP)
+	}
+
+	for _, want := range []string{"default-src 'none'", "frame-ancestors 'none'", "form-action 'self'", "img-src 'self' https:"} {
 		if !strings.Contains(csp, want) {
 			t.Errorf("CSP %q lacks %q", csp, want)
 		}

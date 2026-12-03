@@ -42,6 +42,20 @@ test.describe('social federation through real code exchange', () => {
   await backAtApp(page);
  });
 
+ test('login buttons show provider logos from the login host', async ({ page }) => {
+  await page.goto(authorize());
+  for (const [name, file] of [['Continue with Google', 'google-oauth2.svg'], ['Continue with Acme OAuth', 'generic-oauth2.svg'], ['Continue with Corp SSO', 'generic-oidc.svg']]) {
+   const img = page.getByRole('button', { name, exact: true }).locator('img');
+   await expect(img).toHaveAttribute('alt', '');
+   const src = await img.getAttribute('src');
+   expect(src.startsWith(`/u/assets/providers/${file}?v=`)).toBe(true);
+   const res = await page.request.get(new URL(src, page.url()).toString());
+   expect(res.status()).toBe(200);
+   expect(res.headers()['content-type']).toBe('image/svg+xml');
+   expect(await img.evaluate((el) => el.complete && el.naturalWidth > 0)).toBe(true);
+  }
+ });
+
  test('keyboard: social buttons follow the password form', async ({ page }) => {
   await page.goto(authorize());
   await page.locator('#password').focus();

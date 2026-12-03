@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import { computed, reactive, ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
+import IconField from '../social/IconField.vue'
+import ProviderButton from '../social/ProviderButton.vue'
 import type { Connection, SystemTenant } from '../../../api/client'
 import { errorMessage, useServices } from '../../../context'
 import Banner from '../../../ui/Banner.vue'
@@ -7,11 +10,13 @@ import Button from '../../../ui/Button.vue'
 import Field from '../../../ui/Field.vue'
 import StoredMark from '../StoredMark.vue'
 import { optionsOf, type Options } from '../social/social'
+const { t } = useI18n()
+const iconBlocked = ref(false)
 const props = defineProps<{ tenant: SystemTenant; connection: Connection }>()
 const emit = defineEmits<{ saved: [Connection] }>()
 const { api } = useServices()
 const options = computed(() => optionsOf(props.connection))
-const draft = reactive({ active: true, sync: 'on_each_login', channel: 'back_channel', scope: '', pkce: 'auto', auth: '', alg: 'RS256', aud: 'issuer', enc: '', encs: '', nonce: true, par: false, parURL: '', secret: '', metadata: '', authorization_endpoint: '', token_endpoint: '', jwks_uri: '', userinfo_endpoint: '' })
+const draft = reactive({ iconUrl: '', active: true, sync: 'on_each_login', channel: 'back_channel', scope: '', pkce: 'auto', auth: '', alg: 'RS256', aud: 'issuer', enc: '', encs: '', nonce: true, par: false, parURL: '', secret: '', metadata: '', authorization_endpoint: '', token_endpoint: '', jwks_uri: '', userinfo_endpoint: '' })
 const error = ref(''), status = ref(''), busy = ref(false)
 const endpoints = ['authorization_endpoint', 'token_endpoint', 'jwks_uri', 'userinfo_endpoint'] as const
 const signing = ['RS256', 'RS384', 'RS512', 'PS256', 'PS384', 'ES256', 'ES384']
@@ -19,6 +24,7 @@ const encryption = ['RSA-OAEP-256', 'RSA-OAEP-384', 'RSA-OAEP-512', 'ECDH-ES', '
 const stored = ['tenant_domain', 'useOauthSpecScope', 'non_persistent_attrs', 'id_token_session_expiry_supported', 'upstream_params']
 watch(() => [props.tenant.name, props.connection.id], () => {
  const o = options.value
+ draft.iconUrl = typeof o.icon_url === 'string' ? o.icon_url : ''
  draft.active = (props.connection as Connection & {authentication?:{active?:boolean}}).authentication?.active !== false
  draft.sync = String(o.set_user_root_attributes ?? 'on_each_login')
  draft.channel = props.connection.strategy === 'okta' ? 'back_channel' : String(o.type ?? 'front_channel')
@@ -32,9 +38,10 @@ watch(() => [props.tenant.name, props.connection.id], () => {
  error.value = ''; status.value = ''; busy.value = false
 }, { immediate: true })
 async function save() {
- if (busy.value || props.tenant.seeded) return
+ if (busy.value || iconBlocked.value || props.tenant.seeded) return
  error.value = ''; status.value = ''
  const opts: Options = { ...options.value, type: draft.channel, scope: draft.scope, connection_settings: { ...((options.value.connection_settings as Options | undefined) ?? {}), pkce: draft.pkce }, send_back_channel_nonce: draft.nonce }
+ if (draft.iconUrl.trim()) opts.icon_url = draft.iconUrl.trim(); else delete opts.icon_url
  delete opts.scopes; delete opts.client_secret
  opts.set_user_root_attributes = draft.sync
  if (draft.channel === 'back_channel') {
@@ -56,6 +63,8 @@ async function save() {
 <template>
  <form class="stack" @submit.prevent="save">
   <Banner v-if="error" kind="error">{{ error }}</Banner><p v-if="status" role="status">{{ status }}</p>
+  <div class="stack" data-testid="connection-type"><span class="font-bold">{{ t('social.type') }}</span><ProviderButton :strategy="connection.strategy ?? ''" :label="t(`social.strategies.${connection.strategy}`)" /></div>
+  <IconField v-model="draft.iconUrl" v-model:blocked="iconBlocked" :tenant="tenant" :strategy="connection.strategy ?? ''" :label="t(`social.strategies.${connection.strategy}`)" :disabled="busy || tenant.seeded" />
   <Field id="enterprise-client-id" label="Client ID"><input id="enterprise-client-id" :value="options.client_id" readonly /></Field>
   <Field v-if="options.domain" id="enterprise-domain" label="Okta domain"><input id="enterprise-domain" :value="options.domain" readonly /></Field>
   <Field v-if="options.discovery_url" id="enterprise-discovery" label="Discovery URL"><input id="enterprise-discovery" :value="options.discovery_url" readonly /></Field>
@@ -78,6 +87,6 @@ async function save() {
   <Field v-if="draft.enc" id="enterprise-encryption-content" label="Allowed content algorithms" hint="Space-separated; empty accepts the supported algorithms."><input id="enterprise-encryption-content" v-model="draft.encs" /></Field>
   <details><summary>Provider endpoints and metadata</summary><p>All endpoints require HTTPS. Nonempty metadata takes precedence over discovery.</p><Field v-for="key in endpoints" :id="`enterprise-${key}`" :key="key" :label="key"><input :id="`enterprise-${key}`" v-model="draft[key]" type="url" /></Field><Field id="enterprise-metadata" label="OIDC metadata (JSON)"><textarea id="enterprise-metadata" v-model="draft.metadata" rows="8" spellcheck="false" /></Field></details>
   <p v-for="key in stored.filter(key => options[key] !== undefined)" :key="key"><code>{{ key }}</code><StoredMark /></p>
-  <Button type="submit" variant="primary" :disabled="busy || tenant.seeded">Save settings</Button>
+  <Button type="submit" variant="primary" :disabled="busy || tenant.seeded || iconBlocked">Save settings</Button>
  </form>
 </template>

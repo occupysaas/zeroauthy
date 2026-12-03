@@ -79,6 +79,6 @@ func (a admin) csp() string {
 	if a.systemHost != "" {
 		connect = append(connect, "https://"+a.systemHost)
 	}
-	return "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; " +
+	return "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; font-src 'self'; " +
 		"connect-src " + strings.Join(connect, " ") + "; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; object-src 'none'"
 }

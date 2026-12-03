@@ -1132,3 +1132,7 @@ func (a mgmtAPI) GetConnectionStatus(w http.ResponseWriter, r *http.Request, id 
 func (a mgmtAPI) DeleteConnectionUsersByEmail(w http.ResponseWriter, r *http.Request, id string, p mgmtapi.DeleteConnectionUsersByEmailParams) {
 	scopedAll(w, r, func(w http.ResponseWriter, r *http.Request) { a.h.DeleteConnectionUsersByEmail(w, r, id, p) }, "delete:users")
 }
+
+func (a mgmtAPI) UploadConnectionIcon(w http.ResponseWriter, r *http.Request, tenant string) {
+	a.h.UploadConnectionIcon(w, r, tenant)
+}
