@@ -6,13 +6,13 @@ import Detail from './Detail.vue'
 import Create from './Create.vue'
 
 const icon = 'https://acme.example.test/u/icons/test.png'
-async function edit(strategy = 'github', iconUrl?: string, uploadStatus = 201) {
+async function edit(strategy = 'github', iconUrl?: string, uploadStatus = 201, seeded = false) {
   const item = connection('con_icon', { strategy, options: { client_id: 'test', ...(strategy === 'samlp' ? { signInEndpoint: 'https://idp.example.test/login' } : {}), ...(strategy === 'adfs' ? { adfs_server: 'idp.example.test' } : {}), ...(iconUrl ? { icon_url: iconUrl } : {}) } })
   return mountAt(Detail, `/t/acme/${strategy === 'github' ? 'social' : 'enterprise'}/con_icon`, c => {
     if (c.method === 'POST') return uploadStatus === 201 ? { status: 201, body: { icon_url: icon } } : apiError(uploadStatus, 'too_many_icons', 'Limit reached')
     if (c.method === 'PATCH') return { status: 200, body: { ...item, ...(c.body as object) } }
     return { status: 200, body: item }
-  })
+  }, { seeded })
 }
 async function pick(w: Awaited<ReturnType<typeof edit>>['wrapper'], file: File) {
   Object.defineProperty(w.get('input[type=file]').element, 'files', { configurable: true, value: [file] })
@@ -21,6 +21,14 @@ async function pick(w: Awaited<ReturnType<typeof edit>>['wrapper'], file: File) 
 }
 
 describe('connection icon editing', () => {
+  it('a seeded tenant can still set a social connection icon, like the rest of the form', async () => {
+    const { wrapper: w, calls } = await edit('github', undefined, 201, true)
+    expect(w.get('#connection-icon').attributes('disabled')).toBeUndefined()
+    await pick(w, new File([new Uint8Array(64)], 'icon.png', { type: 'image/png' }))
+    expect(calls.some(c => c.method === 'POST')).toBe(true)
+    expect(w.get<HTMLInputElement>('#connection-icon').element.value).toBe(icon)
+    w.unmount()
+  })
   it('upload sets icon_url using a raw system API POST and updates preview', async () => {
     const { wrapper: w, calls } = await edit()
     await pick(w, new File([new Uint8Array(1024)], 'icon.png', { type: 'image/png' }))

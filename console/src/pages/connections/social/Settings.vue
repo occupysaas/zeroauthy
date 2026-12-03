@@ -165,7 +165,7 @@ function fixed(key: string): string {
       <span class="font-bold">{{ t('social.type') }}</span>
       <ProviderButton :strategy="strategy" :label="t(`social.strategies.${strategy}`)" />
     </div>
-    <IconField v-model="draft.iconUrl" v-model:blocked="iconBlocked" :tenant="tenant" :strategy="strategy" :label="t(`social.strategies.${strategy}`)" :disabled="busy || tenant.seeded" />
+    <IconField v-model="draft.iconUrl" v-model:blocked="iconBlocked" :tenant="tenant" :strategy="strategy" :label="t(`social.strategies.${strategy}`)" :disabled="busy" />
     <Field id="social-display" :label="t('social.displayName')" :hint="t('social.displayNameHint')">
       <input id="social-display" v-model="draft.displayName" type="text" maxlength="128" autocomplete="off" aria-describedby="social-display-hint" />
     </Field>
