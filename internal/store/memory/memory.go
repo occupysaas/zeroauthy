@@ -138,6 +138,7 @@ type state struct {
 	connectedAccounts      map[key]*store.ConnectedAccount    // by (tenant, ID)
 	deviceCredentials      map[key]*store.DeviceCredential
 	hierarchyKeys          map[key]*store.HierarchyKey
+	connectionIcons        map[iconKey]*store.ConnectionIcon
 	promptRenderings       map[renderingKey]*store.PromptRendering
 	networkACLs            map[key]*store.NetworkACL           // Plan 38c, by (tenant, ID)
 	networkACLRevisions    map[string]int64                    // Plan 38c, by tenant
@@ -212,6 +213,7 @@ func New() *Store {
 		connectedAccounts:      map[key]*store.ConnectedAccount{},
 		deviceCredentials:      map[key]*store.DeviceCredential{},
 		hierarchyKeys:          map[key]*store.HierarchyKey{},
+		connectionIcons:        map[iconKey]*store.ConnectionIcon{},
 		promptRenderings:       map[renderingKey]*store.PromptRendering{},
 		networkACLs:            map[key]*store.NetworkACL{},
 		networkACLRevisions:    map[string]int64{},
