@@ -1,6 +1,7 @@
 import {test,expect} from '@playwright/test';
 import {createHash,randomBytes} from 'node:crypto';
 import {api,publish,token,fixtureFetch} from './domains/client.mjs';
+import { openSection } from './console-nav.mjs';
 const ADMIN='https://system.e2e.test/admin/';
 const PASSWORD='Domain-Operator-Password-2026';
 test.use({proxy:{server:'http://127.0.0.1:9098'}});
@@ -53,7 +54,7 @@ test('domain console: keyboard, narrow/wide, one-time secret, lost reply and sta
  await page.goto(list);await seen;
  await page.getByRole('button',{name:/^Switch tenant:/}).click();
  await page.getByRole('menuitem').filter({hasText:'Secondary domains'}).click();
- await page.getByRole('link',{name:'Custom domains',exact:true}).click();
+ await openSection(page,'Custom domains',{exact:true});
  await expect(page).toHaveURL(/t\/secondary\/custom-domains/);
  release();await fulfilled;await page.unroute('**/api/v2/custom-domains');
  await expect(page.locator('h1')).toHaveText('Custom domains');await expect(page.getByRole('link',{name:d.domain,exact:true})).toHaveCount(0);
