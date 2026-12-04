@@ -583,7 +583,10 @@ func New(d Deps) http.Handler {
 		Protection:             sharedProtection,
 		Domains:                d.Domains,
 		RestrictSharedRPIDs:    d.RestrictSharedRPIDs,
-		DomainChecker:          d.DomainChecker,
+	}
+	// A nil *Checker in the interface would compare non-nil and panic.
+	if d.DomainChecker != nil {
+		mh.DomainChecker = d.DomainChecker
 	}
 	scimDelete = mh.SCIMDeleteUser
 	flowEngine.Management = inProcessManagement(d.Store, mh)

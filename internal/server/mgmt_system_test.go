@@ -357,3 +357,15 @@ func TestSystemAPIDomainConflictsNameTheTenant(t *testing.T) {
 		t.Fatalf("own domains: %d %s", rec.Code, rec.Body)
 	}
 }
+
+// A server built without a domain checker answers the status check with
+// 503 instead of calling a nil checker (which would panic in a probe
+// goroutine and stop the process).
+func TestSystemAPIDomainStatusWithoutChecker(t *testing.T) {
+	h, st := newMgmtEnvWith(t, func(d *Deps) { d.DomainChecker = nil })
+	op, _ := operatorToken(t, st, "op@example.test")
+	rec, body := sendRaw(h, "GET", "https://"+mgmtSystemHost+"/api/system/tenants/acme/domains/status", op, nil)
+	if rec.Code != http.StatusServiceUnavailable {
+		t.Fatalf("status = %d %v, want 503", rec.Code, body)
+	}
+}
