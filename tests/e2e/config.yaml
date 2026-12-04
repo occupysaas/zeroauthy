@@ -3,6 +3,10 @@ server:
   listen: ":8443"
   # The system tenant (console, operators); required without base_domain.
   system_host: system.localhost:8443
+  # Every E2E host is on loopback: let the console's domain status check
+  # (m47-tenants) count them as working.
+  domain_check:
+    allow_private_networks: true
 storage:
   dsn: memory://
 seed: tests/e2e/seed.yaml
