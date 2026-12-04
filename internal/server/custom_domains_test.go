@@ -298,3 +298,28 @@ func TestExpiredManagedDomainReadProjection(t *testing.T) {
 		t.Fatalf("expired certificate advertised ready: %d %v", rec.Code, out)
 	}
 }
+
+// TestCustomDomainHostedMessage: on a hosted deployment (managed domains),
+// an unavailable Auth0-style custom domain points to Settings > Domains.
+func TestCustomDomainHostedMessage(t *testing.T) {
+	const hosted = "Custom domains through this API are not available on this hosted deployment. Add the domain in the console under Settings > Domains instead."
+	e := newDomainsEnv(t, customdomain.ServiceConfig{OriginDomain: "origin.example.test"})
+	for _, typ := range []string{"auth0_managed_certs", "self_managed_certs"} {
+		rec, out := e.call("POST", "", e.token, `{"domain":"id.acme.test","type":"`+typ+`"}`)
+		if rec.Code != 503 || obj(out)["message"] == hosted {
+			t.Fatalf("self-hosted %s = %d %v", typ, rec.Code, out)
+		}
+	}
+	st := memory.New()
+	svc := customdomain.NewService(st, proofDNS{}, customdomain.ServiceConfig{OriginDomain: "origin.example.test"}, time.Now, rand.Reader)
+	seed := strings.Replace(mgmtSeed, `"read:connections", "create:connections", "update:connections", "delete:connections"]`,
+		`"read:connections", "create:connections", "update:connections", "delete:connections", `+domainScopes+`]`, 1)
+	h, _ := newMgmtEnvOn(t, st, seed, func(d *Deps) { d.Domains = svc; d.HostingManaged = true })
+	e = &domainsEnv{h: h, st: st, token: clientToken(t, h, "acme.example.test", acmeMgmtAPI, "admin", "admin-s3cret")}
+	for _, typ := range []string{"auth0_managed_certs", "self_managed_certs"} {
+		rec, out := e.call("POST", "", e.token, `{"domain":"id.acme.test","type":"`+typ+`"}`)
+		if rec.Code != 503 || obj(out)["errorCode"] != "custom_domain_unavailable" || obj(out)["message"] != hosted {
+			t.Fatalf("hosted %s = %d %v", typ, rec.Code, out)
+		}
+	}
+}

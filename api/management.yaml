@@ -31811,11 +31811,14 @@ components:
     TenantDomainStatus:
       type: object
       description: The result of probing a tenant's domains.
-      required: [cname_target, domains]
+      required: [cname_target, domains, hosting_managed]
       properties:
         cname_target:
           type: string
-          description: The host a domain's CNAME record should point at (the Admin tenant host).
+          description: The host a domain's CNAME record should point at (server.domain_check.cname_target, or the Admin tenant host).
+        hosting_managed:
+          type: boolean
+          description: The hosting provider attaches tenant domains to the deployment once their CNAME is in place (hosting.managed_domains).
         domains:
           type: array
           items:

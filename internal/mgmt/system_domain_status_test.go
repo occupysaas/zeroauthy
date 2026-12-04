@@ -100,6 +100,15 @@ func TestSystemDomainStatus(t *testing.T) {
 	if rec := operatorRequest(e, "GET", "/api/system/tenants/acme/domains/status", limited, nil); rec.Code != 403 {
 		t.Fatalf("operator without acme: %d", rec.Code)
 	}
+	if out.HostingManaged {
+		t.Error("hosting_managed defaults to true")
+	}
+	h.CNAMETarget, h.HostingManaged = "cust.authrizer.com", true
+	rec = operatorRequest(e, "GET", "/api/system/tenants/acme/domains/status", raw, nil)
+	out = mgmtapi.TenantDomainStatus{}
+	if rec.Code != 200 || json.Unmarshal(rec.Body.Bytes(), &out) != nil || out.CnameTarget != "cust.authrizer.com" || !out.HostingManaged {
+		t.Fatalf("hosted: %d %s", rec.Code, rec.Body)
+	}
 	h.DomainChecker = nil
 	if rec := operatorRequest(e, "GET", "/api/system/tenants/acme/domains/status", raw, nil); rec.Code != 503 {
 		t.Fatalf("no checker: %d", rec.Code)
