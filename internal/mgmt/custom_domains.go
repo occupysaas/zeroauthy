@@ -23,6 +23,7 @@ var (
 	errCustomDomainTooLarge    = &Error{Status: http.StatusRequestEntityTooLarge, Code: "payload_too_large", Message: "The request body is larger than 64 KiB."}
 	errCustomDomainManagedOff  = &Error{Status: http.StatusServiceUnavailable, Code: "custom_domain_unavailable", Message: "Managed certificates are not enabled on this deployment."}
 	errCustomDomainOriginOff   = &Error{Status: http.StatusServiceUnavailable, Code: "custom_domain_unavailable", Message: "Self-managed custom domains need origin TLS on this deployment."}
+	errCustomDomainHosted      = &Error{Status: http.StatusServiceUnavailable, Code: "custom_domain_unavailable", Message: "Custom domains through this API are not available on this hosted deployment. Add the domain in the console under Settings > Domains instead."}
 	errCustomDomainUnavailable = &Error{Status: http.StatusServiceUnavailable, Code: "temporarily_unavailable", Message: "The custom domain service is temporarily unavailable."}
 )
 
@@ -46,6 +47,8 @@ func (h *Handlers) domainError(w http.ResponseWriter, r *http.Request, what stri
 		Fail(w, errCustomDomainExists)
 	case errors.Is(err, customdomain.ErrNotReady):
 		Fail(w, errCustomDomainNotReady)
+	case h.HostingManaged && (errors.Is(err, customdomain.ErrManagedUnavailable) || errors.Is(err, customdomain.ErrOriginTLSUnavailable)):
+		Fail(w, errCustomDomainHosted)
 	case errors.Is(err, customdomain.ErrManagedUnavailable):
 		Fail(w, errCustomDomainManagedOff)
 	case errors.Is(err, customdomain.ErrOriginTLSUnavailable):

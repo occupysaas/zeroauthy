@@ -12570,8 +12570,10 @@ export interface components {
         };
         /** @description The result of probing a tenant's domains. */
         TenantDomainStatus: {
-            /** @description The host a domain's CNAME record should point at (the Admin tenant host). */
+            /** @description The host a domain's CNAME record should point at (server.domain_check.cname_target, or the Admin tenant host). */
             cname_target: string;
+            /** @description The hosting provider attaches tenant domains to the deployment once their CNAME is in place (hosting.managed_domains). */
+            hosting_managed: boolean;
             domains: {
                 /** @description The domain. */
                 domain: string;

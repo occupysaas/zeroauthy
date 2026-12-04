@@ -19,6 +19,11 @@ All notable changes to zeroauthy are recorded here. The format follows
   add when it fails, and a domain another tenant uses is refused with that
   tenant's name. See [console](docs/console.md#tenant-settings-and-protection)
   and [deployment](docs/deployment.md#domain-status).
+- Hosting providers: with `hosting.domains_token`, the new
+  `GET /api/system/hosting/domains` lists every tenant domain so a provider
+  can attach it to its platform; `hosting.managed_domains` tells customers
+  so in the console, and `server.domain_check.cname_target` sets the CNAME
+  target it names. See [deployment](docs/deployment.md#hosting-providers).
 - Rolling upgrades: an older release keeps serving on a database a newer
   one migrated, unless a migration marked as breaking says otherwise (those
   are listed under **Breaking upgrade**). `/readyz` reports the version and

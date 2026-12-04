@@ -10,6 +10,7 @@ export function useDomainStatus(name: Ref<string | undefined>) {
   const domains = ref<TenantDomainStatus['domains']>([])
   const status = ref<Record<string, RowStatus>>({})
   const target = ref('')
+  const managed = ref(false)
   const checking = ref(false)
   const error = ref('')
   let revision = 0
@@ -25,6 +26,7 @@ export function useDomainStatus(name: Ref<string | undefined>) {
       if (rev !== revision) return
       domains.value = r.domains
       target.value = r.cname_target
+      managed.value = r.hosting_managed
       status.value = Object.fromEntries(r.domains.map((d) => [d.domain, { ok: d.ok, reason: d.reason }]))
     } catch (e) {
       if (rev !== revision) return
@@ -37,5 +39,5 @@ export function useDomainStatus(name: Ref<string | undefined>) {
   }
 
   watch(name, () => void load(), { immediate: true })
-  return { domains, status, target, checking, error, load }
+  return { domains, status, target, managed, checking, error, load }
 }

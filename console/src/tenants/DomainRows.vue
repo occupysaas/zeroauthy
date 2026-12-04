@@ -17,6 +17,7 @@ const props = defineProps<{
   locked?: string[]
   status?: Record<string, RowStatus>
   target?: string
+  managed?: boolean
   checking?: boolean
 }>()
 const rows = defineModel<string[]>({ required: true })
@@ -49,7 +50,7 @@ function remove(i: number) {
   <div class="stack" role="group" :aria-label="t('tenantDomains')">
     <div v-if="implicit" class="row items-center gap-2">
       <input :id="idPrefix + '-implicit'" :value="implicit" readonly class="grow" :aria-label="t('tenantAdmin.implicitDomain')" :title="t('tenantAdmin.implicitDomain')" />
-      <DomainStatusIcon v-if="status?.[implicit] || checking" :domain="implicit" :ok="status?.[implicit]?.ok" :reason="status?.[implicit]?.reason" :target="target ?? ''" :checking="checking" />
+      <DomainStatusIcon v-if="status?.[implicit] || checking" :domain="implicit" :ok="status?.[implicit]?.ok" :reason="status?.[implicit]?.reason" :target="target ?? ''" :managed="managed" :checking="checking" />
       <span class="w-9" aria-hidden="true" />
     </div>
     <div v-for="(row, i) in rows" :key="i" class="stack gap-1">
@@ -66,7 +67,7 @@ function remove(i: number) {
           :aria-invalid="problems[i] ? 'true' : undefined"
           :aria-describedby="problems[i] ? idPrefix + '-' + i + '-error' : undefined"
         />
-        <DomainStatusIcon v-if="row.trim() && (statusOf(row) || checking)" :domain="normalizeDomain(row)" :ok="statusOf(row)?.ok" :reason="statusOf(row)?.reason" :target="target ?? ''" :checking="checking && !statusOf(row)" />
+        <DomainStatusIcon v-if="row.trim() && (statusOf(row) || checking)" :domain="normalizeDomain(row)" :ok="statusOf(row)?.ok" :reason="statusOf(row)?.reason" :target="target ?? ''" :managed="managed" :checking="checking && !statusOf(row)" />
         <button
           type="button"
           class="h-9 w-9 shrink-0 cursor-pointer rounded border border-rule bg-surface font-bold text-text hover:bg-active disabled:cursor-not-allowed disabled:opacity-50"
