@@ -326,6 +326,10 @@ func (a mgmtAPI) DeleteTenant(w http.ResponseWriter, r *http.Request, name strin
 	a.h.DeleteTenant(w, r, name, p)
 }
 
+func (a mgmtAPI) GetTenantDomainStatus(w http.ResponseWriter, r *http.Request, name string, p mgmtapi.GetTenantDomainStatusParams) {
+	a.h.GetTenantDomainStatus(w, r, name, p)
+}
+
 func (a mgmtAPI) GetOperators(w http.ResponseWriter, r *http.Request)   { a.h.GetOperators(w, r) }
 func (a mgmtAPI) CreateOperator(w http.ResponseWriter, r *http.Request) { a.h.CreateOperator(w, r) }
 

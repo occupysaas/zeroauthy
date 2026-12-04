@@ -2656,6 +2656,32 @@ export interface paths {
         patch: operations["updateTenant"];
         trace?: never;
     };
+    "/api/system/tenants/{name}/domains/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The tenant's name. */
+                name: string;
+            };
+            cookie?: never;
+        };
+        /**
+         * Check a tenant's domains
+         * @description A local zeroauthy operator extension. Probes each of the tenant's
+         *     domains over HTTPS (`/.well-known/zeroauthy/domain-check`) and
+         *     reports whether it reaches this deployment and this tenant. Results
+         *     are cached for 60 seconds; `refresh=true` probes again.
+         */
+        get: operations["getTenantDomainStatus"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/console/tenants": {
         parameters: {
             query?: never;
@@ -12542,6 +12568,24 @@ export interface components {
             credential_backed_up?: boolean;
             aaguid?: string;
         };
+        /** @description The result of probing a tenant's domains. */
+        TenantDomainStatus: {
+            /** @description The host a domain's CNAME record should point at (the Admin tenant host). */
+            cname_target: string;
+            domains: {
+                /** @description The domain. */
+                domain: string;
+                /** @description The domain reaches this deployment and tenant over HTTPS. */
+                ok: boolean;
+                /**
+                 * @description Why it does not work.
+                 * @enum {string}
+                 */
+                reason?: "dns" | "private_address" | "tls" | "timeout" | "unreachable" | "wrong_server" | "wrong_tenant";
+                /** @description The tenant's <name>.<base_domain> host, which cannot be removed. */
+                implicit: boolean;
+            }[];
+        };
         /** @description A tenant, as the system API reports it. */
         SystemTenant: {
             breached_password_checker?: components["schemas"]["BreachCheckerCapability"];
@@ -20885,6 +20929,42 @@ export interface operations {
             403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
             409: components["responses"]["Conflict"];
+        };
+    };
+    getTenantDomainStatus: {
+        parameters: {
+            query?: {
+                /** @description Ignore cached results. */
+                refresh?: boolean;
+            };
+            header?: never;
+            path: {
+                /** @description The tenant's name. */
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Each domain's status. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TenantDomainStatus"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            /** @description Domain checks are not configured. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
         };
     };
     getConsoleTenants: {

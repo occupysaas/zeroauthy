@@ -45,6 +45,8 @@ export type TokenExchangeProfileCreate = components['schemas']['TokenExchangePro
 export type TokenExchangeProfileUpdate = components['schemas']['TokenExchangeProfileUpdate']
 export type TokenExchangeProfilePage = components['schemas']['TokenExchangeProfilePage']
 export type SystemTenant = components['schemas']['SystemTenant']
+export type TenantUpdate = components['schemas']['TenantUpdate']
+export type TenantDomainStatus = components['schemas']['TenantDomainStatus']
 export type TenantCreate = components['schemas']['TenantCreate']
 export type ResourceServer = components['schemas']['ResourceServer']
 export type ResourceServerCreate = components['schemas']['ResourceServerCreate']
@@ -1356,6 +1358,20 @@ export class Api {
 
   createTenant(body: TenantCreate): Promise<SystemTenant> {
     return this.request(this.systemOrigin, 'POST', '/api/system/tenants', { body })
+  }
+
+  updateTenant(name: string, body: TenantUpdate): Promise<SystemTenant> {
+    return this.request(this.systemOrigin, 'PATCH', '/api/system/tenants/' + encodeURIComponent(name), { body })
+  }
+
+  // deleteTenant deletes the tenant and all of its data; the API requires
+  // the name repeated as confirm.
+  deleteTenant(name: string): Promise<void> {
+    return this.request(this.systemOrigin, 'DELETE', '/api/system/tenants/' + encodeURIComponent(name), { query: { confirm: name } })
+  }
+
+  tenantDomainStatus(name: string, refresh = false): Promise<TenantDomainStatus> {
+    return this.request(this.systemOrigin, 'GET', '/api/system/tenants/' + encodeURIComponent(name) + '/domains/status', refresh ? { query: { refresh: true } } : undefined)
   }
 }
 

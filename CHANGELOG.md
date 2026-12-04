@@ -8,6 +8,17 @@ All notable changes to zeroauthy are recorded here. The format follows
 
 ### Added
 
+- Tenant administration in the console: the `system` tenant is shown as the
+  **Admin Tenant**, with why it cannot be deleted or have its domain
+  changed; other tenants have a **Danger zone** that deletes them after
+  their name is typed. Domains are edited one per row (+ and −) when
+  creating a tenant and in a new **Settings > Domains** tab, which asks
+  before removing a domain that works. Home shows each domain's status
+  from an HTTPS probe (new `GET /api/system/tenants/{name}/domains/status`,
+  `server.domain_check.allow_private_networks`) with the CNAME record to
+  add when it fails, and a domain another tenant uses is refused with that
+  tenant's name. See [console](docs/console.md#tenant-settings-and-protection)
+  and [deployment](docs/deployment.md#domain-status).
 - Provider logos on login buttons: the hosted login page shows each
   provider's official logo (or an original look-alike for defunct providers)
   inside the themed **Continue with …** button, as does the console's new

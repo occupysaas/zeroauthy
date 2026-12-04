@@ -47,6 +47,17 @@ describe('TenantSwitcher', () => {
     wrapper.unmount()
   })
 
+  it('calls the reserved tenant the Admin Tenant', async () => {
+    const { wrapper, router } = await setup(() => ({ status: 200, body: [tenant('acme'), tenant('system', { reserved: true })] }))
+    await router.push('/t/system')
+    await flushPromises()
+    expect(wrapper.find('button strong').text()).toBe('Admin Tenant')
+    expect(wrapper.find('button').attributes('aria-label')).toBe('Switch tenant: Tenant: Admin Tenant')
+    await openMenu(wrapper)
+    expect(items().find((i) => i.textContent?.startsWith('system'))?.textContent).toContain('Admin Tenant')
+    wrapper.unmount()
+  })
+
   it('lists only allowed tenants and hides tenant creation without system access', async () => {
     const { wrapper } = await setup(() => ({ status: 200, body: [tenant('acme')] }))
     await openMenu(wrapper)
@@ -101,7 +112,7 @@ describe('TenantSwitcher', () => {
       .click()
     await flushPromises()
     const name = document.body.querySelector<HTMLInputElement>('#tenant-name')!
-    const domains = document.body.querySelector<HTMLTextAreaElement>('#tenant-domains')!
+    const domains = document.body.querySelector<HTMLInputElement>('#tenant-domain-0')!
     name.value = 'initech'
     name.dispatchEvent(new Event('input'))
     domains.value = 'login.initech.test'

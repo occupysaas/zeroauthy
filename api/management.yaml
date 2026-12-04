@@ -7261,6 +7261,41 @@ paths:
         "401": {$ref: "#/components/responses/Unauthorized"}
         "403": {$ref: "#/components/responses/Forbidden"}
         "404": {$ref: "#/components/responses/NotFound"}
+  /api/system/tenants/{name}/domains/status:
+    parameters:
+      - name: name
+        in: path
+        required: true
+        description: The tenant's name.
+        schema: {type: string}
+    get:
+      operationId: getTenantDomainStatus
+      tags: [system]
+      summary: Check a tenant's domains
+      description: |
+        A local zeroauthy operator extension. Probes each of the tenant's
+        domains over HTTPS (`/.well-known/zeroauthy/domain-check`) and
+        reports whether it reaches this deployment and this tenant. Results
+        are cached for 60 seconds; `refresh=true` probes again.
+      x-source:
+        - https://auth0.com/docs/customize/custom-domains
+      security: [{operatorToken: []}]
+      parameters:
+        - name: refresh
+          in: query
+          required: false
+          description: Ignore cached results.
+          schema: {type: boolean}
+      responses:
+        "200":
+          description: Each domain's status.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/TenantDomainStatus"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/NotFound"}
+        "503": {description: Domain checks are not configured.}
   /api/console/tenants:
     get:
       operationId: getConsoleTenants
@@ -31773,6 +31808,27 @@ components:
         credential_device_type: {type: string, enum: [single_device, multi_device]}
         credential_backed_up: {type: boolean}
         aaguid: {type: string}
+    TenantDomainStatus:
+      type: object
+      description: The result of probing a tenant's domains.
+      required: [cname_target, domains]
+      properties:
+        cname_target:
+          type: string
+          description: The host a domain's CNAME record should point at (the Admin tenant host).
+        domains:
+          type: array
+          items:
+            type: object
+            required: [domain, ok, implicit]
+            properties:
+              domain: {type: string, description: The domain.}
+              ok: {type: boolean, description: The domain reaches this deployment and tenant over HTTPS.}
+              reason:
+                type: string
+                description: Why it does not work.
+                enum: [dns, private_address, tls, timeout, unreachable, wrong_server, wrong_tenant]
+              implicit: {type: boolean, description: "The tenant's <name>.<base_domain> host, which cannot be removed."}
     SystemTenant:
       type: object
       description: A tenant, as the system API reports it.

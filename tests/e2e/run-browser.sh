@@ -61,7 +61,7 @@ wait_for() {
 }
 
 openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj "/CN=localhost" \
-  -addext "subjectAltName=DNS:localhost,DNS:system.localhost,DNS:secondary.localhost,DNS:cli.e2e.test,IP:127.0.0.1" \
+  -addext "subjectAltName=DNS:localhost,DNS:system.localhost,DNS:secondary.localhost,DNS:m47.localhost,DNS:m47b.localhost,DNS:cli.e2e.test,IP:127.0.0.1" \
   -keyout "$work/key.pem" -out "$work/cert.pem" 2>/dev/null
 chmod 644 "$work/key.pem"
 
@@ -92,6 +92,10 @@ if ! curl -sf -H "Authorization: Bearer e2e-legacy-token" http://127.0.0.1:8099/
 fi
 
 CGO_ENABLED=0 go build -o "$work/zeroauthy" ./cmd/zeroauthy
+# The console's domain status check (m47-tenants) probes the server's own
+# hosts: trust the test certificate alongside the system roots.
+mkdir -p "$work/ca" && cp "$work/cert.pem" "$work/ca/e2e.pem"
+export SSL_CERT_DIR="$work/ca:/etc/ssl/certs"
 export ZEROAUTHY_SERVER__TLS_CERT_FILE="$work/cert.pem" ZEROAUTHY_SERVER__TLS_KEY_FILE="$work/key.pem" \
   ZEROAUTHY_EMAIL__DIR="$work/mail" ZEROAUTHY_STORAGE__DSN="sqlite://$work/e2e.db" \
   ZEROAUTHY_STORAGE__AUTO_MIGRATE=true ZEROAUTHY_SECURITY__MASTER_KEY="$(openssl rand -base64 32)"
@@ -140,6 +144,8 @@ fi
 if [[ $status -eq 0 ]]; then
   E2E_ADMIN_SETUP_URL_M14="$(cd ../.. && "$work/zeroauthy" admin create --email operator-m14@e2e.local --config tests/e2e/config.yaml | grep '^https://')" || status=$?
   export E2E_ADMIN_SETUP_URL_M14
+  E2E_ADMIN_SETUP_URL_M47="$(cd ../.. && "$work/zeroauthy" admin create --email operator-m47@e2e.local --config tests/e2e/config.yaml | grep '^https://')" || status=$?
+  export E2E_ADMIN_SETUP_URL_M47
 fi
 # m15-console's own operator.
 if [[ $status -eq 0 ]]; then
@@ -211,7 +217,7 @@ if [[ $status -eq 0 ]]; then
     run_fg "$runtime" run --rm --network host --ipc host \
       -v "$PWD:/e2e" -v "$work:$work:ro" -v "$work/mail:$work/mail" -w /e2e \
       -e NODE_EXTRA_CA_CERTS="$work/cert.pem" -e E2E_MAIL_DIR="$work/mail" \
-      -e PLAYWRIGHT_FORCE_ASYNC_LOADER=1 -e E2E_ADMIN_SETUP_URL_M18 -e E2E_ADMIN_SETUP_URL_M19 -e E2E_ADMIN_SETUP_URL_M20 -e E2E_ADMIN_SETUP_URL_M21 -e E2E_ADMIN_SETUP_URL_M22 -e E2E_EMAIL_SINK_URL -e E2E_M19_HARNESS -e E2E_M20_HARNESS -e E2E_M21_HARNESS \
+      -e PLAYWRIGHT_FORCE_ASYNC_LOADER=1 -e E2E_ADMIN_SETUP_URL_M18 -e E2E_ADMIN_SETUP_URL_M19 -e E2E_ADMIN_SETUP_URL_M20 -e E2E_ADMIN_SETUP_URL_M21 -e E2E_ADMIN_SETUP_URL_M22 -e E2E_ADMIN_SETUP_URL_M47 -e E2E_EMAIL_SINK_URL -e E2E_M19_HARNESS -e E2E_M20_HARNESS -e E2E_M21_HARNESS \
       mcr.microsoft.com/playwright:v1.64.0-noble npx playwright test "$@" || status=$?
   else
     # m10-device's client (auth0.net) is built once here and run per test with
