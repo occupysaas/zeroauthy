@@ -316,3 +316,44 @@ func TestSystemAPICanonicalClaimConflicts(t *testing.T) {
 		t.Fatal("failed create left a tenant")
 	}
 }
+
+// A domain already used anywhere is refused, naming the tenant that holds it.
+func TestSystemAPIDomainConflictsNameTheTenant(t *testing.T) {
+	h, st := newMgmtEnvWith(t, func(d *Deps) { d.BaseDomain = "example.test" })
+	ctx := context.Background()
+	op, _ := operatorToken(t, st, "op@example.test")
+	api := "https://" + mgmtSystemHost + "/api/system/tenants"
+	if rec, _ := sendRaw(h, "POST", api, op, map[string]any{"name": "globex", "domains": []string{"login.globex.test"}}); rec.Code != 201 {
+		t.Fatalf("create globex: %d %s", rec.Code, rec.Body)
+	}
+	acme, _ := st.Tenants().GetByName(ctx, "acme")
+	if err := st.CustomDomains().PutHost(ctx, &store.HostBinding{Host: "cd.acme.test", TenantID: acme.ID, DomainID: "cd_1", Kind: store.HostPublic, Active: true}); err != nil {
+		t.Fatal(err)
+	}
+	acme, _ = st.Tenants().GetByName(ctx, "acme")
+	acme.Domains = append(acme.Domains, "future.example.test")
+	if err := st.Tenants().Update(ctx, acme); err != nil {
+		t.Fatal(err)
+	}
+	for name, tc := range map[string]struct {
+		method, target string
+		body           map[string]any
+		want           string
+	}{
+		"listed domain":           {"POST", api, map[string]any{"name": "copycat", "domains": []string{"Login.Acme.TEST"}}, `"login.acme.test" is already used by tenant "acme"`},
+		"implicit host":           {"PATCH", api + "/globex", map[string]any{"domains": []string{"login.globex.test", "acme.example.test"}}, `"acme.example.test" is already used by tenant "acme"`},
+		"custom domain":           {"PATCH", api + "/globex", map[string]any{"domains": []string{"login.globex.test", "cd.acme.test"}}, `"cd.acme.test" is already used by tenant "acme"`},
+		"name claimed as domain":  {"POST", api, map[string]any{"name": "future"}, `"future.example.test" is already used by tenant "acme"`},
+		"another tenant's listed": {"PATCH", api + "/acme", map[string]any{"domains": []string{"login.globex.test"}}, `"login.globex.test" is already used by tenant "globex"`},
+	} {
+		rec, out := sendRaw(h, tc.method, tc.target, op, tc.body)
+		msg, _ := out.(map[string]any)["message"].(string)
+		if rec.Code != 409 || !strings.Contains(msg, tc.want) {
+			t.Errorf("%s: %d %s, want 409 with %s", name, rec.Code, rec.Body, tc.want)
+		}
+	}
+	// Keeping a tenant's own domains is not a conflict.
+	if rec, _ := sendRaw(h, "PATCH", api+"/globex", op, map[string]any{"domains": []string{"login.globex.test", "id.globex.test"}}); rec.Code != 200 {
+		t.Fatalf("own domains: %d %s", rec.Code, rec.Body)
+	}
+}
