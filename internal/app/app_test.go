@@ -684,3 +684,20 @@ func TestReadyzReportsSchema(t *testing.T) {
 		t.Fatalf("/readyz = %d %s", rec.Code, rec.Body)
 	}
 }
+
+// TestUpdateCheckWiring: the new-version check exists only when enabled,
+// and a disabled check leaves the console's source nil, not a typed nil.
+func TestUpdateCheckWiring(t *testing.T) {
+	for _, enabled := range []bool{true, false} {
+		cfg := sqliteConfig(t, true)
+		cfg.UpdateCheck = config.UpdateCheck{Enabled: enabled, URL: "https://feed.example.test/releases"}
+		a, err := New(context.Background(), cfg, slog.New(slog.NewTextHandler(io.Discard, nil)))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if (a.updates != nil) != enabled {
+			t.Errorf("enabled=%v: checker = %v", enabled, a.updates)
+		}
+		a.Close()
+	}
+}

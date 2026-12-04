@@ -49,6 +49,9 @@ type Config struct {
 	Jobs     Jobs            `koanf:"jobs"`
 	Logs     Logs            `koanf:"logs"`
 	Events   Events          `koanf:"events"`
+	// UpdateCheck polls the releases feed for the console's new-version
+	// notice.
+	UpdateCheck UpdateCheck `koanf:"update_check"`
 	// Bootstrap creates the first console operator on an empty install.
 	Bootstrap Bootstrap `koanf:"bootstrap"`
 	// Compatibility holds opt-in switches for Auth0 behaviour that differs
@@ -64,6 +67,23 @@ type Config struct {
 	// TestPhone is set from ZA_TEST_MODE and ZA_TEST_PHONE_ENDPOINTS (process
 	// settings, never YAML). Zero outside test mode.
 	TestPhone TestPhone `koanf:"-"`
+}
+
+// UpdateCheck configures the new-version notice. zeroauthy fetches the
+// releases feed about twice a day; the request carries only a User-Agent
+// naming this version.
+type UpdateCheck struct {
+	// Enabled turns the check on (the default). Hosting providers that
+	// manage upgrades for their customers turn it off.
+	Enabled bool `koanf:"enabled"`
+	// URL is the releases feed, in GitHub's releases API format; https only.
+	URL string `koanf:"url"`
+	// AllowPrivateNetworks lets the feed resolve to private and loopback
+	// addresses, for a mirror on the local network.
+	AllowPrivateNetworks bool `koanf:"allow_private_networks"`
+	// FirstDelay shortens the wait before the first poll; set only from
+	// ZA_TEST_UPDATE_CHECK_DELAY in test mode.
+	FirstDelay time.Duration `koanf:"-"`
 }
 
 // Events configures event streams (webhook and EventBridge delivery and
@@ -539,7 +559,8 @@ func defaults() *Config {
 			BuildTimeout: 2 * time.Minute, MaxArtifactMB: maxActionsArtifactMB, MaxConcurrentBuilds: 2,
 			JobWorkers: 2, JobPollInterval: time.Second,
 		},
-		Email: Email{Driver: "log", From: "zeroauthy@localhost", SMTP: SMTP{Port: 587}},
+		Email:       Email{Driver: "log", From: "zeroauthy@localhost", SMTP: SMTP{Port: 587}},
+		UpdateCheck: UpdateCheck{Enabled: true, URL: "https://api.github.com/repos/occupysaas/zeroauthy/releases?per_page=20"},
 	}
 }
 
@@ -611,6 +632,9 @@ func Load(path string, environ []string) (*Config, error) {
 		return nil, err
 	}
 	cfg.TestPhone = tp
+	if cfg.UpdateCheck.FirstDelay, err = testUpdateCheckDelay(environ); err != nil {
+		return nil, err
+	}
 	return cfg, nil
 }
 
@@ -736,6 +760,11 @@ func (c *Config) validate() error {
 		}
 	default:
 		errs = append(errs, errors.New("security.breached_passwords.mode must be off, range or file"))
+	}
+	if c.UpdateCheck.Enabled {
+		if u, err := url.Parse(c.UpdateCheck.URL); err != nil || u.Scheme != "https" || u.Host == "" {
+			errs = append(errs, errors.New("update_check.url must be an https URL"))
+		}
 	}
 	if c.Storage.DSN == "" {
 		errs = append(errs, errors.New("storage.dsn is required"))

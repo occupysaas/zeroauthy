@@ -64,6 +64,9 @@ import (
 )
 
 type Deps struct {
+	// Updates reports a newer zeroauthy release for the console's notice
+	// (GET /api/system/version); nil when update_check is off.
+	Updates mgmt.UpdateSource
 	// Schema reports the SQL schema state on /readyz; nil for stores
 	// without migrations.
 	Schema func(context.Context) (store.SchemaStatus, error)
@@ -601,6 +604,7 @@ func New(d Deps) http.Handler {
 		Domains:                d.Domains,
 		RestrictSharedRPIDs:    d.RestrictSharedRPIDs,
 	}
+	mh.Updates = d.Updates
 	scimDelete = mh.SCIMDeleteUser
 	flowEngine.Management = inProcessManagement(d.Store, mh)
 	assistant.Writes = mh
@@ -624,6 +628,8 @@ func New(d Deps) http.Handler {
 	mr.Get("/api/v2/logs", func(w http.ResponseWriter, r *http.Request) {
 		scopedAll(w, r, mh.ListLogs, "read:logs")
 	})
+	// The console's new-version notice (operators with Admin Tenant access).
+	mr.Get("/api/system/version", mh.GetVersion)
 	// Minimal operator read; kernel self-test status has no tenant data.
 	mr.Get("/api/system/runner-sandbox", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
