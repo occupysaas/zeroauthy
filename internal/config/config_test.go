@@ -793,3 +793,38 @@ func TestUpdateCheck(t *testing.T) {
 		t.Fatalf("delay without test mode: %v", err)
 	}
 }
+
+func TestHosting(t *testing.T) {
+	base := []string{"ZEROAUTHY_STORAGE__DSN=memory://", sysHost}
+	cfg, err := Load("", base)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if cfg.Hosting.DomainsToken != "" || cfg.Hosting.ManagedDomains || cfg.Server.DomainCheck.CNAMETarget != "" {
+		t.Fatalf("defaults = %+v %q", cfg.Hosting, cfg.Server.DomainCheck.CNAMETarget)
+	}
+	tok := strings.Repeat("a", 32)
+	cfg, err = Load("", append(base, "ZEROAUTHY_HOSTING__DOMAINS_TOKEN="+tok, "ZEROAUTHY_HOSTING__MANAGED_DOMAINS=true"))
+	if err != nil || cfg.Hosting.DomainsToken != tok || !cfg.Hosting.ManagedDomains {
+		t.Fatalf("set: %+v %v", cfg.Hosting, err)
+	}
+	for tok, want := range map[string]string{
+		strings.Repeat("a", 31):         "hosting.domains_token must be at least 32 characters",
+		strings.Repeat("a", 32) + " b":  "hosting.domains_token must not contain whitespace",
+		strings.Repeat("a", 32) + "\tb": "hosting.domains_token must not contain whitespace",
+		strings.Repeat("a", 32) + "\n":  "hosting.domains_token must not contain whitespace",
+	} {
+		if _, err := Load("", append(base, "ZEROAUTHY_HOSTING__DOMAINS_TOKEN="+tok)); err == nil || !strings.Contains(err.Error(), want) {
+			t.Errorf("%q: err = %v, want %q", tok, err, want)
+		}
+	}
+	cfg, err = Load("", append(base, "ZEROAUTHY_SERVER__DOMAIN_CHECK__CNAME_TARGET=cust.authrizer.com"))
+	if err != nil || cfg.Server.DomainCheck.CNAMETarget != "cust.authrizer.com" {
+		t.Fatalf("cname target: %q %v", cfg.Server.DomainCheck.CNAMETarget, err)
+	}
+	for _, v := range []string{"https://cust.authrizer.com", "cust.authrizer.com:443", "bad host"} {
+		if _, err := Load("", append(base, "ZEROAUTHY_SERVER__DOMAIN_CHECK__CNAME_TARGET="+v)); err == nil || !strings.Contains(err.Error(), "server.domain_check.cname_target must be a host name") {
+			t.Errorf("%q: err = %v", v, err)
+		}
+	}
+}

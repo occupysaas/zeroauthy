@@ -370,3 +370,11 @@ func TestDirectoryProvisioningKeysSensitive(t *testing.T) {
 		}
 	}
 }
+
+// TestSensitiveKeyHostingToken: hosting.domains_token is scrubbed by the
+// token suffix rule.
+func TestSensitiveKeyHostingToken(t *testing.T) {
+	if !logscrub.SensitiveKey("domains_token") {
+		t.Fatal("domains_token is not treated as sensitive")
+	}
+}
