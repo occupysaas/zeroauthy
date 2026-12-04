@@ -7,6 +7,7 @@ import DailyActivity from './logs/DailyActivity.vue'
 import { useI18n } from 'vue-i18n'
 import { changelogURL, docURL, homeLinks, product, serverVersion } from '../links'
 import Banner from '../ui/Banner.vue'
+import UpdateBanner from './UpdateBanner.vue'
 import CopyButton from '../ui/CopyButton.vue'
 
 const { t } = useI18n()
@@ -36,6 +37,7 @@ watch(key, async () => {
   <Banner v-if="!tenant" kind="error">{{ t('unknownTenant') }}</Banner>
   <template v-else>
     <h1>{{ tenant.friendly_name || tenant.name }}</h1>
+    <UpdateBanner />
     <Banner v-if="tenant.seeded" kind="warn">{{ t('seededBanner') }}</Banner>
     <section class="card stack" aria-labelledby="home-tenant">
       <h2 id="home-tenant" class="visually-hidden">{{ t('tenant') }}</h2>

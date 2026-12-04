@@ -703,6 +703,7 @@ const bg: Translated<MessageSchema> = {
   managementAPI: "Идентификатор на API за управление",
   applicationCount: "Приложения",
   learnMore: "Научете повече",
+  updateAvailable: {"title": "{product} {latest} е налична. Използвате {current}.", "releaseNotes": "Бележки по версията", "howToUpgrade": "Как да надстроите"},
   docLinks: {
     managementAPI: "API за управление",
     console: "Конзолата",

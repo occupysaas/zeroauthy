@@ -703,6 +703,7 @@ const hi: Translated<MessageSchema> = {
   managementAPI: "प्रबंधन API पहचानकर्ता",
   applicationCount: "एप्लिकेशन",
   learnMore: "और जानें",
+  updateAvailable: {"title": "{product} {latest} उपलब्ध है। आप {current} चला रहे हैं।", "releaseNotes": "रिलीज़ नोट्स", "howToUpgrade": "अपग्रेड कैसे करें"},
   docLinks: {
     managementAPI: "प्रबंधन API",
     console: "कंसोल",

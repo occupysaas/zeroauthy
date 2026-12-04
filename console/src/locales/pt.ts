@@ -705,6 +705,7 @@ const pt: Translated<MessageSchema> = {
   managementAPI: "Identificador da API de gerenciamento",
   applicationCount: "Aplicativos",
   learnMore: "Saiba mais",
+  updateAvailable: {"title": "O {product} {latest} está disponível. Você está usando a versão {current}.", "releaseNotes": "Notas da versão", "howToUpgrade": "Como atualizar"},
   docLinks: {
     managementAPI: "API de gerenciamento",
     console: "A consola",

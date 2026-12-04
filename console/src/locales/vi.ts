@@ -703,6 +703,7 @@ const vi: Translated<MessageSchema> = {
   managementAPI: "Định danh API quản lý",
   applicationCount: "Ứng dụng",
   learnMore: "Tìm hiểu thêm",
+  updateAvailable: {"title": "Đã có {product} {latest}. Bạn đang chạy {current}.", "releaseNotes": "Ghi chú phát hành", "howToUpgrade": "Cách nâng cấp"},
   docLinks: {
     managementAPI: "API quản lý",
     console: "Bảng điều khiển",

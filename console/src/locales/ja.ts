@@ -705,6 +705,7 @@ const ja: MessageSchema = {
   managementAPI: "Management API 識別子",
   applicationCount: "アプリケーション",
   learnMore: "さらに詳しく",
+  updateAvailable: {"title": "{product} {latest} が利用可能です。現在のバージョンは {current} です。", "releaseNotes": "リリースノート", "howToUpgrade": "アップグレード方法"},
   docLinks: {
     managementAPI: "Management API",
     console: "コンソール",

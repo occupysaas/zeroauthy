@@ -703,6 +703,7 @@ const fi: Translated<MessageSchema> = {
   managementAPI: "Hallinta-API:n tunniste",
   applicationCount: "Sovellukset",
   learnMore: "Lue lisää",
+  updateAvailable: {"title": "{product} {latest} on saatavilla. Käytössäsi on {current}.", "releaseNotes": "Julkaisutiedot", "howToUpgrade": "Näin päivität"},
   docLinks: {
     managementAPI: "Hallinta-API",
     console: "Konsoli",

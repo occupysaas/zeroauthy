@@ -2,6 +2,7 @@ import type { components } from './schema'
 import type { NetworkAcl } from './networkAcls'
 import type { EncryptionKey, RunnerSandbox, WrappingKey } from './encryptionKeys'
 import type { Role, RolePage, PermissionKey, PermissionPage, RoleUserPage, OffsetPage } from './rbac'
+export type SystemVersion = { current: string; latest?: string; url?: string }
 export type { Role, RolePage, PermissionKey, Permission, PermissionSource, PermissionPage, RoleUser, RoleUserPage } from './rbac'
 import type { Group, GroupPage, GroupCheckpoint, GroupMemberPage, GroupRolePage, UserGroupPage, ScimConfiguration, ScimMappingItem, ScimToken, ScimTokenCreate, ScimTokenCreated, SelfServiceProfile, SelfServiceProfileCreate, SelfServiceProfileUpdate, SsoTicketRequest, ConnectionProfile, ConnectionProfileCreate, DirectoryProvisioning, DirectoryProvisioningUpdate, DirectoryMappingItem, SynchronizedGroup } from './directory'
 export type { Group, GroupPage, GroupCheckpoint, GroupMember, GroupMemberPage, GroupRolePage, UserGroup, UserGroupPage, ScimConfiguration, ScimMappingItem, ScimToken, ScimTokenCreate, ScimTokenCreated, SelfServiceProfile, SelfServiceProfileCreate, SelfServiceProfileUpdate, SsoTicketRequest, ConnectionProfile, ConnectionProfileCreate } from './directory'
@@ -1239,6 +1240,11 @@ export class Api {
   }
   deleteEncryptionKey(t: SystemTenant, kid: string): Promise<void> {
     return this.tenantRequest(t, 'DELETE', '/api/v2/keys/encryption/' + encodeURIComponent(kid))
+  }
+  // The running release and, when the server knows a newer one, that
+  // release (operators with Admin Tenant access only).
+  systemVersion(): Promise<SystemVersion> {
+    return this.request(this.systemOrigin, 'GET', '/api/system/version')
   }
   runnerSandbox(): Promise<RunnerSandbox[]> {
     return this.request(this.systemOrigin, 'GET', '/api/system/runner-sandbox')

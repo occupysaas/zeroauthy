@@ -705,6 +705,7 @@ const nl: Translated<MessageSchema> = {
   managementAPI: "Beheer-API-ID",
   applicationCount: "Toepassingen",
   learnMore: "Meer informatie",
+  updateAvailable: {"title": "{product} {latest} is beschikbaar. U gebruikt {current}.", "releaseNotes": "Releaseopmerkingen", "howToUpgrade": "Zo upgradet u"},
   docLinks: {
     managementAPI: "Beheer-API",
     console: "De console",

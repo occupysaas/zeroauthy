@@ -703,6 +703,7 @@ const hu: Translated<MessageSchema> = {
   managementAPI: "Felügyeleti API azonosítója",
   applicationCount: "Alkalmazások",
   learnMore: "További információ",
+  updateAvailable: {"title": "Elérhető a(z) {product} {latest}. Ön a(z) {current} verziót használja.", "releaseNotes": "Kiadási megjegyzések", "howToUpgrade": "A frissítés módja"},
   docLinks: {
     managementAPI: "Felügyeleti API",
     console: "A konzol",

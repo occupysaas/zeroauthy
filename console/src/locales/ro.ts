@@ -703,6 +703,7 @@ const ro: Translated<MessageSchema> = {
   managementAPI: "Identificator API de administrare",
   applicationCount: "Aplicații",
   learnMore: "Aflați mai multe",
+  updateAvailable: {"title": "{product} {latest} este disponibil. Folosiți versiunea {current}.", "releaseNotes": "Note de lansare", "howToUpgrade": "Cum faceți upgrade"},
   docLinks: {
     managementAPI: "API de administrare",
     console: "Consola",
