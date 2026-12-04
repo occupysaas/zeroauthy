@@ -68,6 +68,14 @@ type Deps struct {
 	// Updates reports a newer zeroauthy release for the console's notice
 	// (GET /api/system/version); nil when update_check is off.
 	Updates mgmt.UpdateSource
+	// HostingDomainsToken enables GET /api/system/hosting/domains for a
+	// hosting provider (hosting.domains_token); "" leaves it off.
+	HostingDomainsToken string
+	// HostingManaged: the hosting provider attaches tenant domains.
+	HostingManaged bool
+	// CNAMETarget overrides where the console tells customers to point a
+	// domain's CNAME (server.domain_check.cname_target).
+	CNAMETarget string
 	// Schema reports the SQL schema state on /readyz; nil for stores
 	// without migrations.
 	Schema func(context.Context) (store.SchemaStatus, error)
@@ -613,6 +621,9 @@ func New(d Deps) http.Handler {
 		Protection:             sharedProtection,
 		Domains:                d.Domains,
 		RestrictSharedRPIDs:    d.RestrictSharedRPIDs,
+		HostingTokenHash:       mgmt.HostingTokenHash(d.HostingDomainsToken),
+		HostingManaged:         d.HostingManaged,
+		CNAMETarget:            d.CNAMETarget,
 	}
 	// A nil *Checker in the interface would compare non-nil and panic.
 	if d.DomainChecker != nil {
@@ -656,6 +667,9 @@ func New(d Deps) http.Handler {
 		mr.ServeHTTP(w, req.WithContext(context.WithValue(req.Context(), chi.RouteCtxKey, nil)))
 	})
 	r.Handle("/api/v2/*", own)
+	// The hosting provider's domain list takes hosting.domains_token, not an
+	// operator token, so it sits outside mr's auth chain (system host only).
+	r.With(d.Resolver.Middleware, systemOnly).Get("/api/system/hosting/domains", mh.HostingDomains)
 	r.Handle("/api/system/*", own)
 	r.Handle("/api/console/*", own)
 

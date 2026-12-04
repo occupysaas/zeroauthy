@@ -86,6 +86,13 @@ type Handlers struct {
 	DomainChecker DomainChecker
 	// RestrictSharedRPIDs enforces the shared-hosting RP ID restriction (R1).
 	RestrictSharedRPIDs bool
+	// HostingTokenHash is the SHA-256 of hosting.domains_token; nil turns
+	// GET /api/system/hosting/domains off.
+	HostingTokenHash []byte
+	// HostingManaged: the hosting provider attaches tenant domains.
+	HostingManaged bool
+	// CNAMETarget overrides the CNAME target the domain status reports.
+	CNAMETarget string
 	// BreachCheckerAvailable reports an actually constructed server-side checker.
 	BreachCheckerAvailable bool
 
