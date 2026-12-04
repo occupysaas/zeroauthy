@@ -37,7 +37,7 @@ function switchTo(name: string) {
   <DropdownMenuRoot>
     <DropdownMenuTrigger class="inline-flex min-w-0 items-center gap-1.5 cursor-pointer rounded border border-transparent bg-header-chip px-3 py-1 font-sans text-header-text hover:border-header-text" :aria-label="t('switchTenantCurrent', { name: tenant?.name ?? '—' })">
       <span class="opacity-70 max-md:hidden">{{ t('tenantLabel') }}</span>
-      <strong class="truncate max-md:max-w-24">{{ tenant?.name ?? '—' }}</strong>
+      <strong class="truncate max-md:max-w-24">{{ tenant?.reserved ? t('tenantAdmin.adminTenant') : tenant?.name ?? '—' }}</strong>
       <span aria-hidden="true">▾</span>
     </DropdownMenuTrigger>
     <DropdownMenuPortal>
@@ -53,7 +53,8 @@ function switchTo(name: string) {
           @select="switchTo(item.name)"
         >
           <span>{{ item.name }}</span>
-          <span v-if="item.friendly_name && item.friendly_name !== item.name" class="muted">{{ item.friendly_name }}</span>
+          <span v-if="item.reserved" class="muted">{{ t('tenantAdmin.adminTenant') }}</span>
+          <span v-else-if="item.friendly_name && item.friendly_name !== item.name" class="muted">{{ item.friendly_name }}</span>
           <span v-if="item.name === tenant?.name" class="visually-hidden">{{ t('currentTenant') }}</span>
         </DropdownMenuItem>
         <DropdownMenuSeparator v-if="canCreateTenant" class="menu-sep" />

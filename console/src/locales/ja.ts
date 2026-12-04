@@ -624,10 +624,10 @@ const ja: MessageSchema = {
   tenantName: "名前",
   tenantNameHint: "小文字、数字、ハイフン。それはテナントのサブドメインになります。",
   tenantDomains: "ドメイン",
-  tenantDomainsHint: "オプション、1 行に 1 つ。サーバーにベース ドメインがない場合に必要です。",
   create: "作成",
   creating: "作成中…",
   noTenants: "まだテナントは入っていません。",
+  tenantAdmin: {"adminTenant": "管理テナント", "adminBanner": "テナントの追加・編集・削除のためにサインインするテナントです。削除したりドメインを変更したりすることはできません。コンソールにサインインできなくなるためです。", "domainsTab": "ドメイン", "domainsHint": "各ドメインを CNAME レコードで {target} に向けてください。", "domainLabel": "ドメイン {n}", "addDomain": "ドメインを追加", "removeDomain": "{domain} を削除", "implicitDomain": "このテナントの組み込みドメインです。削除できません。", "canonicalDomain": "テナントの正規ドメインです。削除できません。", "invalid": "{domain} はドメイン名ではありません。", "duplicate": "{domain} が重複しています。", "taken": "{domain} はすでにテナント {tenant} で使用されています。", "working": "{domain} は正常に動作しています", "notWorking": "{domain} は設定されていません: {reason}", "checking": "確認中…", "checkAgain": "再確認", "statusUnavailable": "ドメインの状態を取得できません。", "cnameTip": "{domain} に {target} を指す CNAME レコードを追加してください。DNS の変更には時間がかかることがあります。また、ドメインには TLS 証明書（ACME またはプロキシから）も必要です。", "reasons": {"dns": "名前を解決できません", "private_address": "プライベートアドレスに解決されます", "tls": "有効な TLS 証明書がありません", "timeout": "時間内に応答がありませんでした", "unreachable": "接続が拒否されました", "wrong_server": "別のサーバーが応答しました", "wrong_tenant": "別のテナントにつながっています"}, "removeWorking": "{domains} は現在動作しています。削除すると、それを使うアプリケーションのサインインが機能しなくなります。", "removeAndSave": "削除して保存", "dangerZone": "危険な操作", "deleteTenant": "テナントを削除", "deleteText": "{name} を、そのすべてのユーザー、アプリケーション、接続、設定、ログとともに削除します。元に戻せません。", "confirmLabel": "確認のため {name} と入力してください", "deleting": "削除中…"},
 
   navSections: "セクション",
   navProject: "プロジェクト",

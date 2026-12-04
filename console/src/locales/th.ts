@@ -622,10 +622,10 @@ const th: Translated<MessageSchema> = {
   tenantName: "ชื่อ",
   tenantNameHint: "อักษรตัวพิมพ์เล็ก ตัวเลข และขีดกลาง ชื่อนี้จะเป็นโดเมนย่อยของเทนเนนต์",
   tenantDomains: "โดเมน",
-  tenantDomainsHint: "ไม่บังคับ หนึ่งรายการต่อบรรทัด จำเป็นเมื่อเซิร์ฟเวอร์ไม่มีโดเมนฐาน",
   create: "สร้าง",
   creating: "กำลังสร้าง…",
   noTenants: "ยังไม่มีเทนเนนต์",
+  tenantAdmin: {"adminTenant": "เทนเนนต์ผู้ดูแล", "adminBanner": "นี่คือเทนเนนต์ที่คุณลงชื่อเข้าใช้เพื่อเพิ่ม แก้ไข และลบเทนเนนต์ ไม่สามารถลบหรือเปลี่ยนโดเมนได้ เพราะจะทำให้ลงชื่อเข้าใช้คอนโซลไม่ได้", "domainsTab": "โดเมน", "domainsHint": "ชี้แต่ละโดเมนไปที่ {target} ด้วยระเบียน CNAME", "domainLabel": "โดเมน {n}", "addDomain": "เพิ่มโดเมน", "removeDomain": "ลบ {domain}", "implicitDomain": "โดเมนในตัวของเทนเนนต์นี้ ไม่สามารถลบได้", "canonicalDomain": "โดเมนหลักของเทนเนนต์ ไม่สามารถลบได้", "invalid": "{domain} ไม่ใช่ชื่อโดเมน", "duplicate": "{domain} ถูกระบุซ้ำ", "taken": "{domain} ถูกใช้โดยเทนเนนต์ {tenant} แล้ว", "working": "{domain} ใช้งานได้", "notWorking": "{domain} ยังไม่ได้ตั้งค่า: {reason}", "checking": "กำลังตรวจสอบ…", "checkAgain": "ตรวจสอบอีกครั้ง", "statusUnavailable": "ไม่มีสถานะของโดเมน", "cnameTip": "เพิ่มระเบียน CNAME สำหรับ {domain} ที่ชี้ไปที่ {target} การเปลี่ยนแปลง DNS อาจใช้เวลาสักครู่ และโดเมนยังต้องมีใบรับรอง TLS (จาก ACME หรือพร็อกซีของคุณ)", "reasons": {"dns": "ไม่สามารถแปลงชื่อได้", "private_address": "แปลงเป็นที่อยู่ส่วนตัว", "tls": "ไม่มีใบรับรอง TLS ที่ถูกต้อง", "timeout": "ไม่ตอบกลับภายในเวลา", "unreachable": "การเชื่อมต่อถูกปฏิเสธ", "wrong_server": "เซิร์ฟเวอร์อื่นตอบกลับ", "wrong_tenant": "นำไปยังเทนเนนต์อื่น"}, "removeWorking": "{domains} ใช้งานได้อยู่ การลบจะทำให้แอปพลิเคชันที่ใช้ลงชื่อเข้าใช้ไม่ได้", "removeAndSave": "ลบและบันทึก", "dangerZone": "โซนอันตราย", "deleteTenant": "ลบเทนเนนต์", "deleteText": "ลบ {name} พร้อมผู้ใช้ แอปพลิเคชัน การเชื่อมต่อ การตั้งค่า และบันทึกทั้งหมด ไม่สามารถยกเลิกได้", "confirmLabel": "พิมพ์ {name} เพื่อยืนยัน", "deleting": "กำลังลบ…"},
 
   navSections: "ส่วน",
   navProject: "โครงการ",

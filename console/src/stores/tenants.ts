@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import type { Api, SystemTenant, TenantCreate } from '../api/client'
+import type { Api, SystemTenant, TenantCreate, TenantUpdate } from '../api/client'
 
 // The tenants the operator manages, for the switcher and every
 // tenant-scoped page.
@@ -41,6 +41,17 @@ export const useTenantsStore = defineStore('tenants', {
       const t = await api.createTenant(body)
       this.list = [...this.list, t].sort((a, b) => a.name.localeCompare(b.name))
       return t
+    },
+
+    async update(api: Api, name: string, body: TenantUpdate): Promise<SystemTenant> {
+      const t = await api.updateTenant(name, body)
+      this.list = this.list.map((item) => (item.name === name ? t : item))
+      return t
+    },
+
+    async remove(api: Api, name: string): Promise<void> {
+      await api.deleteTenant(name)
+      this.list = this.list.filter((item) => item.name !== name)
     },
   },
 })
