@@ -130,6 +130,14 @@ mount a certificate. The [quickstart](quickstart.md) shows a full `docker run`.
 | `server.custom_domains.origin_domain` | `ZEROAUTHY_SERVER__CUSTOM_DOMAINS__ORIGIN_DOMAIN` | string | — | `server.custom_domains.origin_domain` is the operator DNS suffix of private origin aliases (cd-&lt;hex&gt;.&lt;origin_domain&gt;); it defaults to base_domain. |
 | `server.custom_domains.dns_resolver` | `ZEROAUTHY_SERVER__CUSTOM_DOMAINS__DNS_RESOLVER` | string | — | `server.custom_domains.dns_resolver` (host:port) answers ownership-proof and diagnostic lookups; it defaults to the host's first resolv.conf nameserver. |
 
+#### `server.domain_check`
+
+`server.domain_check` configures the console's tenant domain status check, an HTTPS probe of each domain through the guarded outbound dialer.
+
+| Key | Environment variable | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `server.domain_check.allow_private_networks` | `ZEROAUTHY_SERVER__DOMAIN_CHECK__ALLOW_PRIVATE_NETWORKS` | bool | `false` | `server.domain_check.allow_private_networks` lets domains that resolve to private, loopback or link-local addresses pass; for LAN and test deployments. |
+
 ### `storage`
 
 `storage` selects the database.
