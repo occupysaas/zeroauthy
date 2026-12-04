@@ -101,6 +101,30 @@ Contributors work from a fork. Nobody pushes directly to this repository.
 5. Open a pull request against `main` and complete the template, including
    the clean-room checklist. Merging needs green CI and maintainer approval.
 
+## Database migrations
+
+Hosted deployments upgrade with rolling deploys, so for a while the previous
+release runs on the schema your migration produces. Migrations under
+`internal/store/sqlstore/migrations/` (one copy per dialect) must keep it
+working:
+
+- **Expand, then contract.** Add tables, nullable or defaulted columns,
+  indexes and rows. To rename or remove something, add the new shape in one
+  release, move the code to it, and drop the old shape in a later release.
+- **Allowed without a header** (migrations after 0063): `CREATE TABLE`,
+  `CREATE INDEX`, `CREATE UNIQUE INDEX` on a table created in the same
+  migration, `ALTER TABLE ... ADD COLUMN` that is nullable or has a default,
+  `ADD INDEX`, and `INSERT`. `TestMigrationsAreCompatible` refuses anything
+  else and names the statement.
+- **Breaking changes** need a first line
+  `-- zeroauthy:breaks-older <reason>` in every dialect's copy. Older
+  binaries then refuse the database, so add a **Breaking upgrade** entry
+  naming the migration to the changelog's `Unreleased` section; the upgrade
+  E2E lane (`make e2e-upgrade`) checks it.
+- **Go conversions at startup** (rewriting stored data in a format older
+  releases cannot read) ship with a breaking-marked migration in the same
+  release, an empty one with only the header if no schema changes.
+
 ## Running tests by area
 
 `go test ./...` runs everything. To run the area you are working on, use the

@@ -8,6 +8,14 @@ All notable changes to zeroauthy are recorded here. The format follows
 
 ### Added
 
+- Rolling upgrades: an older release keeps serving on a database a newer
+  one migrated, unless a migration marked as breaking says otherwise (those
+  are listed under **Breaking upgrade**). `/readyz` reports the version and
+  schema state. See [upgrading](docs/upgrading.md#rolling-upgrades).
+- New-version notice: operators with Admin Tenant access see on Home when a
+  newer release is available. zeroauthy checks GitHub's releases feed about
+  twice a day; `update_check.enabled: false` turns it off. See
+  [update check](docs/deployment.md#update-check).
 - Provider logos on login buttons: the hosted login page shows each
   provider's official logo (or an original look-alike for defunct providers)
   inside the themed **Continue with …** button, as does the console's new

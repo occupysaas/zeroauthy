@@ -532,6 +532,7 @@ for operator tokens only (D-0040). Auth0 has no equivalent.
 | `PATCH /api/system/tenants/{name}` | Friendly name and domains |
 | `DELETE /api/system/tenants/{name}?confirm={name}` | Deletes the tenant and all of its data |
 | `GET /api/system/tenants/{name}/jobs` | Tenant job list, newest first, with `page`, `per_page` and `include_totals`; operators only |
+| `GET /api/system/version` | `{"current"}`, plus `latest` and `url` when the [update check](deployment.md#update-check) knows a newer release; operators with Admin Tenant access only |
 | `GET /api/system/operators` | The operators |
 | `POST /api/system/operators` | `{"email"}`: invites an operator; the response's `setup_url` is a one-hour link to choose a password |
 | `DELETE /api/system/operators/{user_id}` | Removes an operator and ends their sessions; never the last one |

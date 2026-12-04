@@ -17,7 +17,9 @@ Read the [changelog](../CHANGELOG.md) for the version you are moving to, then:
 4. **Start** the new version on every server.
 
 Without `auto_migrate`, `serve` refuses to start against a schema that is
-behind the binary ("run zeroauthy migrate") or ahead of it. Storage plugins
+behind the binary ("run zeroauthy migrate"). A schema ahead of the binary is
+accepted only when no newer migration breaks older versions; see
+[rolling upgrades](#rolling-upgrades). Storage plugins
 must be rebuilt against the new `pkg/storeplugin` when the release notes say
 so; see [stability](stability.md).
 
@@ -35,6 +37,40 @@ docker pull ghcr.io/occupysaas/zeroauthy:<new version>
 docker rm -f zeroauthy
 docker run ... ghcr.io/occupysaas/zeroauthy:<new version>   # same options as before
 ```
+
+## Rolling upgrades
+
+From the first release after v1.0.0-rc.2, moving **one release forward**
+with a rolling deploy (new servers start, migrate and take traffic while the
+old ones still run, as Kubernetes, DigitalOcean App Platform and similar
+platforms do) is supported unless the new release has a breaking migration:
+
+- Migrations are additive by default: an older binary keeps working on the
+  newer schema. When it starts on one, it logs `database schema is newer
+  than this binary but compatible` with both versions and serves.
+- A migration that older releases cannot survive is marked as breaking. The
+  changelog lists it under **Breaking upgrade**, naming the migration, and
+  older binaries refuse the database with `migration N breaks older
+  versions`. For those releases, use the stop, migrate, start steps above,
+  and restore the backup to roll back.
+- Skipping releases is supported only with stop, migrate, start.
+- `GET /readyz` reports the running version and the schema state, so a
+  deploy can check which version answers and whether the database moved:
+
+  ```json
+  {"status":"ok","version":"1.0.1","schema":{"version":66,"latest":66,"floor":0}}
+  ```
+
+  `schema.version` is the database's, `latest` is the newest migration the
+  binary knows, and `floor` is the newest migration that breaks older
+  versions. Stores without SQL migrations (memory, plugins) report no
+  `schema`.
+
+Releases up to v1.0.0-rc.2 predate this and refuse any newer schema; from
+them, upgrade with stop, migrate, start.
+
+Operators with Admin Tenant access see a notice on the console's Home when
+a newer release is out; see [update check](deployment.md#update-check).
 
 ## Rolling back
 
