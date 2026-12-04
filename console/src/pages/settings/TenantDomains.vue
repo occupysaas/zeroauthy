@@ -66,6 +66,7 @@ async function save() {
       :locked="locked"
       :status="status.status.value"
       :target="status.target.value"
+      :managed="status.managed.value"
       :checking="status.checking.value"
     />
     <p v-if="status.error.value" class="muted m-0 text-sm">{{ t('tenantAdmin.statusUnavailable') }}</p>
