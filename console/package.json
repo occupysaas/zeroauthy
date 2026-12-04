@@ -38,6 +38,10 @@
     "vue-tsc": "3.3.14"
   },
   "overrides": {
-    "typescript": "$typescript"
+    "typescript": "$typescript",
+    "js-beautify": {
+      "glob": "^14.0.6",
+      "minimatch": "^11.0.10"
+    }
   }
 }
