@@ -146,6 +146,7 @@ type Server struct {
 	TrustedProxyCIDRs []string      `koanf:"trusted_proxy_cidrs"`
 	ACME              ACME          `koanf:"acme"`
 	CustomDomains     CustomDomains `koanf:"custom_domains"`
+	DomainCheck       DomainCheck   `koanf:"domain_check"`
 	// TLSCertFile is a PEM certificate chain; with TLSKeyFile the listener
 	// serves HTTPS. Read at startup.
 	TLSCertFile string `koanf:"tls_cert_file"`
@@ -297,6 +298,14 @@ type CustomDomains struct {
 	// DNSResolver (host:port) answers ownership-proof and diagnostic
 	// lookups; it defaults to the host's first resolv.conf nameserver.
 	DNSResolver string `koanf:"dns_resolver"`
+}
+
+// DomainCheck configures the console's tenant domain status check, an HTTPS
+// probe of each domain through the guarded outbound dialer.
+type DomainCheck struct {
+	// AllowPrivateNetworks lets domains that resolve to private, loopback or
+	// link-local addresses pass; for LAN and test deployments.
+	AllowPrivateNetworks bool `koanf:"allow_private_networks"`
 }
 
 // OriginDomain is the effective origin suffix, normalized; "" when neither

@@ -624,10 +624,10 @@ const es: Translated<MessageSchema> = {
   tenantName: "Nombre",
   tenantNameHint: "Letras minúsculas, dígitos y guiones; se convierte en el subdominio del inquilino.",
   tenantDomains: "Dominios",
-  tenantDomainsHint: "Opcional, uno por línea. Necesario cuando el servidor no tiene dominio base.",
   create: "Crear",
   creating: "Creando…",
   noTenants: "Aún no hay inquilinos.",
+  tenantAdmin: {"adminTenant": "Inquilino de administración", "adminBanner": "Este es el inquilino en el que inicia sesión para añadir, editar y eliminar inquilinos. No se puede eliminar ni cambiar su dominio, porque impediría iniciar sesión en la consola.", "domainsTab": "Dominios", "domainsHint": "Apunte cada dominio a {target} con un registro CNAME.", "domainLabel": "Dominio {n}", "addDomain": "Añadir dominio", "removeDomain": "Quitar {domain}", "implicitDomain": "Dominio integrado de este inquilino; no se puede quitar.", "canonicalDomain": "Dominio canónico del inquilino; no se puede quitar.", "invalid": "{domain} no es un nombre de dominio.", "duplicate": "{domain} aparece dos veces.", "taken": "{domain} ya lo usa el inquilino {tenant}.", "working": "{domain} funciona", "notWorking": "{domain} no está configurado: {reason}", "checking": "Comprobando…", "checkAgain": "Comprobar de nuevo", "statusUnavailable": "El estado de los dominios no está disponible.", "cnameTip": "Añada un registro CNAME para {domain} que apunte a {target}. Los cambios de DNS pueden tardar, y el dominio también necesita un certificado TLS (de ACME o de su proxy).", "reasons": {"dns": "el nombre no se resuelve", "private_address": "se resuelve a una dirección privada", "tls": "no tiene un certificado TLS válido", "timeout": "no respondió a tiempo", "unreachable": "se rechazó la conexión", "wrong_server": "respondió otro servidor", "wrong_tenant": "lleva a otro inquilino"}, "removeWorking": "{domains} funciona ahora; quitarlo interrumpe el inicio de sesión de las aplicaciones que lo usan.", "removeAndSave": "Quitar y guardar", "dangerZone": "Zona de peligro", "deleteTenant": "Eliminar inquilino", "deleteText": "Elimina {name} con todos sus usuarios, aplicaciones, conexiones, ajustes y registros. No se puede deshacer.", "confirmLabel": "Escriba {name} para confirmar", "deleting": "Eliminando…"},
 
   navSections: "Secciones",
   navProject: "Proyecto",

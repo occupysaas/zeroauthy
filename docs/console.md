@@ -6,8 +6,10 @@ tenants and their applications through the same public APIs that scripts use
 
 ## Where it lives
 
-The console is served by the `system` tenant, zeroauthy's own tenant whose
-users are the operators:
+The console is served by the **Admin Tenant** (`system` in the API and in
+configuration), zeroauthy's own tenant whose users are the operators. It is
+the tenant you sign in to in order to add, edit and remove tenants, so it
+cannot be deleted and its domain cannot be changed from the console:
 
 - with `server.base_domain: example.com`, at `https://system.example.com/admin/`;
 - otherwise at `https://<server.system_host>/admin/`, for example
@@ -109,8 +111,14 @@ session.
   Actions), trigger flows, Modules and Token exchange profiles (a subject
   token type bound to a deployed `custom-token-exchange` Action); see
   [Actions](actions.md).
-- **Home:** the tenant's domain, discovery URL and Management API
-  identifier, the number of applications, and a banner when the seed file
+- **Home:** the tenant's domains, each with its status: a green check when
+  `https://<domain>` reaches this deployment and this tenant with a valid
+  certificate, otherwise a red X whose tooltip gives the reason (the name
+  does not resolve, a private address, no valid TLS certificate, a timeout,
+  a refused connection, another server or another tenant) and the CNAME
+  record to add, pointing at the Admin Tenant's host. Results are cached for
+  a minute; **Check again** probes anew. Then the discovery URL and
+  Management API identifier, the number of applications, and a banner when the seed file
   defines the tenant: edits to what the seed defines are overwritten at the
   next start. With `seed_mode: create_only` the seed never overwrites, so
   there is no banner.
@@ -278,8 +286,16 @@ CI rebuilds them and fails on a difference.
 
 ## Tenant settings and protection
 
-**Tenant settings** is live: General, Sessions, Languages and Advanced tabs
-save only edited fields. Session units are explicit; hosted language choices
+**Tenant settings** is live: General, Sessions, Languages, Domains and
+Advanced tabs save only edited fields. **Domains** (not on the Admin Tenant)
+edits the tenant's domains one per row with + and −, with each domain's
+status; the built-in `<name>.<base_domain>` host, or without a base domain
+the tenant's canonical host, stays. A domain another tenant uses is refused
+with that tenant's name, and removing a domain that works asks first.
+**Create tenant** takes domains the same way. General ends with a **Danger
+zone** on every tenant but the Admin Tenant: **Delete tenant** asks you to
+type the tenant's name, then deletes it with all its users, applications,
+connections, settings and logs. Session units are explicit; hosted language choices
 are independent of console language. Stored-only settings and seed overwrite
 behavior are labeled. See [tenant-settings.md](tenant-settings.md).
 

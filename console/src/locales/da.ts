@@ -622,10 +622,10 @@ const da: Translated<MessageSchema> = {
   tenantName: "Navn",
   tenantNameHint: "Små bogstaver, cifre og bindestreger; det bliver tenantens underdomæne.",
   tenantDomains: "Domæner",
-  tenantDomainsHint: "Valgfrit, ét pr. linje. Nødvendigt, når serveren ikke har noget basisdomæne.",
   create: "Opret",
   creating: "Opretter…",
   noTenants: "Der er ingen tenants endnu.",
+  tenantAdmin: {"adminTenant": "Administratortenant", "adminBanner": "Det er den tenant, du logger ind på for at tilføje, redigere og fjerne tenants. Den kan ikke slettes, og dens domæne kan ikke ændres, da det ville forhindre login i konsollen.", "domainsTab": "Domæner", "domainsHint": "Peg hvert domæne mod {target} med en CNAME-post.", "domainLabel": "Domæne {n}", "addDomain": "Tilføj domæne", "removeDomain": "Fjern {domain}", "implicitDomain": "Tenantens indbyggede domæne; det kan ikke fjernes.", "canonicalDomain": "Tenantens kanoniske domæne; det kan ikke fjernes.", "invalid": "{domain} er ikke et domænenavn.", "duplicate": "{domain} står der to gange.", "taken": "{domain} bruges allerede af tenanten {tenant}.", "working": "{domain} virker", "notWorking": "{domain} er ikke sat op: {reason}", "checking": "Kontrollerer…", "checkAgain": "Kontrollér igen", "statusUnavailable": "Domænestatus er ikke tilgængelig.", "cnameTip": "Tilføj en CNAME-post for {domain}, der peger på {target}. DNS-ændringer kan tage et stykke tid, og domænet skal også have et TLS-certifikat (fra ACME eller din proxy).", "reasons": {"dns": "navnet kan ikke slås op", "private_address": "det peger på en privat adresse", "tls": "der er intet gyldigt TLS-certifikat til det", "timeout": "det svarede ikke i tide", "unreachable": "forbindelsen blev afvist", "wrong_server": "en anden server svarede", "wrong_tenant": "det fører til en anden tenant"}, "removeWorking": "{domains} virker nu; at fjerne det afbryder login for programmer, der bruger det.", "removeAndSave": "Fjern og gem", "dangerZone": "Farezone", "deleteTenant": "Slet tenant", "deleteText": "Sletter {name} med alle brugere, programmer, forbindelser, indstillinger og logge. Det kan ikke fortrydes.", "confirmLabel": "Skriv {name} for at bekræfte", "deleting": "Sletter…"},
 
   navSections: "Sektioner",
   navProject: "Projekt",

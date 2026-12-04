@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { errorMessage, useServices } from '../context'
 import { useTenantsStore } from '../stores/tenants'
@@ -8,6 +8,8 @@ import Banner from '../ui/Banner.vue'
 import Button from '../ui/Button.vue'
 import Field from '../ui/Field.vue'
 import Modal from '../ui/Modal.vue'
+import DomainRows from '../tenants/DomainRows.vue'
+import { cleanDomains, domainProblems } from '../tenants/domains'
 
 const { t } = useI18n()
 
@@ -16,14 +18,17 @@ const { api } = useServices()
 const tenants = useTenantsStore()
 const router = useRouter()
 const name = ref('')
-const domains = ref('')
+const domains = ref<string[]>([''])
 const error = ref('')
 const busy = ref(false)
+// Each domain points at the Admin tenant host with a CNAME record.
+const target = computed(() => tenants.list.find((item) => item.reserved)?.host.replace(/:\d+$/, '') ?? '')
+const invalid = computed(() => domainProblems(domains.value, tenants.list).some(Boolean))
 
 watch(open, (v) => {
   if (v) {
     name.value = ''
-    domains.value = ''
+    domains.value = ['']
     error.value = ''
   }
 })
@@ -32,10 +37,7 @@ async function submit() {
   busy.value = true
   error.value = ''
   try {
-    const list = domains.value
-      .split(/\s+/)
-      .map((d) => d.trim())
-      .filter(Boolean)
+    const list = cleanDomains(domains.value)
     const created = await tenants.create(api, { name: name.value.trim(), ...(list.length ? { domains: list } : {}) })
     open.value = false
     await router.push({ name: 'home', params: { tenant: created.name } })
@@ -64,11 +66,13 @@ async function submit() {
           aria-describedby="tenant-name-hint"
         />
       </Field>
-      <Field id="tenant-domains" :label="t('tenantDomains')" :hint="t('tenantDomainsHint')">
-        <textarea id="tenant-domains" v-model="domains" spellcheck="false" aria-describedby="tenant-domains-hint" />
-      </Field>
+      <fieldset class="m-0 border-0 p-0">
+        <legend class="mb-1 font-bold">{{ t('tenantDomains') }}</legend>
+        <p v-if="target" id="tenant-domains-hint" class="muted mt-0 text-sm">{{ t('tenantAdmin.domainsHint', { target }) }}</p>
+        <DomainRows v-model="domains" id-prefix="tenant-domain" :name="name.trim()" />
+      </fieldset>
       <div class="row">
-        <Button variant="primary" type="submit" :disabled="busy || !name.trim()">{{ busy ? t('creating') : t('create') }}</Button>
+        <Button variant="primary" type="submit" :disabled="busy || !name.trim() || invalid">{{ busy ? t('creating') : t('create') }}</Button>
         <Button @click="open = false">{{ t('cancel') }}</Button>
       </div>
     </form>

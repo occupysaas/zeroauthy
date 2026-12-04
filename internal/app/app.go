@@ -6,9 +6,11 @@ import (
 	"crypto/rand"
 	"crypto/tls"
 	"crypto/x509"
+	"encoding/pem"
 	"errors"
 	"fmt"
 	"github.com/zeroauthy/zeroauthy/internal/adhub"
+	"github.com/zeroauthy/zeroauthy/internal/domaincheck"
 	"log/slog"
 	"net"
 	"net/http"
@@ -394,6 +396,14 @@ func build(ctx context.Context, cfg *config.Config, log *slog.Logger, st store.S
 	if err != nil {
 		return nil, err
 	}
+	domainCheckKey, err := secrets.DeriveKey(masterKey, domaincheck.KeyInfo)
+	if err != nil {
+		return nil, err
+	}
+	domainChecker, err := newDomainChecker(cfg, domainCheckKey, selfSigned)
+	if err != nil {
+		return nil, err
+	}
 	jobRunner := &jobs.Runner{
 		Recorder: recorder, Store: st, Workers: cfg.Jobs.Workers, LeaseFor: cfg.Jobs.Lease, Log: log,
 		Processors: map[store.JobType]jobs.Processor{
@@ -541,6 +551,8 @@ func build(ctx context.Context, cfg *config.Config, log *slog.Logger, st store.S
 			EmailService:   tenantEmail,
 			JobNotify:      jobRunner.Notify,
 			ExportKey:      exportKey,
+			DomainCheckKey: domainCheckKey,
+			DomainChecker:  domainChecker,
 			Wrapper:        wrapper,
 			Scripts:        &customdb.Client{Exec: runner, Wrapper: wrapper},
 			Federation:     flows,
@@ -673,6 +685,24 @@ func certificateManager(ctx context.Context, cfg *config.Config, st store.Store,
 		return nil, fmt.Errorf("app: TLS coverage: %w", err)
 	}
 	return m, nil
+}
+
+// newDomainChecker builds the console's domain status checker. It trusts the
+// self-signed test CA when server.tls_self_signed is on.
+func newDomainChecker(cfg *config.Config, key []byte, ss *selfsigned.Authority) (*domaincheck.Checker, error) {
+	var roots []*x509.Certificate
+	if ss != nil {
+		block, _ := pem.Decode(ss.CACertPEM())
+		if block == nil {
+			return nil, errors.New("app: self-signed CA certificate is not PEM")
+		}
+		ca, err := x509.ParseCertificate(block.Bytes)
+		if err != nil {
+			return nil, fmt.Errorf("app: self-signed CA certificate: %w", err)
+		}
+		roots = append(roots, ca)
+	}
+	return domaincheck.New(domaincheck.Config{Key: key, AllowPrivateNetworks: cfg.Server.DomainCheck.AllowPrivateNetworks, RootCAs: roots}), nil
 }
 
 // selfSignedAuthority builds the in-memory test CA (server.tls_self_signed).

@@ -622,10 +622,10 @@ const sk: Translated<MessageSchema> = {
   tenantName: "Názov",
   tenantNameHint: "Malé písmená, číslice a spojovníky; stane sa subdoménou nájomníka.",
   tenantDomains: "Domény",
-  tenantDomainsHint: "Voliteľné, jedna na riadok. Potrebné, keď server nemá základnú doménu.",
   create: "Vytvoriť",
   creating: "Vytvára sa…",
   noTenants: "Zatiaľ neexistujú žiadni nájomníci.",
+  tenantAdmin: {"adminTenant": "Administrátorský nájomník", "adminBanner": "Do tohto nájomníka sa prihlasujete, aby ste pridávali, upravovali a odstraňovali nájomníkov. Nemožno ho odstrániť ani zmeniť jeho doménu, pretože by to znemožnilo prihlásenie do konzoly.", "domainsTab": "Domény", "domainsHint": "Nasmerujte každú doménu na {target} pomocou záznamu CNAME.", "domainLabel": "Doména {n}", "addDomain": "Pridať doménu", "removeDomain": "Odstrániť {domain}", "implicitDomain": "Vstavaná doména tohto nájomníka; nemožno ju odstrániť.", "canonicalDomain": "Kanonická doména nájomníka; nemožno ju odstrániť.", "invalid": "{domain} nie je názov domény.", "duplicate": "{domain} je uvedená dvakrát.", "taken": "{domain} už používa nájomník {tenant}.", "working": "{domain} funguje", "notWorking": "{domain} nie je nastavená: {reason}", "checking": "Prebieha kontrola…", "checkAgain": "Skontrolovať znova", "statusUnavailable": "Stav domén nie je k dispozícii.", "cnameTip": "Pridajte pre {domain} záznam CNAME smerujúci na {target}. Zmeny DNS môžu chvíľu trvať a doména potrebuje aj certifikát TLS (z ACME alebo z vášho proxy).", "reasons": {"dns": "názov nemožno preložiť", "private_address": "prekladá sa na súkromnú adresu", "tls": "nemá platný certifikát TLS", "timeout": "neodpovedala včas", "unreachable": "pripojenie bolo odmietnuté", "wrong_server": "odpovedal iný server", "wrong_tenant": "vedie k inému nájomníkovi"}, "removeWorking": "{domains} teraz funguje; jej odstránením prerušíte prihlasovanie aplikácií, ktoré ju používajú.", "removeAndSave": "Odstrániť a uložiť", "dangerZone": "Nebezpečná zóna", "deleteTenant": "Odstrániť nájomníka", "deleteText": "Odstráni {name} so všetkými používateľmi, aplikáciami, pripojeniami, nastaveniami a denníkmi. Túto akciu nemožno vrátiť.", "confirmLabel": "Na potvrdenie zadajte {name}", "deleting": "Prebieha odstraňovanie…"},
 
   navSections: "Sekcie",
   navProject: "Projekt",

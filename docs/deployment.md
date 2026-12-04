@@ -59,6 +59,22 @@ zeroauthy picks the tenant from the request's host name.
   every tenant explicit `domains` when you create it.
 - Tenants can also have customer-facing [custom domains](custom-domains.md)
   with ownership proof and automatic certificates.
+- The reserved `system` tenant is shown in the console as the **Admin
+  Tenant**: it hosts the console and its operators, cannot be deleted, and
+  its host is fixed by configuration.
+
+### Domain status
+
+The console's Home page checks each tenant domain: zeroauthy fetches
+`https://<domain>/.well-known/zeroauthy/domain-check`, through the same
+guarded dialer as other outbound requests, and compares the answer with
+keyed proofs derived from the master key, so only this deployment answering
+for this tenant counts. To make a domain work, add a CNAME record from it to
+the Admin Tenant's host (`system.<base_domain>` or `server.system_host`) and
+give zeroauthy, or your proxy, a certificate for it. Domains that resolve to
+private or loopback addresses are reported as such unless
+`server.domain_check.allow_private_networks` is `true` (LAN and test
+deployments). Results are cached for 60 seconds per domain.
 
 The issuer of every token is `https://<host>/`, so the host your users and
 SDKs see must stay stable. Changing `base_domain` changes every tenant's

@@ -624,10 +624,10 @@ const pl: Translated<MessageSchema> = {
   tenantName: "Nazwa",
   tenantNameHint: "Małe litery, cyfry i łączniki; staje się subdomeną dzierżawcy.",
   tenantDomains: "Domeny",
-  tenantDomainsHint: "Opcjonalnie, po jednym w wierszu. Potrzebne, gdy serwer nie ma domeny bazowej.",
   create: "Utwórz",
   creating: "Tworzenie…",
   noTenants: "Nie ma jeszcze najemców.",
+  tenantAdmin: {"adminTenant": "Najemca administracyjny", "adminBanner": "To najemca, do którego logujesz się, aby dodawać, edytować i usuwać najemców. Nie można go usunąć ani zmienić jego domeny, ponieważ uniemożliwiłoby to logowanie do konsoli.", "domainsTab": "Domeny", "domainsHint": "Skieruj każdą domenę na {target} rekordem CNAME.", "domainLabel": "Domena {n}", "addDomain": "Dodaj domenę", "removeDomain": "Usuń {domain}", "implicitDomain": "Wbudowana domena tego najemcy; nie można jej usunąć.", "canonicalDomain": "Kanoniczna domena najemcy; nie można jej usunąć.", "invalid": "{domain} nie jest nazwą domeny.", "duplicate": "{domain} występuje dwa razy.", "taken": "{domain} jest już używana przez najemcę {tenant}.", "working": "{domain} działa", "notWorking": "{domain} nie jest skonfigurowana: {reason}", "checking": "Sprawdzanie…", "checkAgain": "Sprawdź ponownie", "statusUnavailable": "Stan domen jest niedostępny.", "cnameTip": "Dodaj dla {domain} rekord CNAME wskazujący na {target}. Zmiany DNS mogą chwilę potrwać, a domena potrzebuje też certyfikatu TLS (z ACME lub z Twojego serwera proxy).", "reasons": {"dns": "nazwy nie można rozwiązać", "private_address": "wskazuje na adres prywatny", "tls": "nie ma dla niej ważnego certyfikatu TLS", "timeout": "nie odpowiedziała na czas", "unreachable": "połączenie zostało odrzucone", "wrong_server": "odpowiedział inny serwer", "wrong_tenant": "prowadzi do innego najemcy"}, "removeWorking": "{domains} obecnie działa; usunięcie przerwie logowanie w aplikacjach, które jej używają.", "removeAndSave": "Usuń i zapisz", "dangerZone": "Strefa zagrożenia", "deleteTenant": "Usuń najemcę", "deleteText": "Usuwa {name} wraz ze wszystkimi użytkownikami, aplikacjami, połączeniami, ustawieniami i dziennikami. Tej operacji nie można cofnąć.", "confirmLabel": "Wpisz {name}, aby potwierdzić", "deleting": "Usuwanie…"},
 
   navSections: "Sekcje",
   navProject: "Projekt",

@@ -529,8 +529,9 @@ for operator tokens only (D-0040). Auth0 has no equivalent.
 |---|---|
 | `GET /api/system/tenants` | Every tenant, with its canonical `host`, `management_api_identifier`, `domains`, `seeded` and `reserved` (the system tenant) |
 | `POST /api/system/tenants` | `{"name", "friendly_name", "domains"}`. Names are DNS labels (63 characters at most); `system` is reserved. A new tenant gets signing keys, the database connection `Username-Password-Authentication` and its Management API. Without a base domain it needs a domain |
-| `PATCH /api/system/tenants/{name}` | Friendly name and domains |
+| `PATCH /api/system/tenants/{name}` | Friendly name and domains. A domain another tenant uses (listed, as a custom domain or as its `<name>.<base_domain>` host) is a 409 naming that tenant, as on create |
 | `DELETE /api/system/tenants/{name}?confirm={name}` | Deletes the tenant and all of its data |
+| `GET /api/system/tenants/{name}/domains/status` | `{"cname_target", "domains": [{"domain", "ok", "reason", "implicit"}]}`: whether each of the tenant's domains (the built-in `<name>.<base_domain>` host first) reaches this deployment and tenant over HTTPS; `reason` is `dns`, `private_address`, `tls`, `timeout`, `unreachable`, `wrong_server` or `wrong_tenant`. Cached 60 s; `?refresh=true` probes anew. Operators managing the tenant only |
 | `GET /api/system/tenants/{name}/jobs` | Tenant job list, newest first, with `page`, `per_page` and `include_totals`; operators only |
 | `GET /api/system/version` | `{"current"}`, plus `latest` and `url` when the [update check](deployment.md#update-check) knows a newer release; operators with Admin Tenant access only |
 | `GET /api/system/operators` | The operators |

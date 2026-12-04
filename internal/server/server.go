@@ -5,6 +5,7 @@ import (
 	"context"
 	"encoding/json"
 	"github.com/zeroauthy/zeroauthy/internal/adhub"
+	"github.com/zeroauthy/zeroauthy/internal/domaincheck"
 	"github.com/zeroauthy/zeroauthy/internal/flows"
 	"github.com/zeroauthy/zeroauthy/internal/forms"
 	"github.com/zeroauthy/zeroauthy/internal/noderunner"
@@ -98,6 +99,12 @@ type Deps struct {
 	// ExportKey signs the download links of user exports (derived from the
 	// master key, mgmt.ExportLinkInfo); nil gives exports no links.
 	ExportKey []byte
+
+	// DomainCheckKey answers the domain status probe on every tenant host
+	// (domaincheck.Path), and DomainChecker runs the console's probes; nil
+	// leaves the probe route unserved and domain status unavailable.
+	DomainCheckKey []byte
+	DomainChecker  *domaincheck.Checker
 
 	// Wrapper opens sealed client secrets at the token endpoint. It must be
 	// the master key wrapper the seed and the Management API seal with.
@@ -495,6 +502,9 @@ func New(d Deps) http.Handler {
 		tr.Options("/passkey/register", preflight)
 		tr.Options("/passkey/challenge", preflight)
 		tr.Get("/continue", az.Continue)
+		if len(d.DomainCheckKey) > 0 {
+			tr.Get(domaincheck.Path, domaincheck.Handler(d.DomainCheckKey).ServeHTTP)
+		}
 		tr.Post("/continue", az.Continue)
 		formPage := func(w http.ResponseWriter, r *http.Request) { az.Form(w, r, chi.URLParam(r, "form")) }
 		tr.Get("/u/forms/{form}", formPage)
@@ -603,6 +613,10 @@ func New(d Deps) http.Handler {
 		Protection:             sharedProtection,
 		Domains:                d.Domains,
 		RestrictSharedRPIDs:    d.RestrictSharedRPIDs,
+	}
+	// A nil *Checker in the interface would compare non-nil and panic.
+	if d.DomainChecker != nil {
+		mh.DomainChecker = d.DomainChecker
 	}
 	mh.Updates = d.Updates
 	scimDelete = mh.SCIMDeleteUser

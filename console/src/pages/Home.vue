@@ -9,6 +9,8 @@ import { changelogURL, docURL, homeLinks, product, serverVersion } from '../link
 import Banner from '../ui/Banner.vue'
 import UpdateBanner from './UpdateBanner.vue'
 import CopyButton from '../ui/CopyButton.vue'
+import DomainStatusIcon from '../tenants/DomainStatusIcon.vue'
+import { useDomainStatus } from '../tenants/useDomainStatus'
 
 const { t } = useI18n()
 
@@ -17,6 +19,14 @@ const stats = ref<LogStat[]>([]), active = ref<number>(), statsError = ref(''), 
 const count = ref<number | null>(null)
 const countError = ref('')
 
+const domainStatus = useDomainStatus(computed(() => tenant.value?.name))
+// Until the first answer, list the tenant's host and domains unchecked.
+const domainRows = computed(() => {
+  if (domainStatus.domains.value.length) return domainStatus.domains.value
+  const t = tenant.value
+  if (!t) return []
+  return [...new Set([t.host, ...t.domains])].map((domain) => ({ domain, ok: false, implicit: false, reason: undefined }))
+})
 const discovery = computed(() => (tenant.value ? 'https://' + tenant.value.host + '/.well-known/openid-configuration' : ''))
 
 watch(key, async () => {
@@ -36,23 +46,23 @@ watch(key, async () => {
 <template>
   <Banner v-if="!tenant" kind="error">{{ t('unknownTenant') }}</Banner>
   <template v-else>
-    <h1>{{ tenant.friendly_name || tenant.name }}</h1>
+    <h1>{{ tenant.reserved ? t('tenantAdmin.adminTenant') : tenant.friendly_name || tenant.name }}</h1>
+    <Banner v-if="tenant.reserved" data-testid="admin-banner">{{ t('tenantAdmin.adminBanner') }}</Banner>
     <UpdateBanner />
     <Banner v-if="tenant.seeded" kind="warn">{{ t('seededBanner') }}</Banner>
     <section class="card stack" aria-labelledby="home-tenant">
       <h2 id="home-tenant" class="visually-hidden">{{ t('tenant') }}</h2>
       <dl class="m-0 grid grid-cols-[max-content_1fr] gap-x-6 gap-y-2 max-md:grid-cols-1">
-        <dt class="font-bold text-muted">{{ t('domain') }}</dt>
-        <dd class="row m-0">
-          <code>{{ tenant.host }}</code>
-          <CopyButton :value="tenant.host" :label="t('domain')" />
+        <dt class="font-bold text-muted">{{ t('domains') }}</dt>
+        <dd class="m-0 stack gap-1" data-testid="home-domains">
+          <div v-for="d in domainRows" :key="d.domain" class="row items-center gap-2">
+            <DomainStatusIcon v-if="domainStatus.domains.value.length || domainStatus.checking.value" :domain="d.domain" :ok="d.ok" :reason="d.reason" :target="domainStatus.target.value" :checking="domainStatus.checking.value && !domainStatus.domains.value.length" />
+            <code>{{ d.domain }}</code>
+            <CopyButton :value="d.domain" :label="t('domain')" />
+          </div>
+          <p v-if="domainStatus.error.value" class="muted m-0 text-sm">{{ t('tenantAdmin.statusUnavailable') }}</p>
+          <div><button type="button" class="cursor-pointer border-0 bg-transparent p-0 text-sm underline" :disabled="domainStatus.checking.value" @click="domainStatus.load(true)">{{ domainStatus.checking.value ? t('tenantAdmin.checking') : t('tenantAdmin.checkAgain') }}</button></div>
         </dd>
-        <template v-if="tenant.domains.length">
-          <dt class="font-bold text-muted">{{ t('domains') }}</dt>
-          <dd class="m-0">
-            <code v-for="d in tenant.domains" :key="d" class="block">{{ d }}</code>
-          </dd>
-        </template>
         <dt class="font-bold text-muted">{{ t('discoveryURL') }}</dt>
         <dd class="row m-0">
           <a :href="discovery" target="_blank" rel="noopener noreferrer" class="mono">{{ discovery }}</a>

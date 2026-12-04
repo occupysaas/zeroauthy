@@ -173,6 +173,53 @@ func (h *Handlers) domains(in []string) ([]string, error) {
 	return out, nil
 }
 
+// claimedBy names the tenant other than selfID that already uses domain:
+// as a listed domain, a custom domain or its implicit <name>.<base_domain>
+// host. nil when no other tenant does.
+func (h *Handlers) claimedBy(ctx context.Context, tx store.Store, domain, selfID string) (*store.Tenant, error) {
+	b, err := tx.CustomDomains().GetHost(ctx, domain)
+	switch {
+	case err == nil && b.TenantID != selfID:
+		t, err := tx.Tenants().Get(ctx, b.TenantID)
+		if errors.Is(err, store.ErrNotFound) {
+			return &store.Tenant{ID: b.TenantID}, nil
+		}
+		return t, err
+	case err != nil && !errors.Is(err, store.ErrNotFound) && !errors.Is(err, store.ErrCustomDomainRepositoryUnavailable) && !errors.Is(err, store.ErrInvalid):
+		return nil, err
+	}
+	if base := h.implicitHost(""); base != "" {
+		if label, ok := strings.CutSuffix(domain, base); ok && label != "" && !strings.Contains(label, ".") {
+			t, err := tx.Tenants().GetByName(ctx, label)
+			switch {
+			case err == nil && t.ID != selfID:
+				return t, nil
+			case err != nil && !errors.Is(err, store.ErrNotFound):
+				return nil, err
+			}
+		}
+	}
+	return nil, nil
+}
+
+// checkClaims refuses domains another tenant already uses, naming it.
+func (h *Handlers) checkClaims(ctx context.Context, tx store.Store, domains []string, selfID string) error {
+	for _, d := range domains {
+		owner, err := h.claimedBy(ctx, tx, d, selfID)
+		if err != nil {
+			return err
+		}
+		if owner != nil {
+			name := owner.Name
+			if name == "" {
+				name = owner.ID
+			}
+			return conflict("domains: %q is already used by tenant %q", d, name)
+		}
+	}
+	return nil
+}
+
 // CreateTenant creates a tenant with signing keys, the default database
 // connection and its Management API (design §4.3).
 func (h *Handlers) CreateTenant(w http.ResponseWriter, r *http.Request) {
@@ -208,6 +255,13 @@ func (h *Handlers) CreateTenant(w http.ResponseWriter, r *http.Request) {
 		if _, err := tx.Tenants().GetByName(r.Context(), *b.Name); err == nil {
 			return conflict("a tenant named %q exists", *b.Name)
 		} else if !errors.Is(err, store.ErrNotFound) {
+			return err
+		}
+		claims := domains
+		if host := h.implicitHost(*b.Name); host != "" {
+			claims = append(slices.Clone(domains), host)
+		}
+		if err := h.checkClaims(r.Context(), tx, claims, ""); err != nil {
 			return err
 		}
 		tn, err := tenantsetup.UpsertTenant(r.Context(), tx, *b.Name, now, func(t *store.Tenant) error {
@@ -288,6 +342,9 @@ func (h *Handlers) UpdateTenant(w http.ResponseWriter, r *http.Request, name str
 		}
 		if b.Domains != nil {
 			if t.Domains, err = h.domains(*b.Domains); err != nil {
+				return err
+			}
+			if err := h.checkClaims(r.Context(), tx, t.Domains, t.ID); err != nil {
 				return err
 			}
 			// Reordering never moves identity; removal needs a migration.
