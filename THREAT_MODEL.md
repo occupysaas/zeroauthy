@@ -106,20 +106,27 @@ Account token can, within its scopes and lifetime:
   ends the user's sessions and refresh tokens, but not other access tokens
   already issued);
 - enroll their own passkey, security key or second factor;
-- delete the user's other methods, except the last way to sign in;
+- delete the user's other methods, including every second factor; only the
+  last way to sign in is kept;
 - list and disconnect the user's connected accounts, and connect an
   external account the holder controls to the user.
 
-It cannot read stored provider tokens: the connected-accounts routes never
-return them, and the Token Vault exchange refuses My Account access tokens
-as subject tokens.
+The connected-accounts routes never return stored provider tokens, and the
+Token Vault exchange refuses My Account access tokens as subject tokens.
+The exchange checks a refresh token against its client, not its audience
+(as at Auth0), so a My Account refresh token that does not rotate can be
+exchanged by its first-party application like any other refresh token of
+that application.
 
-The API is created with a token lifetime of 86400 seconds. Tenants that
-activate it should shorten the lifetime, grant applications only the
-scopes they use, and keep My Account tokens out of places other code can
-read. Each enrollment needs a five-minute, single-use `auth_session` bound
-to the user, the application and the method type, which limits replaying a
-captured enrollment but not a stolen token.
+The API is created with a token lifetime of 86400 seconds (7200 for browser
+flows) and allows offline access, so a stolen refresh token keeps that
+access until it is revoked or expires. Tenants that activate it should
+shorten the lifetimes, use refresh token rotation and expiry, grant
+applications only the scopes they use, and keep My Account tokens out of
+places other code can read. Each enrollment needs a five-minute,
+single-use `auth_session` bound to the user, the application and the
+method type, which limits replaying a captured enrollment but not a stolen
+token.
 
 ## DPoP boundary
 
