@@ -52,6 +52,7 @@ describe('TenantSwitcher', () => {
     await router.push('/t/system')
     await flushPromises()
     expect(wrapper.find('button strong').text()).toBe('Admin Tenant')
+    expect(wrapper.find('button').attributes('aria-label')).toBe('Switch tenant: Tenant: Admin Tenant')
     await openMenu(wrapper)
     expect(items().find((i) => i.textContent?.startsWith('system'))?.textContent).toContain('Admin Tenant')
     wrapper.unmount()

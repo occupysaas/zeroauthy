@@ -22,6 +22,8 @@ const { api } = useServices()
 const canCreateTenant = computed(() => tenants.list.some((item) => item.reserved))
 onUnmounted(api.onForbidden(() => tenants.load(api)))
 const tenant = useTenant()
+// The visible name is also the accessible name's (WCAG 2.5.3).
+const shownName = computed(() => (tenant.value?.reserved ? t('tenantAdmin.adminTenant') : tenant.value?.name ?? '—'))
 const route = useRoute()
 const router = useRouter()
 const creating = ref(false)
@@ -35,9 +37,9 @@ function switchTo(name: string) {
 
 <template>
   <DropdownMenuRoot>
-    <DropdownMenuTrigger class="inline-flex min-w-0 items-center gap-1.5 cursor-pointer rounded border border-transparent bg-header-chip px-3 py-1 font-sans text-header-text hover:border-header-text" :aria-label="t('switchTenantCurrent', { name: tenant?.name ?? '—' })">
+    <DropdownMenuTrigger class="inline-flex min-w-0 items-center gap-1.5 cursor-pointer rounded border border-transparent bg-header-chip px-3 py-1 font-sans text-header-text hover:border-header-text" :aria-label="t('switchTenantCurrent', { name: shownName })">
       <span class="opacity-70 max-md:hidden">{{ t('tenantLabel') }}</span>
-      <strong class="truncate max-md:max-w-24">{{ tenant?.reserved ? t('tenantAdmin.adminTenant') : tenant?.name ?? '—' }}</strong>
+      <strong class="truncate max-md:max-w-24">{{ shownName }}</strong>
       <span aria-hidden="true">▾</span>
     </DropdownMenuTrigger>
     <DropdownMenuPortal>
