@@ -237,7 +237,7 @@ range pages rather than checkpoint mode. The final CLI/E2E rerun passed filtered
 
 The local primary-source contract and code catalog do not assert complete
 Auth0 equivalence. The implementer used only the sanitized independent selector observation; no
-tenant contact or vendor delivery endpoint was used for this implementation. See the [compatibility matrix](compat/matrix.md) for the current
+tenant contact or vendor delivery endpoint was used for this implementation. See the [compatibility page](compatibility.md) for the current
 boundary and the implementation record for actual tests and unrun checks.
 
 ## Event inventory

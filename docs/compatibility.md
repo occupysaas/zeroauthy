@@ -4,10 +4,8 @@ zeroauthy aims to be a drop-in replacement for Auth0's Authentication API and
 Management API: point an Auth0 SDK or tool at a zeroauthy tenant domain and it
 should work unchanged. Version 1.0 is an **early preview** and does not cover
 everything yet. This page lists the gaps first, then a summary of what works.
-The full list of features at parity is in [FEATURES.md](../FEATURES.md); the
-detailed, evidence-backed status of every surface is in the
-[compatibility matrix](compat/matrix.md), and deliberate differences are
-recorded in [decisions](compat/decisions.md).
+The full list of features at parity is in [FEATURES.md](../FEATURES.md), and
+deliberate differences are recorded in [decisions](compat/decisions.md).
 
 zeroauthy is an independent, clean-room project and is not affiliated with
 Auth0 or Okta.

@@ -139,7 +139,7 @@ public settings and templates; a public export cannot verify secret values.
 The local deploy-cli 9.1.0 test lane covers YAML and directory imports with
 generated and preserved client credentials. Its database, generic connection
 and attack-protection handlers remain unsupported for the documented reasons
-in the [compatibility record](compat/matrix.md). No live upstream tenant was
+in the [compatibility page](compatibility.md). No live upstream tenant was
 used for this work.
 
 For source references, local choices and evidence limits, see the

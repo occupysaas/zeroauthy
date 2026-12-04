@@ -11,7 +11,7 @@ or code blocks; summarize each entry in your own words.
 
 - **Before writing each milestone's plan:** review every entry since the last
   review recorded below. Entries that touch the milestone's surfaces become plan
-  tasks, decisions (`decisions.md`), or matrix notes (`matrix.md`).
+  tasks, decisions (`decisions.md`), or notes on the compatibility page (`../compatibility.md`).
 - **Entries outside the current milestone** go to the backlog below, tagged with
   the milestone or sub-project they belong to (spec §1.1, §13).
 - **Deprecations and removals** count too: if Auth0 changes or retires a
