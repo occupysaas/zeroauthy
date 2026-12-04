@@ -145,8 +145,8 @@ func New(ctx context.Context, cfg *config.Config, log *slog.Logger, opts ...Opti
 }
 
 // prepareSchema migrates (storage.auto_migrate) or verifies the schema of
-// drivers that have one. serve never runs against a schema that is behind or
-// ahead of this binary.
+// drivers that have one. serve never runs against a schema that is behind
+// this binary, nor one ahead of it by a migration that breaks older binaries.
 func prepareSchema(ctx context.Context, cfg *config.Config, log *slog.Logger, st store.Store) error {
 	m, ok := st.(storage.Migrator)
 	if !ok {
@@ -167,6 +167,17 @@ func prepareSchema(ctx context.Context, cfg *config.Config, log *slog.Logger, st
 			return err
 		}
 		log.Info("storage schema ready", "schema_version", version, "auto_migrate", cfg.Storage.AutoMigrate)
+	}
+	if s, ok := st.(interface {
+		SchemaStatus(context.Context) (store.SchemaStatus, error)
+	}); ok {
+		status, err := s.SchemaStatus(ctx)
+		if err != nil {
+			return err
+		}
+		if status.Version > status.Latest {
+			log.Warn("database schema is newer than this binary but compatible", "schema", status.Version, "binary", status.Latest)
+		}
 	}
 	return nil
 }

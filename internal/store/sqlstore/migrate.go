@@ -11,6 +11,8 @@ import (
 	"strconv"
 	"strings"
 	"time"
+
+	"github.com/zeroauthy/zeroauthy/internal/store"
 )
 
 //go:embed migrations/*/*.sql
@@ -20,6 +22,28 @@ type migration struct {
 	version    int64
 	name       string
 	statements []string
+	// breaksOlder marks a migration that older binaries cannot run against
+	// (first line "-- zeroauthy:breaks-older <reason>").
+	breaksOlder bool
+	reason      string
+}
+
+// breaksOlderHeader marks a migration older binaries cannot run against.
+const breaksOlderHeader = "-- zeroauthy:breaks-older"
+
+// parseHeader reads a migration's breaks-older header from its first line.
+// The header needs a reason.
+func parseHeader(src string) (bool, string, error) {
+	first, _, _ := strings.Cut(src, "\n")
+	rest, ok := strings.CutPrefix(strings.TrimSpace(first), breaksOlderHeader)
+	if !ok || (rest != "" && rest[0] != ' ' && rest[0] != '\t') {
+		return false, "", nil
+	}
+	reason := strings.TrimSpace(rest)
+	if reason == "" {
+		return false, "", fmt.Errorf("%s needs a reason", breaksOlderHeader)
+	}
+	return true, reason, nil
 }
 
 // migrations returns the dialect's migrations in version order.
@@ -40,7 +64,11 @@ func (s *Store) migrations() ([]migration, error) {
 		if err != nil {
 			return nil, err
 		}
-		out = append(out, migration{version: v, name: e.Name(), statements: splitStatements(string(b))})
+		breaks, reason, err := parseHeader(string(b))
+		if err != nil {
+			return nil, fmt.Errorf("sqlstore: migration %s: %w", e.Name(), err)
+		}
+		out = append(out, migration{version: v, name: e.Name(), statements: splitStatements(string(b)), breaksOlder: breaks, reason: reason})
 	}
 	sort.Slice(out, func(i, j int) bool { return out[i].version < out[j].version })
 	return out, nil
@@ -110,24 +138,87 @@ func (s *Store) SchemaVersion(ctx context.Context) (int64, error) {
 	return v, err
 }
 
-func errNewer(have, latest int64) error {
+func errNewer(have, latest, breaking int64) error {
+	if breaking > latest {
+		return fmt.Errorf("database schema version %d is newer than this binary (%d); migration %d breaks older versions; upgrade zeroauthy", have, latest, breaking)
+	}
 	return fmt.Errorf("database schema version %d is newer than this binary (%d); upgrade zeroauthy", have, latest)
 }
 
-// CheckSchema returns nil only when the database is exactly at LatestVersion.
+// hasFloorColumn reports whether schema_migrations records breaks_older.
+func (s *Store) hasFloorColumn(ctx context.Context) (bool, error) {
+	var q string
+	switch s.d.name {
+	case "sqlite":
+		q = "SELECT COUNT(*) FROM pragma_table_info('schema_migrations') WHERE name = 'breaks_older'"
+	case "postgres":
+		q = "SELECT COUNT(*) FROM information_schema.columns WHERE table_schema = current_schema() AND table_name = 'schema_migrations' AND column_name = 'breaks_older'"
+	default:
+		q = "SELECT COUNT(*) FROM information_schema.columns WHERE table_schema = DATABASE() AND table_name = 'schema_migrations' AND column_name = 'breaks_older'"
+	}
+	var n int
+	if err := s.queryRow(ctx, q).Scan(&n); err != nil {
+		return false, err
+	}
+	return n > 0, nil
+}
+
+// ensureMigrationsTable creates schema_migrations, or adds the breaks_older
+// column a database migrated by an older binary lacks.
+func (s *Store) ensureMigrationsTable(ctx context.Context) error {
+	if _, err := s.db.ExecContext(ctx, "CREATE TABLE IF NOT EXISTS schema_migrations (version BIGINT PRIMARY KEY, applied_at BIGINT NOT NULL, breaks_older INTEGER NOT NULL DEFAULT 0)"); err != nil {
+		return err
+	}
+	ok, err := s.hasFloorColumn(ctx)
+	if err != nil || ok {
+		return err
+	}
+	_, err = s.db.ExecContext(ctx, "ALTER TABLE schema_migrations ADD COLUMN breaks_older INTEGER NOT NULL DEFAULT 0")
+	return err
+}
+
+// SchemaStatus reports the schema state for rolling upgrades. It never
+// writes, so it is safe without auto-migrate.
+func (s *Store) SchemaStatus(ctx context.Context) (store.SchemaStatus, error) {
+	st := store.SchemaStatus{Latest: s.LatestVersion(), FloorKnown: true}
+	ok, err := s.hasMigrationsTable(ctx)
+	if err != nil || !ok {
+		return st, err
+	}
+	if st.Version, err = s.SchemaVersion(ctx); err != nil {
+		return st, err
+	}
+	if st.FloorKnown, err = s.hasFloorColumn(ctx); err != nil || !st.FloorKnown {
+		return st, err
+	}
+	err = s.queryRow(ctx, "SELECT COALESCE(MAX(version), 0) FROM schema_migrations WHERE breaks_older = 1").Scan(&st.Floor)
+	return st, err
+}
+
+// checkNewer refuses a schema ahead of this binary unless every migration
+// beyond it is compatible with older binaries.
+func (s *Store) checkNewer(ctx context.Context) error {
+	st, err := s.SchemaStatus(ctx)
+	if err != nil {
+		return err
+	}
+	if st.Version > st.Latest && (!st.FloorKnown || st.Floor > st.Latest) {
+		return errNewer(st.Version, st.Latest, st.Floor)
+	}
+	return nil
+}
+
+// CheckSchema returns nil when the database is at LatestVersion, or ahead of
+// it by migrations compatible with this binary.
 func (s *Store) CheckSchema(ctx context.Context) error {
 	v, err := s.SchemaVersion(ctx)
 	if err != nil {
 		return err
 	}
-	latest := s.LatestVersion()
-	switch {
-	case v > latest:
-		return errNewer(v, latest)
-	case v < latest:
+	if latest := s.LatestVersion(); v < latest {
 		return fmt.Errorf("database schema is at version %d but this binary needs %d; run zeroauthy migrate", v, latest)
 	}
-	return nil
+	return s.checkNewer(ctx)
 }
 
 // lock serializes concurrent migrators and returns the unlock function. The
@@ -190,15 +281,15 @@ func (s *Store) migrateTo(ctx context.Context, version int64) error {
 	}
 	defer unlock()
 
-	if _, err := s.db.ExecContext(ctx, "CREATE TABLE IF NOT EXISTS schema_migrations (version BIGINT PRIMARY KEY, applied_at BIGINT NOT NULL)"); err != nil {
+	if err := s.ensureMigrationsTable(ctx); err != nil {
+		return err
+	}
+	if err := s.checkNewer(ctx); err != nil {
 		return err
 	}
 	cur, err := s.SchemaVersion(ctx)
 	if err != nil {
 		return err
-	}
-	if latest := s.LatestVersion(); cur > latest {
-		return errNewer(cur, latest)
 	}
 	for _, m := range ms {
 		if m.version <= cur || m.version > version {
@@ -236,9 +327,17 @@ func (s *Store) applyMigration(ctx context.Context, m migration) error {
 		if err := t.backfill(ctx, m.version); err != nil {
 			return err
 		}
-		_, err := t.exec(ctx, "INSERT INTO schema_migrations (version, applied_at) VALUES (?, ?)", m.version, micros(time.Now()))
+		_, err := t.exec(ctx, "INSERT INTO schema_migrations (version, applied_at, breaks_older) VALUES (?, ?, ?)", m.version, micros(time.Now()), breaksFlag(m))
 		return err
 	})
+}
+
+// breaksFlag is m's schema_migrations.breaks_older value.
+func breaksFlag(m migration) int {
+	if m.breaksOlder {
+		return 1
+	}
+	return 0
 }
 
 // backfill runs the data step of a migration inside its transaction.
@@ -315,7 +414,7 @@ func (s *Store) applyResumableMySQL(ctx context.Context, m migration) error {
 		if err := tx.backfill(ctx, m.version); err != nil {
 			return err
 		}
-		_, err := tx.exec(ctx, `INSERT INTO schema_migrations (version,applied_at) VALUES (?,?)`, m.version, micros(time.Now()))
+		_, err := tx.exec(ctx, `INSERT INTO schema_migrations (version,applied_at,breaks_older) VALUES (?,?,?)`, m.version, micros(time.Now()), breaksFlag(m))
 		return err
 	})
 }

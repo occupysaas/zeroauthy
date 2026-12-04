@@ -1,6 +1,7 @@
 package app
 
 import (
+	"database/sql"
 	"context"
 	"encoding/json"
 	"errors"
@@ -628,5 +629,43 @@ func TestNewChecksDatabaseTLS(t *testing.T) {
 	}
 	if !strings.Contains(buf.String(), "level=WARN") || !strings.Contains(buf.String(), "does not require TLS") || strings.Contains(buf.String(), "pw-fixture") {
 		t.Fatalf("warning log = %s", buf.String())
+	}
+}
+
+// TestNewOnNewerSchema: a database migrated past this binary by compatible
+// migrations still starts (rolling upgrades), with a warning; one past it by
+// a migration that breaks older binaries is refused.
+func TestNewOnNewerSchema(t *testing.T) {
+	cfg := sqliteConfig(t, true)
+	a, err := New(context.Background(), cfg, slog.New(slog.NewTextHandler(io.Discard, nil)))
+	if err != nil {
+		t.Fatal(err)
+	}
+	a.Close()
+	db, err := sql.Open("sqlite", strings.TrimPrefix(cfg.Storage.DSN, "sqlite://"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	if _, err := db.Exec("INSERT INTO schema_migrations (version, applied_at, breaks_older) SELECT MAX(version) + 1, 0, 0 FROM schema_migrations"); err != nil {
+		t.Fatal(err)
+	}
+	for _, auto := range []bool{true, false} {
+		cfg.Storage.AutoMigrate = auto
+		var buf strings.Builder
+		a, err := New(context.Background(), cfg, slog.New(slog.NewTextHandler(&buf, nil)))
+		if err != nil {
+			t.Fatalf("auto_migrate=%v: %v", auto, err)
+		}
+		a.Close()
+		if !strings.Contains(buf.String(), "database schema is newer than this binary but compatible") {
+			t.Errorf("auto_migrate=%v: no warning in %s", auto, buf.String())
+		}
+	}
+	if _, err := db.Exec("INSERT INTO schema_migrations (version, applied_at, breaks_older) SELECT MAX(version) + 1, 0, 1 FROM schema_migrations"); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := New(context.Background(), cfg, slog.New(slog.NewTextHandler(io.Discard, nil))); err == nil || !strings.Contains(err.Error(), "breaks older versions") {
+		t.Fatalf("breaking newer schema: err = %v", err)
 	}
 }

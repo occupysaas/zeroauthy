@@ -3,6 +3,7 @@ package sqlstore
 import (
 	"context"
 	"errors"
+	"fmt"
 	"reflect"
 	"strings"
 	"sync"
@@ -70,15 +71,50 @@ func TestMigrate(t *testing.T) {
 				t.Fatalf("schema_migrations rows: %d %v", n, err)
 			}
 
-			// Database ahead of the binary.
-			if _, err := s.exec(ctx, "INSERT INTO schema_migrations (version, applied_at) VALUES (?, 0)", s.LatestVersion()+1); err != nil {
+			// Database ahead of the binary, by a compatible migration: the
+			// older binary keeps running (rolling upgrades).
+			latest := s.LatestVersion()
+			if _, err := s.exec(ctx, "INSERT INTO schema_migrations (version, applied_at, breaks_older) VALUES (?, 0, 0)", latest+1); err != nil {
+				t.Fatal(err)
+			}
+			if err := s.CheckSchema(ctx); err != nil {
+				t.Fatalf("CheckSchema compatible ahead: %v", err)
+			}
+			if err := s.Migrate(ctx); err != nil {
+				t.Fatalf("Migrate compatible ahead: %v", err)
+			}
+			if st, err := s.SchemaStatus(ctx); err != nil || st != (store.SchemaStatus{Version: latest + 1, Latest: latest, Floor: 0, FloorKnown: true}) {
+				t.Fatalf("SchemaStatus compatible ahead: %+v %v", st, err)
+			}
+
+			// Ahead by a migration that breaks older binaries: refused.
+			if _, err := s.exec(ctx, "INSERT INTO schema_migrations (version, applied_at, breaks_older) VALUES (?, 0, 1)", latest+2); err != nil {
+				t.Fatal(err)
+			}
+			want := fmt.Sprintf("migration %d breaks older versions", latest+2)
+			if err := s.CheckSchema(ctx); err == nil || !strings.Contains(err.Error(), "newer than this binary") || !strings.Contains(err.Error(), want) {
+				t.Fatalf("CheckSchema breaking ahead: %v", err)
+			}
+			if err := s.Migrate(ctx); err == nil || !strings.Contains(err.Error(), want) {
+				t.Fatalf("Migrate breaking ahead: %v", err)
+			}
+
+			// A database whose newer schema came from a binary that predates
+			// the floor (no breaks_older column): refused, floor unknown.
+			if _, err := s.exec(ctx, "DELETE FROM schema_migrations WHERE version > ?", latest); err != nil {
+				t.Fatal(err)
+			}
+			if _, err := s.exec(ctx, "ALTER TABLE schema_migrations DROP COLUMN breaks_older"); err != nil {
+				t.Fatal(err)
+			}
+			if _, err := s.exec(ctx, "INSERT INTO schema_migrations (version, applied_at) VALUES (?, 0)", latest+1); err != nil {
 				t.Fatal(err)
 			}
 			if err := s.CheckSchema(ctx); err == nil || !strings.Contains(err.Error(), "newer than this binary") {
-				t.Fatalf("CheckSchema ahead: %v", err)
+				t.Fatalf("CheckSchema ahead without floor: %v", err)
 			}
-			if err := s.Migrate(ctx); err == nil || !strings.Contains(err.Error(), "newer than this binary") {
-				t.Fatalf("Migrate ahead: %v", err)
+			if st, err := s.SchemaStatus(ctx); err != nil || st.FloorKnown {
+				t.Fatalf("SchemaStatus without floor column: %+v %v", st, err)
 			}
 		})
 	}
@@ -437,6 +473,64 @@ func TestMigration0016PreservesData(t *testing.T) {
 				if err := s.queryRow(ctx, "SELECT COUNT(*) FROM "+table).Scan(&n); err != nil || n != 0 {
 					t.Fatalf("table %s: %v", table, err)
 				}
+			}
+		})
+	}
+}
+
+func TestBreaksOlderHeader(t *testing.T) {
+	for _, tc := range []struct {
+		src    string
+		breaks bool
+		reason string
+		err    bool
+	}{
+		{"-- zeroauthy:breaks-older drops users.legacy\nALTER TABLE users DROP COLUMN legacy;\n", true, "drops users.legacy", false},
+		{"-- zeroauthy:breaks-older\nDROP TABLE x;\n", false, "", true},
+		{"-- zeroauthy:breaks-older   \nDROP TABLE x;\n", false, "", true},
+		{"-- Tenant-owned icons.\nCREATE TABLE x (id INT);\n", false, "", false},
+		{"CREATE TABLE x (id INT);\n-- zeroauthy:breaks-older late\n", false, "", false},
+	} {
+		breaks, reason, err := parseHeader(tc.src)
+		if breaks != tc.breaks || reason != tc.reason || (err != nil) != tc.err {
+			t.Errorf("parseHeader(%q) = %v %q %v", tc.src, breaks, reason, err)
+		}
+	}
+}
+
+func TestBreakingHeadersMatchAcrossDialects(t *testing.T) {
+	marks := map[int64][]bool{}
+	for _, d := range []dialect{dSQLite, dPostgres, dMySQL} {
+		ms, err := (&Store{d: d}).migrations()
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, m := range ms {
+			marks[m.version] = append(marks[m.version], m.breaksOlder)
+		}
+	}
+	for v, b := range marks {
+		if len(b) != 3 || b[0] != b[1] || b[1] != b[2] {
+			t.Errorf("migration %d: breaks-older header differs across dialects: %v", v, b)
+		}
+	}
+}
+
+func TestMigrateRecordsBreaksOlder(t *testing.T) {
+	ctx := context.Background()
+	for name, mk := range dsnsUnderTest(t) {
+		t.Run(name, func(t *testing.T) {
+			s := mustOpenRaw(t, mk(t))
+			if err := s.Migrate(ctx); err != nil {
+				t.Fatal(err)
+			}
+			v := s.LatestVersion() + 1
+			if err := s.applyMigration(ctx, migration{version: v, name: "probe", breaksOlder: true}); err != nil {
+				t.Fatal(err)
+			}
+			var b int
+			if err := s.queryRow(ctx, "SELECT breaks_older FROM schema_migrations WHERE version = ?", v).Scan(&b); err != nil || b != 1 {
+				t.Fatalf("breaks_older = %d %v", b, err)
 			}
 		})
 	}
