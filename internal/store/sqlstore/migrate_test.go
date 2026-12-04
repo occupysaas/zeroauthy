@@ -116,6 +116,14 @@ func TestMigrate(t *testing.T) {
 			if st, err := s.SchemaStatus(ctx); err != nil || st.FloorKnown {
 				t.Fatalf("SchemaStatus without floor column: %+v %v", st, err)
 			}
+			// Auto-migrate must refuse it too, and leave the floor unknown
+			// rather than add the column and call every row compatible.
+			if err := s.Migrate(ctx); err == nil || !strings.Contains(err.Error(), "newer than this binary") {
+				t.Fatalf("Migrate ahead without floor: %v", err)
+			}
+			if err := s.CheckSchema(ctx); err == nil {
+				t.Fatal("CheckSchema accepted the schema after a refused Migrate")
+			}
 		})
 	}
 }

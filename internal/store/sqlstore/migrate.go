@@ -281,10 +281,12 @@ func (s *Store) migrateTo(ctx context.Context, version int64) error {
 	}
 	defer unlock()
 
-	if err := s.ensureMigrationsTable(ctx); err != nil {
+	// Check first: adding the breaks_older column to a newer schema from a
+	// binary that predates the floor would mark its rows compatible.
+	if err := s.checkNewer(ctx); err != nil {
 		return err
 	}
-	if err := s.checkNewer(ctx); err != nil {
+	if err := s.ensureMigrationsTable(ctx); err != nil {
 		return err
 	}
 	cur, err := s.SchemaVersion(ctx)
@@ -340,17 +342,20 @@ func breaksFlag(m migration) int {
 	return 0
 }
 
+// backfills are the Go data steps of migrations, by version. After
+// v1.0.0-rc.2 one needs the breaks-older header (TestBackfillsAreMarked):
+// the SQL lint cannot see what it changes.
+var backfills = map[int64]func(context.Context, *Store) error{
+	20: func(ctx context.Context, s *Store) error { return s.migrateLegacyHostClaims(ctx) },
+	21: func(ctx context.Context, s *Store) error { return backfillFederatedIdentities(ctx, s) },
+	29: func(ctx context.Context, s *Store) error { return s.backfillLogSearch(ctx) },
+	41: func(ctx context.Context, s *Store) error { return s.backfillOIDCChannel(ctx) },
+}
+
 // backfill runs the data step of a migration inside its transaction.
 func (s *Store) backfill(ctx context.Context, version int64) error {
-	switch version {
-	case 41:
-		return s.backfillOIDCChannel(ctx)
-	case 20:
-		return s.migrateLegacyHostClaims(ctx)
-	case 21:
-		return backfillFederatedIdentities(ctx, s)
-	case 29:
-		return s.backfillLogSearch(ctx)
+	if f, ok := backfills[version]; ok {
+		return f(ctx, s)
 	}
 	return nil
 }
