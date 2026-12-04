@@ -18689,7 +18689,7 @@ type TenantCreate struct {
 
 // TenantDomainStatus The result of probing a tenant's domains.
 type TenantDomainStatus struct {
-	// CnameTarget The host a domain's CNAME record should point at (the Admin tenant host).
+	// CnameTarget The host a domain's CNAME record should point at (server.domain_check.cname_target, or the Admin tenant host).
 	CnameTarget string `json:"cname_target"`
 	Domains     []struct {
 		// Domain The domain.
@@ -18704,6 +18704,9 @@ type TenantDomainStatus struct {
 		// Reason Why it does not work.
 		Reason *TenantDomainStatusDomainsReason `json:"reason,omitempty"`
 	} `json:"domains"`
+
+	// HostingManaged The hosting provider attaches tenant domains to the deployment once their CNAME is in place (hosting.managed_domains).
+	HostingManaged bool `json:"hosting_managed"`
 }
 
 // TenantDomainStatusDomainsReason Why it does not work.

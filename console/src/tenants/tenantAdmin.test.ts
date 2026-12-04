@@ -12,6 +12,7 @@ afterEach(() => { wrappers.splice(0).forEach((w) => w.unmount()); document.body.
 
 const statusBody = {
   cname_target: 'admin.example.test',
+  hosting_managed: false,
   domains: [
     { domain: 'acme.example.test', ok: true, implicit: true },
     { domain: 'login.acme.test', ok: true, implicit: false },
@@ -41,6 +42,22 @@ describe('Home', () => {
     await new Promise((r) => setTimeout(r, 150)); await flushPromises()
     expect(document.body.querySelector('[data-testid=domain-tip]')?.textContent).toContain('Add a CNAME record for broken.acme.test pointing to admin.example.test.')
     expect(wrapper.find('[data-testid=admin-banner]').exists()).toBe(false)
+  })
+
+  it('says the hosting provider attaches domains when it does', async () => {
+    const hostingTip = 'Your hosting provider attaches new domains within a few minutes after the CNAME record is in place.'
+    for (const managed of [true, false]) {
+      const body = { ...statusBody, cname_target: 'cust.authrizer.com', hosting_managed: managed }
+      const { wrapper } = await mountAt(Home, '/t/acme', api((c) => c.url.includes('/domains/status') ? { status: 200, body } : undefined), { domains: ['login.acme.test', 'broken.acme.test'] })
+      wrappers.push(wrapper); await flushPromises()
+      await wrapper.get('[data-testid=home-domains] [data-testid=domain-broken]').trigger('focus')
+      await new Promise((r) => setTimeout(r, 150)); await flushPromises()
+      const tip = document.body.querySelector('[data-testid=domain-tip]')?.textContent ?? ''
+      expect(tip).toContain('Add a CNAME record for broken.acme.test pointing to cust.authrizer.com.')
+      if (managed) expect(tip).toContain(hostingTip)
+      else expect(tip).not.toContain(hostingTip)
+      wrappers.splice(0).forEach((w) => w.unmount()); document.body.innerHTML = ''
+    }
   })
 
   it('names the Admin tenant and explains it', async () => {

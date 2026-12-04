@@ -75,6 +75,8 @@ give zeroauthy, or your proxy, a certificate for it. Domains that resolve to
 private or loopback addresses are reported as such unless
 `server.domain_check.allow_private_networks` is `true` (LAN and test
 deployments). Results are cached for 60 seconds per domain.
+`server.domain_check.cname_target` changes the host the console names as the
+CNAME target (see [Hosting providers](#hosting-providers)).
 
 The issuer of every token is `https://<host>/`, so the host your users and
 SDKs see must stay stable. Changing `base_domain` changes every tenant's
@@ -285,6 +287,59 @@ Management API created.
 
 `zeroauthy seed --config <file>` applies it without starting the server; it
 needs a migrated database and follows the same `seed_mode`.
+
+## Hosting providers
+
+A provider that runs zeroauthy for customers, on a platform that only
+routes and issues certificates for domains it was told about (DigitalOcean
+App Platform, for example), can let customers' domains work by themselves.
+The customer adds a domain in **Settings > Domains**; the provider reads the
+list and attaches the domain to the platform.
+
+```yaml
+server:
+  base_domain: cust.provider.example   # with *.cust.provider.example attached
+  domain_check:
+    cname_target: cust.provider.example  # the host the platform wants CNAMEs on
+hosting:
+  managed_domains: true                  # the console says the provider attaches domains
+  # domains_token: from ZEROAUTHY_HOSTING__DOMAINS_TOKEN, 32 characters or more
+```
+
+With `hosting.domains_token` set, `GET /api/system/hosting/domains` on the
+system host answers a request carrying `Authorization: Bearer <token>`:
+
+```json
+{
+  "base_domain": "cust.provider.example",
+  "domains": [
+    {"domain": "login.customer.example", "tenant": "acme"}
+  ]
+}
+```
+
+- It lists every tenant's domains from Settings > Domains, lower-case and
+  without ports, sorted. Hosts under `base_domain` are left out: the
+  wildcard covers them. Auth0-style custom domains are not listed.
+- The token grants this endpoint and nothing else. A wrong or missing
+  token gets 401; without the setting the endpoint answers 404, on tenant
+  hosts too. It is rate limited like the Authentication API.
+
+The provider's reconcile loop, about once a minute:
+
+1. Read the endpoint.
+2. Compare it with the domains attached to the platform, ignoring the
+   provider's own two (`base_domain` and its wildcard).
+3. Attach a new domain only once its CNAME resolves to the target, so names
+   the customer does not control do not use up the platform's domain quota.
+4. Detach domains that are gone.
+
+With `hosting.managed_domains`, the console's tip for a domain that does not
+work yet adds that the provider attaches it within a few minutes of the
+CNAME record. Auth0-style custom domains (`/api/v2/custom-domains`) need
+zeroauthy's own certificates, so on such a platform creating one answers
+503 `custom_domain_unavailable`, with a message that points to Settings >
+Domains.
 
 ## Several servers and job workers
 

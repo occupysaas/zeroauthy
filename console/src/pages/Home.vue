@@ -56,7 +56,7 @@ watch(key, async () => {
         <dt class="font-bold text-muted">{{ t('domains') }}</dt>
         <dd class="m-0 stack gap-1" data-testid="home-domains">
           <div v-for="d in domainRows" :key="d.domain" class="row items-center gap-2">
-            <DomainStatusIcon v-if="domainStatus.domains.value.length || domainStatus.checking.value" :domain="d.domain" :ok="d.ok" :reason="d.reason" :target="domainStatus.target.value" :checking="domainStatus.checking.value && !domainStatus.domains.value.length" />
+            <DomainStatusIcon v-if="domainStatus.domains.value.length || domainStatus.checking.value" :domain="d.domain" :ok="d.ok" :reason="d.reason" :target="domainStatus.target.value" :managed="domainStatus.managed.value" :checking="domainStatus.checking.value && !domainStatus.domains.value.length" />
             <code>{{ d.domain }}</code>
             <CopyButton :value="d.domain" :label="t('domain')" />
           </div>

@@ -90,16 +90,21 @@ func (h *Handlers) GetTenantDomainStatus(w http.ResponseWriter, r *http.Request,
 		}
 	}
 	out := struct {
-		CNAMETarget string       `json:"cname_target"`
-		Domains     []domainView `json:"domains"`
-	}{h.cnameTarget(), views}
+		CNAMETarget    string       `json:"cname_target"`
+		HostingManaged bool         `json:"hosting_managed"`
+		Domains        []domainView `json:"domains"`
+	}{h.cnameTarget(), h.HostingManaged, views}
 	w.Header().Set("Cache-Control", "no-store")
 	writeJSON(w, http.StatusOK, out)
 }
 
-// cnameTarget is where a tenant domain's CNAME should point: the Admin
-// tenant's canonical host, without a port.
+// cnameTarget is where a tenant domain's CNAME should point:
+// server.domain_check.cname_target, or else the Admin tenant's canonical
+// host without a port.
 func (h *Handlers) cnameTarget() string {
+	if h.CNAMETarget != "" {
+		return h.CNAMETarget
+	}
 	host := tenant.NormalizeHost(h.SystemHost)
 	if name, _, err := net.SplitHostPort(host); err == nil {
 		return name

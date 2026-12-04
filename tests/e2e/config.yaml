@@ -7,6 +7,9 @@ server:
   # (m47-tenants) count them as working.
   domain_check:
     allow_private_networks: true
+# A hosting provider's domain list (m47-tenants); a published test value.
+hosting:
+  domains_token: e2e-hosting-domains-token-not-for-production
 storage:
   dsn: memory://
 seed: tests/e2e/seed.yaml

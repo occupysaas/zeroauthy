@@ -595,6 +595,7 @@ const en = {
     checkAgain: 'Check again',
     statusUnavailable: 'Domain status is unavailable.',
     cnameTip: 'Add a CNAME record for {domain} pointing to {target}. DNS changes can take a while, and the domain also needs a TLS certificate (from ACME or your proxy).',
+    hostingTip: 'Your hosting provider attaches new domains within a few minutes after the CNAME record is in place.',
     reasons: {
       dns: 'the name does not resolve',
       private_address: 'it resolves to a private address',

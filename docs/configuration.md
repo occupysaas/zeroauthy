@@ -137,6 +137,7 @@ mount a certificate. The [README](../README.md#set-up) shows a full `podman run`
 | Key | Environment variable | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `server.domain_check.allow_private_networks` | `ZEROAUTHY_SERVER__DOMAIN_CHECK__ALLOW_PRIVATE_NETWORKS` | bool | `false` | `server.domain_check.allow_private_networks` lets domains that resolve to private, loopback or link-local addresses pass; for LAN and test deployments. |
+| `server.domain_check.cname_target` | `ZEROAUTHY_SERVER__DOMAIN_CHECK__CNAME_TARGET` | string | — | `server.domain_check.cname_target` is the host the console tells customers to point their domain's CNAME at; it defaults to the system host. |
 
 ### `storage`
 
@@ -364,6 +365,15 @@ mount a certificate. The [README](../README.md#set-up) shows a full `podman run`
 | Key | Environment variable | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `bootstrap.admin_email` | `ZEROAUTHY_BOOTSTRAP__ADMIN_EMAIL` | string | — | `bootstrap.admin_email`, when set and the system tenant has no operator, makes the server create that operator at start and log a one-time setup link. It never takes a password. |
+
+### `hosting`
+
+`hosting` configures provider-managed tenant domains.
+
+| Key | Environment variable | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `hosting.domains_token` | `ZEROAUTHY_HOSTING__DOMAINS_TOKEN` | string, **secret** | — | `hosting.domains_token` lets a hosting provider read every tenant domain at GET /api/system/hosting/domains. At least 32 characters; set it from the environment. |
+| `hosting.managed_domains` | `ZEROAUTHY_HOSTING__MANAGED_DOMAINS` | bool | `false` | `hosting.managed_domains` says the hosting provider attaches tenant domains to the deployment; the console tells customers so. |
 
 ### `compatibility`
 

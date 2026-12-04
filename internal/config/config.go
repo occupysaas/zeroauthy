@@ -17,6 +17,7 @@ import (
 	"strconv"
 	"strings"
 	"time"
+	"unicode"
 
 	"github.com/go-viper/mapstructure/v2"
 	"github.com/knadh/koanf/parsers/yaml"
@@ -54,6 +55,8 @@ type Config struct {
 	UpdateCheck UpdateCheck `koanf:"update_check"`
 	// Bootstrap creates the first console operator on an empty install.
 	Bootstrap Bootstrap `koanf:"bootstrap"`
+	// Hosting configures provider-managed tenant domains.
+	Hosting Hosting `koanf:"hosting"`
 	// Compatibility holds opt-in switches for Auth0 behaviour that differs
 	// from the OAuth 2.0/OpenID Connect specifications. Defaults follow the
 	// specifications, so OpenID conformance passes.
@@ -306,6 +309,21 @@ type DomainCheck struct {
 	// AllowPrivateNetworks lets domains that resolve to private, loopback or
 	// link-local addresses pass; for LAN and test deployments.
 	AllowPrivateNetworks bool `koanf:"allow_private_networks"`
+	// CNAMETarget is the host the console tells customers to point their
+	// domain's CNAME at; it defaults to the system host.
+	CNAMETarget string `koanf:"cname_target"`
+}
+
+// Hosting configures a deployment run by a hosting provider that attaches
+// tenant domains itself. Self-hosted installs leave it unset.
+type Hosting struct {
+	// DomainsToken lets a hosting provider read every tenant domain at
+	// GET /api/system/hosting/domains. At least 32 characters; set it from
+	// the environment.
+	DomainsToken string `koanf:"domains_token"`
+	// ManagedDomains says the hosting provider attaches tenant domains to
+	// the deployment; the console tells customers so.
+	ManagedDomains bool `koanf:"managed_domains"`
 }
 
 // OriginDomain is the effective origin suffix, normalized; "" when neither
@@ -773,6 +791,19 @@ func (c *Config) validate() error {
 	if c.UpdateCheck.Enabled {
 		if u, err := url.Parse(c.UpdateCheck.URL); err != nil || u.Scheme != "https" || u.Host == "" {
 			errs = append(errs, errors.New("update_check.url must be an https URL"))
+		}
+	}
+	if t := c.Hosting.DomainsToken; t != "" {
+		switch {
+		case strings.ContainsFunc(t, unicode.IsSpace):
+			errs = append(errs, errors.New("hosting.domains_token must not contain whitespace"))
+		case len(t) < 32:
+			errs = append(errs, errors.New("hosting.domains_token must be at least 32 characters"))
+		}
+	}
+	if v := c.Server.DomainCheck.CNAMETarget; v != "" {
+		if h, err := hostname.NormalizeDNSName(v); err != nil || h != tenant.NormalizeHost(v) || strings.ContainsAny(v, ":/ ") {
+			errs = append(errs, fmt.Errorf("server.domain_check.cname_target must be a host name, without scheme or port: %q", v))
 		}
 	}
 	if c.Storage.DSN == "" {

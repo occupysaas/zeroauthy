@@ -5,6 +5,7 @@
 // domain's status on Home (a working domain and one that does not
 // resolve, with the CNAME tip), removes the broken domain without a
 // warning, is warned before removing a working one, and deletes the tenant by typing its name.
+// A hosting provider reads the tenant's domains with hosting.domains_token.
 import { test, expect } from '@playwright/test';
 
 const ADMIN = 'https://system.localhost:8443/admin/';
@@ -66,6 +67,17 @@ test('an operator creates, checks, edits and deletes a tenant', async ({ page })
   await expect(broken).toBeVisible();
   await broken.hover();
   await expect(page.getByTestId('domain-tip')).toContainText(`Add a CNAME record for ${BROKEN} pointing to system.localhost.`);
+
+  // 4b. A hosting provider reads every tenant domain with its token,
+  // normalized and without ports; without the token it gets nothing.
+  const HOSTING = 'https://system.localhost:8443/api/system/hosting/domains';
+  const listed = await page.request.get(HOSTING, { headers: { Authorization: 'Bearer e2e-hosting-domains-token-not-for-production' } });
+  expect(listed.status()).toBe(200);
+  const { domains } = await listed.json();
+  expect(domains).toContainEqual({ domain: BROKEN, tenant: 'm47' });
+  expect(domains).toContainEqual({ domain: 'm47.localhost', tenant: 'm47' });
+  expect(domains.some((d) => d.domain.includes(':'))).toBe(false);
+  expect((await page.request.get(HOSTING)).status()).toBe(401);
 
   // 5. Remove the broken domain in Settings > Domains: it does not work, so
   // saving asks nothing.

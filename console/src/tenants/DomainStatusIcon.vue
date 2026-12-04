@@ -4,9 +4,10 @@ import { useI18n } from 'vue-i18n'
 import { TooltipArrow, TooltipContent, TooltipPortal, TooltipProvider, TooltipRoot, TooltipTrigger } from 'reka-ui'
 
 // A domain's probe result: a green check when it reaches the tenant, or a
-// red X whose tooltip explains the CNAME record to add. The label carries
+// red X whose tooltip explains the CNAME record to add (and, on a hosted
+// deployment, that the provider attaches the domain). The label carries
 // the status too, so colour is never the only signal.
-const props = defineProps<{ domain: string; ok?: boolean; reason?: string; target: string; checking?: boolean }>()
+const props = defineProps<{ domain: string; ok?: boolean; reason?: string; target: string; checking?: boolean; managed?: boolean }>()
 const { t } = useI18n()
 const reasonText = computed(() => {
   switch (props.reason) {
@@ -45,7 +46,7 @@ const reasonText = computed(() => {
       <TooltipPortal>
         <TooltipContent class="z-50 max-w-sm rounded border border-rule bg-surface p-3 text-sm text-text shadow" :side-offset="6" data-testid="domain-tip">
           <p class="m-0 font-bold">{{ t('tenantAdmin.notWorking', { domain, reason: reasonText }) }}</p>
-          <p class="mb-0 mt-1">{{ t('tenantAdmin.cnameTip', { domain, target }) }}</p>
+          <p class="mb-0 mt-1">{{ t('tenantAdmin.cnameTip', { domain, target }) }}<template v-if="managed"> {{ t('tenantAdmin.hostingTip') }}</template></p>
           <TooltipArrow class="fill-rule" />
         </TooltipContent>
       </TooltipPortal>
