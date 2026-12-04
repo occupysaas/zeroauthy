@@ -3,7 +3,8 @@
 # are production wiring, SQLite persists across a real process restart.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
-export GOTOOLCHAIN=go1.26.11
+# The toolchain go.mod names, read from it so the pin never goes stale.
+export GOTOOLCHAIN="go$(sed -n 's/^go //p' go.mod)"
 # Playwright sets FORCE_COLOR in its workers; omit NO_COLOR to avoid conflicts.
 unset NO_COLOR
 export FORCE_COLOR=0

@@ -8,7 +8,9 @@
 # ever contacted.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
-export GOTOOLCHAIN="${GOTOOLCHAIN:-go1.26.11}"
+# The toolchain go.mod names unless the caller sets one; read from go.mod
+# so the pin never goes stale.
+export GOTOOLCHAIN="${GOTOOLCHAIN:-go$(sed -n 's/^go //p' go.mod)}"
 export E2E_M39B=1 E2E_SOCIAL_BASE='https://idp.e2e.test/social'
 export E2E_CHROMIUM="${E2E_CHROMIUM:-$(command -v chromium || true)}"
 node --version | grep -qE '^v(2[5-9]|[3-9][0-9])\.' || { echo 'e2e-social-providers needs Node 25+' >&2; exit 1; }
