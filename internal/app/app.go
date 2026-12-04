@@ -21,6 +21,7 @@ import (
 	"github.com/zeroauthy/zeroauthy/internal/actions"
 	actionsbuild "github.com/zeroauthy/zeroauthy/internal/actions/build"
 	"github.com/zeroauthy/zeroauthy/internal/authz"
+	"github.com/zeroauthy/zeroauthy/internal/buildinfo"
 	"github.com/zeroauthy/zeroauthy/internal/certificates"
 	"github.com/zeroauthy/zeroauthy/internal/cimd"
 	"github.com/zeroauthy/zeroauthy/internal/config"
@@ -64,9 +65,13 @@ import (
 	"github.com/zeroauthy/zeroauthy/internal/system"
 	"github.com/zeroauthy/zeroauthy/internal/tenant"
 	"github.com/zeroauthy/zeroauthy/internal/tenantsetup"
+	"github.com/zeroauthy/zeroauthy/internal/updatecheck"
 )
 
 type App struct {
+	// updates polls the releases feed for the console notice; nil when
+	// update_check is off.
+	updates      *updatecheck.Checker
 	keyHierarchy *keys.TenantWrapper
 	logout       *logout.Service
 	cfg          *config.Config
@@ -147,8 +152,8 @@ func New(ctx context.Context, cfg *config.Config, log *slog.Logger, opts ...Opti
 }
 
 // prepareSchema migrates (storage.auto_migrate) or verifies the schema of
-// drivers that have one. serve never runs against a schema that is behind or
-// ahead of this binary.
+// drivers that have one. serve never runs against a schema that is behind
+// this binary, nor one ahead of it by a migration that breaks older binaries.
 func prepareSchema(ctx context.Context, cfg *config.Config, log *slog.Logger, st store.Store) error {
 	m, ok := st.(storage.Migrator)
 	if !ok {
@@ -169,6 +174,17 @@ func prepareSchema(ctx context.Context, cfg *config.Config, log *slog.Logger, st
 			return err
 		}
 		log.Info("storage schema ready", "schema_version", version, "auto_migrate", cfg.Storage.AutoMigrate)
+	}
+	if s, ok := st.(interface {
+		SchemaStatus(context.Context) (store.SchemaStatus, error)
+	}); ok {
+		status, err := s.SchemaStatus(ctx)
+		if err != nil {
+			return err
+		}
+		if status.Version > status.Latest {
+			log.Warn("database schema is newer than this binary but compatible", "schema", status.Version, "binary", status.Latest)
+		}
 	}
 	return nil
 }
@@ -240,6 +256,14 @@ func build(ctx context.Context, cfg *config.Config, log *slog.Logger, st store.S
 	}
 	if err := keys.CheckMasterKey(ctx, st, wrapper); err != nil {
 		return nil, fmt.Errorf("app: %w", err)
+	}
+	// /readyz reports the schema state; read it from the SQL store itself,
+	// before wrapping hides its type.
+	var schemaStatus func(context.Context) (store.SchemaStatus, error)
+	if s, ok := st.(interface {
+		SchemaStatus(context.Context) (store.SchemaStatus, error)
+	}); ok {
+		schemaStatus = s.SchemaStatus
 	}
 	st = events.Wrap(st, events.Config{Retention: cfg.Events.Retention, MaxStreams: cfg.Events.MaxStreams, MaxConnections: cfg.Events.MaxConnections, AllowPrivateNetworks: cfg.Events.AllowPrivateNetworks, AllowInsecureHTTP: cfg.Events.AllowInsecureHTTP})
 	km := keys.NewManager(st.SigningKeys(), wrapper)
@@ -472,7 +496,15 @@ func build(ctx context.Context, cfg *config.Config, log *slog.Logger, st store.S
 	sec := cfg.Security
 	buildsOwned = true
 	eventDeliveryWorker := eventstream.NewWorker(st, wrapper, events.Config{AllowPrivateNetworks: cfg.Events.AllowPrivateNetworks, AllowInsecureHTTP: cfg.Events.AllowInsecureHTTP}, nil, eventstream.NewActionRunner(engine), log)
+	var updates *updatecheck.Checker
+	var updateSource mgmt.UpdateSource // a nil *Checker here would compare non-nil
+	if cfg.UpdateCheck.Enabled {
+		updates = updatecheck.New(updatecheck.Config{URL: cfg.UpdateCheck.URL, Current: buildinfo.Version,
+			AllowPrivateNetworks: cfg.UpdateCheck.AllowPrivateNetworks, FirstDelay: cfg.UpdateCheck.FirstDelay})
+		updateSource = updates
+	}
 	return &App{
+		updates:      updates,
 		keyHierarchy: wrapper,
 		logout:       logoutService,
 		profiles:     profiles,
@@ -499,6 +531,8 @@ func build(ctx context.Context, cfg *config.Config, log *slog.Logger, st store.S
 		breachFile:   breachFile,
 		aclSummary:   aclSummary,
 		handler: server.New(server.Deps{
+			Updates:        updateSource,
+			Schema:         schemaStatus,
 			NetworkACLs:    aclEnforcer,
 			Logout:         logoutService,
 			Compat:         cfg.Compat,
@@ -843,6 +877,9 @@ func certificateWorker(cfg *config.Config, m *certificates.Manager, domains *cus
 // Serve listens until ctx is cancelled, then shuts down gracefully.
 func (a *App) Serve(ctx context.Context) error {
 	srv := a.httpServer()
+	if a.updates != nil {
+		a.updates.Start(ctx)
+	}
 	if a.logs != nil {
 		writerCtx, stopWriter := context.WithCancel(context.Background())
 		go a.logs.Run(writerCtx)

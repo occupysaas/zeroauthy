@@ -703,6 +703,7 @@ const th: Translated<MessageSchema> = {
   managementAPI: "ตัวระบุ API การจัดการ",
   applicationCount: "แอปพลิเคชัน",
   learnMore: "เรียนรู้เพิ่มเติม",
+  updateAvailable: {"title": "{product} {latest} พร้อมใช้งานแล้ว คุณกำลังใช้ {current}", "releaseNotes": "บันทึกประจำรุ่น", "howToUpgrade": "วิธีอัปเกรด"},
   docLinks: {
     managementAPI: "API การจัดการ",
     console: "คอนโซล",

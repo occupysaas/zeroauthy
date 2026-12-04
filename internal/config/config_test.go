@@ -761,3 +761,35 @@ func TestDNSProviderDelegationConfig(t *testing.T) {
 		}
 	}
 }
+
+func TestUpdateCheck(t *testing.T) {
+	base := []string{"ZEROAUTHY_STORAGE__DSN=memory://", sysHost}
+	cfg, err := Load("", base)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !cfg.UpdateCheck.Enabled || cfg.UpdateCheck.URL != "https://api.github.com/repos/occupysaas/zeroauthy/releases?per_page=20" || cfg.UpdateCheck.AllowPrivateNetworks || cfg.UpdateCheck.FirstDelay != 0 {
+		t.Fatalf("defaults = %+v", cfg.UpdateCheck)
+	}
+	cfg, err = Load("", append(base, "ZEROAUTHY_UPDATE_CHECK__ENABLED=false"))
+	if err != nil || cfg.UpdateCheck.Enabled {
+		t.Fatalf("disabled: %+v %v", cfg.UpdateCheck, err)
+	}
+	for _, u := range []string{"http://feed.example/releases", "ftp://x/y", "https://"} {
+		if _, err := Load("", append(base, "ZEROAUTHY_UPDATE_CHECK__URL="+u)); err == nil || !strings.Contains(err.Error(), "update_check.url must be an https URL") {
+			t.Errorf("%s: err = %v", u, err)
+		}
+	}
+	// Disabled checks are not validated: an air-gapped install may leave junk.
+	if _, err := Load("", append(base, "ZEROAUTHY_UPDATE_CHECK__ENABLED=false", "ZEROAUTHY_UPDATE_CHECK__URL=http://x")); err != nil {
+		t.Errorf("disabled with http URL: %v", err)
+	}
+	// The first-poll delay is a test-mode hook only.
+	cfg, err = Load("", append(base, "ZA_TEST_MODE=1", "ZA_TEST_UPDATE_CHECK_DELAY=1s"))
+	if err != nil || cfg.UpdateCheck.FirstDelay != time.Second {
+		t.Fatalf("test delay: %+v %v", cfg.UpdateCheck, err)
+	}
+	if _, err := Load("", append(base, "ZA_TEST_UPDATE_CHECK_DELAY=1s")); err == nil || !strings.Contains(err.Error(), "ZA_TEST_UPDATE_CHECK_DELAY requires ZA_TEST_MODE=1") {
+		t.Fatalf("delay without test mode: %v", err)
+	}
+}

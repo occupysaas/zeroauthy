@@ -705,6 +705,7 @@ const tr: MessageSchema = {
   managementAPI: "Management API tanımlayıcı",
   applicationCount: "Uygulamalar",
   learnMore: "Daha fazla bilgi edinin",
+  updateAvailable: {"title": "{product} {latest} kullanıma sunuldu. {current} sürümünü kullanıyorsunuz.", "releaseNotes": "Sürüm notları", "howToUpgrade": "Nasıl yükseltilir"},
   docLinks: {
     managementAPI: "Management API",
     console: "Konsol",

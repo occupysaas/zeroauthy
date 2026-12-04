@@ -703,6 +703,7 @@ const sk: Translated<MessageSchema> = {
   managementAPI: "Identifikátor API správy",
   applicationCount: "Aplikácie",
   learnMore: "Ďalšie informácie",
+  updateAvailable: {"title": "K dispozícii je {product} {latest}. Používate {current}.", "releaseNotes": "Poznámky k vydaniu", "howToUpgrade": "Ako aktualizovať"},
   docLinks: {
     managementAPI: "API správy",
     console: "Konzola",

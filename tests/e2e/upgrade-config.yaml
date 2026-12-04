@@ -1,0 +1,9 @@
+# tests/e2e/upgrade-config.yaml: the upgrade lane (run-upgrade.sh). Storage,
+# TLS and the master key come from ZEROAUTHY_* variables set by the script.
+server:
+  listen: ":8543"
+  system_host: system.localhost:8543
+seed: tests/e2e/upgrade-seed.yaml
+log:
+  level: info
+  format: text

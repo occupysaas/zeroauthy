@@ -705,6 +705,7 @@ const ko: MessageSchema = {
   managementAPI: "Management API 식별자",
   applicationCount: "애플리케이션",
   learnMore: "자세히 알아보기",
+  updateAvailable: {"title": "{product} {latest}을(를) 사용할 수 있습니다. 현재 {current}을(를) 실행 중입니다.", "releaseNotes": "릴리스 노트", "howToUpgrade": "업그레이드 방법"},
   docLinks: {
     managementAPI: "Management API",
     console: "콘솔",

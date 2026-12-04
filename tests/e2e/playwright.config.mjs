@@ -22,6 +22,7 @@ export default defineConfig({
     ...(process.env.E2E_M39C === '1' ? [] : ['m39c-github.spec.mjs', 'm39e-github-enterprise.spec.mjs']),
     ...(process.env.E2E_M39B === '1' ? [] : ['m39b-social.spec.mjs']),
     ...(process.env.E2E_M44 === '1' ? [] : ['m44-acul.spec.mjs']),
+    ...(process.env.E2E_M50 === '1' ? [] : ['m50-update-notice.spec.mjs']),
   ],
   timeout: 60_000,
   workers: 1,

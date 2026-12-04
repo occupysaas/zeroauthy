@@ -703,6 +703,7 @@ const hr: Translated<MessageSchema> = {
   managementAPI: "Identifikator API-ja za upravljanje",
   applicationCount: "Aplikacije",
   learnMore: "Saznaj više",
+  updateAvailable: {"title": "Dostupan je {product} {latest}. Koristite {current}.", "releaseNotes": "Napomene o izdanju", "howToUpgrade": "Kako nadograditi"},
   docLinks: {
     managementAPI: "API za upravljanje",
     console: "Konzola",

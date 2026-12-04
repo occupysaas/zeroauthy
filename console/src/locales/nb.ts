@@ -703,6 +703,7 @@ const nb: Translated<MessageSchema> = {
   managementAPI: "Identifikator for administrasjons-API",
   applicationCount: "Applikasjoner",
   learnMore: "Les mer",
+  updateAvailable: {"title": "{product} {latest} er tilgjengelig. Du kjører {current}.", "releaseNotes": "Utgivelsesnotater", "howToUpgrade": "Slik oppgraderer du"},
   docLinks: {
     managementAPI: "Administrasjons-API",
     console: "Konsollen",

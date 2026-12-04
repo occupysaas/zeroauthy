@@ -689,6 +689,11 @@ const en = {
   managementAPI: 'Management API identifier',
   applicationCount: 'Applications',
   learnMore: 'Learn more',
+  updateAvailable: {
+    title: '{product} {latest} is available. You are running {current}.',
+    releaseNotes: 'Release notes',
+    howToUpgrade: 'How to upgrade',
+  },
   docLinks: {
     managementAPI: 'Management API',
     console: 'The console',

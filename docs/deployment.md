@@ -291,7 +291,7 @@ Test a restore: start a separate zeroauthy with the restored database and the
 same master key, and check that you can sign in to the console and get a
 token. Always back up before an [upgrade](upgrading.md).
 
-## Health and logs
+## Health
 
 Two endpoints answer on any host, over the configured listener:
 
@@ -299,10 +299,35 @@ Two endpoints answer on any host, over the configured listener:
   serves requests. It never touches storage, so a database outage does not
   get a healthy server restarted.
 - `GET /readyz` (readiness) checks that storage (the database or storage
-  plugin) answers within two seconds: `{"status":"ok"}`, or `503` with
-  `{"status":"unavailable"}`. Point load-balancer health checks and
+  plugin) answers within two seconds: `{"status":"ok","version":"1.0.1",
+  "schema":{"version":66,"latest":66,"floor":0}}`, or `503` with
+  `{"status":"unavailable",...}`. Point load-balancer health checks and
   orchestrator readiness probes here, so a server that cannot reach its
-  storage stops receiving traffic.
+  storage stops receiving traffic. `version` is the release and `schema`
+  the database's migration state (see
+  [rolling upgrades](upgrading.md#rolling-upgrades)); `schema` is absent on
+  stores without SQL migrations.
+
+## Update check
+
+zeroauthy checks for new releases so the console can tell operators with
+Admin Tenant access that one is available. About twice a day each server
+fetches `https://api.github.com/repos/occupysaas/zeroauthy/releases?per_page=20`
+over HTTPS. The request sends nothing about the instance but a
+`User-Agent: zeroauthy/<version>` header; results stay in memory.
+Development builds (`dev`) never check. A stable release compares against
+stable releases only, a release candidate against every release.
+
+- Turn it off with `update_check.enabled: false`
+  (`ZEROAUTHY_UPDATE_CHECK__ENABLED=false`), for example when a hosting
+  provider manages upgrades.
+- Point it at a mirror with `update_check.url` (https only, GitHub's
+  releases API format); add `update_check.allow_private_networks: true`
+  when the mirror is on a private network.
+
+The console reads the result from `GET /api/system/version`.
+
+## Logs
 
 Logs are JSON on stdout
 (`log.format: text` for humans); secrets are scrubbed. Tenant activity logs

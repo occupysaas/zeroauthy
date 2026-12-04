@@ -705,6 +705,7 @@ const zh: MessageSchema = {
   managementAPI: "Management API 标识符",
   applicationCount: "应用程序",
   learnMore: "了解更多",
+  updateAvailable: {"title": "{product} {latest} 现已推出。您正在运行 {current}。", "releaseNotes": "发行说明", "howToUpgrade": "如何升级"},
   docLinks: {
     managementAPI: "Management API",
     console: "控制台",

@@ -705,6 +705,7 @@ const sv: Translated<MessageSchema> = {
   managementAPI: "Management API-identifierare",
   applicationCount: "Applikationer",
   learnMore: "Läs mer",
+  updateAvailable: {"title": "{product} {latest} finns tillgänglig. Du kör {current}.", "releaseNotes": "Versionsinformation", "howToUpgrade": "Så uppgraderar du"},
   docLinks: {
     managementAPI: "Management API",
     console: "Konsolen",

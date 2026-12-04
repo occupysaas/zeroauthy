@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"net/url"
 	"strings"
+	"time"
 )
 
 // TestPhone redirects the Twilio and SNS adapters to local fakes (D-0060 LR4).
@@ -52,4 +53,30 @@ func TestPhoneEndpoints(environ []string) (TestPhone, error) {
 		}
 	}
 	return out, nil
+}
+
+// testUpdateCheckDelay reads ZA_TEST_UPDATE_CHECK_DELAY, the wait before the
+// first release-feed poll, which only test mode may shorten.
+func testUpdateCheckDelay(environ []string) (time.Duration, error) {
+	var mode, raw string
+	for _, kv := range environ {
+		k, v, _ := strings.Cut(kv, "=")
+		switch k {
+		case "ZA_TEST_MODE":
+			mode = v
+		case "ZA_TEST_UPDATE_CHECK_DELAY":
+			raw = v
+		}
+	}
+	if raw == "" {
+		return 0, nil
+	}
+	if mode != "1" {
+		return 0, errors.New("config: ZA_TEST_UPDATE_CHECK_DELAY requires ZA_TEST_MODE=1")
+	}
+	d, err := time.ParseDuration(raw)
+	if err != nil || d <= 0 {
+		return 0, errors.New("config: ZA_TEST_UPDATE_CHECK_DELAY must be a positive duration such as 1s")
+	}
+	return d, nil
 }

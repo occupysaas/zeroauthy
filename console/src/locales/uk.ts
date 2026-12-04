@@ -703,6 +703,7 @@ const uk: Translated<MessageSchema> = {
   managementAPI: "Ідентифікатор API керування",
   applicationCount: "Застосунки",
   learnMore: "Докладніше",
+  updateAvailable: {"title": "Доступна версія {product} {latest}. Ви використовуєте {current}.", "releaseNotes": "Примітки до випуску", "howToUpgrade": "Як оновити"},
   docLinks: {
     managementAPI: "API керування",
     console: "Консоль",

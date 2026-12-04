@@ -54,7 +54,10 @@ const (
 
 // Handlers serves the Management API and the system API.
 type Handlers struct {
-	Logout *logout.Service
+	// Updates reports a newer zeroauthy release for GET /api/system/version;
+	// nil when the update check is off.
+	Updates UpdateSource
+	Logout  *logout.Service
 	// NetworkACLsChanged is called with the tenant ID after every successful
 	// network ACL write, so this replica's enforcement reloads at once
 	// (Plan 38c, LR38c-9); nil does nothing.
