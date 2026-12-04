@@ -122,7 +122,7 @@ remain off limits (see below).
   version of any open-source Auth0 code that informed it.
 - When public sources leave behavior unspecified, resolve it using
   RFC/OpenID semantics and log the decision in `docs/compat/decisions.md`.
-- Known differences from Auth0 are listed in `docs/compat/matrix.md`.
+- Known differences from Auth0 are listed in `docs/compatibility.md`.
 
 ## Contributor attestation
 

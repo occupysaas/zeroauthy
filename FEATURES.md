@@ -3,9 +3,8 @@
 This page lists the Auth0 features zeroauthy implements, as of
 1.0.0-rc.2 plus `main` (2026-12-01). Each item links to its guide. Where a
 feature works but part of it is stored only or differs from Auth0, the
-difference is noted in *italics*. The evidence for each surface (which SDK,
-CLI or browser test proves it) is in the
-[compatibility matrix](docs/compat/matrix.md), and deliberate differences are
+difference is noted in *italics*. Gaps are on the
+[compatibility page](docs/compatibility.md), and deliberate differences are
 recorded in [decisions](docs/compat/decisions.md).
 
 "Parity" here means zeroauthy follows Auth0's public documentation and passes

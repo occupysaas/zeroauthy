@@ -33,7 +33,7 @@ image with a seed file and `memory://` storage, point your SDK's domain at
 it, and throw it away after the run. See the
 [testing guide](https://github.com/@REPOSITORY@/blob/@TAG@/docs/testing.md).
 
-Start here: [quickstart](https://github.com/@REPOSITORY@/blob/@TAG@/docs/quickstart.md) ·
+Start here: [set-up](https://github.com/@REPOSITORY@/blob/@TAG@/README.md#set-up) ·
 [deployment](https://github.com/@REPOSITORY@/blob/@TAG@/docs/deployment.md) ·
 [upgrading](https://github.com/@REPOSITORY@/blob/@TAG@/docs/upgrading.md) ·
 [compatibility](https://github.com/@REPOSITORY@/blob/@TAG@/docs/compatibility.md).

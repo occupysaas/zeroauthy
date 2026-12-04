@@ -101,6 +101,56 @@ Contributors work from a fork. Nobody pushes directly to this repository.
 5. Open a pull request against `main` and complete the template, including
    the clean-room checklist. Merging needs green CI and maintainer approval.
 
+## Running from source
+
+Building needs the Go version in `go.mod`; the console needs Node 22 or
+later. The end-to-end test configuration (`tests/e2e/config.yaml`: memory
+storage, debug logging, published test secrets and the tenants, apps and
+users in `tests/e2e/seed.yaml`) is handy for development. Never use it for
+real users.
+
+```bash
+go build -o bin/zeroauthy ./cmd/zeroauthy
+
+# Self-signed certificate for localhost and the console's system host
+openssl req -x509 -newkey rsa:2048 -nodes -days 30 -subj "/CN=localhost" \
+  -addext "subjectAltName=DNS:localhost,DNS:system.localhost" \
+  -keyout key.pem -out cert.pem
+
+ZEROAUTHY_SERVER__TLS_CERT_FILE=cert.pem ZEROAUTHY_SERVER__TLS_KEY_FILE=key.pem \
+ZEROAUTHY_BOOTSTRAP__ADMIN_EMAIL=you@example.com \
+  ./bin/zeroauthy serve --config tests/e2e/config.yaml
+```
+
+- **Token:** `curl --cacert cert.pem https://localhost:8443/oauth/token -d grant_type=client_credentials -d client_id=e2e-m2m -d client_secret=e2e-m2m-secret-not-for-production -d audience=https://api.e2e.local`
+- **Login page:** open
+  `https://localhost:8443/authorize?client_id=e2e-spa&response_type=code&redirect_uri=https://localhost:3443/&scope=openid%20profile&code_challenge=E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM&code_challenge_method=S256&state=demo`
+  and sign in as `alice@e2e.local` / `Correct-Horse-Battery-9`.
+- **Console:** with memory storage, only the server can create the first
+  operator, so the command above sets `ZEROAUTHY_BOOTSTRAP__ADMIN_EMAIL`. The
+  server writes the one-time setup link to an owner-only file in the
+  temporary directory and logs its path as `setup_file`. Open the link,
+  choose a password, then sign in at `https://system.localhost:8443/admin/`.
+  `zeroauthy admin create` works only with persistent storage, because it
+  opens the database directly.
+- **API reference:** `https://localhost:8443/docs`; the contracts are in
+  [api/](api/).
+
+The console (`console/dist`) is embedded in the binary at build time: after
+changing it, run `make console`, then rebuild the binary.
+
+### Make targets
+
+```bash
+make test           # unit, contract and storage conformance tests (memory and SQLite)
+make test-sql       # SQL driver tests against PostgreSQL and MySQL containers (podman or docker)
+make generate       # regenerate code from api/authentication.yaml and api/management.yaml
+make console        # lint, test and rebuild the admin console
+make e2e            # Auth0 SDKs against a live zeroauthy (Node 22+, openssl); other e2e-* targets run one area each
+make check-sources  # verify every x-source provenance link
+make conformance    # OpenID conformance suite in containers (Linux; about 10-20 minutes)
+```
+
 ## Database migrations
 
 Hosted deployments upgrade with rolling deploys, so for a while the previous
