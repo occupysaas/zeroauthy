@@ -3,7 +3,9 @@
 # raw native exchange, runtime-secret audit, then actual Deploy CLI four cells.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
-export GOTOOLCHAIN="${GOTOOLCHAIN:-go1.26.11}"
+# The toolchain go.mod names unless the caller sets one; read from go.mod
+# so the pin never goes stale.
+export GOTOOLCHAIN="${GOTOOLCHAIN:-go$(sed -n 's/^go //p' go.mod)}"
 export E2E_M39A=1
 export E2E_CHROMIUM="${E2E_CHROMIUM:-$(command -v chromium || true)}"
 export AUTH0_BIN="${AUTH0_BIN:-$(command -v auth0 || true)}"

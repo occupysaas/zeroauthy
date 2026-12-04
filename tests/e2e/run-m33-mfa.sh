@@ -4,7 +4,8 @@
 # use the same lane with E2E_M33_BACKENDS and the existing SQL-test DSNs.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
-export GOTOOLCHAIN=go1.26.11
+# The toolchain go.mod names, read from it so the pin never goes stale.
+export GOTOOLCHAIN="go$(sed -n 's/^go //p' go.mod)"
 unset NO_COLOR
 export FORCE_COLOR=0
 for tool in node go openssl curl flock setsid python3 sha256sum; do

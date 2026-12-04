@@ -3,7 +3,9 @@
 # CLI and actual Deploy CLI four-cell round trip. Artifacts stay private.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
-export GOTOOLCHAIN="${GOTOOLCHAIN:-go1.26.11}"
+# The toolchain go.mod names unless the caller sets one; read from go.mod
+# so the pin never goes stale.
+export GOTOOLCHAIN="${GOTOOLCHAIN:-go$(sed -n 's/^go //p' go.mod)}"
 export FORCE_COLOR=0
 unset NO_COLOR
 for tool in node go openssl curl flock setsid python3; do command -v "$tool" >/dev/null || { echo "Plan48 missing $tool" >&2; exit 1; }; done
