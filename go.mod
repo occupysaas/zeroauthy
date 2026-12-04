@@ -1,6 +1,6 @@
 module github.com/zeroauthy/zeroauthy
 
-go 1.26.11
+go 1.27.3
 
 require (
 	github.com/getkin/kin-openapi v0.153.0
