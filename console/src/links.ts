@@ -38,7 +38,7 @@ export function changelogURL(version = serverVersion()): string {
 }
 
 // Every docs/ path the console links to; links.test.ts checks each exists.
-export const docPaths = ['management-api.md', 'console.md', 'compatibility.md', 'user-search.md', 'user-import.md#weak-hashes', 'encryption-keys.md']
+export const docPaths = ['management-api.md', 'console.md', 'compatibility.md', 'user-search.md', 'user-import.md#weak-hashes', 'encryption-keys.md', 'upgrading.md']
 
 // Links on the Home page; titleKey is a catalog key, path is under docs/.
 export const homeLinks: { titleKey: string; path: string }[] = [

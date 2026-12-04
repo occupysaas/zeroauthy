@@ -533,6 +533,7 @@ for operator tokens only (D-0040). Auth0 has no equivalent.
 | `DELETE /api/system/tenants/{name}?confirm={name}` | Deletes the tenant and all of its data |
 | `GET /api/system/tenants/{name}/domains/status` | `{"cname_target", "domains": [{"domain", "ok", "reason", "implicit"}]}`: whether each of the tenant's domains (the built-in `<name>.<base_domain>` host first) reaches this deployment and tenant over HTTPS; `reason` is `dns`, `private_address`, `tls`, `timeout`, `unreachable`, `wrong_server` or `wrong_tenant`. Cached 60 s; `?refresh=true` probes anew. Operators managing the tenant only |
 | `GET /api/system/tenants/{name}/jobs` | Tenant job list, newest first, with `page`, `per_page` and `include_totals`; operators only |
+| `GET /api/system/version` | `{"current"}`, plus `latest` and `url` when the [update check](deployment.md#update-check) knows a newer release; operators with Admin Tenant access only |
 | `GET /api/system/operators` | The operators |
 | `POST /api/system/operators` | `{"email"}`: invites an operator; the response's `setup_url` is a one-hour link to choose a password |
 | `DELETE /api/system/operators/{user_id}` | Removes an operator and ends their sessions; never the last one |

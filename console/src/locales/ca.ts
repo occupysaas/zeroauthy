@@ -703,6 +703,7 @@ const ca: Translated<MessageSchema> = {
   managementAPI: "Identificador de l’API de gestió",
   applicationCount: "Aplicacions",
   learnMore: "Més informació",
+  updateAvailable: {"title": "{product} {latest} està disponible. Feu servir {current}.", "releaseNotes": "Notes de la versió", "howToUpgrade": "Com actualitzar"},
   docLinks: {
     managementAPI: "API de gestió",
     console: "La consola",

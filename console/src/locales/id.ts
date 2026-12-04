@@ -703,6 +703,7 @@ const id: Translated<MessageSchema> = {
   managementAPI: "Pengidentifikasi API Manajemen",
   applicationCount: "Aplikasi",
   learnMore: "Pelajari lebih lanjut",
+  updateAvailable: {"title": "{product} {latest} tersedia. Anda menjalankan {current}.", "releaseNotes": "Catatan rilis", "howToUpgrade": "Cara meningkatkan versi"},
   docLinks: {
     managementAPI: "API Manajemen",
     console: "Konsol",

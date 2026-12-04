@@ -85,12 +85,18 @@ Prereleases are marked as prereleases on GitHub and never move `latest`.
    ```
 
    The section becomes the release notes, so write it for users: what's new,
-   what changed, upgrade notes, known limitations.
+   what changed, upgrade notes, known limitations. Migrations marked
+   `-- zeroauthy:breaks-older` must be listed under **Breaking upgrade**,
+   each naming its migration (the upgrade E2E lane checks this).
 3. Commit (`docs: changelog for X.Y.Z`) and push. CI does not run on its
    own: to check before tagging, open **Actions → ci → Run workflow** on
    `main`. The release workflow runs the same CI as its first gate anyway,
    so a red build can never be published; checking first only saves a
    failed release run.
+
+After the release is published, set `tests/e2e/upgrade-compat-base` to its
+tag (for example `v1.0.0`) in a pull request, so the upgrade lane checks
+that later commits keep this release working on their schema.
 
 ### Step 2: tag
 

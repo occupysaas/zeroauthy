@@ -1,0 +1,29 @@
+# tests/e2e/upgrade-seed.yaml: test-only credentials; never reuse them.
+# One tenant the previous release must still serve after the current
+# release migrates the database (run-upgrade.sh).
+tenants:
+  - name: upgrade
+    domains: ["localhost:8543"]
+    clients:
+      - client_id: upgrade-m2m
+        name: Upgrade machine client
+        app_type: non_interactive
+        client_secret: upgrade-m2m-secret-not-for-production
+        grant_types: [client_credentials]
+      - client_id: upgrade-app
+        name: Upgrade app
+        app_type: regular_web
+        client_secret: upgrade-app-secret-not-for-production
+        grant_types: [password, "http://auth0.com/oauth/grant-type/password-realm"]
+    client_grants:
+      - client_id: upgrade-m2m
+        audience: "https://localhost:8543/api/v2/"
+        scopes: ["read:users", "create:users", "delete:users"]
+    connections:
+      - name: Username-Password-Authentication
+        enabled_clients: [upgrade-app]
+    users:
+      - connection: Username-Password-Authentication
+        email: upgrade@e2e.local
+        password: "Upgrade-Horse-Battery-9"
+        email_verified: true

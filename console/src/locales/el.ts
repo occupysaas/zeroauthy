@@ -703,6 +703,7 @@ const el: Translated<MessageSchema> = {
   managementAPI: "Αναγνωριστικό API διαχείρισης",
   applicationCount: "Εφαρμογές",
   learnMore: "Μάθετε περισσότερα",
+  updateAvailable: {"title": "Το {product} {latest} είναι διαθέσιμο. Χρησιμοποιείτε το {current}.", "releaseNotes": "Σημειώσεις έκδοσης", "howToUpgrade": "Πώς να αναβαθμίσετε"},
   docLinks: {
     managementAPI: "API διαχείρισης",
     console: "Η κονσόλα",

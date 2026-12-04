@@ -703,6 +703,7 @@ const da: Translated<MessageSchema> = {
   managementAPI: "Management API-identifikator",
   applicationCount: "Applikationer",
   learnMore: "Læs mere",
+  updateAvailable: {"title": "{product} {latest} er tilgængelig. Du kører {current}.", "releaseNotes": "Udgivelsesnoter", "howToUpgrade": "Sådan opgraderer du"},
   docLinks: {
     managementAPI: "Management API",
     console: "Konsollen",

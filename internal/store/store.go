@@ -37,6 +37,15 @@ var (
 )
 
 // Store aggregates the repositories of one storage backend.
+// SchemaStatus is a SQL store's schema state for rolling upgrades: the
+// applied version, the newest version this binary knows, and the floor (the
+// newest applied migration that breaks older binaries). FloorKnown is false
+// when the database predates the floor and so cannot say.
+type SchemaStatus struct {
+	Version, Latest, Floor int64
+	FloorKnown             bool
+}
+
 type Store interface {
 	DPoP() DPoP
 	TokenQuotas() TokenQuotas

@@ -347,6 +347,16 @@ mount a certificate. The [README](../README.md#set-up) shows a full `podman run`
 | `events.allow_private_networks` | `ZEROAUTHY_EVENTS__ALLOW_PRIVATE_NETWORKS` | bool | `false` | `events.allow_private_networks` permits webhook targets on private, loopback and link-local addresses, which are refused by default. |
 | `events.allow_insecure_http` | `ZEROAUTHY_EVENTS__ALLOW_INSECURE_HTTP` | bool | `false` | `events.allow_insecure_http` permits plain-HTTP webhook targets; for tests and development only. |
 
+### `update_check`
+
+`update_check` polls the releases feed for the console's new-version notice.
+
+| Key | Environment variable | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `update_check.enabled` | `ZEROAUTHY_UPDATE_CHECK__ENABLED` | bool | `true` | `update_check.enabled` turns the check on (the default). Hosting providers that manage upgrades for their customers turn it off. |
+| `update_check.url` | `ZEROAUTHY_UPDATE_CHECK__URL` | string | `https://api.github.com/repos/occupysaas/zeroauthy/releases?per_page=20` | `update_check.url` is the releases feed, in GitHub's releases API format; https only. |
+| `update_check.allow_private_networks` | `ZEROAUTHY_UPDATE_CHECK__ALLOW_PRIVATE_NETWORKS` | bool | `false` | `update_check.allow_private_networks` lets the feed resolve to private and loopback addresses, for a mirror on the local network. |
+
 ### `bootstrap`
 
 `bootstrap` creates the first console operator on an empty install.

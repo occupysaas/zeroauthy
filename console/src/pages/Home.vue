@@ -7,6 +7,7 @@ import DailyActivity from './logs/DailyActivity.vue'
 import { useI18n } from 'vue-i18n'
 import { changelogURL, docURL, homeLinks, product, serverVersion } from '../links'
 import Banner from '../ui/Banner.vue'
+import UpdateBanner from './UpdateBanner.vue'
 import CopyButton from '../ui/CopyButton.vue'
 import DomainStatusIcon from '../tenants/DomainStatusIcon.vue'
 import { useDomainStatus } from '../tenants/useDomainStatus'
@@ -47,6 +48,7 @@ watch(key, async () => {
   <template v-else>
     <h1>{{ tenant.reserved ? t('tenantAdmin.adminTenant') : tenant.friendly_name || tenant.name }}</h1>
     <Banner v-if="tenant.reserved" data-testid="admin-banner">{{ t('tenantAdmin.adminBanner') }}</Banner>
+    <UpdateBanner />
     <Banner v-if="tenant.seeded" kind="warn">{{ t('seededBanner') }}</Banner>
     <section class="card stack" aria-labelledby="home-tenant">
       <h2 id="home-tenant" class="visually-hidden">{{ t('tenant') }}</h2>
