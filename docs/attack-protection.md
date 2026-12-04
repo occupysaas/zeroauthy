@@ -74,7 +74,7 @@ and endpoint group (`token`, `authorize`, `userinfo`, `discovery`, `other`).
 The client IP follows the same proxy rules as every other throttle, and IPv6
 addresses share a bucket per /64. Configure it under `security.rate_limit`
 (defaults: 50 requests per second, burst 200, per group, IP and tenant; see the
-README's configuration section). The Management API, the console and export
+[configuration reference](configuration.md#security)). The Management API, the console and export
 downloads are not limited here.
 
 Over the limit, the server answers like Auth0

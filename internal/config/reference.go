@@ -395,7 +395,7 @@ volume) and ` + "`ZEROAUTHY_STORAGE__AUTO_MIGRATE=true`" + `. On top of that you
 
 Without ` + "`server.tls_cert_file`" + ` and ` + "`server.tls_key_file`" + ` (or ` + "`server.acme`" + `) the
 server speaks plain HTTP, so put a TLS-terminating proxy in front of it or
-mount a certificate. The [quickstart](quickstart.md) shows a full ` + "`docker run`" + `.
+mount a certificate. The [README](../README.md#set-up) shows a full ` + "`podman run`" + `.
 
 ## Settings
 

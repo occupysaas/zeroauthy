@@ -31,7 +31,7 @@ It prints a one-time link, valid for one hour. Open it, choose a password
 (at least 12 characters), then go to `/admin/` and sign in. Run the command
 again for a new link. In a container, run it inside the running container
 (`docker exec zeroauthy zeroauthy admin create --email you@example.com`); see
-the [quickstart](quickstart.md).
+the [set-up steps](../README.md#set-up).
 
 Automated installs can set `ZEROAUTHY_BOOTSTRAP__ADMIN_EMAIL` instead: on a
 start that finds no operator, the server creates that one and writes its

@@ -1,7 +1,7 @@
 # Deploying zeroauthy
 
 How to run zeroauthy for real users. Start with the
-[quickstart](quickstart.md) to see it work locally, then use
+[set-up steps in the README](../README.md#set-up) to see it work locally, then use
 [examples/zeroauthy.yaml](../examples/zeroauthy.yaml) as your configuration.
 Every key can also be set as a `ZEROAUTHY_*` environment variable (`__`
 between levels); unknown keys stop the server at startup. The
@@ -238,7 +238,53 @@ carries on, and only those searches stay slow. A database owner can enable
 it later with `CREATE EXTENSION pg_trgm;` and the next migration builds its
 indexes. Case-insensitive search needs no extension (no `citext`): emails
 and usernames are lowercased when stored and searches compare lowercased
-values. Storage plugins (`plugin://`) are described in the README.
+values.
+
+**PostgreSQL locale.** Create the database with a UTF-8 `LC_CTYPE`, for
+example `CREATE DATABASE zeroauthy LC_CTYPE 'C.UTF-8' TEMPLATE template0`
+(the official PostgreSQL images default to `en_US.utf8`). Under `C` or
+`POSIX`, `lower()` folds ASCII letters only, so case-insensitive user search
+and sort would miss non-ASCII matches (`Émilie` vs `émilie`) that the other
+drivers find. zeroauthy logs a warning at startup in that case and still
+runs.
+
+**MySQL migrations.** MySQL commits DDL implicitly, and most early
+migrations cannot resume after a partial failure: if a MySQL migration
+fails, restore the backup instead of rerunning it
+([upgrading](upgrading.md#mysql-back-up-before-you-migrate)).
+
+### Storage plugins
+
+`storage.dsn: plugin:///abs/path/to/binary?arg=x&arg=y` runs an external
+gRPC storage plugin; each `arg` becomes one argument of the binary, and
+`security.master_key` is required.
+
+A plugin is a Go program that calls `pkg/storeplugin.Serve` with any
+`store.Store`; `cmd/zeroauthy-store-memory` is a minimal template. Check your
+driver by running `storetest.Run` (package `pkg/storetest`) with a factory
+that calls `storeplugin.Open` on your built binary. Transactions work across
+the boundary; see decision D-0021 in [compat/decisions.md](compat/decisions.md)
+for the protocol. Rebuild plugins against the current `pkg/storeplugin`
+when the release notes say so: missing RPCs fail closed with an upgrade
+diagnostic ([stability](stability.md)).
+
+## Seed files
+
+A seed file declares tenants, APIs, applications, grants, connections and
+users, for installs managed from version control and for test fixtures.
+Point `seed` (`ZEROAUTHY_SEED`) at it; [tests/e2e/seed.yaml](../tests/e2e/seed.yaml)
+shows every field in use. The seed never touches what the console or the
+Management API created.
+
+- `seed_mode: apply` (the default) applies the seed at every start and
+  overwrites what it defines. The console marks those objects "defined by
+  the seed".
+- `seed_mode: create_only` (`ZEROAUTHY_SEED_MODE=create_only`) only creates
+  what does not exist yet and changes nothing that does, so edits made in
+  the console survive a restart.
+
+`zeroauthy seed --config <file>` applies it without starting the server; it
+needs a migrated database and follows the same `seed_mode`.
 
 ## Several servers and job workers
 
