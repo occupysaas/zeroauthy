@@ -669,7 +669,16 @@ func New(d Deps) http.Handler {
 	r.Handle("/api/v2/*", own)
 	// The hosting provider's domain list takes hosting.domains_token, not an
 	// operator token, so it sits outside mr's auth chain (system host only).
-	r.With(d.Resolver.Middleware, systemOnly).Get("/api/system/hosting/domains", mh.HostingDomains)
+	// Unlike other /api/system routes it takes a bearer secret without an
+	// operator session, so it is rate limited like the Authentication API.
+	hostingLimit := d.RateLimit.Handler(func(r *http.Request) (string, string, ratelimit.Group, bool) {
+		res, ok := tenant.FromContext(r.Context())
+		if !ok {
+			return "", "", "", false
+		}
+		return res.Tenant.ID, httpx.ClientIP(r, d.TrustProxyHeaders), ratelimit.GroupOther, true
+	})
+	r.With(d.Resolver.Middleware, acls.Middleware, hostingLimit, systemOnly).Get("/api/system/hosting/domains", mh.HostingDomains)
 	r.Handle("/api/system/*", own)
 	r.Handle("/api/console/*", own)
 
