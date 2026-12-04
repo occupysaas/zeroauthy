@@ -21,6 +21,7 @@ import (
 	"github.com/zeroauthy/zeroauthy/console"
 	"github.com/zeroauthy/zeroauthy/internal/actions"
 	"github.com/zeroauthy/zeroauthy/internal/authz"
+	"github.com/zeroauthy/zeroauthy/internal/buildinfo"
 	"github.com/zeroauthy/zeroauthy/internal/cimd"
 	"github.com/zeroauthy/zeroauthy/internal/compat"
 	"github.com/zeroauthy/zeroauthy/internal/customdb"
@@ -63,6 +64,9 @@ import (
 )
 
 type Deps struct {
+	// Schema reports the SQL schema state on /readyz; nil for stores
+	// without migrations.
+	Schema func(context.Context) (store.SchemaStatus, error)
 	Logout *logout.Service
 	Compat compat.Switches
 	MFA    *mfa.Service
@@ -302,14 +306,37 @@ func New(d Deps) http.Handler {
 	r.Get("/healthz", func(w http.ResponseWriter, _ *http.Request) {
 		httpx.WriteJSON(w, http.StatusOK, map[string]string{"status": "ok"})
 	})
+	// Readiness reports the release and, on SQL stores, the schema state, so
+	// an unattended rolling upgrade can confirm each instance.
 	r.Get("/readyz", func(w http.ResponseWriter, r *http.Request) {
 		ctx, cancel := context.WithTimeout(r.Context(), 2*time.Second)
 		defer cancel()
-		if err := d.Store.Ping(ctx); err != nil {
+		type schemaView struct {
+			Version int64 `json:"version"`
+			Latest  int64 `json:"latest"`
+			Floor   int64 `json:"floor"`
+		}
+		out := struct {
+			Status  string      `json:"status"`
+			Version string      `json:"version"`
+			Schema  *schemaView `json:"schema,omitempty"`
+		}{Status: "ok", Version: buildinfo.Version}
+		unavailable := func() {
 			httpx.WriteJSON(w, http.StatusServiceUnavailable, map[string]string{"status": "unavailable"})
+		}
+		if err := d.Store.Ping(ctx); err != nil {
+			unavailable()
 			return
 		}
-		httpx.WriteJSON(w, http.StatusOK, map[string]string{"status": "ok"})
+		if d.Schema != nil {
+			st, err := d.Schema(ctx)
+			if err != nil {
+				unavailable()
+				return
+			}
+			out.Schema = &schemaView{Version: st.Version, Latest: st.Latest, Floor: st.Floor}
+		}
+		httpx.WriteJSON(w, http.StatusOK, out)
 	})
 	r.Get("/openapi.yaml", func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "application/yaml")

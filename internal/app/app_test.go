@@ -1,8 +1,8 @@
 package app
 
 import (
-	"database/sql"
 	"context"
+	"database/sql"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -667,5 +667,20 @@ func TestNewOnNewerSchema(t *testing.T) {
 	}
 	if _, err := New(context.Background(), cfg, slog.New(slog.NewTextHandler(io.Discard, nil))); err == nil || !strings.Contains(err.Error(), "breaks older versions") {
 		t.Fatalf("breaking newer schema: err = %v", err)
+	}
+}
+
+// TestReadyzReportsSchema: the app wires the SQL store's schema state into
+// /readyz.
+func TestReadyzReportsSchema(t *testing.T) {
+	a, err := New(context.Background(), sqliteConfig(t, true), slog.New(slog.NewTextHandler(io.Discard, nil)))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer a.Close()
+	rec := httptest.NewRecorder()
+	a.Handler().ServeHTTP(rec, httptest.NewRequest("GET", "/readyz", nil))
+	if rec.Code != 200 || !strings.Contains(rec.Body.String(), `"schema":{"version":`) || !strings.Contains(rec.Body.String(), `"floor":0`) {
+		t.Fatalf("/readyz = %d %s", rec.Code, rec.Body)
 	}
 }

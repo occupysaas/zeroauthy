@@ -250,6 +250,14 @@ func build(ctx context.Context, cfg *config.Config, log *slog.Logger, st store.S
 	if err := keys.CheckMasterKey(ctx, st, wrapper); err != nil {
 		return nil, fmt.Errorf("app: %w", err)
 	}
+	// /readyz reports the schema state; read it from the SQL store itself,
+	// before wrapping hides its type.
+	var schemaStatus func(context.Context) (store.SchemaStatus, error)
+	if s, ok := st.(interface {
+		SchemaStatus(context.Context) (store.SchemaStatus, error)
+	}); ok {
+		schemaStatus = s.SchemaStatus
+	}
 	st = events.Wrap(st, events.Config{Retention: cfg.Events.Retention, MaxStreams: cfg.Events.MaxStreams, MaxConnections: cfg.Events.MaxConnections, AllowPrivateNetworks: cfg.Events.AllowPrivateNetworks, AllowInsecureHTTP: cfg.Events.AllowInsecureHTTP})
 	km := keys.NewManager(st.SigningKeys(), wrapper)
 
@@ -500,6 +508,7 @@ func build(ctx context.Context, cfg *config.Config, log *slog.Logger, st store.S
 		breachFile:   breachFile,
 		aclSummary:   aclSummary,
 		handler: server.New(server.Deps{
+			Schema:         schemaStatus,
 			NetworkACLs:    aclEnforcer,
 			Logout:         logoutService,
 			Compat:         cfg.Compat,
