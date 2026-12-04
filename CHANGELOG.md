@@ -6,6 +6,13 @@ All notable changes to zeroauthy are recorded here. The format follows
 
 ## [Unreleased]
 
+## [1.0.0-rc.3]
+
+The third release candidate. Since rc.2: tenant administration in the
+console, provider-managed domains for hosting providers, rolling upgrades
+with a new-version notice, provider logos on login buttons, PostgreSQL
+search indexes, Go 1.27.4 and dependency updates.
+
 ### Added
 
 - Tenant administration in the console: the `system` tenant is shown as the
@@ -65,6 +72,17 @@ All notable changes to zeroauthy are recorded here. The format follows
   sweep and the Actions job purge are indexed on every driver (migration
   0065). User searches skip counting matches unless `include_totals=true`.
   See [deployment](docs/deployment.md#postgresql-search-indexes).
+
+### Changed
+
+- Building from source needs Go 1.27.4 (was 1.26.11); release binaries and
+  the image are built with it. Go 1.27.4 fixes GO-2026-6859 in `net/http`.
+- Dependency updates: the PostgreSQL, MySQL and SQLite drivers, `x/net`,
+  the console's Vue, vue-i18n, vue-router and test tooling, and the CI
+  actions. The console type-checks with TypeScript 7's native compiler
+  through `typescript-native-bridge`.
+- The README is now a setup guide (Podman, Quadlet, upgrades, removal); the
+  compatibility matrix was replaced by [compatibility](docs/compatibility.md).
 
 ### Fixed
 
@@ -378,6 +396,7 @@ lists what comes next (Plans 35 onward).
 - Auth0 Deploy CLI 9.x cannot export Guardian factor providers because of a
   bug in the tool itself; the server's provider API works (D-0059).
 
-[Unreleased]: https://github.com/occupysaas/zeroauthy/compare/v1.0.0-rc.2...HEAD
+[Unreleased]: https://github.com/occupysaas/zeroauthy/compare/v1.0.0-rc.3...HEAD
+[1.0.0-rc.3]: https://github.com/occupysaas/zeroauthy/releases/tag/v1.0.0-rc.3
 [1.0.0-rc.2]: https://github.com/occupysaas/zeroauthy/releases/tag/v1.0.0-rc.2
 [1.0.0-rc.1]: https://github.com/occupysaas/zeroauthy/releases/tag/v1.0.0-rc.1
