@@ -11,11 +11,11 @@ FROM gcr.io/oss-fuzz-base/base-builder-go:v1@sha256:752250ed44cd0d770d1c71dc1292
 # The image ships Go 1.27.1, which the default GOTOOLCHAIN=auto would build
 # with because it is newer than the go line in go.mod. Build with the Go
 # release go.mod names instead, as CI (setup-go with go-version-file) and the
-# release image (golang:1.27.3-bookworm) do. The go command downloads it from
+# release image (golang:1.27.4-bookworm) do. The go command downloads it from
 # the Go module proxy and checks it against the Go checksum database. Keep it
 # in step with go.mod: once go.mod asks for a newer Go, the build fails until
 # this line is updated.
-ENV GOTOOLCHAIN=go1.27.3
+ENV GOTOOLCHAIN=go1.27.4
 RUN go version
 
 COPY . $SRC/zeroauthy
