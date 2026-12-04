@@ -8700,6 +8700,39 @@ func (e SystemLogStreamStatusStatus) Valid() bool {
 	}
 }
 
+// Defines values for TenantDomainStatusDomainsReason.
+const (
+	Dns            TenantDomainStatusDomainsReason = "dns"
+	PrivateAddress TenantDomainStatusDomainsReason = "private_address"
+	Timeout        TenantDomainStatusDomainsReason = "timeout"
+	Tls            TenantDomainStatusDomainsReason = "tls"
+	Unreachable    TenantDomainStatusDomainsReason = "unreachable"
+	WrongServer    TenantDomainStatusDomainsReason = "wrong_server"
+	WrongTenant    TenantDomainStatusDomainsReason = "wrong_tenant"
+)
+
+// Valid indicates whether the value is a known member of the TenantDomainStatusDomainsReason enum.
+func (e TenantDomainStatusDomainsReason) Valid() bool {
+	switch e {
+	case Dns:
+		return true
+	case PrivateAddress:
+		return true
+	case Timeout:
+		return true
+	case Tls:
+		return true
+	case Unreachable:
+		return true
+	case WrongServer:
+		return true
+	case WrongTenant:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for TenantSettingsCountryCodesMode.
 const (
 	TenantSettingsCountryCodesModeAllow TenantSettingsCountryCodesMode = "allow"
@@ -18654,6 +18687,28 @@ type TenantCreate struct {
 	Name string `json:"name"`
 }
 
+// TenantDomainStatus The result of probing a tenant's domains.
+type TenantDomainStatus struct {
+	// CnameTarget The host a domain's CNAME record should point at (the Admin tenant host).
+	CnameTarget string `json:"cname_target"`
+	Domains     []struct {
+		// Domain The domain.
+		Domain string `json:"domain"`
+
+		// Implicit The tenant's <name>.<base_domain> host, which cannot be removed.
+		Implicit bool `json:"implicit"`
+
+		// Ok The domain reaches this deployment and tenant over HTTPS.
+		Ok bool `json:"ok"`
+
+		// Reason Why it does not work.
+		Reason *TenantDomainStatusDomainsReason `json:"reason,omitempty"`
+	} `json:"domains"`
+}
+
+// TenantDomainStatusDomainsReason Why it does not work.
+type TenantDomainStatusDomainsReason string
+
 // TenantSettings defines model for TenantSettings.
 type TenantSettings struct {
 	// AccessToken Validated and stored only; not enforced in this milestone. See the tenant settings compatibility inventory for the follow-up owner.
@@ -19922,6 +19977,12 @@ type Unauthorized = ManagementError
 type DeleteTenantParams struct {
 	// Confirm The tenant's name again.
 	Confirm string `form:"confirm" json:"confirm"`
+}
+
+// GetTenantDomainStatusParams defines parameters for GetTenantDomainStatus.
+type GetTenantDomainStatusParams struct {
+	// Refresh Ignore cached results.
+	Refresh *bool `form:"refresh,omitempty" json:"refresh,omitempty"`
 }
 
 // GetTenantActionExecutionsParams defines parameters for GetTenantActionExecutions.
@@ -35375,6 +35436,9 @@ type ServerInterface interface {
 	// UpdateTenant Update a tenant
 	// (PATCH /api/system/tenants/{name})
 	UpdateTenant(w http.ResponseWriter, r *http.Request, name string)
+	// GetTenantDomainStatus Check a tenant's domains
+	// (GET /api/system/tenants/{name}/domains/status)
+	GetTenantDomainStatus(w http.ResponseWriter, r *http.Request, name string, params GetTenantDomainStatusParams)
 	// GetTenantActionExecutions List tenant Action executions with console output
 	// (GET /api/system/tenants/{tenant}/actions/executions)
 	GetTenantActionExecutions(w http.ResponseWriter, r *http.Request, tenant string, params GetTenantActionExecutionsParams)
@@ -36755,6 +36819,12 @@ func (_ Unimplemented) DeleteTenant(w http.ResponseWriter, r *http.Request, name
 // UpdateTenant Update a tenant
 // (PATCH /api/system/tenants/{name})
 func (_ Unimplemented) UpdateTenant(w http.ResponseWriter, r *http.Request, name string) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetTenantDomainStatus Check a tenant's domains
+// (GET /api/system/tenants/{name}/domains/status)
+func (_ Unimplemented) GetTenantDomainStatus(w http.ResponseWriter, r *http.Request, name string, params GetTenantDomainStatusParams) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
@@ -39594,6 +39664,48 @@ func (siw *ServerInterfaceWrapper) UpdateTenant(w http.ResponseWriter, r *http.R
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.UpdateTenant(w, r, name)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetTenantDomainStatus operation middleware
+func (siw *ServerInterfaceWrapper) GetTenantDomainStatus(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "name" -------------
+	var name string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "name", chi.URLParam(r, "name"), &name, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "name", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetTenantDomainStatusParams
+
+	// ------------- Optional query parameter "refresh" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "refresh", r.URL.Query(), &params.Refresh, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "refresh"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "refresh", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetTenantDomainStatus(w, r, name, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -55599,6 +55711,9 @@ func HandlerWithOptions(si ServerInterface, options ChiServerOptions) http.Handl
 	})
 	r.Group(func(r chi.Router) {
 		r.Patch(options.BaseURL+"/api/system/tenants/{name}", wrapper.UpdateTenant)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/api/system/tenants/{name}/domains/status", wrapper.GetTenantDomainStatus)
 	})
 	r.Group(func(r chi.Router) {
 		r.Get(options.BaseURL+"/api/console/tenants", wrapper.GetConsoleTenants)

@@ -78,6 +78,9 @@ type Handlers struct {
 	Protection *protection.Service
 	// Domains serves the custom-domain operations; nil answers 503.
 	Domains *customdomain.Service
+	// DomainChecker probes tenant domains for the console's status; nil
+	// answers 503.
+	DomainChecker DomainChecker
 	// RestrictSharedRPIDs enforces the shared-hosting RP ID restriction (R1).
 	RestrictSharedRPIDs bool
 	// BreachCheckerAvailable reports an actually constructed server-side checker.

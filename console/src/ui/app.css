@@ -43,6 +43,7 @@
   --header-chip: #262626;
   --danger: #b42318;
   --danger-soft: #fdecea;
+  --ok: #157f3b;
   --warn-soft: #fff4d6;
   --warn-border: #e5b84a;
   --focus: #2563eb;
@@ -69,6 +70,7 @@
     --header-chip: #222222;
     --danger: #ff8a7f;
     --danger-soft: #3a1714;
+    --ok: #4ade80;
     --warn-soft: #3a2e10;
     --warn-border: #a37f22;
     --focus: #7aa7ff;
@@ -95,6 +97,7 @@
   --header-chip: #222222;
   --danger: #ff8a7f;
   --danger-soft: #3a1714;
+    --ok: #4ade80;
   --warn-soft: #3a2e10;
   --warn-border: #a37f22;
   --focus: #7aa7ff;
@@ -131,6 +134,7 @@
   --color-header-chip: var(--header-chip);
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
+  --color-ok: var(--ok);
   --color-warn-soft: var(--warn-soft);
   --color-warn-border: var(--warn-border);
   --color-focus: var(--focus);

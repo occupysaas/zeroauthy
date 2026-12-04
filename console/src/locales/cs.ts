@@ -622,10 +622,10 @@ const cs: Translated<MessageSchema> = {
   tenantName: "Název",
   tenantNameHint: "Malá písmena, číslice a spojovníky; název se stane subdoménou tenanta.",
   tenantDomains: "Domény",
-  tenantDomainsHint: "Volitelné, jedna na řádek. Nutné, pokud server nemá základní doménu.",
   create: "Vytvořit",
   creating: "Vytváření…",
   noTenants: "Zatím neexistují žádní tenanti.",
+  tenantAdmin: {"adminTenant": "Administrátorský tenant", "adminBanner": "Do tohoto tenanta se přihlašujete, abyste přidávali, upravovali a odebírali tenanty. Nelze jej smazat ani změnit jeho doménu, protože by to znemožnilo přihlášení do konzole.", "domainsTab": "Domény", "domainsHint": "Nasměrujte každou doménu na {target} pomocí záznamu CNAME.", "domainLabel": "Doména {n}", "addDomain": "Přidat doménu", "removeDomain": "Odebrat {domain}", "implicitDomain": "Vestavěná doména tohoto tenanta; nelze ji odebrat.", "canonicalDomain": "Kanonická doména tenanta; nelze ji odebrat.", "invalid": "{domain} není název domény.", "duplicate": "{domain} je uvedena dvakrát.", "taken": "{domain} již používá tenant {tenant}.", "working": "{domain} funguje", "notWorking": "{domain} není nastavena: {reason}", "checking": "Probíhá kontrola…", "checkAgain": "Zkontrolovat znovu", "statusUnavailable": "Stav domén není k dispozici.", "cnameTip": "Přidejte pro {domain} záznam CNAME směřující na {target}. Změny DNS mohou chvíli trvat a doména také potřebuje certifikát TLS (z ACME nebo z vaší proxy).", "reasons": {"dns": "název nelze přeložit", "private_address": "překládá se na soukromou adresu", "tls": "nemá platný certifikát TLS", "timeout": "neodpověděla včas", "unreachable": "připojení bylo odmítnuto", "wrong_server": "odpověděl jiný server", "wrong_tenant": "vede k jinému tenantovi"}, "removeWorking": "{domains} nyní funguje; odebráním přerušíte přihlašování aplikací, které ji používají.", "removeAndSave": "Odebrat a uložit", "dangerZone": "Nebezpečná zóna", "deleteTenant": "Smazat tenanta", "deleteText": "Smaže {name} se všemi uživateli, aplikacemi, připojeními, nastaveními a protokoly. Tuto akci nelze vrátit.", "confirmLabel": "Pro potvrzení zadejte {name}", "deleting": "Probíhá mazání…"},
 
   navSections: "Sekce",
   navProject: "Projekt",
