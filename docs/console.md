@@ -90,8 +90,12 @@ session.
   to the list, which reloads. A modal closes only with its X, its Cancel
   button or Escape, never with a click outside it, and focus returns to
   what opened it. Deletes and other consequential actions ask in a modal
-  rather than a browser prompt. The form and flow builders open in a modal
-  that fills nearly the whole window, and closing one with unsaved changes
+  rather than a browser prompt. A form's Save and Cancel sit in a footer
+  pinned to the bottom of the modal while its content scrolls. Detail
+  screens with tabs (applications, APIs, connections, users, roles,
+  organizations, groups) and the form and flow builders open in a modal
+  that fills nearly the whole window; tabbed screens keep each tab's save
+  button at the end of its form. Closing a builder with unsaved changes
   asks before discarding them.
 - **Tabs:** Self-service SSO (Profiles, Connection profiles) and Forms
   (Forms, Flows, Vault connections) split their lists into tabs; the
@@ -328,8 +332,9 @@ syntax, limits, theme lifecycle and transient-field behavior.
 ## Custom domains
 
 Branding → Custom domains lists verified and pending names and the configured
-notification default. Add a managed-TLS or customer-proxy domain, publish the
-TXT proof, then Verify. DNS instructions distinguish proof from traffic routing.
+notification default. **Add domain** (top right) opens a modal that explains
+what to add and the certificate choices: add a managed-TLS or customer-proxy
+domain, publish the TXT proof, then Verify. DNS instructions distinguish proof from traffic routing.
 The detail page shows certificate progress/expiry and safe retry errors; Test
 checks bounded discovery connectivity. Only ready domains can become default;
 Use canonical resets the pointer. A configured but unavailable default stays

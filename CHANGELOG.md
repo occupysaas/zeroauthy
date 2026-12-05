@@ -6,6 +6,39 @@ All notable changes to zeroauthy are recorded here. The format follows
 
 ## [Unreleased]
 
+## [1.0.0-rc.3.1]
+
+A point release on rc.3: console layout fixes and dependency updates for
+security advisories in build and test tooling.
+
+### Changed
+
+- Console modals: Save and Cancel sit in a footer pinned to the bottom of
+  the modal while a long form scrolls. Detail screens with tabs
+  (applications, APIs, connections, social connections, users, roles,
+  organizations, groups) open full screen at a fixed size and keep each
+  tab's save button at the end of its form. See
+  [console](docs/console.md).
+- Custom domains: **Add domain** is a primary button in the page title that
+  opens a modal explaining what to add, the certificate choices and the DNS
+  steps that follow. Encryption keys: importing a customer-provided root key
+  happens in a modal opened from a primary button.
+- Create organization, Create role and Create user are primary buttons, like
+  the other create actions.
+- npm dependencies of the console's build and test tooling and of the E2E
+  suites updated for Dependabot advisories (cross-spawn, minimatch, glob,
+  joi, qs, body-parser); `npm audit` reports none. The server binary's Go
+  dependencies are unchanged.
+- The threat model covers the My Account API's boundaries.
+
+### Fixed
+
+- Console: on Users, Roles and Groups the search fields and their buttons
+  line up; text fields, selects and buttons share one height, and the users
+  search row wraps on narrow screens.
+- Console: the social and enterprise connection type lists were cut off
+  inside the create modal.
+
 ## [1.0.0-rc.3]
 
 The third release candidate. Since rc.2: tenant administration in the
@@ -396,7 +429,8 @@ lists what comes next (Plans 35 onward).
 - Auth0 Deploy CLI 9.x cannot export Guardian factor providers because of a
   bug in the tool itself; the server's provider API works (D-0059).
 
-[Unreleased]: https://github.com/occupysaas/zeroauthy/compare/v1.0.0-rc.3...HEAD
+[Unreleased]: https://github.com/occupysaas/zeroauthy/compare/v1.0.0-rc.3.1...HEAD
+[1.0.0-rc.3.1]: https://github.com/occupysaas/zeroauthy/releases/tag/v1.0.0-rc.3.1
 [1.0.0-rc.3]: https://github.com/occupysaas/zeroauthy/releases/tag/v1.0.0-rc.3
 [1.0.0-rc.2]: https://github.com/occupysaas/zeroauthy/releases/tag/v1.0.0-rc.2
 [1.0.0-rc.1]: https://github.com/occupysaas/zeroauthy/releases/tag/v1.0.0-rc.1
