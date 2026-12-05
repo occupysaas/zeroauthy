@@ -33,7 +33,7 @@ async function remove() {
 }
 </script>
 <template>
-  <RouteModal v-if="tenant" :title="organization?.display_name || organization?.name || t('orgs.title')" back="organizations" wide>
+  <RouteModal v-if="tenant" :title="organization?.display_name || organization?.name || t('orgs.title')" back="organizations" full>
     <Banner v-if="notFound" kind="error">{{ t('notFoundBody') }}</Banner><Banner v-else-if="error" kind="error">{{ error }} <Button :disabled="busy" @click="load">{{ t('retry') }}</Button></Banner>
     <p v-else-if="!organization" role="status">{{ t('loading') }}</p>
     <template v-if="organization"><code>{{ organization.id }}</code>
