@@ -6,6 +6,7 @@ import { errorMessage, useServices, useTenant } from '../../context'
 import Banner from '../../ui/Banner.vue'
 import { onModalClosed } from '../../ui/routeModal'
 import Button from '../../ui/Button.vue'
+import CreateLink from '../../ui/CreateLink.vue'
 import Field from '../../ui/Field.vue'
 import Pager from './Pager.vue'
 const { t } = useI18n(),
@@ -64,10 +65,10 @@ onModalClosed(load)
 <template>
   <div v-if="tenant" class="stack">
     <div class="row">
-      <h1>{{ t('rbac.title') }}</h1>
-      <span class="flex-1" /><RouterLink :to="{ name: 'role-new', params: { tenant: tenant.name } }">{{ t('rbac.create') }}</RouterLink>
+      <h1 class="m-0">{{ t('rbac.title') }}</h1>
+      <span class="flex-1" /><CreateLink :to="{ name: 'role-new', params: { tenant: tenant.name } }">{{ t('rbac.create') }}</CreateLink>
     </div>
-    <form class="row" @submit.prevent="search">
+    <form class="row items-end" @submit.prevent="search">
       <Field id="role-filter" :label="t('rbac.filter')"><input id="role-filter" v-model="filter" type="search" /></Field
       ><Button type="submit">{{ t('rbac.filter') }}</Button>
     </form>

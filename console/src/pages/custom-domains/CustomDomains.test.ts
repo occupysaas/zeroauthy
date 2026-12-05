@@ -19,12 +19,23 @@ describe('custom domains list', () => {
     expect(wrapper.text()).toContain('id.acme.test')
     expect(wrapper.text()).toContain('Pending verification')
     expect(wrapper.text()).toContain('Ready')
-    const input = wrapper.find('input#domain-name')
-    expect(wrapper.find('label[for=domain-name]').exists()).toBe(true)
-    await input.setValue('new.acme.test')
-    await wrapper.find('select#domain-type').setValue('self_managed_certs')
-    await wrapper.find('form').trigger('submit')
+    const open = wrapper.get('[data-testid=add-domain]')
+    expect(open.classes()).toContain('bg-accent') // the primary button in the title row
+    expect(document.body.querySelector('#domain-name')).toBeNull() // the form lives in the modal
+    await open.trigger('click')
     await flushPromises()
+    const dialog = document.body.querySelector<HTMLElement>('[role=dialog]')!
+    expect(dialog.textContent).toContain('login.example.com') // explains what to add
+    expect(dialog.querySelector('label[for=domain-name]')).not.toBeNull()
+    const input = dialog.querySelector<HTMLInputElement>('input#domain-name')!
+    input.value = 'new.acme.test'; input.dispatchEvent(new Event('input'))
+    const select = dialog.querySelector<HTMLSelectElement>('select#domain-type')!
+    select.value = 'self_managed_certs'; select.dispatchEvent(new Event('change'))
+    await flushPromises()
+    expect(dialog.textContent).toContain('reverse proxy') // the help follows the certificate choice
+    dialog.querySelector<HTMLFormElement>('form')!.requestSubmit()
+    await flushPromises()
+    expect(document.body.querySelector('#domain-name')).toBeNull() // closed once created
     const post = calls.find(c => c.method === 'POST')
     expect(post?.body).toEqual({ domain: 'new.acme.test', type: 'self_managed_certs' })
     expect(router.currentRoute.value.name).toBe('custom-domain')

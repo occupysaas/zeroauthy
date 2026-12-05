@@ -20,7 +20,7 @@ const disabledClass = 'cursor-not-allowed border-disabled bg-disabled text-disab
 <template>
   <button
     :type="type"
-    :class="['cursor-pointer rounded border px-3.5 py-1.5 font-sans font-bold', disabled ? disabledClass : variants[variant]]"
+    :class="['min-h-10 cursor-pointer rounded border px-3.5 py-1.5 font-sans font-bold', disabled ? disabledClass : variants[variant]]"
     :disabled="disabled"
   >
     <slot />

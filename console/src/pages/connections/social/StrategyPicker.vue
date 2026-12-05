@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ComboboxAnchor, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxRoot, ComboboxViewport } from 'reka-ui'
+import { ComboboxAnchor, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxPortal, ComboboxRoot, ComboboxViewport } from 'reka-ui'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { styleNonce } from '../../../ui/styleNonce'
@@ -39,7 +39,16 @@ const shown = computed(() => {
           :display-value="(v: string) => (v ? labelOf(v) : '')"
         />
       </ComboboxAnchor>
-      <ComboboxContent class="absolute z-10 mt-1 max-h-72 w-full overflow-y-auto rounded border border-rule bg-surface shadow-lg" position="inline">
+      <!-- Portaled and positioned against the input, so the list is never
+           clipped by a scrolling modal body and stacks above the dialog. -->
+      <ComboboxPortal>
+      <ComboboxContent
+        class="z-50 max-h-[min(18rem,var(--reka-combobox-content-available-height))] w-[var(--reka-combobox-trigger-width)] overflow-y-auto rounded border border-rule bg-surface text-text shadow-lg"
+        position="popper"
+        :side-offset="4"
+        align="start"
+        avoid-collisions
+      >
         <ComboboxViewport :nonce="nonce">
           <ComboboxEmpty class="px-3 py-2 muted">{{ t('social.typeNone') }}</ComboboxEmpty>
           <ComboboxItem
@@ -55,6 +64,7 @@ const shown = computed(() => {
           </ComboboxItem>
         </ComboboxViewport>
       </ComboboxContent>
+      </ComboboxPortal>
     </ComboboxRoot>
   </div>
 </template>

@@ -37,13 +37,19 @@ it('imports a customer key: create, download the wrapping key, then send the wra
   return ok({ keys: created ? [tmk, pending] : [tmk], start: 0, limit: 100, total: 1 })
  })
  await flushPromises()
- await w.get('[data-testid=import-start]').trigger('click'); await flushPromises()
- expect(w.get('[data-testid=wrapping-key]').text()).toContain('BEGIN PUBLIC KEY'); expect(w.text()).toContain('CKM_RSA_AES_KEY_WRAP')
- await w.get('#wrapped-key').setValue('not base64!'); await w.get('form[data-testid=import-form]').trigger('submit'); await flushPromises()
- expect(calls.filter(c => path(c) === '/api/v2/keys/encryption/cust1')).toHaveLength(0); expect(w.text()).toContain('base64')
- await w.get('#wrapped-key').setValue(' QUJD\nREVG '); await w.get('form[data-testid=import-form]').trigger('submit'); await flushPromises()
+ const start = w.get('[data-testid=import-start]'); expect(start.classes()).toContain('bg-accent') // the primary button
+ await start.trigger('click'); await flushPromises()
+ const dialog = document.body.querySelector<HTMLElement>('[role=dialog]')!
+ expect(dialog).not.toBeNull(); expect(dialog.textContent).toContain('CKM_RSA_AES_KEY_WRAP')
+ expect(dialog.querySelector('[data-testid=wrapping-key]')!.textContent).toContain('BEGIN PUBLIC KEY')
+ const textarea = () => document.body.querySelector<HTMLTextAreaElement>('#wrapped-key')!
+ const submit = () => document.body.querySelector<HTMLFormElement>('form[data-testid=import-form]')!.requestSubmit()
+ textarea().value = 'not base64!'; textarea().dispatchEvent(new Event('input')); submit(); await flushPromises()
+ expect(calls.filter(c => path(c) === '/api/v2/keys/encryption/cust1')).toHaveLength(0); expect(document.body.textContent).toContain('base64')
+ textarea().value = ' QUJD\nREVG '; textarea().dispatchEvent(new Event('input')); submit(); await flushPromises()
  const post = calls.find(c => path(c) === '/api/v2/keys/encryption/cust1')!
  expect(post.body).toEqual({ wrapped_key: 'QUJDREVG' })
+ expect(document.body.querySelector('[role=dialog]')).toBeNull() // closes on success
 })
 
 it('says when the storage provider lacks the key hierarchy', async () => {

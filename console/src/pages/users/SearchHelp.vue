@@ -37,7 +37,7 @@ onBeforeUnmount(() => document.removeEventListener('click', onOutside))
     <button
       ref="toggle"
       type="button"
-      class="cursor-pointer rounded border border-rule bg-surface px-3 py-1.5 font-sans font-bold text-text hover:bg-active"
+      class="min-h-10 cursor-pointer rounded border border-rule bg-surface px-3 py-1.5 font-sans font-bold text-text hover:bg-active"
       :aria-expanded="open"
       aria-controls="search-help"
       @click="open = !open"

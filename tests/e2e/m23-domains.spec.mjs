@@ -18,7 +18,7 @@ test('domain console: keyboard, narrow/wide, one-time secret, lost reply and sta
  test.setTimeout(120_000);test.skip(!process.env.E2E_ADMIN_SETUP_URL_M23,'Run make e2e-domains');
  await consoleLogin(page);
  const list=`${ADMIN}t/domains/custom-domains`;
- await page.goto(list);await expect(page.locator('#domain-name')).toBeVisible();
+ await page.goto(list);await page.getByTestId('add-domain').click();await expect(page.getByRole('dialog').locator('#domain-name')).toBeVisible();
  for(const width of [390,1280]){
   await page.setViewportSize({width,height:900});
   await page.locator('#domain-name').focus();await page.keyboard.press('Tab');await expect(page.locator('#domain-type')).toBeFocused();
@@ -26,7 +26,7 @@ test('domain console: keyboard, narrow/wide, one-time secret, lost reply and sta
   await page.screenshot({path:`/tmp/zeroauthy-plan23-console-${width}.png`,fullPage:true});
  }
  await page.fill('#domain-name','browser.domains.e2e.test');await page.selectOption('#domain-type','self_managed_certs');
- await page.getByRole('button',{name:'Add domain',exact:true}).click();await expect(page.getByRole('dialog').getByRole('heading', { name: 'browser.domains.e2e.test', exact: true })).toBeVisible();
+ await page.getByRole('dialog').getByRole('button',{name:'Add domain',exact:true}).click();await expect(page.getByRole('dialog').getByRole('heading', { name: 'browser.domains.e2e.test', exact: true })).toBeVisible();
  const d=(await ok('custom-domains')).find(d=>d.domain==='browser.domains.e2e.test');await publish(d);
  await page.getByRole('button',{name:'Verify now',exact:true}).click();await expect(page.locator('[data-secret]')).toBeVisible();
  const key=await page.locator('[data-secret]').innerText();expect(key.length).toBeGreaterThan(30);
