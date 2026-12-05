@@ -23,7 +23,8 @@ const error = ref('')
 const busy = ref(false)
 // Each domain points at the Admin tenant host with a CNAME record.
 const target = computed(() => tenants.list.find((item) => item.reserved)?.host.replace(/:\d+$/, '') ?? '')
-const invalid = computed(() => domainProblems(domains.value, tenants.list).some(Boolean))
+// The first domain is required; the rest are optional.
+const invalid = computed(() => !domains.value[0]?.trim() || domainProblems(domains.value, tenants.list).some(Boolean))
 
 watch(open, (v) => {
   if (v) {
@@ -37,8 +38,7 @@ async function submit() {
   busy.value = true
   error.value = ''
   try {
-    const list = cleanDomains(domains.value)
-    const created = await tenants.create(api, { name: name.value.trim(), ...(list.length ? { domains: list } : {}) })
+    const created = await tenants.create(api, { name: name.value.trim(), domains: cleanDomains(domains.value) })
     open.value = false
     await router.push({ name: 'home', params: { tenant: created.name } })
   } catch (e) {

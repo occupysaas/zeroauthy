@@ -592,7 +592,7 @@ const en = {
     working: '{domain} works',
     notWorking: '{domain} is not set up: {reason}',
     checking: 'Checking…',
-    checkAgain: 'Check again',
+    checkAgain: 'Check domain connection status',
     statusUnavailable: 'Domain status is unavailable.',
     cnameTip: 'Add a CNAME record for {domain} pointing to {target}. DNS changes can take a while, and the domain also needs a TLS certificate (from ACME or your proxy).',
     hostingTip: 'Your hosting provider attaches new domains within a few minutes after the CNAME record is in place.',
