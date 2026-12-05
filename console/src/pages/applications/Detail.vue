@@ -58,7 +58,7 @@ function rotated(c: Client) {
 </script>
 
 <template>
-  <RouteModal v-if="tenant" :title="client?.name ?? t('apps.title')" back="applications" wide>
+  <RouteModal v-if="tenant" :title="client?.name ?? t('apps.title')" back="applications" full>
     <Banner v-if="notFound" kind="error">{{ t('notFoundBody') }}</Banner>
     <Banner v-else-if="error" kind="error">
       {{ error }}

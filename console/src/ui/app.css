@@ -332,10 +332,12 @@
     max-height: 92vh;
   }
 
-  /* Visual builders take nearly the whole window. */
+  /* Tabbed detail pages and visual builders take nearly the whole window,
+     at a fixed size so switching tabs does not resize the dialog. */
   .dialog.full {
     top: 2vh;
     width: calc(100vw - 2rem);
+    height: 96vh;
     max-height: 96vh;
   }
 
@@ -372,11 +374,18 @@
     background: var(--tag);
   }
 
+  /* The space under the last item is its margin, not the body's padding:
+     a scroll container's padding also stops a sticky footer short of the
+     bottom edge, letting content show beneath it. */
   .dialog-body {
     display: grid;
     gap: 0.75rem;
-    padding: 0 1.25rem 1.25rem;
+    padding: 0 1.25rem;
     overflow-y: auto;
+  }
+
+  .dialog-body > :last-child {
+    margin-bottom: 1.25rem;
   }
 
   .dialog-body > :where(p) {
@@ -385,9 +394,10 @@
 
   /* A form's action row is the dialog footer: it stays pinned to the bottom
      while a long body scrolls. Any row ending a form with a submit button
-     qualifies; .dialog-actions marks one explicitly. */
-  .dialog-body form > :is(.row, .actions):last-child:has(button[type='submit']),
-  .dialog-body .dialog-actions {
+     qualifies; .dialog-actions marks one explicitly. Tabbed dialogs hold
+     several forms, so their save buttons stay in place within each tab. */
+  .dialog-body:not(:has([role='tablist'])) form > :is(.row, .actions):last-child:has(button[type='submit']),
+  .dialog-body:not(:has([role='tablist'])) .dialog-actions {
     position: sticky;
     bottom: 0;
     z-index: 1;
@@ -398,17 +408,10 @@
     background: var(--surface);
   }
 
-  /* Flush with the dialog's bottom edge once scrolled to the end. A scroll
-     container adds its padding after overflowing content, so the body drops
-     its bottom padding rather than the footer taking a negative margin. */
-  .dialog-body:has(> form:last-child > :is(.row, .actions):last-child button[type='submit']),
-  .dialog-body:has(> form:last-child > .dialog-actions) {
-    padding-bottom: 0;
-  }
-
-  /* Inside a card, it reaches the card's edges. */
-  .dialog-body form.card > :is(.row, .actions):last-child:has(button[type='submit']) {
-    margin-bottom: -1.25rem;
+  /* Flush with the dialog's bottom edge once scrolled to the end. */
+  .dialog-body:not(:has([role='tablist'])) > form:last-child:has(> :is(.row, .actions):last-child button[type='submit']),
+  .dialog-body:not(:has([role='tablist'])) > form:last-child:has(> .dialog-actions) {
+    margin-bottom: 0;
   }
 
   .menu {

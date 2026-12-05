@@ -60,7 +60,7 @@ function identities(list: UserIdentity[]) {
 </script>
 
 <template>
-  <RouteModal v-if="tenant" :title="user ? user.name || user.email || user.user_id || '' : t('users.title')" back="users" wide>
+  <RouteModal v-if="tenant" :title="user ? user.name || user.email || user.user_id || '' : t('users.title')" back="users" full>
     <Banner v-if="notFound" kind="error">{{ t('notFoundBody') }}</Banner>
     <Banner v-else-if="error" kind="error">
       {{ error }}

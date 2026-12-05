@@ -66,7 +66,7 @@ watch([tenant, () => route.params.id], load, { immediate: true })
 </script>
 
 <template>
-  <RouteModal v-if="tenant" :title="connection?.name ?? t(`${audience}.title`)" :back="audience" wide>
+  <RouteModal v-if="tenant" :title="connection?.name ?? t(`${audience}.title`)" :back="audience" full>
     <Banner v-if="notFound" kind="error">{{ t('notFoundBody') }}</Banner>
     <Banner v-if="error" kind="error">
       {{ error }}

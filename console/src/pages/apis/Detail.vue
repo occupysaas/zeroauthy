@@ -45,7 +45,7 @@ watch([tenant, () => route.params.id], load, { immediate: true })
 </script>
 
 <template>
-  <RouteModal v-if="tenant" :title="server ? server.name || t('apis.unnamed') : t('apis.title')" back="apis" wide>
+  <RouteModal v-if="tenant" :title="server ? server.name || t('apis.unnamed') : t('apis.title')" back="apis" full>
     <Banner v-if="notFound" kind="error">{{ t('notFoundBody') }}</Banner>
     <Banner v-else-if="error" kind="error">
       {{ error }}

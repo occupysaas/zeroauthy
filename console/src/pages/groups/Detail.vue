@@ -121,7 +121,7 @@ async function remove() {
 }
 </script>
 <template>
-  <RouteModal v-if="tenant" :title="group?.name ?? t('groups.title')" back="groups" wide>
+  <RouteModal v-if="tenant" :title="group?.name ?? t('groups.title')" back="groups" full>
     <Banner v-if="notFound" kind="error">{{ t('notFoundBody') }}</Banner
     ><Banner v-else-if="error" kind="error"
       >{{ error }} <Button @click="load">{{ t('retry') }}</Button></Banner

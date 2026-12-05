@@ -54,7 +54,7 @@ watch(key, load, { immediate: true, flush: 'sync' })
 </script>
 
 <template>
-  <RouteModal v-if="tenant" :title="connection?.name ?? t('conns.title')" back="connections" wide>
+  <RouteModal v-if="tenant" :title="connection?.name ?? t('conns.title')" back="connections" full>
     <Banner v-if="notFound" kind="error">{{ t('notFoundBody') }}</Banner>
     <Banner v-else-if="error" kind="error">
       {{ error }}
