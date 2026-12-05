@@ -5,9 +5,11 @@ import { useTenantsStore } from '../stores/tenants'
 import { domainProblems, exampleDomain, normalizeDomain, type RowStatus } from './domains'
 import DomainStatusIcon from './DomainStatusIcon.vue'
 
-// One input per domain with + and − buttons (at least one row). The
-// implicit <name>.<base_domain> host shows as a fixed row; locked rows
-// cannot be removed. Problems (not a host, listed twice, used by another
+// One input per domain, each on one line with its status and a − button,
+// and + to add a row. The first domain is required and has no − button, so
+// one always remains: the implicit <name>.<base_domain> host when there is
+// one (a fixed row), otherwise the first input. Locked rows cannot be
+// removed either. Problems (not a host, listed twice, used by another
 // tenant) show under their row; the server stays the authority.
 const props = defineProps<{
   idPrefix: string
@@ -41,46 +43,58 @@ function statusOf(row: string): RowStatus | undefined {
 function add() {
   rows.value = [...rows.value, '']
 }
+// Row 0 is the required first domain unless the implicit host is.
+const isFirst = (i: number) => i === 0 && !props.implicit
+const removable = (i: number, row: string) => !isFirst(i) && !isLocked(row)
+// Rows without a − keep its space, so the inputs line up.
+const anyRemovable = computed(() => rows.value.some((row, i) => removable(i, row)))
 function remove(i: number) {
-  rows.value = rows.value.length > 1 ? rows.value.filter((_, j) => j !== i) : ['']
+  const next = rows.value.filter((_, j) => j !== i)
+  rows.value = next.length || props.implicit ? next : ['']
 }
 </script>
 
 <template>
   <div class="stack" role="group" :aria-label="t('tenantDomains')">
-    <div v-if="implicit" class="row items-center gap-2">
-      <input :id="idPrefix + '-implicit'" :value="implicit" readonly class="grow" :aria-label="t('tenantAdmin.implicitDomain')" :title="t('tenantAdmin.implicitDomain')" />
-      <DomainStatusIcon v-if="status?.[implicit] || checking" :domain="implicit" :ok="status?.[implicit]?.ok" :reason="status?.[implicit]?.reason" :target="target ?? ''" :managed="managed" :checking="checking" />
-      <span class="w-9" aria-hidden="true" />
+    <div v-if="implicit" class="flex items-center gap-2">
+      <input :id="idPrefix + '-implicit'" :value="implicit" readonly class="min-w-0 flex-1" :aria-label="t('tenantAdmin.implicitDomain')" :title="t('tenantAdmin.implicitDomain')" />
+      <span v-if="status?.[implicit] || checking" class="inline-flex shrink-0 whitespace-nowrap">
+        <DomainStatusIcon :domain="implicit" :ok="status?.[implicit]?.ok" :reason="status?.[implicit]?.reason" :target="target ?? ''" :managed="managed" :checking="checking" />
+      </span>
+      <span v-if="anyRemovable" class="w-10 shrink-0" aria-hidden="true" />
     </div>
     <div v-for="(row, i) in rows" :key="i" class="stack gap-1">
-      <div class="row items-center gap-2">
+      <div class="flex items-center gap-2">
         <input
           :id="idPrefix + '-' + i"
           v-model="rows[i]"
           type="text"
-          class="grow"
+          class="min-w-0 flex-1"
           autocomplete="off"
           spellcheck="false"
+          :required="isFirst(i)"
           :placeholder="placeholder"
+          :title="isLocked(row) ? t('tenantAdmin.canonicalDomain') : undefined"
           :aria-label="t('tenantAdmin.domainLabel', { n: i + 1 })"
           :aria-invalid="problems[i] ? 'true' : undefined"
           :aria-describedby="problems[i] ? idPrefix + '-' + i + '-error' : undefined"
         />
-        <DomainStatusIcon v-if="row.trim() && (statusOf(row) || checking)" :domain="normalizeDomain(row)" :ok="statusOf(row)?.ok" :reason="statusOf(row)?.reason" :target="target ?? ''" :managed="managed" :checking="checking && !statusOf(row)" />
+        <span v-if="row.trim() && (statusOf(row) || checking)" class="inline-flex shrink-0 whitespace-nowrap">
+          <DomainStatusIcon :domain="normalizeDomain(row)" :ok="statusOf(row)?.ok" :reason="statusOf(row)?.reason" :target="target ?? ''" :managed="managed" :checking="checking && !statusOf(row)" />
+        </span>
         <button
+          v-if="removable(i, row)"
           type="button"
-          class="h-9 w-9 shrink-0 cursor-pointer rounded border border-rule bg-surface font-bold text-text hover:bg-active disabled:cursor-not-allowed disabled:opacity-50"
-          :disabled="isLocked(row) || (rows.length === 1 && !row)"
-          :title="isLocked(row) ? t('tenantAdmin.canonicalDomain') : undefined"
+          class="h-10 w-10 shrink-0 cursor-pointer rounded border border-rule bg-surface font-bold text-text hover:bg-active"
           :aria-label="t('tenantAdmin.removeDomain', { domain: row.trim() || t('tenantAdmin.domainLabel', { n: i + 1 }) })"
           @click="remove(i)"
         >−</button>
+        <span v-else-if="anyRemovable" class="w-10 shrink-0" aria-hidden="true" />
       </div>
       <p v-if="problems[i]" :id="idPrefix + '-' + i + '-error'" class="m-0 text-sm text-danger">{{ message(i) }}</p>
     </div>
     <div>
-      <button type="button" class="h-9 cursor-pointer rounded border border-rule bg-surface px-3 font-bold text-text hover:bg-active" :aria-label="t('tenantAdmin.addDomain')" @click="add">+ {{ t('tenantAdmin.addDomain') }}</button>
+      <button type="button" class="h-10 cursor-pointer rounded border border-rule bg-surface px-3 font-bold text-text hover:bg-active" :aria-label="t('tenantAdmin.addDomain')" @click="add">+ {{ t('tenantAdmin.addDomain') }}</button>
     </div>
   </div>
 </template>
