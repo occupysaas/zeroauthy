@@ -16,13 +16,21 @@ describe('custom domain races', () => {
       return { status: 200, body: [] }
     })
     expect(wrapper.text()).toContain('changes are paused')
-    expect((wrapper.find('form button[type=submit]').element as HTMLButtonElement).disabled).toBe(true)
-    await wrapper.find('input#domain-name').setValue('draft.acme.test')
+    const submit = () => document.body.querySelector<HTMLButtonElement>('[role=dialog] form button[type=submit]')!
+    const input = () => document.body.querySelector<HTMLInputElement>('input#domain-name')!
+    await wrapper.get('[data-testid=add-domain]').trigger('click')
+    await flushPromises()
+    expect(submit().disabled).toBe(true)
+    input().value = 'draft.acme.test'; input().dispatchEvent(new Event('input'))
+    // Closing the modal keeps the draft.
+    document.body.querySelector<HTMLButtonElement>('.dialog-close')!.click()
+    await flushPromises()
     fail = false
     await wrapper.findAll('button').find(b => b.text().includes('Try again'))!.trigger('click')
+    await wrapper.get('[data-testid=add-domain]').trigger('click')
     await flushPromises()
-    expect((wrapper.find('form button[type=submit]').element as HTMLButtonElement).disabled).toBe(false)
-    expect((wrapper.find('input#domain-name').element as HTMLInputElement).value).toBe('draft.acme.test')
+    expect(submit().disabled).toBe(false)
+    expect(input().value).toBe('draft.acme.test')
     expect(calls.filter(c => c.method === 'POST')).toHaveLength(0)
   })
 
@@ -113,8 +121,11 @@ describe('mutation navigation boundaries', () => {
       if (c.url.endsWith('/default')) return { status: 200, body: { domain: 'acme.example.test' } }
       return { status: 200, body: [] }
     })
-    await wrapper.find('#domain-name').setValue('login.acme.test')
-    await wrapper.find('form').trigger('submit')
+    await wrapper.get('[data-testid=add-domain]').trigger('click')
+    await flushPromises()
+    const input = document.body.querySelector<HTMLInputElement>('#domain-name')!
+    input.value = 'login.acme.test'; input.dispatchEvent(new Event('input'))
+    document.body.querySelector<HTMLFormElement>('[role=dialog] form')!.requestSubmit()
     await router.push('/t/system/custom-domains')
     await flushPromises()
     release()

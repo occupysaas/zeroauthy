@@ -241,6 +241,13 @@
     width: 100%;
   }
 
+  /* Single-line fields, selects and buttons share one height, so a toolbar
+     of them lines up. */
+  input:not([type='checkbox'], [type='radio'], [type='color'], [type='range'], [type='file']),
+  select {
+    height: 2.5rem;
+  }
+
   input[type='color'] {
     width: 3rem;
     height: 2.25rem;
@@ -374,6 +381,34 @@
 
   .dialog-body > :where(p) {
     margin: 0;
+  }
+
+  /* A form's action row is the dialog footer: it stays pinned to the bottom
+     while a long body scrolls. Any row ending a form with a submit button
+     qualifies; .dialog-actions marks one explicitly. */
+  .dialog-body form > :is(.row, .actions):last-child:has(button[type='submit']),
+  .dialog-body .dialog-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    flex-wrap: wrap;
+    margin-inline: -1.25rem;
+    padding: 0.75rem 1.25rem;
+    border-top: 1px solid var(--rule);
+    background: var(--surface);
+  }
+
+  /* Flush with the dialog's bottom edge once scrolled to the end. A scroll
+     container adds its padding after overflowing content, so the body drops
+     its bottom padding rather than the footer taking a negative margin. */
+  .dialog-body:has(> form:last-child > :is(.row, .actions):last-child button[type='submit']),
+  .dialog-body:has(> form:last-child > .dialog-actions) {
+    padding-bottom: 0;
+  }
+
+  /* Inside a card, it reaches the card's edges. */
+  .dialog-body form.card > :is(.row, .actions):last-child:has(button[type='submit']) {
+    margin-bottom: -1.25rem;
   }
 
   .menu {

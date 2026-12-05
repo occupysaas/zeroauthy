@@ -64,7 +64,7 @@ onModalClosed(load)
 <template>
   <div v-if="tenant" class="stack">
     <h1>{{ t('groups.title') }}</h1>
-    <form class="row" @submit.prevent="search">
+    <form class="row items-end" @submit.prevent="search">
       <Field id="group-filter" :label="t('groups.search')"><input id="group-filter" v-model="filter" type="search" maxlength="256" /></Field
       ><Button type="submit">{{ t('groups.search') }}</Button>
     </form>

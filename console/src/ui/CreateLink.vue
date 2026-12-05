@@ -12,7 +12,7 @@ defineProps<{ to: RouteLocationRaw; disabled?: boolean }>()
   <Button v-if="disabled" variant="primary" disabled><slot /></Button>
   <RouterLink
     v-else
-    class="create rounded border border-accent bg-accent px-3.5 py-1.5 font-bold text-accent-text no-underline hover:border-accent-hover hover:bg-accent-hover hover:text-accent-text"
+    class="create inline-flex min-h-10 items-center rounded border border-accent bg-accent px-3.5 py-1.5 font-bold text-accent-text no-underline hover:border-accent-hover hover:bg-accent-hover hover:text-accent-text"
     :to="to"
     ><slot
   /></RouterLink>

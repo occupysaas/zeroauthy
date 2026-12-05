@@ -7,6 +7,8 @@ import { errorMessage, useServices, useTenant } from '../../context'
 import Banner from '../../ui/Banner.vue'
 import { onModalClosed } from '../../ui/routeModal'
 import Button from '../../ui/Button.vue'
+import Field from '../../ui/Field.vue'
+import Modal from '../../ui/Modal.vue'
 import { statusLabel } from './labels'
 
 const { t } = useI18n()
@@ -20,7 +22,8 @@ const loading = ref(true)
 const readable = ref(false) // writes stay locked until a read succeeds
 const error = ref('')
 const pending = ref(false)
-// The add form's draft survives failed reads and errors.
+// The add form's draft survives failed reads, errors and closing its modal.
+const adding = ref(false)
 const name = ref('')
 const kind = ref<'auth0_managed_certs' | 'self_managed_certs'>('auth0_managed_certs')
 let generation = 0
@@ -61,7 +64,7 @@ function schedulePoll(current: number) {
 }
 watch(tenant, () => {
   generation++; readSequence++; stopPoll(); polls = 0
-  pending.value = false; domains.value = []; configuredDefault.value = null; readable.value = false
+  pending.value = false; adding.value = false; domains.value = []; configuredDefault.value = null; readable.value = false
   void load(); schedulePoll(generation)
 }, { immediate: true })
 
@@ -80,6 +83,7 @@ async function add() {
     const created = await api.createCustomDomain(tn, { domain: name.value.trim(), type: kind.value })
     if (current !== generation) return
     name.value = ''
+    adding.value = false
     await router.push({ name: 'custom-domain', params: { tenant: tn.name, id: created.custom_domain_id } })
   } catch (e) {
     if (current !== generation) return
@@ -110,25 +114,39 @@ onModalClosed(() => load())
 
 <template>
   <div v-if="tenant">
-    <h1>{{ t('customDomain.title') }}</h1>
+    <div class="row mb-4">
+      <h1 class="m-0">{{ t('customDomain.title') }}</h1>
+      <span class="flex-1" />
+      <Button variant="primary" data-testid="add-domain" @click="adding = true">{{ t('customDomain.add') }}</Button>
+    </div>
     <p>{{ t('customDomain.intro') }}</p>
     <Banner v-if="!readable && !loading" kind="error">
       {{ t('customDomain.loadFailed') }} {{ error }}
       <Button variant="ghost" @click="load()">{{ t('retry') }}</Button>
     </Banner>
-    <Banner v-else-if="error" kind="error">{{ error }}</Banner>
+    <Banner v-else-if="error && !adding" kind="error">{{ error }}</Banner>
     <Banner v-if="unusableDefault" kind="warn">{{ t('customDomain.defaultUnavailable', { domain: unusableDefault }) }}</Banner>
 
-    <form class="row mb-4" :aria-label="t('customDomain.add')" @submit.prevent="add">
-      <label for="domain-name">{{ t('customDomain.domain') }}</label>
-      <input id="domain-name" v-model="name" type="text" autocomplete="off" spellcheck="false" required>
-      <label for="domain-type">{{ t('customDomain.type') }}</label>
-      <select id="domain-type" v-model="kind">
-        <option value="auth0_managed_certs">{{ t('customDomain.managed') }}</option>
-        <option value="self_managed_certs">{{ t('customDomain.selfManaged') }}</option>
-      </select>
-      <button type="submit" class="button" :disabled="!readable || pending">{{ pending ? t('customDomain.adding') : t('customDomain.add') }}</button>
-    </form>
+    <Modal v-model:open="adding" :title="t('customDomain.add')" :description="t('customDomain.addIntro')">
+      <form class="stack" :aria-label="t('customDomain.add')" @submit.prevent="add">
+        <Field id="domain-name" :label="t('customDomain.domain')">
+          <input id="domain-name" v-model="name" type="text" autocomplete="off" spellcheck="false" placeholder="login.example.com" required>
+        </Field>
+        <Field id="domain-type" :label="t('customDomain.type')" :hint="kind === 'self_managed_certs' ? t('customDomain.selfManagedHelp') : t('customDomain.managedHelp')">
+          <select id="domain-type" v-model="kind" aria-describedby="domain-type-hint">
+            <option value="auth0_managed_certs">{{ t('customDomain.managed') }}</option>
+            <option value="self_managed_certs">{{ t('customDomain.selfManaged') }}</option>
+          </select>
+        </Field>
+        <p class="m-0 text-sm text-muted">{{ t('customDomain.addNext') }}</p>
+        <Banner v-if="!readable && !loading" kind="error">{{ t('customDomain.loadFailed') }}</Banner>
+        <Banner v-else-if="error" kind="error">{{ error }}</Banner>
+        <div class="row">
+          <Button type="submit" variant="primary" :disabled="!readable || pending">{{ pending ? t('customDomain.adding') : t('customDomain.add') }}</Button>
+          <Button :disabled="pending" @click="adding = false">{{ t('cancel') }}</Button>
+        </div>
+      </form>
+    </Modal>
 
     <section v-if="readable" aria-labelledby="default-title" class="mb-4">
       <h2 id="default-title">{{ t('customDomain.default') }}</h2>

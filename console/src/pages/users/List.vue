@@ -7,6 +7,7 @@ import { useI18n } from 'vue-i18n'
 import Banner from '../../ui/Banner.vue'
 import { onModalClosed } from '../../ui/routeModal'
 import Button from '../../ui/Button.vue'
+import CreateLink from '../../ui/CreateLink.vue'
 import Field from '../../ui/Field.vue'
 import Tag from '../../ui/Tag.vue'
 import SearchHelp from './SearchHelp.vue'
@@ -121,26 +122,30 @@ onModalClosed(load)
     <div class="row mb-4">
       <h1 class="m-0">{{ t('users.title') }}</h1>
       <span class="flex-1" />
-      <RouterLink class="rounded border border-rule bg-surface px-3.5 py-1.5 font-bold text-text no-underline hover:bg-active" :to="{ name: 'users-import-export', params: { tenant: tenant.name } }">{{ t('users.importExport') }}</RouterLink>
-      <RouterLink class="create rounded border border-accent bg-accent px-3.5 py-1.5 font-bold text-accent-text no-underline hover:border-accent-hover hover:bg-accent-hover hover:text-accent-text" :to="{ name: 'user-new', params: { tenant: tenant.name } }">{{ t('users.create') }}</RouterLink>
+      <RouterLink class="inline-flex min-h-10 items-center rounded border border-rule bg-surface px-3.5 py-1.5 font-bold text-text no-underline hover:bg-active" :to="{ name: 'users-import-export', params: { tenant: tenant.name } }">{{ t('users.importExport') }}</RouterLink>
+      <CreateLink :to="{ name: 'user-new', params: { tenant: tenant.name } }">{{ t('users.create') }}</CreateLink>
     </div>
 
-    <form class="row mb-4 items-start" role="search" @submit.prevent="search">
-      <div class="flex-1">
-        <Field id="users-search" :label="t('users.search')" :hint="t('users.searchHint')" :error="searchError">
-          <input id="users-search" v-model="text" type="search" autocomplete="off" spellcheck="false" :aria-invalid="!!searchError" :aria-describedby="'users-search-hint' + (searchError ? ' users-search-error' : '')" />
+    <!-- The hint and error sit under the whole row, so the search box, the
+         connection filter and the buttons share one baseline. -->
+    <form class="mb-4" role="search" @submit.prevent="search">
+      <div class="row flex-wrap items-end">
+        <div class="min-w-64 flex-1">
+          <Field id="users-search" :label="t('users.search')">
+            <input id="users-search" v-model="text" type="search" autocomplete="off" spellcheck="false" :aria-invalid="!!searchError" :aria-describedby="'users-search-hint' + (searchError ? ' users-search-error' : '')" />
+          </Field>
+        </div>
+        <Field id="users-connection" :label="t('users.connectionFilter')">
+          <select id="users-connection" :value="conn" @change="go({ connection: ($event.target as HTMLSelectElement).value, page: 0 })">
+            <option value="">{{ t('users.allConnections') }}</option>
+            <option v-for="c in connections" :key="c.id" :value="c.name">{{ c.name }}</option>
+          </select>
         </Field>
-      </div>
-      <Field id="users-connection" :label="t('users.connectionFilter')">
-        <select id="users-connection" :value="conn" @change="go({ connection: ($event.target as HTMLSelectElement).value, page: 0 })">
-          <option value="">{{ t('users.allConnections') }}</option>
-          <option v-for="c in connections" :key="c.id" :value="c.name">{{ c.name }}</option>
-        </select>
-      </Field>
-      <div class="row self-end">
         <Button variant="primary" type="submit">{{ t('users.searchSubmit') }}</Button>
         <SearchHelp />
       </div>
+      <p id="users-search-hint" class="m-0 mt-1 text-sm text-muted">{{ t('users.searchHint') }}</p>
+      <p v-if="searchError" id="users-search-error" class="m-0 mt-1 text-sm text-danger" role="alert">{{ searchError }}</p>
     </form>
 
     <Banner v-if="error" kind="error">

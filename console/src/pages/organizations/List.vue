@@ -6,6 +6,7 @@ import { useServices, useTenant } from '../../context'
 import Banner from '../../ui/Banner.vue'
 import { onModalClosed } from '../../ui/routeModal'
 import Button from '../../ui/Button.vue'
+import CreateLink from '../../ui/CreateLink.vue'
 import Field from '../../ui/Field.vue'
 import { usePanel } from './context'
 const { t } = useI18n(), { api } = useServices(), tenant = useTenant()
@@ -26,7 +27,7 @@ onModalClosed(load)
 </script>
 <template>
   <div v-if="tenant" class="stack">
-    <div class="row"><h1>{{ t('orgs.title') }}</h1><span class="flex-1" /><RouterLink :to="{ name: 'organization-new', params: { tenant: tenant.name } }">{{ t('orgs.create') }}</RouterLink></div>
+    <div class="row"><h1 class="m-0">{{ t('orgs.title') }}</h1><span class="flex-1" /><CreateLink :to="{ name: 'organization-new', params: { tenant: tenant.name } }">{{ t('orgs.create') }}</CreateLink></div>
     <Field id="organization-filter" :label="t('orgs.filter')"><input id="organization-filter" v-model="filter" type="search" :disabled="legacy" /></Field>
     <Field id="organization-parser" :label="t('orgs.parser')"><select id="organization-parser" v-model="parser" :disabled="legacy"><option value="lucene">Lucene</option><option value="scim">SCIM</option></select></Field>
     <p v-if="legacy">{{ t('orgs.legacySearch') }}</p>

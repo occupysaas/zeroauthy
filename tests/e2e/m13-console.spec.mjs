@@ -146,12 +146,13 @@ test('an operator manages applications in the console', async ({ page }) => {
   const socialDialog = page.getByRole('dialog');
   await expect(socialDialog.locator('#social-name')).toHaveCount(0);
   await socialDialog.locator('#social-type').fill('Google');
-  const googleOption = socialDialog.locator('[data-strategy="google-oauth2"]');
+  // The option list is portaled above the dialog, so it is not inside it.
+  const googleOption = page.getByRole('listbox').locator('[data-strategy="google-oauth2"]');
   await expect(googleOption).toContainText('Continue with Google');
   // Google and Google Workspace share one mark, so the build may name the file
   // after either; check the logo loads rather than its file name.
   await expect.poll(() => googleOption.locator('img').evaluate((el) => el.complete && el.naturalWidth > 0)).toBe(true);
-  await expect(socialDialog.locator('[data-strategy="oauth2"]')).toBeVisible(); // Custom stays pinned
+  await expect(page.getByRole('listbox').locator('[data-strategy="oauth2"]')).toBeVisible(); // Custom stays pinned
   await googleOption.click();
   await socialDialog.locator('#social-name').fill('m13-google');
   await socialDialog.locator('#social-client-id').fill('m13-client');

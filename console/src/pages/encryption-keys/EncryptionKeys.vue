@@ -8,6 +8,7 @@ import Banner from '../../ui/Banner.vue'
 import Button from '../../ui/Button.vue'
 import ConfirmDialog from '../../ui/ConfirmDialog.vue'
 import Field from '../../ui/Field.vue'
+import Modal from '../../ui/Modal.vue'
 // Settings → Encryption keys (Plan 45a): the tenant's key hierarchy, rekey,
 // and the customer-provided root key import (create, wrapping key, import).
 const { t } = useI18n(), { api, tenant, key, capture, current } = useActionContext()
@@ -16,6 +17,9 @@ const rekeying = ref(false), deleting = ref<EncryptionKey>(), confirmDelete = re
 const importing = ref<EncryptionKey>(), wrapping = ref<WrappingKey>(), wrapped = ref(''), importError = ref('')
 const order = ['environment-root-key', 'customer-provided-root-key', 'tenant-master-key', 'tenant-encryption-key']
 const sorted = computed(() => [...keys.value].sort((a, b) => order.indexOf(a.type) - order.indexOf(b.type) || a.kid.localeCompare(b.kid)))
+// The import runs in a modal; closing it drops the pending wrapping key
+// (a later import reuses the pre-activation customer key).
+const importOpen = computed({ get: () => !!(importing.value && wrapping.value), set: (v: boolean) => { if(!v) { importing.value = undefined; wrapping.value = undefined; wrapped.value = ''; importError.value = '' } } })
 const pemHref = computed(() => wrapping.value ? 'data:application/x-pem-file;charset=utf-8,' + encodeURIComponent(wrapping.value.public_key) : '')
 let sequence = 0
 async function load() {
@@ -62,8 +66,8 @@ const deletable = (k: EncryptionKey) => k.type === 'customer-provided-root-key' 
 </script>
 <template>
  <div v-if="tenant" class="stack">
-  <div class="row"><h1>{{ t('encryptionKeys.title') }}</h1><span class="flex-1" />
-   <template v-if="!missing"><Button data-testid="rekey" :disabled="busy" @click="rekeying = true">{{ t('encryptionKeys.rekey') }}</Button><Button data-testid="import-start" :disabled="busy" @click="startImport">{{ t('encryptionKeys.import') }}</Button></template>
+  <div class="row"><h1 class="m-0">{{ t('encryptionKeys.title') }}</h1><span class="flex-1" />
+   <template v-if="!missing"><Button data-testid="rekey" :disabled="busy" @click="rekeying = true">{{ t('encryptionKeys.rekey') }}</Button><Button data-testid="import-start" variant="primary" :disabled="busy" @click="startImport">{{ t('encryptionKeys.import') }}</Button></template>
   </div>
   <p class="muted">{{ t('encryptionKeys.hint') }}</p>
   <Banner v-if="missing" kind="warn">{{ t('encryptionKeys.unavailable') }}</Banner><Banner v-else-if="error" kind="error">{{ error }}</Banner><Banner v-if="notice">{{ notice }}</Banner>
@@ -73,17 +77,19 @@ const deletable = (k: EncryptionKey) => k.type === 'customer-provided-root-key' 
     <td><Button v-if="deletable(k)" variant="danger" :disabled="busy" @click="askDelete(k)">{{ t('encryptionKeys.delete') }}</Button></td></tr>
    <tr v-if="!keys.length && !busy"><td colspan="5">{{ t('encryptionKeys.none') }}</td></tr>
   </tbody></table>
-  <section v-if="importing && wrapping" class="stack" data-testid="import">
-   <h2>{{ t('encryptionKeys.importTitle') }}</h2>
-   <p>{{ t('encryptionKeys.importHint', { algorithm: wrapping.algorithm }) }}</p>
-   <pre data-testid="wrapping-key">{{ wrapping.public_key }}</pre>
-   <p><a :href="pemHref" download="zeroauthy-wrapping-key.pem">{{ t('encryptionKeys.download') }}</a></p>
-   <Banner kind="warn">{{ t('encryptionKeys.importWarning') }}</Banner>
-   <form class="stack" data-testid="import-form" @submit.prevent="submitImport">
-    <Field id="wrapped-key" :label="t('encryptionKeys.wrapped')" :error="importError"><textarea id="wrapped-key" v-model="wrapped" rows="6" autocomplete="off" spellcheck="false" /></Field>
-    <div class="row"><Button type="submit" variant="primary" :disabled="busy">{{ t('encryptionKeys.importSubmit') }}</Button><Button :disabled="busy" @click="importing = undefined; wrapping = undefined">{{ t('cancel') }}</Button></div>
-   </form>
-  </section>
+  <Modal v-model:open="importOpen" :title="t('encryptionKeys.importTitle')" wide>
+   <template v-if="importing && wrapping">
+    <p>{{ t('encryptionKeys.importHint', { algorithm: wrapping.algorithm }) }}</p>
+    <pre data-testid="wrapping-key">{{ wrapping.public_key }}</pre>
+    <p><a :href="pemHref" download="zeroauthy-wrapping-key.pem">{{ t('encryptionKeys.download') }}</a></p>
+    <Banner kind="warn">{{ t('encryptionKeys.importWarning') }}</Banner>
+    <form class="stack" data-testid="import-form" @submit.prevent="submitImport">
+     <Field id="wrapped-key" :label="t('encryptionKeys.wrapped')" :error="importError"><textarea id="wrapped-key" v-model="wrapped" rows="6" autocomplete="off" spellcheck="false" /></Field>
+     <Banner v-if="error" kind="error">{{ error }}</Banner>
+     <div class="row"><Button type="submit" variant="primary" :disabled="busy">{{ t('encryptionKeys.importSubmit') }}</Button><Button :disabled="busy" @click="importOpen = false">{{ t('cancel') }}</Button></div>
+    </form>
+   </template>
+  </Modal>
   <ConfirmDialog v-model:open="rekeying" :title="t('encryptionKeys.rekeyTitle')" :description="t('encryptionKeys.rekeyHint')" :confirm-label="t('encryptionKeys.rekey')" :busy="busy" :error="error" @confirm="rekey" />
   <ConfirmDialog v-model:open="confirmDelete" :title="t('encryptionKeys.deleteTitle', { kid: deleting?.kid ?? '' })" :description="t('encryptionKeys.deleteHint')" :confirm-label="t('encryptionKeys.delete')" :busy="busy" :error="error" @confirm="remove" />
  </div><Banner v-else kind="error">{{ t('unknownTenant') }}</Banner>
