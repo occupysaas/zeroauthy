@@ -67,12 +67,20 @@ describe('Home', () => {
     expect(wrapper.get('[data-testid=admin-banner]').text()).toContain('cannot be deleted')
   })
 
-  it('checks again without the cache', async () => {
+  it('checks again without the cache while a domain is broken', async () => {
     const { wrapper, calls } = await mountAt(Home, '/t/acme', api())
     wrappers.push(wrapper); await flushPromises()
-    const again = wrapper.findAll('button').find((b) => b.text() === 'Check again')!
+    const again = wrapper.findAll('button').find((b) => b.text() === 'Check domain connection status')!
     await again.trigger('click'); await flushPromises()
     expect(calls.filter((c) => c.url.includes('/domains/status')).map((c) => new URL(c.url).search)).toEqual(['', '?refresh=true'])
+  })
+
+  it('offers no status check when every domain works', async () => {
+    const working = { ...statusBody, domains: statusBody.domains.filter((d) => d.ok) }
+    const { wrapper } = await mountAt(Home, '/t/acme', api((c) => (c.url.includes('/domains/status') ? { status: 200, body: working } : undefined)), { domains: ['login.acme.test'] })
+    wrappers.push(wrapper); await flushPromises()
+    expect(wrapper.findAll('[data-testid=domain-ok]')).toHaveLength(2)
+    expect(wrapper.text()).not.toContain('Check domain connection status')
   })
 })
 
@@ -132,6 +140,16 @@ describe('Settings', () => {
     expect(wrapper.text()).toContain('system.example.test is already used by tenant system.')
     expect(wrapper.findAll('button').find((b) => b.text() === 'Save changes')!.attributes('disabled')).toBeDefined()
   })
+
+  it('keeps each domain’s status and − on its row, and offers the check only for a broken domain', async () => {
+    const { wrapper } = await mountAt(TenantSettings, '/t/acme/settings', api(), { domains: ['login.acme.test', 'broken.acme.test'] })
+    wrappers.push(wrapper); await flushPromises()
+    await openTab(wrapper, 'Domains')
+    const line = wrapper.get('#settings-domain-1').element.parentElement!
+    expect(line.querySelector('[data-testid=domain-broken]')).not.toBeNull()
+    expect(line.querySelector('button[aria-label="Remove broken.acme.test"]')).not.toBeNull()
+    expect(wrapper.findAll('button').filter((b) => b.text() === 'Check domain connection status')).toHaveLength(1)
+  })
 })
 
 describe('Create tenant', () => {
@@ -143,6 +161,11 @@ describe('Create tenant', () => {
     const name = q<HTMLInputElement>('#tenant-name')
     name.value = 'globex'; name.dispatchEvent(new Event('input')); await flushPromises()
     expect(q<HTMLInputElement>('#tenant-domain-0').placeholder).toMatch(/^globex\./)
+    // The first domain is required and has no − button.
+    const submit = () => [...document.body.querySelectorAll<HTMLButtonElement>('button[type=submit]')][0]
+    expect(q<HTMLInputElement>('#tenant-domain-0').required).toBe(true)
+    expect(submit().disabled).toBe(true)
+    expect(document.body.querySelector('button[aria-label^=Remove]')).toBeNull()
     const add = [...document.body.querySelectorAll<HTMLButtonElement>('button')].find((b) => b.getAttribute('aria-label') === 'Add domain')!
     add.click(); await flushPromises(); add.click(); await flushPromises()
     expect(document.body.querySelectorAll('[id^=tenant-domain-]:not([id$=error])')).toHaveLength(3)
@@ -153,7 +176,8 @@ describe('Create tenant', () => {
     expect(document.body.textContent).toContain('acme.example.test is already used by tenant acme.')
     ;[...document.body.querySelectorAll<HTMLButtonElement>('button')].find((b) => b.getAttribute('aria-label') === 'Remove acme.example.test')!.click()
     await flushPromises()
-    ;[...document.body.querySelectorAll<HTMLButtonElement>('button[type=submit]')][0].click(); await flushPromises()
+    expect(document.body.querySelector('button[aria-label="Remove a.globex.test"]')).toBeNull()
+    submit().click(); await flushPromises()
     expect(calls.find((c) => c.method === 'POST')?.body).toEqual({ name: 'globex', domains: ['a.globex.test', 'b.globex.test'] })
   })
 })

@@ -27,6 +27,8 @@ const domainRows = computed(() => {
   if (!t) return []
   return [...new Set([t.host, ...t.domains])].map((domain) => ({ domain, ok: false, implicit: false, reason: undefined }))
 })
+// The status check is offered only while a domain does not work.
+const domainsBroken = computed(() => !!domainStatus.error.value || domainStatus.domains.value.some((d) => !d.ok))
 const discovery = computed(() => (tenant.value ? 'https://' + tenant.value.host + '/.well-known/openid-configuration' : ''))
 
 watch(key, async () => {
@@ -61,7 +63,7 @@ watch(key, async () => {
             <CopyButton :value="d.domain" :label="t('domain')" />
           </div>
           <p v-if="domainStatus.error.value" class="muted m-0 text-sm">{{ t('tenantAdmin.statusUnavailable') }}</p>
-          <div><button type="button" class="cursor-pointer border-0 bg-transparent p-0 text-sm underline" :disabled="domainStatus.checking.value" @click="domainStatus.load(true)">{{ domainStatus.checking.value ? t('tenantAdmin.checking') : t('tenantAdmin.checkAgain') }}</button></div>
+          <div v-if="domainsBroken"><button type="button" class="cursor-pointer border-0 bg-transparent p-0 text-sm underline" :disabled="domainStatus.checking.value" @click="domainStatus.load(true)">{{ domainStatus.checking.value ? t('tenantAdmin.checking') : t('tenantAdmin.checkAgain') }}</button></div>
         </dd>
         <dt class="font-bold text-muted">{{ t('discoveryURL') }}</dt>
         <dd class="row m-0">

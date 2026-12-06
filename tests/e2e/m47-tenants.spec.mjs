@@ -92,11 +92,11 @@ test('an operator creates, checks, edits and deletes a tenant', async ({ page })
   await expect(homeDomains).not.toContainText(BROKEN);
 
   // 6. Add a second working domain; removing it warns first, and cancel
-  // keeps it. (The canonical host cannot be removed at all.)
+  // keeps it. (The canonical host has no − button at all.)
   const SECOND = 'm47b.localhost:8443';
   await page.goto(ADMIN + 't/m47/settings');
   await page.getByRole('tab', { name: 'Domains' }).click();
-  await expect(page.getByRole('button', { name: `Remove ${WORKING}` })).toBeDisabled();
+  await expect(page.getByRole('button', { name: `Remove ${WORKING}` })).toHaveCount(0);
   await page.getByRole('button', { name: 'Add domain' }).click();
   await page.locator('#settings-domain-1').fill(SECOND);
   await page.getByRole('button', { name: 'Save changes' }).click();

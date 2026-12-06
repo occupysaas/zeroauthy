@@ -121,7 +121,8 @@ session.
   does not resolve, a private address, no valid TLS certificate, a timeout,
   a refused connection, another server or another tenant) and the CNAME
   record to add, pointing at the Admin Tenant's host. Results are cached for
-  a minute; **Check again** probes anew. Then the discovery URL and
+  a minute; while a domain shows an X, **Check domain connection status**
+  probes anew. Then the discovery URL and
   Management API identifier, the number of applications, and a banner when the seed file
   defines the tenant: edits to what the seed defines are overwritten at the
   next start. With `seed_mode: create_only` the seed never overwrites, so
@@ -292,11 +293,15 @@ CI rebuilds them and fails on a difference.
 
 **Tenant settings** is live: General, Sessions, Languages, Domains and
 Advanced tabs save only edited fields. **Domains** (not on the Admin Tenant)
-edits the tenant's domains one per row with + and −, with each domain's
-status; the built-in `<name>.<base_domain>` host, or without a base domain
-the tenant's canonical host, stays. A domain another tenant uses is refused
-with that tenant's name, and removing a domain that works asks first.
-**Create tenant** takes domains the same way. General ends with a **Danger
+edits the tenant's domains one per row, each with its status and a −
+button on the same line, and + to add a row. The first domain has no −
+button, so one always remains: the built-in `<name>.<base_domain>` host,
+or without a base domain the first row, which is required (the canonical
+host can't be removed either). **Check domain connection status** shows
+while a domain has an X. A domain another tenant uses is refused with
+that tenant's name, and removing a domain that works asks first.
+**Create tenant** takes domains the same way, and its first domain is
+required. General ends with a **Danger
 zone** on every tenant but the Admin Tenant: **Delete tenant** asks you to
 type the tenant's name, then deletes it with all its users, applications,
 connections, settings and logs. Session units are explicit; hosted language choices

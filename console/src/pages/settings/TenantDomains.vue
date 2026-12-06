@@ -30,7 +30,10 @@ watch(() => props.tenant.domains, (d) => { rows.value = d.length ? [...d] : ['']
 const implicit = computed(() => status.domains.value.find((d) => d.implicit)?.domain ?? '')
 // Without a base domain the canonical host (the tenant's host) stays.
 const locked = computed(() => (implicit.value ? [] : [normalizeDomain(props.tenant.host)]))
-const invalid = computed(() => domainProblems(rows.value, tenants.list, props.tenant.name, implicit.value).some(Boolean))
+// Without the implicit host, the first row is the required first domain.
+const invalid = computed(() => (!implicit.value && !rows.value[0]?.trim()) || domainProblems(rows.value, tenants.list, props.tenant.name, implicit.value).some(Boolean))
+// The status check is offered only while a domain does not work.
+const broken = computed(() => !!status.error.value || status.domains.value.some((d) => !d.ok))
 const dirty = computed(() => cleanDomains(rows.value).join(' ') !== props.tenant.domains.join(' '))
 
 async function save() {
@@ -70,9 +73,9 @@ async function save() {
       :checking="status.checking.value"
     />
     <p v-if="status.error.value" class="muted m-0 text-sm">{{ t('tenantAdmin.statusUnavailable') }}</p>
+    <div v-if="broken"><button type="button" class="cursor-pointer border-0 bg-transparent p-0 text-sm underline" :disabled="status.checking.value" @click="status.load(true)">{{ status.checking.value ? t('tenantAdmin.checking') : t('tenantAdmin.checkAgain') }}</button></div>
     <div class="row">
       <Button variant="primary" type="submit" :disabled="busy || invalid || !dirty">{{ busy ? t('saving') : t('save') }}</Button>
-      <Button :disabled="status.checking.value" @click="status.load(true)">{{ status.checking.value ? t('tenantAdmin.checking') : t('tenantAdmin.checkAgain') }}</Button>
     </div>
     <ConfirmPrompt :prompt="confirm" />
   </form>
