@@ -313,6 +313,7 @@ func (s *Store) conflict(err error) error {
 }
 
 func (s *Store) Ping(ctx context.Context) error { return s.db.PingContext(ctx) }
+
 // Close stops the replica monitor and closes both pools.
 func (s *Store) Close() error {
 	if s.stopReplica != nil {
