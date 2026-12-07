@@ -2,8 +2,10 @@ package sqlstore
 
 import (
 	"context"
+	"crypto/rand"
 	"database/sql"
 	"database/sql/driver"
+	"encoding/hex"
 	"errors"
 	"fmt"
 	"io"
@@ -31,6 +33,13 @@ type Options struct {
 	ReplicaMaxLag time.Duration
 	// InstanceID names this server's heartbeat row; empty means random.
 	InstanceID string
+
+	// Test hooks: monitor tick (default 500ms), schema check every n ticks
+	// (default 60, so 30s), and the logger (default slog.Default()).
+	interval    time.Duration
+	schemaEvery int
+	logger      *slog.Logger
+	noMonitor   bool // tests that set the replica state by hand
 }
 
 // errReplicaDriver means a replica was configured for a driver that cannot
@@ -44,9 +53,11 @@ const replicaReadTimeout = time.Second
 // replicaState is the health of the replica, shared by the pool Store.
 type replicaState struct {
 	healthy  atomic.Bool  // reachable at the last attempt
+	beatOK   atomic.Bool  // own heartbeat row found on the replica
 	lagOK    atomic.Bool  // last measured lag within bounds
 	schemaOK atomic.Bool  // replica schema not behind the primary
 	lagMS    atomic.Int64 // last measured lag
+	checked  atomic.Bool  // the monitor has completed a check; logs wait for it
 	maxLag   time.Duration
 
 	mu     sync.Mutex
@@ -58,12 +69,12 @@ func newReplicaState(maxLag time.Duration) *replicaState {
 	if maxLag <= 0 {
 		maxLag = 2 * time.Second
 	}
-	return &replicaState{maxLag: maxLag, log: slog.Default()}
+	return &replicaState{maxLag: maxLag, log: slog.Default(), reason: "starting"}
 }
 
 // usable reports whether reads may go to the replica now.
 func (r *replicaState) usable() bool {
-	return r != nil && r.healthy.Load() && r.lagOK.Load() && r.schemaOK.Load()
+	return r != nil && r.healthy.Load() && r.beatOK.Load() && r.lagOK.Load() && r.schemaOK.Load()
 }
 
 // markDown records a connection failure on the replica.
@@ -81,6 +92,8 @@ func (r *replicaState) update() {
 		reason = "unreachable"
 	case !r.schemaOK.Load():
 		reason = "schema"
+	case !r.beatOK.Load():
+		reason = "heartbeat"
 	case !r.lagOK.Load():
 		reason = "lag"
 	}
@@ -88,6 +101,9 @@ func (r *replicaState) update() {
 }
 
 func (r *replicaState) setReason(reason string) {
+	if !r.checked.Load() {
+		return
+	}
 	r.mu.Lock()
 	prev := r.reason
 	r.reason = reason
@@ -104,7 +120,9 @@ func (r *replicaState) setReason(reason string) {
 // setReplicaUsableForTest forces the replica usable or not, for tests
 // without real replication.
 func (s *Store) setReplicaUsableForTest(ok bool) {
+	s.rs.checked.Store(true)
 	s.rs.healthy.Store(ok)
+	s.rs.beatOK.Store(ok)
 	s.rs.lagOK.Store(ok)
 	s.rs.schemaOK.Store(ok)
 	s.rs.update()
@@ -233,15 +251,18 @@ func openPool(ctx context.Context, d dialect, native string, maxOpen int) (*sql.
 	return db, nil
 }
 
-// attachReplica opens the replica pool and starts its monitor. Failing to
-// connect leaves the replica marked unreachable; the monitor keeps trying.
+// attachReplica opens the replica pool and starts its monitor. The replica
+// serves reads only after the monitor has seen this server's heartbeat on
+// it with lag in bounds and its schema not behind the primary. Failing to
+// connect is not an error: the monitor keeps trying.
 func (s *Store) attachReplica(ctx context.Context, d dialect, native string, o Options) {
 	s.rs = newReplicaState(o.ReplicaMaxLag)
-	s.rs.schemaOK.Store(true)
-	s.rs.lagOK.Store(true)
+	if o.logger != nil {
+		s.rs.log = o.logger
+	}
 	db, err := sql.Open(d.driver, native)
 	if err != nil {
-		s.rs.log.Warn("storage: read replica cannot be opened; reads use the primary", "reason", "unreachable")
+		s.rs.update()
 		return
 	}
 	maxOpen := o.MaxOpenConns
@@ -253,10 +274,96 @@ func (s *Store) attachReplica(ctx context.Context, d dialect, native string, o O
 	s.replica, s.rq = db, db
 	pctx, cancel := context.WithTimeout(ctx, 5*time.Second)
 	defer cancel()
-	if err := db.PingContext(pctx); err != nil {
-		s.rs.markDown()
+	s.rs.healthy.Store(db.PingContext(pctx) == nil)
+	s.rs.update()
+
+	if o.noMonitor {
 		return
 	}
-	s.rs.healthy.Store(true)
+	id := o.InstanceID
+	if id == "" {
+		id = randomInstanceID()
+	}
+	interval, schemaEvery := o.interval, o.schemaEvery
+	if interval <= 0 {
+		interval = 500 * time.Millisecond
+	}
+	if schemaEvery <= 0 {
+		schemaEvery = 60
+	}
+	mctx, stop := context.WithCancel(context.Background())
+	done := make(chan struct{})
+	s.stopReplica = func() { stop(); <-done }
+	go func() {
+		defer close(done)
+		t := time.NewTicker(interval)
+		defer t.Stop()
+		for n := 0; ; n++ {
+			s.replicaTick(mctx, id, n%schemaEvery == 0, n%120 == 0)
+			select {
+			case <-mctx.Done():
+				return
+			case <-t.C:
+			}
+		}
+	}()
+}
+
+// replicaTick writes this server's heartbeat on the primary, reads it back
+// from the replica to measure lag, and on schedule checks the replica's
+// schema and prunes stale heartbeat rows.
+func (s *Store) replicaTick(ctx context.Context, id string, checkSchema, prune bool) {
+	tctx, cancel := context.WithTimeout(ctx, replicaReadTimeout)
+	defer cancel()
+	now := time.Now()
+	up := "INSERT INTO replica_heartbeats (instance_id, beat_ms) VALUES (?, ?) ON CONFLICT (instance_id) DO UPDATE SET beat_ms = excluded.beat_ms"
+	if s.d.name == "mysql" {
+		up = "INSERT INTO replica_heartbeats (instance_id, beat_ms) VALUES (?, ?) ON DUPLICATE KEY UPDATE beat_ms = VALUES(beat_ms)"
+	}
+	_, _ = s.db.ExecContext(tctx, s.d.rebind(up), id, now.UnixMilli())
+
+	var beat int64
+	err := s.replica.QueryRowContext(tctx, s.d.rebind("SELECT beat_ms FROM replica_heartbeats WHERE instance_id = ?"), id).Scan(&beat)
+	switch {
+	case err == nil:
+		lag := max(time.Since(time.UnixMilli(beat)), 0)
+		s.rs.lagMS.Store(lag.Milliseconds())
+		s.rs.healthy.Store(true)
+		s.rs.beatOK.Store(true)
+		s.rs.lagOK.Store(lag <= s.rs.maxLag)
+	case ctx.Err() != nil:
+		return
+	default:
+		if _, down := replicaFallback(ctx, err); down {
+			s.rs.healthy.Store(false)
+		} else {
+			// Reachable, but no row yet (not replicated, or the table is
+			// not migrated yet): unknown lag.
+			s.rs.healthy.Store(true)
+			s.rs.beatOK.Store(false)
+		}
+	}
+	if checkSchema && s.rs.healthy.Load() {
+		pv, perr := s.SchemaVersion(tctx)
+		rv, rerr := (&Store{db: s.replica, q: s.replica, d: s.d}).SchemaVersion(tctx)
+		if perr == nil && rerr == nil {
+			s.rs.schemaOK.Store(rv >= pv)
+		}
+	}
+	if prune {
+		s.pruneHeartbeats(tctx)
+	}
+	s.rs.checked.Store(true)
 	s.rs.update()
+}
+
+// pruneHeartbeats deletes heartbeat rows of servers gone for an hour.
+func (s *Store) pruneHeartbeats(ctx context.Context) {
+	_, _ = s.db.ExecContext(ctx, s.d.rebind("DELETE FROM replica_heartbeats WHERE beat_ms < ?"), time.Now().Add(-time.Hour).UnixMilli())
+}
+
+func randomInstanceID() string {
+	var b [16]byte
+	_, _ = rand.Read(b[:])
+	return hex.EncodeToString(b[:])
 }

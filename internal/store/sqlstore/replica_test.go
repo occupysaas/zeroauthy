@@ -3,8 +3,11 @@ package sqlstore
 import (
 	"context"
 	"errors"
+	"log/slog"
 	"strings"
+	"sync"
 	"testing"
+	"time"
 
 	"github.com/zeroauthy/zeroauthy/internal/store"
 )
@@ -28,7 +31,7 @@ func divergedPair(t *testing.T, mk func(t *testing.T) string) (*Store, *Store) {
 	a, b := mk(t), mk(t)
 	mustOpen(t, a).Close()
 	rep := mustOpen(t, b)
-	s, err := OpenWith(context.Background(), a, Options{ReplicaDSN: b})
+	s, err := OpenWith(context.Background(), a, Options{ReplicaDSN: b, noMonitor: true})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -209,5 +212,207 @@ func TestOpenWithBadReplicaDSN(t *testing.T) {
 	_, err = OpenWith(context.Background(), "sqlite://"+t.TempDir()+"/z.db", Options{ReplicaDSN: "sqlite://" + t.TempDir() + "/r.db"})
 	if !errors.Is(err, errReplicaDriver) {
 		t.Fatalf("sqlite replica: %v", err)
+	}
+}
+
+// logBuf collects slog records for assertions.
+type logBuf struct {
+	mu   sync.Mutex
+	recs []string
+}
+
+func (b *logBuf) Enabled(context.Context, slog.Level) bool { return true }
+func (b *logBuf) Handle(_ context.Context, r slog.Record) error {
+	var sb strings.Builder
+	sb.WriteString(r.Level.String() + " " + r.Message)
+	r.Attrs(func(a slog.Attr) bool { sb.WriteString(" " + a.String()); return true })
+	b.mu.Lock()
+	b.recs = append(b.recs, sb.String())
+	b.mu.Unlock()
+	return nil
+}
+func (b *logBuf) WithAttrs([]slog.Attr) slog.Handler { return b }
+func (b *logBuf) WithGroup(string) slog.Handler      { return b }
+func (b *logBuf) count(sub string) int {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	n := 0
+	for _, r := range b.recs {
+		if strings.Contains(r, sub) {
+			n++
+		}
+	}
+	return n
+}
+func (b *logBuf) all() string {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	return strings.Join(b.recs, "\n")
+}
+
+// monitored opens primary A with "replica" B (separate databases, no real
+// replication) and a fast monitor. The test plays replication by writing
+// B's heartbeat row itself.
+func monitored(t *testing.T, mk func(t *testing.T) string, maxLag time.Duration) (*Store, *Store, *logBuf) {
+	t.Helper()
+	a, b := mk(t), mk(t)
+	mustOpen(t, a).Close()
+	rep := mustOpen(t, b)
+	logs := &logBuf{}
+	s, err := OpenWith(context.Background(), a, Options{ReplicaDSN: b, ReplicaMaxLag: maxLag, InstanceID: "inst-1",
+		interval: 20 * time.Millisecond, schemaEvery: 2, logger: slog.New(logs)})
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = s.Close() })
+	return s, rep, logs
+}
+
+func setBeat(t *testing.T, rep *Store, at time.Time) {
+	t.Helper()
+	ctx := context.Background()
+	if _, err := rep.db.ExecContext(ctx, rep.d.rebind("DELETE FROM replica_heartbeats WHERE instance_id = ?"), "inst-1"); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := rep.db.ExecContext(ctx, rep.d.rebind("INSERT INTO replica_heartbeats (instance_id, beat_ms) VALUES (?, ?)"), "inst-1", at.UnixMilli()); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func waitFor(t *testing.T, what string, cond func() bool) {
+	t.Helper()
+	deadline := time.Now().Add(3 * time.Second)
+	for !cond() {
+		if time.Now().After(deadline) {
+			t.Fatalf("timed out waiting for %s", what)
+		}
+		time.Sleep(10 * time.Millisecond)
+	}
+}
+
+func TestReplicaHeartbeatRow(t *testing.T) {
+	for name, mk := range serverDialects(t) {
+		t.Run(name, func(t *testing.T) {
+			s, _, _ := monitored(t, mk, 2*time.Second)
+			waitFor(t, "heartbeat row", func() bool {
+				var ms int64
+				err := s.db.QueryRow(s.d.rebind("SELECT beat_ms FROM replica_heartbeats WHERE instance_id = ?"), "inst-1").Scan(&ms)
+				return err == nil && time.Since(time.UnixMilli(ms)) < time.Second
+			})
+		})
+	}
+}
+
+func TestReplicaLagSkips(t *testing.T) {
+	for name, mk := range serverDialects(t) {
+		t.Run(name, func(t *testing.T) {
+			s, rep, logs := monitored(t, mk, 2*time.Second)
+			setBeat(t, rep, time.Now())
+			waitFor(t, "usable", s.rs.usable)
+			setBeat(t, rep, time.Now().Add(-3*time.Second))
+			waitFor(t, "skipped for lag", func() bool { return !s.rs.usable() })
+			time.Sleep(100 * time.Millisecond) // several more ticks
+			if n := logs.count("reason=lag"); n != 1 {
+				t.Fatalf("lag WARN logged %d times:\n%s", n, logs.all())
+			}
+			setBeat(t, rep, time.Now().Add(time.Second))
+			waitFor(t, "usable again", s.rs.usable)
+			if n := logs.count("read replica healthy"); n != 2 {
+				t.Fatalf("healthy INFO logged %d times:\n%s", n, logs.all())
+			}
+		})
+	}
+}
+
+func TestReplicaSchemaBehind(t *testing.T) {
+	for name, mk := range serverDialects(t) {
+		t.Run(name, func(t *testing.T) {
+			s, rep, logs := monitored(t, mk, 2*time.Second)
+			setBeat(t, rep, time.Now().Add(time.Hour))
+			waitFor(t, "usable", s.rs.usable)
+			var top int64
+			if err := rep.db.QueryRow("SELECT MAX(version) FROM schema_migrations").Scan(&top); err != nil {
+				t.Fatal(err)
+			}
+			if _, err := rep.db.Exec(rep.d.rebind("UPDATE schema_migrations SET version = -1 WHERE version = ?"), top); err != nil {
+				t.Fatal(err)
+			}
+			waitFor(t, "skipped for schema", func() bool { return !s.rs.usable() })
+			if logs.count("reason=schema") != 1 {
+				t.Fatalf("logs:\n%s", logs.all())
+			}
+			if _, err := rep.db.Exec(rep.d.rebind("UPDATE schema_migrations SET version = ? WHERE version = -1"), top); err != nil {
+				t.Fatal(err)
+			}
+			waitFor(t, "usable again", s.rs.usable)
+		})
+	}
+}
+
+func TestReplicaDownAtStartup(t *testing.T) {
+	for name, mk := range serverDialects(t) {
+		t.Run(name, func(t *testing.T) {
+			a := mk(t)
+			mustOpen(t, a).Close()
+			const pw = "closed-port-secret"
+			dead := "postgres://u:" + pw + "@127.0.0.1:1/z?sslmode=disable&connect_timeout=1"
+			if name == "mysql" {
+				dead = "mysql://u:" + pw + "@127.0.0.1:1/z?timeout=1s"
+			}
+			logs := &logBuf{}
+			s, err := OpenWith(context.Background(), a, Options{ReplicaDSN: dead, interval: 20 * time.Millisecond, logger: slog.New(logs)})
+			if err != nil {
+				t.Fatalf("OpenWith with a dead replica: %v", err)
+			}
+			defer s.Close()
+			if s.rs.usable() {
+				t.Fatal("dead replica usable")
+			}
+			time.Sleep(200 * time.Millisecond)
+			if n := logs.count("reason=unreachable"); n != 1 {
+				t.Fatalf("unreachable WARN logged %d times:\n%s", n, logs.all())
+			}
+			if strings.Contains(logs.all(), pw) {
+				t.Fatal("log quotes the DSN")
+			}
+			seedTenant(t, s, "t1", "primary")
+			if got := probeName(t, store.WithReplicaReads(context.Background()), s, "t1"); got != "primary" {
+				t.Fatalf("got %q", got)
+			}
+		})
+	}
+}
+
+func TestHeartbeatPrune(t *testing.T) {
+	for name, mk := range serverDialects(t) {
+		t.Run(name, func(t *testing.T) {
+			s, _, _ := monitored(t, mk, 2*time.Second)
+			ins := s.d.rebind("INSERT INTO replica_heartbeats (instance_id, beat_ms) VALUES (?, ?)")
+			if _, err := s.db.Exec(ins, "old", time.Now().Add(-2*time.Hour).UnixMilli()); err != nil {
+				t.Fatal(err)
+			}
+			if _, err := s.db.Exec(ins, "recent", time.Now().Add(-10*time.Minute).UnixMilli()); err != nil {
+				t.Fatal(err)
+			}
+			s.pruneHeartbeats(context.Background())
+			var n int
+			if err := s.db.QueryRow("SELECT COUNT(*) FROM replica_heartbeats WHERE instance_id IN ('old','recent')").Scan(&n); err != nil || n != 1 {
+				t.Fatalf("rows left = %d (%v)", n, err)
+			}
+		})
+	}
+}
+
+func TestMigration66AllDrivers(t *testing.T) {
+	for name, mk := range dialectsUnderTest(t) {
+		t.Run(name, func(t *testing.T) {
+			s := mk(t)
+			if s.LatestVersion() != 66 {
+				t.Fatalf("LatestVersion = %d", s.LatestVersion())
+			}
+			if _, err := s.db.Exec(s.d.rebind("INSERT INTO replica_heartbeats (instance_id, beat_ms) VALUES (?, ?)"), "x", 1); err != nil {
+				t.Fatal(err)
+			}
+		})
 	}
 }
