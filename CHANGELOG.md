@@ -6,6 +6,38 @@ All notable changes to zeroauthy are recorded here. The format follows
 
 ## [Unreleased]
 
+## [1.0.0-rc.3.2]
+
+A point release on rc.3.1: accessibility fixes in the console and on the
+hosted login pages, and clearer tenant domain editing.
+
+### Changed
+
+- Console: the browser tab title names the page, its open dialog and the
+  tenant (for example "Users · acme · zeroauthy console"). After moving to
+  another page, focus goes to its heading so screen readers announce it.
+  See [console](docs/console.md).
+- Tenant domains (Create tenant and Settings > Domains): each domain's
+  status and its − button sit on the same line as the domain. The first
+  domain is required and has no − button, so one always remains. **Check
+  domain connection status** (formerly Check again) shows only while a
+  domain is not working.
+- Hosted login pages: sign-in, sign-up, password reset, passwordless,
+  device-code and MFA code forms let the browser flag an empty required
+  field before sending, instead of answering "Incorrect email/username or
+  password". The server still validates every field.
+
+### Fixed
+
+- Hosted login pages: an error message is tied to its fields
+  (`aria-invalid`, `aria-describedby`), so screen readers read it with the
+  field.
+- Console: the social and enterprise connection type options are named by
+  the button text they show (WCAG 2.5.3).
+- `make e2e-a11y` also audits the hosted sign-in (with its error state),
+  sign-up and reset pages, the console's titles and focus, and the
+  connection type list.
+
 ## [1.0.0-rc.3.1]
 
 A point release on rc.3: console layout fixes and dependency updates for
@@ -429,7 +461,8 @@ lists what comes next (Plans 35 onward).
 - Auth0 Deploy CLI 9.x cannot export Guardian factor providers because of a
   bug in the tool itself; the server's provider API works (D-0059).
 
-[Unreleased]: https://github.com/occupysaas/zeroauthy/compare/v1.0.0-rc.3.1...HEAD
+[Unreleased]: https://github.com/occupysaas/zeroauthy/compare/v1.0.0-rc.3.2...HEAD
+[1.0.0-rc.3.2]: https://github.com/occupysaas/zeroauthy/releases/tag/v1.0.0-rc.3.2
 [1.0.0-rc.3.1]: https://github.com/occupysaas/zeroauthy/releases/tag/v1.0.0-rc.3.1
 [1.0.0-rc.3]: https://github.com/occupysaas/zeroauthy/releases/tag/v1.0.0-rc.3
 [1.0.0-rc.2]: https://github.com/occupysaas/zeroauthy/releases/tag/v1.0.0-rc.2
