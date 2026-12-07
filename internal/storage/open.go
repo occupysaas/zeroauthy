@@ -20,6 +20,12 @@ import (
 // gRPC storage plugin; each arg value becomes one argv entry, in order, and
 // no other query key is accepted.
 func Open(ctx context.Context, dsn string) (store.Store, error) {
+	return OpenWith(ctx, dsn, sqlstore.Options{})
+}
+
+// OpenWith is Open with SQL pool and read-replica options. A replica DSN
+// with a driver other than PostgreSQL or MySQL is an error.
+func OpenWith(ctx context.Context, dsn string, o sqlstore.Options) (store.Store, error) {
 	// Errors never quote the DSN: it may carry a password. A *url.Error
 	// embeds the whole URL, so it is not wrapped either.
 	u, err := url.Parse(dsn)
@@ -30,10 +36,15 @@ func Open(ctx context.Context, dsn string) (store.Store, error) {
 		return nil, errors.New("storage: DSN has no scheme (e.g. memory://, sqlite:///path.db)")
 	}
 	switch u.Scheme {
+	case "sqlite", "postgres", "postgresql", "mysql":
+		return sqlstore.OpenWith(ctx, dsn, o)
+	}
+	if o.ReplicaDSN != "" {
+		return nil, errors.New("storage: storage.replica_dsn needs a PostgreSQL or MySQL storage.dsn")
+	}
+	switch u.Scheme {
 	case "memory":
 		return memory.New(), nil
-	case "sqlite", "postgres", "postgresql", "mysql":
-		return sqlstore.Open(ctx, dsn)
 	case "plugin":
 		// Arguments may carry secrets: errors name a bad key, never a value.
 		if u.Host != "" || !strings.HasPrefix(u.Path, "/") {
