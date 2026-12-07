@@ -12,7 +12,10 @@ import (
 // VerificationKeys returns only managed current, next and previous keys.
 // Custom public JWKS are intentionally not an authentication trust source.
 func (m *Manager) VerificationKeys(ctx context.Context, tenantID string) (jose.JSONWebKeySet, error) {
-	ks, err := m.store.List(ctx, tenantID)
+	return publicKeySet(m.store.List(ctx, tenantID))
+}
+
+func publicKeySet(ks []*store.SigningKey, err error) (jose.JSONWebKeySet, error) {
 	if err != nil {
 		return jose.JSONWebKeySet{}, err
 	}

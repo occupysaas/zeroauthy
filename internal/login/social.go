@@ -32,14 +32,21 @@ func (h *Handlers) socialConnections(ctx context.Context, f *flow, includeHidden
 	if h.Federation == nil || f.txn.Params[store.TxnParamOrgMode] == string(authz.OrgPromptBefore) {
 		return nil, nil
 	}
-	client, err := h.Store.Clients().Get(ctx, f.res.Tenant.ID, f.txn.ClientID)
+	client, err := h.Store.Clients().Get(store.WithReplicaReads(ctx), f.res.Tenant.ID, f.txn.ClientID)
 	if errors.Is(err, store.ErrNotFound) {
 		return nil, nil
 	}
 	if err != nil {
 		return nil, err
 	}
-	conns, _, err := h.Store.Connections().List(ctx, f.res.Tenant.ID, store.ConnectionFilter{}, store.Page{})
+	// Button discovery tolerates lag. Selecting a provider by name must also
+	// see a newly created connection, which a replica list could omit.
+	var conns []*store.Connection
+	if includeHidden {
+		conns, _, err = h.Store.Connections().List(ctx, f.res.Tenant.ID, store.ConnectionFilter{}, store.Page{})
+	} else {
+		conns, _, err = h.Store.Connections().List(store.WithReplicaReads(ctx), f.res.Tenant.ID, store.ConnectionFilter{}, store.Page{})
+	}
 	if err != nil {
 		return nil, err
 	}

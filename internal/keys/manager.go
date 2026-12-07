@@ -167,7 +167,7 @@ func (m *Manager) SignWithAlg(ctx context.Context, tenantID string, claims any, 
 
 // JWKS returns the tenant's published keys: current, next, previous.
 func (m *Manager) JWKS(ctx context.Context, tenantID string) (jose.JSONWebKeySet, error) {
-	return m.VerificationKeys(ctx, tenantID)
+	return publicKeySet(m.store.List(store.WithReplicaReads(ctx), tenantID))
 }
 
 func (m *Manager) generate(tenantID string, status store.KeyStatus) (*store.SigningKey, error) {
@@ -275,7 +275,7 @@ func (m *Manager) Verify(ctx context.Context, tenantID, raw string, dst ...any) 
 	if err != nil || len(tok.Headers) != 1 {
 		return ErrInvalidToken
 	}
-	set, err := m.JWKS(ctx, tenantID)
+	set, err := m.VerificationKeys(ctx, tenantID)
 	if err != nil {
 		return err
 	}
