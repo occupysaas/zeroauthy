@@ -828,3 +828,49 @@ func TestHosting(t *testing.T) {
 		}
 	}
 }
+
+func TestStorageReplicaDefaults(t *testing.T) {
+	cfg, err := Load("", []string{"ZEROAUTHY_STORAGE__DSN=memory://", sysHost})
+	if err != nil || cfg.Storage.ReplicaMaxLag != 2*time.Second || cfg.Storage.MaxOpenConns != 20 || cfg.Storage.ReplicaDSN != "" {
+		t.Fatalf("defaults = %+v, %v", cfg.Storage, err)
+	}
+}
+
+func TestStorageReplicaValidation(t *testing.T) {
+	const pw = "s3cr%40et"
+	pg := "postgres://u:" + pw + "@db.example.test/z?sslmode=verify-full"
+	pg2 := "postgresql://u:" + pw + "@replica.example.test/z?sslmode=verify-full"
+	my := "mysql://u:" + pw + "@db.example.test/z?tls=true"
+	for _, tc := range []struct {
+		name string
+		env  []string
+		ok   bool
+	}{
+		{"sqlite", []string{"ZEROAUTHY_STORAGE__DSN=sqlite:///tmp/z.db", "ZEROAUTHY_STORAGE__REPLICA_DSN=" + pg2}, false},
+		{"memory", []string{"ZEROAUTHY_STORAGE__DSN=memory://", "ZEROAUTHY_STORAGE__REPLICA_DSN=" + pg2}, false},
+		{"plugin", []string{"ZEROAUTHY_STORAGE__DSN=plugin:///bin/x", "ZEROAUTHY_STORAGE__REPLICA_DSN=" + pg2}, false},
+		{"scheme mismatch", []string{"ZEROAUTHY_STORAGE__DSN=" + pg, "ZEROAUTHY_STORAGE__REPLICA_DSN=" + my}, false},
+		{"lag too small", []string{"ZEROAUTHY_STORAGE__DSN=" + pg, "ZEROAUTHY_STORAGE__REPLICA_DSN=" + pg2, "ZEROAUTHY_STORAGE__REPLICA_MAX_LAG=50ms"}, false},
+		{"lag too large", []string{"ZEROAUTHY_STORAGE__DSN=" + pg, "ZEROAUTHY_STORAGE__REPLICA_DSN=" + pg2, "ZEROAUTHY_STORAGE__REPLICA_MAX_LAG=2m"}, false},
+		{"pool zero", []string{"ZEROAUTHY_STORAGE__DSN=" + pg, "ZEROAUTHY_STORAGE__MAX_OPEN_CONNS=0"}, false},
+		{"pool too large", []string{"ZEROAUTHY_STORAGE__DSN=" + pg, "ZEROAUTHY_STORAGE__MAX_OPEN_CONNS=1001"}, false},
+		{"postgres family", []string{"ZEROAUTHY_STORAGE__DSN=" + pg, "ZEROAUTHY_STORAGE__REPLICA_DSN=" + pg2, "ZEROAUTHY_STORAGE__REPLICA_MAX_LAG=500ms", "ZEROAUTHY_STORAGE__MAX_OPEN_CONNS=100"}, true},
+		{"mysql", []string{"ZEROAUTHY_STORAGE__DSN=" + my, "ZEROAUTHY_STORAGE__REPLICA_DSN=" + my}, true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			_, err := Load("", append([]string{sysHost}, tc.env...))
+			if tc.ok != (err == nil) {
+				t.Fatalf("err = %v, want ok=%v", err, tc.ok)
+			}
+			if err != nil && (strings.Contains(err.Error(), pw) || strings.Contains(err.Error(), "s3cr")) {
+				t.Fatalf("error quotes the DSN: %v", err)
+			}
+		})
+	}
+}
+
+func TestReplicaDSNIsSecret(t *testing.T) {
+	if !isSecretKey("replica_dsn") || !isSecretKey("dsn") {
+		t.Fatal("replica_dsn and dsn must be secret")
+	}
+}

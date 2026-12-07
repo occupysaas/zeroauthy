@@ -148,6 +148,9 @@ mount a certificate. The [README](../README.md#set-up) shows a full `podman run`
 | `storage.dsn` | `ZEROAUTHY_STORAGE__DSN` | string, **secret** | — | `storage.dsn` selects the driver: memory://, sqlite://, postgres:// (or postgresql://), mysql://. plugin:// comes with the gRPC plugin host. |
 | `storage.auto_migrate` | `ZEROAUTHY_STORAGE__AUTO_MIGRATE` | bool | `false` | `storage.auto_migrate` applies pending schema migrations at startup. When false, serve refuses to start against a schema that is behind or ahead; run zeroauthy migrate first. |
 | `storage.require_tls` | `ZEROAUTHY_STORAGE__REQUIRE_TLS` | bool | `false` | `storage.require_tls` refuses to start when a PostgreSQL or MySQL `storage.dsn` can reach a host other than loopback or a unix socket without TLS. PostgreSQL needs sslmode require, verify-ca or verify-full; MySQL needs tls=true, skip-verify or a registered config (preferred falls back to clear text). When false such a `storage.dsn` logs a startup warning. |
+| `storage.replica_dsn` | `ZEROAUTHY_STORAGE__REPLICA_DSN` | string, **secret** | — | `storage.replica_dsn` is an optional read replica of the PostgreSQL or MySQL database in dsn (same driver). Lag-tolerant reads on the login path, user search and log search use it; everything else, and every write, uses dsn. The TLS rules and require_tls apply as for dsn. Migrations never touch it. See docs/deployment.md#read-replicas. |
+| `storage.replica_max_lag` | `ZEROAUTHY_STORAGE__REPLICA_MAX_LAG` | duration | `2s` | `storage.replica_max_lag` skips the replica while its measured lag exceeds this (100ms to 1m); reads then go to dsn until it catches up. |
+| `storage.max_open_conns` | `ZEROAUTHY_STORAGE__MAX_OPEN_CONNS` | integer | `20` | `storage.max_open_conns` is the connection pool size for dsn, and separately for replica_dsn (1 to 1000). SQLite always uses one connection. |
 
 ### `security`
 
