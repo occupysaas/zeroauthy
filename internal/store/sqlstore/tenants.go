@@ -207,7 +207,7 @@ func (r tenants) Get(ctx context.Context, id string) (*store.Tenant, error) {
 }
 
 func (r tenants) GetByName(ctx context.Context, name string) (*store.Tenant, error) {
-	return r.one(ctx, `SELECT `+tenantReadCols+` FROM tenants WHERE name = ?`, name)
+	return r.oneVia(ctx, r.s.readRow, r.s.readQuery, `SELECT `+tenantReadCols+` FROM tenants WHERE name = ?`, name)
 }
 
 func (r tenants) GetByDomain(ctx context.Context, domain string) (*store.Tenant, error) {
@@ -215,7 +215,7 @@ func (r tenants) GetByDomain(ctx context.Context, domain string) (*store.Tenant,
 	if err != nil {
 		return nil, store.ErrNotFound
 	}
-	return r.one(ctx, `SELECT `+prefixed("t.", tenantReadCols)+` FROM tenants t JOIN host_bindings d ON d.tenant_id = t.id WHERE d.host = ? AND d.active=true AND d.kind<>`+"'origin'", name)
+	return r.oneVia(ctx, r.s.readRow, r.s.readQuery, `SELECT `+prefixed("t.", tenantReadCols)+` FROM tenants t JOIN host_bindings d ON d.tenant_id = t.id WHERE d.host = ? AND d.active=true AND d.kind<>`+"'origin'", name)
 }
 
 func (r tenants) List(ctx context.Context) ([]*store.Tenant, error) {
@@ -249,17 +249,24 @@ func (r tenants) List(ctx context.Context) ([]*store.Tenant, error) {
 }
 
 func (r tenants) one(ctx context.Context, q string, args ...any) (*store.Tenant, error) {
+	return r.oneVia(ctx, r.s.queryRow, r.s.query, q, args...)
+}
+
+// oneVia is one with the row and query functions to read through:
+// queryRow/query, or readRow/readQuery for allow-listed reads.
+func (r tenants) oneVia(ctx context.Context, rowFn func(context.Context, string, ...any) row,
+	queryFn func(context.Context, string, ...any) (*sql.Rows, error), q string, args ...any) (*store.Tenant, error) {
 	if r.s.tx != nil {
 		q += r.s.d.forUpdate
 	}
-	t, err := scanTenant(r.s.queryRow(ctx, q, args...))
+	t, err := scanTenant(rowFn(ctx, q, args...))
 	if errors.Is(err, sql.ErrNoRows) {
 		return nil, store.ErrNotFound
 	}
 	if err != nil {
 		return nil, err
 	}
-	t.Domains, err = r.domains(ctx, t.ID)
+	t.Domains, err = r.domainsVia(ctx, queryFn, t.ID)
 	return t, err
 }
 
@@ -267,7 +274,11 @@ func (r tenants) one(ctx context.Context, q string, args ...any) (*store.Tenant,
 // transaction reads the current projection, consistently with its locked tenant
 // row, even if an earlier nonlocking read established a MySQL snapshot.
 func (r tenants) domains(ctx context.Context, id string) ([]string, error) {
-	rows, err := r.s.query(ctx, `SELECT domain FROM tenant_domains WHERE tenant_id = ? ORDER BY position`+r.s.txLock(), id)
+	return r.domainsVia(ctx, r.s.query, id)
+}
+
+func (r tenants) domainsVia(ctx context.Context, queryFn func(context.Context, string, ...any) (*sql.Rows, error), id string) ([]string, error) {
+	rows, err := queryFn(ctx, `SELECT domain FROM tenant_domains WHERE tenant_id = ? ORDER BY position`+r.s.txLock(), id)
 	if err != nil {
 		return nil, err
 	}

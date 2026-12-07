@@ -135,7 +135,13 @@ func (r logs) GetLog(ctx context.Context, tid, id string) (*store.LogEvent, erro
 	return &e, nil
 }
 func (r logs) readLogs(ctx context.Context, q string, args ...any) ([]store.LogEvent, error) {
-	rows, err := r.s.query(ctx, q, args...)
+	return r.readLogsVia(ctx, r.s.query, q, args...)
+}
+
+// readLogsVia is readLogs through queryFn: query, or readQuery for the
+// allow-listed search.
+func (r logs) readLogsVia(ctx context.Context, queryFn func(context.Context, string, ...any) (*sql.Rows, error), q string, args ...any) ([]store.LogEvent, error) {
+	rows, err := queryFn(ctx, q, args...)
 	if err != nil {
 		return nil, err
 	}
@@ -171,7 +177,7 @@ func (r logs) SearchLogs(ctx context.Context, tid string, q *store.LogQuery, p s
 	}
 	total := 0
 	if p.IncludeTotals {
-		if err := r.s.queryRow(ctx, `SELECT COUNT(*) FROM tenant_logs WHERE tenant_id=? AND (`+where+`)`, args...).Scan(&total); err != nil {
+		if err := r.s.readRow(ctx, `SELECT COUNT(*) FROM tenant_logs WHERE tenant_id=? AND (`+where+`)`, args...).Scan(&total); err != nil {
 			return nil, 0, err
 		}
 	}
@@ -180,7 +186,7 @@ func (r logs) SearchLogs(ctx context.Context, tid string, q *store.LogQuery, p s
 		order = " ASC"
 	}
 	args = append(args, p.PerPage, p.Page*p.PerPage)
-	rows, err := r.readLogs(ctx, `SELECT `+logCols+` FROM tenant_logs WHERE tenant_id=? AND (`+where+`) ORDER BY `+sortField+order+`,seq`+order+` LIMIT ? OFFSET ?`, args...)
+	rows, err := r.readLogsVia(ctx, r.s.readQuery, `SELECT `+logCols+` FROM tenant_logs WHERE tenant_id=? AND (`+where+`) ORDER BY `+sortField+order+`,seq`+order+` LIMIT ? OFFSET ?`, args...)
 	return rows, total, err
 }
 func (r logs) checkpoint(ctx context.Context, tid string, after int64, q *store.LogQuery, take int, settled time.Time, latest bool) ([]store.LogEvent, error) {

@@ -23,7 +23,7 @@ func scanRendering(row scanner) (*store.PromptRendering, error) {
 const renderingCols = `tenant_id, prompt, screen, config, updated_at`
 
 func (r promptRenderings) Get(ctx context.Context, tid, prompt, screen string) (*store.PromptRendering, error) {
-	v, err := scanRendering(r.s.queryRow(ctx, `SELECT `+renderingCols+` FROM prompt_renderings WHERE tenant_id=? AND prompt=? AND screen=?`, tid, prompt, screen))
+	v, err := scanRendering(r.s.readRow(ctx, `SELECT `+renderingCols+` FROM prompt_renderings WHERE tenant_id=? AND prompt=? AND screen=?`, tid, prompt, screen))
 	if errors.Is(err, sql.ErrNoRows) {
 		return nil, store.ErrNotFound
 	}

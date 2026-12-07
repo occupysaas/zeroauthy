@@ -348,7 +348,7 @@ func (r users) List(ctx context.Context, tenantID string, q *store.UserQuery, s 
 	}
 	var total int
 	if !p.SkipTotal {
-		if err := r.s.queryRow(ctx, `SELECT COUNT(*) FROM users WHERE `+where, b.args...).Scan(&total); err != nil {
+		if err := r.s.readRow(ctx, `SELECT COUNT(*) FROM users WHERE `+where, b.args...).Scan(&total); err != nil {
 			return nil, 0, fmt.Errorf("sqlstore: count users: %w", err)
 		}
 	}
@@ -359,7 +359,7 @@ func (r users) List(ctx context.Context, tenantID string, q *store.UserQuery, s 
 	}
 	sqlText := `SELECT ` + userCols + ` FROM users WHERE ` + where + b.orderBy(s) +
 		` LIMIT ` + strconv.FormatInt(limit, 10) + ` OFFSET ` + strconv.FormatInt(offset, 10)
-	rows, err := r.s.query(ctx, sqlText, b.args...)
+	rows, err := r.s.readQuery(ctx, sqlText, b.args...)
 	if err != nil {
 		return nil, 0, fmt.Errorf("sqlstore: list users: %w", err)
 	}

@@ -61,7 +61,7 @@ func (r signingKeys) Get(ctx context.Context, tenantID, kid string) (*store.Sign
 }
 
 func (r signingKeys) List(ctx context.Context, tenantID string) ([]*store.SigningKey, error) {
-	rows, err := r.s.query(ctx, `SELECT `+signingKeyCols+` FROM signing_keys WHERE tenant_id = ? ORDER BY created_at, kid`, tenantID)
+	rows, err := r.s.readQuery(ctx, `SELECT `+signingKeyCols+` FROM signing_keys WHERE tenant_id = ? ORDER BY created_at, kid`, tenantID)
 	if err != nil {
 		return nil, err
 	}

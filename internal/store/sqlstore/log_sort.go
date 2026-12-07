@@ -46,7 +46,7 @@ func (h *logSortHeap) Pop() any {
 // page-depth bound. Raw body JSON may contain numbers/Unicode escapes that a
 // database JSON engine cannot represent; no migration or raw JSON casts are used.
 func (r logs) searchLogsByBody(ctx context.Context, where string, args []any, p store.LogPage) ([]store.LogEvent, int, error) {
-	rows, err := r.s.query(ctx, `SELECT `+logCols+` FROM tenant_logs WHERE tenant_id=? AND (`+where+`)`, args...)
+	rows, err := r.s.readQuery(ctx, `SELECT `+logCols+` FROM tenant_logs WHERE tenant_id=? AND (`+where+`)`, args...)
 	if err != nil {
 		return nil, 0, err
 	}
