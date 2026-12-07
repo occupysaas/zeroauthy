@@ -18,9 +18,9 @@ func TestMgmtListOptsIn(t *testing.T) {
 	e.do(t, m2mCaller("read:logs"), "GET", "/api/v2/logs", nil, e.h.ListLogs)
 	s.Check(t, "Logs.SearchLogs", true)
 	e.do(t, m2mCaller("read:logs"), "GET", "/api/v2/logs?take=1", nil, e.h.ListLogs)
-	s.Check(t, "Logs.LatestLogs", true)
+	s.Check(t, "Logs.LatestLogs", false) // checkpoints must not skip rows a replica lacks
 	e.do(t, m2mCaller("read:logs"), "GET", "/api/v2/logs?from="+store.FormatLogID(1), nil, e.h.ListLogs)
-	s.Check(t, "Logs.LogsAfter", true)
+	s.Check(t, "Logs.LogsAfter", false)
 	e.get(t, "auth0|missing", "")
 	s.Check(t, "Users.Get", false)
 	id := e.clientsEnv.mustCreate(t, map[string]any{"name": "Example"})["client_id"].(string)
