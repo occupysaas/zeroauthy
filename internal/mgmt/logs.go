@@ -210,9 +210,9 @@ func (h *Handlers) ListLogs(w http.ResponseWriter, r *http.Request) {
 				Fail(w, badQuery("Invalid from"))
 				return
 			}
-			events, err = repo.LogsAfter(r.Context(), resolved(r).ID, after, nil, take, settled)
+			events, err = repo.LogsAfter(store.WithReplicaReads(r.Context()), resolved(r).ID, after, nil, take, settled)
 		} else {
-			events, err = repo.LatestLogs(r.Context(), resolved(r).ID, nil, take, settled)
+			events, err = repo.LatestLogs(store.WithReplicaReads(r.Context()), resolved(r).ID, nil, take, settled)
 		}
 		if err != nil {
 			h.logError(w, r, err)
@@ -221,7 +221,7 @@ func (h *Handlers) ListLogs(w http.ResponseWriter, r *http.Request) {
 		h.writeLogs(w, r, events, 0, p, nil, true, true)
 		return
 	}
-	events, total, err := repo.SearchLogs(r.Context(), resolved(r).ID, q, p)
+	events, total, err := repo.SearchLogs(store.WithReplicaReads(r.Context()), resolved(r).ID, q, p)
 	if err != nil {
 		h.logError(w, r, err)
 		return
@@ -262,7 +262,7 @@ func (h *Handlers) UserLogs(w http.ResponseWriter, r *http.Request, id string) {
 		h.logError(w, r, err)
 		return
 	}
-	events, total, err := repo.SearchLogs(r.Context(), resolved(r).ID, &store.LogQuery{Op: "eq", Field: "user_id", Value: id}, p)
+	events, total, err := repo.SearchLogs(store.WithReplicaReads(r.Context()), resolved(r).ID, &store.LogQuery{Op: "eq", Field: "user_id", Value: id}, p)
 	if err != nil {
 		h.logError(w, r, err)
 		return

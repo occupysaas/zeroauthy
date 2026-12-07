@@ -56,7 +56,7 @@ func (h *Handlers) clientCredentials(ctx context.Context, res tenant.Resolved, c
 	if h.isMFAAudience(ctx, tenantID, aud) {
 		return nil, accessDenied("client_credentials cannot access the MFA API")
 	}
-	rs, err := h.Store.ResourceServers().GetByIdentifier(ctx, tenantID, aud)
+	rs, err := h.Store.ResourceServers().GetByIdentifier(store.WithReplicaReads(ctx), tenantID, aud)
 	if errors.Is(err, store.ErrNotFound) && !res.Tenant.Reserved && aud == tenant.ManagementAPIIdentifier(res.Tenant, h.BaseDomain) {
 		// The tenant's Management API is created on first use. The system
 		// tenant has none: only operators manage it.

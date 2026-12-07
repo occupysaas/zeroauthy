@@ -84,7 +84,7 @@ func (h *Handlers) OidcLogout(w http.ResponseWriter, r *http.Request) {
 
 	allowed := res.Tenant.AllowedLogoutURLs
 	if clientID != "" {
-		c, err := h.Store.Clients().Get(ctx, res.Tenant.ID, clientID)
+		c, err := h.Store.Clients().Get(store.WithReplicaReads(ctx), res.Tenant.ID, clientID)
 		if errors.Is(err, store.ErrNotFound) {
 			fail(http.StatusBadRequest, i18n.KeyErrLogoutUnknownClient)
 			return

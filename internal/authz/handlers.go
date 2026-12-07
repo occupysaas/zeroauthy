@@ -192,7 +192,7 @@ func (h *Handlers) AuthorizeSAML(w http.ResponseWriter, r *http.Request, req Req
 
 func (h *Handlers) authorizeRequest(w http.ResponseWriter, r *http.Request, res tenant.Resolved, view ui.Tenant, req Request) {
 	ctx := r.Context()
-	client, verr, redirectable := ValidateRequestOn(ctx, h.Store, res, &req)
+	client, verr, redirectable := validateRequestOn(ctx, h.Store, res, &req, true)
 	if verr != nil {
 		if !redirectable {
 			renderPageError(w, view, verr)

@@ -229,7 +229,7 @@ func (h *Handlers) publishedCustomKeys(ctx context.Context, res tenant.Resolved)
 	if !marked {
 		return nil, nil
 	}
-	set, err := h.Store.CustomSigningKeys().Get(ctx, res.Tenant.ID)
+	set, err := h.Store.CustomSigningKeys().Get(store.WithReplicaReads(ctx), res.Tenant.ID)
 	if errors.Is(err, store.ErrNotFound) {
 		return nil, nil
 	}
