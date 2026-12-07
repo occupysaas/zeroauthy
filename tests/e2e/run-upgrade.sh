@@ -83,7 +83,7 @@ else
     base_bin="$COMPAT_BASE_BINARY"
     base_version="$("$base_bin" version | awk '{print $NF}')"
   else
-    [[ "$base" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-rc\.[0-9]+)?$ ]] || fail "upgrade-compat-base must be a release tag such as v1.0.0, not $base"
+    [[ "$base" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-rc\.[0-9]+(\.[0-9]+)?)?$ ]] || fail "upgrade-compat-base must be a release tag such as v1.0.0, not $base"
     base_version="${base#v}"
     asset="zeroauthy_${base_version}_linux_amd64"
     mkdir -p "$work/base" && (cd "$work/base" &&

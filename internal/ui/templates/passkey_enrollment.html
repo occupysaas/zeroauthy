@@ -1,7 +1,7 @@
 {{define "title"}}{{if eq .Data.EnrollmentKind "local"}}{{t .Tenant.L "passkeys.passkey-enrollment-local.title"}}{{else}}{{t .Tenant.L "passkeys.passkey-enrollment.title"}}{{end}}{{end}}
 {{define "description"}}{{if eq .Data.EnrollmentKind "local"}}{{t .Tenant.L "passkeys.passkey-enrollment-local.description"}}{{else}}{{t .Tenant.L "passkeys.passkey-enrollment.description"}}{{end}}{{end}}
 {{define "content"}}
-{{if .Data.Error}}<p class="alert" role="alert">{{.Data.Error}}</p>{{end}}
+{{if .Data.Error}}<p id="za-error" class="alert" role="alert">{{.Data.Error}}</p>{{end}}
 <form id="za-passkey-form" method="post" action="{{if .Data.EnrollmentAction}}{{.Data.EnrollmentAction}}{{else}}/u/signup/passkey{{end}}">
 <input type="hidden" name="state" value="{{.Data.State}}">
 <input type="hidden" name="csrf" value="{{.Data.CSRF}}">

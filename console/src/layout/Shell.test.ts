@@ -116,10 +116,13 @@ describe('Shell menu drawer', () => {
     await flushPromises()
     expect(button.attributes('aria-expanded')).toBe('true')
 
+    // Choosing a page closes the drawer and focus moves to the new page's
+    // heading, so the page is announced.
     await router.push('/t/acme/applications')
     await flushPromises()
+    await new Promise((r) => requestAnimationFrame(r))
     expect(button.attributes('aria-expanded')).toBe('false')
-    expect(document.activeElement).toBe(button.element)
+    expect(document.activeElement?.tagName).toBe('H1')
     wrapper.unmount()
   })
 })

@@ -62,6 +62,32 @@ func TestRenderLogin(t *testing.T) {
 	}
 }
 
+// An error names the fields it concerns, and empty required fields are
+// caught by the browser where they are.
+func TestRenderLoginErrorIsTiedToFields(t *testing.T) {
+	rec := httptest.NewRecorder()
+	RenderLogin(rec, 400, Tenant{Name: "Acme"}, LoginData{State: "st", CSRF: "cs", Error: "Nope"})
+	body := rec.Body.String()
+	if !strings.Contains(body, `<p id="za-error" class="alert" role="alert">Nope</p>`) {
+		t.Fatal("error has no id")
+	}
+	for _, id := range []string{"username", "password"} {
+		field := regexp.MustCompile(`<input id="` + id + `"[^>]*>`).FindString(body)
+		if !strings.Contains(field, `aria-invalid="true"`) || !strings.Contains(field, `aria-describedby="za-error"`) {
+			t.Errorf("%s = %s", id, field)
+		}
+	}
+	if strings.Contains(body, "novalidate") {
+		t.Error("login form skips the browser's required-field check")
+	}
+
+	rec = httptest.NewRecorder()
+	RenderLogin(rec, 200, Tenant{Name: "Acme"}, LoginData{State: "st", CSRF: "cs"})
+	if body := rec.Body.String(); strings.Contains(body, `aria-invalid="true"`) || strings.Contains(body, `id="za-error"`) {
+		t.Error("fields marked invalid without an error")
+	}
+}
+
 func TestRenderLoginWithoutSignup(t *testing.T) {
 	rec := httptest.NewRecorder()
 	RenderLogin(rec, 200, Tenant{Name: "Acme"}, LoginData{State: "st", CSRF: "cs"})

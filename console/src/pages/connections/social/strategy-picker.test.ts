@@ -103,7 +103,9 @@ describe('enterprise connection type typeahead', () => {
       expect(option.find('img').exists()).toBe(true)
       expect(option.text()).toMatch(/^Continue with /)
       expect(option.find('button').exists()).toBe(false)
-      expect(option.find('[aria-hidden="true"]').exists()).toBe(true)
+      // The option is named by the text it shows (WCAG 2.5.3).
+      expect(option.attributes('aria-label')).toBeUndefined()
+      expect(option.find('[aria-hidden="true"]').exists()).toBe(false)
     }
     await chooseStrategy(w, 'github')
     expect(w.find('#social-name').exists()).toBe(true)
