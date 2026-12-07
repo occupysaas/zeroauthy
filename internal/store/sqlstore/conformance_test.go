@@ -51,3 +51,26 @@ func TestUsersUpdateUnchangedTwice(t *testing.T) {
 		})
 	}
 }
+
+// TestConformanceWithReplica runs the store contract with a "replica" that
+// is the primary database itself and every allow-listed read routed to it:
+// routing must not change behavior (Review Focus: replica_dsn pointing at
+// the primary).
+func TestConformanceWithReplica(t *testing.T) {
+	for name, mk := range serverDialects(t) {
+		t.Run(name, func(t *testing.T) {
+			storetest.Run(t, func(t *testing.T) store.Store {
+				dsn := mk(t)
+				mustOpen(t, dsn).Close()
+				s, err := OpenWith(context.Background(), dsn, Options{ReplicaDSN: dsn, noMonitor: true})
+				if err != nil {
+					t.Fatal(err)
+				}
+				t.Cleanup(func() { _ = s.Close() })
+				s.forceReplicaReads = true
+				s.setReplicaUsableForTest(true)
+				return s
+			})
+		})
+	}
+}

@@ -129,13 +129,28 @@ func New(ctx context.Context, cfg *config.Config, log *slog.Logger, opts ...Opti
 	if err != nil {
 		return nil, err
 	}
-	if risk := sqlstore.TransportRisk(cfg.Storage.DSN); risk != "" {
+	for _, d := range []struct{ key, dsn string }{{"storage.dsn", cfg.Storage.DSN}, {"storage.replica_dsn", cfg.Storage.ReplicaDSN}} {
+		if d.dsn == "" {
+			continue
+		}
+		risk := sqlstore.TransportRisk(d.dsn)
+		if risk == "" {
+			continue
+		}
+		if d.key != "storage.dsn" {
+			risk = d.key + ": " + risk
+		}
 		if cfg.Storage.RequireTLS {
 			return nil, errors.New("app: storage.require_tls is set and " + risk)
 		}
 		log.Warn("storage: " + risk + "; storage.require_tls=true refuses such connections")
 	}
-	st, err := storage.Open(ctx, cfg.Storage.DSN)
+	st, err := storage.OpenWith(ctx, cfg.Storage.DSN, sqlstore.Options{
+		MaxOpenConns:  cfg.Storage.MaxOpenConns,
+		ReplicaDSN:    cfg.Storage.ReplicaDSN,
+		ReplicaMaxLag: cfg.Storage.ReplicaMaxLag,
+		Logger:        log,
+	})
 	if err != nil {
 		return nil, err
 	}

@@ -34,11 +34,13 @@ type Options struct {
 	// InstanceID names this server's heartbeat row; empty means random.
 	InstanceID string
 
-	// Test hooks: monitor tick (default 500ms), schema check every n ticks
-	// (default 60, so 30s), and the logger (default slog.Default()).
+	// Logger receives replica health transitions; nil means slog.Default().
+	Logger *slog.Logger
+
+	// Test hooks: monitor tick (default 500ms) and schema check every n
+	// ticks (default 60, so 30s).
 	interval    time.Duration
 	schemaEvery int
-	logger      *slog.Logger
 	noMonitor   bool // tests that set the replica state by hand
 }
 
@@ -132,7 +134,7 @@ func (s *Store) setReplicaUsableForTest(ok bool) {
 // Store holds a usable replica, is not inside a transaction, and ctx opted
 // in with store.WithReplicaReads.
 func (s *Store) replicaFor(ctx context.Context) querier {
-	if s.tx != nil || s.rq == nil || !s.rs.usable() || !store.ReplicaReadsAllowed(ctx) {
+	if s.tx != nil || s.rq == nil || !s.rs.usable() || !(s.forceReplicaReads || store.ReplicaReadsAllowed(ctx)) {
 		return nil
 	}
 	return s.rq
@@ -257,8 +259,8 @@ func openPool(ctx context.Context, d dialect, native string, maxOpen int) (*sql.
 // connect is not an error: the monitor keeps trying.
 func (s *Store) attachReplica(ctx context.Context, d dialect, native string, o Options) {
 	s.rs = newReplicaState(o.ReplicaMaxLag)
-	if o.logger != nil {
-		s.rs.log = o.logger
+	if o.Logger != nil {
+		s.rs.log = o.Logger
 	}
 	db, err := sql.Open(d.driver, native)
 	if err != nil {

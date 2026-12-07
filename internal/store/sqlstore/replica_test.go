@@ -260,7 +260,7 @@ func monitored(t *testing.T, mk func(t *testing.T) string, maxLag time.Duration)
 	rep := mustOpen(t, b)
 	logs := &logBuf{}
 	s, err := OpenWith(context.Background(), a, Options{ReplicaDSN: b, ReplicaMaxLag: maxLag, InstanceID: "inst-1",
-		interval: 20 * time.Millisecond, schemaEvery: 2, logger: slog.New(logs)})
+		interval: 20 * time.Millisecond, schemaEvery: 2, Logger: slog.New(logs)})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -360,7 +360,7 @@ func TestReplicaDownAtStartup(t *testing.T) {
 				dead = "mysql://u:" + pw + "@127.0.0.1:1/z?timeout=1s"
 			}
 			logs := &logBuf{}
-			s, err := OpenWith(context.Background(), a, Options{ReplicaDSN: dead, interval: 20 * time.Millisecond, logger: slog.New(logs)})
+			s, err := OpenWith(context.Background(), a, Options{ReplicaDSN: dead, interval: 20 * time.Millisecond, Logger: slog.New(logs)})
 			if err != nil {
 				t.Fatalf("OpenWith with a dead replica: %v", err)
 			}

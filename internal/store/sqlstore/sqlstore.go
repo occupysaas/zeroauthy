@@ -54,6 +54,9 @@ type Store struct {
 	rs      *replicaState
 	// stopReplica stops the replica monitor; nil without a replica.
 	stopReplica func()
+	// forceReplicaReads treats every allow-listed read as opted in; set
+	// only by TestConformanceWithReplica.
+	forceReplicaReads bool
 }
 
 // txState is the state of one transaction shared by its nested calls.
