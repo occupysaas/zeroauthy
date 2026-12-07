@@ -1,0 +1,54 @@
+x-postgres: &pg
+  image: docker.io/library/postgres@sha256:2d2b8998d31037bf721cfdf764d76ba74171b4fab3431b7f72c27c56ddbdf9e3 # postgres:17
+  env_file: out/runtime/db.env
+x-mysql: &my
+  image: docker.io/library/mysql@sha256:24989179f58856db763f418010c1169fecc944e3ec1ea7e921572d83eb070f70 # mysql:8.4
+  env_file: out/runtime/db.env
+x-server: &server
+  build:
+    context: ./out/build
+  env_file: out/runtime/server.env
+  volumes:
+    - ./config.yaml:/load/config.yaml:ro,z
+    - ./out/runtime:/runtime:ro,z
+  command: ["serve", "--config", "/load/config.yaml"]
+services:
+  pg-primary:
+    <<: *pg
+    volumes:
+      - ./replication/postgres-primary.sh:/docker-entrypoint-initdb.d/10-stream.sh:ro,z
+  pg-replica:
+    <<: *pg
+    user: postgres
+    entrypoint: /replication/postgres-replica.sh
+    volumes:
+      - ./replication:/replication:ro,z
+  my-primary:
+    <<: *my
+    command: ["--server-id=1", "--gtid-mode=ON", "--enforce-gtid-consistency=ON"]
+    volumes:
+      - ./replication/mysql-primary.sh:/docker-entrypoint-initdb.d/10-stream.sh:ro,z
+  my-replica:
+    <<: *my
+    command: ["--server-id=2", "--gtid-mode=ON", "--enforce-gtid-consistency=ON", "--read-only=ON"]
+    volumes:
+      - ./replication/mysql-replica.sh:/docker-entrypoint-initdb.d/10-stream.sh:ro,z
+  server-a: *server
+  server-b: *server
+  lb:
+    image: docker.io/library/haproxy@sha256:044999e4bf9cd2cc8f85fe86b87cfab2c1c8d18d2e1153d6c8b5c69a8943f7a1 # haproxy:3.2
+    user: "0"
+    ports: ["127.0.0.1:18443:8443"]
+    volumes:
+      - ./haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro,z
+      - ./out/runtime:/runtime:ro,z
+    networks:
+      default:
+        aliases: [load.zeroauthy.localhost]
+  jmeter:
+    build:
+      context: .
+      dockerfile: jmeter.Containerfile
+    volumes:
+      - ./login.jmx:/load/login.jmx:ro,z
+      - ./out:/load/out:z

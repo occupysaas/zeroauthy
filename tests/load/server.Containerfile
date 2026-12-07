@@ -1,0 +1,4 @@
+# node:26-bookworm-slim (runtime used by the repository Dockerfile)
+FROM docker.io/library/node@sha256:bc0a2afd3b74ce12222fc8bab99271e66257f021078f5f4a5d687a77d280c1d9
+COPY zeroauthy /usr/local/bin/zeroauthy
+ENTRYPOINT ["zeroauthy"]
