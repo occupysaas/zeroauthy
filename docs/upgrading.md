@@ -69,6 +69,12 @@ platforms do) is supported unless the new release has a breaking migration:
 Releases up to v1.0.0-rc.2 predate this and refuse any newer schema; from
 them, upgrade with stop, migrate, start.
 
+**With a read replica**, migrations run on the primary and reach the
+replica through replication. Until the replica has them, each server sees
+the replica's schema behind the primary's and reads from the primary only
+(`reason=schema`), then returns to the replica; nothing needs to be done.
+See [read replicas](deployment.md#read-replicas).
+
 Operators with Admin Tenant access see a notice on the console's Home when
 a newer release is out; see [update check](deployment.md#update-check).
 
