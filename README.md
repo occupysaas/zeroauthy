@@ -23,6 +23,8 @@ zeroauthy tenant and it works with no code changes.
 
 ![The zeroauthy admin console: a tenant's applications](docs/pics/console-applications.png)
 
+![The zeroauthy admin console: a tenant's applications](docs/pics/console-applications-light.png)
+
 ## Set up
 
 This gets zeroauthy running on your machine with Podman, signs you in to the
