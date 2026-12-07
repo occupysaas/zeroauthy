@@ -1,0 +1,18 @@
+server:
+  listen: ":8443"
+  base_domain: zeroauthy.localhost:18443
+  system_host: system.zeroauthy.localhost:18443
+  tls_cert_file: /runtime/cert.pem
+  tls_key_file: /runtime/key.pem
+storage:
+  max_open_conns: 50
+  auto_migrate: true
+security:
+  rate_limit:
+    # One load generator shares an IP for all users and requests.
+    authorize: {rate: 10000, burst: 20000}
+    token: {rate: 10000, burst: 20000}
+    other: {rate: 10000, burst: 20000}
+# Tenant brute-force max_attempts is set in the generated bootstrap seed.
+log:
+  level: warn
