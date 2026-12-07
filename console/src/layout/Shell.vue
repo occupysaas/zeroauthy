@@ -10,6 +10,7 @@ import AccountMenu from './AccountMenu.vue'
 import LanguageMenu from './LanguageMenu.vue'
 import { isPlanned, plannedWhenKey, visibleSections, type Section } from './sections'
 import TenantSwitcher from './TenantSwitcher.vue'
+import { usePageTitle } from './pageTitle'
 
 const { t } = useI18n()
 
@@ -89,6 +90,7 @@ function onKey(e: KeyboardEvent) {
 onMounted(() => document.addEventListener('keydown', onKey))
 onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
 watch(() => route.fullPath, close)
+usePageTitle(computed(() => route.path), computed(() => tenant.value?.name))
 </script>
 
 <template>

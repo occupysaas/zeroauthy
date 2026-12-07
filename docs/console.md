@@ -259,7 +259,10 @@ See [user-import.md](user-import.md) for supported hashes and reset advice.
   at once.
 - Light and dark themes (system, light or dark, chosen in the account menu
   and kept in the browser); every control is keyboard-accessible (target:
-  WCAG 2.2 AA).
+  WCAG 2.2 AA). The tab title names the page, its open dialog and the
+  tenant, and after moving to another page focus goes to its heading so
+  screen readers announce it. `make e2e-a11y` audits every console route,
+  the typeahead's options and the hosted sign-in, sign-up and reset pages.
 - Language: English only for now. The strings live in the vue-i18n catalog
   `console/src/locales/en.ts`; the globe menu lists the available languages
   and keeps the choice in the browser, so a second language is a new

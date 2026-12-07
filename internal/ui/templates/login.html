@@ -2,17 +2,17 @@
 {{define "description"}}{{if .Tenant.HasClientName}}{{t .Tenant.L "login.login.description"}}{{else}}{{t .Tenant.L "zeroauthy.login.description-no-client"}}{{end}}{{end}}
 {{define "logoalt"}}{{t .Tenant.L "login.login.logoAltText"}}{{end}}
 {{define "content"}}
-{{if .Data.Error}}<p class="alert" role="alert">{{.Data.Error}}</p>{{end}}
+{{if .Data.Error}}<p id="za-error" class="alert" role="alert">{{.Data.Error}}</p>{{end}}
 {{if not .Data.NoPassword}}
-<form method="post" action="/u/login" novalidate>
+<form method="post" action="/u/login">
 <input type="hidden" name="state" value="{{.Data.State}}">
 <input type="hidden" name="csrf" value="{{.Data.CSRF}}">
 {{if .Data.HostedRevision}}<input type="hidden" name="hosted_revision" value="{{.Data.HostedRevision}}">{{end}}
 {{if .Tenant.SocialButtonsTop}}{{template "social-buttons" .}}{{end}}{{.Tenant.Partials.FormContentStart}}
 <label for="username">{{t .Tenant.L "login.login.usernamePlaceholder"}}</label>
-<input id="username" name="username" type="text" autocomplete="username" autocapitalize="none" value="{{.Data.Login}}" required autofocus>
+<input id="username" name="username" type="text" autocomplete="username" autocapitalize="none" value="{{.Data.Login}}" required autofocus{{if $.Data.Error}} aria-invalid="true" aria-describedby="za-error"{{end}}>
 <label for="password">{{t .Tenant.L "login.login.passwordPlaceholder"}}</label>
-<input id="password" name="password" type="password" autocomplete="current-password" required>
+<input id="password" name="password" type="password" autocomplete="current-password" required{{if $.Data.Error}} aria-invalid="true" aria-describedby="za-error"{{end}}>
 {{template "captcha" .}}
 {{.Tenant.Partials.FormContentEnd}}
 <button type="submit">{{t .Tenant.L "login.login.buttonText"}}</button>

@@ -1,7 +1,7 @@
 {{define "title"}}{{t .Tenant.L (printf "%stitle" .Data.Prefix)}}{{end}}
 {{define "description"}}{{t .Tenant.L (printf "%sdescription" .Data.Prefix)}}{{end}}
 {{define "content"}}
-{{if .Data.Error}}<p class="alert" role="alert">{{.Data.Error}}</p>{{end}}
+{{if .Data.Error}}<p id="za-error" class="alert" role="alert">{{.Data.Error}}</p>{{end}}
 {{if not .Data.WebAuthnUnavailable}}
 <form id="za-passkey-form" method="post" action="{{.Data.Action}}">
 <input type="hidden" name="state" value="{{.Data.State}}">
@@ -10,7 +10,7 @@
 {{.Tenant.Partials.FormContentStart}}
 {{if .Data.Nickname}}
 <label for="name">{{t .Tenant.L (printf "%snameLabel" .Data.Prefix)}}</label>
-<input id="name" name="name" value="{{.Data.Name}}" required minlength="1" maxlength="20" autocomplete="off">
+<input id="name" name="name" value="{{.Data.Name}}" required minlength="1" maxlength="20" autocomplete="off"{{if $.Data.Error}} aria-invalid="true" aria-describedby="za-error"{{end}}>
 <button type="submit">{{t .Tenant.L (printf "%sbuttonText" .Data.Prefix)}}</button>
 {{else if .Data.WebAuthnSuccess}}
 <button type="submit">{{t .Tenant.L (printf "%sbuttonText" .Data.Prefix)}}</button>

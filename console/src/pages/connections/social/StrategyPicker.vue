@@ -56,7 +56,6 @@ const shown = computed(() => {
             :key="s"
             :value="s"
             :text-value="labelOf(s)"
-            :aria-label="labelOf(s)"
             :data-strategy="s"
             class="cursor-pointer px-3 py-2 data-[highlighted]:bg-active data-[state=checked]:font-bold"
           >

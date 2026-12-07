@@ -101,3 +101,65 @@ for (const theme of ['light', 'dark']) {
     expect(failures).toEqual([]);
   });
 }
+
+const WCAG = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
+async function violations(page, include) {
+  let builder = new AxeBuilder({ page }).withTags(WCAG);
+  if (include) builder = builder.include(include);
+  const result = await builder.analyze();
+  return result.violations.flatMap(v => v.nodes.map(n => ({ url: page.url(), id: v.id, target: n.target, summary: n.failureSummary })));
+}
+
+// End users see the hosted pages: sign-in (with its error state), sign-up
+// and the password reset request.
+test('hosted pages meet WCAG 2.1 A/AA', async ({ page }) => {
+  const q = new URLSearchParams({ client_id: 'e2e-spa', response_type: 'code', redirect_uri: 'https://localhost:3443/', scope: 'openid', state: 'a11y', code_challenge: 'E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM', code_challenge_method: 'S256' });
+  const failures = [];
+  await page.goto('https://localhost:8443/authorize?' + q);
+  await page.waitForURL(/\/u\/login/);
+  await expect(page).toHaveTitle(/^Sign in · /);
+  failures.push(...await violations(page));
+  // An empty field is caught where it is, before anything is sent.
+  await page.getByRole('button', { name: 'Continue', exact: true }).click();
+  expect(await page.locator('#username').evaluate(el => el.validity.valueMissing)).toBe(true);
+  await page.fill('#username', 'audit@e2e.local');
+  await page.fill('#password', 'not-the-password');
+  await page.getByRole('button', { name: 'Continue', exact: true }).click();
+  await expect(page.getByRole('alert')).toContainText('Incorrect email/username or password.');
+  for (const field of ['#username', '#password']) {
+    await expect(page.locator(field)).toHaveAttribute('aria-invalid', 'true');
+    await expect(page.locator(field)).toHaveAccessibleDescription('Incorrect email/username or password.');
+  }
+  failures.push(...await violations(page));
+  await page.getByRole('link', { name: 'Create an account' }).click();
+  await page.waitForLoadState();
+  failures.push(...await violations(page));
+  await page.goto('https://localhost:8443/authorize?' + q);
+  await page.getByRole('link', { name: 'Forgot password?' }).click();
+  await page.waitForLoadState();
+  failures.push(...await violations(page));
+  expect(failures).toEqual([]);
+});
+
+// What the route audit cannot see: the tab title and focus after a
+// navigation, and the typeahead's portaled option list.
+test('console titles, focus and typeahead', async ({ page }) => {
+  await page.goto(`${ADMIN}/`);
+  await page.waitForURL(/\/u\/login/);
+  await page.fill('#username', 'operator@e2e.local');
+  await page.fill('#password', 'Operator-Password-2026');
+  await page.click('button[type=submit]');
+  await page.waitForURL(/\/admin\/t\/e2e\/$/);
+  await expect(page).toHaveTitle(/ · zeroauthy console$/);
+  await page.locator('#sections-nav').getByRole('button', { name: 'User management' }).click();
+  await page.locator('#sections-nav').getByRole('link', { name: 'Users', exact: true }).click();
+  await expect(page).toHaveTitle('Users · e2e · zeroauthy console');
+  await expect(page.locator('#main h1')).toBeFocused();
+  await page.goto(`${ADMIN}/t/e2e/social/new`);
+  const dialog = page.getByRole('dialog');
+  await expect(page).toHaveTitle('New social connection · Social connections · e2e · zeroauthy console');
+  await dialog.getByRole('combobox').first().click();
+  await expect(page.getByRole('option').first()).toBeVisible();
+  expect(await violations(page, '[role=listbox]')).toEqual([]);
+  await expect(page.getByRole('option', { name: 'Continue with Google' })).toBeVisible();
+});

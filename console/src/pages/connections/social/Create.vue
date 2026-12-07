@@ -242,7 +242,7 @@ function describedBy(id: string, key: string, hint = false): string {
       <Banner v-if="uncertain" kind="warn">{{ t('social.uncertainCreate') }}</Banner>
       <StrategyPicker :id="enterprise ? 'enterprise-type' : 'social-type'" v-model="draft.strategy" :strategies="strategies" :pinned="enterprise ? undefined : 'oauth2'" :label="t('social.strategy')">
         <template #item="{ strategy, label }">
-          <ProviderButton :strategy="strategy" :label="label" aria-hidden="true" />
+          <ProviderButton :strategy="strategy" :label="label" />
         </template>
       </StrategyPicker>
       <p v-if="draft.strategy === 'oidc'" class="muted" data-testid="oidc-subset">{{ t('social.oidcSubset') }}</p>
