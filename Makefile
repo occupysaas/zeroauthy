@@ -1,4 +1,4 @@
-.PHONY: e2e-upgrade e2e-tenants e2e-stripe e2e-acul e2e-a11y e2e-network-acls e2e-token-vault e2e-forms e2e-forms-deploy e2e-social-providers e2e-ciba e2e-dcr e2e-my-org e2e-my-account e2e-ad e2e-saml e2e-wsfed e2e-scim e2e-self-service e2e-logout e2e-refresh-tokens e2e-apple e2e-github e2e-client-auth e2e-passkeys e2e-passwordless e2e-mfa e2e-events e2e-logs e2e-organizations-ii e2e-organizations build test test-group test-groups test-sql lint generate check-sources e2e e2e-actions e2e-actions-ii e2e-rbac e2e-email-accounts e2e-social e2e-deploy e2e-signing e2e-email e2e-branding e2e-domains conformance console
+.PHONY: e2e-upgrade e2e-tenants e2e-stripe e2e-acul e2e-a11y e2e-network-acls e2e-token-vault e2e-forms e2e-forms-deploy e2e-social-providers e2e-ciba e2e-dcr e2e-my-org e2e-my-account e2e-ad e2e-saml e2e-wsfed e2e-scim e2e-self-service e2e-logout e2e-refresh-tokens e2e-apple e2e-github e2e-client-auth e2e-passkeys e2e-passwordless e2e-mfa e2e-events e2e-logs e2e-organizations-ii e2e-organizations build test test-group test-groups test-wallclock test-sql lint generate check-sources e2e e2e-actions e2e-actions-ii e2e-rbac e2e-email-accounts e2e-social e2e-deploy e2e-signing e2e-email e2e-branding e2e-domains conformance console
 
 build:
 	CGO_ENABLED=0 go build -trimpath -o bin/zeroauthy ./cmd/zeroauthy
@@ -15,6 +15,10 @@ test-group:
 
 test-groups:
 	./scripts/test-group.sh --list
+
+# Only the tests with wall-clock checks, enforced: make test-wallclock
+test-wallclock:
+	./scripts/test-wallclock.sh $(ARGS)
 
 test-sql:
 	./scripts/test-sql.sh

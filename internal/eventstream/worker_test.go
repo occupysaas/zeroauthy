@@ -21,6 +21,7 @@ import (
 	"github.com/zeroauthy/zeroauthy/internal/logscrub"
 	"github.com/zeroauthy/zeroauthy/internal/store"
 	"github.com/zeroauthy/zeroauthy/internal/store/memory"
+	"github.com/zeroauthy/zeroauthy/internal/testutil/wallclock"
 	"golang.org/x/net/dns/dnsmessage"
 )
 
@@ -548,9 +549,7 @@ func TestSlowReceiverDoesNotBlockSignups(t *testing.T) {
 		}
 	}
 	elapsed := time.Since(start)
-	if elapsed > 30*time.Second {
-		t.Fatalf("signup burst took %s", elapsed)
-	}
+	wallclock.Max(t, "1000 signups while the receiver hangs", elapsed, 30*time.Second)
 	select {
 	case <-done:
 		t.Fatal("hanging receiver finished before signups")

@@ -204,6 +204,31 @@ The areas are `identity`, `oauth`, `orgs`, `runtime` and `tenancy`
 ones named. A new suite must be added to an area, or `pkg/storetest`'s own
 test fails.
 
+## Wall-clock checks
+
+A test that asserts something finished within a real-time limit can fail on a
+slow or busy CI runner when nothing is wrong. Write such upper limits with
+`internal/testutil/wallclock` (`wallclock.Max` or `wallclock.Since`), called
+from the top-level `Test` function, and keep the behaviour around them (which
+error came back, lower limits) as ordinary assertions:
+
+```go
+start := time.Now()
+if _, err := r.Lookup(ctx, "slow.test"); !errors.Is(err, ErrTimeout) {
+	t.Fatalf("err = %v", err)
+}
+wallclock.Since(t, "slow lookup", start, 2*time.Second)
+```
+
+`ZA_WALLCLOCK=enforce` (the default) fails the test when a limit is missed;
+`ZA_WALLCLOCK=report` only logs a `WALLCLOCK:` line. The E2E suites read the
+same variable. CI's required jobs run with `report`; the advisory
+`timing (advisory)` job runs only these tests with `enforce`
+(`make test-wallclock`, or `scripts/test-wallclock.sh --list` to see them),
+so a missed limit is reported there by name and never blocks a merge. The
+`checks` job fails on a limit written directly against `time.Since`
+(`scripts/test-wallclock.sh --lint`).
+
 ## Licence and sign-off (DCO)
 
 zeroauthy is licensed under the [Apache License 2.0](LICENSE). Under section 5

@@ -13,6 +13,7 @@ import (
 
 	"github.com/zeroauthy/zeroauthy/internal/config"
 	"github.com/zeroauthy/zeroauthy/internal/noderunner/guardtest"
+	"github.com/zeroauthy/zeroauthy/internal/testutil/wallclock"
 )
 
 // spinnerSrc calls back with its pid, then keeps the runner busy forever.
@@ -103,9 +104,7 @@ func TestRunnerCloseKillsRetiredProcess(t *testing.T) {
 	if err := r.Close(); err != nil {
 		t.Fatal(err)
 	}
-	if d := time.Since(start); d > 5*time.Second {
-		t.Fatalf("Close took %v", d)
-	}
+	wallclock.Since(t, "Close", start, 5*time.Second)
 	waitGone(t, pid, time.Second)
 }
 

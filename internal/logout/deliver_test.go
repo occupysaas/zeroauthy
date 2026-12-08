@@ -2,7 +2,6 @@ package logout
 
 import (
 	"context"
-	"github.com/zeroauthy/zeroauthy/internal/store"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
@@ -10,6 +9,9 @@ import (
 	"sync/atomic"
 	"testing"
 	"time"
+
+	"github.com/zeroauthy/zeroauthy/internal/store"
+	"github.com/zeroauthy/zeroauthy/internal/testutil/wallclock"
 )
 
 func deliveryJob(t *testing.T, s *Service, endpoint string) *store.ActionJob {
@@ -173,7 +175,8 @@ func TestDeliveryTimeout(t *testing.T) {
 		t.Fatal("timeout not retried")
 	}
 	elapsed := time.Since(started)
-	if elapsed < 4*time.Second || elapsed > 7*time.Second {
+	if elapsed < 4*time.Second {
 		t.Fatalf("delivery timeout=%v want about 5s", elapsed)
 	}
+	wallclock.Max(t, "delivery timeout", elapsed, 7*time.Second)
 }

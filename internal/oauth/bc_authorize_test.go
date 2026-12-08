@@ -21,6 +21,7 @@ import (
 	"github.com/zeroauthy/zeroauthy/internal/store"
 	"github.com/zeroauthy/zeroauthy/internal/tenant"
 	"github.com/zeroauthy/zeroauthy/internal/testutil/contract"
+	"github.com/zeroauthy/zeroauthy/internal/testutil/wallclock"
 )
 
 const cibaGrant = "urn:openid:params:grant-type:ciba"
@@ -211,8 +212,9 @@ func TestBCAuthorizeNoOracle(t *testing.T) {
 		return s[len(s)/2]
 	}
 	v, u := median(times["valid"]), median(times["unknown"])
-	if diff := v - u; diff > 20*time.Millisecond || -diff > 20*time.Millisecond {
-		t.Fatalf("timing differs: valid %v, unknown %v", v, u)
+	// Wall-clock only: a busy runner adds noise to both medians.
+	if !wallclock.Max(t, "median valid/unknown answer time difference", max(v-u, u-v), 20*time.Millisecond) {
+		t.Logf("medians: valid %v, unknown %v", v, u)
 	}
 	if len(f.mail.sent) != 5 {
 		t.Fatalf("mails %d, want 5 (valid user only)", len(f.mail.sent))

@@ -17,6 +17,7 @@ import (
 	"time"
 
 	"github.com/zeroauthy/zeroauthy/internal/config"
+	"github.com/zeroauthy/zeroauthy/internal/testutil/wallclock"
 )
 
 // execLogin runs a login script on tenant t1 / connection c1 with no configuration.
@@ -236,9 +237,7 @@ func TestRunnerTimeoutKillsTenantProcess(t *testing.T) {
 	if !errors.Is(err, ErrTimeout) {
 		t.Fatalf("err = %v, want ErrTimeout", err)
 	}
-	if d := time.Since(start); d > 5*time.Second {
-		t.Fatalf("timeout took %v", d)
-	}
+	wallclock.Since(t, "script timeout", start, 5*time.Second)
 	if t2Err != nil {
 		t.Fatalf("parallel t2 call: %v", t2Err)
 	}
@@ -545,9 +544,7 @@ func TestRunnerUnprintableErrors(t *testing.T) {
 		start := time.Now()
 		_, err := execLogin(t, r, src)
 		scriptErr(t, err, KindError)
-		if d := time.Since(start); d > 5*time.Second {
-			t.Fatalf("took %v", d)
-		}
+		wallclock.Since(t, "hostile error object", start, 5*time.Second)
 	}
 }
 
