@@ -17,6 +17,7 @@ import (
 	"github.com/zeroauthy/zeroauthy/internal/customdomain"
 	"github.com/zeroauthy/zeroauthy/internal/store"
 	"github.com/zeroauthy/zeroauthy/internal/store/sqlstore"
+	"github.com/zeroauthy/zeroauthy/internal/testutil/wallclock"
 	"github.com/zeroauthy/zeroauthy/tests/e2e/domains/dns"
 	"github.com/zeroauthy/zeroauthy/tests/e2e/domains/provider"
 )
@@ -76,9 +77,10 @@ func TestDigitalOceanAdapter(t *testing.T) {
 	defer slow.Close()
 	bounded := certificates.NewDigitalOcean(doToken, certificates.WithEndpoint(slow.URL, slow.Client(), 200*time.Millisecond))
 	start := time.Now()
-	if _, err := bounded.Present(ctx, "example.test", "_acme-challenge.auth.example.test", "v"); err == nil || time.Since(start) > time.Second || strings.Contains(err.Error(), doToken) {
+	if _, err := bounded.Present(ctx, "example.test", "_acme-challenge.auth.example.test", "v"); err == nil || strings.Contains(err.Error(), doToken) {
 		t.Fatalf("timeout = %v after %s", err, time.Since(start))
 	}
+	wallclock.Since(t, "bounded DigitalOcean request", start, time.Second)
 }
 
 // hostedWorld: base auth.example.test inside zone example.test, tenants acme
@@ -311,9 +313,10 @@ func TestDNS01Propagation(t *testing.T) {
 	hw.dns.Set(func(d *dns.Server) { d.TXT = func(string) []string { return nil } }) // never visible
 	start := time.Now()
 	err := hw.host[0].Reconcile(context.Background(), hw.key())
-	if err == nil || time.Since(start) > 10*time.Second {
+	if err == nil {
 		t.Fatalf("propagation = %v after %s", err, time.Since(start))
 	}
+	wallclock.Since(t, "propagation wait", start, 10*time.Second)
 	if len(hw.srv.Records()) != 0 {
 		t.Fatal("records left after a failed attempt")
 	}
@@ -322,9 +325,10 @@ func TestDNS01Propagation(t *testing.T) {
 	go func() { time.Sleep(100 * time.Millisecond); cancel() }()
 	hw.clock.add(10 * time.Minute)
 	start = time.Now()
-	if err := hw.host[1].Reconcile(ctx, hw.key()); err == nil || time.Since(start) > time.Second {
+	if err := hw.host[1].Reconcile(ctx, hw.key()); err == nil {
 		t.Fatalf("cancel = %v after %s", err, time.Since(start))
 	}
+	wallclock.Since(t, "cancelled propagation wait", start, time.Second)
 }
 
 func TestDNS01StaleWorkerCannotCleanSuccessorRecord(t *testing.T) {

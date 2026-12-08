@@ -25,6 +25,7 @@ import (
 	"github.com/zeroauthy/zeroauthy/internal/noderunner"
 	"github.com/zeroauthy/zeroauthy/internal/store"
 	"github.com/zeroauthy/zeroauthy/internal/store/memory"
+	"github.com/zeroauthy/zeroauthy/internal/testutil/wallclock"
 )
 
 // requireNode returns the node on PATH with its bundled npm, skipping when
@@ -310,9 +311,7 @@ func TestBuildRefuses(t *testing.T) {
 		if b.Status != store.BuildFailed || !strings.Contains(strings.Join(b.Errors, " "), "timed out") {
 			t.Fatalf("build = %s %v, want failed for timeout", b.Status, b.Errors)
 		}
-		if d := time.Since(start); d > 20*time.Second {
-			t.Errorf("timeout took %s", d)
-		}
+		wallclock.Since(t, "build timeout", start, 20*time.Second)
 	})
 }
 
@@ -774,9 +773,7 @@ func TestResolveBoundedAndTimesOut(t *testing.T) {
 	if _, err := m.Queue(context.Background(), "ta", hang, actionsrules.Runtime); !errors.Is(err, ErrResolveTimeout) {
 		t.Errorf("hung registry: err = %v, want ErrResolveTimeout", err)
 	}
-	if d := time.Since(start); d > 10*time.Second {
-		t.Errorf("resolve timeout took %s", d)
-	}
+	wallclock.Since(t, "resolve timeout", start, 10*time.Second)
 
 	// A caller that gives up gets its own context error, not a timeout.
 	ctx, cancel := context.WithTimeout(context.Background(), 300*time.Millisecond)

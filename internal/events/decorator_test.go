@@ -13,6 +13,7 @@ import (
 	"github.com/zeroauthy/zeroauthy/internal/events"
 	"github.com/zeroauthy/zeroauthy/internal/store"
 	"github.com/zeroauthy/zeroauthy/internal/store/memory"
+	"github.com/zeroauthy/zeroauthy/internal/testutil/wallclock"
 )
 
 func fixture(t *testing.T) (context.Context, store.Store) {
@@ -167,9 +168,7 @@ func TestDecoratorAddsLittleLatency(t *testing.T) {
 	wrapped := run(true)
 	t.Logf("1000 creates: base=%s captured=%s ratio=%.2f", base, wrapped, float64(wrapped)/float64(base))
 	// The plan's 10% relative target was measured and not met; see Task3 ruling.
-	if wrapped > captureLatencyGuard {
-		t.Fatalf("1000 captures exceed regression guard: %s", wrapped)
-	}
+	wallclock.Max(t, "1000 captured creates", wrapped, captureLatencyGuard)
 }
 
 func TestDecoratorRollbackAfterUserUpdate(t *testing.T) {

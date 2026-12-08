@@ -10,6 +10,8 @@ import (
 	"sync"
 	"testing"
 	"time"
+
+	"github.com/zeroauthy/zeroauthy/internal/testutil/wallclock"
 )
 
 type clock struct{ t time.Time }
@@ -233,9 +235,10 @@ func TestSemaphoreWaitIsBounded(t *testing.T) {
 	if _, ok := s.Acquire(context.Background()); ok {
 		t.Fatal("acquired a held slot")
 	}
-	if d := time.Since(start); d < 15*time.Millisecond || d > time.Second {
+	if d := time.Since(start); d < 15*time.Millisecond {
 		t.Fatalf("waited %s", d)
 	}
+	wallclock.Since(t, "bounded semaphore wait", start, time.Second)
 	var wg sync.WaitGroup
 	wg.Add(1)
 	go func() {

@@ -14,6 +14,7 @@ import (
 	"golang.org/x/net/dns/dnsmessage"
 
 	"github.com/zeroauthy/zeroauthy/internal/customdomain"
+	"github.com/zeroauthy/zeroauthy/internal/testutil/wallclock"
 )
 
 // zone is a tiny authoritative-style answerer: it returns the CNAME chain it
@@ -146,9 +147,10 @@ func TestBoundedResolver(t *testing.T) {
 		t.Fatalf("nodata = %v", err)
 	}
 	start := time.Now()
-	if _, err := r.LookupTXT(ctx, "slow.test"); err == nil || errors.Is(err, customdomain.ErrDNSNotFound) || time.Since(start) > 2*time.Second {
+	if _, err := r.LookupTXT(ctx, "slow.test"); err == nil || errors.Is(err, customdomain.ErrDNSNotFound) {
 		t.Fatalf("deadline = %v after %s", err, time.Since(start))
 	}
+	wallclock.Since(t, "slow TXT lookup", start, 2*time.Second)
 	if ips, err := r.LookupNetIP(ctx, "ip4", "ip.test"); err != nil || len(ips) != 1 || ips[0] != netip.MustParseAddr("192.0.2.1") {
 		t.Fatalf("ip = %v, %v", ips, err)
 	}

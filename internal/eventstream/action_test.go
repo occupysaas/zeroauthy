@@ -12,6 +12,7 @@ import (
 	"github.com/zeroauthy/zeroauthy/internal/actions/actionstest"
 	"github.com/zeroauthy/zeroauthy/internal/keys"
 	"github.com/zeroauthy/zeroauthy/internal/store"
+	"github.com/zeroauthy/zeroauthy/internal/testutil/wallclock"
 )
 
 // Removing durable dispatch, exact handler selection, event cloning or cache support breaks delivery.
@@ -251,9 +252,7 @@ func TestActionDestinationCancellationFitsDeadline(t *testing.T) {
 	}
 	// A cancellation that ignored the deadline would block until the test
 	// context ends; 1s leaves room for -race on busy CI hosts.
-	if elapsed := time.Since(start); elapsed > time.Second {
-		t.Fatalf("cancellation exceeded delivery deadline: %v", elapsed)
-	}
+	wallclock.Since(t, "cancellation after the delivery deadline", start, time.Second)
 }
 
 type slowCancelStore struct{ store.Store }

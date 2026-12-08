@@ -15,6 +15,8 @@ import (
 	"sync"
 	"testing"
 	"time"
+
+	"github.com/zeroauthy/zeroauthy/internal/testutil/wallclock"
 )
 
 // fakeResolver answers each lookup with the next answer set in turn.
@@ -170,9 +172,10 @@ func TestFederationTransport(t *testing.T) {
 	t.Run("slow body", func(t *testing.T) {
 		start := time.Now()
 		_, err := get(t, public(), "https://example.com/slow")
-		if err == nil || time.Since(start) > 1900*time.Millisecond {
+		if err == nil {
 			t.Fatalf("slow body err=%v after %v", err, time.Since(start))
 		}
+		wallclock.Since(t, "slow body read", start, 1900*time.Millisecond)
 	})
 	t.Run("proxy environment ignored", func(t *testing.T) {
 		t.Setenv("HTTPS_PROXY", "http://127.0.0.1:1")
