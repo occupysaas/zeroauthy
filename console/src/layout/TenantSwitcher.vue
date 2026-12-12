@@ -12,6 +12,7 @@ import { computed, onUnmounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useServices, useTenant } from '../context'
 import { useTenantsStore } from '../stores/tenants'
+import Spinner from '../ui/Spinner.vue'
 import { useI18n } from 'vue-i18n'
 import CreateTenantDialog from './CreateTenantDialog.vue'
 
@@ -45,7 +46,8 @@ function switchTo(name: string) {
     <DropdownMenuPortal>
       <DropdownMenuContent class="menu" align="start" :side-offset="6">
         <DropdownMenuLabel class="menu-label">{{ t('switchTenant') }}</DropdownMenuLabel>
-        <p v-if="tenants.error" class="menu-label" role="alert">{{ tenants.error }}</p>
+        <p v-if="tenants.loading" class="menu-label"><Spinner size="sm" /></p>
+        <p v-else-if="tenants.error" class="menu-label" role="alert">{{ tenants.error }}</p>
         <p v-else-if="tenants.list.length === 0" class="menu-label">{{ t('noTenants') }}</p>
         <DropdownMenuItem
           v-for="item in tenants.list"

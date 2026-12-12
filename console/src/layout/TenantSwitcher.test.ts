@@ -153,3 +153,22 @@ describe('TenantSwitcher', () => {
     wrapper.unmount()
   })
 })
+
+describe('TenantSwitcher loading', () => {
+  it('shows a spinner in the menu while the tenant list reloads', async () => {
+    let release: (() => void) | undefined
+    let first = true
+    const { wrapper, services } = await setup((c) => {
+      if (!c.url.endsWith('/api/console/tenants')) return { status: 404 }
+      const body = [tenant('acme'), tenant('system', { reserved: true })]
+      if (first) { first = false; return { status: 200, body } }
+      return new Promise((r) => { release = () => r({ status: 200, body }) })
+    })
+    void useTenantsStore().load(services.api)
+    await openMenu(wrapper)
+    expect(document.body.querySelector('[role="menu"] .spinner[role="status"]')).not.toBeNull()
+    release!()
+    await flushPromises()
+    expect(document.body.querySelector('[role="menu"] .spinner')).toBeNull()
+  })
+})

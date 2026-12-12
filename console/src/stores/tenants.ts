@@ -7,12 +7,15 @@ export const useTenantsStore = defineStore('tenants', {
   state: () => ({
     list: [] as SystemTenant[],
     loaded: false,
+    // loading is true while a list request is in flight (the menu's spinner).
+    loading: false,
     error: '',
     revision: 0,
   }),
   actions: {
     async load(api: Api): Promise<void> {
       const revision = ++this.revision
+      this.loading = true
       try {
         const list = await api.listTenants()
         if (revision !== this.revision) return
@@ -23,7 +26,7 @@ export const useTenantsStore = defineStore('tenants', {
         this.list = []
         this.error = e instanceof Error ? e.message : String(e)
       } finally {
-        if (revision === this.revision) this.loaded = true
+        if (revision === this.revision) { this.loaded = true; this.loading = false }
       }
     },
 
