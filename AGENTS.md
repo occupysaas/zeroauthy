@@ -74,6 +74,28 @@ twice and commit the second build only if it matches the first: the first
 build after a dependency change has come out different from CI's twice
 (2026-11-18). A Dependabot console update needs this rebuild too.
 
+## Console UI rules
+
+Loading states (maintainer, 2026-12-12). Every part of a screen filled by a
+GET request shows a spinner in that part while the request is in flight:
+
+- Use the shared `Spinner` component (`console/src/ui/Spinner.vue`), never
+  plain "Loading…" text, an empty area or a silent wait.
+- Show the spinner where the data will appear: the whole page body for
+  page data, and the panel, tab, table, select, typeahead list or field for
+  data that has its own request. Areas that are already loaded stay usable
+  while another area loads.
+- A reload of data already on screen (pager, filter, search, refresh,
+  polling) keeps the old content, marks the area `aria-busy="true"` and
+  overlays the spinner, so the layout doesn't jump.
+- The spinner has `role="status"` and the translated "Loading…" label, and
+  stops spinning under `prefers-reduced-motion`.
+- Requests that change data (POST, PATCH, PUT, DELETE) keep the busy button.
+- Test new screens under Playwright's slow-3G throttling and with held
+  requests, as `tests/e2e/m51-loading.spec.mjs` does. The plan bringing
+  existing screens in line is
+  `docs/superpowers/plans/2026-12-12-zeroauthy-console-loading-states.md`.
+
 ## Landing changes on `main`
 
 The "Protect Main" ruleset requires the `sign-off` check, and only the

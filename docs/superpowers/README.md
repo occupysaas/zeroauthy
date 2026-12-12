@@ -68,6 +68,7 @@ track order in the [parallel paths design](specs/2026-11-13-zeroauthy-parallel-p
 | O4 | 45c Infrastructure hardening | [spec](specs/2026-11-16-zeroauthy-infrastructure-hardening-design.md) | [plan](plans/2026-11-16-zeroauthy-plan-45c-infrastructure-hardening.md) |
 | O5 | 46 Release leftovers | [spec](specs/2026-11-16-zeroauthy-release-leftovers-design.md) | [plan](plans/2026-11-16-zeroauthy-plan-46-release-leftovers.md) |
 | S3 | 39e GitHub Enterprise recipes (2026-12-01; [record](2026-12-01-plan-39e-implementation-record.md)) | [spec](specs/2026-12-01-zeroauthy-github-enterprise-design.md) | [plan](plans/2026-12-01-zeroauthy-plan-39e-github-enterprise.md) |
+| C1 | Console loading states: a spinner wherever a GET fills the screen (designed 2026-12-12, not started) | [spec](specs/2026-12-12-zeroauthy-console-loading-states-design.md) | [plan](plans/2026-12-12-zeroauthy-console-loading-states.md) |
 | P2 | 48 Refresh tokens II (merged 2026-11-21, PR #73) | [spec](specs/2026-11-16-zeroauthy-refresh-tokens-ii-design.md) | [plan](plans/2026-11-16-zeroauthy-plan-48-refresh-tokens-ii.md) |
 | O6 | Read replicas and login load testing (2026-12-07; [record](2026-12-07-read-replicas-implementation-record.md)) | [spec](specs/2026-12-07-zeroauthy-read-replicas-design.md) | [plan](plans/2026-12-07-zeroauthy-read-replicas.md) |
 
