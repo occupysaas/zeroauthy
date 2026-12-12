@@ -147,7 +147,9 @@ ENV
             mkdir "$folder"
             sample_cpu "${project}_${primary}_1" "${project}_${reader}_1" "$folder/cpu.csv" &
             cpu_pid=$!
-            compose run --rm jmeter -n -t login.jmx -q out/client.env -Jport=18443 -Jthreads="$n" -Jramp=1 \
+            # JMeter warns "CookieManager superseded" on every sample; synchronous log writes
+            # to out/ then stall every thread whenever the disk is busy, so drop that warning.
+            compose run --rm jmeter -n -t login.jmx -Lorg.apache.jmeter.protocol.http.sampler.HTTPSamplerBase=ERROR -q out/client.env -Jport=18443 -Jthreads="$n" -Jramp=1 \
                 -Jflow="$flow" -Jduration="$seconds" -Jusers_csv=out/users.csv -Jjmeter.save.saveservice.url=false \
                 -l "$folder/results.jtl" -j "$folder/jmeter.log" -e -o "$folder/dashboard"
             kill "$cpu_pid" 2>/dev/null || true
