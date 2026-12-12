@@ -130,14 +130,15 @@ export function openTab(name: string) {
 // going to the next page keeps the rows on screen, dimmed under a spinner
 // with aria-busy, until the next page arrives.
 export async function expectReloadKeepsRows(page: Component, path: string, rows: (c: Call, n: number) => Reply, next: string) {
-  let n = 0
+  let n = 1, paging = false
   let release: (() => void) | undefined
   const { wrapper } = await mountAt(page, path, (c) => {
     if (c.method !== 'GET') return { status: 404 }
-    n++
-    if (n === 1) return rows(c, n)
-    return new Promise<Reply>((r) => { release = () => r(rows(c, n)) })
+    if (!paging) return rows(c, n)
+    const mine = ++n
+    return new Promise<Reply>((r) => { release = () => r(rows(c, mine)) })
   })
+  paging = true
   expect(wrapper.findAll('tbody tr').length).toBeGreaterThan(0)
   await wrapper.findAll('button').find((b) => b.text() === next)!.trigger('click')
   await flushPromises()

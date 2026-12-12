@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { Job, SystemTenant } from '../../api/client'
@@ -141,7 +142,7 @@ async function download(j: Job) {
       <Button variant="ghost" @click="load()">{{ t('retry') }}</Button>
     </Banner>
     <p v-if="notice" role="status" class="m-0">{{ notice }}</p>
-    <p v-if="loading" class="muted" role="status">{{ t('loading') }}</p>
+    <Spinner v-if="loading" />
     <div v-else-if="jobs.length === 0 && !error" class="card empty [&_p]:my-1">
       <p>{{ t('jobs.list.empty') }}</p>
       <p class="muted">{{ t('jobs.list.emptyHint') }}</p>

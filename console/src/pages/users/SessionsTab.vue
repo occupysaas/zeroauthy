@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { onBeforeUnmount, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { SystemTenant, User, UserRefreshToken, UserSession } from '../../api/client'
@@ -157,7 +158,7 @@ const when = (iso: string | null) => (iso ? formatTime(iso, locale.value) : t('u
         {{ sessions.error.value }}
         <Button variant="ghost" @click="sessions.load()">{{ t('retry') }}</Button>
       </Banner>
-      <p v-else-if="sessions.loading.value && sessions.items.value.length === 0" class="muted" role="status">{{ t('loading') }}</p>
+      <Spinner v-else-if="sessions.loading.value && sessions.items.value.length === 0" />
       <div v-else-if="sessions.items.value.length === 0" class="card empty"><p>{{ t('userd.noSessions') }}</p></div>
       <table v-else class="data">
         <thead>
@@ -197,7 +198,7 @@ const when = (iso: string | null) => (iso ? formatTime(iso, locale.value) : t('u
         {{ tokens.error.value }}
         <Button variant="ghost" @click="tokens.load()">{{ t('retry') }}</Button>
       </Banner>
-      <p v-else-if="tokens.loading.value && tokens.items.value.length === 0" class="muted" role="status">{{ t('loading') }}</p>
+      <Spinner v-else-if="tokens.loading.value && tokens.items.value.length === 0" />
       <div v-else-if="tokens.items.value.length === 0" class="card empty"><p>{{ t('userd.noTokens') }}</p></div>
       <table v-else class="data">
         <thead>

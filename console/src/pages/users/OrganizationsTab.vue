@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { Organization, SystemTenant } from '../../api/client'
@@ -13,5 +14,5 @@ const { loading, error, load } = usePanel(() => [props.tenant.host, props.userId
 function goto(next: number) { page.value = next; void load() }
 </script>
 <template>
-  <div class="stack"><Banner v-if="error" kind="error">{{ error }} <Button @click="load">{{ t('retry') }}</Button></Banner><p v-else-if="loading" role="status">{{ t('loading') }}</p><template v-else><p v-if="!organizations.length">{{ t('orgs.empty') }}</p><div v-for="org in organizations" :key="org.id" class="card row"><RouterLink :to="{ name: 'organization', params: { tenant: tenant.name, id: org.id } }">{{ org.display_name }}</RouterLink><code>{{ org.name }}</code></div><Pager :page="page" :total="total" @change="goto" /></template></div>
+  <div class="stack"><Banner v-if="error" kind="error">{{ error }} <Button @click="load">{{ t('retry') }}</Button></Banner><Spinner v-else-if="loading" /><template v-else><p v-if="!organizations.length">{{ t('orgs.empty') }}</p><div v-for="org in organizations" :key="org.id" class="card row"><RouterLink :to="{ name: 'organization', params: { tenant: tenant.name, id: org.id } }">{{ org.display_name }}</RouterLink><code>{{ org.name }}</code></div><Pager :page="page" :total="total" @change="goto" /></template></div>
 </template>

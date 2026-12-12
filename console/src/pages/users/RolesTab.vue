@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { onBeforeUnmount, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { Role, SystemTenant, User } from '../../api/client'
@@ -131,7 +132,7 @@ async function change(method: 'POST' | 'DELETE', id = selected.value) {
     <Banner v-if="error" kind="error"
       >{{ error }} <Button @click="load">{{ t('retry') }}</Button></Banner
     >
-    <p v-else-if="loading" role="status">{{ t('loading') }}</p>
+    <Spinner v-else-if="loading" />
     <template v-else
       ><p v-if="roles.length === 0" class="card empty">{{ t('rbac.noRoles') }}</p>
       <table v-else class="data">
