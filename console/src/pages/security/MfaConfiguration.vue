@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { GuardianConfiguration, SystemTenant } from '../../api/client'
@@ -48,6 +49,7 @@ async function save() {
     <Banner kind="info">{{ t(future ? 'mfa.enforced' : 'mfa.notAvailable') }}</Banner>
     <p class="muted">{{ t('mfa.secretHint') }}</p>
     <Banner v-if="error" kind="error">{{ error }}</Banner><p v-if="saved" role="status">{{ t('mfa.saved') }}</p>
+    <Spinner v-if="loading" size="sm" />
     <fieldset :disabled="busy || loading" class="stack border-0 p-0">
       <Field v-for="field in config.fields" :id="id(field.name)" :key="field.name" :label="t(`mfa.fields.${field.name}`)">
         <select v-if="field.options" :id="id(field.name)" v-model="draft[field.name]" :name="field.name"><option value="">{{ t('mfa.choose') }}</option><option v-for="option in field.options" :key="option" :value="option">{{ option }}</option></select>

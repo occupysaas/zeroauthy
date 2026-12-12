@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { computed, onMounted, ref } from 'vue'
 import { ApiError, type Operator, type OperatorInvite } from '../../api/client'
 import { errorMessage, useServices, useTenant } from '../../context'
@@ -148,7 +149,7 @@ async function remove() {
       {{ error }}
       <Button variant="ghost" @click="load">{{ t('retry') }}</Button>
     </Banner>
-    <p v-else-if="loading" class="muted" role="status">{{ t('loading') }}</p>
+    <Spinner v-else-if="loading" />
     <div v-else-if="operators.length === 0" class="card"><p>{{ t('operators.empty') }}</p></div>
     <table v-else class="data">
       <thead>

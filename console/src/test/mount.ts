@@ -42,17 +42,17 @@ const held = () => new Promise<Reply>(() => {})
 // expectLoadingStates checks a page's loading states at path: while the
 // reads that hold matches are unanswered a spinner shows (inside within, if
 // given); once they fail, none is left. Other calls get reply.
-export async function expectLoadingStates(page: Component, path: string, opts: { hold?: (c: Call) => boolean; reply?: (c: Call) => Reply | Promise<Reply>; within?: string; open?: (w: VueWrapper) => void | Promise<void> } = {}) {
+export async function expectLoadingStates(page: Component, path: string, opts: { hold?: (c: Call) => boolean; reply?: (c: Call) => Reply | Promise<Reply>; within?: string; open?: (w: VueWrapper) => void | Promise<void>; tenant?: Partial<SystemTenant> } = {}) {
   const hold = opts.hold ?? (() => true)
   const reply = opts.reply ?? (() => apiError(500, 'server_error', 'down'))
-  const waiting = await mountAt(page, path, (c) => (c.method === 'GET' && hold(c) ? held() : reply(c)))
+  const waiting = await mountAt(page, path, (c) => (c.method === 'GET' && hold(c) ? held() : reply(c)), opts.tenant)
   if (opts.open) { await opts.open(waiting.wrapper); await flushPromises() }
   const scope = opts.within ? waiting.wrapper.find(opts.within) : waiting.wrapper
   expect(scope.exists(), `${opts.within} at ${path}`).toBe(true)
   expect(scope.find('.spinner[role="status"]').exists(), `spinner while loading ${path}`).toBe(true)
   waiting.wrapper.unmount()
   document.body.innerHTML = ''
-  const failed = await mountAt(page, path, (c) => (c.method === 'GET' && hold(c) ? apiError(500, 'server_error', 'down') : reply(c)))
+  const failed = await mountAt(page, path, (c) => (c.method === 'GET' && hold(c) ? apiError(500, 'server_error', 'down') : reply(c)), opts.tenant)
   if (opts.open) { await opts.open(failed.wrapper); await flushPromises() }
   expect(spinners(), `spinner after a failed read at ${path}`).toEqual([])
   failed.wrapper.unmount()

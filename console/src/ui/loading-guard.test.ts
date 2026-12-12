@@ -17,9 +17,10 @@ const rel = (f: string) => f.slice(src.length + 1)
 const vue = walk(src).filter((f) => f.endsWith('.vue'))
 
 // A read: an API client GET method, a load helper, or a shared reader
-// module (settings panels, phone branding, domain status checks).
-const read = /\bapi\.(list|get|all|search)[A-Z]\w*\(|\b(usePanel|useLoad)\(|from '[./]*(panels|phone|useDomainStatus)'|from '[./]*tenants\/useDomainStatus'/
-const spinner = /<(Spinner|LoadingRegion)\b/
+// (settings and attack-protection panels, phone providers, domain status).
+const read = /\bapi\.(list|get|all|search|read)[A-Z]\w*\(|\b(usePanel|useLoad|useDomainStatus)\(|\bpanel\.load\(|\bproviders\(api\b/
+// DomainStatusIcon (and DomainRows, through it) renders the domain check's spinner.
+const spinner = /<(Spinner|LoadingRegion|DomainStatusIcon|DomainRows)\b/
 const plainLoading = /t\('loading'\)/
 
 function problems(file: string): string[] {
