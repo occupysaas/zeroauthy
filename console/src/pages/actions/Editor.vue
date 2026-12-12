@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { ref, watch } from 'vue'
 import { mfaHints } from './mfaHints'
 import { useI18n } from 'vue-i18n'
@@ -11,7 +12,7 @@ import ScriptEditor from '../connections/social/ScriptEditor.vue'
 import DraftConfiguration from './DraftConfiguration.vue'
 import { useDraftEditor } from './useDraftEditor'
 import ActionNav from './ActionNav.vue'
-import { buildStatusKey, useActionContext } from './context'
+import { buildStatusKey, pendingBuild, useActionContext } from './context'
 const { t } = useI18n(), ctx = useActionContext(), { api, tenant, capture, current } = ctx
 const modules = ref<ActionModuleRef[]>([]), availableModules = ref<ActionModule[]>([]), moduleVersions = ref<Record<string, ActionModuleVersion[]>>({}), moduleChoice = ref(''), versionChoice = ref('')
 let moduleReads = 0
@@ -46,10 +47,10 @@ function addModule() {
   <div v-if="tenant" class="stack">
     <ActionNav /><h1>{{ t('actions.editor') }}</h1>
     <Banner v-if="error" kind="error">{{ error }}</Banner><Banner v-if="notice">{{ notice }}</Banner>
-    <p v-if="loading" role="status">{{ t('loading') }}</p>
+    <Spinner v-if="loading" />
     <template v-if="action">
       <section class="card stack" :aria-label="t('actions.buildStatus')">
-        <div class="row"><strong>{{ action.name }}</strong><span class="flex-1" /><span role="status">{{ t(buildStatusKey(action.status)) }}</span></div>
+        <div class="row"><strong>{{ action.name }}</strong><span class="flex-1" /><Spinner v-if="pendingBuild(action.status)" size="sm" data-background /><span role="status">{{ t(buildStatusKey(action.status)) }}</span></div>
         <p class="muted">{{ action.supported_triggers[0]?.id }} · {{ action.runtime }} <span v-if="action.deployed_version">· {{ t('actions.versionNumber', { number: action.deployed_version.number }) }}</span></p>
         <ul v-if="action.errors?.length" role="alert"><li v-for="(message, i) in action.errors" :key="i">{{ message }}</li></ul>
         <Button :disabled="busy || reloadRequired || dirty || action.status !== 'built'" @click="deploy">{{ t('actions.deploy') }}</Button>

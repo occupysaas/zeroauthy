@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { computed, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
@@ -68,7 +69,7 @@ function selectTrigger(e: Event) { void router.push({ name: 'action-triggers', p
     <ActionNav /><h1>{{ t('actions.triggers') }}</h1><p class="muted">{{ t('actions.triggersHint') }}</p>
     <Field id="trigger-select" :label="t('actions.trigger')"><select id="trigger-select" :value="trigger" :disabled="busy" @change="selectTrigger"><option value="">{{ t('actions.chooseTrigger') }}</option><option v-for="tr in triggers" :key="tr.id" :value="tr.id">{{ tr.id }}</option></select></Field>
     <Banner v-if="error" kind="error">{{ error }} <Button v-if="!busy" @click="load">{{ t(reloadRequired ? 'actions.reloadBindings' : 'retry') }}</Button></Banner><Banner v-if="notice">{{ notice }}</Banner>
-    <p v-if="loading" role="status">{{ t('loading') }}</p>
+    <Spinner v-if="loading" />
     <template v-else-if="ready && trigger && triggers.some(tr => tr.id === trigger)">
       <section class="card stack"><h2>{{ t('actions.bindings') }}</h2><p id="binding-keyboard-hint" class="muted">{{ t('actions.reorderHint') }}</p>
         <ol class="stack pl-6"><li v-for="(b, i) in bindings" :key="b.actionId" data-testid="binding-row" tabindex="0" aria-describedby="binding-keyboard-hint" @keydown="reorder($event, i)"><div class="row flex-wrap"><span class="flex-1">{{ b.name }}</span><Button :aria-label="t('actions.up')" :disabled="busy || reloadRequired || i === 0" @click="move(i, -1)">{{ t('actions.up') }}</Button><Button :aria-label="t('actions.down')" :disabled="busy || reloadRequired || i === bindings.length - 1" @click="move(i, 1)">{{ t('actions.down') }}</Button><Button :disabled="busy || reloadRequired" :aria-label="t('actions.removeNamed', { name: b.name })" @click="bindings.splice(i, 1)">{{ t('actions.remove') }}</Button></div></li></ol>

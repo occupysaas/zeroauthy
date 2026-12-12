@@ -32,9 +32,11 @@ export async function mountAt(page: Component, path: string, handler: (c: Call) 
   return { wrapper: portaled(wrapper), router, calls, pending }
 }
 
-// spinners lists the loading spinners on the page (modals included).
+// spinners lists the loading spinners on the page (modals included),
+// leaving out background-poll indicators (data-background), which stay up
+// between polls while no request is in flight.
 export function spinners(): string[] {
-  return Array.from(document.body.querySelectorAll('.spinner[role="status"]')).map((s) => s.closest('[id]')?.id ?? s.parentElement?.className ?? '')
+  return Array.from(document.body.querySelectorAll('.spinner[role="status"]:not([data-background])')).map((s) => s.closest('[id]')?.id ?? s.parentElement?.className ?? '')
 }
 
 const held = () => new Promise<Reply>(() => {})
@@ -131,12 +133,12 @@ export function openTab(name: string) {
 // with aria-busy, until the next page arrives.
 export async function expectReloadKeepsRows(page: Component, path: string, rows: (c: Call, n: number) => Reply, next: string) {
   let n = 1, paging = false
-  let release: (() => void) | undefined
+  const releases: (() => void)[] = []
   const { wrapper } = await mountAt(page, path, (c) => {
     if (c.method !== 'GET') return { status: 404 }
     if (!paging) return rows(c, n)
     const mine = ++n
-    return new Promise<Reply>((r) => { release = () => r(rows(c, mine)) })
+    return new Promise<Reply>((r) => { releases.push(() => r(rows(c, mine))) })
   })
   paging = true
   expect(wrapper.findAll('tbody tr').length).toBeGreaterThan(0)
@@ -146,7 +148,8 @@ export async function expectReloadKeepsRows(page: Component, path: string, rows:
   expect(region.findAll('tbody tr').length).toBeGreaterThan(0)
   expect(region.find('.loading-content.is-dimmed').exists()).toBe(true)
   expect(region.find('.loading-overlay .spinner[role="status"]').exists()).toBe(true)
-  release!()
+  expect(releases.length).toBeGreaterThan(0)
+  releases.forEach((r) => r())
   await flushPromises()
   expect(wrapper.find('[aria-busy="true"]').exists()).toBe(false)
   expect(spinners()).toEqual([])
