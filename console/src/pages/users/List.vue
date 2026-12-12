@@ -164,38 +164,40 @@ onModalClosed(load)
       </template>
     </div>
     <template v-else>
-      <table class="data">
-        <thead>
-          <tr>
-            <th scope="col" :aria-sort="dir('email')">
-              <button type="button" class="cursor-pointer border-0 bg-transparent p-0 font-sans font-bold text-text" :aria-label="t('users.sortBy', { column: t('users.nameEmail') })" @click="toggle('email')">{{ t('users.nameEmail') }}<span aria-hidden="true">{{ dir('email') === 'ascending' ? ' ▲' : dir('email') === 'descending' ? ' ▼' : '' }}</span></button>
-            </th>
-            <th scope="col">{{ t('users.connection') }}</th>
-            <th scope="col" :aria-sort="dir('logins')">
-              <button type="button" class="cursor-pointer border-0 bg-transparent p-0 font-sans font-bold text-text" :aria-label="t('users.sortBy', { column: t('users.logins') })" @click="toggle('logins')">{{ t('users.logins') }}<span aria-hidden="true">{{ dir('logins') === 'ascending' ? ' ▲' : dir('logins') === 'descending' ? ' ▼' : '' }}</span></button>
-            </th>
-            <th scope="col" :aria-sort="dir('last')">
-              <button type="button" class="cursor-pointer border-0 bg-transparent p-0 font-sans font-bold text-text" :aria-label="t('users.sortBy', { column: t('users.lastLogin') })" @click="toggle('last')">{{ t('users.lastLogin') }}<span aria-hidden="true">{{ dir('last') === 'ascending' ? ' ▲' : dir('last') === 'descending' ? ' ▼' : '' }}</span></button>
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="u in users" :key="u.user_id">
-            <td>
-              <RouterLink :to="{ name: 'user', params: { tenant: tenant.name, id: u.user_id ?? '' } }">{{ label(u) }}</RouterLink>
-              <Tag v-if="u.blocked" class="ml-2">{{ t('users.blocked') }}</Tag>
-              <br v-if="u.name && u.email" />
-              <span v-if="u.name && u.email" class="muted">{{ u.email }}</span>
-            </td>
-            <td>{{ connectionOf(u) }}</td>
-            <td>{{ u.logins_count ?? 0 }}</td>
-            <td>
-              <time v-if="u.last_login" :datetime="u.last_login" :title="new Date(u.last_login).toLocaleString(locale)">{{ ago(u.last_login) }}</time>
-              <span v-else class="muted">{{ t('users.never') }}</span>
-            </td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="overflow-x-auto">
+        <table class="data">
+          <thead>
+            <tr>
+              <th scope="col" :aria-sort="dir('email')">
+                <button type="button" class="cursor-pointer border-0 bg-transparent p-0 font-sans font-bold text-text" :aria-label="t('users.sortBy', { column: t('users.nameEmail') })" @click="toggle('email')">{{ t('users.nameEmail') }}<span aria-hidden="true">{{ dir('email') === 'ascending' ? ' ▲' : dir('email') === 'descending' ? ' ▼' : '' }}</span></button>
+              </th>
+              <th scope="col">{{ t('users.connection') }}</th>
+              <th scope="col" :aria-sort="dir('logins')">
+                <button type="button" class="cursor-pointer border-0 bg-transparent p-0 font-sans font-bold text-text" :aria-label="t('users.sortBy', { column: t('users.logins') })" @click="toggle('logins')">{{ t('users.logins') }}<span aria-hidden="true">{{ dir('logins') === 'ascending' ? ' ▲' : dir('logins') === 'descending' ? ' ▼' : '' }}</span></button>
+              </th>
+              <th scope="col" :aria-sort="dir('last')">
+                <button type="button" class="cursor-pointer border-0 bg-transparent p-0 font-sans font-bold text-text" :aria-label="t('users.sortBy', { column: t('users.lastLogin') })" @click="toggle('last')">{{ t('users.lastLogin') }}<span aria-hidden="true">{{ dir('last') === 'ascending' ? ' ▲' : dir('last') === 'descending' ? ' ▼' : '' }}</span></button>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="u in users" :key="u.user_id">
+              <td>
+                <RouterLink :to="{ name: 'user', params: { tenant: tenant.name, id: u.user_id ?? '' } }">{{ label(u) }}</RouterLink>
+                <Tag v-if="u.blocked" class="ml-2">{{ t('users.blocked') }}</Tag>
+                <br v-if="u.name && u.email" />
+                <span v-if="u.name && u.email" class="muted">{{ u.email }}</span>
+              </td>
+              <td>{{ connectionOf(u) }}</td>
+              <td>{{ u.logins_count ?? 0 }}</td>
+              <td>
+                <time v-if="u.last_login" :datetime="u.last_login" :title="new Date(u.last_login).toLocaleString(locale)">{{ ago(u.last_login) }}</time>
+                <span v-else class="muted">{{ t('users.never') }}</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <nav class="row mt-3" :aria-label="t('navPages')">
         <span class="muted" aria-live="polite">{{ t('users.range', { from, to, total }) }}</span>
         <span v-if="atDepth && to < total" class="muted">{{ t('users.pageLimit') }}</span>

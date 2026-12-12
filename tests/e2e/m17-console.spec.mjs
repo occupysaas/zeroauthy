@@ -113,6 +113,16 @@ test('an operator manages a user in the console', async ({ page, browser }) => {
   await page.getByRole('button', { name: 'Search' }).click();
   await expect(page.getByRole('link', { name: USER })).toBeVisible();
   await expect(page.getByText(/^1–1 of 1$/)).toBeVisible();
+  // The last sort control stays reachable without scrolling the whole page sideways.
+  const viewport = page.viewportSize();
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.evaluate(() => document.fonts.ready);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  const lastSort = page.getByRole('columnheader').last().getByRole('button');
+  await lastSort.focus();
+  await expect(lastSort).toBeInViewport({ ratio: 0.9 });
+  expect(await page.evaluate(() => window.scrollX)).toBe(0);
+  await page.setViewportSize(viewport);
   // A query the server refuses shows its message, not a failure page.
   await page.fill('#users-search', 'email:("x');
   await page.getByRole('button', { name: 'Search' }).click();
