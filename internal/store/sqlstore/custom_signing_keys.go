@@ -16,7 +16,7 @@ func (s *Store) CustomSigningKeys() store.CustomSigningKeys { return customSigni
 
 func (r customSigningKeys) Get(ctx context.Context, tenantID string) (*store.CustomSigningKeySet, error) {
 	var raw []byte
-	err := r.s.queryRow(ctx, `SELECT jwks FROM custom_signing_keys WHERE tenant_id = ?`, tenantID).Scan(&raw)
+	err := r.s.readRow(ctx, `SELECT jwks FROM custom_signing_keys WHERE tenant_id = ?`, tenantID).Scan(&raw)
 	if errors.Is(err, sql.ErrNoRows) {
 		return nil, store.ErrNotFound
 	}

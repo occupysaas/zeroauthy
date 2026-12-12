@@ -30,13 +30,17 @@ var (
 // Errors with redirectable=false must be shown on an error page: the
 // client or redirect URI cannot be trusted.
 func ValidateRequest(ctx context.Context, st store.Store, t *store.Tenant, req *Request) (*store.Client, *Error, bool) {
-	return validateRequest(ctx, st, t, req, false)
+	return validateRequest(ctx, st, t, req, false, false)
 }
 
 // ValidateRequestOn is ValidateRequest for a request served on res's host:
 // the host's My Account audience names the tenant's My Account API, and the
 // canonical one is unknown on other hosts (LR42a-10).
 func ValidateRequestOn(ctx context.Context, st store.Store, res tenant.Resolved, req *Request) (*store.Client, *Error, bool) {
+	return validateRequestOn(ctx, st, res, req, false)
+}
+
+func validateRequestOn(ctx context.Context, st store.Store, res tenant.Resolved, req *Request, replica bool) (*store.Client, *Error, bool) {
 	if req.Audience == "" {
 		req.Audience = res.Tenant.DefaultAudience
 	}
@@ -44,14 +48,23 @@ func ValidateRequestOn(ctx context.Context, st store.Store, res tenant.Resolved,
 	if ok {
 		req.Audience = id
 	}
-	return validateRequest(ctx, st, res.Tenant, req, !ok)
+	return validateRequest(ctx, st, res.Tenant, req, !ok, replica)
 }
 
-func validateRequest(ctx context.Context, st store.Store, t *store.Tenant, req *Request, wrongHostAudience bool) (*store.Client, *Error, bool) {
+// readRequestConfig opts only the browser's initial configuration lookups in.
+// PAR and later authorization checks share validation but require fresh data.
+func readRequestConfig[T any](ctx context.Context, replica bool, read func(context.Context, string, string) (*T, error), tenantID, key string) (*T, error) {
+	if replica {
+		return read(store.WithReplicaReads(ctx), tenantID, key)
+	}
+	return read(ctx, tenantID, key)
+}
+
+func validateRequest(ctx context.Context, st store.Store, t *store.Tenant, req *Request, wrongHostAudience, replica bool) (*store.Client, *Error, bool) {
 	if req.ClientID == "" {
 		return nil, errInvalidRequest("client_id is required"), false
 	}
-	client, err := st.Clients().Get(ctx, t.ID, req.ClientID)
+	client, err := readRequestConfig(ctx, replica, st.Clients().Get, t.ID, req.ClientID)
 	if errors.Is(err, store.ErrNotFound) {
 		return nil, errInvalidRequest("unknown client"), false
 	}
@@ -232,7 +245,7 @@ func validateRequest(ctx context.Context, st store.Store, t *store.Tenant, req *
 		return client, errAccessDenied("unknown audience"), true
 	}
 	if req.Audience != "" && !mfa.APIAudience(ctx, st, t.ID, req.Audience) {
-		if _, err := st.ResourceServers().GetByIdentifier(ctx, t.ID, req.Audience); errors.Is(err, store.ErrNotFound) {
+		if _, err := readRequestConfig(ctx, replica, st.ResourceServers().GetByIdentifier, t.ID, req.Audience); errors.Is(err, store.ErrNotFound) {
 			return client, errAccessDenied("unknown audience"), true
 		} else if err != nil {
 			return client, errServer(), true
@@ -240,7 +253,7 @@ func validateRequest(ctx context.Context, st store.Store, t *store.Tenant, req *
 	}
 
 	if req.Connection != "" {
-		conn, err := st.Connections().GetByName(ctx, t.ID, req.Connection)
+		conn, err := readRequestConfig(ctx, replica, st.Connections().GetByName, t.ID, req.Connection)
 		if errors.Is(err, store.ErrNotFound) || (err == nil && !access.ConnectionUsable(client, conn)) {
 			return client, errInvalidRequest("connection is not enabled for this application"), true
 		} else if err != nil {

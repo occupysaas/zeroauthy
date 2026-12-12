@@ -56,7 +56,7 @@ have no effect yet; the feature guides label them "stored only".
 | My Account API | `/me/v1` authentication methods, factors and connected accounts | [Guide](my-account-api.md) |
 | Management API | Applications, APIs and grants, connections, users (search, linking, sessions, tickets, effective access, import and export), roles, groups, organizations, tenant settings, attack protection, risk assessment, signing and encryption keys, email and phone providers and templates, Guardian, branding, prompts and ACUL rendering, custom domains, Actions and Modules, Forms and Flows, token exchange profiles, self-service SSO, network ACLs, logs, log streams, stats, event streams | [Management API](management-api.md) |
 | Security | Brute-force protection, suspicious IP throttling, breached passwords, bot detection, CAPTCHA (reCAPTCHA, hCaptcha, Friendly Captcha), network ACLs, customer-provided root keys | [attack protection](attack-protection.md), [network ACLs](network-acls.md), [encryption keys](encryption-keys.md) |
-| Operations | SQLite, PostgreSQL, MySQL, gRPC storage plugins; automatic certificates for custom domains; admin console | [deployment](deployment.md), [console](console.md) |
+| Operations | SQLite, PostgreSQL, MySQL (with optional read replicas), gRPC storage plugins; automatic certificates for custom domains; admin console | [deployment](deployment.md), [console](console.md) |
 
 ## Tested clients
 

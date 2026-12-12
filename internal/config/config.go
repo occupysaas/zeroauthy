@@ -358,6 +358,19 @@ type Storage struct {
 	// skip-verify or a registered config (preferred falls back to clear
 	// text). When false such a DSN logs a startup warning.
 	RequireTLS bool `koanf:"require_tls"`
+	// ReplicaDSN is an optional read replica of the PostgreSQL or MySQL
+	// database in dsn (same driver). Lag-tolerant reads on the login path,
+	// user search and log search use it; everything else, and every write,
+	// uses dsn. The TLS rules and require_tls apply as for dsn. Migrations
+	// never touch it. See docs/deployment.md#read-replicas.
+	ReplicaDSN string `koanf:"replica_dsn"`
+	// ReplicaMaxLag skips the replica while its measured lag exceeds this
+	// (1s to 1m: the monitor measures lag in 500ms ticks, so a smaller bound
+	// would skip a healthy replica); reads then go to dsn until it catches up.
+	ReplicaMaxLag time.Duration `koanf:"replica_max_lag"`
+	// MaxOpenConns is the connection pool size for dsn, and separately for
+	// replica_dsn (1 to 1000). SQLite always uses one connection.
+	MaxOpenConns int `koanf:"max_open_conns"`
 }
 
 // BreachedPasswords configures the breached password checker used by
@@ -577,6 +590,7 @@ func defaults() *Config {
 			DeviceActivationTenantMaxMisses: 1000, DeviceActivationTenantWindowSeconds: 600, DeviceActivationTenantLockoutSeconds: 60,
 			RateLimit: defaultRateLimit(),
 		},
+		Storage:  Storage{ReplicaMaxLag: 2 * time.Second, MaxOpenConns: 20},
 		Jobs:     Jobs{Workers: 2, Lease: time.Minute},
 		Logs:     Logs{Retention: 30 * 24 * time.Hour, QueueSize: 10000},
 		Events:   Events{Retention: 7 * 24 * time.Hour, MaxStreams: 10, MaxConnections: 4},
@@ -809,6 +823,7 @@ func (c *Config) validate() error {
 	if c.Storage.DSN == "" {
 		errs = append(errs, errors.New("storage.dsn is required"))
 	}
+	errs = append(errs, c.Storage.validateReplica()...)
 	if c.Server.BaseDomain == "" && c.Server.SystemHost == "" {
 		errs = append(errs, errors.New("server.system_host is required when server.base_domain is empty (the console's host, e.g. system.localhost:8443)"))
 	}
@@ -1038,4 +1053,38 @@ func (s Security) PreviousMasterKeyBytes() ([][]byte, error) {
 		keys = append(keys, key)
 	}
 	return keys, nil
+}
+
+// storageFamily names the driver family of a DSN by its scheme, never
+// looking further: the DSN may carry a password.
+func storageFamily(dsn string) string {
+	scheme, _, _ := strings.Cut(dsn, "://")
+	switch scheme {
+	case "postgres", "postgresql":
+		return "postgres"
+	default:
+		return scheme
+	}
+}
+
+// validateReplica checks the replica and pool settings. Messages never
+// quote a DSN.
+func (s Storage) validateReplica() []error {
+	var errs []error
+	if s.MaxOpenConns < 1 || s.MaxOpenConns > 1000 {
+		errs = append(errs, fmt.Errorf("storage.max_open_conns %d must be between 1 and 1000", s.MaxOpenConns))
+	}
+	if s.ReplicaDSN == "" {
+		return errs
+	}
+	primary := storageFamily(s.DSN)
+	if primary != "postgres" && primary != "mysql" {
+		errs = append(errs, errors.New("storage.replica_dsn needs a PostgreSQL or MySQL storage.dsn"))
+	} else if storageFamily(s.ReplicaDSN) != primary {
+		errs = append(errs, errors.New("storage.replica_dsn must use the same driver as storage.dsn"))
+	}
+	if s.ReplicaMaxLag < time.Second || s.ReplicaMaxLag > time.Minute {
+		errs = append(errs, fmt.Errorf("storage.replica_max_lag %s must be between 1s and 1m", s.ReplicaMaxLag))
+	}
+	return errs
 }

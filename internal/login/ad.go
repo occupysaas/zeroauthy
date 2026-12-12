@@ -40,7 +40,7 @@ func (h *Handlers) adConnections(r *http.Request, f *flow) []*store.Connection {
 		return nil
 	}
 	ctx := r.Context()
-	client, err := h.Store.Clients().Get(ctx, f.res.Tenant.ID, f.txn.ClientID)
+	client, err := h.Store.Clients().Get(store.WithReplicaReads(ctx), f.res.Tenant.ID, f.txn.ClientID)
 	if err != nil {
 		return nil
 	}

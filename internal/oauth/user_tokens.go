@@ -124,7 +124,7 @@ func (h *Handlers) audienceFor(ctx context.Context, tenantID, aud string) (*stor
 	if h.isMFAAudience(ctx, tenantID, aud) {
 		return mfaResourceServer(tenantID, aud), DefaultAccessTokenLifetime, nil
 	}
-	rs, err := h.Store.ResourceServers().GetByIdentifier(ctx, tenantID, aud)
+	rs, err := h.Store.ResourceServers().GetByIdentifier(store.WithReplicaReads(ctx), tenantID, aud)
 	if errors.Is(err, store.ErrNotFound) {
 		return nil, 0, invalidGrant("the requested audience no longer exists")
 	}

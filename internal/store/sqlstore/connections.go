@@ -40,7 +40,7 @@ func (r connections) Get(ctx context.Context, tenantID, id string) (*store.Conne
 }
 
 func (r connections) GetByName(ctx context.Context, tenantID, name string) (*store.Connection, error) {
-	c, err := scanConnection(r.s.queryRow(ctx, `SELECT `+connectionCols+` FROM connections WHERE tenant_id = ? AND name = ?`, tenantID, name))
+	c, err := scanConnection(r.s.readRow(ctx, `SELECT `+connectionCols+` FROM connections WHERE tenant_id = ? AND name = ?`, tenantID, name))
 	if errors.Is(err, sql.ErrNoRows) {
 		return nil, store.ErrNotFound
 	}
@@ -79,7 +79,7 @@ func (r connections) List(ctx context.Context, tenantID string, f store.Connecti
 	}
 	cond := strings.Join(where, " AND ")
 	var total int
-	if err := r.s.queryRow(ctx, `SELECT COUNT(*) FROM connections WHERE `+cond, args...).Scan(&total); err != nil {
+	if err := r.s.readRow(ctx, `SELECT COUNT(*) FROM connections WHERE `+cond, args...).Scan(&total); err != nil {
 		return nil, 0, err
 	}
 	// LOWER(name) then id, both in byte order, so the order is the same on
@@ -89,20 +89,18 @@ func (r connections) List(ctx context.Context, tenantID string, f store.Connecti
 	q := `SELECT ` + connectionCols + ` FROM connections WHERE ` + cond +
 		` ORDER BY LOWER(name)` + r.s.d.byteOrder + `, id` + r.s.d.byteOrder
 	q += pageClause(p)
-	rows, err := r.s.query(ctx, q, args...)
+	var out []*store.Connection
+	err := r.s.readEach(ctx, func() { out = nil }, func(rows *sql.Rows) error {
+		c, err := scanConnection(rows)
+		if err == nil {
+			out = append(out, c)
+		}
+		return err
+	}, q, args...)
 	if err != nil {
 		return nil, 0, err
 	}
-	defer rows.Close()
-	var out []*store.Connection
-	for rows.Next() {
-		c, err := scanConnection(rows)
-		if err != nil {
-			return nil, 0, err
-		}
-		out = append(out, c)
-	}
-	return out, total, rows.Err()
+	return out, total, nil
 }
 
 // Delete removes the connection, then its users and what hangs off them.

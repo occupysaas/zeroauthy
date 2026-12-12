@@ -33,7 +33,7 @@ func NewResolver(t store.Tenants, baseDomain string, trustProxyHeaders bool) *Re
 
 func (r *Resolver) Resolve(ctx context.Context, host string) (Resolved, error) {
 	h := NormalizeHost(host)
-	t, err := r.tenants.GetByDomain(ctx, h)
+	t, err := r.tenants.GetByDomain(store.WithReplicaReads(ctx), h)
 	if err == nil {
 		return Resolved{Tenant: t, Host: h}, nil
 	}
@@ -41,7 +41,7 @@ func (r *Resolver) Resolve(ctx context.Context, host string) (Resolved, error) {
 		return Resolved{}, err
 	}
 	if r.baseDomain != "" && h == SystemName+"."+r.baseDomain {
-		t, err := r.tenants.GetByName(ctx, SystemName)
+		t, err := r.tenants.GetByName(store.WithReplicaReads(ctx), SystemName)
 		if err == nil && t.Reserved {
 			return Resolved{Tenant: t, Host: h}, nil
 		}

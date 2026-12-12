@@ -208,6 +208,9 @@ from a secret manager). Every server sharing a database needs the same key.
 | PostgreSQL 14+ | `postgres://user@host:5432/zeroauthy?sslmode=verify-full` | Several servers. Create the database with a UTF-8 `LC_CTYPE`. |
 | MySQL 8.0.17+ | `mysql://user:pass@host:3306/zeroauthy?tls=true` | Several servers. MariaDB is not supported. |
 
+PostgreSQL and MySQL can also serve part of the reads from a
+[read replica](#read-replicas).
+
 Use verified TLS to a remote database: pgx defaults to `sslmode=prefer`,
 which an attacker on the network can downgrade, and the MySQL driver sends
 plain text unless you add `tls=true` (or `tls=skip-verify` only for testing).
@@ -254,6 +257,88 @@ runs.
 migrations cannot resume after a partial failure: if a MySQL migration
 fails, restore the backup instead of rerunning it
 ([upgrading](upgrading.md#mysql-back-up-before-you-migrate)).
+
+### Read replicas
+
+A PostgreSQL or MySQL deployment can send part of its reads to a read
+replica: set `storage.replica_dsn` (`ZEROAUTHY_STORAGE__REPLICA_DSN`) to a
+replica of the database in `storage.dsn`, with the same driver. Every write,
+and every read not listed below, still goes to `storage.dsn`. Without
+`replica_dsn` nothing changes.
+
+```yaml
+storage:
+  dsn: postgres://zeroauthy@db-primary:5432/zeroauthy?sslmode=verify-full
+  replica_dsn: postgres://zeroauthy@db-replica:5432/zeroauthy?sslmode=verify-full
+  replica_max_lag: 2s   # default; 1s to 1m
+  max_open_conns: 50    # per pool; default 20
+```
+
+**Setting up replication.** Use the database's own replication:
+PostgreSQL streaming replication (a hot standby, for example from
+`pg_basebackup -R`) or MySQL replication with GTIDs (the replica with
+`super_read_only=ON`). Managed services work the same way: give
+`replica_dsn` an RDS or Aurora reader endpoint, a Cloud SQL read replica or
+an Azure read replica. Prefer one replica address per server: the lag check
+measures the replica its own connection reaches, so behind a reader
+endpoint, DNS round robin or a pooler (PgBouncer, ProxySQL) that spreads
+connections over several replicas, a request can land on one that lags
+further than `replica_max_lag`. Use such a front end only when it is
+lag-aware itself, for example ProxySQL with `max_replication_lag`. The whole
+database must replicate, including the
+`replica_heartbeats` table: don't filter tables out of replication.
+
+**What reads the replica.** Only reads that tolerate a moment's lag, and
+only when the code reading them asks for the replica:
+
+- on every request, the tenant lookup by host;
+- on `/authorize` and the hosted login pages, the application, connection
+  and API (audience) lookups, and the hosted login page settings (branding,
+  prompts, texts, templates, screen rendering);
+- the audience lookup on token requests;
+- `/.well-known/jwks.json`;
+- Management API user search (`GET /api/v2/users`) and log search
+  (`GET /api/v2/logs` with `q`, `page` or `sort`), which Auth0 also
+  documents as eventually consistent.
+
+Credentials and sign-in state always read the primary: users (apart from
+the Management API search above), passwords and blocked status, sessions,
+authorization codes, refresh tokens, MFA, brute-force counters and other
+protection state, grants, roles, client authentication on token requests
+(a rotated secret stops working at once), log checkpoints (`from`/`take`),
+and every Management API read of a single object or before an update.
+
+Settings read with those lookups can lag, though: the tenant's own settings
+(session lifetimes, logout URLs, domains, and attack-protection settings
+such as bot detection and the suspicious-IP allow-list), and an API's token
+settings such as its access-token lifetime. Turning off an API's offline
+access is checked again on the primary before a refresh token is used.
+
+**Lag.** Each server writes a heartbeat to the primary every 500ms and
+reads it back from the replica. While the replica is more than
+`replica_max_lag` behind, unreachable, or on an older schema than the
+primary (during an upgrade), every read goes to the primary; reads return
+to the replica once it catches up. A replica that is down never stops the
+server or fails `/readyz`. Changes are logged once each:
+`read replica skipped; reads use the primary` (WARN, with `reason`
+`unreachable`, `lag`, `schema` or `heartbeat`) and
+`read replica healthy; serving replica reads` (INFO).
+
+An application or connection created a moment ago works at once: a lookup
+the replica doesn't find yet is retried on the primary. Edits and deletions
+of applications, connections, APIs, login page settings and tenant settings
+(including attack-protection settings and domains) can take up to
+`replica_max_lag` to reach sign-ins. A replica read that takes longer than
+1s (one row) or 5s (a list or search) is retried on the primary.
+
+**Pool size.** `storage.max_open_conns` sets the connection pool of the
+primary and, separately, of the replica, per server. Size it so that all
+servers together stay under the database's connection limit.
+
+`replica_dsn` follows the same TLS rules as `dsn` (see above), and
+`storage.require_tls` applies to it. `zeroauthy migrate` and the other
+commands never connect to the replica. Load tests run in BlazeMeter with
+the JMeter plan in [`tests/load`](../tests/load/README.md).
 
 ### Storage plugins
 

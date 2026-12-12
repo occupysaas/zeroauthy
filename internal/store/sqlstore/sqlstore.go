@@ -47,6 +47,16 @@ type Store struct {
 	logsClock func() time.Time
 	// eventsClock is injected before use in event ordering and lease tests.
 	eventsClock func() time.Time
+	// replica, rq and rs are the optional read replica (replica.go); nil
+	// without storage.replica_dsn and in transaction Stores.
+	replica *sql.DB
+	rq      querier
+	rs      *replicaState
+	// stopReplica stops the replica monitor; nil without a replica.
+	stopReplica func()
+	// forceReplicaReads treats every allow-listed read as opted in; set
+	// only by TestConformanceWithReplica.
+	forceReplicaReads bool
 }
 
 // txState is the state of one transaction shared by its nested calls.
@@ -64,39 +74,64 @@ func (s *Store) usable() error {
 	return nil
 }
 
-// row is a *sql.Row, or the error that broke the transaction.
+// row is a *sql.Row, or the error that broke the transaction. A replica
+// row (readRow) carries the cancel of its read timeout and a fallback that
+// re-runs the read on the primary.
 type row struct {
-	r   *sql.Row
-	err error
+	r        *sql.Row
+	err      error
+	cancel   context.CancelFunc
+	fallback func(err error) (row, bool)
 }
 
 func (r row) Scan(dest ...any) error {
 	if r.err != nil {
 		return r.err
 	}
-	return r.r.Scan(dest...)
+	err := r.r.Scan(dest...)
+	if r.cancel != nil {
+		r.cancel()
+	}
+	if err != nil && r.fallback != nil {
+		if p, ok := r.fallback(err); ok {
+			return p.Scan(dest...)
+		}
+	}
+	return err
 }
 
 // Open connects to the database named by dsn (sqlite://, postgres(ql)://,
 // mysql://) and verifies the connection. It does not migrate.
 func Open(ctx context.Context, dsn string) (*Store, error) {
+	return OpenWith(ctx, dsn, Options{})
+}
+
+// OpenWith is Open with a pool size and an optional read replica. A replica
+// that cannot be reached is not an error: the store serves every read from
+// the primary until the replica monitor finds it healthy. Errors never
+// quote a DSN.
+func OpenWith(ctx context.Context, dsn string, o Options) (*Store, error) {
 	d, native, err := parseDSN(dsn)
 	if err != nil {
 		return nil, err
 	}
-	db, err := sql.Open(d.driver, native)
+	var rd dialect
+	var rnative string
+	if o.ReplicaDSN != "" {
+		if d.name == "sqlite" {
+			return nil, errReplicaDriver
+		}
+		rd, rnative, err = parseDSN(o.ReplicaDSN)
+		if err != nil {
+			return nil, fmt.Errorf("sqlstore: storage.replica_dsn: %w", err)
+		}
+		if rd.name != d.name {
+			return nil, errReplicaDriver
+		}
+	}
+	db, err := openPool(ctx, d, native, o.MaxOpenConns)
 	if err != nil {
 		return nil, err
-	}
-	if d.name == "sqlite" {
-		db.SetMaxOpenConns(1)
-	} else {
-		db.SetMaxOpenConns(20)
-		db.SetConnMaxIdleTime(5 * time.Minute)
-	}
-	if err := db.PingContext(ctx); err != nil {
-		_ = db.Close()
-		return nil, fmt.Errorf("sqlstore: connect %s: %w", d.name, err)
 	}
 	if d.name == "postgres" {
 		var ctype string
@@ -107,7 +142,11 @@ func Open(ctx context.Context, dsn string) (*Store, error) {
 				"datctype", ctype)
 		}
 	}
-	return &Store{db: db, q: db, d: d, orgLimits: &atomic.Pointer[store.OrgLimits]{}}, nil
+	s := &Store{db: db, q: db, d: d, orgLimits: &atomic.Pointer[store.OrgLimits]{}}
+	if o.ReplicaDSN != "" {
+		s.attachReplica(ctx, rd, rnative, o)
+	}
+	return s, nil
 }
 
 // pgCtypeFoldsASCIIOnly reports whether PostgreSQL's lower() under this
@@ -277,7 +316,17 @@ func (s *Store) conflict(err error) error {
 }
 
 func (s *Store) Ping(ctx context.Context) error { return s.db.PingContext(ctx) }
-func (s *Store) Close() error                   { return s.db.Close() }
+
+// Close stops the replica monitor and closes both pools.
+func (s *Store) Close() error {
+	if s.stopReplica != nil {
+		s.stopReplica()
+	}
+	if s.replica != nil {
+		_ = s.replica.Close()
+	}
+	return s.db.Close()
+}
 
 // sweep returns the transaction options for set-based DELETEs: READ
 // COMMITTED on MySQL, where REPEATABLE READ's gap locks make a range DELETE

@@ -29,7 +29,7 @@ func (r resourceServers) Get(ctx context.Context, tenantID, id string) (*store.R
 }
 
 func (r resourceServers) GetByIdentifier(ctx context.Context, tenantID, identifier string) (*store.ResourceServer, error) {
-	return r.one(ctx, `SELECT `+resourceServerCols+` FROM resource_servers WHERE tenant_id = ? AND identifier = ?`, tenantID, identifier)
+	return r.oneVia(ctx, r.s.readRow, `SELECT `+resourceServerCols+` FROM resource_servers WHERE tenant_id = ? AND identifier = ?`, tenantID, identifier)
 }
 
 func (r resourceServers) Update(ctx context.Context, rs *store.ResourceServer) error {
@@ -121,6 +121,12 @@ func (r resourceServers) RenameSystem(ctx context.Context, tenantID, identifier,
 }
 
 func (r resourceServers) one(ctx context.Context, q string, args ...any) (*store.ResourceServer, error) {
+	return r.oneVia(ctx, r.s.queryRow, q, args...)
+}
+
+// oneVia is one reading through rowFn: queryRow, or readRow for
+// allow-listed reads.
+func (r resourceServers) oneVia(ctx context.Context, rowFn func(context.Context, string, ...any) row, q string, args ...any) (*store.ResourceServer, error) {
 	// PATCH reads a complete record before merging omitted settings. Lock the
 	// same tenant boundary used by RBAC writers before observing those fields.
 	if r.s.tx != nil && len(args) > 0 {
@@ -131,7 +137,7 @@ func (r resourceServers) one(ctx context.Context, q string, args ...any) (*store
 		}
 	}
 
-	rs, err := scanResourceServer(r.s.queryRow(ctx, q, args...))
+	rs, err := scanResourceServer(rowFn(ctx, q, args...))
 	if errors.Is(err, sql.ErrNoRows) {
 		return nil, store.ErrNotFound
 	}

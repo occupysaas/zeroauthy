@@ -108,7 +108,7 @@ func (h *Handlers) passwordlessOTPGrant(ctx context.Context, res tenant.Resolved
 		return nil, accessDenied("unknown audience")
 	}
 	if aud != "" && !h.isMFAAudience(ctx, tenantID, aud) {
-		if _, err := h.Store.ResourceServers().GetByIdentifier(ctx, tenantID, aud); errors.Is(err, store.ErrNotFound) {
+		if _, err := h.Store.ResourceServers().GetByIdentifier(store.WithReplicaReads(ctx), tenantID, aud); errors.Is(err, store.ErrNotFound) {
 			return nil, accessDenied("unknown audience")
 		} else if err != nil {
 			return nil, serverError()

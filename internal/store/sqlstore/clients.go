@@ -95,7 +95,7 @@ func (r clients) Get(ctx context.Context, tenantID, clientID string) (*store.Cli
 	if err := r.s.policyRead(ctx, tenantID); err != nil {
 		return nil, err
 	}
-	c, err := scanClient(r.s.queryRow(ctx, `SELECT `+clientCols+` FROM clients WHERE tenant_id = ? AND client_id = ?`, tenantID, clientID))
+	c, err := scanClient(r.s.readRow(ctx, `SELECT `+clientCols+` FROM clients WHERE tenant_id = ? AND client_id = ?`, tenantID, clientID))
 	if errors.Is(err, sql.ErrNoRows) {
 		return nil, store.ErrNotFound
 	}
