@@ -68,6 +68,7 @@ track order in the [parallel paths design](specs/2026-11-13-zeroauthy-parallel-p
 | O4 | 45c Infrastructure hardening | [spec](specs/2026-11-16-zeroauthy-infrastructure-hardening-design.md) | [plan](plans/2026-11-16-zeroauthy-plan-45c-infrastructure-hardening.md) |
 | O5 | 46 Release leftovers | [spec](specs/2026-11-16-zeroauthy-release-leftovers-design.md) | [plan](plans/2026-11-16-zeroauthy-plan-46-release-leftovers.md) |
 | S3 | 39e GitHub Enterprise recipes (2026-12-01; [record](2026-12-01-plan-39e-implementation-record.md)) | [spec](specs/2026-12-01-zeroauthy-github-enterprise-design.md) | [plan](plans/2026-12-01-zeroauthy-plan-39e-github-enterprise.md) |
+| C1 | Console loading states: a spinner wherever a GET fills the screen (designed 2026-12-12, not started) | [spec](specs/2026-12-12-zeroauthy-console-loading-states-design.md) | [plan](plans/2026-12-12-zeroauthy-console-loading-states.md) |
 | P2 | 48 Refresh tokens II (merged 2026-11-21, PR #73) | [spec](specs/2026-11-16-zeroauthy-refresh-tokens-ii-design.md) | [plan](plans/2026-11-16-zeroauthy-plan-48-refresh-tokens-ii.md) |
 
 P1 (Plan 35) and S1 (Plan 39a) are implemented and merged, and so are the items marked merged above. Still open: P6, A2, H1, M1, O1, O2, O4, O5 and X1 (maintainer-only).
