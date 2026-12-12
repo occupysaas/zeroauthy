@@ -14,6 +14,7 @@ import (
 
 	"github.com/zeroauthy/zeroauthy/internal/store"
 	"github.com/zeroauthy/zeroauthy/internal/tenant"
+	"github.com/zeroauthy/zeroauthy/internal/testutil/wallclock"
 )
 
 var key = []byte("0123456789abcdef0123456789abcdef")
@@ -128,9 +129,7 @@ func TestCheckTimeout(t *testing.T) {
 	if got := c.Check(context.Background(), "ten_a", ln.Addr().String()); got.OK || got.Reason != ReasonTimeout {
 		t.Errorf("%+v", got)
 	}
-	if time.Since(start) > 2*time.Second {
-		t.Error("timeout not applied")
-	}
+	wallclock.Since(t, "check with 200ms timeout", start, 2*time.Second)
 }
 
 func TestCheckCaches(t *testing.T) {

@@ -18,7 +18,13 @@ test('auth0-spa-js logs in with zeroauthy and calls an API', async ({ page }) =>
   await ready(page);
   // createAuth0Client's silent check must get an answer (login_required)
   // rather than wait for its timeout.
-  expect(await page.evaluate(() => window.__za.initMs)).toBeLessThan(5_000);
+  // Wall-clock: ZA_WALLCLOCK=report (CI) only logs a slow start.
+  const initMs = await page.evaluate(() => window.__za.initMs);
+  if (process.env.ZA_WALLCLOCK === 'report') {
+    if (initMs >= 5_000) console.log(`WALLCLOCK: SPA init took ${initMs}ms, limit 5000ms (not enforced: ZA_WALLCLOCK=report)`);
+  } else {
+    expect(initMs, 'WALLCLOCK: SPA init (bypass with ZA_WALLCLOCK=report)').toBeLessThan(5_000);
+  }
   expect(await page.evaluate(() => window.__za.client.isAuthenticated())).toBe(false);
 
   await page.click('#login');

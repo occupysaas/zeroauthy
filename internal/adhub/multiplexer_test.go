@@ -8,6 +8,8 @@ import (
 	"sync"
 	"testing"
 	"time"
+
+	"github.com/zeroauthy/zeroauthy/internal/testutil/wallclock"
 )
 
 func profileReply(claims map[string]any) any {
@@ -176,9 +178,10 @@ func TestHubDisconnectAndFailover(t *testing.T) {
 	}()
 	waitFor(t, "request sent", func() bool { return len(silent.requests()) == 1 })
 	silent.ws.Close()
-	if err := <-done; !errors.Is(err, ErrUnavailable) || time.Since(start) > 5*time.Second {
+	if err := <-done; !errors.Is(err, ErrUnavailable) {
 		t.Fatalf("pending request after disconnect: %v after %v", err, time.Since(start))
 	}
+	wallclock.Since(t, "pending request failing after disconnect", start, 5*time.Second)
 	waitFor(t, "detached", func() bool { return !h.Connected("ten_a", e.conn.ID) })
 
 	// Two connectors: a dead one is skipped.

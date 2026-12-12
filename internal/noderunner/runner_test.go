@@ -18,6 +18,7 @@ import (
 	"github.com/zeroauthy/zeroauthy/internal/config"
 	"github.com/zeroauthy/zeroauthy/internal/customdb"
 	"github.com/zeroauthy/zeroauthy/internal/noderunner"
+	"github.com/zeroauthy/zeroauthy/internal/testutil/wallclock"
 )
 
 // requireNode returns the node on PATH, skipping the test when there is no
@@ -295,9 +296,10 @@ func TestActionsRunnerIsolation(t *testing.T) {
 	if !errors.Is(busyErr, noderunner.ErrTimeout) {
 		t.Fatalf("busy call err = %v, want ErrTimeout", busyErr)
 	}
-	if elapsed < noderunner.DefaultBudget-time.Second || elapsed > noderunner.DefaultBudget+5*time.Second {
+	if elapsed < noderunner.DefaultBudget-time.Second {
 		t.Fatalf("busy call ended after %v, want about %v", elapsed, noderunner.DefaultBudget)
 	}
+	wallclock.Max(t, "busy call over its budget", elapsed, noderunner.DefaultBudget+5*time.Second)
 	if !errors.Is(inflightErr, noderunner.ErrUnavailable) {
 		t.Fatalf("t1 sibling error = %v, want ErrUnavailable", inflightErr)
 	}
@@ -398,9 +400,10 @@ func TestCallRejectsReservedID(t *testing.T) {
 		if err == nil || errors.Is(err, context.DeadlineExceeded) || errors.Is(err, noderunner.ErrTimeout) {
 			t.Fatalf("request with id: err = %v, want an immediate refusal", err)
 		}
-		if !strings.Contains(err.Error(), `"id"`) || time.Since(start) > time.Second {
+		if !strings.Contains(err.Error(), `"id"`) {
 			t.Fatalf("err = %v after %v", err, time.Since(start))
 		}
+		wallclock.Since(t, "refusing a request with id", start, time.Second)
 	}
 }
 

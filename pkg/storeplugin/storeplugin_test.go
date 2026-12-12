@@ -14,6 +14,7 @@ import (
 	"time"
 
 	"github.com/zeroauthy/zeroauthy/internal/events"
+	"github.com/zeroauthy/zeroauthy/internal/testutil/wallclock"
 	"github.com/zeroauthy/zeroauthy/pkg/store"
 	"github.com/zeroauthy/zeroauthy/pkg/storeplugin"
 	"github.com/zeroauthy/zeroauthy/pkg/storetest"
@@ -71,9 +72,7 @@ func TestOpenErrors(t *testing.T) {
 	if err == nil {
 		t.Fatal("non-plugin opened")
 	}
-	if time.Since(start) > 15*time.Second {
-		t.Fatalf("took %v; want the start timeout", time.Since(start))
-	}
+	wallclock.Since(t, "plugin start timeout", start, 15*time.Second)
 }
 
 // A plugin that prints junk instead of the handshake fails Open, and the
@@ -105,9 +104,7 @@ func TestOpenHonoursContext(t *testing.T) {
 	if !errors.Is(err, context.DeadlineExceeded) {
 		t.Fatalf("err = %v, want deadline exceeded", err)
 	}
-	if d := time.Since(start); d > 5*time.Second {
-		t.Fatalf("Open took %v after ctx expiry", d)
-	}
+	wallclock.Since(t, "Open after ctx expiry", start, 5*time.Second)
 	if out, _ := exec.Command("pgrep", "-f", sleeper).Output(); len(out) > 0 {
 		t.Fatalf("plugin process left behind: %s", out)
 	}

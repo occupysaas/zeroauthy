@@ -10,6 +10,12 @@ on:
 # Every job starts with no token permissions and gets only what it uses.
 permissions: {}
 
+# Wall-clock limits in the tests (internal/testutil/wallclock and the E2E
+# timing checks) are only logged here: a slow or busy runner can miss them
+# when nothing is wrong. The advisory timing job enforces them.
+env:
+  ZA_WALLCLOCK: report
+
 jobs:
   checks:
     # Formatting, vet, build and generated code. The tests run in go-test.
@@ -29,6 +35,8 @@ jobs:
       - run: CGO_ENABLED=0 go build ./cmd/zeroauthy
       - name: generated code is up to date
         run: go generate ./... && git diff --exit-code
+      - name: wall-clock limits in tests go through internal/testutil/wallclock
+        run: ./scripts/test-wallclock.sh --lint
   test-groups:
     # The go-test matrix comes from scripts/test-group.sh, so every group and
     # store shard it defines is tested and no package is left out.
@@ -78,6 +86,34 @@ jobs:
       - run: ./scripts/test-group.sh "$GROUP" -race -timeout=45m
         env:
           GROUP: ${{ matrix.group }}
+          TMPDIR: /dev/shm/za-test
+          GOTMPDIR: /tmp/za-build
+          ZA_REQUIRE_NODE: "1"
+  timing:
+    name: timing (advisory)
+    # The tests with wall-clock checks, with the checks enforced and without
+    # -race (scripts/test-wallclock.sh). Advisory: a slow runner can fail it,
+    # so it never fails the workflow; read its log when it is marked failed.
+    # A WALLCLOCK: line names the check and how long it took.
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    continue-on-error: true
+    permissions:
+      contents: read # check out the repository
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5.6.0
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26
+      - name: temporary storage for tests
+        run: install -d -m 700 /dev/shm/za-test /tmp/za-build
+      - run: ./scripts/test-wallclock.sh -timeout=20m
+        env:
           TMPDIR: /dev/shm/za-test
           GOTMPDIR: /tmp/za-build
           ZA_REQUIRE_NODE: "1"

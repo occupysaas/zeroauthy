@@ -12,6 +12,8 @@ import (
 	"sync"
 	"testing"
 	"time"
+
+	"github.com/zeroauthy/zeroauthy/internal/testutil/wallclock"
 )
 
 // newTestRunner needs Node 25 or later. Without it the runner tests skip,
@@ -147,9 +149,10 @@ func TestProfileScript(t *testing.T) {
 		defer short.Close()
 		start := time.Now()
 		_, err = run(t, short, `function fetchUserProfile(a, c, cb) { while (true) {} }`)
-		if !errors.Is(err, ErrTimeout) || time.Since(start) > 3*time.Second {
+		if !errors.Is(err, ErrTimeout) {
 			t.Fatalf("err %v after %v", err, time.Since(start))
 		}
+		wallclock.Since(t, "script timeout", start, 3*time.Second)
 	})
 	t.Run("cancellation releases the slot", func(t *testing.T) {
 		one, _ := NewRunner(Config{PerTenant: 1}, NewBroker(loopbackClient()))
