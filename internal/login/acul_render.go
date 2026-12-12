@@ -3,6 +3,8 @@ package login
 import (
 	"net/http"
 
+	"github.com/zeroauthy/zeroauthy/internal/store"
+
 	"github.com/zeroauthy/zeroauthy/internal/acul"
 	"github.com/zeroauthy/zeroauthy/internal/secrets"
 	"github.com/zeroauthy/zeroauthy/internal/ui"
@@ -21,7 +23,7 @@ func (h *Handlers) aculRenderer(r *http.Request, f *flow) ui.AdvancedRenderer {
 		if v.Screen == "" {
 			return false
 		}
-		client, _ := h.Store.Clients().Get(ctx, f.res.Tenant.ID, f.txn.ClientID)
+		client, _ := h.Store.Clients().Get(store.WithReplicaReads(ctx), f.res.Tenant.ID, f.txn.ClientID)
 		cfg, err := acul.Select(ctx, h.Store, f.res.Tenant.ID, v.Screen, client, f.org.Org, r.Host)
 		if err != nil || cfg == nil {
 			return false

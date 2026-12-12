@@ -378,3 +378,11 @@ func TestSensitiveKeyHostingToken(t *testing.T) {
 		t.Fatal("domains_token is not treated as sensitive")
 	}
 }
+
+func TestSensitiveKeyDSN(t *testing.T) {
+	for _, k := range []string{"dsn", "replica_dsn", "ReplicaDSN", "storage.replica_dsn"} {
+		if !logscrub.SensitiveKey(k) {
+			t.Errorf("SensitiveKey(%q) = false", k)
+		}
+	}
+}
