@@ -110,6 +110,16 @@ await request('/api/v2/connections/' + conn.id + '/clients', {method:'PATCH', he
 await login(second);
 await transition('healthy', 5000, () => replay(false));
 await login(second);
-await transition('unreachable', 15000, () => execFileSync(RT, ['stop', '-t', '0', READER], {stdio:'ignore'}));
+// Podman's stop can report an error (exit 125) after killing the container;
+// what matters is that the replica is down, so check its state instead.
+function stopReader() {
+  try {
+    execFileSync(RT, ['stop', '-t', '0', READER], {stdio: ['ignore', 'ignore', 'inherit']});
+  } catch (err) {
+    const running = execFileSync(RT, ['inspect', '-f', '{{.State.Running}}', READER], {encoding: 'utf8'}).trim();
+    if (running !== 'false') throw err;
+  }
+}
+await transition('unreachable', 15000, stopReader);
 await login(second);
 console.log(DB + ': hosted login and token exchange passed on fresh data, during lag, after recovery, and with the replica stopped');
