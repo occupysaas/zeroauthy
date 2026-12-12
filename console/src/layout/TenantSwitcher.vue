@@ -8,7 +8,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from 'reka-ui'
-import { computed, onUnmounted, ref } from 'vue'
+import { computed, onUnmounted, ref, useTemplateRef } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useServices, useTenant } from '../context'
 import { useTenantsStore } from '../stores/tenants'
@@ -27,6 +27,8 @@ const shownName = computed(() => (tenant.value?.reserved ? t('tenantAdmin.adminT
 const route = useRoute()
 const router = useRouter()
 const creating = ref(false)
+// The menu item that opened the dialog is gone by the time it closes.
+const trigger = useTemplateRef('trigger')
 
 // switchTo keeps the section (home or applications) when it can.
 function switchTo(name: string) {
@@ -37,7 +39,7 @@ function switchTo(name: string) {
 
 <template>
   <DropdownMenuRoot>
-    <DropdownMenuTrigger class="inline-flex min-w-0 items-center gap-1.5 cursor-pointer rounded border border-transparent bg-header-chip px-3 py-1 font-sans text-header-text hover:border-header-text" :aria-label="t('switchTenantCurrent', { name: shownName })">
+    <DropdownMenuTrigger ref="trigger" class="inline-flex min-w-0 items-center gap-1.5 cursor-pointer rounded border border-transparent bg-header-chip px-3 py-1 font-sans text-header-text hover:border-header-text" :aria-label="t('switchTenantCurrent', { name: shownName })">
       <span class="opacity-70 max-md:hidden">{{ t('tenantLabel') }}</span>
       <strong class="truncate max-md:max-w-24">{{ shownName }}</strong>
       <span aria-hidden="true">▾</span>
@@ -64,5 +66,5 @@ function switchTo(name: string) {
       </DropdownMenuContent>
     </DropdownMenuPortal>
   </DropdownMenuRoot>
-  <CreateTenantDialog v-model:open="creating" />
+  <CreateTenantDialog v-model:open="creating" @dismissed="trigger?.$el.focus()" />
 </template>

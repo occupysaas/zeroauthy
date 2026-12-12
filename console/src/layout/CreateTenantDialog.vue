@@ -14,6 +14,9 @@ import { cleanDomains, domainProblems } from '../tenants/domains'
 const { t } = useI18n()
 
 const open = defineModel<boolean>('open', { required: true })
+const emit = defineEmits<{ dismissed: [] }>()
+// Successful creation leaves focus to the new tenant's page heading.
+let createdTenant = false
 const { api } = useServices()
 const tenants = useTenantsStore()
 const router = useRouter()
@@ -28,6 +31,7 @@ const invalid = computed(() => !domains.value[0]?.trim() || domainProblems(domai
 
 watch(open, (v) => {
   if (v) {
+    createdTenant = false
     name.value = ''
     domains.value = ['']
     error.value = ''
@@ -39,6 +43,7 @@ async function submit() {
   error.value = ''
   try {
     const created = await tenants.create(api, { name: name.value.trim(), domains: cleanDomains(domains.value) })
+    createdTenant = true
     open.value = false
     await router.push({ name: 'home', params: { tenant: created.name } })
   } catch (e) {
@@ -50,7 +55,7 @@ async function submit() {
 </script>
 
 <template>
-  <Modal v-model:open="open" :title="t('createTenant')">
+  <Modal v-model:open="open" :title="t('createTenant')" @closed="!createdTenant && emit('dismissed')">
     <form class="stack" novalidate @submit.prevent="submit">
       <Banner v-if="error" kind="error">{{ error }}</Banner>
       <Field id="tenant-name" :label="t('tenantName')" :hint="t('tenantNameHint')">
