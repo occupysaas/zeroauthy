@@ -6,6 +6,13 @@ All notable changes to zeroauthy are recorded here. The format follows
 
 ## [Unreleased]
 
+### Security
+
+- Go 1.27.5 (building from source needs it) fixes GO-2026-7037, GO-2026-7038,
+  GO-2026-7039 and GO-2026-7049 in `net/http`, `mime/multipart` and
+  `encoding/json`; `golang.org/x/net` v0.64.0 fixes GO-2026-7051 and
+  GO-2026-7052.
+
 ## [1.0.0-rc.3.2]
 
 A point release on rc.3.1: accessibility fixes in the console and on the
