@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { Role, SystemTenant } from '../../api/client'
@@ -20,6 +21,6 @@ function assign(method: 'POST' | 'DELETE', id = roleId.value) {
 <template>
   <div class="stack"><p>{{ t('orgs.roleLimit') }}</p><Banner v-if="error" kind="error">{{ error }} <Button :disabled="busy" @click="load">{{ t('retry') }}</Button></Banner><Banner v-if="reloadRequired" kind="error">{{ t('orgs.uncertain') }}</Banner>
     <form class="row" @submit.prevent="assign('POST')"><Field id="organization-role-id" :label="t('orgs.roleID')"><input id="organization-role-id" v-model="roleId" required /></Field><Button type="submit" :disabled="busy || reloadRequired || !roleId || total >= 50">{{ t('orgs.assignRole') }}</Button></form>
-    <p v-if="loading" role="status">{{ t('loading') }}</p><template v-else><p v-if="!roles.length">{{ t('orgs.noRoles') }}</p><div v-for="role in roles" :key="role.id" class="row"><span>{{ role.name }}</span><code>{{ role.id }}</code><Button variant="danger" :disabled="busy || reloadRequired" @click="assign('DELETE', role.id)">{{ t('orgs.removeRole') }}</Button></div><Pager :page="page" :total="total" :busy="busy" @change="goto" /></template>
+    <Spinner v-if="loading" /><template v-else><p v-if="!roles.length">{{ t('orgs.noRoles') }}</p><div v-for="role in roles" :key="role.id" class="row"><span>{{ role.name }}</span><code>{{ role.id }}</code><Button variant="danger" :disabled="busy || reloadRequired" @click="assign('DELETE', role.id)">{{ t('orgs.removeRole') }}</Button></div><Pager :page="page" :total="total" :busy="busy" @change="goto" /></template>
   </div>
 </template>

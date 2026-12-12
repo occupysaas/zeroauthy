@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { OrganizationInvitation, OrganizationInvitationCreate, SystemTenant } from '../../api/client'
@@ -37,6 +38,6 @@ function goto(next: number) { page.value = next; void load() }
  <Field id="invitation-app-metadata" :label="t('orgs.appMetadata')"><textarea id="invitation-app-metadata" v-model="appMetadata" /></Field><Field id="invitation-user-metadata" :label="t('orgs.userMetadata')"><textarea id="invitation-user-metadata" v-model="userMetadata" /></Field>
  <Button type="submit" :disabled="blocked">{{ t('orgs.createInvitation') }}</Button><span role="status">{{ status }}</span></form>
  <section v-if="url" class="card stack"><p>{{ t('orgs.expiresAt') }} {{ expires }}</p><Field id="invitation-url" :label="t('orgs.invitationURL')"><input id="invitation-url" :value="url" readonly /></Field><Button @click="copy">{{ t('orgs.copyInvitation') }}</Button></section>
- <p v-if="loading" role="status">{{ t('loading') }}</p><section v-for="entry in entries" :key="entry.id" class="card row"><span>{{ entry.invitee?.email }} — {{ entry.expires_at }}</span><code>{{ entry.roles?.join(', ') }}</code><Button variant="danger" :disabled="blocked" @click="remove(entry.id)">{{ t('orgs.revokeInvitation') }}</Button></section><div class="row"><Button :disabled="blocked || page === 0" @click="goto(page - 1)">{{ t('previous') }}</Button><Button :disabled="blocked || total < 20" @click="goto(page + 1)">{{ t('next') }}</Button></div>
+ <Spinner v-if="loading" /><section v-for="entry in entries" :key="entry.id" class="card row"><span>{{ entry.invitee?.email }} — {{ entry.expires_at }}</span><code>{{ entry.roles?.join(', ') }}</code><Button variant="danger" :disabled="blocked" @click="remove(entry.id)">{{ t('orgs.revokeInvitation') }}</Button></section><div class="row"><Button :disabled="blocked || page === 0" @click="goto(page - 1)">{{ t('previous') }}</Button><Button :disabled="blocked || total < 20" @click="goto(page + 1)">{{ t('next') }}</Button></div>
  </div>
 </template>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import LoadingRegion from '../../ui/LoadingRegion.vue'
 import { ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ApiError, type Organization } from '../../api/client'
@@ -32,11 +33,11 @@ onModalClosed(load)
     <Field id="organization-parser" :label="t('orgs.parser')"><select id="organization-parser" v-model="parser" :disabled="legacy"><option value="lucene">Lucene</option><option value="scim">SCIM</option></select></Field>
     <p v-if="legacy">{{ t('orgs.legacySearch') }}</p>
     <Banner v-if="error" kind="error">{{ error }} <Button @click="load">{{ t('retry') }}</Button></Banner>
-    <p v-else-if="loading" role="status">{{ t('loading') }}</p>
-    <template v-else><p v-if="!organizations.length" class="card empty">{{ t('orgs.empty') }}</p>
-      <table v-else class="data"><thead><tr><th>{{ t('orgs.name') }}</th><th>{{ t('orgs.displayName') }}</th></tr></thead><tbody><tr v-for="org in organizations" :key="org.id"><td><RouterLink :to="{ name: 'organization', params: { tenant: tenant.name, id: org.id } }">{{ org.name }}</RouterLink></td><td>{{ org.display_name }}</td></tr></tbody></table>
-      <div class="row"><Button :disabled="loading || !from" @click="goto('')">{{ t('orgs.firstPage') }}</Button><Button :disabled="loading || !next" @click="goto(next)">{{ t('next') }}</Button></div>
-    </template>
+    <LoadingRegion v-else :loading="loading" :loaded="organizations.length > 0">
+      <p v-if="!organizations.length" class="card empty">{{ t('orgs.empty') }}</p>
+        <table v-else class="data"><thead><tr><th>{{ t('orgs.name') }}</th><th>{{ t('orgs.displayName') }}</th></tr></thead><tbody><tr v-for="org in organizations" :key="org.id"><td><RouterLink :to="{ name: 'organization', params: { tenant: tenant.name, id: org.id } }">{{ org.name }}</RouterLink></td><td>{{ org.display_name }}</td></tr></tbody></table>
+        <div class="row"><Button :disabled="loading || !from" @click="goto('')">{{ t('orgs.firstPage') }}</Button><Button :disabled="loading || !next" @click="goto(next)">{{ t('next') }}</Button></div>
+    </LoadingRegion>
     <RouterView />
   </div><Banner v-else kind="error">{{ t('unknownTenant') }}</Banner>
 </template>

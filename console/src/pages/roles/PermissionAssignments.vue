@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { Permission, ResourceServer, SystemTenant } from '../../api/client'
@@ -121,7 +122,7 @@ function direct(p: Permission) {
     <Banner v-if="error" kind="error"
       >{{ error }} <Button @click="load">{{ t('retry') }}</Button></Banner
     >
-    <p v-else-if="loading" role="status">{{ t('loading') }}</p>
+    <Spinner v-else-if="loading" />
     <template v-else
       ><p v-if="permissions.length === 0" class="card empty">{{ t('rbac.noPermissions') }}</p>
       <table v-else class="data">

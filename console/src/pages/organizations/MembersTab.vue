@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { OrganizationMember, SystemTenant, User } from '../../api/client'
@@ -34,10 +35,10 @@ async function membership(method: 'POST' | 'DELETE', userId: string) {
   <div class="stack"><p>{{ t('orgs.membershipHint') }}</p>
     <Banner v-if="error" kind="error">{{ error }} <Button :disabled="busy" @click="load">{{ t('retry') }}</Button></Banner><Banner v-if="reloadRequired" kind="error">{{ t('orgs.uncertain') }}</Banner>
     <form class="card row" @submit.prevent="search()"><Field id="organization-user-search" :label="t('orgs.userSearch')"><input id="organization-user-search" v-model="query" type="search" /></Field><Button type="submit" :disabled="searching">{{ t('orgs.search') }}</Button></form>
-    <Banner v-if="searchError" kind="error">{{ searchError }}</Banner><p v-if="searching" role="status">{{ t('loading') }}</p>
+    <Banner v-if="searchError" kind="error">{{ searchError }}</Banner><Spinner v-if="searching" />
     <div v-for="user in users" :key="user.user_id" class="card row"><span>{{ user.name || user.email || user.user_id }}</span><code>{{ user.user_id }}</code><Button :disabled="busy || reloadRequired || members.some(m => m.user_id === user.user_id)" @click="membership('POST', user.user_id!)">{{ t('orgs.addMember') }}</Button></div>
     <Pager v-if="userTotal" :page="userPage" :total="userTotal" :busy="searching" @change="search" />
-    <p v-if="loading" role="status">{{ t('loading') }}</p><template v-else><p v-if="!members.length">{{ t('orgs.noMembers') }}</p>
+    <Spinner v-if="loading" /><template v-else><p v-if="!members.length">{{ t('orgs.noMembers') }}</p>
       <div v-for="member in members" :key="member.user_id" class="card row"><RouterLink :to="{ name: 'user', params: { tenant: tenant.name, id: member.user_id } }">{{ member.name || member.email || member.user_id }}</RouterLink><code>{{ member.user_id }}</code><Button :disabled="busy" @click="selected = member.user_id!">{{ t('orgs.memberRoles') }}</Button><Button variant="danger" :disabled="busy || reloadRequired" @click="membership('DELETE', member.user_id!)">{{ t('orgs.removeMember') }}</Button></div>
       <Pager :page="page" :total="total" :busy="busy" @change="goto" />
     </template>
