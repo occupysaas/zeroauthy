@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../../ui/Spinner.vue'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import type { Connection, ConnectionKey, SystemTenant } from '../../../api/client'
 import { errorMessage, useServices } from '../../../context'
@@ -28,7 +29,7 @@ async function write(rotate: boolean) {
 async function copy(cert: string) { try { await navigator.clipboard.writeText(cert) } catch { error.value = 'Could not copy the certificate. Select and copy the public certificate below.' } }
 </script>
 <template>
- <section class="stack" aria-label="Connection keys"><Banner v-if="error" kind="error">{{ error }}</Banner><p v-if="loading" role="status">Loading public certificates…</p><p>Register a public certificate with your identity provider before switching authentication or encryption settings. Private keys stay on the server.</p>
+ <section class="stack" aria-label="Connection keys"><Banner v-if="error" kind="error">{{ error }}</Banner><Spinner v-if="loading" label="Loading public certificates…" /><p>Register a public certificate with your identity provider before switching authentication or encryption settings. Private keys stay on the server.</p>
  <Field id="enterprise-key-use" label="Key use"><select id="enterprise-key-use" v-model="use"><option value="signing">Signing</option><option value="encryption">Encryption</option></select></Field><Field id="enterprise-key-algorithm" label="Algorithm"><select id="enterprise-key-algorithm" v-model="algorithm"><option v-for="alg in algorithms" :key="alg">{{ alg }}</option></select></Field>
  <div class="row"><Button data-testid="create-keys" :disabled="loading || busy || tenant.seeded" @click="write(false)">Create keys</Button><Button data-testid="rotate-keys" :disabled="loading || busy || tenant.seeded" @click="confirm = true">Rotate keys</Button></div>
  <p v-if="!loading && !keys.length">No connection keys have been created.</p>
