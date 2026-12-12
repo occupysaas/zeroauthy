@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"github.com/zeroauthy/zeroauthy/internal/store"
+	"github.com/zeroauthy/zeroauthy/internal/testutil/wallclock"
 )
 
 // slowReplicaPair opens two SQLite databases, a primary and a stand-in
@@ -65,9 +66,7 @@ func TestReplicaQueryTimeoutFallsBack(t *testing.T) {
 	if !slices.Equal(got, []string{"primary", "primary"}) {
 		t.Fatalf("got %q, want both rows from the primary", got)
 	}
-	if took := time.Since(start); took > 3*time.Second {
-		t.Fatalf("read took %s; the replica timeout did not apply", took)
-	}
+	wallclock.Max(t, "replica read past replicaQueryTimeout", time.Since(start), 3*time.Second)
 	if !s.rs.usable() {
 		t.Fatal("a slow statement marked the replica down")
 	}

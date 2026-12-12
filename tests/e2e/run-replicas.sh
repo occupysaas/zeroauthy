@@ -66,12 +66,19 @@ export ZEROAUTHY_SECURITY__MASTER_KEY
 ZEROAUTHY_SECURITY__MASTER_KEY=$(openssl rand -base64 32)
 wait_for() {
     local label=$1; shift
-    for ((i=0;i<180;i++)); do
+    for ((i=0;i<300;i++)); do
         if "$@" >/dev/null 2>&1; then return; fi
         if [[ -n $pid ]] && ! kill -0 "$pid" 2>/dev/null; then break; fi
         sleep 1
     done
-    echo "replicas: $DB $label unavailable" >&2; return 1
+    echo "replicas: $DB $label unavailable" >&2
+    "$RT" ps -a --format '{{.Names}} {{.Status}}' >&2 || true
+    for c in "$writer" "$READER"; do
+        echo "--- $c (last 60 lines)" >&2
+        "$RT" logs --tail 60 "$c" >&2 2>&1 || true
+    done
+    if [[ -n ${SERVER_LOG:-} && -s $SERVER_LOG ]]; then echo "--- server" >&2; tail -40 "$SERVER_LOG" >&2; fi
+    return 1
 }
 mysql_query() {
     "$RT" exec "$1" sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec mysql -h127.0.0.1 -uroot -N -e "$1"' sh "$2"
