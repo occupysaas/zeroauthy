@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { TabsContent, TabsList, TabsRoot, TabsTrigger } from 'reka-ui'
 import { ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -62,7 +63,7 @@ const deleteConnectionProfile = (id: string) => run(() => api.deleteConnectionPr
     </PageHeader>
     <p class="muted">{{ t('ssso.intro') }}</p>
     <Banner v-if="error" kind="error">{{ error }}</Banner>
-    <p v-if="loading" role="status">{{ t('loading') }}</p>
+    <Spinner v-if="loading" />
     <TabsRoot v-else v-model="tab">
       <TabsList class="tabs" :aria-label="t('ssso.title')">
         <TabsTrigger class="tab" value="profiles">{{ t('ssso.profiles') }}</TabsTrigger>

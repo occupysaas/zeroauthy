@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
@@ -190,10 +191,11 @@ async function remove() {
   <RouteModal v-if="tenant" :title="domain?.domain ?? t('customDomain.title')" back="custom-domains" wide>
     <Banner v-if="error" kind="error">{{ error }}</Banner>
     <Banner v-if="notice" kind="info">{{ notice }}</Banner>
+    <Spinner v-if="!domain && !error" />
     <template v-if="domain">
       <ProxySecret v-if="secret" :secret="secret" @done="secret = ''" />
       <dl>
-        <dt>{{ t('customDomain.status') }}</dt><dd>{{ statusLabel(t, domain.status) }}</dd>
+        <dt>{{ t('customDomain.status') }}</dt><dd>{{ statusLabel(t, domain.status) }}<Spinner v-if="domain.status === 'pending_verification'" size="sm" data-background /></dd>
         <dt>{{ t('customDomain.verification') }}</dt>
         <dd>{{ verificationLabel(t, domain.verification?.status) }}<span v-if="domain.verification?.error_msg"> — {{ domain.verification.error_msg }}</span></dd>
         <template v-if="certificate">

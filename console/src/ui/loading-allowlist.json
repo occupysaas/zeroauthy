@@ -2,15 +2,6 @@
   "pages/actions/ActionsLogs.vue": "pending: plan console-loading-states Task 11",
   "pages/actions/Execution.vue": "pending: plan console-loading-states Task 11",
   "pages/actions/ExecutionView.vue": "pending: plan console-loading-states Task 11",
-  "pages/branding/Editor.vue": "pending: plan console-loading-states Task 10",
-  "pages/branding/PhoneProviders.vue": "pending: plan console-loading-states Task 10",
-  "pages/branding/PhoneTemplates.vue": "pending: plan console-loading-states Task 10",
-  "pages/branding/Rendering.vue": "pending: plan console-loading-states Task 10",
-  "pages/custom-domains/CustomDomains.vue": "pending: plan console-loading-states Task 10",
-  "pages/custom-domains/DomainDetail.vue": "pending: plan console-loading-states Task 10",
-  "pages/emails/Preview.vue": "pending: plan console-loading-states Task 10",
-  "pages/emails/Provider.vue": "pending: plan console-loading-states Task 10",
-  "pages/emails/Templates.vue": "pending: plan console-loading-states Task 10",
   "pages/event-streams/Deliveries.vue": "pending: plan console-loading-states Task 11",
   "pages/event-streams/StreamEdit.vue": "pending: plan console-loading-states Task 11",
   "pages/event-streams/StreamsList.vue": "pending: plan console-loading-states Task 11",
@@ -22,7 +13,5 @@
   "pages/log-streams/StreamsList.vue": "pending: plan console-loading-states Task 11",
   "pages/logs/LogDetail.vue": "pending: plan console-loading-states Task 11",
   "pages/logs/LogsList.vue": "pending: plan console-loading-states Task 11",
-  "pages/self-service/Detail.vue": "pending: plan console-loading-states Task 10",
-  "pages/self-service/List.vue": "pending: plan console-loading-states Task 10",
   "pages/apis/PermissionsTab.vue": "write flow: reads affected grants while saving, behind the busy Save button"
 }

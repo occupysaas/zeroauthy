@@ -1,0 +1,37 @@
+import { afterEach, describe, expect, it } from 'vitest'
+import { expectLoadingStates, mountAt, openTab } from '../../test/mount'
+import Branding from './Branding.vue'
+import PhoneProviders from './PhoneProviders.vue'
+import PhoneTemplates from './PhoneTemplates.vue'
+import Emails from '../emails/Emails.vue'
+import CustomDomains from '../custom-domains/CustomDomains.vue'
+import DomainDetail from '../custom-domains/DomainDetail.vue'
+import SelfServiceList from '../self-service/List.vue'
+import SelfServiceDetail from '../self-service/Detail.vue'
+
+afterEach(() => { document.body.innerHTML = '' })
+
+const active = '[role=tabpanel][data-state=active]'
+const tab = (name: string) => ({ within: active, open: () => openTab(name) })
+
+describe('branding, email, domain and self-service loading states', () => {
+  it('Universal Login editor', () => expectLoadingStates(Branding, '/t/acme/branding', { within: active }))
+  it.each(['Prompts', 'Rendering'])('branding %s tab', (name) => expectLoadingStates(Branding, '/t/acme/branding', tab(name)))
+  it('phone providers', () => expectLoadingStates(PhoneProviders, '/t/acme/phone-providers'))
+  it('phone templates', () => expectLoadingStates(PhoneTemplates, '/t/acme/phone-templates'))
+  it('email provider', () => expectLoadingStates(Emails, '/t/acme/emails', { within: active }))
+  it.each(['Templates', 'Preview and test'])('email %s tab', (name) => expectLoadingStates(Emails, '/t/acme/emails', tab(name)))
+  it('custom domains', () => expectLoadingStates(CustomDomains, '/t/acme/custom-domains'))
+  it('custom domain detail', () => expectLoadingStates(DomainDetail, '/t/acme/custom-domains/cd_1'))
+  it('self-service profiles', () => expectLoadingStates(SelfServiceList, '/t/acme/self-service'))
+  // One read fills both self-service tabs, behind one spinner.
+  it('self-service profile detail', () => expectLoadingStates(SelfServiceDetail, '/t/acme/self-service/ssp_1'))
+
+  // Verification is polled in the background: a small spinner by the status
+  // while the domain is pending, none once it is ready.
+  it.each([['pending_verification', true], ['ready', false]] as const)('domain %s shows background spinner: %s', async (status, shown) => {
+    const { wrapper } = await mountAt(DomainDetail, '/t/acme/custom-domains/cd_1', () => ({ status: 200, body: { custom_domain_id: 'cd_1', domain: 'login.acme.test', primary: false, status, type: 'self_managed_certs', verification: { methods: [] } } }))
+    expect(document.body.querySelector('.spinner-sm[role=status][data-background]') !== null).toBe(shown)
+    wrapper.unmount()
+  })
+})
