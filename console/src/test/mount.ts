@@ -42,16 +42,18 @@ const held = () => new Promise<Reply>(() => {})
 // expectLoadingStates checks a page's loading states at path: while the
 // reads that hold matches are unanswered a spinner shows (inside within, if
 // given); once they fail, none is left. Other calls get reply.
-export async function expectLoadingStates(page: Component, path: string, opts: { hold?: (c: Call) => boolean; reply?: (c: Call) => Reply | Promise<Reply>; within?: string } = {}) {
+export async function expectLoadingStates(page: Component, path: string, opts: { hold?: (c: Call) => boolean; reply?: (c: Call) => Reply | Promise<Reply>; within?: string; open?: () => void | Promise<void> } = {}) {
   const hold = opts.hold ?? (() => true)
   const reply = opts.reply ?? (() => apiError(500, 'server_error', 'down'))
   const waiting = await mountAt(page, path, (c) => (c.method === 'GET' && hold(c) ? held() : reply(c)))
+  if (opts.open) { await opts.open(); await flushPromises() }
   const scope = opts.within ? waiting.wrapper.find(opts.within) : waiting.wrapper
   expect(scope.exists(), `${opts.within} at ${path}`).toBe(true)
   expect(scope.find('.spinner[role="status"]').exists(), `spinner while loading ${path}`).toBe(true)
   waiting.wrapper.unmount()
   document.body.innerHTML = ''
   const failed = await mountAt(page, path, (c) => (c.method === 'GET' && hold(c) ? apiError(500, 'server_error', 'down') : reply(c)))
+  if (opts.open) { await opts.open(); await flushPromises() }
   expect(spinners(), `spinner after a failed read at ${path}`).toEqual([])
   failed.wrapper.unmount()
   document.body.innerHTML = ''
@@ -114,4 +116,38 @@ export async function chooseStrategy(w: Pick<VueWrapper, 'get'>, strategy: strin
   await flushPromises()
   await w.get(`[role=option][data-strategy="${strategy}"]`).trigger('click')
   await flushPromises()
+}
+
+// openTab selects the tab named name, as a pointer would.
+export function openTab(name: string) {
+  const trigger = Array.from(document.body.querySelectorAll<HTMLElement>('[role="tab"]')).find((x) => x.textContent?.trim() === name)
+  if (!trigger) throw new Error(`no tab ${name}`)
+  trigger.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }))
+  trigger.focus()
+}
+
+// expectReloadKeepsRows checks a paged list: after the first page shows,
+// going to the next page keeps the rows on screen, dimmed under a spinner
+// with aria-busy, until the next page arrives.
+export async function expectReloadKeepsRows(page: Component, path: string, rows: (c: Call, n: number) => Reply, next: string) {
+  let n = 0
+  let release: (() => void) | undefined
+  const { wrapper } = await mountAt(page, path, (c) => {
+    if (c.method !== 'GET') return { status: 404 }
+    n++
+    if (n === 1) return rows(c, n)
+    return new Promise<Reply>((r) => { release = () => r(rows(c, n)) })
+  })
+  expect(wrapper.findAll('tbody tr').length).toBeGreaterThan(0)
+  await wrapper.findAll('button').find((b) => b.text() === next)!.trigger('click')
+  await flushPromises()
+  const region = wrapper.get('[aria-busy="true"]')
+  expect(region.findAll('tbody tr').length).toBeGreaterThan(0)
+  expect(region.find('.loading-content.is-dimmed').exists()).toBe(true)
+  expect(region.find('.loading-overlay .spinner[role="status"]').exists()).toBe(true)
+  release!()
+  await flushPromises()
+  expect(wrapper.find('[aria-busy="true"]').exists()).toBe(false)
+  expect(spinners()).toEqual([])
+  wrapper.unmount()
 }

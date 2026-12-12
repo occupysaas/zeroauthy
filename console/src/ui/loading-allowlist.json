@@ -11,18 +11,6 @@
   "pages/actions/modules/ModuleEditor.vue": "pending: plan console-loading-states Task 9",
   "pages/actions/modules/ModuleLibrary.vue": "pending: plan console-loading-states Task 9",
   "pages/actions/modules/ModuleVersions.vue": "pending: plan console-loading-states Task 9",
-  "pages/apis/ClientsTab.vue": "pending: plan console-loading-states Task 4",
-  "pages/apis/Detail.vue": "pending: plan console-loading-states Task 4",
-  "pages/apis/List.vue": "pending: plan console-loading-states Task 4",
-  "pages/apis/PermissionsTab.vue": "pending: plan console-loading-states Task 4",
-  "pages/applications/AdvancedTab.vue": "pending: plan console-loading-states Task 4",
-  "pages/applications/ApisTab.vue": "pending: plan console-loading-states Task 4",
-  "pages/applications/ConnectionsTab.vue": "pending: plan console-loading-states Task 4",
-  "pages/applications/CredentialsTab.vue": "pending: plan console-loading-states Task 4",
-  "pages/applications/Detail.vue": "pending: plan console-loading-states Task 4",
-  "pages/applications/List.vue": "pending: plan console-loading-states Task 4",
-  "pages/applications/QuickStart.vue": "pending: plan console-loading-states Task 4",
-  "pages/applications/RefreshTokensTab.vue": "pending: plan console-loading-states Task 4",
   "pages/attack-protection/AttackProtection.vue": "pending: plan console-loading-states Task 8",
   "pages/branding/Editor.vue": "pending: plan console-loading-states Task 10",
   "pages/branding/PhoneProviders.vue": "pending: plan console-loading-states Task 10",
@@ -107,5 +95,6 @@
   "pages/users/RolesTab.vue": "pending: plan console-loading-states Task 6",
   "pages/users/SessionsTab.vue": "pending: plan console-loading-states Task 6",
   "pages/users/TicketDialog.vue": "pending: plan console-loading-states Task 6",
-  "pages/users/UserMfa.vue": "pending: plan console-loading-states Task 6"
+  "pages/users/UserMfa.vue": "pending: plan console-loading-states Task 6",
+  "pages/apis/PermissionsTab.vue": "write flow: reads affected grants while saving, behind the busy Save button"
 }

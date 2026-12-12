@@ -46,6 +46,6 @@ describe('loading guard', () => {
   })
 
   it('gives every allowlist entry a reason', () => {
-    expect(Object.entries(allowed).filter(([, why]) => !/^(pending: plan console-loading-states Task \d+|data from parent: \S+\.vue)/.test(why))).toEqual([])
+    expect(Object.entries(allowed).filter(([, why]) => !/^(pending: plan console-loading-states Task \d+|data from parent: \S+\.vue|write flow: .+)/.test(why))).toEqual([])
   })
 })
