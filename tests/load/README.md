@@ -1,6 +1,12 @@
 # Login load test
 
-From the repository root, run a 30-second smoke step with two concurrent users:
+Load and performance tests run in BlazeMeter only (see [BlazeMeter](#blazemeter)).
+They never run in CI: shared GitHub Actions runners give numbers too noisy to
+compare. The local driver below is a smoke check that `login.jmx` still completes
+a login against the current code; its numbers are not performance results,
+because the load generator, servers and databases share one machine.
+
+From the repository root, check the plan with a 30-second step of two users:
 
 ```sh
 tests/load/run-trial.sh --db postgres --steps 2 --step-seconds 30
@@ -33,8 +39,7 @@ transactions, excluding iterations interrupted by the scheduler. Use the
 use the change in Podman's cumulative CPU counters over the login window (one
 fully utilized core is 100%). Each step also has the raw JTL, CPU samples,
 and an HTML dashboard. For the smoke steps require zero errors and positive
-throughput in every row. All containers share the machine. Results are suitable
-for comparing these runs on that machine. Keep the ignored `out/` directory
+throughput in every row. Keep the ignored `out/` directory
 private: it also contains the generated users CSV, client credentials, TLS key
 and database credentials.
 

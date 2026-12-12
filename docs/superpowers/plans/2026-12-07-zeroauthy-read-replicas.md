@@ -212,6 +212,8 @@
 
 ### Task 9: Trial run and `docs/performance.md`
 
+> **Superseded 2026-12-12 (maintainer):** JMeter is for load testing in BlazeMeter only, and performance tests don't belong in local or CI test runs. No local trial and no `docs/performance.md`; `tests/load/run-trial.sh` stays as a smoke check of `login.jmx`. BlazeMeter runs are the maintainer's.
+
 **Files:**
 - Create: `docs/performance.md`
 - Modify: `README.md` (one link, no number)

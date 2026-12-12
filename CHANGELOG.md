@@ -17,8 +17,8 @@ All notable changes to zeroauthy are recorded here. The format follows
   the `replica_heartbeats` table.
 - `storage.max_open_conns` sets the database connection pool size
   (default 20, as before).
-- A JMeter login load test and a local podman stack in `tests/load/`, with
-  a first trial in [performance](docs/performance.md).
+- A JMeter login load test in `tests/load/` for BlazeMeter, with a local
+  podman stack that checks the test plan still works (not a benchmark).
 
 ### Security
 
