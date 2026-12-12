@@ -110,9 +110,18 @@ await request('/api/v2/connections/' + conn.id + '/clients', {method:'PATCH', he
 await login(second);
 await transition('healthy', 5000, () => replay(false));
 await login(second);
-// Podman's stop can report an error (exit 125) after killing the container;
-// what matters is that the replica is down, so check its state instead.
+// On CI, SIGKILL from `podman stop` has left mysqld running ("given PID did
+// not die within timeout"), so MySQL is shut down from inside first, which
+// closes its listeners. Either way, what matters is that the replica is down.
 function stopReader() {
+  if (DB === 'mysql') {
+    try {
+      execFileSync(RT, ['exec', READER, 'sh', '-ec', 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -h127.0.0.1 -uroot -e SHUTDOWN'],
+        {stdio: ['ignore', 'ignore', 'inherit']});
+      execFileSync('timeout', ['30', RT, 'wait', READER], {stdio: ['ignore', 'ignore', 'inherit']});
+      return;
+    } catch { /* fall back to stopping the container */ }
+  }
   try {
     execFileSync(RT, ['stop', '-t', '0', READER], {stdio: ['ignore', 'ignore', 'inherit']});
   } catch (err) {
