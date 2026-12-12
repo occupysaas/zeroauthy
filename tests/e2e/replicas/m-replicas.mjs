@@ -37,8 +37,8 @@ function replay(pause) {
   const command = DB === 'postgres'
     ? ['psql', '-v', 'ON_ERROR_STOP=1', '-U', 'postgres', '-c',
        `SELECT pg_wal_replay_${pause ? 'pause' : 'resume'}()`]
-    : ['sh', '-ec', `MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot -e "${pause ? 'STOP' : 'START'} REPLICA SQL_THREAD"`];
-  execFileSync(RT, ['exec', READER, ...command], {stdio: 'ignore'});
+    : ['sh', '-ec', `MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -h127.0.0.1 -uroot -e "${pause ? 'STOP' : 'START'} REPLICA SQL_THREAD"`];
+  execFileSync(RT, ['exec', READER, ...command], {stdio: ['ignore', 'ignore', 'inherit']});
 }
 
 async function request(path, options, expected) {
