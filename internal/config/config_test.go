@@ -850,11 +850,11 @@ func TestStorageReplicaValidation(t *testing.T) {
 		{"memory", []string{"ZEROAUTHY_STORAGE__DSN=memory://", "ZEROAUTHY_STORAGE__REPLICA_DSN=" + pg2}, false},
 		{"plugin", []string{"ZEROAUTHY_STORAGE__DSN=plugin:///bin/x", "ZEROAUTHY_STORAGE__REPLICA_DSN=" + pg2}, false},
 		{"scheme mismatch", []string{"ZEROAUTHY_STORAGE__DSN=" + pg, "ZEROAUTHY_STORAGE__REPLICA_DSN=" + my}, false},
-		{"lag too small", []string{"ZEROAUTHY_STORAGE__DSN=" + pg, "ZEROAUTHY_STORAGE__REPLICA_DSN=" + pg2, "ZEROAUTHY_STORAGE__REPLICA_MAX_LAG=50ms"}, false},
+		{"lag too small", []string{"ZEROAUTHY_STORAGE__DSN=" + pg, "ZEROAUTHY_STORAGE__REPLICA_DSN=" + pg2, "ZEROAUTHY_STORAGE__REPLICA_MAX_LAG=500ms"}, false},
 		{"lag too large", []string{"ZEROAUTHY_STORAGE__DSN=" + pg, "ZEROAUTHY_STORAGE__REPLICA_DSN=" + pg2, "ZEROAUTHY_STORAGE__REPLICA_MAX_LAG=2m"}, false},
 		{"pool zero", []string{"ZEROAUTHY_STORAGE__DSN=" + pg, "ZEROAUTHY_STORAGE__MAX_OPEN_CONNS=0"}, false},
 		{"pool too large", []string{"ZEROAUTHY_STORAGE__DSN=" + pg, "ZEROAUTHY_STORAGE__MAX_OPEN_CONNS=1001"}, false},
-		{"postgres family", []string{"ZEROAUTHY_STORAGE__DSN=" + pg, "ZEROAUTHY_STORAGE__REPLICA_DSN=" + pg2, "ZEROAUTHY_STORAGE__REPLICA_MAX_LAG=500ms", "ZEROAUTHY_STORAGE__MAX_OPEN_CONNS=100"}, true},
+		{"postgres family", []string{"ZEROAUTHY_STORAGE__DSN=" + pg, "ZEROAUTHY_STORAGE__REPLICA_DSN=" + pg2, "ZEROAUTHY_STORAGE__REPLICA_MAX_LAG=1s", "ZEROAUTHY_STORAGE__MAX_OPEN_CONNS=100"}, true},
 		{"mysql", []string{"ZEROAUTHY_STORAGE__DSN=" + my, "ZEROAUTHY_STORAGE__REPLICA_DSN=" + my}, true},
 	} {
 		t.Run(tc.name, func(t *testing.T) {

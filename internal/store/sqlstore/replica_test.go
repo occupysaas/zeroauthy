@@ -2,6 +2,7 @@ package sqlstore
 
 import (
 	"context"
+	"database/sql"
 	"errors"
 	"log/slog"
 	"strings"
@@ -136,14 +137,15 @@ func TestReplicaConnErrorFallsBack(t *testing.T) {
 				t.Fatal("replica still usable after a connection error")
 			}
 			s.setReplicaUsableForTest(true)
-			rows, err := s.readQuery(ctx, "SELECT name FROM tenants WHERE id = ?", "t1")
-			if err != nil {
-				t.Fatal(err)
-			}
-			defer rows.Close()
-			var got string
-			if !rows.Next() || rows.Scan(&got) != nil || got != "primary" {
-				t.Fatalf("query read got %q (%v)", got, rows.Err())
+			var got []string
+			err := s.readEach(ctx, func() { got = nil }, func(rows *sql.Rows) error {
+				var name string
+				err := rows.Scan(&name)
+				got = append(got, name)
+				return err
+			}, "SELECT name FROM tenants WHERE id = ?", "t1")
+			if err != nil || len(got) != 1 || got[0] != "primary" {
+				t.Fatalf("query read got %q (%v)", got, err)
 			}
 		})
 	}
@@ -154,7 +156,7 @@ func TestReplicaQueryErrorReturned(t *testing.T) {
 		t.Run(name, func(t *testing.T) {
 			s, _ := divergedPair(t, mk)
 			ctx := store.WithReplicaReads(context.Background())
-			if _, err := s.readQuery(ctx, "SELECT no_such_column FROM tenants"); err == nil {
+			if err := s.readEach(ctx, nil, func(*sql.Rows) error { return nil }, "SELECT no_such_column FROM tenants"); err == nil {
 				t.Fatal("bad query succeeded")
 			}
 			if !s.rs.usable() {

@@ -4,6 +4,7 @@ import (
 	"cmp"
 	"container/heap"
 	"context"
+	"database/sql"
 	"slices"
 	"strings"
 
@@ -46,18 +47,13 @@ func (h *logSortHeap) Pop() any {
 // page-depth bound. Raw body JSON may contain numbers/Unicode escapes that a
 // database JSON engine cannot represent; no migration or raw JSON casts are used.
 func (r logs) searchLogsByBody(ctx context.Context, where string, args []any, p store.LogPage) ([]store.LogEvent, int, error) {
-	rows, err := r.s.readQuery(ctx, `SELECT `+logCols+` FROM tenant_logs WHERE tenant_id=? AND (`+where+`)`, args...)
-	if err != nil {
-		return nil, 0, err
-	}
-	defer rows.Close()
 	keep := (p.Page + 1) * p.PerPage
 	h := &logSortHeap{ascending: p.Ascending}
 	total := 0
-	for rows.Next() {
+	err := r.s.readEach(ctx, func() { h.items, total = nil, 0 }, func(rows *sql.Rows) error {
 		e, err := scanLog(rows)
 		if err != nil {
-			return nil, 0, err
+			return err
 		}
 		total++
 		entry := logSortEntry{event: e, key: logsearch.SortKey(e, p.SortField)}
@@ -67,8 +63,9 @@ func (r logs) searchLogsByBody(ctx context.Context, where string, args []any, p 
 			h.items[0] = entry
 			heap.Fix(h, 0)
 		}
-	}
-	if err := rows.Err(); err != nil {
+		return nil
+	}, `SELECT `+logCols+` FROM tenant_logs WHERE tenant_id=? AND (`+where+`)`, args...)
+	if err != nil {
 		return nil, 0, err
 	}
 	slices.SortFunc(h.items, h.compare)

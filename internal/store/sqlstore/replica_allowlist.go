@@ -1,7 +1,7 @@
 package sqlstore
 
 // replicaAllowList names every method ("receiver.Method") whose reads may
-// go to the read replica, via readRow/readQuery or by passing them on.
+// go to the read replica, via readRow/readEach or by passing them on.
 // A read reaches the replica only when the caller also opted in with
 // store.WithReplicaReads, outside a transaction (replica.go).
 // TestReplicaAllowListMatchesCode keeps this list equal to the code.

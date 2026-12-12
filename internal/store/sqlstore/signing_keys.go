@@ -61,20 +61,18 @@ func (r signingKeys) Get(ctx context.Context, tenantID, kid string) (*store.Sign
 }
 
 func (r signingKeys) List(ctx context.Context, tenantID string) ([]*store.SigningKey, error) {
-	rows, err := r.s.readQuery(ctx, `SELECT `+signingKeyCols+` FROM signing_keys WHERE tenant_id = ? ORDER BY created_at, kid`, tenantID)
+	var out []*store.SigningKey
+	err := r.s.readEach(ctx, func() { out = nil }, func(rows *sql.Rows) error {
+		k, err := scanSigningKey(rows)
+		if err == nil {
+			out = append(out, k)
+		}
+		return err
+	}, `SELECT `+signingKeyCols+` FROM signing_keys WHERE tenant_id = ? ORDER BY created_at, kid`, tenantID)
 	if err != nil {
 		return nil, err
 	}
-	defer rows.Close()
-	var out []*store.SigningKey
-	for rows.Next() {
-		k, err := scanSigningKey(rows)
-		if err != nil {
-			return nil, err
-		}
-		out = append(out, k)
-	}
-	return out, rows.Err()
+	return out, nil
 }
 
 func (r signingKeys) Rotate(ctx context.Context, tenantID string, next *store.SigningKey) error {

@@ -52,6 +52,12 @@ var errReplicaDriver = errors.New("sqlstore: storage.replica_dsn needs a Postgre
 // read is retried on the primary.
 const replicaReadTimeout = time.Second
 
+// replicaQueryTimeout bounds one multi-row replica read, rows included, so a
+// replica that stops answering (a blackholed connection, a standby query
+// waiting behind replayed locks) cannot hold a request; on timeout the read
+// is retried on the primary. A variable for tests.
+var replicaQueryTimeout = 5 * time.Second
+
 // replicaState is the health of the replica, shared by the pool Store.
 type replicaState struct {
 	healthy  atomic.Bool  // reachable at the last attempt
@@ -140,26 +146,77 @@ func (s *Store) replicaFor(ctx context.Context) querier {
 	return s.rq
 }
 
-// readQuery is query for allow-listed reads (replica_allowlist.go): it may
-// run on the replica. A connection error there marks the replica down and
-// re-runs the query on the primary; other errors are returned. Errors met
-// while iterating the rows are returned as they are.
-func (s *Store) readQuery(ctx context.Context, q string, args ...any) (*sql.Rows, error) {
-	rq := s.replicaFor(ctx)
-	if rq == nil {
-		return s.query(ctx, q, args...)
+// eachFn runs a multi-row read and calls each for every row; reset clears
+// what each gathered, before a re-run. It is queryEach or readEach.
+type eachFn func(ctx context.Context, reset func(), each func(*sql.Rows) error, q string, args ...any) error
+
+// rowError marks an error returned by an each callback, so that it is never
+// taken for a replica failure.
+type rowError struct{ err error }
+
+func (e rowError) Error() string { return e.err.Error() }
+func (e rowError) Unwrap() error { return e.err }
+
+// eachRow runs q on qr and calls each for every row.
+func eachRow(ctx context.Context, qr querier, q string, args []any, each func(*sql.Rows) error) error {
+	rows, err := qr.QueryContext(ctx, q, args...)
+	if err != nil {
+		return err
 	}
-	rows, err := rq.QueryContext(ctx, s.d.rebind(q), args...)
-	if err == nil {
-		return rows, nil
+	defer rows.Close()
+	for rows.Next() {
+		if err := each(rows); err != nil {
+			return rowError{err}
+		}
 	}
-	if fallback, down := replicaFallback(ctx, err); fallback {
+	return rows.Err()
+}
+
+// queryEach is the primary-only eachFn.
+func (s *Store) queryEach(ctx context.Context, _ func(), each func(*sql.Rows) error, q string, args ...any) error {
+	if err := s.usable(); err != nil {
+		return err
+	}
+	err := eachRow(ctx, s.q, s.d.rebind(q), args, each)
+	if re, ok := err.(rowError); ok {
+		return re.err
+	}
+	return err
+}
+
+// readEach is queryEach for allow-listed reads (replica_allowlist.go): it
+// may run on the replica, bounded by replicaQueryTimeout for the query and
+// its rows. When the replica fails or times out, before or while the rows
+// are read, reset is called and the read re-runs on the primary; a
+// connection failure also marks the replica down. Statement errors and
+// errors from each are returned.
+func (s *Store) readEach(ctx context.Context, reset func(), each func(*sql.Rows) error, q string, args ...any) error {
+	if rq := s.replicaFor(ctx); rq != nil {
+		rctx, cancel := context.WithTimeout(ctx, replicaQueryTimeout)
+		err := eachRow(rctx, rq, s.d.rebind(q), args, each)
+		timedOut := errors.Is(rctx.Err(), context.DeadlineExceeded)
+		cancel()
+		if err == nil {
+			return nil
+		}
+		if re, ok := err.(rowError); ok && !timedOut {
+			return re.err
+		}
+		fb, down := replicaFallback(ctx, err)
+		if timedOut && ctx.Err() == nil {
+			fb, down = true, false // a slow statement, not a failed replica
+		}
+		if !fb {
+			return err
+		}
 		if down {
 			s.rs.markDown()
 		}
-		return s.query(ctx, q, args...)
+		if reset != nil {
+			reset()
+		}
 	}
-	return nil, err
+	return s.queryEach(ctx, nil, each, q, args...)
 }
 
 // readRow is queryRow for allow-listed reads: it may run on the replica.
@@ -176,8 +233,8 @@ func (s *Store) readRow(ctx context.Context, q string, args ...any) row {
 		cancel: cancel,
 		fallback: func(err error) (row, bool) {
 			fb, down := replicaFallback(ctx, err)
-			if errors.Is(err, sql.ErrNoRows) {
-				fb, down = true, false
+			if errors.Is(err, sql.ErrNoRows) || errors.Is(rctx.Err(), context.DeadlineExceeded) && ctx.Err() == nil {
+				fb, down = true, false // lagging row, or a slow statement rather than a failed replica
 			}
 			if !fb {
 				return row{}, false

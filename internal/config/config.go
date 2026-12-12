@@ -365,7 +365,8 @@ type Storage struct {
 	// never touch it. See docs/deployment.md#read-replicas.
 	ReplicaDSN string `koanf:"replica_dsn"`
 	// ReplicaMaxLag skips the replica while its measured lag exceeds this
-	// (100ms to 1m); reads then go to dsn until it catches up.
+	// (1s to 1m: the monitor measures lag in 500ms ticks, so a smaller bound
+	// would skip a healthy replica); reads then go to dsn until it catches up.
 	ReplicaMaxLag time.Duration `koanf:"replica_max_lag"`
 	// MaxOpenConns is the connection pool size for dsn, and separately for
 	// replica_dsn (1 to 1000). SQLite always uses one connection.
@@ -1082,8 +1083,8 @@ func (s Storage) validateReplica() []error {
 	} else if storageFamily(s.ReplicaDSN) != primary {
 		errs = append(errs, errors.New("storage.replica_dsn must use the same driver as storage.dsn"))
 	}
-	if s.ReplicaMaxLag < 100*time.Millisecond || s.ReplicaMaxLag > time.Minute {
-		errs = append(errs, fmt.Errorf("storage.replica_max_lag %s must be between 100ms and 1m", s.ReplicaMaxLag))
+	if s.ReplicaMaxLag < time.Second || s.ReplicaMaxLag > time.Minute {
+		errs = append(errs, fmt.Errorf("storage.replica_max_lag %s must be between 1s and 1m", s.ReplicaMaxLag))
 	}
 	return errs
 }

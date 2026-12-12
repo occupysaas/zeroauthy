@@ -16,7 +16,7 @@ import (
 )
 
 // replicaReaders lists "receiver.Method" for every non-test method in this
-// package whose body mentions readRow or readQuery (called or passed on).
+// package whose body mentions readRow or readEach (called or passed on).
 func replicaReaders(t *testing.T) []string {
 	t.Helper()
 	fset := token.NewFileSet()
@@ -49,7 +49,7 @@ func replicaReaders(t *testing.T) []string {
 			}
 			uses := false
 			ast.Inspect(fn.Body, func(n ast.Node) bool {
-				if sel, ok := n.(*ast.SelectorExpr); ok && (sel.Sel.Name == "readRow" || sel.Sel.Name == "readQuery") {
+				if sel, ok := n.(*ast.SelectorExpr); ok && (sel.Sel.Name == "readRow" || sel.Sel.Name == "readEach") {
 					uses = true
 				}
 				return !uses
@@ -68,12 +68,12 @@ func TestReplicaAllowListMatchesCode(t *testing.T) {
 	want := slices.Sorted(slices.Values(replicaAllowList))
 	for _, m := range got {
 		if !slices.Contains(want, m) {
-			t.Errorf("%s reads through readRow/readQuery but is not in replicaAllowList", m)
+			t.Errorf("%s reads through readRow/readEach but is not in replicaAllowList", m)
 		}
 	}
 	for _, m := range want {
 		if !slices.Contains(got, m) {
-			t.Errorf("replicaAllowList names %s, which does not read through readRow/readQuery", m)
+			t.Errorf("replicaAllowList names %s, which does not read through readRow/readEach", m)
 		}
 	}
 }
