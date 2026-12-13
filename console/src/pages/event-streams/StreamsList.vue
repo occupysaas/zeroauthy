@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { EventStream } from '../../api/client'
@@ -44,7 +45,7 @@ async function remove() {
 <template>
  <div v-if="tenant" class="stack">
   <PageHeader :title="t('events.title')"><CreateLink :to="{ name: 'event-stream-new', params: { tenant: tenant.name } }">{{ t('events.create') }}</CreateLink></PageHeader>
-  <p class="muted">{{ t('events.listHint') }}</p><Banner v-if="missing" kind="warn">{{ t('events.unavailable') }}</Banner><Banner v-else-if="error" kind="error">{{ error }}</Banner><Banner v-if="notice">{{ notice }}</Banner><p v-if="busy" role="status">{{ t('loading') }}</p>
+  <p class="muted">{{ t('events.listHint') }}</p><Banner v-if="missing" kind="warn">{{ t('events.unavailable') }}</Banner><Banner v-else-if="error" kind="error">{{ error }}</Banner><Banner v-if="notice">{{ notice }}</Banner><Spinner v-if="busy" />
   <div class="overflow-x-auto"><table class="data"><thead><tr><th scope="col">{{ t('events.name') }}</th><th scope="col">{{ t('events.destination') }}</th><th scope="col">{{ t('events.status') }}</th><th scope="col">{{ t('events.failures') }}</th><th scope="col">{{ t('events.controls') }}</th></tr></thead><tbody>
   <tr v-for="s in items" :key="s.id"><td><RouterLink :to="{ name: 'event-stream-edit', params: { tenant: tenant.name, id: s.id } }">{{ s.name }}</RouterLink></td><td>{{ t(`events.destinations.${s.destination?.type}`) }}<p v-if="s.destination?.type === 'eventbridge'">{{ t('events.cloudHint') }}</p></td><td>{{ t(`events.statuses.${s.status}`) }}</td><td>{{ s.total_failures ?? 0 }}</td><td><div class="row flex-wrap"><RouterLink :to="{ name: 'event-deliveries', params: { tenant: tenant.name, id: s.id } }">{{ t('events.deliveries') }}</RouterLink><Button v-if="s.destination?.type !== 'eventbridge'" :disabled="busy" @click="status(s)">{{ t(s.status === 'enabled' ? 'events.disable' : 'events.enable') }}</Button><Button variant="danger" :disabled="busy" @click="askDelete(s)">{{ t('events.delete') }}</Button></div></td></tr>
   <tr v-if="!items.length && !busy && !missing"><td colspan="5">{{ t('events.empty') }}</td></tr></tbody></table></div>

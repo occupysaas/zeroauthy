@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { SystemExecution } from '../../api/client'
@@ -19,4 +20,4 @@ async function load() {
 }
 watch(key, load, { immediate: true })
 </script>
-<template><div v-if="tenant" class="stack"><ActionNav /><h1>{{ t('monitor.execution') }}</h1><Banner v-if="missing" kind="warn">{{ t('monitor.unavailable') }}</Banner><Banner v-else-if="error" kind="error">{{ error }}</Banner><p v-if="busy" role="status">{{ t('loading') }}</p><template v-if="execution"><code>{{ execution.id }}</code><ExecutionResults :execution="execution" :tenant-name="tenant.name" /></template></div><Banner v-else kind="error">{{ t('unknownTenant') }}</Banner></template>
+<template><div v-if="tenant" class="stack"><ActionNav /><h1>{{ t('monitor.execution') }}</h1><Banner v-if="missing" kind="warn">{{ t('monitor.unavailable') }}</Banner><Banner v-else-if="error" kind="error">{{ error }}</Banner><Spinner v-if="busy" /><template v-if="execution"><code>{{ execution.id }}</code><ExecutionResults :execution="execution" :tenant-name="tenant.name" /></template></div><Banner v-else kind="error">{{ t('unknownTenant') }}</Banner></template>

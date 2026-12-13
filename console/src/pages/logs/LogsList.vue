@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
+import LoadingRegion from '../../ui/LoadingRegion.vue'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
@@ -17,7 +19,7 @@ const failureTypes = new Set(logInventory.codes.filter(c => c.category.endsWith(
 const page = computed(() => Math.max(0, Number(route.query.page) || 0))
 const filtered = computed(() => !!['q', 'type', 'user', 'client', 'from', 'to', 'failures'].find(k => text(k)))
 const items = ref<LogItem[]>([]), total = ref(0), error = ref(''), missing = ref(false), busy = ref(false), live = ref(false)
-let timer: ReturnType<typeof setTimeout> | undefined, generation = 0, cursor: string | undefined
+let timer: ReturnType<typeof setTimeout> | undefined, generation = 0, cursor: string | undefined, shownTenant: string | undefined
 function stop() { clearTimeout(timer); timer = undefined; ++generation }
 function query() {
  const quote = (s: string) => JSON.stringify(s)
@@ -26,9 +28,10 @@ function query() {
  return terms.length === 1 ? terms[0] : terms.map(term => `(${term})`).join(' AND ')
 }
 async function load() {
- stop(); live.value = false; const gen = generation, c = capture(); items.value = []; cursor = undefined; total.value = 0; error.value = ''; missing.value = false; busy.value = false
+ stop(); live.value = false; const gen = generation, c = capture(); if (c?.tenant.name !== shownTenant) items.value = []; cursor = undefined; total.value = 0; error.value = ''; missing.value = false; busy.value = false
  q.value = text('q'); type.value = text('type'); user.value = text('user'); client.value = text('client'); dateFrom.value = text('from'); dateTo.value = text('to'); failures.value = !!text('failures')
  if (!c) return
+ shownTenant = c.tenant.name
  busy.value = true
  const appliedQuery = query() || undefined
  try {
@@ -47,7 +50,7 @@ async function load() {
    const r = await api.listLogs(c.tenant, { page: page.value, per_page: 20, q: appliedQuery }); if (!current(c) || gen !== generation) return; items.value = r.logs; total.value = r.total
   }
  }
- catch (e) { if (current(c) && gen === generation) { missing.value = unavailable(e); error.value = missing.value ? '' : errorMessage(e) } }
+ catch (e) { if (current(c) && gen === generation) { items.value = []; missing.value = unavailable(e); error.value = missing.value ? '' : errorMessage(e) } }
  finally { if (current(c) && gen === generation) busy.value = false }
 }
 function search(nextPage = 0) {
@@ -71,7 +74,7 @@ watch(key, load, { immediate: true }); onBeforeUnmount(stop)
 </script>
 <template>
  <div v-if="tenant" class="stack">
-  <h1>{{ t('monitor.logs') }}</h1>
+  <h1 class="row">{{ t('monitor.logs') }}<Spinner v-if="live" size="sm" data-background /></h1>
   <form class="card stack" @submit.prevent="search()">
    <Field id="log-q" :label="t('monitor.search')" :hint="t('monitor.searchHint')"><input id="log-q" v-model="q" /></Field>
    <div class="grid gap-3 md:grid-cols-3">
@@ -86,11 +89,10 @@ watch(key, load, { immediate: true }); onBeforeUnmount(stop)
   <label class="row"><input id="logs-live" v-model="live" type="checkbox" :disabled="filtered || busy || missing || !!error" /> {{ t('monitor.live') }}</label>
   <p v-if="failures" class="muted">{{ t('monitor.failureHint') }}</p><p v-if="filtered" class="muted">{{ t('monitor.liveFilterHint') }}</p><p v-if="live" role="status" class="muted">{{ t('monitor.liveHint') }}</p>
   <Banner v-if="missing" kind="warn">{{ t('monitor.unavailable') }}</Banner><Banner v-else-if="error" kind="error">{{ error }} <Button @click="load">{{ t('retry') }}</Button></Banner>
-  <p v-if="busy" role="status">{{ t('loading') }}</p>
-  <div v-else class="overflow-x-auto"><table class="data min-w-[52rem]"><thead><tr><th>{{ t('monitor.time') }}</th><th>{{ t('monitor.type') }}</th><th>{{ t('monitor.description') }}</th><th>{{ t('monitor.application') }}</th><th>{{ t('monitor.connection') }}</th><th>{{ t('monitor.user') }}</th></tr></thead><tbody>
+  <LoadingRegion :loading="busy" :loaded="items.length > 0"><div class="overflow-x-auto"><table class="data min-w-[52rem]"><thead><tr><th>{{ t('monitor.time') }}</th><th>{{ t('monitor.type') }}</th><th>{{ t('monitor.description') }}</th><th>{{ t('monitor.application') }}</th><th>{{ t('monitor.connection') }}</th><th>{{ t('monitor.user') }}</th></tr></thead><tbody>
    <tr v-for="l in items" :key="l.log_id" data-testid="log-row"><td><RouterLink :to="{ name: 'log', params: { tenant: tenant.name, id: l.log_id } }">{{ l.date }}</RouterLink></td><td><code>{{ l.type }}</code><p v-if="te('monitor.types.' + l.type)" class="m-0 text-sm text-muted">{{ t(`monitor.types.${l.type}`) }}</p></td><td>{{ l.description }}</td><td>{{ l.client_name || l.client_id }}</td><td>{{ l.connection }}</td><td>{{ l.user_name || l.user_id }}</td></tr>
    <tr v-if="!items.length"><td colspan="6">{{ t('monitor.empty') }}</td></tr>
-  </tbody></table></div>
+  </tbody></table></div></LoadingRegion>
   <nav v-if="!live" class="row" :aria-label="t('navPages')"><span>{{ t('monitor.total', { total }) }}</span><span class="flex-1" /><Button :disabled="busy || page === 0" @click="search(page - 1)">{{ t('previous') }}</Button><Button :disabled="busy || (page + 1) * 20 >= Math.min(total, 1000)" @click="search(page + 1)">{{ t('next') }}</Button></nav>
  <RouterView /></div><Banner v-else kind="error">{{ t('unknownTenant') }}</Banner>
 </template>

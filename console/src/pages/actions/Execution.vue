@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
@@ -37,7 +38,7 @@ watch(key, () => { ++requests; executionId.value = typeof route.query.execution 
   <div v-if="tenant" class="stack">
     <ActionNav /><h1>{{ t('actions.execution') }}</h1><p class="muted">{{ t('actions.executionHint') }}</p>
     <form class="row flex-wrap" @submit.prevent="lookup"><Field id="execution-id" :label="t('actions.executionId')"><input id="execution-id" v-model="executionId" required :disabled="busy" /></Field><Button type="submit" variant="primary" :disabled="busy || !executionId.trim()">{{ t('actions.lookup') }}</Button></form>
-    <Banner v-if="missing" kind="warn">{{ t('monitor.unavailable') }}</Banner><Banner v-else-if="error" kind="error">{{ error }}</Banner><p v-if="busy" role="status">{{ t('loading') }}</p>
+    <Banner v-if="missing" kind="warn">{{ t('monitor.unavailable') }}</Banner><Banner v-else-if="error" kind="error">{{ error }}</Banner><Spinner v-if="busy" />
     <section v-if="result" class="card stack" aria-live="polite"><h2>{{ result.id }}</h2><p v-if="attempt">{{ t('actions.jobAttempt', { id: attempt.job_id, attempt: attempt.attempt }) }}</p><ExecutionResults :execution="result" :tenant-name="tenant.name" /></section>
   </div><Banner v-else kind="error">{{ t('unknownTenant') }}</Banner>
 </template>

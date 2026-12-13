@@ -1,17 +1,7 @@
 {
-  "pages/actions/ActionsLogs.vue": "pending: plan console-loading-states Task 11",
-  "pages/actions/Execution.vue": "pending: plan console-loading-states Task 11",
-  "pages/actions/ExecutionView.vue": "pending: plan console-loading-states Task 11",
-  "pages/event-streams/Deliveries.vue": "pending: plan console-loading-states Task 11",
-  "pages/event-streams/StreamEdit.vue": "pending: plan console-loading-states Task 11",
-  "pages/event-streams/StreamsList.vue": "pending: plan console-loading-states Task 11",
   "pages/forms/FlowEdit.vue": "pending: plan console-loading-states Task 12",
   "pages/forms/FormEdit.vue": "pending: plan console-loading-states Task 12",
   "pages/forms/FormsHome.vue": "pending: plan console-loading-states Task 12",
   "pages/forms/VaultEdit.vue": "pending: plan console-loading-states Task 12",
-  "pages/log-streams/StreamEdit.vue": "pending: plan console-loading-states Task 11",
-  "pages/log-streams/StreamsList.vue": "pending: plan console-loading-states Task 11",
-  "pages/logs/LogDetail.vue": "pending: plan console-loading-states Task 11",
-  "pages/logs/LogsList.vue": "pending: plan console-loading-states Task 11",
   "pages/apis/PermissionsTab.vue": "write flow: reads affected grants while saving, behind the busy Save button"
 }
