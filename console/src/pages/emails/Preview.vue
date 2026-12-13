@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ApiError, type EmailPreview, type EmailTemplateName } from '../../api/client'
@@ -122,7 +123,7 @@ async function sendTest() {
         <option v-for="name in names" :key="name" :value="name">{{ t(`emails.templateNames.${name}`) }}</option>
       </select>
     </Field>
-    <p v-if="loading" role="status" class="text-muted">{{ t('emails.loading') }}</p>
+    <Spinner v-if="loading" :label="t('emails.loading')" />
     <Banner v-else-if="loadFailed" kind="error">{{ error }} <Button variant="ghost" @click="loadTemplate">{{ t('emails.retry') }}</Button></Banner>
     <template v-else>
       <Banner v-if="error" kind="error">{{ error }}</Banner>

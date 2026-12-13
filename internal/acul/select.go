@@ -29,7 +29,7 @@ func Select(ctx context.Context, st store.Store, tenantID, screen string, client
 	} else if err != nil {
 		return nil, err
 	}
-	row, err := repo.Get(ctx, tenantID, route.Prompt, screen)
+	row, err := repo.Get(store.WithReplicaReads(ctx), tenantID, route.Prompt, screen)
 	if errors.Is(err, store.ErrNotFound) {
 		return nil, nil
 	} else if err != nil {

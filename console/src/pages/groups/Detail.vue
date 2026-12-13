@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { TabsContent, TabsList, TabsRoot, TabsTrigger } from 'reka-ui'
 import { onBeforeUnmount, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -126,7 +127,7 @@ async function remove() {
     ><Banner v-else-if="error" kind="error"
       >{{ error }} <Button @click="load">{{ t('retry') }}</Button></Banner
     >
-    <p v-else-if="!group" role="status">{{ t('loading') }}</p>
+    <Spinner v-else-if="!group" />
     <template v-else>
       <p>
         <code>{{ group.id }}</code> · {{ t('groups.connection') }} <code>{{ group.connection_id }}</code

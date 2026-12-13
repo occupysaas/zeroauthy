@@ -501,3 +501,94 @@
     margin-top: 0.3rem;
   }
 }
+
+/* Loading states (ui/Spinner.vue, ui/LoadingRegion.vue): a ring in the
+   current text colour, centred in the area its data fills. */
+@layer components {
+  .spinner {
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: center;
+    color: var(--muted);
+  }
+
+  .spinner-ring {
+    display: inline-block;
+    flex: none;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spinner-spin 0.8s linear infinite;
+  }
+
+  .spinner-sm .spinner-ring {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .spinner-md .spinner-ring {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .spinner-lg .spinner-ring {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-width: 3px;
+  }
+
+  .loading-region {
+    position: relative;
+  }
+
+  .loading-first {
+    display: grid;
+    place-items: center;
+    min-height: inherit;
+    padding: 1rem;
+  }
+
+  .loading-content.is-dimmed {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  .loading-overlay {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+  }
+
+  .min-h-row {
+    min-height: 2.5rem;
+  }
+
+  .min-h-panel {
+    min-height: 8rem;
+  }
+
+  .min-h-page {
+    min-height: 16rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .spinner-ring {
+      animation: none;
+    }
+
+    .spinner-label.visually-hidden {
+      position: static;
+      width: auto;
+      height: auto;
+      overflow: visible;
+      clip: auto;
+    }
+  }
+}
+
+@keyframes spinner-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

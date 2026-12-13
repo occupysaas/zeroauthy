@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { onBeforeUnmount, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
@@ -127,7 +128,7 @@ const remove = () =>
 <template>
   <RouteModal v-if="tenant" :title="profile?.name ?? t('ssso.title')" back="self-service" wide>
     <Banner v-if="notFound" kind="error">{{ t('notFoundBody') }}</Banner>
-    <p v-else-if="!profile && !error" role="status">{{ t('loading') }}</p>
+    <Spinner v-else-if="!profile && !error" />
     <Banner v-if="error" kind="error">{{ error }}</Banner>
     <template v-if="profile">
       <code>{{ profile.id }}</code>

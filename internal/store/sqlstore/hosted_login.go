@@ -14,7 +14,7 @@ func (s *Store) HostedLogins() store.HostedLogins { return hostedLogins{s} }
 func (r hostedLogins) Get(ctx context.Context, tenantID string) (*store.HostedLoginConfig, error) {
 	var rev int64
 	var raw string
-	err := r.s.queryRow(ctx, `SELECT revision,config FROM hosted_login_configs WHERE tenant_id=?`, tenantID).Scan(&rev, &raw)
+	err := r.s.readRow(ctx, `SELECT revision,config FROM hosted_login_configs WHERE tenant_id=?`, tenantID).Scan(&rev, &raw)
 	if errors.Is(err, sql.ErrNoRows) {
 		return nil, store.ErrNotFound
 	}

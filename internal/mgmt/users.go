@@ -252,7 +252,7 @@ func (h *Handlers) GetUsers(w http.ResponseWriter, r *http.Request, _ mgmtapi.Ge
 		Fail(w, badQuery("invalid query"))
 		return
 	}
-	got, total, err := h.Store.Users().List(r.Context(), resolved(r).ID, tree, sort, store.Page{Offset: page * perPage, Limit: perPage, SkipTotal: !totals})
+	got, total, err := h.Store.Users().List(store.WithReplicaReads(r.Context()), resolved(r).ID, tree, sort, store.Page{Offset: page * perPage, Limit: perPage, SkipTotal: !totals})
 	if err != nil {
 		Fail(w, internalError(h, r, "list users", err))
 		return

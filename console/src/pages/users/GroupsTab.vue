@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { SystemTenant, UserGroup } from '../../api/client'
@@ -32,7 +33,7 @@ watch(() => [props.tenant.host, props.userId], load, { immediate: true })
     <Banner v-if="error" kind="error"
       >{{ error }} <Button @click="load">{{ t('retry') }}</Button></Banner
     >
-    <p v-else-if="loading" role="status">{{ t('loading') }}</p>
+    <Spinner v-else-if="loading" />
     <p v-else-if="groups.length === 0" class="card empty">{{ t('groups.noUserGroups') }}</p>
     <ul v-else class="card">
       <li v-for="g in groups" :key="g.id">

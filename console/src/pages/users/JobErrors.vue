@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { Job, JobError, SystemTenant } from '../../api/client'
@@ -36,7 +37,7 @@ const show = (v: unknown) => JSON.stringify(v, null, 2)
 <template>
   <div class="stack" data-testid="job-errors">
     <Banner v-if="error" kind="error">{{ error }}</Banner>
-    <p v-else-if="loading" class="muted" role="status">{{ t('loading') }}</p>
+    <Spinner v-else-if="loading" />
     <template v-else-if="failed">
       <p class="m-0">{{ t('jobs.errors.jobFailed') }}</p>
       <p v-if="failed.status_details" class="m-0 font-bold">{{ failed.status_details }}</p>

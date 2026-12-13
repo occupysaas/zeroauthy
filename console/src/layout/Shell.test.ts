@@ -207,3 +207,22 @@ describe('Shell collapsible groups', () => {
     wrapper.unmount()
   })
 })
+
+describe('Shell loading', () => {
+  it('shows a page spinner in main until the tenants have loaded', async () => {
+    let release: (() => void) | undefined
+    const { services, pinia, i18n } = fakeServices((c) =>
+      c.url.endsWith('/api/console/tenants') ? new Promise((r) => { release = () => r({ status: 200, body: [tenant('acme')] }) }) : { status: 404 },
+    )
+    const load = useTenantsStore().load(services.api)
+    const router = memoryRouter()
+    const wrapper = mount(Shell, { attachTo: document.body, global: { plugins: [router, pinia, i18n], provide: { [servicesKey as symbol]: services } } })
+    await flushPromises()
+    expect(wrapper.find('main > [data-testid=shell-loading][role="status"]').exists()).toBe(true)
+    release!()
+    await load
+    await flushPromises()
+    expect(wrapper.find('[data-testid=shell-loading]').exists()).toBe(false)
+    wrapper.unmount()
+  })
+})

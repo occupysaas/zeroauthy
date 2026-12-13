@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { ref, reactive, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { Connection, ConnectionCreate } from '../../api/client'
@@ -217,7 +218,7 @@ async function testSend() {
     ><Banner v-if="error" kind="error"
       >{{ error }} <Button v-if="failed" @click="load">{{ t('retry') }}</Button></Banner
     >
-    <p v-if="loading" role="status">{{ t('loading') }}</p>
+    <Spinner v-if="loading" />
     <form v-else class="card stack" @submit.prevent="save">
       <fieldset class="stack border-0" :disabled="busy || failed">
         <label><input v-model="form.disableSignup" type="checkbox" /> {{ t('conns.disableSignup') }}</label

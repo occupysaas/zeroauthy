@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import LoadingRegion from '../../../ui/LoadingRegion.vue'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { Connection } from '../../../api/client'
@@ -52,31 +53,32 @@ onModalClosed(load)
       {{ error }}
       <Button variant="ghost" @click="load">{{ t('retry') }}</Button>
     </Banner>
-    <p v-else-if="loading" class="muted" role="status">{{ t('loading') }}</p>
-    <div v-else-if="connections.length === 0" class="card empty [&_p]:my-1">
-      <p>{{ t(`${audience}.empty`) }}</p>
-      <p class="muted">{{ t(`${audience}.emptyHint`) }}</p>
-    </div>
-    <div v-else class="overflow-x-auto">
-      <table class="data">
-        <thead>
-          <tr>
-            <th scope="col">{{ t('social.name') }}</th>
-            <th scope="col">{{ t('social.strategy') }}</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="c in connections" :key="c.id">
-            <td>
-              <RouterLink class="inline-flex items-center gap-2" :to="{ name: enterprise ? 'enterprise-connection' : 'social-connection', params: { tenant: tenant.name, id: c.id } }"><ProviderLogo :strategy="c.strategy ?? ''" :icon-url="typeof c.options?.icon_url === 'string' ? c.options.icon_url : undefined" />
-                {{ c.name }}
-              </RouterLink>
-            </td>
-            <td>{{ t(`social.strategies.${c.strategy}`) }}</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+    <LoadingRegion v-else :loading="loading" :loaded="connections.length > 0">
+      <div v-if="connections.length === 0" class="card empty [&_p]:my-1">
+        <p>{{ t(`${audience}.empty`) }}</p>
+        <p class="muted">{{ t(`${audience}.emptyHint`) }}</p>
+      </div>
+      <div v-else class="overflow-x-auto">
+        <table class="data">
+          <thead>
+            <tr>
+              <th scope="col">{{ t('social.name') }}</th>
+              <th scope="col">{{ t('social.strategy') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="c in connections" :key="c.id">
+              <td>
+                <RouterLink class="inline-flex items-center gap-2" :to="{ name: enterprise ? 'enterprise-connection' : 'social-connection', params: { tenant: tenant.name, id: c.id } }"><ProviderLogo :strategy="c.strategy ?? ''" :icon-url="typeof c.options?.icon_url === 'string' ? c.options.icon_url : undefined" />
+                  {{ c.name }}
+                </RouterLink>
+              </td>
+              <td>{{ t(`social.strategies.${c.strategy}`) }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </LoadingRegion>
     <RouterView />
   </div>
   <Banner v-else kind="error">{{ t('unknownTenant') }}</Banner>

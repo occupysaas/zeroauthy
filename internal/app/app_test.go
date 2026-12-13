@@ -701,3 +701,27 @@ func TestUpdateCheckWiring(t *testing.T) {
 		a.Close()
 	}
 }
+
+// A replica DSN gets the same transport check as storage.dsn, named as
+// storage.replica_dsn, without quoting it.
+func TestAppReplicaTransportRisk(t *testing.T) {
+	t.Setenv("PGSSLMODE", "")
+	const primary = "postgres://za@127.0.0.1:1/za?sslmode=disable"
+	const replica = "postgres://za:replica-pw-fixture@replica.invalid:5432/za"
+	var buf strings.Builder
+	cfg := &config.Config{Server: testServer, Storage: config.Storage{DSN: primary, ReplicaDSN: replica, RequireTLS: true},
+		Security: config.Security{MasterKey: "MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY="}}
+	_, err := New(context.Background(), cfg, slog.New(slog.NewTextHandler(&buf, nil)))
+	if err == nil || !strings.Contains(err.Error(), "storage.replica_dsn") || strings.Contains(err.Error(), "replica-pw-fixture") {
+		t.Fatalf("require_tls: err = %v", err)
+	}
+	cfg.Storage.RequireTLS = false
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	if a, err := New(ctx, cfg, slog.New(slog.NewTextHandler(&buf, nil))); err == nil {
+		a.Close()
+	}
+	if !strings.Contains(buf.String(), "storage.replica_dsn") || strings.Contains(buf.String(), "replica-pw-fixture") {
+		t.Fatalf("warning log = %s", buf.String())
+	}
+}

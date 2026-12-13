@@ -10,6 +10,7 @@ export default defineConfig({
   testIgnore: [
     ...(process.env.E2E_M38E === '1' ? [] : ['m38e-stripe.spec.mjs']),
     ...(process.env.E2E_A11Y === '1' ? [] : ['m45c-a11y.spec.mjs']),
+    ...(process.env.E2E_LOADING === '1' ? [] : ['m51-loading.spec.mjs']),
     ...(process.env.E2E_M41A === '1' ? [] : ['m41a-logout.spec.mjs']),
     ...(process.env.E2E_M37A === '1' ? [] : ['m37a-saml.spec.mjs', 'm39e-github-saml.spec.mjs']),
     ...(process.env.E2E_M37B === '1' ? [] : ['m37b-wsfed.spec.mjs']),

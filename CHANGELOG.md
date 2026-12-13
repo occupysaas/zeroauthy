@@ -6,6 +6,29 @@ All notable changes to zeroauthy are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Read replicas for PostgreSQL and MySQL: `storage.replica_dsn` sends the
+  login path's configuration reads, JWKS, and Management user and log
+  search to a replica, with a lag bound (`storage.replica_max_lag`, default
+  2s) and automatic fallback to the primary. Credentials, sessions, tokens,
+  codes, MFA and every security decision keep reading the primary. See
+  [read replicas](docs/deployment.md#read-replicas). Migration 0066 adds
+  the `replica_heartbeats` table.
+- `storage.max_open_conns` sets the database connection pool size
+  (default 20, as before).
+- A JMeter login load test in `tests/load/` for BlazeMeter, with a local
+  podman stack that checks the test plan still works (not a benchmark).
+
+### Security
+
+- Configuration keys ending in `dsn` are secret in the configuration
+  reference, and log scrubbing masks fields named like `dsn`.
+- Go 1.27.5 (building from source needs it) fixes GO-2026-7037, GO-2026-7038,
+  GO-2026-7039 and GO-2026-7049 in `net/http`, `mime/multipart` and
+  `encoding/json`; `golang.org/x/net` v0.64.0 fixes GO-2026-7051 and
+  GO-2026-7052.
+
 ## [1.0.0-rc.3.2]
 
 A point release on rc.3.1: accessibility fixes in the console and on the

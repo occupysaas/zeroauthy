@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { onBeforeUnmount, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ApiError, type ManagedSigningKey, type SystemTenant } from '../../api/client'
@@ -91,7 +92,7 @@ function download(key: ManagedSigningKey) {
     <p>{{ t('signingKeys.publicOnly') }}</p>
     <button type="button" class="button" :disabled="loading" @click="refresh">{{ t('signingKeys.refresh') }}</button>
     <button type="button" class="button" :disabled="tenant.reserved || loading || pending || uncertain" @click="mutate('rotate')">{{ t('signingKeys.rotate') }}</button>
-    <p v-if="loading" role="status">{{ t('loading') }}</p>
+    <Spinner v-if="loading" />
     <table v-if="keys.length" class="table mt-4">
       <thead><tr><th>{{ t('signingKeys.kid') }}</th><th>{{ t('signingKeys.algorithm') }}</th><th>{{ t('signingKeys.status') }}</th><th>{{ t('signingKeys.currentSince') }}</th><th>{{ t('signingKeys.currentUntil') }}</th><th>{{ t('signingKeys.revokedAt') }}</th><th>{{ t('signingKeys.actions') }}</th></tr></thead>
       <tbody><tr v-for="key in keys" :key="key.kid">

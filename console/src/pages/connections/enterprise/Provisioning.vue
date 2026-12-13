@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../../ui/Spinner.vue'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ApiError, type Connection, type ScimConfiguration, type ScimMappingItem, type ScimToken, type SystemTenant } from '../../../api/client'
@@ -118,7 +119,7 @@ type ScimTokenScopes = NonNullable<Parameters<typeof api.createScimToken>[2]['sc
   <section class="stack" :aria-label="t('scim.title')">
     <p>{{ t('scim.intro') }}</p>
     <Banner v-if="error" kind="error">{{ error }}</Banner>
-    <p v-if="loading" role="status">{{ t('loading') }}</p>
+    <Spinner v-if="loading" />
     <template v-else-if="!config">
       <p class="card empty">{{ t('scim.disabled') }}</p>
       <div><Button data-testid="scim-enable" variant="primary" :disabled="locked" @click="enable">{{ t('scim.enable') }}</Button></div>

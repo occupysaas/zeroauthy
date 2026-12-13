@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import LoadingRegion from '../../ui/LoadingRegion.vue'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { Permission, ResourceServer, SystemTenant } from '../../api/client'
@@ -121,9 +122,8 @@ function direct(p: Permission) {
     <Banner v-if="error" kind="error"
       >{{ error }} <Button @click="load">{{ t('retry') }}</Button></Banner
     >
-    <p v-else-if="loading" role="status">{{ t('loading') }}</p>
-    <template v-else
-      ><p v-if="permissions.length === 0" class="card empty">{{ t('rbac.noPermissions') }}</p>
+    <LoadingRegion v-else :loading="loading" :loaded="permissions.length > 0">
+      <p v-if="permissions.length === 0" class="card empty">{{ t('rbac.noPermissions') }}</p>
       <table v-else class="data">
         <thead>
           <tr>
@@ -162,6 +162,7 @@ function direct(p: Permission) {
         </tbody>
       </table>
       <Pager :page="page" :total="total" :busy="busy" @change="goto"
-    /></template>
+      />
+    </LoadingRegion>
   </div>
 </template>

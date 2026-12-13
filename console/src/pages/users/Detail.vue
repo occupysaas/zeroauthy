@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { TabsContent, TabsList, TabsRoot, TabsTrigger } from 'reka-ui'
 import { ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -66,7 +67,7 @@ function identities(list: UserIdentity[]) {
       {{ error }}
       <Button variant="ghost" @click="load">{{ t('retry') }}</Button>
     </Banner>
-    <p v-else-if="!user" class="muted" role="status">{{ t('loading') }}</p>
+    <Spinner v-else-if="!user" />
     <template v-else>
       <p class="muted">
         {{ user.user_id }}

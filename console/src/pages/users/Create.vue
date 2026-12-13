@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { computed, onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { ApiError, type Connection, type UserCreate } from '../../api/client'
@@ -29,7 +30,7 @@ const busy = ref(false)
 
 onMounted(async () => {
   const tn = tenant.value
-  if (!tn) return
+  if (!tn) { loaded.value = true; return }
   try {
     connections.value = await api.allDatabaseConnections(tn)
     if (connections.value.length === 1) form.connection = connections.value[0]?.name ?? ''
@@ -96,10 +97,11 @@ async function submit() {
     <form v-else class="stack" novalidate @submit.prevent="submit">
       <Banner v-if="general" kind="error">{{ general }}</Banner>
       <Field id="user-connection" :label="t('users.connection')" :error="errors.connection">
-        <select id="user-connection" v-model="form.connection" :aria-invalid="!!errors.connection" :aria-describedby="errors.connection ? 'user-connection-error' : undefined">
+        <select id="user-connection" v-model="form.connection" :disabled="!loaded" :aria-invalid="!!errors.connection" :aria-describedby="errors.connection ? 'user-connection-error' : undefined">
           <option value="" disabled>{{ t('users.connection') }}</option>
           <option v-for="c in connections" :key="c.id" :value="c.name">{{ c.name }}</option>
         </select>
+        <Spinner v-if="!loaded" size="sm" />
       </Field>
       <Field id="user-email" :label="t('users.email')" :error="errors.email">
         <input id="user-email" v-model="form.email" type="email" autocomplete="off" spellcheck="false" :aria-invalid="!!errors.email" :aria-describedby="errors.email ? 'user-email-error' : undefined" />

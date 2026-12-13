@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import LoadingRegion from '../../ui/LoadingRegion.vue'
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import type { ResourceServer } from '../../api/client'
@@ -23,21 +24,28 @@ const page = computed(() => Math.max(0, Number(route.query.page ?? 0) || 0))
 const servers = ref<ResourceServer[]>([])
 const total = ref(0)
 const loading = ref(true)
+// loaded: rows for this tenant are on screen, so a reload keeps them (dimmed).
+const loaded = ref(false)
+let seq = 0, shownTenant = ''
 const error = ref('')
 
 async function load() {
   const tn = tenant.value
   if (!tn) return
+  const mine = ++seq
+  if (tn.name !== shownTenant) { loaded.value = false; shownTenant = tn.name }
   loading.value = true
   error.value = ''
   try {
     const res = await api.listResourceServers(tn, { page: page.value, per_page: PER_PAGE })
+    if (mine !== seq) return
     servers.value = res.resource_servers
     total.value = res.total
+    loaded.value = true
   } catch (e) {
-    error.value = errorMessage(e)
+    if (mine === seq) error.value = errorMessage(e)
   } finally {
-    loading.value = false
+    if (mine === seq) loading.value = false
   }
 }
 watch([tenant, page], load, { immediate: true })
@@ -116,36 +124,37 @@ onModalClosed(load)
       {{ error }}
       <Button variant="ghost" @click="load">{{ t('retry') }}</Button>
     </Banner>
-    <p v-else-if="loading" class="muted" role="status">{{ t('loading') }}</p>
-    <div v-else-if="servers.length === 0" class="card empty [&_p]:my-1">
-      <p>{{ t('apis.empty') }}</p>
-      <p class="muted">{{ t('apis.emptyHint') }}</p>
-    </div>
-    <template v-else>
-      <table class="data">
-        <thead>
-          <tr>
-            <th scope="col">{{ t('apis.name') }}</th>
-            <th scope="col">{{ t('apis.identifier') }}</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="s in servers" :key="s.id">
-            <td>
-              <RouterLink :to="{ name: 'api', params: { tenant: tenant.name, id: s.id } }">{{ s.name || t('apis.unnamed') }}</RouterLink>
-              <Tag v-if="s.is_system" class="ml-2" data-testid="system-badge">{{ t('apis.system') }}</Tag>
-            </td>
-            <td><code>{{ s.identifier }}</code></td>
-          </tr>
-        </tbody>
-      </table>
-      <nav class="row mt-3" :aria-label="t('navPages')">
-        <span class="muted" aria-live="polite">{{ t('apis.range', { from, to, total }) }}</span>
-        <span class="flex-1" />
-        <Button :disabled="page === 0" @click="goto(page - 1)">{{ t('apis.previous') }}</Button>
-        <Button :disabled="to >= total" @click="goto(page + 1)">{{ t('apis.next') }}</Button>
-      </nav>
-    </template>
+    <LoadingRegion v-else :loading="loading" :loaded="loaded">
+      <div v-if="servers.length === 0" class="card empty [&_p]:my-1">
+        <p>{{ t('apis.empty') }}</p>
+        <p class="muted">{{ t('apis.emptyHint') }}</p>
+      </div>
+      <template v-else>
+        <table class="data">
+          <thead>
+            <tr>
+              <th scope="col">{{ t('apis.name') }}</th>
+              <th scope="col">{{ t('apis.identifier') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="s in servers" :key="s.id">
+              <td>
+                <RouterLink :to="{ name: 'api', params: { tenant: tenant.name, id: s.id } }">{{ s.name || t('apis.unnamed') }}</RouterLink>
+                <Tag v-if="s.is_system" class="ml-2" data-testid="system-badge">{{ t('apis.system') }}</Tag>
+              </td>
+              <td><code>{{ s.identifier }}</code></td>
+            </tr>
+          </tbody>
+        </table>
+        <nav class="row mt-3" :aria-label="t('navPages')">
+          <span class="muted" aria-live="polite">{{ t('apis.range', { from, to, total }) }}</span>
+          <span class="flex-1" />
+          <Button :disabled="page === 0" @click="goto(page - 1)">{{ t('apis.previous') }}</Button>
+          <Button :disabled="to >= total" @click="goto(page + 1)">{{ t('apis.next') }}</Button>
+        </nav>
+      </template>
+    </LoadingRegion>
     <RouterView />
   </div>
   <Banner v-else kind="error">{{ t('unknownTenant') }}</Banner>

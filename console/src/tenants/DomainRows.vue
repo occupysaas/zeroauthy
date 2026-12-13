@@ -80,7 +80,7 @@ function remove(i: number) {
           :aria-describedby="problems[i] ? idPrefix + '-' + i + '-error' : undefined"
         />
         <span v-if="row.trim() && (statusOf(row) || checking)" class="inline-flex shrink-0 whitespace-nowrap">
-          <DomainStatusIcon :domain="normalizeDomain(row)" :ok="statusOf(row)?.ok" :reason="statusOf(row)?.reason" :target="target ?? ''" :managed="managed" :checking="checking && !statusOf(row)" />
+          <DomainStatusIcon :domain="normalizeDomain(row)" :ok="statusOf(row)?.ok" :reason="statusOf(row)?.reason" :target="target ?? ''" :managed="managed" :checking="checking" />
         </span>
         <button
           v-if="removable(i, row)"

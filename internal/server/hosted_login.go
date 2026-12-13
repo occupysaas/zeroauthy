@@ -25,7 +25,7 @@ func hostedPresentation(st store.Store) func(http.Handler) http.Handler {
 				return
 			}
 			r = r.WithContext(events.WithContext(r.Context(), events.FromRequest(r)))
-			c, err := (hostedlogin.Service{Store: st}).Load(r.Context(), res.Tenant.ID)
+			c, err := (hostedlogin.Service{Store: st}).LoadForRequest(r, res.Tenant.ID)
 			if err != nil {
 				view := ui.TenantView(res.Tenant, i18n.ForRequest(res.Tenant, r, ""))
 				ui.RenderError(w, http.StatusServiceUnavailable, view, view.L.T(i18n.KeyErrServer))

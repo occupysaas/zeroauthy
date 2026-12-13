@@ -202,6 +202,10 @@ func (h *Handlers) ListLogs(w http.ResponseWriter, r *http.Request) {
 				return
 			}
 		}
+		// Checkpoints read the primary: the client advances "from" past what
+		// it saw, so rows a lagging replica had not yet received (the settle
+		// window is shorter than the replica lag bound) would be skipped for
+		// good.
 		settled := h.now().Add(-time.Duration(logLimits["settle_seconds"]) * time.Second)
 		var events []store.LogEvent
 		if v.Has("from") {
@@ -221,7 +225,7 @@ func (h *Handlers) ListLogs(w http.ResponseWriter, r *http.Request) {
 		h.writeLogs(w, r, events, 0, p, nil, true, true)
 		return
 	}
-	events, total, err := repo.SearchLogs(r.Context(), resolved(r).ID, q, p)
+	events, total, err := repo.SearchLogs(store.WithReplicaReads(r.Context()), resolved(r).ID, q, p)
 	if err != nil {
 		h.logError(w, r, err)
 		return
@@ -262,7 +266,7 @@ func (h *Handlers) UserLogs(w http.ResponseWriter, r *http.Request, id string) {
 		h.logError(w, r, err)
 		return
 	}
-	events, total, err := repo.SearchLogs(r.Context(), resolved(r).ID, &store.LogQuery{Op: "eq", Field: "user_id", Value: id}, p)
+	events, total, err := repo.SearchLogs(store.WithReplicaReads(r.Context()), resolved(r).ID, &store.LogQuery{Op: "eq", Field: "user_id", Value: id}, p)
 	if err != nil {
 		h.logError(w, r, err)
 		return

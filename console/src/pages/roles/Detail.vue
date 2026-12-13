@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { TabsContent, TabsList, TabsRoot, TabsTrigger } from 'reka-ui'
 import { onBeforeUnmount, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -139,7 +140,7 @@ async function remove() {
     ><Banner v-else-if="error" kind="error"
       >{{ error }} <Button @click="load">{{ t('retry') }}</Button></Banner
     >
-    <p v-else-if="!role" role="status">{{ t('loading') }}</p>
+    <Spinner v-else-if="!role" />
     <template v-else>
       <code>{{ role.id }}</code
       ><TabsRoot v-model="tab"
@@ -174,12 +175,13 @@ async function remove() {
     ><ConfirmDialog
       v-model:open="deleteOpen"
       :title="t('rbac.deleteTitle')"
-      :description="deleteCount === null ? t('loading') : t('rbac.deleteHint', { count: deleteCount })"
+      :description="deleteCount === null ? undefined : t('rbac.deleteHint', { count: deleteCount })"
       :confirm-label="t('rbac.delete')"
       :busy="busy"
       :disabled="deleteCount === null"
       :error="deleteError"
       @confirm="remove"
-    />
+      ><Spinner v-if="deleteCount === null" size="sm"
+    /></ConfirmDialog>
   </RouteModal>
 </template>

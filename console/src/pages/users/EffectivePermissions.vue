@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { onBeforeUnmount, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { EffectivePermission, EffectiveRole, ResourceServer, SystemTenant } from '../../api/client'
@@ -41,7 +42,7 @@ const sourceLabel = (s: string) => (sourceKeys[s] ? t(sourceKeys[s]) : s)
   <section class="stack" aria-labelledby="effective-title" data-testid="effective">
     <h2 id="effective-title" class="m-0">{{ t('userd.effective.title') }}</h2>
     <p class="muted">{{ t('userd.effective.hint') }}</p>
-    <Banner v-if="error" kind="error">{{ error }}</Banner><p v-if="loading" role="status">{{ t('loading') }}</p>
+    <Banner v-if="error" kind="error">{{ error }}</Banner><Spinner v-if="loading" />
     <h3 class="m-0">{{ t('userd.effective.roles') }}</h3>
     <table class="data"><thead><tr><th scope="col">{{ t('userd.effective.role') }}</th><th scope="col">{{ t('userd.effective.sources') }}</th></tr></thead><tbody>
       <tr v-for="r in roles" :key="r.id"><td>{{ r.name }} <code class="muted">{{ r.id }}</code></td><td>{{ r.sources.map(sourceLabel).join(', ') }}</td></tr>
