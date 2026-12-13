@@ -36,7 +36,8 @@ let generation = 0
 let readSequence = 0
 let poll: ReturnType<typeof setTimeout> | undefined
 let polls = 0
-function stopPoll() { clearTimeout(poll); poll = undefined }
+const polling = ref(false)
+function stopPoll() { clearTimeout(poll); poll = undefined; polling.value = false }
 onBeforeUnmount(() => { generation++; readSequence++; stopPoll(); secret.value = '' })
 
 const id = computed(() => (typeof route.params.id === 'string' ? route.params.id : ''))
@@ -64,7 +65,9 @@ async function load(preserveDraft = false) {
   }
 }
 function schedulePoll(current: number) {
-  if (current !== generation || polls >= 120) return
+  if (current !== generation) return
+  if (polls >= 120) { polling.value = false; return }
+  polling.value = true
   poll = setTimeout(async () => {
     polls++
     if (!pending.value) await load(true)
@@ -195,7 +198,7 @@ async function remove() {
     <template v-if="domain">
       <ProxySecret v-if="secret" :secret="secret" @done="secret = ''" />
       <dl>
-        <dt>{{ t('customDomain.status') }}</dt><dd>{{ statusLabel(t, domain.status) }}<Spinner v-if="domain.status === 'pending_verification'" size="sm" data-background /></dd>
+        <dt>{{ t('customDomain.status') }}</dt><dd>{{ statusLabel(t, domain.status) }}<Spinner v-if="polling && domain.status === 'pending_verification'" size="sm" data-background /></dd>
         <dt>{{ t('customDomain.verification') }}</dt>
         <dd>{{ verificationLabel(t, domain.verification?.status) }}<span v-if="domain.verification?.error_msg"> — {{ domain.verification.error_msg }}</span></dd>
         <template v-if="certificate">

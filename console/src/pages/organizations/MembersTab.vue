@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import Spinner from '../../ui/Spinner.vue'
+import LoadingRegion from '../../ui/LoadingRegion.vue'
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { OrganizationMember, SystemTenant, User } from '../../api/client'
@@ -13,7 +14,7 @@ import { usePanel } from './context'
 const props = defineProps<{ tenant: SystemTenant; organizationId: string }>(), { t } = useI18n(), { api } = useServices()
 const members = ref<OrganizationMember[]>([]), users = ref<User[]>([]), query = ref(''), userPage = ref(0), userTotal = ref(0), searching = ref(false), searchError = ref(''), searchQuery = ref(''), page = ref(0), total = ref(0), selected = ref('')
 let searchSeq = 0
-const { loading, error, busy, reloadRequired, load, change, capture, current } = usePanel(() => [props.tenant.host, props.organizationId], () => api.listOrganizationMembers(props.tenant, props.organizationId, page.value), r => { members.value = r.members; total.value = r.total }, () => { ++searchSeq; searching.value = false; searchError.value = ''; query.value = ''; searchQuery.value = ''; users.value = []; members.value = []; page.value = 0; userPage.value = 0; userTotal.value = 0; selected.value = '' })
+const { loaded, loading, error, busy, reloadRequired, load, change, capture, current } = usePanel(() => [props.tenant.host, props.organizationId], () => api.listOrganizationMembers(props.tenant, props.organizationId, page.value), r => { members.value = r.members; total.value = r.total }, () => { ++searchSeq; searching.value = false; searchError.value = ''; query.value = ''; searchQuery.value = ''; users.value = []; members.value = []; page.value = 0; userPage.value = 0; userTotal.value = 0; selected.value = '' })
 function goto(next: number) { page.value = next; void load() }
 async function search(next = 0) {
   const mine = capture(), seq = ++searchSeq
@@ -38,10 +39,10 @@ async function membership(method: 'POST' | 'DELETE', userId: string) {
     <Banner v-if="searchError" kind="error">{{ searchError }}</Banner><Spinner v-if="searching" />
     <div v-for="user in users" :key="user.user_id" class="card row"><span>{{ user.name || user.email || user.user_id }}</span><code>{{ user.user_id }}</code><Button :disabled="busy || reloadRequired || members.some(m => m.user_id === user.user_id)" @click="membership('POST', user.user_id!)">{{ t('orgs.addMember') }}</Button></div>
     <Pager v-if="userTotal" :page="userPage" :total="userTotal" :busy="searching" @change="search" />
-    <Spinner v-if="loading" /><template v-else><p v-if="!members.length">{{ t('orgs.noMembers') }}</p>
+    <LoadingRegion :loading="loading" :loaded="loaded"><p v-if="!members.length">{{ t('orgs.noMembers') }}</p>
       <div v-for="member in members" :key="member.user_id" class="card row"><RouterLink :to="{ name: 'user', params: { tenant: tenant.name, id: member.user_id } }">{{ member.name || member.email || member.user_id }}</RouterLink><code>{{ member.user_id }}</code><Button :disabled="busy" @click="selected = member.user_id!">{{ t('orgs.memberRoles') }}</Button><Button variant="danger" :disabled="busy || reloadRequired" @click="membership('DELETE', member.user_id!)">{{ t('orgs.removeMember') }}</Button></div>
       <Pager :page="page" :total="total" :busy="busy" @change="goto" />
-    </template>
+    </LoadingRegion>
     <section v-if="selected" class="card stack"><h2>{{ t('orgs.memberRoles') }}: {{ selected }}</h2><Button @click="selected = ''">{{ t('close') }}</Button><MemberRoles :tenant="tenant" :organization-id="organizationId" :user-id="selected" /></section>
   </div>
 </template>

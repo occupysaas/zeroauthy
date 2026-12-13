@@ -131,7 +131,8 @@ export function openTab(name: string) {
 // expectReloadKeepsRows checks a paged list: after the first page shows,
 // going to the next page keeps the rows on screen, dimmed under a spinner
 // with aria-busy, until the next page arrives.
-export async function expectReloadKeepsRows(page: Component, path: string, rows: (c: Call, n: number) => Reply, next: string) {
+export async function expectReloadKeepsRows(page: Component, path: string, rows: (c: Call, n: number) => Reply, next: string, opts: { open?: () => void | Promise<void>; row?: string } = {}) {
+  const row = opts.row ?? 'tbody tr'
   let n = 1, paging = false
   const releases: (() => void)[] = []
   const { wrapper } = await mountAt(page, path, (c) => {
@@ -140,12 +141,13 @@ export async function expectReloadKeepsRows(page: Component, path: string, rows:
     const mine = ++n
     return new Promise<Reply>((r) => { releases.push(() => r(rows(c, mine))) })
   })
+  if (opts.open) { await opts.open(); await flushPromises() }
   paging = true
-  expect(wrapper.findAll('tbody tr').length).toBeGreaterThan(0)
+  expect(wrapper.findAll(row).length).toBeGreaterThan(0)
   await wrapper.findAll('button').find((b) => b.text() === next)!.trigger('click')
   await flushPromises()
   const region = wrapper.get('[aria-busy="true"]')
-  expect(region.findAll('tbody tr').length).toBeGreaterThan(0)
+  expect(region.findAll(row).length).toBeGreaterThan(0)
   expect(region.find('.loading-content.is-dimmed').exists()).toBe(true)
   expect(region.find('.loading-overlay .spinner[role="status"]').exists()).toBe(true)
   expect(releases.length).toBeGreaterThan(0)

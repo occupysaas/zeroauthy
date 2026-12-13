@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import Spinner from '../../ui/Spinner.vue'
+import LoadingRegion from '../../ui/LoadingRegion.vue'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { OrganizationInvitation, OrganizationInvitationCreate, SystemTenant } from '../../api/client'
@@ -10,7 +10,7 @@ import Field from '../../ui/Field.vue'
 import { usePanel } from './context'
 const props = defineProps<{ tenant: SystemTenant; organizationId: string }>(), { api } = useServices(), { t } = useI18n()
 const entries = ref<OrganizationInvitation[]>([]), page = ref(0), total = ref(0), inviter = ref(''), email = ref(''), client = ref(''), connection = ref(''), roles = ref(''), ttl = ref(604800), delivery = ref(true), url = ref(''), expires = ref(''), appMetadata = ref('{}'), userMetadata = ref('{}')
-const { loading, busy, error, status, reloadRequired, load, change, capture, current } = usePanel(() => [props.tenant.host, props.organizationId], () => api.listOrganizationInvitations(props.tenant, props.organizationId, page.value), r => { entries.value = r.invitations ?? []; total.value = (r.invitations ?? []).length }, () => { entries.value = []; page.value = 0; total.value = 0; inviter.value = ''; email.value = ''; client.value = ''; connection.value = ''; roles.value = ''; ttl.value = 604800; delivery.value = true; url.value = ''; expires.value = ''; appMetadata.value = '{}'; userMetadata.value = '{}' })
+const { loaded, loading, busy, error, status, reloadRequired, load, change, capture, current } = usePanel(() => [props.tenant.host, props.organizationId], () => api.listOrganizationInvitations(props.tenant, props.organizationId, page.value), r => { entries.value = r.invitations ?? []; total.value = (r.invitations ?? []).length }, () => { entries.value = []; page.value = 0; total.value = 0; inviter.value = ''; email.value = ''; client.value = ''; connection.value = ''; roles.value = ''; ttl.value = 604800; delivery.value = true; url.value = ''; expires.value = ''; appMetadata.value = '{}'; userMetadata.value = '{}' })
 const blocked = computed(() => loading.value || busy.value || !!error.value || reloadRequired.value)
 async function create() {
  if (blocked.value) return
@@ -38,6 +38,6 @@ function goto(next: number) { page.value = next; void load() }
  <Field id="invitation-app-metadata" :label="t('orgs.appMetadata')"><textarea id="invitation-app-metadata" v-model="appMetadata" /></Field><Field id="invitation-user-metadata" :label="t('orgs.userMetadata')"><textarea id="invitation-user-metadata" v-model="userMetadata" /></Field>
  <Button type="submit" :disabled="blocked">{{ t('orgs.createInvitation') }}</Button><span role="status">{{ status }}</span></form>
  <section v-if="url" class="card stack"><p>{{ t('orgs.expiresAt') }} {{ expires }}</p><Field id="invitation-url" :label="t('orgs.invitationURL')"><input id="invitation-url" :value="url" readonly /></Field><Button @click="copy">{{ t('orgs.copyInvitation') }}</Button></section>
- <Spinner v-if="loading" /><section v-for="entry in entries" :key="entry.id" class="card row"><span>{{ entry.invitee?.email }} — {{ entry.expires_at }}</span><code>{{ entry.roles?.join(', ') }}</code><Button variant="danger" :disabled="blocked" @click="remove(entry.id)">{{ t('orgs.revokeInvitation') }}</Button></section><div class="row"><Button :disabled="blocked || page === 0" @click="goto(page - 1)">{{ t('previous') }}</Button><Button :disabled="blocked || total < 20" @click="goto(page + 1)">{{ t('next') }}</Button></div>
+ <LoadingRegion :loading="loading" :loaded="loaded"><section v-for="entry in entries" :key="entry.id" class="card row"><span>{{ entry.invitee?.email }} — {{ entry.expires_at }}</span><code>{{ entry.roles?.join(', ') }}</code><Button variant="danger" :disabled="blocked" @click="remove(entry.id)">{{ t('orgs.revokeInvitation') }}</Button></section><div class="row"><Button :disabled="blocked || page === 0" @click="goto(page - 1)">{{ t('previous') }}</Button><Button :disabled="blocked || total < 20" @click="goto(page + 1)">{{ t('next') }}</Button></div></LoadingRegion>
  </div>
 </template>

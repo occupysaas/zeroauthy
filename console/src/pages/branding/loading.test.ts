@@ -35,3 +35,16 @@ describe('branding, email, domain and self-service loading states', () => {
     wrapper.unmount()
   })
 })
+
+// Verification polling stops after its limit; the spinner stops with it.
+it('domain background spinner stops when verification polling gives up', async () => {
+  const { vi } = await import('vitest')
+  vi.useFakeTimers()
+  try {
+    const { wrapper } = await mountAt(DomainDetail, '/t/acme/custom-domains/cd_1', () => ({ status: 200, body: { custom_domain_id: 'cd_1', domain: 'login.acme.test', primary: false, status: 'pending_verification', type: 'self_managed_certs', verification: { methods: [] } } }))
+    expect(document.body.querySelector('[data-background]')).not.toBeNull()
+    await vi.advanceTimersByTimeAsync(121 * 5000)
+    expect(document.body.querySelector('[data-background]')).toBeNull()
+    wrapper.unmount()
+  } finally { vi.useRealTimers() }
+})

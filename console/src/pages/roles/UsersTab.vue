@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import Spinner from '../../ui/Spinner.vue'
+import LoadingRegion from '../../ui/LoadingRegion.vue'
 import { onBeforeUnmount, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { RoleUser, SystemTenant } from '../../api/client'
@@ -88,9 +88,8 @@ async function change(method: 'POST' | 'DELETE', id = userID.value) {
     <Banner v-if="error" kind="error"
       >{{ error }} <Button @click="load">{{ t('retry') }}</Button></Banner
     >
-    <Spinner v-else-if="loading" />
-    <template v-else
-      ><p v-if="users.length === 0" class="card empty">{{ t('rbac.noUsers') }}</p>
+    <LoadingRegion v-else :loading="loading" :loaded="users.length > 0">
+      <p v-if="users.length === 0" class="card empty">{{ t('rbac.noUsers') }}</p>
       <table v-else class="data">
         <thead>
           <tr>
@@ -115,6 +114,7 @@ async function change(method: 'POST' | 'DELETE', id = userID.value) {
         </tbody>
       </table>
       <Pager :page="page" :total="total" :busy="busy" @change="goto"
-    /></template>
+      />
+    </LoadingRegion>
   </div>
 </template>

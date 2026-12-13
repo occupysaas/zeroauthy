@@ -22,7 +22,7 @@ const { loading, error, load } = usePanel(() => tenant.value?.host, async () => 
   return { organizations: result.organizations, next: (offset + 1) * 20 < result.total ? String(offset + 1) : '', legacy: true }
  }
 }, r => { organizations.value = (r.organizations ?? []) as Organization[]; next.value = r.next ?? ''; legacy.value = r.legacy }, () => { organizations.value = []; from.value = ''; next.value = ''; filter.value = ''; legacy.value = false; page.value = 0 })
-watch([filter, parser], () => { from.value = ''; next.value = ''; organizations.value = []; void load() })
+watch([filter, parser], () => { from.value = ''; next.value = ''; void load() })
 function goto(cursor: string) { from.value = cursor; page.value = Number(cursor) || 0; void load() }
 onModalClosed(load)
 </script>

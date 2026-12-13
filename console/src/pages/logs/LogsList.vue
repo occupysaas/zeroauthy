@@ -74,7 +74,7 @@ watch(key, load, { immediate: true }); onBeforeUnmount(stop)
 </script>
 <template>
  <div v-if="tenant" class="stack">
-  <h1 class="row">{{ t('monitor.logs') }}<Spinner v-if="live" size="sm" data-background /></h1>
+  <div class="row"><h1>{{ t('monitor.logs') }}</h1><Spinner v-if="live" size="sm" data-background /></div>
   <form class="card stack" @submit.prevent="search()">
    <Field id="log-q" :label="t('monitor.search')" :hint="t('monitor.searchHint')"><input id="log-q" v-model="q" /></Field>
    <div class="grid gap-3 md:grid-cols-3">

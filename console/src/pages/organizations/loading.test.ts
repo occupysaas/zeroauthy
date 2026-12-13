@@ -51,4 +51,26 @@ describe('roles loading states', () => {
     expect(spinners()).toEqual([])
     wrapper.unmount()
   })
+
+  // Paged tabs keep their rows, dimmed, while the next page loads.
+  it('role Users tab keeps its rows while the next page loads', () =>
+    expectReloadKeepsRows(RoleDetail, '/t/acme/roles/rol_1', (c, n) => new URL(c.url).pathname.endsWith('/users')
+      ? { status: 200, body: { users: Array.from({ length: 3 }, (_, i) => ({ user_id: `auth0|u${n}${i}`, email: `u${n}${i}@example.test` })), total: 60, start: 0, limit: 50 } }
+      : { status: 200, body: role }, 'Next', { open: () => openTab('Users') }))
+  it('organization Members tab keeps its rows while the next page loads', () =>
+    expectReloadKeepsRows(OrgDetail, '/t/acme/organizations/org_1', (c, n) => new URL(c.url).pathname.endsWith('/members')
+      ? { status: 200, body: { members: Array.from({ length: 3 }, (_, i) => ({ user_id: `auth0|m${n}${i}`, email: `m${n}${i}@example.test` })), total: 60, start: 0, limit: 50 } }
+      : { status: 200, body: org }, 'Next', { open: () => openTab('Members'), row: '.card.row' }))
+
+  // A new filter keeps the shown organizations, dimmed, until the answer.
+  it('organization filter keeps the shown rows while it searches', async () => {
+    let hold = false
+    const { wrapper } = await mountAt(OrgList, '/t/acme/organizations', () => hold ? new Promise(() => {}) : { status: 200, body: { organizations: [org], next: '' } })
+    hold = true
+    await wrapper.get('#organization-filter').setValue('name:acme'); await flushPromises()
+    const region = wrapper.get('[aria-busy="true"]')
+    expect(region.text()).toContain('acme-corp')
+    expect(region.find('.loading-content.is-dimmed').exists()).toBe(true)
+    wrapper.unmount()
+  })
 })

@@ -44,3 +44,12 @@ describe('monitoring loading states', () => {
     wrapper.unmount()
   })
 })
+
+// The live-tail spinner sits beside the heading, not in it, so the heading's
+// name stays "Logs".
+it('live-tail spinner is outside the heading', async () => {
+  const { wrapper } = await mountAt(ActionsLogs, '/t/acme/actions-logs', () => ({ status: 200, body: [] }))
+  expect(document.body.querySelector('[data-background]')).not.toBeNull()
+  expect(wrapper.get('h1').find('.spinner').exists()).toBe(false)
+  wrapper.unmount()
+})
