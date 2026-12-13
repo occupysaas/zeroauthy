@@ -17,7 +17,11 @@ describe('Spinner', () => {
     const w = mount(Spinner, { global: { plugins: [i18n()] } })
     const status = w.get('[role="status"]')
     expect(status.classes()).toContain('spinner')
-    expect(status.attributes('aria-live')).toBe('polite')
+    // role=status is already a polite live region. No explicit aria-live:
+    // modals (reka-ui, through aria-hidden's hideOthers) leave every
+    // [aria-live] subtree unhidden, which would expose the page behind a
+    // modal opened while it loads.
+    expect(status.attributes('aria-live')).toBeUndefined()
     expect(status.get('.spinner-label').text()).toBe('Loading…')
     expect(status.get('.spinner-label').classes()).toContain('visually-hidden')
     expect(status.find('.spinner-ring').exists()).toBe(true)

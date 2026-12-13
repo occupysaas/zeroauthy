@@ -12,7 +12,7 @@ const text = computed(() => (typeof props.label === 'string' && props.label ? pr
 </script>
 
 <template>
-  <span :class="['spinner', `spinner-${size}`]" role="status" aria-live="polite">
+  <span :class="['spinner', `spinner-${size}`]" role="status">
     <span class="spinner-ring" aria-hidden="true" />
     <span :class="['spinner-label', label ? '' : 'visually-hidden']">{{ text }}</span>
   </span>
