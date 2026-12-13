@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { computed, onBeforeUnmount, reactive, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ApiError, type Client, type ClientCredential, type ClientCredentialCreate, type SystemTenant } from '../../api/client'
@@ -122,7 +123,7 @@ function date(iso?: string): string {
 
 <template>
   <div class="stack">
-    <p v-if="loading" class="muted" role="status">{{ t('loading') }}</p>
+    <Spinner v-if="loading" />
     <Banner v-else-if="unavailable" kind="warn">{{ t('cred.unavailable') }}</Banner>
     <Banner v-else-if="error" kind="error">
       {{ error }}

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ApiError, type EncryptionKey, type WrappingKey } from '../../api/client'
@@ -71,7 +72,7 @@ const deletable = (k: EncryptionKey) => k.type === 'customer-provided-root-key' 
   </div>
   <p class="muted">{{ t('encryptionKeys.hint') }}</p>
   <Banner v-if="missing" kind="warn">{{ t('encryptionKeys.unavailable') }}</Banner><Banner v-else-if="error" kind="error">{{ error }}</Banner><Banner v-if="notice">{{ notice }}</Banner>
-  <p v-if="busy" role="status">{{ t('loading') }}</p>
+  <Spinner v-if="busy" />
   <table v-if="!missing" class="data"><thead><tr><th scope="col">{{ t('encryptionKeys.kid') }}</th><th scope="col">{{ t('encryptionKeys.type') }}</th><th scope="col">{{ t('encryptionKeys.state') }}</th><th scope="col">{{ t('encryptionKeys.parent') }}</th><th scope="col">{{ t('encryptionKeys.controls') }}</th></tr></thead><tbody>
    <tr v-for="k in sorted" :key="k.kid"><td><code>{{ k.kid }}</code></td><td>{{ k.type }}</td><td>{{ k.state }}</td><td><code v-if="k.parent_kid">{{ k.parent_kid }}</code></td>
     <td><Button v-if="deletable(k)" variant="danger" :disabled="busy" @click="askDelete(k)">{{ t('encryptionKeys.delete') }}</Button></td></tr>

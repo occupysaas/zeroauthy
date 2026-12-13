@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ApiError, type BrandingObject } from '../../api/client'
@@ -147,7 +148,7 @@ const canClear = computed(() => ['template', 'text', 'partials'].includes(props.
       <Field v-if="kind === 'text'" :id="id + '-language'" :label="t('branding.language')"><select :id="id + '-language'" v-model="language" :disabled="busy"><option v-for="code in hostedLocales" :key="code" :value="code">{{ code }}</option></select></Field>
     </div>
     <Field v-if="kind === 'theme'" :id="id + '-lookup'" :label="t('branding.themeLookup')" :hint="t('branding.themeLookupHint')"><input :id="id + '-lookup'" v-model.lazy="themeId" :disabled="busy" /></Field>
-    <p v-if="loading" role="status">{{ t('loading') }}</p>
+    <Spinner v-if="loading" />
     <Banner v-if="error" kind="error">{{ error }}</Banner>
     <Button v-if="failed" @click="load">{{ t('retry') }}</Button>
     <form class="grid gap-4" @submit.prevent="change()">

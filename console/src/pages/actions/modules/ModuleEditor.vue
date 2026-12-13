@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../../ui/Spinner.vue'
 import { useI18n } from 'vue-i18n'
 import type { ActionModule } from '../../../api/client'
 import Banner from '../../../ui/Banner.vue'
@@ -8,7 +9,7 @@ import CodeEditor from '../../connections/CodeEditor.vue'
 import DraftConfiguration from '../DraftConfiguration.vue'
 import { useDraftEditor } from '../useDraftEditor'
 import ActionNav from '../ActionNav.vue'
-import { buildStatusKey, useActionContext } from '../context'
+import { buildStatusKey, pendingBuild, useActionContext } from '../context'
 const { t } = useI18n(), ctx = useActionContext(), { api, tenant, id } = ctx
 const { resource: action, name, code, dependencies, secrets, loading, busy, error, notice, reloadRequired, dirty, read, save, reload, publish: deploy } = useDraftEditor<ActionModule>({
  context: ctx,
@@ -26,10 +27,10 @@ const { resource: action, name, code, dependencies, secrets, loading, busy, erro
   <div v-if="tenant" class="stack">
     <ActionNav /><RouterLink :to="{ name: 'action-module-versions', params: { tenant: tenant.name, id } }">{{ t('actions.versions') }}</RouterLink><h1>{{ t('actions.moduleEditor') }}</h1>
     <Banner v-if="error" kind="error">{{ error }}</Banner><Banner v-if="notice">{{ notice }}</Banner>
-    <p v-if="loading" role="status">{{ t('loading') }}</p>
+    <Spinner v-if="loading" />
     <template v-if="action">
       <section class="card stack" :aria-label="t('actions.buildStatus')">
-        <div class="row"><strong>{{ action.name }}</strong><span class="flex-1" /><span role="status">{{ t(buildStatusKey(action.status)) }}</span></div>
+        <div class="row"><strong>{{ action.name }}</strong><span class="flex-1" /><Spinner v-if="pendingBuild(action.status)" size="sm" data-background /><span role="status">{{ t(buildStatusKey(action.status)) }}</span></div>
         <p class="muted"><span v-if="action.latest_version_number">{{ t('actions.versionNumber', { number: action.latest_version_number }) }}</span></p>
         <ul v-if="action.errors?.length" role="alert"><li v-for="(message, i) in action.errors" :key="i">{{ message }}</li></ul>
         <Button :disabled="busy || reloadRequired || dirty || action.status !== 'built'" @click="deploy">{{ t('actions.publish') }}</Button>

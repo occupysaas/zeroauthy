@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { onBeforeUnmount, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ApiError, type CustomSigningJWKS, type SystemTenant } from '../../api/client'
@@ -84,6 +85,7 @@ async function remove() {
     <Banner kind="info">{{ t('signingKeys.storedOnly') }}</Banner>
     <Banner v-if="tenant.reserved" kind="warn">{{ t('signingKeys.reserved') }}</Banner>
     <Banner v-if="error" kind="error" role="alert">{{ error }}</Banner>
+    <Spinner v-if="loading" />
     <label for="custom-signing-jwks">{{ t('signingKeys.jwks') }}</label>
     <textarea id="custom-signing-jwks" v-model="text" class="input mt-2 min-h-64 w-full font-mono" spellcheck="false" :disabled="busy || loading" maxlength="65536" />
     <div class="mt-3 flex gap-2"><button type="button" class="button" :disabled="tenant.reserved || loading || busy" @click="replace">{{ t('signingKeys.replace') }}</button>

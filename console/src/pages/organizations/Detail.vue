@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { TabsContent, TabsList, TabsRoot, TabsTrigger } from 'reka-ui'
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -35,7 +36,7 @@ async function remove() {
 <template>
   <RouteModal v-if="tenant" :title="organization?.display_name || organization?.name || t('orgs.title')" back="organizations" full>
     <Banner v-if="notFound" kind="error">{{ t('notFoundBody') }}</Banner><Banner v-else-if="error" kind="error">{{ error }} <Button :disabled="busy" @click="load">{{ t('retry') }}</Button></Banner>
-    <p v-else-if="!organization" role="status">{{ t('loading') }}</p>
+    <Spinner v-else-if="!organization" />
     <template v-if="organization"><code>{{ organization.id }}</code>
       <TabsRoot v-model="tab"><TabsList class="tabs" :aria-label="organization.display_name"><TabsTrigger v-for="item in tabs" :key="item.key" class="tab" :value="item.key">{{ t(item.label) }}</TabsTrigger></TabsList>
         <TabsContent value="settings"><SettingsTab :tenant="tenant" :organization-id="organization.id" @saved="organization = $event" /><section class="card mt-4"><Button variant="danger" :disabled="busy || reloadRequired" @click="deleteOpen = true">{{ t('orgs.delete') }}</Button></section></TabsContent>

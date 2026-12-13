@@ -5,6 +5,7 @@ import { errorMessage, useServices } from '../context'
 import { useI18n } from 'vue-i18n'
 import Banner from '../ui/Banner.vue'
 import Button from '../ui/Button.vue'
+import Spinner from '../ui/Spinner.vue'
 
 const { t } = useI18n()
 
@@ -29,6 +30,6 @@ onMounted(async () => {
       <Banner kind="error">{{ error }}</Banner>
       <Button variant="primary" @click="auth.login('/', false)">{{ t('signInAgain') }}</Button>
     </template>
-    <p v-else class="muted" role="status">{{ t('signingIn') }}</p>
+    <Spinner v-else size="lg" :label="t('signingIn')" />
   </main>
 </template>

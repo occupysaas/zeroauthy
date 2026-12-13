@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { computed, reactive, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ApiError, type EmailProvider, type EmailProviderWrite } from '../../api/client'
@@ -142,7 +143,7 @@ async function remove() {
 <template>
   <section class="grid max-w-2xl gap-4" aria-labelledby="email-provider-heading">
     <h2 id="email-provider-heading" class="m-0">{{ t('emails.providerTab') }}</h2>
-    <p v-if="loading" role="status" class="text-muted">{{ t('emails.loading') }}</p>
+    <Spinner v-if="loading" :label="t('emails.loading')" />
     <Banner v-else-if="loadFailed" kind="error">{{ error }} <Button variant="ghost" @click="load">{{ t('emails.retry') }}</Button></Banner>
     <template v-else>
       <Banner v-if="error" kind="error">{{ error }}</Banner>

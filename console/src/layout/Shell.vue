@@ -6,6 +6,8 @@ import { useTenant } from '../context'
 import { usePreferencesStore } from '../stores/preferences'
 import { docsTreeURL, productParts, sourceURL } from '../links'
 import Tag from '../ui/Tag.vue'
+import Spinner from '../ui/Spinner.vue'
+import { useTenantsStore } from '../stores/tenants'
 import AccountMenu from './AccountMenu.vue'
 import LanguageMenu from './LanguageMenu.vue'
 import { isPlanned, plannedWhenKey, visibleSections, type Section } from './sections'
@@ -19,6 +21,8 @@ const { t } = useI18n()
 // md breakpoint the sidebar is a drawer behind the header's menu button.
 const tenant = useTenant()
 const route = useRoute()
+// Until the tenant list has loaded (the router waits for it), main shows a page spinner.
+const tenants = useTenantsStore()
 
 // Consecutive sections of one group share a heading; Home has none.
 const groups = computed(() => {
@@ -203,6 +207,7 @@ usePageTitle(computed(() => route.path), computed(() => tenant.value?.name))
       </ul>
     </nav>
     <main id="main" tabindex="-1" class="max-w-6xl min-w-0 flex-1 px-8 py-6 focus:outline-none max-md:p-4">
+      <Spinner v-if="!tenants.loaded" size="lg" data-testid="shell-loading" />
       <RouterView />
     </main>
   </div>

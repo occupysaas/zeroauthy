@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import LoadingRegion from '../../ui/LoadingRegion.vue'
 import { onBeforeUnmount, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { Role } from '../../api/client'
@@ -75,9 +76,8 @@ onModalClosed(load)
     <Banner v-if="error" kind="error"
       >{{ error }} <Button @click="load">{{ t('retry') }}</Button></Banner
     >
-    <p v-else-if="loading" role="status">{{ t('loading') }}</p>
-    <template v-else
-      ><p v-if="roles.length === 0" class="card empty">{{ t('rbac.empty') }}</p>
+    <LoadingRegion v-else :loading="loading" :loaded="roles.length > 0">
+      <p v-if="roles.length === 0" class="card empty">{{ t('rbac.empty') }}</p>
       <table v-else class="data">
         <thead>
           <tr>
@@ -95,7 +95,8 @@ onModalClosed(load)
         </tbody>
       </table>
       <Pager :page="page" :total="total" @change="goto"
-    /></template>
+      />
+    </LoadingRegion>
     <RouterView />
   </div>
   <Banner v-else kind="error">{{ t('unknownTenant') }}</Banner>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { TabsContent, TabsList, TabsRoot, TabsTrigger } from 'reka-ui'
 import { ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
@@ -64,7 +65,7 @@ function rotated(c: Client) {
       {{ error }}
       <Button variant="ghost" @click="load">{{ t('retry') }}</Button>
     </Banner>
-    <p v-else-if="!client" class="muted" role="status">{{ t('loading') }}</p>
+    <Spinner v-else-if="!client" />
     <template v-else>
       <p class="muted">{{ typeLabel(client.app_type) }}</p>
       <TabsRoot v-model="tab">

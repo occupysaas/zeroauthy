@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ApiError, type NetworkAcl } from '../../api/client'
@@ -42,7 +43,7 @@ function run() { outcome.value = evaluate(acls.value, sample.value) }
   <PageHeader :title="t('acl.title')"><CreateLink v-if="!missing" :to="{ name: 'network-acl-new', params: { tenant: tenant.name } }" :disabled="acls.length >= 10">{{ t('acl.create') }}</CreateLink></PageHeader>
   <p class="muted">{{ t('acl.hint') }}</p>
   <Banner v-if="missing" kind="warn">{{ t('acl.unavailable') }}</Banner><Banner v-else-if="error" kind="error">{{ error }}</Banner><Banner v-if="notice">{{ notice }}</Banner>
-  <Banner v-if="acls.length >= 10" kind="info">{{ t('acl.limit') }}</Banner><p v-if="busy" role="status">{{ t('loading') }}</p>
+  <Banner v-if="acls.length >= 10" kind="info">{{ t('acl.limit') }}</Banner><Spinner v-if="busy" />
   <table class="data"><thead><tr><th scope="col">{{ t('acl.priority') }}</th><th scope="col">{{ t('acl.description') }}</th><th scope="col">{{ t('acl.action') }}</th><th scope="col">{{ t('acl.scope') }}</th><th scope="col">{{ t('acl.active') }}</th><th scope="col">{{ t('acl.controls') }}</th></tr></thead><tbody>
    <tr v-for="a in sorted" :key="a.id">
     <td>{{ a.priority }}</td>

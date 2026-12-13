@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../../ui/Spinner.vue'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ApiError, type Connection, type SystemTenant } from '../../../api/client'
@@ -115,7 +116,7 @@ const callback = computed(() => 'https://' + props.tenant.host + '/directory-pro
   <section class="stack" :aria-label="t('dirsync.title')">
     <p>{{ t('dirsync.intro') }}</p>
     <Banner v-if="error" kind="error">{{ error }}</Banner>
-    <p v-if="loading" role="status">{{ t('loading') }}</p>
+    <Spinner v-if="loading" />
     <template v-else-if="!config">
       <p class="card empty">{{ t('dirsync.disabled') }}</p>
       <div><Button data-testid="dirsync-enable" variant="primary" :disabled="locked" @click="enable">{{ t('dirsync.enable') }}</Button></div>

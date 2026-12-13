@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
+import LoadingRegion from '../../ui/LoadingRegion.vue'
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ApiError, type Connection, type User } from '../../api/client'
@@ -37,15 +39,18 @@ const error = ref('')
 // A 400 is the search or the paging being refused: its message goes under the box.
 const searchError = ref('')
 const connections = ref<Connection[]>([])
+const connectionsLoading = ref(true)
 const now = Date.now()
 
 onMounted(async () => {
   const tn = tenant.value
-  if (!tn) return
+  if (!tn) { connectionsLoading.value = false; return }
   try {
     connections.value = await api.allDatabaseConnections(tn)
   } catch {
     // The filter is a convenience; the list works without it.
+  } finally {
+    connectionsLoading.value = false
   }
 })
 
@@ -136,10 +141,11 @@ onModalClosed(load)
           </Field>
         </div>
         <Field id="users-connection" :label="t('users.connectionFilter')">
-          <select id="users-connection" :value="conn" @change="go({ connection: ($event.target as HTMLSelectElement).value, page: 0 })">
+          <select id="users-connection" :value="conn" :disabled="connectionsLoading" @change="go({ connection: ($event.target as HTMLSelectElement).value, page: 0 })">
             <option value="">{{ t('users.allConnections') }}</option>
             <option v-for="c in connections" :key="c.id" :value="c.name">{{ c.name }}</option>
           </select>
+          <Spinner v-if="connectionsLoading" size="sm" />
         </Field>
         <Button variant="primary" type="submit">{{ t('users.searchSubmit') }}</Button>
         <SearchHelp />
@@ -152,58 +158,59 @@ onModalClosed(load)
       {{ error }}
       <Button variant="ghost" @click="load">{{ t('retry') }}</Button>
     </Banner>
-    <p v-else-if="loading" class="muted" role="status">{{ t('loading') }}</p>
-    <div v-else-if="searchError" />
-    <div v-else-if="users.length === 0" class="card empty [&_p]:my-1">
-      <template v-if="filtered">
-        <p>{{ t('users.noMatch') }}</p>
-      </template>
+    <LoadingRegion v-else :loading="loading" :loaded="users.length > 0">
+      <div v-if="searchError" />
+      <div v-else-if="users.length === 0" class="card empty [&_p]:my-1">
+        <template v-if="filtered">
+          <p>{{ t('users.noMatch') }}</p>
+        </template>
+        <template v-else>
+          <p>{{ t('users.empty') }}</p>
+          <p class="muted">{{ t('users.emptyHint') }}</p>
+        </template>
+      </div>
       <template v-else>
-        <p>{{ t('users.empty') }}</p>
-        <p class="muted">{{ t('users.emptyHint') }}</p>
+        <table class="data">
+          <thead>
+            <tr>
+              <th scope="col" :aria-sort="dir('email')">
+                <button type="button" class="cursor-pointer border-0 bg-transparent p-0 font-sans font-bold text-text" :aria-label="t('users.sortBy', { column: t('users.nameEmail') })" @click="toggle('email')">{{ t('users.nameEmail') }}<span aria-hidden="true">{{ dir('email') === 'ascending' ? ' ▲' : dir('email') === 'descending' ? ' ▼' : '' }}</span></button>
+              </th>
+              <th scope="col">{{ t('users.connection') }}</th>
+              <th scope="col" :aria-sort="dir('logins')">
+                <button type="button" class="cursor-pointer border-0 bg-transparent p-0 font-sans font-bold text-text" :aria-label="t('users.sortBy', { column: t('users.logins') })" @click="toggle('logins')">{{ t('users.logins') }}<span aria-hidden="true">{{ dir('logins') === 'ascending' ? ' ▲' : dir('logins') === 'descending' ? ' ▼' : '' }}</span></button>
+              </th>
+              <th scope="col" :aria-sort="dir('last')">
+                <button type="button" class="cursor-pointer border-0 bg-transparent p-0 font-sans font-bold text-text" :aria-label="t('users.sortBy', { column: t('users.lastLogin') })" @click="toggle('last')">{{ t('users.lastLogin') }}<span aria-hidden="true">{{ dir('last') === 'ascending' ? ' ▲' : dir('last') === 'descending' ? ' ▼' : '' }}</span></button>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="u in users" :key="u.user_id">
+              <td>
+                <RouterLink :to="{ name: 'user', params: { tenant: tenant.name, id: u.user_id ?? '' } }">{{ label(u) }}</RouterLink>
+                <Tag v-if="u.blocked" class="ml-2">{{ t('users.blocked') }}</Tag>
+                <br v-if="u.name && u.email" />
+                <span v-if="u.name && u.email" class="muted">{{ u.email }}</span>
+              </td>
+              <td>{{ connectionOf(u) }}</td>
+              <td>{{ u.logins_count ?? 0 }}</td>
+              <td>
+                <time v-if="u.last_login" :datetime="u.last_login" :title="new Date(u.last_login).toLocaleString(locale)">{{ ago(u.last_login) }}</time>
+                <span v-else class="muted">{{ t('users.never') }}</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <nav class="row mt-3" :aria-label="t('navPages')">
+          <span class="muted" aria-live="polite">{{ t('users.range', { from, to, total }) }}</span>
+          <span v-if="atDepth && to < total" class="muted">{{ t('users.pageLimit') }}</span>
+          <span class="flex-1" />
+          <Button :disabled="page === 0" @click="go({ page: page - 1 })">{{ t('users.previous') }}</Button>
+          <Button :disabled="to >= total || atDepth" @click="go({ page: page + 1 })">{{ t('users.next') }}</Button>
+        </nav>
       </template>
-    </div>
-    <template v-else>
-      <table class="data">
-        <thead>
-          <tr>
-            <th scope="col" :aria-sort="dir('email')">
-              <button type="button" class="cursor-pointer border-0 bg-transparent p-0 font-sans font-bold text-text" :aria-label="t('users.sortBy', { column: t('users.nameEmail') })" @click="toggle('email')">{{ t('users.nameEmail') }}<span aria-hidden="true">{{ dir('email') === 'ascending' ? ' ▲' : dir('email') === 'descending' ? ' ▼' : '' }}</span></button>
-            </th>
-            <th scope="col">{{ t('users.connection') }}</th>
-            <th scope="col" :aria-sort="dir('logins')">
-              <button type="button" class="cursor-pointer border-0 bg-transparent p-0 font-sans font-bold text-text" :aria-label="t('users.sortBy', { column: t('users.logins') })" @click="toggle('logins')">{{ t('users.logins') }}<span aria-hidden="true">{{ dir('logins') === 'ascending' ? ' ▲' : dir('logins') === 'descending' ? ' ▼' : '' }}</span></button>
-            </th>
-            <th scope="col" :aria-sort="dir('last')">
-              <button type="button" class="cursor-pointer border-0 bg-transparent p-0 font-sans font-bold text-text" :aria-label="t('users.sortBy', { column: t('users.lastLogin') })" @click="toggle('last')">{{ t('users.lastLogin') }}<span aria-hidden="true">{{ dir('last') === 'ascending' ? ' ▲' : dir('last') === 'descending' ? ' ▼' : '' }}</span></button>
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="u in users" :key="u.user_id">
-            <td>
-              <RouterLink :to="{ name: 'user', params: { tenant: tenant.name, id: u.user_id ?? '' } }">{{ label(u) }}</RouterLink>
-              <Tag v-if="u.blocked" class="ml-2">{{ t('users.blocked') }}</Tag>
-              <br v-if="u.name && u.email" />
-              <span v-if="u.name && u.email" class="muted">{{ u.email }}</span>
-            </td>
-            <td>{{ connectionOf(u) }}</td>
-            <td>{{ u.logins_count ?? 0 }}</td>
-            <td>
-              <time v-if="u.last_login" :datetime="u.last_login" :title="new Date(u.last_login).toLocaleString(locale)">{{ ago(u.last_login) }}</time>
-              <span v-else class="muted">{{ t('users.never') }}</span>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-      <nav class="row mt-3" :aria-label="t('navPages')">
-        <span class="muted" aria-live="polite">{{ t('users.range', { from, to, total }) }}</span>
-        <span v-if="atDepth && to < total" class="muted">{{ t('users.pageLimit') }}</span>
-        <span class="flex-1" />
-        <Button :disabled="page === 0" @click="go({ page: page - 1 })">{{ t('users.previous') }}</Button>
-        <Button :disabled="to >= total || atDepth" @click="go({ page: page + 1 })">{{ t('users.next') }}</Button>
-      </nav>
-    </template>
+    </LoadingRegion>
     <RouterView />
   </div>
   <Banner v-else kind="error">{{ t('unknownTenant') }}</Banner>

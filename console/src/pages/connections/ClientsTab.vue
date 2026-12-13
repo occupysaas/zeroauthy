@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { computed, onMounted, reactive, ref } from 'vue'
 import type { Client, Connection, SystemTenant } from '../../api/client'
 import { errorMessage, useServices } from '../../context'
@@ -63,7 +64,7 @@ async function toggle(c: Client, status: boolean) {
       {{ error }}
       <Button variant="ghost" @click="load">{{ t('retry') }}</Button>
     </Banner>
-    <p v-else-if="loading" class="muted" role="status">{{ t('loading') }}</p>
+    <Spinner v-else-if="loading" />
     <div v-else-if="clients.length === 0" class="card empty [&_p]:my-1">
       <p>{{ t('conns.noApps') }}</p>
       <RouterLink :to="{ name: 'application-new', params: { tenant: tenant.name } }">{{ t('apis.machineCreate') }}</RouterLink>

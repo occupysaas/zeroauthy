@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { computed, reactive, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { Action } from '../../api/client'
@@ -181,7 +182,7 @@ async function send() {
     <Banner v-if="error" kind="error"
       >{{ error }} <Button v-if="failed" @click="load">{{ t('retry') }}</Button></Banner
     >
-    <p v-if="loading" role="status">{{ t('loading') }}</p>
+    <Spinner v-if="loading" />
     <fieldset v-else :disabled="busy || failed" class="card stack border-0">
       <Field id="phone-provider-name" :label="t('phone.provider')"
         ><select id="phone-provider-name" v-model="name">

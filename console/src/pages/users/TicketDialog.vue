@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { SystemTenant } from '../../api/client'
@@ -43,7 +44,7 @@ watch(open, async (isOpen) => {
   <Modal v-model:open="open" :title="kind === 'password' ? t('userd.resetLinkTitle') : t('userd.verifyLinkTitle')" :description="kind === 'password' ? t('userd.resetLinkBody') : t('userd.verifyLinkBody')">
     <div class="stack">
       <Banner v-if="error" kind="error">{{ error }}</Banner>
-      <p v-else-if="busy" class="muted" role="status">{{ t('loading') }}</p>
+      <Spinner v-else-if="busy" />
       <template v-else-if="ticket">
         <code class="block break-all rounded border border-hair bg-surface px-3 py-2" data-testid="ticket-url">{{ ticket }}</code>
         <div class="row">

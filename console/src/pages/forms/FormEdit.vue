@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { computed, nextTick, ref, shallowRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
@@ -76,7 +77,8 @@ async function save() {
  <RouteModal v-if="tenant" v-slot="{ close }" :title="formId ? t('forms.editForm') : t('forms.createForm')" back="forms" full :confirm-close="unsaved.isDirty"><div class="stack">
   <p v-if="formId" class="muted">{{ t('forms.renderHint', { id: formId }) }}</p>
   <Banner v-if="missing" kind="warn">{{ t('forms.unavailable') }}</Banner><Banner v-else-if="error" kind="error">{{ error }}</Banner><Banner v-if="notice">{{ notice }}</Banner>
-  <form class="stack" data-testid="form-form" @submit.prevent="save">
+  <Spinner v-if="!loaded && !error && !missing" size="lg" />
+  <form v-if="loaded" class="stack" data-testid="form-form" @submit.prevent="save">
    <Field id="form-name" :label="t('forms.name')"><input id="form-name" v-model="name" required maxlength="150"></Field>
    <div class="tabs" role="tablist" :aria-label="t('forms.definition')"><button id="form-builder-tab" class="tab" type="button" role="tab" :data-state="tab==='builder'?'active':'inactive'" :aria-selected="tab==='builder'" :tabindex="tab==='builder'?0:-1" aria-controls="form-builder-panel" data-tab="builder" @click="switchTab('builder')" @keydown.right.prevent="switchTab('json')" @keydown.left.prevent="switchTab('json')">{{ t('forms.builder.builder') }}</button><button id="form-json-tab" class="tab" type="button" role="tab" :data-state="tab==='json'?'active':'inactive'" :aria-selected="tab==='json'" :tabindex="tab==='json'?0:-1" aria-controls="form-json-panel" data-tab="json" @click="switchTab('json')" @keydown.left.prevent="switchTab('builder')" @keydown.right.prevent="switchTab('builder')">{{ t('forms.builder.advanced') }}</button></div>
    <div :hidden="tab!=='builder'" id="form-builder-panel" role="tabpanel" aria-labelledby="form-builder-tab"><FormBuilder v-if="catalog && canBuild" :model="model" :catalog="catalog" :server-error="serverError" @change="syncJSON" @select="id=>{const target=steps.find(s=>s.id===id||s.components.some(c=>c.id===id));if(target)step=target.id}" /><p v-if="!canBuild">{{ t('forms.builder.structureHint') }}</p></div>

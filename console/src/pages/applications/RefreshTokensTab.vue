@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { computed, onBeforeUnmount, reactive, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { Client, ClientUpdate, ResourceServer, SystemTenant } from '../../api/client'
@@ -72,7 +73,7 @@ async function save() {
       </div>
     </fieldset>
     <fieldset v-if="client.is_first_party" class="stack" data-testid="mrrt-editor" :disabled="busy"><legend>{{ t('rt48.mrrt') }}</legend>
-      <p class="muted m-0">{{ t('rt48.mrrtHint') }}</p><p v-if="loadingApis" role="status">{{ t('loading') }}</p>
+      <p class="muted m-0">{{ t('rt48.mrrtHint') }}</p><Spinner v-if="loadingApis" />
       <div v-for="(policy, i) in policies" :key="i" class="card stack">
         <Field :id="'mrrt-audience-' + i" :label="t('rt48.api')"><select :id="'mrrt-audience-' + i" v-model="policy.audience" @change="policy.scope = []"><option value="" disabled>{{ t('rt48.chooseApi') }}</option><option v-if="policy.audience && !audiences.some(s => s.identifier === policy.audience)" :value="policy.audience">{{ policy.audience }}</option><option v-for="s in audiences" :key="s.id" :value="s.identifier">{{ s.name || s.identifier }}</option></select></Field>
         <fieldset class="stack"><legend>{{ t('userd.scopes') }}</legend><label v-for="(scope, j) in scopes(policy.audience)" :key="scope.value" class="check"><input :id="`mrrt-scope-${i}-${j}`" v-model="policy.scope" type="checkbox" :value="scope.value" />{{ scope.value }}</label><label v-for="scope in policy.scope.filter(s => !scopes(policy.audience).some(x => x.value === s))" :key="scope" class="check"><input v-model="policy.scope" type="checkbox" :value="scope" />{{ scope }}</label></fieldset>
