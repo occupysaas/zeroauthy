@@ -48,3 +48,18 @@ it('domain background spinner stops when verification polling gives up', async (
     wrapper.unmount()
   } finally { vi.useRealTimers() }
 })
+
+// A route modal hides what is on the page when it opens; the self-service
+// tabs must render inside the element that held the spinner, so they are
+// hidden too when they arrive after the modal.
+it('self-service tabs replace the spinner inside the same region', async () => {
+  const { flushPromises } = await import('@vue/test-utils')
+  let release: (() => void) | undefined
+  const { wrapper } = await mountAt(SelfServiceList, '/t/acme/self-service', () => new Promise((r) => { const prev = release; release = () => { prev?.(); r({ status: 200, body: [] }) } }))
+  const region = wrapper.find('.loading-region')
+  expect(region.exists()).toBe(true)
+  release!(); await flushPromises()
+  expect(region.element.isConnected).toBe(true)
+  expect(region.find('[role=tablist]').exists()).toBe(true)
+  wrapper.unmount()
+})
