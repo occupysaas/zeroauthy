@@ -79,12 +79,61 @@ The ledger's rulings, in order:
   clears them on a failed read or tenant switch.
 - Task 12: the builders hide the form until the document loads and after a
   failed read; the vault picker spinner uses the default label.
+- Task 13: `social/new` and `enterprise/new` are exempt from the on-open
+  spinner check: their applications read fills the callbacks section,
+  shown once a type is picked.
 - Task 13: no console typeahead is filled from the API (the strategy
   picker's options are static), so the typeahead step has nothing to
   cover. The held-request pass checks that no spinner is left after all
   of a route's reads have finished, not after each one: mapping requests
   to screen regions would need per-route knowledge.
 
-## Verification
+## Final review
 
-Pending.
+A fresh reviewer found no critical findings, one important and twelve
+minor. Fixed, each with a test that failed first:
+
+- Paged tabs (organization members, connections, member roles,
+  invitations, applications, API grants and discovery domains; role users
+  and permissions; user roles and organizations) and the organizations
+  filter now keep their rows dimmed on reload.
+- The live-tail spinner sits beside the heading, not in it (the heading
+  read "Logs Loading…").
+- The custom domain spinner stops when verification polling gives up.
+
+`make e2e-a11y` then caught a real defect: `Spinner` set `aria-live`, and
+reka-ui modals (aria-hidden's `hideOthers`) leave every `[aria-live]`
+subtree unhidden, so a list still loading when its route modal opened
+stayed reachable behind the modal. `Spinner` now relies on
+`role="status"`, already a polite live region. The self-service list also
+keeps its tabs inside a `LoadingRegion`.
+
+Deferred minors (follow-ups):
+- Job progress and the custom domains list poll without a background
+  spinner.
+- The logs total and the users list range change before the reload
+  answers.
+- The overlay spinner is centred on the whole region, so it is off-screen
+  on long tables.
+- `inert` on reload drops keyboard focus from the pager.
+- The log-streams list and event-stream edit show the read spinner during
+  writes.
+- Flow executions show the spinner and "No executions" together.
+- The guard's read pattern misses `dailyStats`, `activeUsers`, `tailLogs`,
+  `logStreamStatus`, `systemVersion` and `loadCatalog` (all covered
+  today).
+- `useLoad` has no consumers yet; it is for new screens.
+- The E2E spinner locator is page-wide, and there is no reload-dimming
+  step.
+- The tenant switcher shows its spinner above the stale list.
+
+## Verification (local, 2026-12-12)
+
+- `cd console && npx vitest run`: 144 files, 1506 tests passed;
+  `npx vue-tsc --noEmit` and `npm run lint` clean.
+- `go test ./...` (tmpfs `TMPDIR`/`GOTMPDIR`): exit 0, 137 packages ok.
+- `make e2e-loading`: 4 passed (7.7 min) on the build before the
+  `aria-live` change, which touches only that attribute.
+- `make e2e-a11y`: 5 passed (13.0 min) on the final build. The two runs
+  before the fix failed on `/t/e2e/self-service/new`, as described above.
+- `gofmt -l .` empty.
