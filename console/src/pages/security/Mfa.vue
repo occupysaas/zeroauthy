@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { GuardianFactors, GuardianPolicies, TenantSettingsPatch } from '../../api/client'
@@ -253,7 +254,7 @@ async function setFlag(name: 'mfa_show_factor_list_on_enrollment' | 'customize_m
     <Banner v-if="error" kind="error"
       >{{ error }} <Button @click="load">{{ t('retry') }}</Button></Banner
     >
-    <p v-if="loading" role="status">{{ t('loading') }}</p>
+    <Spinner v-if="loading" />
     <fieldset v-if="!loading && !unavailable" :disabled="busy" class="card stack border-0">
       <legend>{{ t('mfa.factors') }}</legend>
       <div v-for="name in names" :key="name" :data-factor="name" class="stack">

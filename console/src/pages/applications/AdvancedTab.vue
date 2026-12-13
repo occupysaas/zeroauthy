@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { computed, onBeforeUnmount, reactive, ref, watch } from 'vue'
 import { ApiError, type Client, type ClientCredential, type ClientUpdate, type SystemTenant } from '../../api/client'
 import { errorMessage, useServices } from '../../context'
@@ -87,12 +88,14 @@ watch(
 // explain themselves instead of failing on save.
 const credentials = ref<ClientCredential[]>([])
 const credentialsUnavailable = ref(false)
+const credentialsLoading = ref(true)
 let epoch = 0
 onBeforeUnmount(() => { ++epoch })
 async function loadCredentials() {
   const mine = ++epoch
   credentials.value = []
   credentialsUnavailable.value = false
+  credentialsLoading.value = true
   try {
     const list = await api.listClientCredentials(props.tenant, props.client.client_id)
     if (mine === epoch) credentials.value = list
@@ -100,6 +103,8 @@ async function loadCredentials() {
     if (mine !== epoch) return
     if (e instanceof ApiError && e.status === 501) credentialsUnavailable.value = true
     else error.value = errorMessage(e)
+  } finally {
+    if (mine === epoch) credentialsLoading.value = false
   }
 }
 watch(() => props.tenant.host + '/' + props.client.client_id, () => { void loadCredentials() }, { immediate: true })
@@ -192,7 +197,8 @@ async function save() {
     </Field>
     <fieldset v-if="form.authMethod === 'private_key_jwt'" class="m-0 grid gap-1.5 border-0 p-0" data-testid="pkj-keys">
       <legend class="p-0 font-bold">{{ t('apps.pkjKeys') }}</legend>
-      <p class="m-0 muted">{{ credentials.length ? t('apps.pkjKeysHint') : t('apps.noKeysYet') }}</p>
+      <Spinner v-if="credentialsLoading" size="sm" />
+      <p v-else class="m-0 muted">{{ credentials.length ? t('apps.pkjKeysHint') : t('apps.noKeysYet') }}</p>
       <label v-for="c in credentials" :key="c.id" class="check">
         <input v-model="form.pkjIds" type="checkbox" :value="c.id" />
         {{ c.name || c.id }} ({{ c.alg }})
@@ -206,7 +212,8 @@ async function save() {
         <input v-model="form.jarRequired" type="checkbox" />
         {{ t('apps.jarRequired') }}
       </label>
-      <p class="m-0 muted">{{ credentials.length ? t('apps.jarKeysHint') : t('apps.noKeysYet') }}</p>
+      <Spinner v-if="credentialsLoading" size="sm" />
+      <p v-else class="m-0 muted">{{ credentials.length ? t('apps.jarKeysHint') : t('apps.noKeysYet') }}</p>
       <label v-for="c in credentials" :key="c.id" class="check">
         <input v-model="form.jarIds" type="checkbox" :value="c.id" />
         {{ c.name || c.id }} ({{ c.alg }})

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { Connection, SystemTenant } from '../../api/client'
@@ -55,7 +56,7 @@ async function save() {
   <form id="passkey-settings" class="card stack" @submit.prevent="save">
     <h2>{{ t('passkeys.title') }}</h2>
     <Banner v-if="error" kind="error">{{ error }} <Button @click="load">{{ t('retry') }}</Button></Banner>
-    <p v-if="loading" role="status">{{ t('loading') }}</p>
+    <Spinner v-if="loading" />
     <fieldset class="stack border-0 p-0" :disabled="busy || mutating || loading">
       <label><input id="passkey-enabled" v-model="enabled" type="checkbox" :disabled="!checked || !!error || unmet.length > 0 && !enabled" /> {{ t('passkeys.enabled') }}</label>
       <Field id="passkey-ui" :label="t('passkeys.challengeUI')"><select id="passkey-ui" v-model="ui"><option v-for="choice in ['both', 'autofill', 'button']" :key="choice" :value="choice">{{ t(`passkeys.${choice}`) }}</option></select></Field>

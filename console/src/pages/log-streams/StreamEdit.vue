@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
@@ -63,7 +64,7 @@ async function save() {
 }
 watch(key, load, { immediate: true })
 </script>
-<template><RouteModal v-if="tenant" v-slot="{ close }" :title="id ? t('monitor.editStream') : t('monitor.createStream')" back="log-streams" wide><div class="stack"><Banner v-if="missing" kind="warn">{{ t('monitor.unavailable') }}</Banner><Banner v-else-if="error" kind="error">{{ error }}</Banner><p v-if="busy" role="status">{{ t('loading') }}</p><p v-if="saved" role="status">{{ t('monitor.saved') }}</p>
+<template><RouteModal v-if="tenant" v-slot="{ close }" :title="id ? t('monitor.editStream') : t('monitor.createStream')" back="log-streams" wide><div class="stack"><Banner v-if="missing" kind="warn">{{ t('monitor.unavailable') }}</Banner><Banner v-else-if="error" kind="error">{{ error }}</Banner><Spinner v-if="busy" /><p v-if="saved" role="status">{{ t('monitor.saved') }}</p>
  <form v-if="loaded" class="stack" @submit.prevent="save"><fieldset :disabled="busy" class="card stack"><Field id="stream-name" :label="t('monitor.name')"><input id="stream-name" v-model="name" /></Field><Field id="stream-type" :label="t('monitor.streamType')"><select id="stream-type" v-model="type" :disabled="!!id"><option v-for="s in sinks" :key="s.type" :value="s.type">{{ t(`monitor.sinkTypes.${s.type}`) }}</option></select></Field><Banner v-if="cloudStream(type)" kind="warn">{{ t('monitor.cloudHint') }}</Banner><p class="muted">{{ t('monitor.secretHint') }}</p>
  <Field v-for="f in schema.fields" :id="f.name" :key="f.name" :label="t(`monitor.fields.${f.name}`)" :hint="f.secret ? t(id ? 'monitor.keepSecret' : 'monitor.newSecret') : undefined">
  <textarea v-if="f.type === 'array'" :id="f.name" :value="String(values[f.name] ?? '')" autocomplete="off" @input="values[f.name] = ($event.target as HTMLTextAreaElement).value" :aria-describedby="f.secret ? f.name + '-hint' : undefined" />

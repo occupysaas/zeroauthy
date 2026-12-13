@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { SystemTenant, TenantSettings } from '../../api/client'
@@ -30,7 +31,7 @@ async function save() {
 </script>
 <template>
   <section class="card stack"><h2 class="m-0">{{ t('rt48.defaults') }}</h2><Banner v-if="error" kind="error">{{ error }}</Banner>
-    <p v-if="loading" role="status">{{ t('loading') }}</p>
+    <Spinner v-if="loading" />
     <form v-else class="stack" novalidate @submit.prevent="save">
       <fieldset class="stack" :disabled="busy || reloadRequired"><p class="muted m-0">{{ t('rt48.partialQuota') }}</p><QuotaEditor tenant-default id="tenant-client-quota" v-model="clients" :lock-enabled="initialClients" :label="t('rt48.clientDefaults')" /><QuotaEditor tenant-default id="tenant-org-quota" v-model="organizations" :lock-enabled="initialOrganizations" :label="t('rt48.orgDefaults')" /></fieldset>
       <div class="row"><Button type="submit" variant="primary" :disabled="busy || reloadRequired">{{ t('save') }}</Button><Button v-if="reloadRequired" @click="load">{{ t('retry') }}</Button><Button v-if="initialClients || initialOrganizations" variant="danger" :disabled="busy" @click="clearOpen = true">{{ t('rt48.removeDefaults') }}</Button><span role="status">{{ status }}</span></div>

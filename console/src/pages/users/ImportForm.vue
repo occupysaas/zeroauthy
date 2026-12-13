@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { Connection, Job, SystemTenant } from '../../api/client'
@@ -29,11 +30,14 @@ const queued = ref('')
 
 const options = computed(() => importableConnections(connections.value))
 
+const connectionsLoading = ref(true)
 onMounted(async () => {
   try {
     connections.value = await api.allDatabaseConnections(props.tenant)
   } catch (e) {
     loadError.value = errorMessage(e)
+  } finally {
+    connectionsLoading.value = false
   }
 })
 
@@ -90,10 +94,11 @@ const label = (c: Connection) => optionsOf(c).enabledDatabaseCustomization === t
         <input id="import-file" ref="input" type="file" accept=".json,application/json" :aria-invalid="!!errors.file" :aria-describedby="'import-file-hint' + (errors.file ? ' import-file-error' : '')" @change="pick" />
       </Field>
       <Field id="import-connection" :label="t('jobs.import.connection')" :hint="t('jobs.import.connectionHint')" :error="errors.connection">
-        <select id="import-connection" v-model="connection" :aria-invalid="!!errors.connection" :aria-describedby="'import-connection-hint' + (errors.connection ? ' import-connection-error' : '')">
+        <select id="import-connection" v-model="connection" :disabled="connectionsLoading" :aria-invalid="!!errors.connection" :aria-describedby="'import-connection-hint' + (errors.connection ? ' import-connection-error' : '')">
           <option value="">{{ t('jobs.import.choose') }}</option>
           <option v-for="c in options" :key="c.id" :value="c.id">{{ label(c) }}</option>
         </select>
+        <Spinner v-if="connectionsLoading" size="sm" />
       </Field>
       <Toggle v-model="upsert" :label="t('jobs.import.upsert')" />
       <Toggle v-model="completionEmail" :label="t('jobs.import.completionEmail')" />

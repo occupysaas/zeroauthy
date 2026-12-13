@@ -64,7 +64,7 @@ func (h *Handlers) passwordlessConnection(ctx context.Context, tenantID string, 
 	if want != "" && !connrules.IsPasswordless(want) {
 		return nil, nil
 	}
-	client, err := h.Store.Clients().Get(ctx, tenantID, txn.ClientID)
+	client, err := h.Store.Clients().Get(store.WithReplicaReads(ctx), tenantID, txn.ClientID)
 	if errors.Is(err, store.ErrNotFound) {
 		return nil, errNoConnection
 	}

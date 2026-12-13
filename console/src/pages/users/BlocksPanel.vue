@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ApiError, type SystemTenant, type User, type UserBlocks } from '../../api/client'
@@ -80,7 +81,7 @@ async function clear() {
       <div><Button type="submit" :disabled="loading || !ip.trim()">{{ t('policy.checkIP') }}</Button></div>
     </form>
     <Banner v-if="error && !open" kind="error">{{ error }} <Button @click="load">{{ t('retry') }}</Button></Banner>
-    <p v-else-if="loading" role="status">{{ t('loading') }}</p>
+    <Spinner v-else-if="loading" />
     <template v-else-if="!error">
       <template v-if="user">
         <p v-if="!rows.length">{{ t('policy.noBlocks') }}</p>

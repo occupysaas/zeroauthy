@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { Connection, Job, SystemTenant, UsersExportJobCreate } from '../../api/client'
@@ -34,11 +35,14 @@ const failure = ref('')
 const queued = ref('')
 const busy = ref(false)
 
+const connectionsLoading = ref(true)
 onMounted(async () => {
   try {
     connections.value = await api.allDatabaseConnections(props.tenant)
   } catch (e) {
     loadError.value = errorMessage(e)
+  } finally {
+    connectionsLoading.value = false
   }
 })
 
@@ -115,10 +119,11 @@ async function submit() {
     <Banner v-if="loadError" kind="error">{{ loadError }}</Banner>
     <form class="stack" novalidate @submit.prevent="submit">
       <Field id="export-connection" :label="t('jobs.export.connection')">
-        <select id="export-connection" v-model="connection">
+        <select id="export-connection" v-model="connection" :disabled="connectionsLoading">
           <option value="">{{ t('jobs.export.allConnections') }}</option>
           <option v-for="c in connections" :key="c.id" :value="c.id">{{ c.name }}</option>
         </select>
+        <Spinner v-if="connectionsLoading" size="sm" />
       </Field>
       <Field id="export-format" :label="t('jobs.export.format')">
         <select id="export-format" v-model="format">

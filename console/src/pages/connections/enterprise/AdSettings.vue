@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../../ui/Spinner.vue'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { Connection, SystemTenant } from '../../../api/client'
@@ -68,7 +69,7 @@ async function save() {
    <dt>{{ t('ad38.status') }}</dt>
    <dd data-testid="ad-status">
     <span v-if="statusError" class="error">{{ statusError }}</span>
-    <span v-else-if="online === null">{{ t('ad38.checking') }}</span>
+    <Spinner v-else-if="online === null" size="sm" :label="t('ad38.checking')" />
     <span v-else>{{ online ? t('ad38.online') : t('ad38.offline') }}</span>
     <Button type="button" variant="secondary" @click="check">{{ t('ad38.refresh') }}</Button>
    </dd>

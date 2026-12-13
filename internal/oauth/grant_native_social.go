@@ -116,7 +116,7 @@ func (h *Handlers) nativeExchange(ctx context.Context, res tenant.Resolved, c *s
 		return nil, accessDenied("native social login cannot issue tokens for the MFA API")
 	}
 	if aud != "" {
-		if _, err := h.Store.ResourceServers().GetByIdentifier(ctx, tid, aud); errors.Is(err, store.ErrNotFound) {
+		if _, err := h.Store.ResourceServers().GetByIdentifier(store.WithReplicaReads(ctx), tid, aud); errors.Is(err, store.ErrNotFound) {
 			return nil, accessDenied("unknown audience")
 		} else if err != nil {
 			return nil, serverError()

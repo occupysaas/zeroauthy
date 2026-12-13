@@ -35,6 +35,8 @@ export interface Call {
 // fakeServices answers API calls with handler, signed in, with no guards.
 export function fakeServices(handler: (c: Call) => Reply | Promise<Reply>, baseDomain = 'example.test') {
   const calls: Call[] = []
+  // pending counts requests the handler hasn't answered yet.
+  const pending = { count: 0 }
   const fetchFn = async (url: RequestInfo | URL, init?: RequestInit) => {
     const isForm = init?.body instanceof FormData
     const c: Call = {
@@ -46,7 +48,9 @@ export function fakeServices(handler: (c: Call) => Reply | Promise<Reply>, baseD
       form: isForm ? (Object.fromEntries((init!.body as FormData).entries()) as Record<string, string | File>) : undefined,
     }
     calls.push(c)
-    const r = await handler(c)
+    pending.count++
+    let r: Reply
+    try { r = await handler(c) } finally { pending.count-- }
     return new Response(r.body === undefined ? null : JSON.stringify(r.body), { status: r.status, headers: r.headers })
   }
   const api = new Api('https://admin.example.test', async () => 'token', fetchFn as typeof fetch, baseDomain)
@@ -59,7 +63,7 @@ export function fakeServices(handler: (c: Call) => Reply | Promise<Reply>, baseD
   const pinia = createPinia()
   setActivePinia(pinia)
   const services = { auth, api } as unknown as Services
-  return { services, calls, pinia, i18n: createConsoleI18n('en') }
+  return { services, calls, pinia, pending, i18n: createConsoleI18n('en') }
 }
 
 export function memoryRouter(): Router {

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import LoadingRegion from '../../../ui/LoadingRegion.vue'
 import { ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { ActionModuleVersion } from '../../../api/client'
@@ -44,11 +45,12 @@ function goto(n: number) { page.value = n; selected.value = undefined; ++inspect
   <div v-if="tenant" class="stack">
     <ActionNav /><RouterLink :to="{ name: 'action-module-editor', params: { tenant: tenant.name, id } }">{{ t('actions.moduleEditor') }}</RouterLink><h1>{{ t('actions.versions') }}</h1><p class="muted">{{ t('actions.moduleRollbackHint') }}</p>
     <Banner v-if="error" kind="error">{{ error }} <Button @click="load">{{ t('retry') }}</Button></Banner><Banner v-if="notice">{{ notice }}</Banner>
-    <p v-if="loading" role="status">{{ t('loading') }}</p>
-    <table v-else-if="versions.length" class="data"><thead><tr><th scope="col">{{ t('actions.version') }}</th><th scope="col">{{ t('actions.created') }}</th><th scope="col">{{ t('actions.status') }}</th><th scope="col">{{ t('actions.manage') }}</th></tr></thead>
+    <LoadingRegion :loading="loading" :loaded="versions.length > 0">
+    <table v-if="versions.length" class="data"><thead><tr><th scope="col">{{ t('actions.version') }}</th><th scope="col">{{ t('actions.created') }}</th><th scope="col">{{ t('actions.status') }}</th><th scope="col">{{ t('actions.manage') }}</th></tr></thead>
       <tbody><tr v-for="v in versions" :key="v.id"><td>{{ v.version_number }}</td><td>{{ v.created_at }}</td><td>{{ t('actions.published') }}</td><td><div class="row"><Button @click="inspect(v)">{{ t('actions.inspect') }}</Button><Button :disabled="busy" @click="rollback(v)">{{ t('actions.rollback') }}</Button></div></td></tr></tbody>
     </table><p v-else class="card empty">{{ t('actions.noVersions') }}</p>
     <Pager :page="page" :total="total" :busy="loading || busy" @change="goto" />
+    </LoadingRegion>
     <section v-if="selected" class="card stack"><h2>{{ t('actions.versionNumber', { number: selected.version_number }) }}</h2><CodeEditor id="version-code" :model-value="selected.code" :label="t('actions.code')" readonly /><pre class="overflow-auto">{{ JSON.stringify(selected.dependencies, null, 2) }}</pre><p>{{ t('actions.secrets') }}: {{ selected.secrets.map(s => s.name).join(', ') || '—' }}</p></section>
   </div><Banner v-else kind="error">{{ t('unknownTenant') }}</Banner>
 </template>

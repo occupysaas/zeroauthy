@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import Spinner from '../ui/Spinner.vue'
 import { TooltipArrow, TooltipContent, TooltipPortal, TooltipProvider, TooltipRoot, TooltipTrigger } from 'reka-ui'
 
 // A domain's probe result: a green check when it reaches the tenant, or a
@@ -24,7 +25,7 @@ const reasonText = computed(() => {
 </script>
 
 <template>
-  <span v-if="checking" class="muted text-sm" role="status">{{ t('tenantAdmin.checking') }}</span>
+  <Spinner v-if="checking" size="sm" :label="false" />
   <span
     v-else-if="ok"
     class="inline-flex text-ok"

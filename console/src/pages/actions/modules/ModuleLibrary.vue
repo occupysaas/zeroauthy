@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import LoadingRegion from '../../../ui/LoadingRegion.vue'
 import { ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
@@ -53,9 +54,10 @@ function goto(n: number) { page.value = n; void load() }
  <div v-if="tenant" class="stack">
  <ActionNav /><div class="row"><h1>{{ t('actions.modules') }}</h1><Button @click="creating = true">{{ t('actions.createModule') }}</Button></div>
  <p>{{ t('actions.modulesHint') }}</p><Banner v-if="error && !deleting" kind="error">{{ error }} <Button @click="load">{{ t('retry') }}</Button></Banner>
- <p v-if="loading" role="status">{{ t('loading') }}</p>
- <table v-else-if="items.length" class="data"><thead><tr><th scope="col">{{ t('actions.name') }}</th><th scope="col">{{ t('actions.status') }}</th><th scope="col">{{ t('actions.manage') }}</th></tr></thead><tbody><tr v-for="m in items" :key="m.id"><td><RouterLink :to="{ name: 'action-module-editor', params: { tenant: tenant.name, id: m.id } }">{{ m.name }}</RouterLink></td><td>{{ t(buildStatusKey(m.status)) }}</td><td><Button @click="ask(m)">{{ t('actions.delete') }}</Button></td></tr></tbody></table><p v-else>{{ t('actions.noModules') }}</p>
+ <LoadingRegion :loading="loading" :loaded="items.length > 0">
+ <table v-if="items.length" class="data"><thead><tr><th scope="col">{{ t('actions.name') }}</th><th scope="col">{{ t('actions.status') }}</th><th scope="col">{{ t('actions.manage') }}</th></tr></thead><tbody><tr v-for="m in items" :key="m.id"><td><RouterLink :to="{ name: 'action-module-editor', params: { tenant: tenant.name, id: m.id } }">{{ m.name }}</RouterLink></td><td>{{ t(buildStatusKey(m.status)) }}</td><td><Button @click="ask(m)">{{ t('actions.delete') }}</Button></td></tr></tbody></table><p v-else>{{ t('actions.noModules') }}</p>
  <Pager :page="page" :total="total" :busy="loading" @change="goto" />
+ </LoadingRegion>
  <Modal v-model:open="creating" :title="t('actions.createModule')" :description="t('actions.modulesHint')"><form class="stack" @submit.prevent="create"><Field id="module-name" :label="t('actions.name')"><input id="module-name" v-model="name" required maxlength="255" :disabled="busy" /></Field><div class="row"><Button type="submit" variant="primary" :disabled="busy">{{ t('actions.createModule') }}</Button><Button @click="creating = false">{{ t('cancel') }}</Button></div><Banner v-if="error" kind="error">{{ error }}</Banner></form></Modal>
  <Modal v-model:open="deleting" :title="t('actions.deleteNamed', { name: selected?.name })" :description="t('actions.moduleDeleteHint')">
  <Banner v-if="error" kind="error">{{ error }}</Banner><template v-if="users"><p>{{ t('actions.moduleUsers', { count: users.total }) }}</p><ul><li v-for="a in users.actions" :key="a.action_id"><RouterLink :to="{ name: 'action-editor', params: { tenant: tenant.name, id: a.action_id } }">{{ a.action_name }}</RouterLink> · {{ t('actions.versionNumber', { number: a.module_version_number }) }}</li></ul><Pager :page="userPage" :total="users.total" :busy="busy" @change="loadUsers" /></template>
