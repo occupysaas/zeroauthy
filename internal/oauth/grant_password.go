@@ -216,7 +216,7 @@ func (h *Handlers) resourceOwner(ctx context.Context, res tenant.Resolved, c *st
 	}
 	if aud != "" && !h.isMFAAudience(ctx, tenantID, aud) {
 		// Like client_credentials: an unknown API is access_denied, not a bad grant.
-		if _, err := h.Store.ResourceServers().GetByIdentifier(ctx, tenantID, aud); errors.Is(err, store.ErrNotFound) {
+		if _, err := h.Store.ResourceServers().GetByIdentifier(store.WithReplicaReads(ctx), tenantID, aud); errors.Is(err, store.ErrNotFound) {
 			return nil, accessDenied("unknown audience")
 		} else if err != nil {
 			h.log().ErrorContext(ctx, "load resource server", "tenant", tenantID, "err", err)

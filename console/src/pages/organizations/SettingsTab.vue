@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ApiError, type Organization, type SystemTenant } from '../../api/client'
@@ -37,7 +38,7 @@ async function save() {
 <template>
   <div class="stack"><Banner v-if="error" kind="error">{{ error }}</Banner>
     <Banner v-if="reloadRequired" kind="error">{{ t('orgs.uncertain') }} <Button :disabled="busy" @click="load">{{ t('orgs.reload') }}</Button></Banner>
-    <p v-if="loading" role="status">{{ t('loading') }}</p>
+    <Spinner v-if="loading" />
     <form v-else class="card stack" novalidate @submit.prevent="save">
       <Field id="organization-name" :label="t('orgs.name')" :error="nameError"><input id="organization-name" v-model="name" required maxlength="50" :aria-invalid="!!nameError" aria-describedby="organization-name-error" /></Field>
       <Field id="organization-display-name" :label="t('orgs.displayName')"><input id="organization-display-name" v-model="displayName" required maxlength="255" /></Field>

@@ -31,7 +31,7 @@ func (h *Handlers) Logout(w http.ResponseWriter, r *http.Request) {
 	returnTo := q.Get("returnTo")
 	allowed := res.Tenant.AllowedLogoutURLs
 	if id := q.Get("client_id"); id != "" {
-		c, err := h.Store.Clients().Get(ctx, res.Tenant.ID, id)
+		c, err := h.Store.Clients().Get(store.WithReplicaReads(ctx), res.Tenant.ID, id)
 		if errors.Is(err, store.ErrNotFound) {
 			ui.RenderError(w, http.StatusBadRequest, view, view.L.T(i18n.KeyErrLogoutUnknownClient))
 			return

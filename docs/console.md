@@ -101,6 +101,13 @@ session.
   (Forms, Flows, Vault connections) split their lists into tabs; the
   selected tab is kept in the address (`?tab=flows`), so a reload or a link
   returns to it.
+- **Loading:** every area shows a spinner while its data loads, and only
+  that area: a tab, a panel, a table or a select waits on its own. A reload
+  (a new page, search or filter) keeps the shown rows, dimmed under a
+  spinner, until the new ones arrive. Background polls (live log tails,
+  Action builds, custom domain verification) show a small spinner by the
+  status or heading and leave the screen usable. With reduced motion the
+  spinner stops turning and shows "Loading…".
 - **Connection types:** a new social or enterprise connection starts with a
   search box of connection types; its settings appear once a type is chosen.
   Each choice previews the login button with the provider's logo, and Custom

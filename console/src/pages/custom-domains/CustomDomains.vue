@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
@@ -159,7 +160,7 @@ onModalClosed(() => load())
       <Button v-if="configuredDefault" :disabled="pending" @click="setDefault(canonical)">{{ t('customDomain.useCanonical') }}</Button>
     </section>
 
-    <p v-if="loading" role="status">{{ t('loading') }}</p>
+    <Spinner v-if="loading" />
     <table v-else-if="domains.length" class="table">
       <thead><tr><th>{{ t('customDomain.domain') }}</th><th>{{ t('customDomain.status') }}</th><th>{{ t('customDomain.type') }}</th></tr></thead>
       <tbody>

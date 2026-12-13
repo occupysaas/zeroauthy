@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ApiError } from '../../api/client'
@@ -122,7 +123,7 @@ async function save() {
     <Field id="rendering-prompt" :label="t('branding.prompt')"><select id="rendering-prompt" v-model="prompt" :disabled="busy"><option v-for="p in prompts" :key="p">{{ p }}</option></select></Field>
     <Field id="rendering-screen" :label="t('rendering.screen')"><select id="rendering-screen" v-model="screen" :disabled="busy"><option v-for="s in choices" :key="s.screen">{{ s.screen }}</option></select></Field>
     <Banner v-if="!screens.find(s => s.screen === screen)?.served" kind="info">{{ t('rendering.stored') }}</Banner>
-    <p v-if="loading" role="status">{{ t('loading') }}</p>
+    <Spinner v-if="loading" />
     <Banner v-if="error" kind="error">{{ error }}</Banner>
     <Button v-if="failed" @click="load">{{ t('retry') }}</Button>
     <form class="grid gap-4" @submit.prevent="save">

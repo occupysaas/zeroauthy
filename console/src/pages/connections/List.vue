@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import LoadingRegion from '../../ui/LoadingRegion.vue'
 import { computed, reactive, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import type { Connection } from '../../api/client'
@@ -77,37 +78,38 @@ onModalClosed(load)
       {{ error }}
       <Button variant="ghost" @click="load">{{ t('retry') }}</Button>
     </Banner>
-    <p v-else-if="loading" class="muted" role="status">{{ t('loading') }}</p>
-    <div v-else-if="connections.length === 0" class="card empty [&_p]:my-1">
-      <p>{{ t('conns.empty') }}</p>
-      <p class="muted">{{ t('conns.emptyHint') }}</p>
-    </div>
-    <template v-else>
-      <table class="data">
-        <thead>
-          <tr>
-            <th scope="col">{{ t('conns.name') }}</th>
-            <th scope="col">{{ t('conns.strategy') }}</th>
-            <th scope="col">{{ t('conns.enabledApps') }}</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="c in connections" :key="c.id">
-            <td>
-              <RouterLink :to="{ name: connectionRoute(c), params: { tenant: tenant.name, id: c.id } }">{{ c.name }}</RouterLink>
-            </td>
-            <td>{{ strategyLabel(c.strategy) }}</td>
-            <td :data-testid="'count-' + c.id">{{ counts[c.id] ?? '…' }}</td>
-          </tr>
-        </tbody>
-      </table>
-      <nav class="row mt-3" :aria-label="t('navPages')">
-        <span class="muted" aria-live="polite">{{ t('conns.range', { from, to, total }) }}</span>
-        <span class="flex-1" />
-        <Button :disabled="page === 0" @click="goto(page - 1)">{{ t('conns.previous') }}</Button>
-        <Button :disabled="to >= total" @click="goto(page + 1)">{{ t('conns.next') }}</Button>
-      </nav>
-    </template>
+    <LoadingRegion v-else :loading="loading" :loaded="connections.length > 0">
+      <div v-if="connections.length === 0" class="card empty [&_p]:my-1">
+        <p>{{ t('conns.empty') }}</p>
+        <p class="muted">{{ t('conns.emptyHint') }}</p>
+      </div>
+      <template v-else>
+        <table class="data">
+          <thead>
+            <tr>
+              <th scope="col">{{ t('conns.name') }}</th>
+              <th scope="col">{{ t('conns.strategy') }}</th>
+              <th scope="col">{{ t('conns.enabledApps') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="c in connections" :key="c.id">
+              <td>
+                <RouterLink :to="{ name: connectionRoute(c), params: { tenant: tenant.name, id: c.id } }">{{ c.name }}</RouterLink>
+              </td>
+              <td>{{ strategyLabel(c.strategy) }}</td>
+              <td :data-testid="'count-' + c.id">{{ counts[c.id] ?? '…' }}</td>
+            </tr>
+          </tbody>
+        </table>
+        <nav class="row mt-3" :aria-label="t('navPages')">
+          <span class="muted" aria-live="polite">{{ t('conns.range', { from, to, total }) }}</span>
+          <span class="flex-1" />
+          <Button :disabled="page === 0" @click="goto(page - 1)">{{ t('conns.previous') }}</Button>
+          <Button :disabled="to >= total" @click="goto(page + 1)">{{ t('conns.next') }}</Button>
+        </nav>
+      </template>
+    </LoadingRegion>
     <RouterView />
   </div>
   <Banner v-else kind="error">{{ t('unknownTenant') }}</Banner>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ApiError, type Action, type TokenExchangeProfile } from '../../api/client'
@@ -135,7 +136,7 @@ async function remove() {
     <p class="muted">{{ t('tep.hint') }}</p>
     <Banner v-if="unavailable" kind="warn">{{ t('tep.unavailable') }}</Banner>
     <Banner v-if="error" kind="error">{{ error }} <Button @click="load">{{ t('retry') }}</Button></Banner>
-    <p v-if="loading" role="status">{{ t('loading') }}</p>
+    <Spinner v-if="loading" />
     <template v-else-if="!unavailable">
       <p v-if="!items.length" class="card empty">{{ t('tep.empty') }}</p>
       <table v-else class="data">

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import LoadingRegion from '../../ui/LoadingRegion.vue'
 import { TabsContent, TabsList, TabsRoot, TabsTrigger } from 'reka-ui'
 import { ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -16,6 +17,7 @@ const { t } = useI18n(),
 const profiles = ref<SelfServiceProfile[]>([]),
   connProfiles = ref<ConnectionProfile[]>([]),
   loading = ref(true),
+  loaded = ref(false),
   busy = ref(false),
   error = ref('')
 const tab = useTabQuery(['profiles', 'connection-profiles'] as const, 'profiles')
@@ -31,13 +33,14 @@ async function load() {
     if (mine !== seq) return
     profiles.value = p
     connProfiles.value = c.connection_profiles ?? []
+    loaded.value = true
   } catch (e) {
     if (mine === seq) error.value = errorMessage(e)
   } finally {
     if (mine === seq) loading.value = false
   }
 }
-watch(tenant, load, { immediate: true })
+watch(tenant, () => { loaded.value = false; void load() }, { immediate: true })
 onModalClosed(load)
 async function run(fn: () => Promise<unknown>) {
   if (busy.value) return
@@ -62,8 +65,8 @@ const deleteConnectionProfile = (id: string) => run(() => api.deleteConnectionPr
     </PageHeader>
     <p class="muted">{{ t('ssso.intro') }}</p>
     <Banner v-if="error" kind="error">{{ error }}</Banner>
-    <p v-if="loading" role="status">{{ t('loading') }}</p>
-    <TabsRoot v-else v-model="tab">
+    <LoadingRegion :loading="loading" :loaded="loaded">
+    <TabsRoot v-model="tab">
       <TabsList class="tabs" :aria-label="t('ssso.title')">
         <TabsTrigger class="tab" value="profiles">{{ t('ssso.profiles') }}</TabsTrigger>
         <TabsTrigger class="tab" value="connection-profiles">{{ t('ssso.connectionProfiles') }}</TabsTrigger>
@@ -107,6 +110,7 @@ const deleteConnectionProfile = (id: string) => run(() => api.deleteConnectionPr
         </table>
       </TabsContent>
     </TabsRoot>
+    </LoadingRegion>
     <RouterView />
   </div>
   <Banner v-else kind="error">{{ t('unknownTenant') }}</Banner>

@@ -30,3 +30,5 @@ tests/conformance/results/
 # Agent working files
 .superpowers/
 .claude/worktrees/
+
+/tests/load/out/

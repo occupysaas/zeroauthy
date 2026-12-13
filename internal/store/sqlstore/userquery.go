@@ -2,6 +2,7 @@ package sqlstore
 
 import (
 	"context"
+	"database/sql"
 	"database/sql/driver"
 	"encoding/json"
 	"fmt"
@@ -348,7 +349,7 @@ func (r users) List(ctx context.Context, tenantID string, q *store.UserQuery, s 
 	}
 	var total int
 	if !p.SkipTotal {
-		if err := r.s.queryRow(ctx, `SELECT COUNT(*) FROM users WHERE `+where, b.args...).Scan(&total); err != nil {
+		if err := r.s.readRow(ctx, `SELECT COUNT(*) FROM users WHERE `+where, b.args...).Scan(&total); err != nil {
 			return nil, 0, fmt.Errorf("sqlstore: count users: %w", err)
 		}
 	}
@@ -359,18 +360,16 @@ func (r users) List(ctx context.Context, tenantID string, q *store.UserQuery, s 
 	}
 	sqlText := `SELECT ` + userCols + ` FROM users WHERE ` + where + b.orderBy(s) +
 		` LIMIT ` + strconv.FormatInt(limit, 10) + ` OFFSET ` + strconv.FormatInt(offset, 10)
-	rows, err := r.s.query(ctx, sqlText, b.args...)
+	var out []*store.User
+	err := r.s.readEach(ctx, func() { out = nil }, func(rows *sql.Rows) error {
+		u, err := scanUser(rows)
+		if err == nil {
+			out = append(out, u)
+		}
+		return err
+	}, sqlText, b.args...)
 	if err != nil {
 		return nil, 0, fmt.Errorf("sqlstore: list users: %w", err)
 	}
-	defer rows.Close()
-	var out []*store.User
-	for rows.Next() {
-		u, err := scanUser(rows)
-		if err != nil {
-			return nil, 0, err
-		}
-		out = append(out, u)
-	}
-	return out, total, rows.Err()
+	return out, total, nil
 }

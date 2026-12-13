@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import LoadingRegion from '../../ui/LoadingRegion.vue'
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import type { Client } from '../../api/client'
@@ -31,21 +32,28 @@ const type = computed(() => (typeof route.query.type === 'string' ? route.query.
 const clients = ref<Client[]>([])
 const total = ref(0)
 const loading = ref(true)
+// loaded: rows for this tenant are on screen, so a reload keeps them (dimmed).
+const loaded = ref(false)
+let seq = 0, shownTenant = ''
 const error = ref('')
 
 async function load() {
   const tn = tenant.value
   if (!tn) return
+  const mine = ++seq
+  if (tn.name !== shownTenant) { loaded.value = false; shownTenant = tn.name }
   loading.value = true
   error.value = ''
   try {
     const res = await api.listClients(tn, { page: page.value, per_page: PER_PAGE, app_type: type.value || undefined })
+    if (mine !== seq) return
     clients.value = res.clients
     total.value = res.total
+    loaded.value = true
   } catch (e) {
-    error.value = errorMessage(e)
+    if (mine === seq) error.value = errorMessage(e)
   } finally {
-    loading.value = false
+    if (mine === seq) loading.value = false
   }
 }
 
@@ -80,38 +88,39 @@ onModalClosed(load)
       {{ error }}
       <Button variant="ghost" @click="load">{{ t('retry') }}</Button>
     </Banner>
-    <p v-else-if="loading" class="muted" role="status">{{ t('loading') }}</p>
-    <div v-else-if="clients.length === 0" class="card empty [&_p]:my-1">
-      <p>{{ type ? t('apps.emptyFiltered') : t('apps.empty') }}</p>
-      <p v-if="!type" class="muted">{{ t('apps.emptyHint') }}</p>
-    </div>
-    <template v-else>
-      <table class="data">
-        <thead>
-          <tr>
-            <th scope="col">{{ t('apps.name') }}</th>
-            <th scope="col">{{ t('apps.type') }}</th>
-            <th scope="col">{{ t('apps.clientID') }}</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="c in clients" :key="c.client_id">
-            <td>
-              <RouterLink :to="{ name: 'application', params: { tenant: tenant.name, id: c.client_id } }">{{ c.name }}</RouterLink>
-              <Tag v-if="c.external_metadata_type" class="ml-2" :title="t('dcr41.badgeTitle')">{{ c.external_metadata_type === 'cimd' ? t('dcr41.cimdBadge') : t('dcr41.dcrBadge') }}</Tag>
-            </td>
-            <td>{{ typeLabel(c.app_type) }}</td>
-            <td><code>{{ c.client_id }}</code></td>
-          </tr>
-        </tbody>
-      </table>
-      <nav class="row mt-3" :aria-label="t('navPages')">
-        <span class="muted" aria-live="polite">{{ t('apps.range', { from, to, total }) }}</span>
-        <span class="flex-1" />
-        <Button :disabled="page === 0" @click="setQuery({ page: page - 1 })">{{ t('apps.previous') }}</Button>
-        <Button :disabled="to >= total" @click="setQuery({ page: page + 1 })">{{ t('apps.next') }}</Button>
-      </nav>
-    </template>
+    <LoadingRegion v-else :loading="loading" :loaded="loaded">
+      <div v-if="clients.length === 0" class="card empty [&_p]:my-1">
+        <p>{{ type ? t('apps.emptyFiltered') : t('apps.empty') }}</p>
+        <p v-if="!type" class="muted">{{ t('apps.emptyHint') }}</p>
+      </div>
+      <template v-else>
+        <table class="data">
+          <thead>
+            <tr>
+              <th scope="col">{{ t('apps.name') }}</th>
+              <th scope="col">{{ t('apps.type') }}</th>
+              <th scope="col">{{ t('apps.clientID') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="c in clients" :key="c.client_id">
+              <td>
+                <RouterLink :to="{ name: 'application', params: { tenant: tenant.name, id: c.client_id } }">{{ c.name }}</RouterLink>
+                <Tag v-if="c.external_metadata_type" class="ml-2" :title="t('dcr41.badgeTitle')">{{ c.external_metadata_type === 'cimd' ? t('dcr41.cimdBadge') : t('dcr41.dcrBadge') }}</Tag>
+              </td>
+              <td>{{ typeLabel(c.app_type) }}</td>
+              <td><code>{{ c.client_id }}</code></td>
+            </tr>
+          </tbody>
+        </table>
+        <nav class="row mt-3" :aria-label="t('navPages')">
+          <span class="muted" aria-live="polite">{{ t('apps.range', { from, to, total }) }}</span>
+          <span class="flex-1" />
+          <Button :disabled="page === 0" @click="setQuery({ page: page - 1 })">{{ t('apps.previous') }}</Button>
+          <Button :disabled="to >= total" @click="setQuery({ page: page + 1 })">{{ t('apps.next') }}</Button>
+        </nav>
+      </template>
+    </LoadingRegion>
     <CimdRegister @registered="load" />
     <RouterView />
   </div>

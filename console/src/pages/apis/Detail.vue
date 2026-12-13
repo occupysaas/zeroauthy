@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { TabsContent, TabsList, TabsRoot, TabsTrigger } from 'reka-ui'
 import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
@@ -51,7 +52,7 @@ watch([tenant, () => route.params.id], load, { immediate: true })
       {{ error }}
       <Button variant="ghost" @click="load">{{ t('retry') }}</Button>
     </Banner>
-    <p v-else-if="!server" class="muted" role="status">{{ t('loading') }}</p>
+    <Spinner v-else-if="!server" />
     <template v-else>
       <p class="muted">
         <code>{{ server.identifier }}</code>

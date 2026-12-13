@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { SystemTenant, User, UserGrant } from '../../api/client'
@@ -45,7 +46,7 @@ async function revoke(g: UserGrant) {
       {{ error }}
       <Button variant="ghost" @click="load">{{ t('retry') }}</Button>
     </Banner>
-    <p v-else-if="loading" class="muted" role="status">{{ t('loading') }}</p>
+    <Spinner v-else-if="loading" />
     <div v-else-if="grants.length === 0" class="card empty">
       <p>{{ t('userd.noGrants') }}</p>
     </div>

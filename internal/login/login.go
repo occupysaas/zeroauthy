@@ -137,7 +137,7 @@ func (h *Handlers) flowForTxn(r *http.Request, res tenant.Resolved, txn *store.A
 	var err error
 	config := hostedlogin.Configuration(ctx)
 	if config == nil && !res.Tenant.Reserved {
-		config, err = (hostedlogin.Service{Store: h.Store}).Load(ctx, res.Tenant.ID)
+		config, err = (hostedlogin.Service{Store: h.Store}).LoadForRequest(r, res.Tenant.ID)
 		if err != nil {
 			return nil, err
 		}
@@ -149,7 +149,7 @@ func (h *Handlers) flowForTxn(r *http.Request, res tenant.Resolved, txn *store.A
 	}
 	// Resolve attribution before continuing authentication writes.
 	clientName, named := txn.ClientID, false
-	if client, err := h.Store.Clients().Get(ctx, res.Tenant.ID, txn.ClientID); err == nil {
+	if client, err := h.Store.Clients().Get(store.WithReplicaReads(ctx), res.Tenant.ID, txn.ClientID); err == nil {
 		ctx = events.Enrich(events.WithContext(ctx, events.FromRequest(r)), client, nil)
 		*r = *r.WithContext(ctx)
 		if client.Name != "" {
@@ -215,7 +215,7 @@ var errNoConnection = errors.New("login: no enabled connection")
 // connections case-insensitively (the Management API's order), so the order
 // is fixed here: which connection a tenant's login uses must not depend on it.
 func (h *Handlers) connection(ctx context.Context, tenantID string, txn *store.AuthTransaction) (*store.Connection, error) {
-	client, err := h.Store.Clients().Get(ctx, tenantID, txn.ClientID)
+	client, err := h.Store.Clients().Get(store.WithReplicaReads(ctx), tenantID, txn.ClientID)
 	if errors.Is(err, store.ErrNotFound) {
 		return nil, errNoConnection
 	}

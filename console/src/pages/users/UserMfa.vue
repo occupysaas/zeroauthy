@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { ConsoleAuthenticationMethod, SystemTenant, User } from '../../api/client'
@@ -89,7 +90,7 @@ async function invite() {
   <section class="stack">
     <h2>{{ t('mfa.userTab') }}</h2>
     <Banner v-if="error" kind="error">{{ error }} <Button v-if="!confirm" @click="load">{{ t('retry') }}</Button></Banner>
-    <Banner v-if="notice">{{ notice }}</Banner><p v-if="loading" role="status">{{ t('loading') }}</p>
+    <Banner v-if="notice">{{ notice }}</Banner><Spinner v-if="loading" />
     <template v-if="!unavailable">
       <p v-if="!loading && !mfaMethods.length" class="muted">{{ t('mfa.noMethods') }}</p>
       <table v-if="mfaMethods.length" class="data" data-mfa-methods><thead><tr><th>{{ t('mfa.type') }}</th><th>{{ t('mfa.name') }}</th><th>{{ t('passkeys.rpid') }}</th><th>{{ t('mfa.enrolled') }}</th><th>{{ t('mfa.lastUsed') }}</th><th>{{ t('userd.actions') }}</th></tr></thead>

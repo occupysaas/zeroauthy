@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { computed, onMounted, ref } from 'vue'
 import type { Client, ClientGrant, SystemTenant } from '../../api/client'
 import { errorMessage, useServices } from '../../context'
@@ -79,7 +80,7 @@ onMounted(load)
         {{ error }}
         <Button variant="ghost" @click="load">{{ t('retry') }}</Button>
       </Banner>
-      <p v-else-if="loading" class="m-0 muted" role="status">{{ t('loading') }}</p>
+      <Spinner v-else-if="loading" />
       <div v-else-if="grants.length === 0" class="card" data-testid="m2m-empty">
         <p class="m-0">{{ t('quick.m2mNoGrants') }}</p>
       </div>

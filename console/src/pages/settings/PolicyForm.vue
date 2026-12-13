@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { SystemTenant } from '../../api/client'
@@ -84,7 +85,7 @@ const id = (path: string) => path.replaceAll('.', '-')
 <template>
   <div class="stack max-w-2xl py-4">
     <p v-if="panel.hint" class="muted">{{ t(panel.hint) }}</p>
-    <p v-if="loading" role="status">{{ t('loading') }}</p>
+    <Spinner v-if="loading" />
     <Banner v-if="error" kind="error">{{ error }} <Button v-if="!Object.keys(draft).length" @click="load">{{ t('retry') }}</Button></Banner>
     <form v-if="!loading && Object.keys(draft).length" class="stack" novalidate @submit.prevent="save">
       <div v-if="panel.key === 'languages'" class="grid gap-2 sm:grid-cols-[1fr_auto] sm:items-end">

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { ApiError, type Client } from '../../api/client'
@@ -23,11 +24,12 @@ const busy = ref(false)
 const clients = ref<Client[]>([])
 const chosen = ref<string[]>([])
 const clientsError = ref('')
+const clientsLoading = ref(true)
 
 // Enabled applications may be sent on create (and only there).
 onMounted(async () => {
   const tn = tenant.value
-  if (!tn) return
+  if (!tn) { clientsLoading.value = false; return }
   try {
     const all: Client[] = []
     for (let p = 0; ; p++) {
@@ -38,6 +40,8 @@ onMounted(async () => {
     clients.value = all
   } catch (e) {
     clientsError.value = errorMessage(e)
+  } finally {
+    clientsLoading.value = false
   }
 })
 
@@ -80,7 +84,8 @@ async function submit() {
       <fieldset class="stack m-0 border-0 p-0">
         <legend class="p-0 font-bold">{{ t('conns.enableOnCreate') }}</legend>
         <p class="muted">{{ t('conns.enableOnCreateHint') }}</p>
-        <Banner v-if="clientsError" kind="error">{{ clientsError }}</Banner>
+        <Spinner v-if="clientsLoading" size="sm" />
+        <Banner v-else-if="clientsError" kind="error">{{ clientsError }}</Banner>
         <p v-else-if="clients.length === 0" class="muted">{{ t('conns.noApps') }}</p>
         <label v-for="c in clients" :key="c.client_id" class="check">
           <input v-model="chosen" type="checkbox" :value="c.client_id" />

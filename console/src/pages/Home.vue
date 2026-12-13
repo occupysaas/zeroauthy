@@ -7,6 +7,8 @@ import DailyActivity from './logs/DailyActivity.vue'
 import { useI18n } from 'vue-i18n'
 import { changelogURL, docURL, homeLinks, product, serverVersion } from '../links'
 import Banner from '../ui/Banner.vue'
+import LoadingRegion from '../ui/LoadingRegion.vue'
+import Spinner from '../ui/Spinner.vue'
 import UpdateBanner from './UpdateBanner.vue'
 import CopyButton from '../ui/CopyButton.vue'
 import DomainStatusIcon from '../tenants/DomainStatusIcon.vue'
@@ -18,6 +20,7 @@ const { api, tenant, key, capture, current } = useMonitoringContext()
 const stats = ref<LogStat[]>([]), active = ref<number>(), statsError = ref(''), activeError = ref(''), missing = ref(false)
 const count = ref<number | null>(null)
 const countError = ref('')
+const statsLoading = ref(true), activeLoading = ref(true)
 
 const domainStatus = useDomainStatus(computed(() => tenant.value?.name))
 // Until the first answer, list the tenant's host and domains unchecked.
@@ -33,14 +36,14 @@ const discovery = computed(() => (tenant.value ? 'https://' + tenant.value.host 
 
 watch(key, async () => {
   const c = capture()
-  count.value = null; countError.value = ''; stats.value = []; active.value = undefined; statsError.value = ''; activeError.value = ''; missing.value = false
-  if (!c) return
+  count.value = null; countError.value = ''; stats.value = []; statsLoading.value = true; activeLoading.value = true; active.value = undefined; statsError.value = ''; activeError.value = ''; missing.value = false
+  if (!c) { statsLoading.value = false; activeLoading.value = false; return }
   const to = new Date(); const from = new Date(Date.UTC(to.getUTCFullYear(), to.getUTCMonth(), to.getUTCDate() - 29))
   const date = (d: Date) => d.toISOString().slice(0, 10).replaceAll('-', '')
   await Promise.allSettled([
     (async () => { try { const r = await api.listClients(c.tenant, { page: 0, per_page: 1 }); if(current(c)) count.value = r.total } catch(e) { if(current(c)) countError.value = errorMessage(e) } })(),
-    (async () => { try { const r = await api.dailyStats(c.tenant, { from: date(from), to: date(to) }); if(current(c)) stats.value = Array.isArray(r) ? r : [] } catch(e) { if(current(c)) { if(unavailable(e)) missing.value = true; else statsError.value = errorMessage(e) } } })(),
-    (async () => { try { const r = await api.activeUsers(c.tenant); if(current(c)) active.value = r } catch(e) { if(current(c)) { if(unavailable(e)) missing.value = true; else activeError.value = errorMessage(e) } } })(),
+    (async () => { try { const r = await api.dailyStats(c.tenant, { from: date(from), to: date(to) }); if(current(c)) stats.value = Array.isArray(r) ? r : [] } catch(e) { if(current(c)) { if(unavailable(e)) missing.value = true; else statsError.value = errorMessage(e) } } finally { if(current(c)) statsLoading.value = false } })(),
+    (async () => { try { const r = await api.activeUsers(c.tenant); if(current(c)) active.value = r } catch(e) { if(current(c)) { if(unavailable(e)) missing.value = true; else activeError.value = errorMessage(e) } } finally { if(current(c)) activeLoading.value = false } })(),
   ])
 }, { immediate: true })
 </script>
@@ -58,7 +61,7 @@ watch(key, async () => {
         <dt class="font-bold text-muted">{{ t('domains') }}</dt>
         <dd class="m-0 stack gap-1" data-testid="home-domains">
           <div v-for="d in domainRows" :key="d.domain" class="row items-center gap-2">
-            <DomainStatusIcon v-if="domainStatus.domains.value.length || domainStatus.checking.value" :domain="d.domain" :ok="d.ok" :reason="d.reason" :target="domainStatus.target.value" :managed="domainStatus.managed.value" :checking="domainStatus.checking.value && !domainStatus.domains.value.length" />
+            <DomainStatusIcon v-if="domainStatus.domains.value.length || domainStatus.checking.value" :domain="d.domain" :ok="d.ok" :reason="d.reason" :target="domainStatus.target.value" :managed="domainStatus.managed.value" :checking="domainStatus.checking.value" />
             <code>{{ d.domain }}</code>
             <CopyButton :value="d.domain" :label="t('domain')" />
           </div>
@@ -79,12 +82,13 @@ watch(key, async () => {
     </section>
     <Banner v-if="missing" kind="warn">{{ t('monitor.unavailable') }}</Banner>
     <Banner v-if="statsError" kind="error">{{ statsError }}</Banner>
-    <DailyActivity v-else-if="!missing" :stats="stats" class="mt-4" />
-    <section v-if="!missing" class="card stack mt-4"><h2>{{ t('monitor.activeUsers') }}</h2><Banner v-if="activeError" kind="error">{{ activeError }}</Banner><strong v-else data-testid="active-users" class="text-3xl">{{ active ?? '…' }}</strong></section>
+    <LoadingRegion v-else-if="!missing" :loading="statsLoading" class="mt-4" data-testid="daily-activity-region"><DailyActivity :stats="stats" /></LoadingRegion>
+    <section v-if="!missing" class="card stack mt-4"><h2>{{ t('monitor.activeUsers') }}</h2><Banner v-if="activeError" kind="error">{{ activeError }}</Banner><div v-else data-testid="active-users-region"><Spinner v-if="activeLoading" /><strong v-else data-testid="active-users" class="text-3xl">{{ active ?? '…' }}</strong></div></section>
     <h2>{{ t('applicationCount') }}</h2>
     <p v-if="countError" class="muted" role="alert">{{ countError }}</p>
-    <p v-else>
-      <RouterLink :to="{ name: 'applications', params: { tenant: tenant.name } }">
+    <p v-else data-testid="app-count-region">
+      <Spinner v-if="count === null" size="sm" />
+      <RouterLink v-else :to="{ name: 'applications', params: { tenant: tenant.name } }">
         <i18n-t keypath="appCount" scope="global" tag="span">
           <template #count>
             <strong data-testid="app-count">{{ count ?? '…' }}</strong>

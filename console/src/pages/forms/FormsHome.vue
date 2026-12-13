@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { TabsContent, TabsList, TabsRoot, TabsTrigger } from 'reka-ui'
 import { ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -46,7 +47,7 @@ async function remove() {
    <CreateLink :to="{ name: 'vault-new', params: { tenant: tenant.name } }">{{ t('forms.createVault') }}</CreateLink>
   </PageHeader>
   <p class="muted">{{ t('forms.hint') }}</p>
-  <Banner v-if="missing" kind="warn">{{ t('forms.unavailable') }}</Banner><Banner v-else-if="error" kind="error">{{ error }}</Banner><Banner v-if="notice">{{ notice }}</Banner><p v-if="busy" role="status">{{ t('loading') }}</p>
+  <Banner v-if="missing" kind="warn">{{ t('forms.unavailable') }}</Banner><Banner v-else-if="error" kind="error">{{ error }}</Banner><Banner v-if="notice">{{ notice }}</Banner><Spinner v-if="busy" />
   <TabsRoot v-model="tab">
    <TabsList class="tabs" :aria-label="t('forms.title')">
     <TabsTrigger class="tab" value="forms">{{ t('forms.forms') }}</TabsTrigger>

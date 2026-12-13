@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import LoadingRegion from '../../ui/LoadingRegion.vue'
 import { computed, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
@@ -75,14 +76,13 @@ function goto(n: number) { page.value = n; void load() }
     <p class="muted">{{ t('actions.libraryHint') }}</p>
     <RunnerSandbox />
     <Banner v-if="error" kind="error">{{ error }} <Button @click="load">{{ t('retry') }}</Button></Banner>
-    <p v-if="loading" role="status">{{ t('loading') }}</p>
-    <template v-else>
+    <LoadingRegion :loading="loading" :loaded="items.length > 0">
       <p v-if="!items.length" class="card empty">{{ t('actions.empty') }}</p>
       <table v-else class="data"><thead><tr><th scope="col">{{ t('actions.name') }}</th><th scope="col">{{ t('actions.trigger') }}</th><th scope="col">{{ t('actions.status') }}</th><th scope="col">{{ t('actions.manage') }}</th></tr></thead>
         <tbody><tr v-for="a in items" :key="a.id"><td><RouterLink :to="{ name: 'action-editor', params: { tenant: tenant.name, id: a.id } }">{{ a.name }}</RouterLink></td><td>{{ a.supported_triggers[0]?.id }}</td><td>{{ t(buildStatusKey(a.status)) }}</td><td><Button :aria-label="t('actions.deleteNamed', { name: a.name })" @click="askDelete(a)">{{ t('actions.delete') }}</Button></td></tr></tbody>
       </table>
       <Pager :page="page" :total="total" :busy="loading" @change="goto" />
-    </template>
+    </LoadingRegion>
     <Modal v-model:open="creating" :title="t('actions.create')" :description="t('actions.createHint')">
       <form class="stack" @submit.prevent="create">
         <Field id="action-template" :label="t('actions.startTemplate')"><select id="action-template" v-model="templateId" :disabled="busy"><option v-for="item in actionTemplates" :key="item.id" :value="item.id">{{ t(item.titleKey) }}</option></select></Field>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
@@ -50,6 +51,7 @@ async function save() {
   <div class="stack">
    <Banner v-if="missing" kind="warn">{{ t('acl.unavailable') }}</Banner><Banner v-else-if="error" kind="error">{{ error }}</Banner><Banner v-if="notice">{{ notice }}</Banner>
    <Banner v-if="warn.length" kind="warn" data-testid="never-matches">{{ t('acl.neverMatches', { signals: warn.join(', ') }) }}</Banner>
+   <Spinner v-if="!loaded && busy" />
    <form class="stack" data-testid="acl-form" @submit.prevent="save">
     <Field id="acl-description" :label="t('acl.description')"><input id="acl-description" v-model="description" required maxlength="255"></Field>
     <Field id="acl-priority" :label="t('acl.priority')"><input id="acl-priority" v-model.number="priority" type="number" min="1" max="100" step="1" required></Field>

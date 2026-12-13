@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { SystemTenant, User, UserIdentity } from '../../api/client'
@@ -125,7 +126,7 @@ function emailOf(i: UserIdentity): string {
         <Button class="self-end" type="submit" :disabled="searching">{{ t('users.searchSubmit') }}</Button>
       </form>
       <Banner v-if="searchError" kind="error">{{ searchError }}</Banner>
-      <p v-else-if="searching" class="muted m-0" role="status">{{ t('loading') }}</p>
+      <Spinner v-else-if="searching" />
       <p v-else-if="results && results.length === 0" class="muted m-0">{{ t('userd.linkNone') }}</p>
       <ul v-else-if="results" class="m-0 list-none p-0" data-testid="link-results">
         <li v-for="r in results" :key="r.user_id" class="row flex-nowrap justify-between">

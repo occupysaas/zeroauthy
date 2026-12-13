@@ -192,7 +192,10 @@ func isSecretKey(key string) bool {
 		return false
 	}
 	switch key {
-	case "master_key", "password", "dsn":
+	case "master_key", "password":
+		return true
+	}
+	if strings.HasSuffix(key, "dsn") {
 		return true
 	}
 	return strings.HasSuffix(key, "token") || strings.HasSuffix(key, "secret")

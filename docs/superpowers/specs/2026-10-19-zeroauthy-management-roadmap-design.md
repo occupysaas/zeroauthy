@@ -549,6 +549,7 @@ Proposed by the pre-1.0 review. Turning on rotation converts existing non-rotati
 | Inert client and grant fields from D-0039/D-0041 | the plan owning each feature (organizations 29–30, RAR §5, token encryption §5) |
 | Stored-not-enforced connection options from D-0042 | passkeys 33, attributes and phone 34, MFA 33, `display_name`/`show_as_button` 22 |
 | Console translations beyond English | any plan; no dependency |
+| Console loading states: a spinner wherever a GET fills the screen (C1, 2026-12-12; [record](../2026-12-12-plan-console-loading-states-implementation-record.md)) | [C1](../plans/2026-12-12-zeroauthy-console-loading-states.md); every later console screen follows the AGENTS.md spinner rule |
 | `auth0-deploy-cli` round trip | grows from Plan 20 onward; each plan removes its resource types from `AUTH0_EXCLUDED` |
 | Deploy CLI database migration (needs Actions) and attack-protection handler (needs phone-provider protection) | 28, 34 |
 | Durable job queue (Plan 28) reused for log streams, event streams and invitations | 31, 32, 30 |

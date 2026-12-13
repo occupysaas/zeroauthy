@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import { onBeforeUnmount, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { SystemTenant, User, UserConnectedAccount } from '../../api/client'
@@ -43,6 +44,7 @@ watch(() => props.tenant.host + '/' + props.user.user_id, () => { void load() },
   <section class="card stack" data-testid="connected-accounts">
     <p class="m-0 muted">{{ t('userd.connected.intro') }}</p>
     <Banner v-if="error" kind="error">{{ error }}</Banner>
+    <Spinner v-else-if="loading && !items.length" />
     <p v-else-if="!loading && !items.length" class="m-0 muted">{{ t('userd.connected.empty') }}</p>
     <table v-if="items.length">
       <thead>
