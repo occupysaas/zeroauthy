@@ -1,5 +1,5 @@
 import { enableAutoUnmount, flushPromises, mount } from '@vue/test-utils'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { servicesKey } from '../context'
 import { useTenantsStore } from '../stores/tenants'
 import { fakeServices, memoryRouter, tenant } from '../test/services'
@@ -99,6 +99,25 @@ describe('TenantSwitcher', () => {
     await openMenu(wrapper)
     expect(items()).toHaveLength(0)
     expect(document.body.textContent).toContain('Discovery unavailable')
+  })
+
+  it.each(['Escape', 'Cancel', 'Close'])('returns focus to the switcher after dismissing Create tenant with %s', async (action) => {
+    const { wrapper } = await setup(() => ({ status: 200, body: [tenant('acme'), tenant('system', { reserved: true })] }))
+    const trigger = wrapper.get('button').element
+    trigger.focus()
+    await openMenu(wrapper)
+    const create = items().find((item) => item.textContent?.includes('Create tenant'))!
+    create.focus()
+    create.click()
+    await vi.waitFor(() => expect(document.activeElement?.id).toBe('tenant-name'))
+
+    if (action === 'Escape') {
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+    } else {
+      const buttons = document.querySelectorAll<HTMLButtonElement>('[role="dialog"] button')
+      Array.from(buttons).find((b) => b.textContent?.trim() === action || b.getAttribute('aria-label') === action)!.click()
+    }
+    await vi.waitFor(() => expect(document.activeElement === trigger).toBe(true))
   })
 
   it('creates a tenant and opens it', async () => {
