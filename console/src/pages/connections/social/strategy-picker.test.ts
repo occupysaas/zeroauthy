@@ -15,7 +15,8 @@ async function open(path: string) {
   wrappers.push(r.wrapper)
   return r
 }
-const options = (w: VueWrapper) => w.findAll('[role=option]').map((o) => o.text())
+// reka-ui renders the "nothing matches" row as a disabled option, so count only choosable ones.
+const options = (w: VueWrapper) => w.findAll('[role=option]:not([aria-disabled=true])').map((o) => o.text())
 
 describe('enterprise connection type typeahead', () => {
   it("gives the list's injected style the console's CSP nonce", async () => {
@@ -62,7 +63,7 @@ describe('enterprise connection type typeahead', () => {
     await w.get('input[role=combobox]').setValue('zzz')
     await flushPromises()
     expect(options(w)).toEqual([])
-    expect(w.text()).toContain('No matching connection type')
+    expect(w.get('[role=option][aria-disabled=true]').text()).toBe('No matching connection type')
     expect(w.find('#social-name').exists()).toBe(false)
   })
 
