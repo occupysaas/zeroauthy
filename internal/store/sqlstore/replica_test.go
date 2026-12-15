@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"errors"
+	"fmt"
 	"log/slog"
 	"strings"
 	"sync"
@@ -292,6 +293,19 @@ func waitFor(t *testing.T, what string, cond func() bool) {
 	}
 }
 
+// waitLogged waits until sub has been logged n times, then lets the
+// monitor tick a few more times and checks it was not logged again. The
+// monitor logs a transition just after the state flags change, so a test
+// that saw usable() change must wait for the log line too.
+func waitLogged(t *testing.T, logs *logBuf, sub string, n int) {
+	t.Helper()
+	waitFor(t, fmt.Sprintf("%d log lines with %q", n, sub), func() bool { return logs.count(sub) >= n })
+	time.Sleep(100 * time.Millisecond) // several more ticks
+	if got := logs.count(sub); got != n {
+		t.Fatalf("%q logged %d times, want %d:\n%s", sub, got, n, logs.all())
+	}
+}
+
 func TestReplicaHeartbeatRow(t *testing.T) {
 	for name, mk := range serverDialects(t) {
 		t.Run(name, func(t *testing.T) {
@@ -313,15 +327,10 @@ func TestReplicaLagSkips(t *testing.T) {
 			waitFor(t, "usable", s.rs.usable)
 			setBeat(t, rep, time.Now().Add(-3*time.Second))
 			waitFor(t, "skipped for lag", func() bool { return !s.rs.usable() })
-			time.Sleep(100 * time.Millisecond) // several more ticks
-			if n := logs.count("reason=lag"); n != 1 {
-				t.Fatalf("lag WARN logged %d times:\n%s", n, logs.all())
-			}
+			waitLogged(t, logs, "reason=lag", 1)
 			setBeat(t, rep, time.Now().Add(time.Second))
 			waitFor(t, "usable again", s.rs.usable)
-			if n := logs.count("read replica healthy"); n != 2 {
-				t.Fatalf("healthy INFO logged %d times:\n%s", n, logs.all())
-			}
+			waitLogged(t, logs, "read replica healthy", 2)
 		})
 	}
 }
@@ -340,9 +349,7 @@ func TestReplicaSchemaBehind(t *testing.T) {
 				t.Fatal(err)
 			}
 			waitFor(t, "skipped for schema", func() bool { return !s.rs.usable() })
-			if logs.count("reason=schema") != 1 {
-				t.Fatalf("logs:\n%s", logs.all())
-			}
+			waitLogged(t, logs, "reason=schema", 1)
 			if _, err := rep.db.Exec(rep.d.rebind("UPDATE schema_migrations SET version = ? WHERE version = -1"), top); err != nil {
 				t.Fatal(err)
 			}
@@ -370,10 +377,7 @@ func TestReplicaDownAtStartup(t *testing.T) {
 			if s.rs.usable() {
 				t.Fatal("dead replica usable")
 			}
-			time.Sleep(200 * time.Millisecond)
-			if n := logs.count("reason=unreachable"); n != 1 {
-				t.Fatalf("unreachable WARN logged %d times:\n%s", n, logs.all())
-			}
+			waitLogged(t, logs, "reason=unreachable", 1)
 			if strings.Contains(logs.all(), pw) {
 				t.Fatal("log quotes the DSN")
 			}
