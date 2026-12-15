@@ -98,10 +98,13 @@ GET request shows a spinner in that part while the request is in flight:
 
 ## Landing changes on `main`
 
-The "Protect Main" ruleset requires the `sign-off` check, and only the
-maintainer can sign off a merge. Agents usually run with the maintainer's
-GitHub credentials, so the ruleset's maintainer bypass also applies to them.
-Don't rely on it:
+The "Protect Main" ruleset requires a pull request for every change and the
+`sign-off`, `zizmor` and `review` (dependency review) checks. `sign-off` is the Developer
+Certificate of Origin check (`.github/workflows/dco.yml`): every commit in
+the pull request carries a `Signed-off-by` line for its author. It is not an
+approval; merging still needs the maintainer's approval in the conversation
+(below). Agents usually run with the maintainer's GitHub credentials, so the
+ruleset's maintainer bypass also applies to them. Don't rely on it:
 
 - Never push to `main`, not even a docs-only commit. Every change lands
   through a pull request from a branch: `plan-*` for plan work (full CI),
