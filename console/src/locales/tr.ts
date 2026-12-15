@@ -1932,6 +1932,7 @@ const tr: MessageSchema = {
   },
 
   actions: {
+    editorNavigation: "Eylem sayfaları",
     startTemplate: "Şablondan başla", blankTemplate: "Boş", stripeTemplate: "Stripe müşterisi (giriş sonrası)", templateSecretsHint: "STRIPE_SECRET_KEY girin. STRIPE_API_BASE isteğe bağlıdır; Stripe için boş bırakın.",
     invalidModuleDraft: "Modül adları 1-255 karaktere izin verir; kod en fazla 65.536 karaktere izin verir.", moduleCodeHint: "Node.js 22 modül kodu. {used} / 65.536 karakter.",
     modules: "Modüller", moduleEditor: "Modül editörü", createModule: "Modül oluştur", modulesHint: "Paylaşılan kodu yayınlayın ve her Eylemde yayınlanmış bir sürümü sabitleyin.", noModules: "Henüz modül yok.",

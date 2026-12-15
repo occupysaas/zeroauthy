@@ -1930,6 +1930,7 @@ const sl: Translated<MessageSchema> = {
   },
 
   actions: {
+    editorNavigation: "Strani dejanja",
     startTemplate: "Začni s predlogo", blankTemplate: "Prazno", stripeTemplate: "Stranka Stripe (po prijavi)", templateSecretsHint: "Vnesite STRIPE_SECRET_KEY. STRIPE_API_BASE ni obvezen; pustite prazno za Stripe.",
     invalidModuleDraft: "Imena modulov dovoljujejo 1–255 znakov; koda dovoljuje največ 65.536 znakov.", moduleCodeHint: "Koda modula Node.js 22. {used} od 65.536 znakov.",
     modules: "Moduli", moduleEditor: "Urejevalnik modulov", createModule: "Ustvari modul", modulesHint: "Objavite skupno kodo in v vsakem dejanju pripnite objavljeno različico.", noModules: "Modulov še ni.",

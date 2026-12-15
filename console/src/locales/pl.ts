@@ -1932,6 +1932,7 @@ const pl: Translated<MessageSchema> = {
   },
 
   actions: {
+    editorNavigation: "Strony akcji",
     startTemplate: "Zacznij od szablonu", blankTemplate: "Pusty", stripeTemplate: "Klient Stripe (po zalogowaniu)", templateSecretsHint: "Wpisz STRIPE_SECRET_KEY. STRIPE_API_BASE jest opcjonalny; pozostaw puste, aby użyć Stripe.",
     invalidModuleDraft: "Nazwy modułów dopuszczają długość od 1 do 255 znaków; kod dopuszcza maksymalnie 65 536 znaków.", moduleCodeHint: "Kod modułu dla Node.js 22. {used} z 65 536 znaków.",
     modules: "Moduły", moduleEditor: "Edytor modułów", createModule: "Utwórz moduł", modulesHint: "Opublikuj udostępniony kod i przypnij opublikowaną wersję w każdej akcji.", noModules: "Nie ma jeszcze modułów.",

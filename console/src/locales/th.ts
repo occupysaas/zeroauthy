@@ -1930,6 +1930,7 @@ const th: Translated<MessageSchema> = {
   },
 
   actions: {
+    editorNavigation: "หน้าของการดำเนินการ",
     startTemplate: "เริ่มจากเทมเพลต", blankTemplate: "ว่าง", stripeTemplate: "ลูกค้า Stripe (หลังเข้าสู่ระบบ)", templateSecretsHint: "ป้อน STRIPE_SECRET_KEY ส่วน STRIPE_API_BASE ไม่บังคับ เว้นว่างเพื่อใช้ Stripe",
     invalidModuleDraft: "ชื่อโมดูลยาวได้ 1–255 อักขระ โค้ดยาวได้สูงสุด 65,536 อักขระ", moduleCodeHint: "โค้ดโมดูล Node.js 22 จำนวน {used} จาก 65,536 อักขระ",
     modules: "โมดูล", moduleEditor: "ตัวแก้ไขโมดูล", createModule: "สร้างโมดูล", modulesHint: "เผยแพร่โค้ดที่ใช้ร่วมกันและตรึงเวอร์ชันที่เผยแพร่ในแต่ละ Action", noModules: "ยังไม่มีโมดูล",

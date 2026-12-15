@@ -1930,6 +1930,7 @@ const id: Translated<MessageSchema> = {
   },
 
   actions: {
+    editorNavigation: "Halaman tindakan",
     startTemplate: "Mulai dari templat", blankTemplate: "Kosong", stripeTemplate: "Pelanggan Stripe (setelah masuk)", templateSecretsHint: "Masukkan STRIPE_SECRET_KEY. STRIPE_API_BASE opsional; biarkan kosong untuk menggunakan Stripe.",
     invalidModuleDraft: "Nama modul mengizinkan 1–255 karakter; kode mengizinkan hingga 65.536 karakter.", moduleCodeHint: "Kode modul Node.js 22. {used} dari 65.536 karakter.",
     modules: "Modul", moduleEditor: "Editor modul", createModule: "Buat modul", modulesHint: "Publikasikan kode bersama dan sematkan versi yang dipublikasikan dalam setiap Action.", noModules: "Belum ada modul.",

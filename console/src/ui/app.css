@@ -491,7 +491,12 @@
     cursor: pointer;
   }
 
-  .tab[data-state='active'] {
+  a.tab {
+    text-decoration: none;
+  }
+
+  .tab[data-state='active'],
+  .tab[aria-current='page'] {
     color: var(--text);
     border-bottom-color: var(--accent);
     font-weight: 700;

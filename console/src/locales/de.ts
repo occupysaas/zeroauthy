@@ -1932,6 +1932,7 @@ const de: Translated<MessageSchema> = {
   },
 
   actions: {
+    editorNavigation: "Aktionsseiten",
     startTemplate: "Mit einer Vorlage beginnen", blankTemplate: "Leer", stripeTemplate: "Stripe-Kunde (nach Anmeldung)", templateSecretsHint: "STRIPE_SECRET_KEY eingeben. STRIPE_API_BASE ist optional; leer lassen, um Stripe zu verwenden.",
     invalidModuleDraft: "Modulnamen dürfen 1–255 Zeichen lang sein; Der Code erlaubt bis zu 65.536 Zeichen.", moduleCodeHint: "Modulcode für Node.js 22. {used} von 65.536 Zeichen.",
     modules: "Module", moduleEditor: "Moduleditor", createModule: "Modul erstellen", modulesHint: "Veröffentlichen Sie freigegebenen Code und pinnen Sie in jeder Aktion eine veröffentlichte Version an.", noModules: "Noch keine Module.",

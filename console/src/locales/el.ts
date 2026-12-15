@@ -1930,6 +1930,7 @@ const el: Translated<MessageSchema> = {
   },
 
   actions: {
+    editorNavigation: "Σελίδες ενέργειας",
     startTemplate: "Έναρξη από πρότυπο", blankTemplate: "Κενό", stripeTemplate: "Πελάτης Stripe (μετά τη σύνδεση)", templateSecretsHint: "Εισαγάγετε STRIPE_SECRET_KEY. Το STRIPE_API_BASE είναι προαιρετικό· αφήστε το κενό για το Stripe.",
     invalidModuleDraft: "Τα ονόματα λειτουργικών μονάδων επιτρέπουν 1–255 χαρακτήρες· ο κώδικας επιτρέπει έως 65.536 χαρακτήρες.", moduleCodeHint: "Κώδικας λειτουργικής μονάδας Node.js 22. {used} από 65.536 χαρακτήρες.",
     modules: "Λειτουργικές μονάδες", moduleEditor: "Επεξεργαστής λειτουργικής μονάδας", createModule: "Δημιουργία λειτουργικής μονάδας", modulesHint: "Δημοσιεύστε κοινόχρηστο κώδικα και καρφιτσώστε δημοσιευμένη έκδοση σε κάθε Action.", noModules: "Δεν υπάρχουν λειτουργικές μονάδες ακόμη.",
