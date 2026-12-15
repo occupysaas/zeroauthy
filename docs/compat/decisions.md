@@ -4753,3 +4753,22 @@ only the stored raster type, and sends nosniff, an isolated CSP and immutable
 caching headers. Unsupported storage plugins return
 `501 connection_icons_unavailable` on upload and 404 on retrieval. Image bytes
 are never included in upload logs.
+
+## New applications enable every connection (2026-12-14)
+
+Auth0's tenant flag `flags.enable_client_connections` ("Enable Application
+Connections", default `true`) enables all current connections for each new
+application, as described in
+[its tenant settings documentation](https://auth0.com/docs/get-started/tenant-settings).
+zeroauthy stored the flag without acting on it, so a new application had no
+connection and its hosted login page said "No login method is enabled for
+this application" (issue #154). `POST /api/v2/clients` now adds a new
+first-party application to every connection of the tenant, in the same
+transaction, unless the flag is `false`.
+
+Local choices: third-party applications are never added, since Auth0 limits
+them to domain-level connections, and neither are clients registered through
+`/oidc/register` or Client ID Metadata Documents, which are third-party. The
+reserved system tenant is skipped, so its `Operators` connection stays
+enabled for `zeroauthy-console` only. `zeroauthy seed` keeps the
+`enabled_clients` lists the file gives.

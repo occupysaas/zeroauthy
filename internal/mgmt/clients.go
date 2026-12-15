@@ -38,6 +38,7 @@ import (
 	"github.com/zeroauthy/zeroauthy/internal/store"
 	"github.com/zeroauthy/zeroauthy/internal/system"
 	"github.com/zeroauthy/zeroauthy/internal/tenant"
+	"github.com/zeroauthy/zeroauthy/internal/tenantrules"
 	"github.com/zeroauthy/zeroauthy/internal/tokenvault"
 )
 
@@ -419,6 +420,9 @@ func (h *Handlers) CreateClient(w http.ResponseWriter, r *http.Request) {
 		if err := writeMyOrgConfig(r.Context(), tx, c, in); err != nil {
 			return err
 		}
+		if err := enableAllConnections(r.Context(), tx, tn, c); err != nil {
+			return err
+		}
 		if !in.cred.any() {
 			return nil
 		}
@@ -434,6 +438,30 @@ func (h *Handlers) CreateClient(w http.ResponseWriter, r *http.Request) {
 	}
 	logDetails(r, "create client", "client_id", c.ClientID)
 	writeJSON(w, http.StatusCreated, h.clientView(r.Context(), tn, c, callerHas(r, "read:client_keys")))
+}
+
+// enableAllConnections enables every connection of the tenant for a new
+// first-party client when flags.enable_client_connections is on (Auth0's
+// default, issue #154). Third-party clients only use domain connections, and
+// the reserved system tenant keeps its Operators connection to the console.
+func enableAllConnections(ctx context.Context, tx store.Store, tn *store.Tenant, c *store.Client) error {
+	if tn.Reserved || !c.IsFirstParty || !tenantrules.ClientConnections(tn) {
+		return nil
+	}
+	conns, _, err := tx.Connections().List(ctx, tn.ID, store.ConnectionFilter{}, store.Page{})
+	if err != nil {
+		return err
+	}
+	for _, conn := range conns {
+		if slices.Contains(conn.EnabledClients, c.ClientID) {
+			continue
+		}
+		conn.EnabledClients = append(conn.EnabledClients, c.ClientID)
+		if err := tx.Connections().Update(ctx, conn); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 // UpdateClient changes the fields the body names.

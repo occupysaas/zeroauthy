@@ -196,9 +196,11 @@ session.
     machine-to-machine application gets the token request and a call with it
     for each API it is authorized for; other types get the authorization URL
     and configuration for auth0-spa-js, auth0-react, nextjs-auth0 and
-    express-openid-connect. The secret appears only after you reveal it. The
-    panel reminds you to enable a connection in the Connections tab, since
-    no user can sign in with an application until you do;
+    express-openid-connect. The secret appears only after you reveal it. A new
+    application starts with every connection of the tenant enabled (the
+    tenant flag `enable_client_connections`, on unless set to `false`); while
+    an application has no connection, the panel reminds you to enable one in
+    the Connections tab, since no user can sign in with it until you do;
   - **Danger zone:** rotate the secret (the old one stops working at once)
     and delete (type the name to confirm).
 - **Users:** a paged list (50 a page; only the first 1000 results can be

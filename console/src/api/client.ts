@@ -1008,6 +1008,15 @@ export class Api {
     return this.tenantRequest(t, 'GET', '/api/v2/connections/' + encodeURIComponent(id) + '/clients', { query: q })
   }
 
+  // hasClientConnection reports whether any connection is enabled for the
+  // application, reading one entry of its connections list.
+  async hasClientConnection(t: SystemTenant, clientID: string): Promise<boolean> {
+    const r: { connections: unknown[] } = await this.tenantRequest(t, 'GET', '/api/v2/clients/' + encodeURIComponent(clientID) + '/connections', {
+      query: { take: 1, fields: 'id', include_fields: true },
+    })
+    return r.connections.length > 0
+  }
+
   updateConnectionClients(t: SystemTenant, id: string, body: ConnectionClientStatus[]): Promise<void> {
     return this.tenantRequest(t, 'PATCH', '/api/v2/connections/' + encodeURIComponent(id) + '/clients', { body })
   }
