@@ -72,11 +72,11 @@ const sk: Translated<MessageSchema> = {
     gateway: "SMS brána", syntax: "Syntax šablóny", macros: "Markdown s makrami", forward: "Preposielať informácie o požiadavke", gatewayURL: "HTTPS URL brány", audience: "Publikum brány", method: "Spôsob autentifikácie brány", subjectGateway: "Subjekt brány", secretBase64: "Tajný kľúč brány je zakódovaný pomocou base64", secret: "Tajný kľúč brány",
     testConnection: "Vyskúšať uložené pripojenie", client: "ID klienta", clientHint: "Použite aplikáciu povolenú pre toto pripojenie s oprávnením OTP bez hesla.", sendType: "Odoslať", code: "Kód", link: "Prihlasovací odkaz",
     refreshProvider: "Obnoviť dostupnosť poskytovateľa",
-    mfaSettings: "Nastavenia poskytovateľa, šablóny a telefónu",
     providerRequired: "Pred povolením SMS alebo hlasu nakonfigurujte povoleného poskytovateľa telefónnych služieb.", voiceUnavailable: "Nakonfigurovaný poskytovateľ nepodporuje hlas.", identifier: "Identifikátor telefónneho čísla", identifierHint: "Pri povolení sa overí každé existujúce telefónne číslo a odmietnu sa neplatné alebo duplicitné identifikátory. Opravte uvedených používateľov a skúste to znova.",
     verified: "Telefón overený", phoneChangeHint: "Zmena telefónneho čísla zruší overenie. Označte ho ako overené až po nezávislom overení vlastníctva.",
   },
   mfa: {
+    settingsTab: "Nastavenia",
     userTab: "MFA", factors: "Faktory", policy: "Vyžadovať MFA", never: "Nikdy", always: "Vždy", adaptive: "Adaptívne",
     adaptiveNote: "Lokálne pravidlo do plánu 40: adaptívny režim vyzýva zariadenia, ktoré sa u tohto používateľa nevyskytli za posledných 30 dní.",
     showList: "Zobraziť zoznam faktorov pri registrácii", customize: "Prispôsobiť MFA v akciách po prihlásení",

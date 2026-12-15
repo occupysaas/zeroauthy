@@ -73,11 +73,11 @@ const nl: Translated<MessageSchema> = {
     gateway: "SMS-gateway", syntax: "Sjabloonsyntaxis", macros: "Prijsverlaging met macro's", forward: "Aanvraaginformatie doorsturen", gatewayURL: "Gateway HTTPS-URL", audience: "Gateway-publiek", method: "Gateway-verificatiemethode", subjectGateway: "Gateway-onderwerp", secretBase64: "Het gatewaygeheim is base64-gecodeerd", secret: "Gateway-geheim",
     testConnection: "Probeer de opgeslagen verbinding", client: "Client-ID", clientHint: "Gebruik een applicatie die is ingeschakeld voor deze verbinding met de wachtwoordloze OTP-toekenning.", sendType: "Verzenden", code: "Code", link: "Magische link",
     refreshProvider: "Beschikbaarheid van provider vernieuwen",
-    mfaSettings: "Provider-, sjabloon- en telefooninstellingen",
     providerRequired: "Configureer een ingeschakelde telefoonprovider voordat u SMS of spraak inschakelt.", voiceUnavailable: "De geconfigureerde provider ondersteunt geen spraak.", identifier: "Telefoonnummer-ID", identifierHint: "Als u dit inschakelt, wordt elk bestaand telefoonnummer gevalideerd en worden ongeldige of dubbele identificatiegegevens geweigerd. Los de vermelde gebruikers op en probeer het opnieuw.",
     verified: "Telefoon geverifieerd", phoneChangeHint: "Als u het telefoonnummer wijzigt, wordt de verificatie gewist. Markeer het alleen als geverifieerd nadat het eigendom onafhankelijk is gecontroleerd.",
   },
   mfa: {
+    settingsTab: "Instellingen",
     userTab: "MFA", factors: "Factoren", policy: "MFA vereisen", never: "Nooit", always: "Altijd", adaptive: "Adaptief",
     adaptiveNote: "Lokale regel tot Plan 40: Adaptieve uitdagingen voor apparaten die deze gebruiker de afgelopen 30 dagen niet heeft gezien.",
     showList: "Factorlijst tonen bij inschrijving", customize: "Pas MFA aan in post-login-acties",

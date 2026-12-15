@@ -186,7 +186,7 @@ it.each(['email', 'sms'])('configures passwordless %s and sends a test through t
   wrapper.unmount()
 })
 it('disables SMS and voice factors with explanation without a working provider', async () => {
-  const { wrapper } = await mountAt(Mfa, '/t/acme/mfa', (c) =>
+  const { wrapper } = await mountAt(Mfa, '/t/acme/mfa?tab=sms', (c) =>
     new URL(c.url).pathname.endsWith('/branding/phone/providers') ? { status: 200, body: { providers: [] } } : reply(c)
   )
   expect(wrapper.get('#factor-sms').attributes('disabled')).toBeDefined()
@@ -268,7 +268,7 @@ it('connection list requests only public display fields, never credentials or op
   wrapper.unmount()
 })
 it('supports an enabled SMS provider while disabling unsupported voice delivery', async () => {
-  const { wrapper, calls } = await mountAt(Mfa, '/t/acme/mfa', (c) =>
+  const { wrapper, calls } = await mountAt(Mfa, '/t/acme/mfa?tab=sms', (c) =>
     new URL(c.url).pathname.endsWith('/branding/phone/providers')
       ? {
           status: 200,
@@ -293,7 +293,7 @@ it('supports an enabled SMS provider while disabling unsupported voice delivery'
   wrapper.unmount()
 })
 it('does not offer custom phone delivery when its deployed Action binding is missing', async () => {
-  const { wrapper } = await mountAt(Mfa, '/t/acme/mfa', (c) =>
+  const { wrapper } = await mountAt(Mfa, '/t/acme/mfa?tab=sms', (c) =>
     new URL(c.url).pathname.endsWith('/branding/phone/providers')
       ? {
           status: 200,
@@ -366,7 +366,7 @@ it('ignores a stale provider response and clears secrets across tenant navigatio
   wrapper.unmount()
 })
 it('recognizes legacy Guardian Twilio configuration when unified delivery is off', async () => {
-  const { wrapper } = await mountAt(Mfa, '/t/acme/mfa', (c) => {
+  const { wrapper } = await mountAt(Mfa, '/t/acme/mfa?tab=sms', (c) => {
     const path = new URL(c.url).pathname
     if (path.endsWith('/tenants/settings')) return { status: 200, body: { phone_consolidated_experience: false } }
     if (path.endsWith('/branding/phone/providers')) return { status: 200, body: { providers: [] } }

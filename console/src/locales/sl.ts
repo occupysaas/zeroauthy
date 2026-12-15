@@ -72,11 +72,11 @@ const sl: Translated<MessageSchema> = {
     gateway: "Prehod SMS", syntax: "Skladnja predloge", macros: "Markdown z makri", forward: "Posreduj podatke o zahtevi", gatewayURL: "URL HTTPS prehoda", audience: "Ciljna publika prehoda", method: "Način overjanja prehoda", subjectGateway: "Subjekt prehoda", secretBase64: "Skrivnost prehoda je kodirana z base64", secret: "Skrivnost prehoda",
     testConnection: "Preizkusi shranjeno povezavo", client: "ID odjemalca", clientHint: "Uporabite aplikacijo, omogočeno za to povezavo, z odobritvijo OTP brez gesla.", sendType: "Pošlji", code: "Koda", link: "Povezava za prijavo",
     refreshProvider: "Osveži razpoložljivost ponudnikov",
-    mfaSettings: "Nastavitve ponudnika, predlog in telefonije",
     providerRequired: "Preden omogočite SMS ali glas, nastavite omogočenega ponudnika telefonije.", voiceUnavailable: "Nastavljeni ponudnik ne podpira glasu.", identifier: "Identifikator telefonske številke", identifierHint: "Omogočanje preveri vse obstoječe telefonske številke in zavrne neveljavne ali podvojene identifikatorje. Odpravite težave pri navedenih uporabnikih in poskusite znova.",
     verified: "Telefonska številka preverjena", phoneChangeHint: "Sprememba telefonske številke razveljavi preverjanje. Kot preverjeno jo označite šele po neodvisnem preverjanju lastništva.",
   },
   mfa: {
+    settingsTab: "Nastavitve",
     userTab: "MFA", factors: "Dejavniki", policy: "Zahtevaj MFA", never: "Nikoli", always: "Vedno", adaptive: "Prilagodljivo",
     adaptiveNote: "Lokalno pravilo do načrta 40: prilagodljivi način zahteva dodaten izziv za naprave, ki pri tem uporabniku niso bile zaznane zadnjih 30 dni.",
     showList: "Pokaži seznam dejavnikov ob registraciji", customize: "Prilagodi MFA v dejanjih po prijavi",

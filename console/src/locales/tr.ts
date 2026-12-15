@@ -73,11 +73,11 @@ const tr: MessageSchema = {
     gateway: "SMS ağ geçidi", syntax: "Şablon sözdizimi", macros: "Makrolarla işaretleme", forward: "İstek bilgilerini iletme", gatewayURL: "Ağ Geçidi HTTPS URL", audience: "Ağ geçidi kitlesi", method: "Ağ geçidi kimlik doğrulama yöntemi", subjectGateway: "Ağ geçidi konusu", secretBase64: "Ağ geçidi sırrı base64 ile kodlanmıştır", secret: "Ağ geçidi sırrı",
     testConnection: "Kayıtlı bağlantıyı deneyin", client: "Müşteri ID", clientHint: "Bu bağlantı için şifresiz OTP izniyle etkinleştirilen bir uygulamayı kullanın.", sendType: "Gönder", code: "Kod", link: "Sihirli bağlantı",
     refreshProvider: "Sağlayıcı kullanılabilirliğini yenile",
-    mfaSettings: "Sağlayıcı, şablon ve telefon ayarları",
     providerRequired: "SMS veya sesi etkinleştirmeden önce etkin bir telefon sağlayıcısını yapılandırın.", voiceUnavailable: "Yapılandırılmış sağlayıcı sesi desteklemiyor.", identifier: "Telefon numarası tanımlayıcı", identifierHint: "Etkinleştirme, mevcut tüm telefon numaralarını doğrular ve geçersiz veya yinelenen tanımlayıcıları reddeder. Listelenen kullanıcıları çözümleyip tekrar deneyin.",
     verified: "Telefon doğrulandı", phoneChangeHint: "Telefon numarasını değiştirmek doğrulamayı temizler. Yalnızca sahipliği bağımsız olarak kontrol ettikten sonra doğrulanmış olarak işaretleyin.",
   },
   mfa: {
+    settingsTab: "Ayarlar",
     userTab: "MFA", factors: "Faktörler", policy: "MFA gerektir", never: "Asla", always: "Her zaman", adaptive: "Uyarlanabilir",
     adaptiveNote: "Plan 40 tamamlanana kadar geçerli yerel kural: Uyarlanabilir MFA, bu kullanıcının son 30 gün içinde kullanmadığı cihazlarda ek doğrulama ister.",
     showList: "Kayıtta faktör listesini göster", customize: "Giriş sonrası İşlemlerde MFA'i özelleştirin",

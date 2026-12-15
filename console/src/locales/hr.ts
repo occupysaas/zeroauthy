@@ -72,11 +72,11 @@ const hr: Translated<MessageSchema> = {
     gateway: "SMS pristupnik", syntax: "Sintaksa predloška", macros: "Markdown s makronaredbama", forward: "Proslijedi podatke o zahtjevu", gatewayURL: "HTTPS URL pristupnika", audience: "Publika pristupnika", method: "Način autentifikacije pristupnika", subjectGateway: "Subjekt pristupnika", secretBase64: "Tajna pristupnika kodirana je u base64", secret: "Tajna pristupnika",
     testConnection: "Isprobaj spremljenu vezu", client: "ID klijenta", clientHint: "Koristite aplikaciju omogućenu za ovu vezu s dodjelom passwordless OTP.", sendType: "Pošalji", code: "Kod", link: "Čarobna poveznica",
     refreshProvider: "Osvježi dostupnost davatelja usluge",
-    mfaSettings: "Postavke davatelja usluge, predložaka i telefona",
     providerRequired: "Konfigurirajte omogućenog davatelja telefonskih usluga prije omogućavanja SMS-a ili glasa.", voiceUnavailable: "Konfigurirani davatelj usluge ne podržava glas.", identifier: "Identifikator telefonskog broja", identifierHint: "Omogućavanje provjerava sve postojeće telefonske brojeve i odbija nevaljane ili duplicirane identifikatore. Riješite navedene korisnike i pokušajte ponovno.",
     verified: "Telefon potvrđen", phoneChangeHint: "Promjena telefonskog broja uklanja potvrdu. Označite ga potvrđenim tek nakon neovisne provjere vlasništva.",
   },
   mfa: {
+    settingsTab: "Postavke",
     userTab: "MFA", factors: "Faktori", policy: "Zahtijevaj MFA", never: "Nikada", always: "Uvijek", adaptive: "Prilagodljivo",
     adaptiveNote: "Lokalno pravilo do Plana 40: prilagodljivi način zahtijeva provjeru uređaja koji za ovog korisnika nisu viđeni u posljednjih 30 dana.",
     showList: "Prikaži popis faktora pri registraciji", customize: "Prilagodi MFA u Actionima nakon prijave",

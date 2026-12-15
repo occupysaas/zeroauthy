@@ -71,11 +71,11 @@ const en = {
     gateway: 'SMS gateway', syntax: 'Template syntax', macros: 'Markdown with macros', forward: 'Forward request information', gatewayURL: 'Gateway HTTPS URL', audience: 'Gateway audience', method: 'Gateway authentication method', subjectGateway: 'Gateway subject', secretBase64: 'Gateway secret is base64 encoded', secret: 'Gateway secret',
     testConnection: 'Try saved connection', client: 'Client ID', clientHint: 'Use an application enabled for this connection with the passwordless OTP grant.', sendType: 'Send', code: 'Code', link: 'Magic link',
     refreshProvider: 'Refresh provider availability',
-    mfaSettings: 'Provider, template and phone settings',
     providerRequired: 'Configure an enabled phone provider before enabling SMS or voice.', voiceUnavailable: 'The configured provider does not support voice.', identifier: 'Phone number identifier', identifierHint: 'Enabling validates every existing phone number and refuses invalid or duplicate identifiers. Resolve the listed users and try again.',
     verified: 'Phone verified', phoneChangeHint: 'Changing the phone number clears verification. Mark it verified only after independently checking ownership.',
   },
   mfa: {
+    settingsTab: 'Settings',
     userTab: 'MFA', factors: 'Factors', policy: 'Require MFA', never: 'Never', always: 'Always', adaptive: 'Adaptive',
     adaptiveNote: 'Local rule until Plan 40: Adaptive challenges devices not seen for this user in the last 30 days.',
     showList: 'Show factor list on enrollment', customize: 'Customize MFA in post-login Actions',

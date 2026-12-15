@@ -1,6 +1,10 @@
 import type { GuardianConfigurationRoute } from '../../api/client'
 export interface ConfigField { name: string; secret?: boolean; kind?: 'boolean' | 'number' | 'lines'; options?: string[] }
 export interface Configuration { route: GuardianConfigurationRoute; title: string; fields: ConfigField[]; writeOnly?: boolean }
+/** The MFA factor tab a configuration form belongs to. */
+export function configFactor(c: Configuration): 'sms' | 'push-notification' | 'duo' {
+  return c.route.startsWith('push-notification/') ? 'push-notification' : c.route.startsWith('duo/') ? 'duo' : 'sms'
+}
 const twilio: ConfigField[] = [{ name: 'from' }, { name: 'messaging_service_sid' }, { name: 'sid' }, { name: 'auth_token', secret: true }]
 const templates: ConfigField[] = [{ name: 'enrollment_message' }, { name: 'verification_message' }]
 const phoneProvider: ConfigField[] = [{ name: 'provider', options: ['auth0', 'twilio', 'phone-message-hook'] }]

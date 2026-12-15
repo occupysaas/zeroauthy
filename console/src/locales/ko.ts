@@ -73,11 +73,11 @@ const ko: MessageSchema = {
     gateway: "SMS 게이트웨이", syntax: "템플릿 구문", macros: "매크로를 사용한 마크다운", forward: "요청 정보 전달", gatewayURL: "게이트웨이 HTTPS URL", audience: "게이트웨이 청중", method: "게이트웨이 인증 방법", subjectGateway: "게이트웨이 주제", secretBase64: "게이트웨이 비밀번호는 base64로 인코딩되어 있습니다.", secret: "게이트웨이 비밀",
     testConnection: "저장된 연결을 사용해 보세요", client: "클라이언트 ID", clientHint: "비밀번호 없는 OTP 권한을 통해 이 연결이 활성화된 애플리케이션을 사용하세요.", sendType: "보내기", code: "코드", link: "매직링크",
     refreshProvider: "공급자 가용성 새로 고침",
-    mfaSettings: "공급자, 템플릿 및 전화 설정",
     providerRequired: "SMS 또는 음성을 활성화하기 전에 활성화된 전화 공급자를 구성하십시오.", voiceUnavailable: "구성된 공급자가 음성을 지원하지 않습니다.", identifier: "전화번호 식별자", identifierHint: "활성화하면 모든 기존 전화번호의 유효성을 검사하고 유효하지 않거나 중복된 식별자를 거부합니다. 나열된 사용자를 해결하고 다시 시도하십시오.",
     verified: "전화 확인됨", phoneChangeHint: "전화번호를 변경하면 인증이 취소됩니다. 독립적으로 소유권을 확인한 후에만 확인됨으로 표시하세요.",
   },
   mfa: {
+    settingsTab: "설정",
     userTab: "MFA", factors: "요인", policy: "MFA 필요", never: "절대로", always: "항상", adaptive: "적응형",
     adaptiveNote: "계획 40까지 적용되는 임시 규칙입니다. 적응형 MFA는 사용자가 지난 30일 동안 사용하지 않은 기기에서 추가 인증을 요구합니다.",
     showList: "등록 시 요소 목록 표시", customize: "로그인 후 작업에서 MFA 사용자 정의",

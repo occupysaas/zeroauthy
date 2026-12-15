@@ -73,11 +73,11 @@ const pl: Translated<MessageSchema> = {
     gateway: "Bramka SMS", syntax: "Składnia szablonu", macros: "Markdown z makrami", forward: "Przekaż informacje dotyczące żądania", gatewayURL: "Adres URL HTTPS bramy", audience: "Publiczność bramy", method: "Metoda uwierzytelniania bramy", subjectGateway: "Temat bramy", secretBase64: "Sekret bramy jest zakodowany w formacie base64", secret: "Sekret bramy",
     testConnection: "Spróbuj zapisanego połączenia", client: "Identyfikator klienta", clientHint: "Proszę użyć aplikacji obsługującej to połączenie z zezwoleniem OTP bez hasła.", sendType: "Wyślij", code: "Kod", link: "Magiczne połączenie",
     refreshProvider: "Odśwież dostępność dostawcy",
-    mfaSettings: "Ustawienia dostawcy, szablonu i telefonu",
     providerRequired: "Przed włączeniem wiadomości SMS lub połączeń głosowych skonfiguruj włączonego operatora telefonii.", voiceUnavailable: "Skonfigurowany dostawca nie obsługuje głosu.", identifier: "Identyfikator numeru telefonu", identifierHint: "Włączenie sprawdza każdy istniejący numer telefonu i odrzuca nieprawidłowe lub zduplikowane identyfikatory. Rozwiąż listę użytkowników i spróbuj ponownie.",
     verified: "Telefon zweryfikowany", phoneChangeHint: "Zmiana numeru telefonu kasuje weryfikację. Oznacz go jako zweryfikowany dopiero po niezależnym sprawdzeniu własności.",
   },
   mfa: {
+    settingsTab: "Ustawienia",
     userTab: "MFA", factors: "Czynniki", policy: "Wymagaj MSZ", never: "Nigdy", always: "Zawsze", adaptive: "Adaptacyjny",
     adaptiveNote: "Reguła lokalna do Planu 40: Wyzwania adaptacyjne, urządzenia, których ten użytkownik nie widział w ciągu ostatnich 30 dni.",
     showList: "Pokaż listę czynników podczas rejestracji", customize: "Dostosuj MFA w akcjach post-login",

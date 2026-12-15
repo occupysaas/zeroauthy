@@ -72,11 +72,11 @@ const fi: Translated<MessageSchema> = {
     gateway: "SMS-yhdyskäytävä", syntax: "Viestipohjan syntaksi", macros: "Markdown ja makrot", forward: "Välitä pyynnön tiedot", gatewayURL: "Yhdyskäytävän HTTPS-URL", audience: "Yhdyskäytävän kohdeyleisö", method: "Yhdyskäytävän todennusmenetelmä", subjectGateway: "Yhdyskäytävän subjekti", secretBase64: "Yhdyskäytävän salaisuus on base64-koodattu", secret: "Yhdyskäytävän salaisuus",
     testConnection: "Kokeile tallennettua yhteyttä", client: "Asiakastunnus", clientHint: "Käytä tälle yhteydelle sallittua sovellusta, jolla on salasanaton OTP-valtuutus.", sendType: "Lähetä", code: "Koodi", link: "Kirjautumislinkki",
     refreshProvider: "Päivitä palveluntarjoajien saatavuus",
-    mfaSettings: "Palveluntarjoajan, viestipohjan ja puhelimen asetukset",
     providerRequired: "Määritä käytössä oleva puhelinpalveluntarjoaja ennen tekstiviestien tai puheluiden käyttöönottoa.", voiceUnavailable: "Määritetty palveluntarjoaja ei tue puheluita.", identifier: "Puhelinnumerotunniste", identifierHint: "Käyttöönotto tarkistaa kaikki nykyiset puhelinnumerot ja hylkää virheelliset tai toistuvat tunnisteet. Korjaa luetellut käyttäjät ja yritä uudelleen.",
     verified: "Puhelin vahvistettu", phoneChangeHint: "Puhelinnumeron vaihtaminen poistaa vahvistuksen. Merkitse vahvistetuksi vasta tarkistettuasi omistajuuden riippumattomasti.",
   },
   mfa: {
+    settingsTab: "Asetukset",
     userTab: "MFA", factors: "Tekijät", policy: "Vaadi MFA", never: "Ei koskaan", always: "Aina", adaptive: "Mukautuva",
     adaptiveNote: "Paikallinen sääntö suunnitelmaan 40 asti: mukautuva tila haastaa laitteet, joita tällä käyttäjällä ei ole nähty viimeiseen 30 päivään.",
     showList: "Näytä tekijäluettelo rekisteröinnissä", customize: "Mukauta MFA:ta kirjautumisen jälkeisissä Actioneissa",

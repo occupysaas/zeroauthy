@@ -72,11 +72,11 @@ const hu: Translated<MessageSchema> = {
     gateway: "SMS-átjáró", syntax: "Sablonszintaxis", macros: "Markdown makrókkal", forward: "Kérésadatok továbbítása", gatewayURL: "Az átjáró HTTPS URL-je", audience: "Az átjáró célközönsége", method: "Az átjáró hitelesítési módja", subjectGateway: "Az átjáró alanya", secretBase64: "Az átjárótitok base64-kódolt", secret: "Átjárótitok",
     testConnection: "Mentett kapcsolat kipróbálása", client: "Ügyfélazonosító", clientHint: "Használjon ehhez a kapcsolathoz engedélyezett alkalmazást a jelszó nélküli OTP-engedélyezéssel.", sendType: "Küldés", code: "Kód", link: "Varázshivatkozás",
     refreshProvider: "Szolgáltatói elérhetőség frissítése",
-    mfaSettings: "Szolgáltató-, sablon- és telefonbeállítások",
     providerRequired: "Az SMS vagy hang engedélyezése előtt állítson be engedélyezett telefonszolgáltatót.", voiceUnavailable: "A beállított szolgáltató nem támogatja a hangot.", identifier: "Telefonszám-azonosító", identifierHint: "Az engedélyezés minden meglévő telefonszámot ellenőriz, és elutasítja az érvénytelen vagy ismétlődő azonosítókat. Rendezze a felsorolt felhasználók problémáit, majd próbálja újra.",
     verified: "Telefon ellenőrizve", phoneChangeHint: "A telefonszám módosítása törli az ellenőrzést. Csak a tulajdonjog független ellenőrzése után jelölje ellenőrzöttnek.",
   },
   mfa: {
+    settingsTab: "Beállítások",
     userTab: "MFA", factors: "Tényezők", policy: "MFA megkövetelése", never: "Soha", always: "Mindig", adaptive: "Adaptív",
     adaptiveNote: "Helyi szabály a 40. tervig: az adaptív mód ellenőrzést kér azoktól az eszközöktől, amelyeket a felhasználónál az elmúlt 30 napban nem láttak.",
     showList: "Tényezőlista megjelenítése regisztráláskor", customize: "MFA testreszabása bejelentkezés utáni Actions használatával",

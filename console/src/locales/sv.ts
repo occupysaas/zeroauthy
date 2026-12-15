@@ -73,11 +73,11 @@ const sv: Translated<MessageSchema> = {
     gateway: "SMS-gateway", syntax: "Mall syntax", macros: "Markdown med makron", forward: "Vidarebefordra begäran om information", gatewayURL: "Gateway HTTPS URL", audience: "Gateway publik", method: "Gateway-autentiseringsmetod", subjectGateway: "Gateway ämne", secretBase64: "Gateway-hemligheten är base64-kodad", secret: "Gateway hemlighet",
     testConnection: "Försök med sparad anslutning", client: "Klient-ID", clientHint: "Använd ett program som är aktiverat för den här anslutningen med lösenordslöst OTP-beviljande.", sendType: "Skicka", code: "Kod", link: "Magisk länk",
     refreshProvider: "Uppdatera leverantörens tillgänglighet",
-    mfaSettings: "Inställningar för leverantör, mall och telefon",
     providerRequired: "Konfigurera en aktiverad telefonleverantör innan du aktiverar SMS eller röst.", voiceUnavailable: "Den konfigurerade leverantören stöder inte röst.", identifier: "Identifierare för telefonnummer", identifierHint: "Aktivering validerar alla befintliga telefonnummer och vägrar ogiltiga eller dubbletter av identifierare. Lös de angivna användarna och försök igen.",
     verified: "Telefon verifierad", phoneChangeHint: "Om du ändrar telefonnumret rensas verifieringen. Markera det verifierat först efter att du självständigt kontrollerat äganderätten.",
   },
   mfa: {
+    settingsTab: "Inställningar",
     userTab: "MFA", factors: "Faktorer", policy: "Kräv MFA", never: "Aldrig", always: "Alltid", adaptive: "Adaptiv",
     adaptiveNote: "Lokal regel fram till plan 40: Adaptiv utmanar enheter som inte har setts för den här användaren under de senaste 30 dagarna.",
     showList: "Visa faktorlista vid anmälan", customize: "Anpassa MFA i post-login Actions",

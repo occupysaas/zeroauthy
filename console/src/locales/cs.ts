@@ -72,11 +72,11 @@ const cs: Translated<MessageSchema> = {
     gateway: "SMS brána", syntax: "Syntaxe šablony", macros: "Markdown s makry", forward: "Předávat informace o požadavku", gatewayURL: "HTTPS URL brány", audience: "Publikum brány", method: "Způsob autentizace brány", subjectGateway: "Subjekt brány", secretBase64: "Tajný klíč brány je kódován v base64", secret: "Tajný klíč brány",
     testConnection: "Vyzkoušet uložené připojení", client: "ID klienta", clientHint: "Použijte aplikaci povolenou pro toto připojení s udělením OTP bez hesla.", sendType: "Odeslat", code: "Kód", link: "Kouzelný odkaz",
     refreshProvider: "Obnovit dostupnost poskytovatelů",
-    mfaSettings: "Nastavení poskytovatele, šablony a telefonu",
     providerRequired: "Před povolením SMS nebo hlasu nastavte zapnutého telefonního poskytovatele.", voiceUnavailable: "Nastavený poskytovatel nepodporuje hlas.", identifier: "Identifikátor telefonního čísla", identifierHint: "Zapnutí ověří všechna existující telefonní čísla a odmítne neplatné nebo duplicitní identifikátory. Vyřešte uvedené uživatele a zkuste to znovu.",
     verified: "Telefon ověřen", phoneChangeHint: "Změna telefonního čísla zruší ověření. Označte je za ověřené až po nezávislé kontrole vlastnictví.",
   },
   mfa: {
+    settingsTab: "Nastavení",
     userTab: 'MFA', factors: "Faktory", policy: "Vyžadovat MFA", never: "Nikdy", always: "Vždy", adaptive: "Adaptivní",
     adaptiveNote: "Místní pravidlo do Plánu 40: adaptivní režim vyžaduje ověření zařízení, která tento uživatel nepoužil za posledních 30 dní.",
     showList: "Zobrazit seznam faktorů při registraci", customize: "Přizpůsobovat MFA v Actions po přihlášení",

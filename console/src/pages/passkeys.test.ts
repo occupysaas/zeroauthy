@@ -41,8 +41,9 @@ it('warns only while device biometrics is the sole enabled primary factor',async
  enabled=['webauthn-platform']
 })
 it('uses enforced WebAuthn labels, platform warning and extension UV settings',async()=>{
+ const roaming=await mountAt(Mfa,'/t/acme/mfa?tab=webauthn-roaming',respond)
+ expect(roaming.wrapper.get('[data-factor="webauthn-roaming"]').text()).not.toContain('Plan 33b');roaming.wrapper.unmount();document.body.innerHTML=''
  const {wrapper,calls}=await mountAt(Mfa,'/t/acme/mfa',respond)
- expect(wrapper.get('[data-factor="webauthn-roaming"]').text()).not.toContain('Plan 33b')
  expect(wrapper.text()).toContain('another enabled factor')
  expect((wrapper.get('#webauthn-uv').element as HTMLSelectElement).value).toBe('preferred')
  await wrapper.get('#webauthn-uv').setValue('required');await flushPromises()

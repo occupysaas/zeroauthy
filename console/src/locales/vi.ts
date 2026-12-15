@@ -72,11 +72,11 @@ const vi: Translated<MessageSchema> = {
     gateway: "Cổng SMS", syntax: "Cú pháp mẫu", macros: "Markdown với macro", forward: "Chuyển tiếp thông tin yêu cầu", gatewayURL: "URL HTTPS của cổng", audience: "Đối tượng nhận của cổng", method: "Phương thức xác thực cổng", subjectGateway: "Chủ thể của cổng", secretBase64: "Bí mật cổng được mã hóa base64", secret: "Bí mật cổng",
     testConnection: "Thử kết nối đã lưu", client: "ID máy khách", clientHint: "Sử dụng ứng dụng đã bật cho kết nối này với quyền cấp OTP không mật khẩu.", sendType: "Gửi", code: "Mã", link: "Liên kết đăng nhập",
     refreshProvider: "Làm mới tình trạng khả dụng của nhà cung cấp",
-    mfaSettings: "Cài đặt nhà cung cấp, mẫu và điện thoại",
     providerRequired: "Cấu hình nhà cung cấp điện thoại được bật trước khi bật SMS hoặc thoại.", voiceUnavailable: "Nhà cung cấp được cấu hình không hỗ trợ thoại.", identifier: "Định danh số điện thoại", identifierHint: "Khi bật, hệ thống xác thực mọi số điện thoại hiện có và từ chối định danh không hợp lệ hoặc trùng lặp. Xử lý những người dùng được liệt kê rồi thử lại.",
     verified: "Điện thoại đã xác minh", phoneChangeHint: "Thay đổi số điện thoại sẽ xóa trạng thái xác minh. Chỉ đánh dấu đã xác minh sau khi kiểm tra quyền sở hữu độc lập.",
   },
   mfa: {
+    settingsTab: "Cài đặt",
     userTab: "MFA", factors: "Yếu tố", policy: "Yêu cầu MFA", never: "Không bao giờ", always: "Luôn luôn", adaptive: "Thích ứng",
     adaptiveNote: "Quy tắc cục bộ đến Plan 40: Thích ứng yêu cầu xác minh các thiết bị chưa xuất hiện với người dùng này trong 30 ngày qua.",
     showList: "Hiển thị danh sách yếu tố khi đăng ký", customize: "Tùy chỉnh MFA trong Actions sau đăng nhập",

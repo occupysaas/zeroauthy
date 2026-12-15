@@ -73,11 +73,11 @@ const ja: MessageSchema = {
     gateway: "SMS ゲートウェイ", syntax: "テンプレートの構文", macros: "マクロを使用したマークダウン", forward: "転送リクエスト情報", gatewayURL: "ゲートウェイ HTTPS URL", audience: "ゲートウェイオーディエンス", method: "ゲートウェイ認証方式", subjectGateway: "ゲートウェイの件名", secretBase64: "ゲートウェイのシークレットはbase64でエンコードされています", secret: "ゲートウェイシークレット",
     testConnection: "保存された接続を試してください", client: "クライアント ID", clientHint: "パスワードなしの OTP 許可を使用して、この接続に対して有効になっているアプリケーションを使用します。", sendType: "送信", code: "コード", link: "マジックリンク",
     refreshProvider: "プロバイダーの可用性を更新する",
-    mfaSettings: "プロバイダー、テンプレート、電話の設定",
     providerRequired: "SMS または音声を有効にする前に、有効な電話プロバイダーを構成します。", voiceUnavailable: "構成されたプロバイダーは音声をサポートしていません。", identifier: "電話番号識別子", identifierHint: "有効にすると、既存のすべての電話番号が検証され、無効な識別子または重複した識別子が拒否されます。リストされているユーザーを解決して、再試行してください。",
     verified: "電話認証済み", phoneChangeHint: "電話番号を変更すると認証が解除されます。所有権を個別に確認した後でのみ、検証済みとマークします。",
   },
   mfa: {
+    settingsTab: "設定",
     userTab: "MFA", factors: "要因", policy: "MFAが必要", never: "決してしない", always: "いつも", adaptive: "アダプティブ",
     adaptiveNote: "プラン40までの暫定ルール：適応型MFAでは、このユーザーが過去30日間に使用していない端末に追加認証を求めます。",
     showList: "登録時の要素リストを表示", customize: "ログイン後のアクションで MFA をカスタマイズする",

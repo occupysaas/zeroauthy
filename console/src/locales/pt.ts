@@ -73,11 +73,11 @@ const pt: Translated<MessageSchema> = {
     gateway: "Gateway SMS", syntax: "Sintaxe do modelo", macros: "Markdown com macros", forward: "Encaminhar informações de solicitação", gatewayURL: "URL HTTPS do gateway", audience: "Público-alvo", method: "Método de autenticação de gateway", subjectGateway: "Assunto do gateway", secretBase64: "O segredo do gateway é codificado em base64", secret: "Segredo do portal",
     testConnection: "Tente conexão salva", client: "ID do cliente", clientHint: "Use um aplicativo habilitado para esta conexão com concessão de OTP sem senha.", sendType: "Enviar", code: "Código", link: "Ligação mágica",
     refreshProvider: "Atualizar disponibilidade do provedor",
-    mfaSettings: "Configurações de provedor, modelo e telefone",
     providerRequired: "Configure uma operadora de telefonia habilitada antes de habilitar SMS ou voz.", voiceUnavailable: "O provedor configurado não oferece suporte a voz.", identifier: "Identificador do número de telefone", identifierHint: "A ativação valida todos os números de telefone existentes e recusa identificadores inválidos ou duplicados. Resolva os usuários listados e tente novamente.",
     verified: "Telefone verificado", phoneChangeHint: "Alterar o número de telefone limpa a verificação. Marque-o como verificado somente após verificar a propriedade de forma independente.",
   },
   mfa: {
+    settingsTab: "Configurações",
     userTab: "MFA", factors: "Fatores", policy: "Exigir MFA", never: "Nunca", always: "Sempre", adaptive: "Adaptativo",
     adaptiveNote: "Regra local até o Plano 40: dispositivos de desafios adaptativos não vistos para este usuário nos últimos 30 dias.",
     showList: "Mostrar lista de fatores na inscrição", customize: "Personalize MFA em ações post-login",

@@ -72,11 +72,11 @@ const id: Translated<MessageSchema> = {
     gateway: "Gateway SMS", syntax: "Sintaks templat", macros: "Markdown dengan makro", forward: "Teruskan informasi permintaan", gatewayURL: "URL HTTPS gateway", audience: "Audience gateway", method: "Metode autentikasi gateway", subjectGateway: "Subjek gateway", secretBase64: "Rahasia gateway dikodekan dengan base64", secret: "Rahasia gateway",
     testConnection: "Coba koneksi tersimpan", client: "ID klien", clientHint: "Gunakan aplikasi yang diaktifkan untuk koneksi ini dengan grant OTP tanpa kata sandi.", sendType: "Kirim", code: "Kode", link: "Tautan ajaib",
     refreshProvider: "Muat ulang ketersediaan penyedia",
-    mfaSettings: "Pengaturan penyedia, templat, dan telepon",
     providerRequired: "Konfigurasikan penyedia telepon aktif sebelum mengaktifkan SMS atau suara.", voiceUnavailable: "Penyedia yang dikonfigurasikan tidak mendukung suara.", identifier: "Pengidentifikasi nomor telepon", identifierHint: "Mengaktifkan akan memvalidasi setiap nomor telepon yang ada dan menolak pengidentifikasi yang tidak valid atau duplikat. Selesaikan masalah pengguna yang tercantum dan coba lagi.",
     verified: "Telepon terverifikasi", phoneChangeHint: "Mengubah nomor telepon menghapus verifikasi. Tandai sebagai terverifikasi hanya setelah memeriksa kepemilikan secara independen.",
   },
   mfa: {
+    settingsTab: "Pengaturan",
     userTab: "MFA", factors: "Faktor", policy: "Wajibkan MFA", never: "Tidak pernah", always: "Selalu", adaptive: "Adaptif",
     adaptiveNote: "Aturan lokal hingga Plan 40: Adaptif meminta verifikasi perangkat yang belum terlihat untuk pengguna ini dalam 30 hari terakhir.",
     showList: "Tampilkan daftar faktor saat pendaftaran", customize: "Sesuaikan MFA dalam Actions setelah masuk",

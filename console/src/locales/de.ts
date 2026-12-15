@@ -73,11 +73,11 @@ const de: Translated<MessageSchema> = {
     gateway: "SMS-Gateway", syntax: "Vorlagensyntax", macros: "Markdown mit Makros", forward: "Anfrageinformationen weiterleiten", gatewayURL: "Gateway-HTTPS-URL", audience: "Gateway-Publikum", method: "Gateway-Authentifizierungsmethode", subjectGateway: "Gateway-Betreff", secretBase64: "Das Gateway-Geheimnis ist Base64-codiert", secret: "Gateway-Geheimnis",
     testConnection: "Versuchen Sie es mit einer gespeicherten Verbindung", client: "Client-ID", clientHint: "Verwenden Sie eine für diese Verbindung aktivierte Anwendung mit der passwortlosen OTP-Gewährung.", sendType: "Senden", code: "Code", link: "Magischer Link",
     refreshProvider: "Anbieterverfügbarkeit aktualisieren",
-    mfaSettings: "Anbieter, Vorlage und Telefoneinstellungen",
     providerRequired: "Konfigurieren Sie einen aktivierten Telefonanbieter, bevor Sie SMS oder Sprache aktivieren.", voiceUnavailable: "Der konfigurierte Anbieter unterstützt keine Sprache.", identifier: "Telefonnummern-ID", identifierHint: "Durch die Aktivierung wird jede vorhandene Telefonnummer validiert und ungültige oder doppelte Kennungen abgelehnt. Lösen Sie die aufgelisteten Benutzer auf und versuchen Sie es erneut.",
     verified: "Telefon verifiziert", phoneChangeHint: "Durch Ändern der Telefonnummer wird die Verifizierung gelöscht. Markieren Sie es erst als verifiziert, nachdem Sie den Besitz unabhängig überprüft haben.",
   },
   mfa: {
+    settingsTab: "Einstellungen",
     userTab: "MFA", factors: "Faktoren", policy: "MFA erforderlich", never: "Niemals", always: "Immer", adaptive: "Adaptiv",
     adaptiveNote: "Lokale Regel bis Plan 40: Adaptive Challenges-Geräte wurden für diesen Benutzer in den letzten 30 Tagen nicht gesehen.",
     showList: "Faktorliste bei der Einschreibung vorzeigen", customize: "Passen Sie MFA in post-login-Aktionen an",

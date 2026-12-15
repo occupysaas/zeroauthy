@@ -72,11 +72,11 @@ const ca: Translated<MessageSchema> = {
     gateway: "Passarel·la SMS", syntax: "Sintaxi de la plantilla", macros: "Markdown amb macros", forward: "Reenvia la informació de la sol·licitud", gatewayURL: "URL HTTPS de la passarel·la", audience: "Destinatari de la passarel·la", method: "Mètode d’autenticació de la passarel·la", subjectGateway: "Subjecte de la passarel·la", secretBase64: "El secret de la passarel·la està codificat en base64", secret: "Secret de la passarel·la",
     testConnection: "Prova la connexió desada", client: "ID del client", clientHint: "Feu servir una aplicació activada per a aquesta connexió amb la concessió OTP sense contrasenya.", sendType: "Envia", code: "Codi", link: "Enllaç màgic",
     refreshProvider: "Actualitza la disponibilitat del proveïdor",
-    mfaSettings: "Configuració del proveïdor, les plantilles i el telèfon",
     providerRequired: "Configureu un proveïdor de telefonia activat abans d’activar els SMS o la veu.", voiceUnavailable: "El proveïdor configurat no admet veu.", identifier: "Identificador de número de telèfon", identifierHint: "L’activació valida tots els números de telèfon existents i rebutja els identificadors no vàlids o duplicats. Corregiu els usuaris indicats i torneu-ho a provar.",
     verified: "Telèfon verificat", phoneChangeHint: "Canviar el número de telèfon n’esborra la verificació. Marqueu-lo com a verificat només després de comprovar-ne la titularitat de manera independent.",
   },
   mfa: {
+    settingsTab: "Configuració",
     userTab: "MFA", factors: "Factors", policy: "Requereix MFA", never: "Mai", always: "Sempre", adaptive: "Adaptatiu",
     adaptiveNote: "Regla local fins al Pla 40: el mode adaptatiu planteja un repte als dispositius que no s’han vist per a aquest usuari durant els últims 30 dies.",
     showList: "Mostra la llista de factors durant el registre", customize: "Personalitza MFA a les Actions posteriors a l’inici de sessió",

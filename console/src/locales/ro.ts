@@ -72,11 +72,11 @@ const ro: Translated<MessageSchema> = {
     gateway: "Gateway SMS", syntax: "Sintaxa șablonului", macros: "Markdown cu macrocomenzi", forward: "Redirecționați informațiile cererii", gatewayURL: "URL HTTPS al gateway-ului", audience: "Audiența gateway-ului", method: "Metoda de autentificare a gateway-ului", subjectGateway: "Subiectul gateway-ului", secretBase64: "Secretul gateway-ului este codificat base64", secret: "Secretul gateway-ului",
     testConnection: "Încercați conexiunea salvată", client: "ID client", clientHint: "Folosiți o aplicație activată pentru această conexiune cu autorizarea OTP fără parolă.", sendType: "Trimiteți", code: "Cod", link: "Legătură magică",
     refreshProvider: "Actualizați disponibilitatea furnizorului",
-    mfaSettings: "Setări pentru furnizor, șablon și telefonie",
     providerRequired: "Configurați un furnizor de telefonie activat înainte de activarea SMS sau a vocii.", voiceUnavailable: "Furnizorul configurat nu acceptă voce.", identifier: "Identificator de număr de telefon", identifierHint: "Activarea validează toate numerele de telefon existente și refuză identificatorii invalizi sau duplicați. Rezolvați problemele utilizatorilor enumerați și încercați din nou.",
     verified: "Telefon verificat", phoneChangeHint: "Modificarea numărului de telefon anulează verificarea. Marcați-l ca verificat numai după verificarea independentă a deținerii.",
   },
   mfa: {
+    settingsTab: "Setări",
     userTab: "MFA", factors: "Factori", policy: "Impuneți MFA", never: "Niciodată", always: "Întotdeauna", adaptive: "Adaptiv",
     adaptiveNote: "Regulă locală până la Planul 40: modul adaptiv solicită verificarea dispozitivelor neîntâlnite pentru acest utilizator în ultimele 30 de zile.",
     showList: "Afișați lista factorilor la înrolare", customize: "Personalizați MFA în Actions de după autentificare",

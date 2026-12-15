@@ -73,11 +73,11 @@ const es: Translated<MessageSchema> = {
     gateway: "puerta de enlace SMS", syntax: "Sintaxis de plantilla", macros: "Rebaja con macros", forward: "Reenviar información de solicitud", gatewayURL: "URL HTTPS de puerta de enlace", audience: "Audiencia de entrada", method: "Método de autenticación de puerta de enlace", subjectGateway: "Asunto de la puerta de enlace", secretBase64: "El secreto de la puerta de enlace está codificado en base64", secret: "Secreto de puerta de enlace",
     testConnection: "Prueba la conexión guardada", client: "ID de cliente", clientHint: "Utilice una aplicación habilitada para esta conexión con la concesión OTP sin contraseña.", sendType: "enviar", code: "Código", link: "enlace magico",
     refreshProvider: "Actualizar la disponibilidad del proveedor",
-    mfaSettings: "Configuración de proveedor, plantilla y teléfono",
     providerRequired: "Configure un proveedor de telefonía habilitado antes de habilitar SMS o voz.", voiceUnavailable: "El proveedor configurado no admite voz.", identifier: "Identificador de número de teléfono", identifierHint: "La habilitación valida todos los números de teléfono existentes y rechaza identificadores no válidos o duplicados. Resuelva los usuarios enumerados y vuelva a intentarlo.",
     verified: "Teléfono verificado", phoneChangeHint: "Cambiar el número de teléfono borra la verificación. Márquelo como verificado solo después de verificar de forma independiente la propiedad.",
   },
   mfa: {
+    settingsTab: "Configuración",
     userTab: "MFA", factors: "Factores", policy: "Requerir MFA", never: "nunca", always: "siempre", adaptive: "Adaptativo",
     adaptiveNote: "Regla local hasta el Plan 40: Dispositivos de desafío adaptativo no vistos por este usuario en los últimos 30 días.",
     showList: "Mostrar lista de factores al inscribirse", customize: "Personalice MFA en acciones post-login",

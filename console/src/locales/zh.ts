@@ -73,11 +73,11 @@ const zh: MessageSchema = {
     gateway: "SMS 网关", syntax: "模板语法", macros: "带有宏的 Markdown", forward: "转发请求信息", gatewayURL: "网关 HTTPS URL", audience: "网关观众", method: "网关认证方式", subjectGateway: "网关主题", secretBase64: "网关秘密采用 Base64 编码", secret: "网关秘密",
     testConnection: "尝试保存的连接", client: "客户ID", clientHint: "使用为此连接启用且具有无密码 OTP 授权的应用程序。", sendType: "发送", code: "代码", link: "魔法链接",
     refreshProvider: "刷新提供商可用性",
-    mfaSettings: "提供商、模板和电话设置",
     providerRequired: "在启用 SMS 或语音之前配置已启用的电话提供商。", voiceUnavailable: "配置的提供商不支持语音。", identifier: "电话号码标识符", identifierHint: "启用会验证每个现有电话号码并拒绝无效或重复的标识符。解析列出的用户并重试。",
     verified: "电话已验证", phoneChangeHint: "更改电话号码可清除验证。仅在独立检查所有权后才将其标记为已验证。",
   },
   mfa: {
+    settingsTab: "设置",
     userTab: "MFA", factors: "因素", policy: "需要MFA", never: "从来没有", always: "总是", adaptive: "自适应",
     adaptiveNote: "计划 40 完成前的本地规则：自适应 MFA 会对该用户在过去 30 天内未使用过的设备要求额外验证。",
     showList: "显示注册时的因素列表", customize: "在登录后操作中自定义 MFA",

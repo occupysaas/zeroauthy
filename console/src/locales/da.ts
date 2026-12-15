@@ -72,11 +72,11 @@ const da: Translated<MessageSchema> = {
     gateway: "SMS-gateway", syntax: "Skabelonsyntaks", macros: "Markdown med makroer", forward: "Videresend anmodningsoplysninger", gatewayURL: "Gatewayens HTTPS-URL", audience: "Gatewayens audience", method: "Gatewayens godkendelsesmetode", subjectGateway: "Gatewayens subject", secretBase64: "Gatewayhemmeligheden er base64-kodet", secret: "Gatewayhemmelighed",
     testConnection: "Prøv gemt forbindelse", client: "Klient-ID", clientHint: "Brug en applikation, der er aktiveret for denne forbindelse, med passwordless OTP-grant.", sendType: "Send", code: "Kode", link: "Magisk link",
     refreshProvider: "Opdatér udbydertilgængelighed",
-    mfaSettings: "Udbyder-, skabelon- og telefonindstillinger",
     providerRequired: "Konfigurér en aktiveret telefonudbyder, før SMS eller tale aktiveres.", voiceUnavailable: "Den konfigurerede udbyder understøtter ikke tale.", identifier: "Telefonnummeridentifikator", identifierHint: "Aktivering validerer alle eksisterende telefonnumre og afviser ugyldige eller dublerede identifikatorer. Ret de anførte brugere, og prøv igen.",
     verified: "Telefon bekræftet", phoneChangeHint: "Ændring af telefonnummeret fjerner bekræftelsen. Markér det kun som bekræftet efter en uafhængig kontrol af ejerskabet.",
   },
   mfa: {
+    settingsTab: "Indstillinger",
     userTab: "MFA", factors: "Faktorer", policy: "Kræv MFA", never: "Aldrig", always: "Altid", adaptive: "Adaptiv",
     adaptiveNote: "Lokal regel indtil Plan 40: Adaptiv udfordrer enheder, der ikke er set for denne bruger de seneste 30 dage.",
     showList: "Vis faktorliste ved tilmelding", customize: "Tilpas MFA i Actions efter login",

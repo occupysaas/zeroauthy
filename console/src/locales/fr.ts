@@ -73,11 +73,11 @@ const fr: Translated<MessageSchema> = {
     gateway: "Passerelle SMS", syntax: "Syntaxe du modèle", macros: "Démarquage avec des macros", forward: "Transférer les informations de la demande", gatewayURL: "URL HTTPS de la passerelle", audience: "Audience de la passerelle", method: "Méthode d'authentification de la passerelle", subjectGateway: "Sujet de la passerelle", secretBase64: "Le secret de la passerelle est codé en base64", secret: "Secret de la passerelle",
     testConnection: "Essayez la connexion enregistrée", client: "Identifiant client", clientHint: "Utilisez une application activée pour cette connexion avec l'octroi OTP sans mot de passe.", sendType: "Envoyer", code: "Code", link: "Lien magique",
     refreshProvider: "Actualiser la disponibilité du fournisseur",
-    mfaSettings: "Paramètres du fournisseur, du modèle et du téléphone",
     providerRequired: "Configurez un fournisseur de téléphone activé avant d'activer les SMS ou la voix.", voiceUnavailable: "Le fournisseur configuré ne prend pas en charge la voix.", identifier: "Identifiant du numéro de téléphone", identifierHint: "L'activation valide chaque numéro de téléphone existant et refuse les identifiants invalides ou en double. Résolvez les utilisateurs répertoriés et réessayez.",
     verified: "Téléphone vérifié", phoneChangeHint: "La modification du numéro de téléphone efface la vérification. Marquez-le comme vérifié uniquement après avoir vérifié indépendamment la propriété.",
   },
   mfa: {
+    settingsTab: "Paramètres",
     userTab: "MFA", factors: "Facteurs", policy: "Exiger l'authentification multifacteur", never: "Jamais", always: "Toujours", adaptive: "Adaptatif",
     adaptiveNote: "Règle locale jusqu'au plan 40 : défis adaptatifs sur les appareils non vus pour cet utilisateur au cours des 30 derniers jours.",
     showList: "Afficher la liste des facteurs lors de l'inscription", customize: "Personnaliser MFA dans les actions post-login",
