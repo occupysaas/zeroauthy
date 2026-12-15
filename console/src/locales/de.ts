@@ -59,7 +59,7 @@ const de: Translated<MessageSchema> = {
     grant: "Passkey", devices: "Geräteeinstellungen", iosEnabled: "Konfigurieren Sie iOS", androidEnabled: "Konfigurieren Sie Android", iosTeam: "iOS Team-ID", iosBundle: "iOS Bundle-ID", androidPackage: "Name des Android-Pakets", fingerprints: "Fingerabdrücke des Android SHA-256-Zertifikats", fingerprintsHint: "Geben Sie einen Fingerabdruck pro Zeile ein.",
   },
   phone: {
-    providers: "Telefonanbieter", templates: "Telefonvorlagen", passwordlessEmail: "Passwortlose E-Mail", passwordlessSMS: "Passwortlose SMS",
+    templates: "Telefonvorlagen", passwordlessEmail: "Passwortlose E-Mail", passwordlessSMS: "Passwortlose SMS",
     provider: "Anbieter", custom: "Benutzerdefinierte Aktion", disabled: "Deaktiviert", default: "Anbietervorgabe", text: "SMS", voice: "Stimme",
     action: "Bereitgestellte Aktion", actionHint: "Beim Speichern wird die Triggerbindung custom-phone-provider durch diese Aktion ersetzt.", chooseAction: "Wählen Sie eine Aktion für das bereitgestellte Telefon aus",
     remove: "Anbieter löschen", removeConfirm: "Die Telefonzustellung wird gestoppt, bis ein anderer Anbieter konfiguriert wird.",
@@ -645,6 +645,8 @@ const de: Translated<MessageSchema> = {
   },
   plannedTip: "{when}: {apis}",
   nav: {
+    emailProvider: "E-Mail-Anbieter",
+    phoneProvider: "Telefonanbieter",
     home: "Startseite",
     forms: "Formulare",
     applications: "Anwendungen",
@@ -1853,8 +1855,6 @@ const de: Translated<MessageSchema> = {
   },
 
   emails: {
-    title: "E-Mails",
-    providerTab: "Anbieter",
     templatesTab: "Vorlagen",
     previewTab: "Vorschau und Test",
     loading: "E-Mail-Einstellungen werden geladen…",

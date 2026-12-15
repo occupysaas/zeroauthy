@@ -58,7 +58,7 @@ const uk: Translated<MessageSchema> = {
     grant: "Ключ доступу", devices: "Налаштування пристрою", iosEnabled: "Налаштувати iOS", androidEnabled: "Налаштувати Android", iosTeam: "ID команди iOS", iosBundle: "ID пакета iOS", androidPackage: "Назва пакета Android", fingerprints: "Відбитки сертифіката Android SHA-256", fingerprintsHint: "Введіть один відбиток на рядок.",
   },
   phone: {
-    providers: "Постачальники телефонії", templates: "Шаблони телефонних повідомлень", passwordlessEmail: "Електронна пошта без пароля", passwordlessSMS: "SMS без пароля",
+    templates: "Шаблони телефонних повідомлень", passwordlessEmail: "Електронна пошта без пароля", passwordlessSMS: "SMS без пароля",
     provider: "Постачальник", custom: "Власна Action", disabled: "Вимкнено", default: "Типове значення постачальника", text: 'SMS', voice: "Голос",
     action: "Розгорнута Action", actionHint: "Збереження замінює прив’язку тригера custom-phone-provider цією Action.", chooseAction: "Виберіть розгорнуту телефонну Action",
     remove: "Видалити постачальника", removeConfirm: "Доставка телефонних повідомлень припиниться до налаштування іншого постачальника.",
@@ -643,6 +643,8 @@ const uk: Translated<MessageSchema> = {
   },
   plannedTip: '{when}: {apis}',
   nav: {
+    emailProvider: "Постачальник електронної пошти",
+    phoneProvider: "Постачальник телефонії",
     home: "Головна",
     forms: "Форми",
     applications: "Застосунки",
@@ -1851,8 +1853,6 @@ const uk: Translated<MessageSchema> = {
   },
 
   emails: {
-    title: "Електронні листи",
-    providerTab: "Постачальник",
     templatesTab: "Шаблони",
     previewTab: "Перегляд і тест",
     loading: "Завантаження налаштувань електронної пошти…",

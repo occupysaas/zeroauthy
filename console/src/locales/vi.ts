@@ -58,7 +58,7 @@ const vi: Translated<MessageSchema> = {
     grant: "Khóa truy cập", devices: "Cài đặt thiết bị", iosEnabled: "Cấu hình iOS", androidEnabled: "Cấu hình Android", iosTeam: "ID nhóm iOS", iosBundle: "ID gói iOS", androidPackage: "Tên gói Android", fingerprints: "Dấu vân tay chứng chỉ SHA-256 Android", fingerprintsHint: "Nhập mỗi dòng một dấu vân tay.",
   },
   phone: {
-    providers: "Nhà cung cấp điện thoại", templates: "Mẫu điện thoại", passwordlessEmail: "Email không mật khẩu", passwordlessSMS: "SMS không mật khẩu",
+    templates: "Mẫu điện thoại", passwordlessEmail: "Email không mật khẩu", passwordlessSMS: "SMS không mật khẩu",
     provider: "Nhà cung cấp", custom: "Action tùy chỉnh", disabled: "Đã tắt", default: "Mặc định của nhà cung cấp", text: "SMS", voice: "Thoại",
     action: "Action đã triển khai", actionHint: "Lưu sẽ thay thế liên kết trình kích hoạt custom-phone-provider bằng Action này.", chooseAction: "Chọn Action điện thoại đã triển khai",
     remove: "Xóa nhà cung cấp", removeConfirm: "Việc gửi qua điện thoại sẽ dừng cho đến khi cấu hình nhà cung cấp khác.",
@@ -643,6 +643,8 @@ const vi: Translated<MessageSchema> = {
   },
   plannedTip: "{when}: {apis}",
   nav: {
+    emailProvider: "Nhà cung cấp email",
+    phoneProvider: "Nhà cung cấp điện thoại",
     home: "Trang chủ",
     forms: "Biểu mẫu",
     applications: "Ứng dụng",
@@ -1851,8 +1853,6 @@ const vi: Translated<MessageSchema> = {
   },
 
   emails: {
-    title: "Email",
-    providerTab: "Nhà cung cấp",
     templatesTab: "Mẫu",
     previewTab: "Xem trước và thử nghiệm",
     loading: "Đang tải cài đặt email…",

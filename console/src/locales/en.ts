@@ -57,7 +57,7 @@ const en = {
     grant: 'Passkey', devices: 'Device Settings', iosEnabled: 'Configure iOS', androidEnabled: 'Configure Android', iosTeam: 'iOS team ID', iosBundle: 'iOS bundle ID', androidPackage: 'Android package name', fingerprints: 'Android SHA-256 certificate fingerprints', fingerprintsHint: 'Enter one fingerprint per line.',
   },
   phone: {
-    providers: 'Phone providers', templates: 'Phone templates', passwordlessEmail: 'Passwordless email', passwordlessSMS: 'Passwordless SMS',
+    templates: 'Phone templates', passwordlessEmail: 'Passwordless email', passwordlessSMS: 'Passwordless SMS',
     provider: 'Provider', custom: 'Custom Action', disabled: 'Disabled', default: 'Provider default', text: 'SMS', voice: 'Voice',
     action: 'Deployed Action', actionHint: 'Saving replaces the custom-phone-provider trigger binding with this Action.', chooseAction: 'Choose a deployed phone Action',
     remove: 'Delete provider', removeConfirm: 'Phone delivery will stop until another provider is configured.',
@@ -630,6 +630,8 @@ const en = {
   },
   plannedTip: '{when}: {apis}',
   nav: {
+    emailProvider: 'Email provider',
+    phoneProvider: 'Phone provider',
     home: 'Home',
     forms: 'Forms',
     applications: 'Applications',
@@ -1842,8 +1844,6 @@ const en = {
   },
 
   emails: {
-    title: 'Emails',
-    providerTab: 'Provider',
     templatesTab: 'Templates',
     previewTab: 'Preview and test',
     loading: 'Loading email settings…',

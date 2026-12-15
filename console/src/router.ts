@@ -75,6 +75,7 @@ import EncryptionKeys from './pages/encryption-keys/EncryptionKeys.vue'
 import Mfa from './pages/security/Mfa.vue'
 import Branding from './pages/branding/Branding.vue'
 import EmailSettings from './pages/emails/Emails.vue'
+import EmailProvider from './pages/emails/EmailProvider.vue'
 import Root from './pages/Root.vue'
 import { isPlanned, sections } from './layout/sections'
 import { useTenantsStore, type TenantsStore } from './stores/tenants'
@@ -92,7 +93,8 @@ declare module 'vue-router' {
 // A section's create and edit forms are child routes of its list: they open
 // as modals over the list, so the sidebar keeps its place.
 export const routes: RouteRecordRaw[] = [
-  { path: '/t/:tenant/phone-providers', name: 'phone-providers', component: PhoneProviders },
+  { path: '/t/:tenant/phone-provider', name: 'phone-provider', component: PhoneProviders },
+  { path: '/t/:tenant/email-provider', name: 'email-provider', component: EmailProvider },
   { path: '/t/:tenant/phone-templates', name: 'phone-templates', component: PhoneTemplates },
   { path: '/t/:tenant/passwordless/email', name: 'passwordless-email', component: PasswordlessEmail },
   { path: '/t/:tenant/passwordless/sms', name: 'passwordless-sms', component: PasswordlessSMS },

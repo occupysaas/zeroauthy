@@ -59,7 +59,7 @@ const it: Translated<MessageSchema> = {
     grant: "Passkey", devices: "Impostazioni del dispositivo", iosEnabled: "Configura iOS", androidEnabled: "Configura Android", iosTeam: "ID squadra iOS", iosBundle: "ID pacchetto iOS", androidPackage: "Nome del pacchetto Android", fingerprints: "Impronte digitali del certificato Android SHA-256", fingerprintsHint: "Inserisca un'impronta digitale per riga.",
   },
   phone: {
-    providers: "Operatori telefonici", templates: "Modelli di telefono", passwordlessEmail: "E-mail senza password", passwordlessSMS: "SMS senza password",
+    templates: "Modelli di telefono", passwordlessEmail: "E-mail senza password", passwordlessSMS: "SMS senza password",
     provider: "Fornitore", custom: "Azione personalizzata", disabled: "Disabilitato", default: "Impostazione predefinita del fornitore", text: "SMS", voice: "Voce",
     action: "Azione schierata", actionHint: "Il salvataggio sostituisce l'associazione del trigger custom-phone-provider con questa azione.", chooseAction: "Scelga un'azione del telefono distribuito",
     remove: "Elimina fornitore", removeConfirm: "La consegna telefonica verrà interrotta finché non verrà configurato un altro provider.",
@@ -645,6 +645,8 @@ const it: Translated<MessageSchema> = {
   },
   plannedTip: "{when}: {apis}",
   nav: {
+    emailProvider: "Provider di posta elettronica",
+    phoneProvider: "Operatore telefonico",
     home: "Pagina iniziale",
     forms: "Forme",
     applications: "Applicazioni",
@@ -1853,8 +1855,6 @@ const it: Translated<MessageSchema> = {
   },
 
   emails: {
-    title: "E-mail",
-    providerTab: "Fornitore",
     templatesTab: "Modelli",
     previewTab: "Anteprima e prova",
     loading: "Caricamento delle impostazioni e-mail…",

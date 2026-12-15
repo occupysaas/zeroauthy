@@ -58,7 +58,7 @@ const hi: Translated<MessageSchema> = {
     grant: "पासकी", devices: "डिवाइस सेटिंग", iosEnabled: "iOS कॉन्फ़िगर करें", androidEnabled: "Android कॉन्फ़िगर करें", iosTeam: "iOS टीम ID", iosBundle: "iOS बंडल ID", androidPackage: "Android पैकेज नाम", fingerprints: "Android SHA-256 प्रमाणपत्र फ़िंगरप्रिंट", fingerprintsHint: "प्रत्येक पंक्ति में एक फ़िंगरप्रिंट दर्ज करें।",
   },
   phone: {
-    providers: "फ़ोन प्रदाता", templates: "फ़ोन टेम्पलेट", passwordlessEmail: "पासवर्ड रहित ईमेल", passwordlessSMS: "पासवर्ड रहित SMS",
+    templates: "फ़ोन टेम्पलेट", passwordlessEmail: "पासवर्ड रहित ईमेल", passwordlessSMS: "पासवर्ड रहित SMS",
     provider: "प्रदाता", custom: "कस्टम Action", disabled: "अक्षम", default: "प्रदाता का डिफ़ॉल्ट", text: "SMS", voice: "वॉइस",
     action: "तैनात Action", actionHint: "सहेजने पर custom-phone-provider ट्रिगर का बाइंडिंग इस Action से बदल दिया जाएगा।", chooseAction: "तैनात फ़ोन Action चुनें",
     remove: "प्रदाता हटाएँ", removeConfirm: "दूसरा प्रदाता कॉन्फ़िगर होने तक फ़ोन डिलीवरी बंद रहेगी।",
@@ -643,6 +643,8 @@ const hi: Translated<MessageSchema> = {
   },
   plannedTip: "{when}: {apis}",
   nav: {
+    emailProvider: "ईमेल प्रदाता",
+    phoneProvider: "फ़ोन प्रदाता",
     home: "होम",
     forms: "फ़ॉर्म",
     applications: "एप्लिकेशन",
@@ -1851,8 +1853,6 @@ const hi: Translated<MessageSchema> = {
   },
 
   emails: {
-    title: "ईमेल",
-    providerTab: "प्रदाता",
     templatesTab: "टेम्पलेट",
     previewTab: "पूर्वावलोकन और परीक्षण",
     loading: "ईमेल सेटिंग लोड हो रही हैं…",

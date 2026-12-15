@@ -58,7 +58,7 @@ const fi: Translated<MessageSchema> = {
     grant: "Pääsyavain", devices: "Laiteasetukset", iosEnabled: "Määritä iOS", androidEnabled: "Määritä Android", iosTeam: "iOS-tiimitunnus", iosBundle: "iOS-pakettitunnus", androidPackage: "Android-paketin nimi", fingerprints: "Androidin SHA-256-varmenteiden sormenjäljet", fingerprintsHint: "Syötä yksi sormenjälki riville.",
   },
   phone: {
-    providers: "Puhelinpalveluntarjoajat", templates: "Puhelinviestipohjat", passwordlessEmail: "Salasanaton sähköposti", passwordlessSMS: "Salasanaton tekstiviesti",
+    templates: "Puhelinviestipohjat", passwordlessEmail: "Salasanaton sähköposti", passwordlessSMS: "Salasanaton tekstiviesti",
     provider: "Palveluntarjoaja", custom: "Mukautettu Action", disabled: "Poistettu käytöstä", default: "Palveluntarjoajan oletus", text: "SMS", voice: "Puhelu",
     action: "Käyttöönotettu Action", actionHint: "Tallentaminen korvaa custom-phone-provider-käynnistimen sidonnan tällä Actionilla.", chooseAction: "Valitse käyttöönotettu puhelin-Action",
     remove: "Poista palveluntarjoaja", removeConfirm: "Puhelintoimitukset keskeytyvät, kunnes toinen palveluntarjoaja määritetään.",
@@ -643,6 +643,8 @@ const fi: Translated<MessageSchema> = {
   },
   plannedTip: "{when}: {apis}",
   nav: {
+    emailProvider: "Sähköpostipalveluntarjoaja",
+    phoneProvider: "Puhelinpalveluntarjoaja",
     home: "Etusivu",
     forms: "Lomakkeet",
     applications: "Sovellukset",
@@ -1851,8 +1853,6 @@ const fi: Translated<MessageSchema> = {
   },
 
   emails: {
-    title: "Sähköpostit",
-    providerTab: "Palveluntarjoaja",
     templatesTab: "Viestipohjat",
     previewTab: "Esikatselu ja testi",
     loading: "Ladataan sähköpostiasetuksia…",

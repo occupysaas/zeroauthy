@@ -59,7 +59,7 @@ const nl: Translated<MessageSchema> = {
     grant: "Passkey", devices: "Apparaatinstellingen", iosEnabled: "Configureer iOS", androidEnabled: "Android configureren", iosTeam: "iOS team-ID", iosBundle: "iOS bundel-ID", androidPackage: "Android-pakketnaam", fingerprints: "Vingerafdrukken van het Android SHA-256-certificaat", fingerprintsHint: "Voer één vingerafdruk per regel in.",
   },
   phone: {
-    providers: "Telefoonaanbieders", templates: "Telefoonsjablonen", passwordlessEmail: "Wachtwoordloze e-mail", passwordlessSMS: "Wachtwoordloze sms",
+    templates: "Telefoonsjablonen", passwordlessEmail: "Wachtwoordloze e-mail", passwordlessSMS: "Wachtwoordloze sms",
     provider: "Aanbieder", custom: "Aangepaste actie", disabled: "Uitgeschakeld", default: "Standaard van de provider", text: "SMS", voice: "Stem",
     action: "Ingezette actie", actionHint: "Opslaan vervangt de custom-phone-provider-triggerbinding door deze actie.", chooseAction: "Kies een geïmplementeerde telefoonactie",
     remove: "Aanbieder verwijderen", removeConfirm: "De telefonische bezorging stopt totdat een andere provider is geconfigureerd.",
@@ -645,6 +645,8 @@ const nl: Translated<MessageSchema> = {
   },
   plannedTip: "{when}: {apis}",
   nav: {
+    emailProvider: "E-mailaanbieder",
+    phoneProvider: "Telefoonaanbieder",
     home: "Startpagina",
     forms: "Formulieren",
     applications: "Toepassingen",
@@ -1853,8 +1855,6 @@ const nl: Translated<MessageSchema> = {
   },
 
   emails: {
-    title: "E-mails",
-    providerTab: "Aanbieder",
     templatesTab: "Sjablonen",
     previewTab: "Bekijk en test",
     loading: "E-mailinstellingen laden…",

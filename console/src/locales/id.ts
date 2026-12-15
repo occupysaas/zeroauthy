@@ -58,7 +58,7 @@ const id: Translated<MessageSchema> = {
     grant: "Kunci sandi", devices: "Pengaturan Perangkat", iosEnabled: "Konfigurasikan iOS", androidEnabled: "Konfigurasikan Android", iosTeam: "ID tim iOS", iosBundle: "ID bundel iOS", androidPackage: "Nama paket Android", fingerprints: "Sidik jari sertifikat SHA-256 Android", fingerprintsHint: "Masukkan satu sidik jari per baris.",
   },
   phone: {
-    providers: "Penyedia telepon", templates: "Templat telepon", passwordlessEmail: "Email tanpa kata sandi", passwordlessSMS: "SMS tanpa kata sandi",
+    templates: "Templat telepon", passwordlessEmail: "Email tanpa kata sandi", passwordlessSMS: "SMS tanpa kata sandi",
     provider: "Penyedia", custom: "Action Kustom", disabled: "Nonaktif", default: "Bawaan penyedia", text: "SMS", voice: "Suara",
     action: "Action yang diterapkan", actionHint: "Menyimpan akan mengganti pengikatan pemicu custom-phone-provider dengan Action ini.", chooseAction: "Pilih Action telepon yang telah diterapkan",
     remove: "Hapus penyedia", removeConfirm: "Pengiriman telepon akan berhenti hingga penyedia lain dikonfigurasikan.",
@@ -643,6 +643,8 @@ const id: Translated<MessageSchema> = {
   },
   plannedTip: "{when}: {apis}",
   nav: {
+    emailProvider: "Penyedia email",
+    phoneProvider: "Penyedia telepon",
     home: "Beranda",
     forms: "Formulir",
     applications: "Aplikasi",
@@ -1851,8 +1853,6 @@ const id: Translated<MessageSchema> = {
   },
 
   emails: {
-    title: "Email",
-    providerTab: "Penyedia",
     templatesTab: "Templat",
     previewTab: "Pratinjau dan uji coba",
     loading: "Memuat pengaturan email…",

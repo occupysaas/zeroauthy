@@ -58,7 +58,7 @@ const ro: Translated<MessageSchema> = {
     grant: "Cheie de acces", devices: "Setările dispozitivului", iosEnabled: "Configurați iOS", androidEnabled: "Configurați Android", iosTeam: "ID echipă iOS", iosBundle: "ID pachet iOS", androidPackage: "Nume pachet Android", fingerprints: "Amprentele SHA-256 ale certificatului Android", fingerprintsHint: "Introduceți câte o amprentă pe linie.",
   },
   phone: {
-    providers: "Furnizori de telefonie", templates: "Șabloane pentru telefonie", passwordlessEmail: "E-mail fără parolă", passwordlessSMS: "SMS fără parolă",
+    templates: "Șabloane pentru telefonie", passwordlessEmail: "E-mail fără parolă", passwordlessSMS: "SMS fără parolă",
     provider: "Furnizor", custom: "Action personalizată", disabled: "Dezactivat", default: "Valoarea implicită a furnizorului", text: "SMS", voice: "Voce",
     action: "Action implementată", actionHint: "Salvarea înlocuiește asocierea declanșatorului custom-phone-provider cu această Action.", chooseAction: "Alegeți o Action de telefonie implementată",
     remove: "Ștergeți furnizorul", removeConfirm: "Livrarea prin telefonie se va opri până la configurarea altui furnizor.",
@@ -643,6 +643,8 @@ const ro: Translated<MessageSchema> = {
   },
   plannedTip: "{when}: {apis}",
   nav: {
+    emailProvider: "Furnizor de e-mail",
+    phoneProvider: "Furnizor de telefonie",
     home: "Acasă",
     forms: "Formulare",
     applications: "Aplicații",
@@ -1851,8 +1853,6 @@ const ro: Translated<MessageSchema> = {
   },
 
   emails: {
-    title: "E-mailuri",
-    providerTab: "Furnizor",
     templatesTab: "Șabloane",
     previewTab: "Previzualizare și testare",
     loading: "Se încarcă setările de e-mail…",

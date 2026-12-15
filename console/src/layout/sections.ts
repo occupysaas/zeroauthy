@@ -43,7 +43,6 @@ export const sections: Section[] = [
   { key: 'actions', label: 'nav.actions', group: 'navGroup.actions', path: 'actions', status: 'live' },
   { key: 'forms', label: 'nav.forms', group: 'navGroup.actions', path: 'forms', status: 'live' },
   { key: 'branding', label: 'nav.branding', group: 'navGroup.branding', path: 'branding', status: 'live' },
-  { key: 'phone-providers', label: 'phone.providers', group: 'navGroup.branding', path: 'phone-providers', status: 'live' },
   { key: 'phone-templates', label: 'phone.templates', group: 'navGroup.branding', path: 'phone-templates', status: 'live' },
   { key: 'emails', label: 'nav.emails', group: 'navGroup.branding', path: 'emails', status: 'live' },
   { key: 'custom-domains', label: 'nav.customDomains', group: 'navGroup.branding', path: 'custom-domains', status: 'live' },
@@ -52,6 +51,8 @@ export const sections: Section[] = [
   { key: 'event-streams', label: 'events.title', group: 'navGroup.monitoring', path: 'event-streams', status: 'live' },
   { key: 'actions-logs', label: 'monitor.actionsLogs', group: 'navGroup.monitoring', path: 'actions-logs', status: 'live' },
   { key: 'settings', label: 'nav.settings', group: 'navGroup.settings', path: 'settings', status: 'live' },
+  { key: 'email-provider', label: 'nav.emailProvider', group: 'navGroup.settings', path: 'email-provider', status: 'live' },
+  { key: 'phone-provider', label: 'nav.phoneProvider', group: 'navGroup.settings', path: 'phone-provider', status: 'live' },
   { key: 'operators', label: 'nav.operators', group: 'navGroup.system', path: 'operators', status: 'live', systemOnly: true },
 ]
 

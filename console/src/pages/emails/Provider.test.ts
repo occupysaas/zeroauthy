@@ -2,6 +2,8 @@ import { flushPromises } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vitest'
 import { apiError, confirmPrompt, mountAt } from '../../test/mount'
 import Provider from './Provider.vue'
+import EmailProvider from './EmailProvider.vue'
+import Emails from './Emails.vue'
 
 const stored = { name: 'sendgrid', enabled: false, default_from_address: 'mail@example.test', settings: {} }
 
@@ -81,4 +83,23 @@ it('allows enabling custom delivery and explains its required Action binding', a
  const enabled = wrapper.get('input[type=checkbox]'); expect(enabled.attributes('disabled')).toBeUndefined(); await enabled.setValue(true)
  await wrapper.findAll('button').find(b => b.text() === 'Save provider')!.trigger('click'); await flushPromises()
  expect(calls.find(c => c.method === 'PATCH')!.body).toMatchObject({ name: 'custom', enabled: true }); wrapper.unmount()
+})
+
+describe('Email provider page', () => {
+  it('is its own page headed Email provider', async () => {
+    const { wrapper } = await mountAt(EmailProvider, '/t/acme/email-provider', (c) => {
+      if (c.method === 'GET') return { status: 200, body: stored }
+      throw new Error(`${c.method} ${c.url}`)
+    })
+    expect(wrapper.get('h1').text()).toBe('Email provider')
+    expect(wrapper.find('#email-provider-name').exists()).toBe(true)
+    wrapper.unmount()
+  })
+
+  it('leaves the Emails page with only the Templates and Preview tabs', async () => {
+    const { wrapper } = await mountAt(Emails, '/t/acme/emails', () => ({ status: 200, body: [] }))
+    expect(wrapper.findAll('[role="tab"]').map((t) => t.text())).toEqual(['Templates', 'Preview and test'])
+    expect(wrapper.get('h1').text()).toBe('Email templates')
+    wrapper.unmount()
+  })
 })

@@ -102,7 +102,7 @@ afterEach(() => {
   document.body.innerHTML = ''
 })
 it('edits Twilio credentials write-only and sends a provider try', async () => {
-  const { wrapper, calls } = await mountAt(routePage('phone-providers'), '/t/acme/phone-providers', reply)
+  const { wrapper, calls } = await mountAt(routePage('phone-provider'), '/t/acme/phone-provider', reply)
   expect(wrapper.find('#phone-provider-name').exists()).toBe(true)
   expect(wrapper.get<HTMLInputElement>('#credential-auth_token').element.value).toBe('')
   expect(wrapper.html()).not.toContain('must-never-display')
@@ -117,7 +117,7 @@ it('edits Twilio credentials write-only and sends a provider try', async () => {
   wrapper.unmount()
 })
 it('supports SNS secrets and Custom deployed Action picker and binding', async () => {
-  const { wrapper, calls } = await mountAt(routePage('phone-providers'), '/t/acme/phone-providers', reply)
+  const { wrapper, calls } = await mountAt(routePage('phone-provider'), '/t/acme/phone-provider', reply)
   expect(wrapper.find('#phone-provider-name').exists()).toBe(true)
   await wrapper.get('#phone-provider-name').setValue('sns')
   expect(wrapper.find('#credential-secret_access_key').exists()).toBe(true)
@@ -327,7 +327,7 @@ it('allows clearing email overrides and exposes enabled applications for passwor
   wrapper.unmount()
 })
 it('sends only SNS credentials and text delivery when changing provider', async () => {
-  const { wrapper, calls } = await mountAt(routePage('phone-providers'), '/t/acme/phone-providers', reply)
+  const { wrapper, calls } = await mountAt(routePage('phone-provider'), '/t/acme/phone-provider', reply)
   await wrapper.get('#credential-auth_token').setValue('discard-me')
   await wrapper.get('#phone-provider-name').setValue('sns')
   await wrapper.get('#configuration-region').setValue('us-east-1')
@@ -346,7 +346,7 @@ it('sends only SNS credentials and text delivery when changing provider', async 
 it('ignores a stale provider response and clears secrets across tenant navigation', async () => {
   let finish!: (r: Reply) => void,
     hold = false
-  const { wrapper, router } = await mountAt(routePage('phone-providers'), '/t/acme/phone-providers', (c) =>
+  const { wrapper, router } = await mountAt(routePage('phone-provider'), '/t/acme/phone-provider', (c) =>
     hold && c.method === 'PATCH'
       ? new Promise((r) => {
           finish = r
@@ -357,7 +357,7 @@ it('ignores a stale provider response and clears secrets across tenant navigatio
   hold = true
   await wrapper.get('#save-phone-provider').trigger('click')
   await flushPromises()
-  await router.push('/t/system/phone-providers')
+  await router.push('/t/system/phone-provider')
   await flushPromises()
   finish({ status: 200, body: { ...provider, configuration: { ...provider.configuration, sid: 'OLD-RESPONSE' } } })
   await flushPromises()
@@ -379,7 +379,7 @@ it('recognizes legacy Guardian Twilio configuration when unified delivery is off
   wrapper.unmount()
 })
 it('resets test delivery when a provider changes from voice to SMS only', async () => {
-  const { wrapper, calls } = await mountAt(routePage('phone-providers'), '/t/acme/phone-providers', (c) =>
+  const { wrapper, calls } = await mountAt(routePage('phone-provider'), '/t/acme/phone-provider', (c) =>
     c.method === 'PATCH' && c.url.endsWith('/providers/p1')
       ? { status: 200, body: { id: 'p1', ...(c.body as object) } }
       : reply(c)

@@ -59,7 +59,7 @@ const fr: Translated<MessageSchema> = {
     grant: "Clé d’accès", devices: "Paramètres de l'appareil", iosEnabled: "Configurer iOS", androidEnabled: "Configurer Android", iosTeam: "ID d'équipe iOS", iosBundle: "ID du lot iOS", androidPackage: "Nom du package Android", fingerprints: "Empreintes digitales du certificat Android SHA-256", fingerprintsHint: "Saisissez une empreinte digitale par ligne.",
   },
   phone: {
-    providers: "Fournisseurs de téléphonie", templates: "Modèles de téléphone", passwordlessEmail: "E-mail sans mot de passe", passwordlessSMS: "SMS sans mot de passe",
+    templates: "Modèles de téléphone", passwordlessEmail: "E-mail sans mot de passe", passwordlessSMS: "SMS sans mot de passe",
     provider: "Fournisseur", custom: "Action personnalisée", disabled: "Désactivé", default: "Valeur par défaut du fournisseur", text: "SMS", voice: "Voix",
     action: "Action déployée", actionHint: "L’enregistrement remplace la liaison du déclencheur custom-phone-provider par cette action.", chooseAction: "Choisissez un téléphone déployé Action",
     remove: "Supprimer le fournisseur", removeConfirm: "La livraison par téléphone s'arrêtera jusqu'à ce qu'un autre fournisseur soit configuré.",
@@ -645,6 +645,8 @@ const fr: Translated<MessageSchema> = {
   },
   plannedTip: "{when} : {apis}",
   nav: {
+    emailProvider: "Fournisseur d'e-mails",
+    phoneProvider: "Fournisseur de téléphonie",
     home: "Accueil",
     forms: "Formulaires",
     applications: "Applications",
@@ -1853,8 +1855,6 @@ const fr: Translated<MessageSchema> = {
   },
 
   emails: {
-    title: "E-mails",
-    providerTab: "Fournisseur",
     templatesTab: "Modèles",
     previewTab: "Aperçu et test",
     loading: "Chargement des paramètres de messagerie…",

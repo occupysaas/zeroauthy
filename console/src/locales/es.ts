@@ -59,7 +59,7 @@ const es: Translated<MessageSchema> = {
     grant: "Clave de acceso", devices: "Configuración del dispositivo", iosEnabled: "Configurar iOS", androidEnabled: "Configurar Android", iosTeam: "ID del equipo iOS", iosBundle: "ID del paquete iOS", androidPackage: "Nombre del paquete de Android", fingerprints: "Huellas digitales del certificado Android SHA-256", fingerprintsHint: "Ingrese una huella digital por línea.",
   },
   phone: {
-    providers: "Proveedores de telefonía", templates: "Plantillas de teléfono", passwordlessEmail: "correo electrónico sin contraseña", passwordlessSMS: "SMS sin contraseña",
+    templates: "Plantillas de teléfono", passwordlessEmail: "correo electrónico sin contraseña", passwordlessSMS: "SMS sin contraseña",
     provider: "Proveedor", custom: "Acción personalizada", disabled: "Discapacitado", default: "Proveedor predeterminado", text: "SMS", voice: "Voz",
     action: "Acción implementada", actionHint: "Guardar reemplaza el enlace del disparador custom-phone-provider con esta acción.", chooseAction: "Elija una acción de teléfono implementada",
     remove: "Eliminar proveedor", removeConfirm: "La entrega telefónica se detendrá hasta que se configure otro proveedor.",
@@ -645,6 +645,8 @@ const es: Translated<MessageSchema> = {
   },
   plannedTip: "{when}: {apis}",
   nav: {
+    emailProvider: "Proveedor de correo electrónico",
+    phoneProvider: "Proveedor de telefonía",
     home: "Inicio",
     forms: "Formularios",
     applications: "Aplicaciones",
@@ -1853,8 +1855,6 @@ const es: Translated<MessageSchema> = {
   },
 
   emails: {
-    title: "Correos electrónicos",
-    providerTab: "Proveedor",
     templatesTab: "Plantillas",
     previewTab: "Vista previa y prueba",
     loading: "Cargando configuración de correo electrónico…",

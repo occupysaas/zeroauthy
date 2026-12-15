@@ -59,7 +59,7 @@ const sv: Translated<MessageSchema> = {
     grant: "Passnyckel", devices: "Enhetsinställningar", iosEnabled: "Konfigurera iOS", androidEnabled: "Konfigurera Android", iosTeam: "iOS team-ID", iosBundle: "iOS paket-ID", androidPackage: "Android-paketnamn", fingerprints: "Android SHA-256 certifikat fingeravtryck", fingerprintsHint: "Ange ett fingeravtryck per rad.",
   },
   phone: {
-    providers: "Telefonleverantörer", templates: "Telefonmallar", passwordlessEmail: "Lösenordslös e-post", passwordlessSMS: "Lösenordslöst SMS",
+    templates: "Telefonmallar", passwordlessEmail: "Lösenordslös e-post", passwordlessSMS: "Lösenordslöst SMS",
     provider: "Leverantör", custom: "Anpassad åtgärd", disabled: "Inaktiverad", default: "Leverantörs standard", text: "SMS", voice: "Röst",
     action: "Utplacerad åtgärd", actionHint: "Spara ersätter custom-phone-provider triggerbindning med denna åtgärd.", chooseAction: "Välj en utplacerad telefonåtgärd",
     remove: "Ta bort leverantör", removeConfirm: "Telefonleveransen stoppas tills en annan leverantör har konfigurerats.",
@@ -645,6 +645,8 @@ const sv: Translated<MessageSchema> = {
   },
   plannedTip: "{when}: {apis}",
   nav: {
+    emailProvider: "E-postleverantör",
+    phoneProvider: "Telefonleverantör",
     home: "Hem",
     forms: "Blanketter",
     applications: "Applikationer",
@@ -1853,8 +1855,6 @@ const sv: Translated<MessageSchema> = {
   },
 
   emails: {
-    title: "E-postmeddelanden",
-    providerTab: "Leverantör",
     templatesTab: "Mallar",
     previewTab: "Förhandsgranska och testa",
     loading: "Läser in e-postinställningar...",

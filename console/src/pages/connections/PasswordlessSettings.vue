@@ -242,8 +242,8 @@ async function testSend() {
         ></template>
         <Banner v-if="strategy === 'sms' && consolidated"
           >{{ t('phone.consolidated') }}
-          <RouterLink :to="{ name: 'phone-providers', params: { tenant: tenant.name } }">{{
-            t('phone.providers')
+          <RouterLink :to="{ name: 'phone-provider', params: { tenant: tenant.name } }">{{
+            t('nav.phoneProvider')
           }}</RouterLink></Banner
         >
         <template v-if="strategy === 'email' || !consolidated"

@@ -58,7 +58,7 @@ const nb: Translated<MessageSchema> = {
     grant: "Tilgangsnøkkel", devices: "Enhetsinnstillinger", iosEnabled: "Konfigurer iOS", androidEnabled: "Konfigurer Android", iosTeam: "iOS-team-ID", iosBundle: "iOS-pakke-ID", androidPackage: "Android-pakkenavn", fingerprints: "Fingeravtrykk for Android SHA-256-sertifikater", fingerprintsHint: "Skriv inn ett fingeravtrykk per linje.",
   },
   phone: {
-    providers: "Telefonleverandører", templates: "Telefonmaler", passwordlessEmail: "Passordløs e-post", passwordlessSMS: "Passordløs SMS",
+    templates: "Telefonmaler", passwordlessEmail: "Passordløs e-post", passwordlessSMS: "Passordløs SMS",
     provider: "Leverandør", custom: "Egendefinert Action", disabled: "Deaktivert", default: "Leverandørstandard", text: "SMS", voice: "Tale",
     action: "Utrullet Action", actionHint: "Lagring erstatter utløserbindingen for custom-phone-provider med denne Action.", chooseAction: "Velg en utrullet telefon-Action",
     remove: "Slett leverandør", removeConfirm: "Telefonlevering stopper til en annen leverandør er konfigurert.",
@@ -643,6 +643,8 @@ const nb: Translated<MessageSchema> = {
   },
   plannedTip: "{when}: {apis}",
   nav: {
+    emailProvider: "E-postleverandør",
+    phoneProvider: "Telefonleverandør",
     home: "Hjem",
     forms: "Skjemaer",
     applications: "Applikasjoner",
@@ -1851,8 +1853,6 @@ const nb: Translated<MessageSchema> = {
   },
 
   emails: {
-    title: "E-poster",
-    providerTab: "Leverandør",
     templatesTab: "Maler",
     previewTab: "Forhåndsvis og test",
     loading: "Laster e-postinnstillinger…",

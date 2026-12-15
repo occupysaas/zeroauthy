@@ -58,7 +58,7 @@ const ca: Translated<MessageSchema> = {
     grant: "Clau d’accés", devices: "Configuració del dispositiu", iosEnabled: "Configura iOS", androidEnabled: "Configura Android", iosTeam: "ID de l’equip d’iOS", iosBundle: "ID del paquet d’iOS", androidPackage: "Nom del paquet d’Android", fingerprints: "Empremtes SHA-256 del certificat d’Android", fingerprintsHint: "Introduïu una empremta per línia.",
   },
   phone: {
-    providers: "Proveïdors de telefonia", templates: "Plantilles de telefonia", passwordlessEmail: "Correu electrònic sense contrasenya", passwordlessSMS: "SMS sense contrasenya",
+    templates: "Plantilles de telefonia", passwordlessEmail: "Correu electrònic sense contrasenya", passwordlessSMS: "SMS sense contrasenya",
     provider: "Proveïdor", custom: "Action personalitzada", disabled: "Desactivat", default: "Valor per defecte del proveïdor", text: "SMS", voice: "Veu",
     action: "Action desplegada", actionHint: "En desar, se substitueix la vinculació de l’activador custom-phone-provider per aquesta Action.", chooseAction: "Trieu una Action de telefonia desplegada",
     remove: "Suprimeix el proveïdor", removeConfirm: "L’enviament de missatges telefònics s’aturarà fins que es configuri un altre proveïdor.",
@@ -643,6 +643,8 @@ const ca: Translated<MessageSchema> = {
   },
   plannedTip: "{when}: {apis}",
   nav: {
+    emailProvider: "Proveïdor de correu electrònic",
+    phoneProvider: "Proveïdor de telefonia",
     home: "Inici",
     forms: "Formularis",
     applications: "Aplicacions",
@@ -1851,8 +1853,6 @@ const ca: Translated<MessageSchema> = {
   },
 
   emails: {
-    title: "Correus electrònics",
-    providerTab: "Proveïdor",
     templatesTab: "Plantilles",
     previewTab: "Previsualització i prova",
     loading: "S’està carregant la configuració de correu electrònic…",
