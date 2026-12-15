@@ -30,6 +30,14 @@ describe('sections', () => {
     expect(routes.some((r) => r.name === 'phone-providers')).toBe(false)
   })
 
+  it('lists one Passwordless entry under Authentication', () => {
+    const keys = sections.filter((s) => s.group === 'navGroup.authentication').map((s) => s.key)
+    expect(keys).toContain('passwordless')
+    expect(keys).not.toContain('passwordless-email')
+    expect(keys).not.toContain('passwordless-sms')
+    expect(routes.find((r) => r.name === 'passwordless')?.path).toBe('/t/:tenant/passwordless')
+  })
+
   it('has unique keys', () => {
     const keys = sections.map((s) => s.key)
     expect(new Set(keys).size).toBe(keys.length)

@@ -58,7 +58,9 @@ const sk: Translated<MessageSchema> = {
     grant: "Prístupový kľúč", devices: "Nastavenia zariadenia", iosEnabled: "Konfigurovať iOS", androidEnabled: "Konfigurovať Android", iosTeam: "ID tímu iOS", iosBundle: "ID balíka iOS", androidPackage: "Názov balíka Android", fingerprints: "Odtlačky certifikátu Android SHA-256", fingerprintsHint: "Zadajte jeden odtlačok na riadok.",
   },
   phone: {
-    templates: "Telefónne šablóny", passwordlessEmail: "E-mail bez hesla", passwordlessSMS: "SMS bez hesla",
+    emailProviderLink: "Nastavenia poskytovateľa e-mailu",
+    phoneProviderLink: "Nastavenia poskytovateľa telefónnych služieb",
+    templates: "Telefónne šablóny",
     provider: "Poskytovateľ", custom: "Vlastná akcia", disabled: "Zakázané", default: "Predvolené nastavenie poskytovateľa", text: "SMS", voice: "Hlas",
     action: "Nasadená akcia", actionHint: "Uložením sa väzba spúšťača custom-phone-provider nahradí touto akciou.", chooseAction: "Vyberte nasadenú telefónnu akciu",
     remove: "Odstrániť poskytovateľa", removeConfirm: "Doručovanie cez telefón sa zastaví, kým nebude nakonfigurovaný iný poskytovateľ.",
@@ -643,6 +645,7 @@ const sk: Translated<MessageSchema> = {
   },
   plannedTip: "{when}: {apis}",
   nav: {
+    passwordless: "Bez hesla",
     emailProvider: "Poskytovateľ e-mailu",
     phoneProvider: "Poskytovateľ telefónnych služieb",
     home: "Domov",

@@ -58,7 +58,9 @@ const el: Translated<MessageSchema> = {
     grant: "Κλειδί πρόσβασης", devices: "Ρυθμίσεις συσκευής", iosEnabled: "Διαμόρφωση iOS", androidEnabled: "Διαμόρφωση Android", iosTeam: "Αναγνωριστικό ομάδας iOS", iosBundle: "Αναγνωριστικό πακέτου iOS", androidPackage: "Όνομα πακέτου Android", fingerprints: "Αποτυπώματα πιστοποιητικών SHA-256 Android", fingerprintsHint: "Εισαγάγετε ένα αποτύπωμα ανά γραμμή.",
   },
   phone: {
-    templates: "Πρότυπα τηλεφωνικών μηνυμάτων", passwordlessEmail: "Email χωρίς κωδικό πρόσβασης", passwordlessSMS: "SMS χωρίς κωδικό πρόσβασης",
+    emailProviderLink: "Ρυθμίσεις παρόχου email",
+    phoneProviderLink: "Ρυθμίσεις παρόχου τηλεφωνίας",
+    templates: "Πρότυπα τηλεφωνικών μηνυμάτων",
     provider: "Πάροχος", custom: "Προσαρμοσμένη Action", disabled: "Απενεργοποιημένο", default: "Προεπιλογή παρόχου", text: "SMS", voice: "Φωνή",
     action: "Δημοσιευμένη Action", actionHint: "Η αποθήκευση αντικαθιστά τη σύνδεση εναύσματος custom-phone-provider με αυτή την Action.", chooseAction: "Επιλέξτε δημοσιευμένη Action τηλεφωνίας",
     remove: "Διαγραφή παρόχου", removeConfirm: "Η παράδοση τηλεφωνικών μηνυμάτων θα σταματήσει μέχρι να διαμορφωθεί άλλος πάροχος.",
@@ -643,6 +645,7 @@ const el: Translated<MessageSchema> = {
   },
   plannedTip: "{when}: {apis}",
   nav: {
+    passwordless: "Χωρίς κωδικό πρόσβασης",
     emailProvider: "Πάροχος email",
     phoneProvider: "Πάροχος τηλεφωνίας",
     home: "Αρχική",

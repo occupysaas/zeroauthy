@@ -58,7 +58,9 @@ const da: Translated<MessageSchema> = {
     grant: "Adgangsnøgle", devices: "Enhedsindstillinger", iosEnabled: "Konfigurér iOS", androidEnabled: "Konfigurér Android", iosTeam: "iOS-team-ID", iosBundle: "iOS-bundle-ID", androidPackage: "Android-pakkenavn", fingerprints: "Android SHA-256-certifikatfingeraftryk", fingerprintsHint: "Angiv ét fingeraftryk pr. linje.",
   },
   phone: {
-    templates: "Telefonskabeloner", passwordlessEmail: "E-mail uden adgangskode", passwordlessSMS: "SMS uden adgangskode",
+    emailProviderLink: "Indstillinger for e-mailudbyder",
+    phoneProviderLink: "Indstillinger for telefonudbyder",
+    templates: "Telefonskabeloner",
     provider: "Udbyder", custom: "Brugerdefineret Action", disabled: "Deaktiveret", default: "Udbyderens standard", text: "SMS", voice: "Tale",
     action: "Udrullet Action", actionHint: "Lagring erstatter triggerbindingen custom-phone-provider med denne Action.", chooseAction: "Vælg en udrullet telefon-Action",
     remove: "Slet udbyder", removeConfirm: "Telefonlevering stopper, indtil en anden udbyder er konfigureret.",
@@ -643,6 +645,7 @@ const da: Translated<MessageSchema> = {
   },
   plannedTip: "{when}: {apis}",
   nav: {
+    passwordless: "Uden adgangskode",
     emailProvider: "E-mailudbyder",
     phoneProvider: "Telefonudbyder",
     home: "Hjem",

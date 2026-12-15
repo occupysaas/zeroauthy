@@ -59,7 +59,9 @@ const pl: Translated<MessageSchema> = {
     grant: "Klucz dostępu", devices: "Ustawienia urządzenia", iosEnabled: "Skonfiguruj iOS", androidEnabled: "Skonfiguruj Androida", iosTeam: "Identyfikator zespołu iOS", iosBundle: "Identyfikator pakietu iOS", androidPackage: "Nazwa pakietu Androida", fingerprints: "Odciski palców certyfikatu Androida SHA-256", fingerprintsHint: "Wprowadź jeden odcisk palca w każdym wierszu.",
   },
   phone: {
-    templates: "Szablony telefonów", passwordlessEmail: "E-mail bez hasła", passwordlessSMS: "SMS-y bez hasła",
+    emailProviderLink: "Ustawienia dostawcy poczty e-mail",
+    phoneProviderLink: "Ustawienia dostawcy telefonii",
+    templates: "Szablony telefonów",
     provider: "Dostawca", custom: "Akcja niestandardowa", disabled: "Niepełnosprawny", default: "Domyślny dostawca", text: "SMS", voice: "Głos",
     action: "Wdrożona akcja", actionHint: "Zapisanie powoduje zastąpienie powiązania wyzwalacza custom-phone-provider tą akcją.", chooseAction: "Wybierz wdrożoną akcję telefonu",
     remove: "Usuń dostawcę", removeConfirm: "Dostarczanie telefonu zostanie wstrzymane do czasu skonfigurowania innego dostawcy.",
@@ -645,6 +647,7 @@ const pl: Translated<MessageSchema> = {
   },
   plannedTip: "{when}: {apis}",
   nav: {
+    passwordless: "Bez hasła",
     emailProvider: "Dostawca poczty e-mail",
     phoneProvider: "Dostawca telefonii",
     home: "Dom",

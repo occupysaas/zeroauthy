@@ -59,7 +59,9 @@ const zh: MessageSchema = {
     grant: "通行密钥", devices: "设备设置", iosEnabled: "配置iOS", androidEnabled: "配置安卓", iosTeam: "iOS 团队 ID", iosBundle: "iOS 捆绑 ID", androidPackage: "安卓包名", fingerprints: "Android SHA-256 证书指纹", fingerprintsHint: "每行输入一个指纹。",
   },
   phone: {
-    templates: "电话模板", passwordlessEmail: "无密码电子邮件", passwordlessSMS: "无密码 SMS",
+    emailProviderLink: "电子邮件提供商设置",
+    phoneProviderLink: "电话提供商设置",
+    templates: "电话模板",
     provider: "提供者", custom: "自定义操作", disabled: "已禁用", default: "提供商默认值", text: "SMS", voice: "语音",
     action: "部署行动", actionHint: "保存将用此操作替换自定义电话提供商触发器绑定。", chooseAction: "选择已部署的电话操作",
     remove: "删除提供商", removeConfirm: "电话传送将停止，直到配置另一个提供商。",
@@ -645,6 +647,7 @@ const zh: MessageSchema = {
   },
   plannedTip: "{when}: {apis}",
   nav: {
+    passwordless: "无密码",
     emailProvider: "电子邮件提供商",
     phoneProvider: "电话提供商",
     home: "首页",

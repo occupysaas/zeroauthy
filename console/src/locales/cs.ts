@@ -58,7 +58,9 @@ const cs: Translated<MessageSchema> = {
     grant: "Přístupový klíč", devices: "Nastavení zařízení", iosEnabled: "Nastavit iOS", androidEnabled: "Nastavit Android", iosTeam: "ID týmu iOS", iosBundle: "ID balíčku iOS", androidPackage: "Název balíčku Android", fingerprints: "Otisky certifikátů Android SHA-256", fingerprintsHint: "Zadejte jeden otisk na řádek.",
   },
   phone: {
-    templates: "Telefonní šablony", passwordlessEmail: "E-mail bez hesla", passwordlessSMS: "SMS bez hesla",
+    emailProviderLink: "Nastavení poskytovatele e-mailu",
+    phoneProviderLink: "Nastavení telefonního poskytovatele",
+    templates: "Telefonní šablony",
     provider: "Poskytovatel", custom: "Vlastní Action", disabled: "Zakázáno", default: "Výchozí nastavení poskytovatele", text: 'SMS', voice: "Hlas",
     action: "Nasazená Action", actionHint: "Uložení nahradí vazbu spouštěče custom-phone-provider touto Action.", chooseAction: "Vyberte nasazenou telefonní Action",
     remove: "Odstranit poskytovatele", removeConfirm: "Doručování telefonních zpráv bude zastaveno do nastavení dalšího poskytovatele.",
@@ -643,6 +645,7 @@ const cs: Translated<MessageSchema> = {
   },
   plannedTip: '{when}: {apis}',
   nav: {
+    passwordless: "Bez hesla",
     emailProvider: "Poskytovatel e-mailu",
     phoneProvider: "Telefonní poskytovatel",
     home: "Domů",

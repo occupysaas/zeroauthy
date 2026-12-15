@@ -213,7 +213,11 @@ async function testSend() {
 </script>
 <template>
   <section v-if="tenant" class="stack max-w-3xl">
-    <h1>{{ t(strategy === 'email' ? 'phone.passwordlessEmail' : 'phone.passwordlessSMS') }}</h1>
+    <p class="m-0">
+      <RouterLink data-provider-link :to="{ name: strategy === 'email' ? 'email-provider' : 'phone-provider', params: { tenant: tenant.name } }">{{
+        t(strategy === 'email' ? 'phone.emailProviderLink' : 'phone.phoneProviderLink')
+      }}</RouterLink>
+    </p>
     <Banner v-if="tenant.seeded" kind="warn">{{ t('seededBanner') }}</Banner
     ><Banner v-if="error" kind="error"
       >{{ error }} <Button v-if="failed" @click="load">{{ t('retry') }}</Button></Banner

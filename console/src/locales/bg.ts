@@ -58,7 +58,9 @@ const bg: Translated<MessageSchema> = {
     grant: "Ключ за достъп", devices: "Настройки на устройството", iosEnabled: "Конфигуриране на iOS", androidEnabled: "Конфигуриране на Android", iosTeam: "ID на екипа в iOS", iosBundle: "ID на пакета в iOS", androidPackage: "Име на пакета за Android", fingerprints: "SHA-256 отпечатъци на сертификати за Android", fingerprintsHint: "Въведете по един отпечатък на ред.",
   },
   phone: {
-    templates: "Телефонни шаблони", passwordlessEmail: "Имейл без парола", passwordlessSMS: "SMS без парола",
+    emailProviderLink: "Настройки на доставчика на имейл",
+    phoneProviderLink: "Настройки на телефонния доставчик",
+    templates: "Телефонни шаблони",
     provider: "Доставчик", custom: "Персонализирано действие", disabled: "Изключено", default: "По подразбиране за доставчика", text: "SMS", voice: "Глас",
     action: "Внедрено действие", actionHint: "Записването заменя обвързването на тригера custom-phone-provider с това действие.", chooseAction: "Изберете внедрено телефонно действие",
     remove: "Изтриване на доставчик", removeConfirm: "Доставянето по телефон ще спре, докато не бъде конфигуриран друг доставчик.",
@@ -643,6 +645,7 @@ const bg: Translated<MessageSchema> = {
   },
   plannedTip: "{when}: {apis}",
   nav: {
+    passwordless: "Без парола",
     emailProvider: "Доставчик на имейл",
     phoneProvider: "Телефонен доставчик",
     home: "Начало",

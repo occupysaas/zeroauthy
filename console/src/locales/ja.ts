@@ -59,7 +59,9 @@ const ja: MessageSchema = {
     grant: "パスキー", devices: "デバイスの設定", iosEnabled: "iOSを構成する", androidEnabled: "Androidの設定", iosTeam: "iOS チーム ID", iosBundle: "iOS バンドル ID", androidPackage: "Androidのパッケージ名", fingerprints: "Android SHA-256 証明書のフィンガープリント", fingerprintsHint: "1 行に 1 つの指紋を入力します。",
   },
   phone: {
-    templates: "電話テンプレート", passwordlessEmail: "パスワードなしのメール", passwordlessSMS: "パスワードレス SMS",
+    emailProviderLink: "メールプロバイダーの設定",
+    phoneProviderLink: "電話プロバイダーの設定",
+    templates: "電話テンプレート",
     provider: "プロバイダー", custom: "カスタムアクション", disabled: "無効", default: "プロバイダーのデフォルト", text: "SMS", voice: "声",
     action: "導入されたアクション", actionHint: "保存すると、カスタム電話プロバイダー トリガー バインディングがこのアクションに置き換えられます。", chooseAction: "導入された電話のアクションを選択してください",
     remove: "プロバイダーの削除", removeConfirm: "別のプロバイダーが設定されるまで、電話の配信は停止します。",
@@ -645,6 +647,7 @@ const ja: MessageSchema = {
   },
   plannedTip: "{when}: {apis}",
   nav: {
+    passwordless: "パスワードレス",
     emailProvider: "メールプロバイダー",
     phoneProvider: "電話プロバイダー",
     home: "ホーム",

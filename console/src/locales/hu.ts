@@ -58,7 +58,9 @@ const hu: Translated<MessageSchema> = {
     grant: "Hozzáférési kulcs", devices: "Eszközbeállítások", iosEnabled: "iOS beállítása", androidEnabled: "Android beállítása", iosTeam: "iOS-csapatazonosító", iosBundle: "iOS-csomagazonosító", androidPackage: "Android-csomagnév", fingerprints: "Android SHA-256 tanúsítvány-ujjlenyomatok", fingerprintsHint: "Soronként egy ujjlenyomatot adjon meg.",
   },
   phone: {
-    templates: "Telefonsablonok", passwordlessEmail: "Jelszó nélküli e-mail", passwordlessSMS: "Jelszó nélküli SMS",
+    emailProviderLink: "E-mail-szolgáltató beállításai",
+    phoneProviderLink: "Telefonszolgáltató beállításai",
+    templates: "Telefonsablonok",
     provider: "Szolgáltató", custom: "Egyéni Action", disabled: "Letiltva", default: "Szolgáltatói alapérték", text: "SMS", voice: "Hang",
     action: "Üzembe helyezett Action", actionHint: "A mentés a custom-phone-provider eseményindító kötését erre az Actionre cseréli.", chooseAction: "Válasszon üzembe helyezett telefonos Actiont",
     remove: "Szolgáltató törlése", removeConfirm: "A telefonos kézbesítés leáll, amíg másik szolgáltatót nem állít be.",
@@ -643,6 +645,7 @@ const hu: Translated<MessageSchema> = {
   },
   plannedTip: "{when}: {apis}",
   nav: {
+    passwordless: "Jelszó nélkül",
     emailProvider: "E-mail-szolgáltató",
     phoneProvider: "Telefonszolgáltató",
     home: "Kezdőlap",

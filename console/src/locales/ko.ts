@@ -59,7 +59,9 @@ const ko: MessageSchema = {
     grant: "패스키", devices: "장치 설정", iosEnabled: "iOS 구성", androidEnabled: "안드로이드 구성", iosTeam: "iOS 팀 ID", iosBundle: "iOS 묶음 ID", androidPackage: "안드로이드 패키지 이름", fingerprints: "Android SHA-256 인증서 지문", fingerprintsHint: "한 줄에 하나의 지문을 입력하세요.",
   },
   phone: {
-    templates: "전화 템플릿", passwordlessEmail: "비밀번호 없는 이메일", passwordlessSMS: "비밀번호 없음 SMS",
+    emailProviderLink: "이메일 제공업체 설정",
+    phoneProviderLink: "전화 제공업체 설정",
+    templates: "전화 템플릿",
     provider: "공급자", custom: "맞춤 작업", disabled: "사용 안 함", default: "공급자 기본값", text: "SMS", voice: "음성",
     action: "배포된 작업", actionHint: "저장하면 맞춤 전화 제공업체 트리거 바인딩이 이 작업으로 대체됩니다.", chooseAction: "배포된 전화 작업 선택",
     remove: "제공업체 삭제", removeConfirm: "다른 공급자가 구성될 때까지 전화 배달이 중단됩니다.",
@@ -645,6 +647,7 @@ const ko: MessageSchema = {
   },
   plannedTip: "{when}: {apis}",
   nav: {
+    passwordless: "비밀번호 없는 로그인",
     emailProvider: "이메일 제공업체",
     phoneProvider: "전화 제공업체",
     home: "홈",

@@ -1,7 +1,6 @@
 import PhoneProviders from './pages/branding/PhoneProviders.vue'
 import PhoneTemplates from './pages/branding/PhoneTemplates.vue'
-import PasswordlessEmail from './pages/connections/PasswordlessEmail.vue'
-import PasswordlessSMS from './pages/connections/PasswordlessSMS.vue'
+import Passwordless from './pages/connections/Passwordless.vue'
 import EventStreamsList from './pages/event-streams/StreamsList.vue'
 import FormsHome from './pages/forms/FormsHome.vue'
 import FormEdit from './pages/forms/FormEdit.vue'
@@ -96,8 +95,7 @@ export const routes: RouteRecordRaw[] = [
   { path: '/t/:tenant/phone-provider', name: 'phone-provider', component: PhoneProviders },
   { path: '/t/:tenant/email-provider', name: 'email-provider', component: EmailProvider },
   { path: '/t/:tenant/phone-templates', name: 'phone-templates', component: PhoneTemplates },
-  { path: '/t/:tenant/passwordless/email', name: 'passwordless-email', component: PasswordlessEmail },
-  { path: '/t/:tenant/passwordless/sms', name: 'passwordless-sms', component: PasswordlessSMS },
+  { path: '/t/:tenant/passwordless', name: 'passwordless', component: Passwordless },
   { path: '/', name: 'root', component: Root },
   { path: '/callback', name: 'callback', component: Callback, meta: { public: true, bare: true } },
   { path: '/t/:tenant/', name: 'home', component: Home },

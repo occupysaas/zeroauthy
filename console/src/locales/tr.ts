@@ -59,7 +59,9 @@ const tr: MessageSchema = {
     grant: "Geçiş anahtarı", devices: "Cihaz Ayarları", iosEnabled: "iOS'i Yapılandır", androidEnabled: "Android'i yapılandır", iosTeam: "iOS ekip ID", iosBundle: "iOS paket ID", androidPackage: "Android paket adı", fingerprints: "Android SHA-256 sertifikası parmak izleri", fingerprintsHint: "Her satıra bir parmak izi girin.",
   },
   phone: {
-    templates: "Telefon şablonları", passwordlessEmail: "Şifresiz e-posta", passwordlessSMS: "Şifresiz SMS",
+    emailProviderLink: "E-posta sağlayıcısı ayarları",
+    phoneProviderLink: "Telefon sağlayıcısı ayarları",
+    templates: "Telefon şablonları",
     provider: "sağlayıcı", custom: "Özel Eylem", disabled: "Devre dışı", default: "Sağlayıcı varsayılanı", text: "SMS", voice: "Ses",
     action: "Dağıtılan Eylem", actionHint: "Kaydetme, özel telefon sağlayıcı tetik bağlamasını bu Eylemle değiştirir.", chooseAction: "Dağıtılan bir telefon eylemi seçin",
     remove: "Sağlayıcıyı sil", removeConfirm: "Başka bir sağlayıcı yapılandırılana kadar telefon dağıtımı duracaktır.",
@@ -645,6 +647,7 @@ const tr: MessageSchema = {
   },
   plannedTip: "{when}: {apis}",
   nav: {
+    passwordless: "Şifresiz",
     emailProvider: "E-posta sağlayıcısı",
     phoneProvider: "Telefon sağlayıcısı",
     home: "Ana sayfa",

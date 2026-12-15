@@ -150,8 +150,8 @@ it('edits phone templates with escaped preview and saved-template try', async ()
 })
 it.each(['email', 'sms'])('configures passwordless %s and sends a test through the system API', async (strategy) => {
   const { wrapper, calls } = await mountAt(
-    routePage('passwordless-' + strategy),
-    '/t/acme/passwordless/' + strategy,
+    routePage('passwordless'),
+    '/t/acme/passwordless?tab=' + strategy,
     reply,
     { host: 'custom.acme.test' }
   )
@@ -316,7 +316,7 @@ it('does not offer custom phone delivery when its deployed Action binding is mis
   wrapper.unmount()
 })
 it('allows clearing email overrides and exposes enabled applications for passwordless', async () => {
-  const { wrapper, calls } = await mountAt(routePage('passwordless-email'), '/t/acme/passwordless/email', reply)
+  const { wrapper, calls } = await mountAt(routePage('passwordless'), '/t/acme/passwordless', reply)
   await wrapper.get('#passwordless-subject').setValue('')
   await wrapper.get('#save-passwordless').trigger('click')
   await flushPromises()

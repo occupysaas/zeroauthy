@@ -58,7 +58,9 @@ const th: Translated<MessageSchema> = {
     grant: "พาสคีย์", devices: "การตั้งค่าอุปกรณ์", iosEnabled: "กำหนดค่า iOS", androidEnabled: "กำหนดค่า Android", iosTeam: "ID ทีม iOS", iosBundle: "ID บันเดิล iOS", androidPackage: "ชื่อแพ็กเกจ Android", fingerprints: "ลายนิ้วมือใบรับรอง Android SHA-256", fingerprintsHint: "กรุณาป้อนลายนิ้วมือหนึ่งรายการต่อบรรทัด",
   },
   phone: {
-    templates: "เทมเพลตโทรศัพท์", passwordlessEmail: "อีเมลแบบไม่ใช้รหัสผ่าน", passwordlessSMS: "SMS แบบไม่ใช้รหัสผ่าน",
+    emailProviderLink: "การตั้งค่าผู้ให้บริการอีเมล",
+    phoneProviderLink: "การตั้งค่าผู้ให้บริการโทรศัพท์",
+    templates: "เทมเพลตโทรศัพท์",
     provider: "ผู้ให้บริการ", custom: "Action กำหนดเอง", disabled: "ปิดใช้งาน", default: "ค่าเริ่มต้นของผู้ให้บริการ", text: "SMS", voice: "เสียง",
     action: "Action ที่นำไปใช้แล้ว", actionHint: "การบันทึกจะแทนที่การผูกทริกเกอร์ custom-phone-provider ด้วย Action นี้", chooseAction: "เลือก Action โทรศัพท์ที่นำไปใช้แล้ว",
     remove: "ลบผู้ให้บริการ", removeConfirm: "การส่งทางโทรศัพท์จะหยุดจนกว่าจะกำหนดค่าผู้ให้บริการรายอื่น",
@@ -643,6 +645,7 @@ const th: Translated<MessageSchema> = {
   },
   plannedTip: "{when}: {apis}",
   nav: {
+    passwordless: "ไม่ใช้รหัสผ่าน",
     emailProvider: "ผู้ให้บริการอีเมล",
     phoneProvider: "ผู้ให้บริการโทรศัพท์",
     home: "หน้าหลัก",

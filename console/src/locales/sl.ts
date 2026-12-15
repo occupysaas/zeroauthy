@@ -58,7 +58,9 @@ const sl: Translated<MessageSchema> = {
     grant: "Ključ za dostop", devices: "Nastavitve naprave", iosEnabled: "Nastavi iOS", androidEnabled: "Nastavi Android", iosTeam: "ID ekipe iOS", iosBundle: "ID paketa iOS", androidPackage: "Ime paketa Android", fingerprints: "Prstni odtisi potrdil Android SHA-256", fingerprintsHint: "V vsako vrstico vnesite en prstni odtis.",
   },
   phone: {
-    templates: "Telefonske predloge", passwordlessEmail: "E-pošta brez gesla", passwordlessSMS: "SMS brez gesla",
+    emailProviderLink: "Nastavitve ponudnika e-pošte",
+    phoneProviderLink: "Nastavitve ponudnika telefonije",
+    templates: "Telefonske predloge",
     provider: "Ponudnik", custom: "Dejanje po meri", disabled: "Onemogočeno", default: "Privzeto pri ponudniku", text: "SMS", voice: "Glas",
     action: "Nameščeno dejanje", actionHint: "Shranjevanje zamenja povezavo sprožilca custom-phone-provider s tem dejanjem.", chooseAction: "Izberite nameščeno telefonsko dejanje",
     remove: "Izbriši ponudnika", removeConfirm: "Dostava po telefonu bo ustavljena, dokler ne nastavite drugega ponudnika.",
@@ -643,6 +645,7 @@ const sl: Translated<MessageSchema> = {
   },
   plannedTip: "{when}: {apis}",
   nav: {
+    passwordless: "Brez gesla",
     emailProvider: "Ponudnik e-pošte",
     phoneProvider: "Ponudnik telefonije",
     home: "Domov",
