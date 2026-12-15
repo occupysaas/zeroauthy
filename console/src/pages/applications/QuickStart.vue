@@ -57,6 +57,26 @@ async function load() {
   }
 }
 onMounted(load)
+
+// The connections note shows only while no connection is enabled: new
+// applications start with every connection when the tenant flag
+// enable_client_connections is on (issue #154).
+const noConnection = ref(false)
+const connLoading = ref(false)
+const connError = ref('')
+async function loadConnections() {
+  if (!wantsConnections.value) return
+  connLoading.value = true
+  connError.value = ''
+  try {
+    noConnection.value = !(await api.hasClientConnection(props.tenant, props.client.client_id))
+  } catch (e) {
+    connError.value = errorMessage(e)
+  } finally {
+    connLoading.value = false
+  }
+}
+onMounted(loadConnections)
 </script>
 
 <template>
@@ -111,7 +131,12 @@ onMounted(load)
       </section>
     </template>
 
-    <section v-if="wantsConnections" class="card" data-testid="connections-note">
+    <Banner v-if="wantsConnections && connError" kind="error">
+      {{ connError }}
+      <Button variant="ghost" @click="loadConnections">{{ t('retry') }}</Button>
+    </Banner>
+    <Spinner v-else-if="wantsConnections && connLoading" />
+    <section v-else-if="wantsConnections && noConnection" class="card" data-testid="connections-note">
       <h2 class="m-0 mb-1.5 text-[1.05rem]">{{ t('quick.connectionTitle') }}</h2>
       <p class="m-0 muted">{{ t('quick.connectionNone') }}</p>
     </section>

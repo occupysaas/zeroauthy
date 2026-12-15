@@ -71,7 +71,7 @@ The inventory below is a factual constraint transcription (field names, types, e
 | `flags.change_pwd_flow_v1` | `{"type":"boolean","default":false}` | inert; follow-up owner table below |
 | `flags.enable_apis_section` | `{"type":"boolean","default":false}` | inert; follow-up owner table below |
 | `flags.disable_impersonation` | `{"type":"boolean","default":false}` | read-only; legacy identity UI |
-| `flags.enable_client_connections` | `{"type":"boolean","default":true}` | inert; follow-up owner table below |
+| `flags.enable_client_connections` | `{"type":"boolean","default":true}` | enforced: a new first-party application created through the Management API starts with every connection enabled (issue #154) |
 | `flags.enable_pipeline2` | `{"type":"boolean","default":true}` | inert; follow-up owner table below |
 | `flags.allow_legacy_delegation_grant_types` | `{"type":"boolean"}` | inert; follow-up owner table below |
 | `flags.allow_legacy_ro_grant_types` | `{"type":"boolean"}` | inert; follow-up owner table below |
@@ -175,7 +175,7 @@ GET-only field: `sandbox_versions_available` is an array of strings, read-only (
 | Flags | Deferred consumer |
 |---|---|
 | `change_pwd_flow_v1`, `enable_public_signup_user_exists_error`, `enable_sso`, `allow_changing_enable_sso`, `disable_clickjack_protection_headers`, `improved_signup_bot_detection_in_classic` | legacy/classic hosted flow follow-up; no relaxation of current safe flow |
-| `enable_client_connections`, `enable_pipeline2`, `allow_legacy_delegation_grant_types`, `allow_legacy_ro_grant_types`, `allow_legacy_tokeninfo_endpoint`, `enable_legacy_profile`, `enable_idtoken_api2` | application/legacy OAuth registration follow-up |
+| `enable_pipeline2`, `allow_legacy_delegation_grant_types`, `allow_legacy_ro_grant_types`, `allow_legacy_tokeninfo_endpoint`, `enable_legacy_profile`, `enable_idtoken_api2` | application/legacy OAuth registration follow-up |
 | `revoke_refresh_token_grant` | refresh-token grant-revocation follow-up |
 | `no_disclose_enterprise_connections`, `enable_adfs_waad_email_verification`, `trust_azure_adfs_email_verified_connection_property`, `disable_fields_map_fix` | enterprise/SAML follow-up |
 | `enforce_client_authentication_on_passwordless_start`, `disable_management_api_sms_obfuscation` | Plan 34 |
