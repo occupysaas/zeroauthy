@@ -327,6 +327,7 @@ async function setFlag(name: 'mfa_show_factor_list_on_enrollment' | 'customize_m
                 <span v-if="factors.some((f) => f.name === name && f.trial_expired)">{{ t('mfa.trialExpired') }}</span>
               </p>
             </div>
+            <Banner v-if="name === 'webauthn-platform' && platformAlone" kind="warn">{{ t('passkeys.platformWarning') }}</Banner>
             <fieldset v-if="name === 'sms'" class="stack">
               <legend>{{ t('phone.delivery') }}</legend>
               <label

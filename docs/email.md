@@ -38,7 +38,7 @@ reset links that grant account access.
 
 ## Configure a tenant provider
 
-Use the admin console's **Emails → Provider** page or the tenant Management
+Use the admin console's **Settings → Email provider** page or the tenant Management
 API. GET returns the configured `api_user`, `region`, `smtp_host`, `smtp_port`
 and `smtp_user` in `credentials`. Use `fields=credentials` to retrieve only
 these settings, or `fields=credentials&include_fields=false` to omit them.

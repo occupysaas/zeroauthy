@@ -40,6 +40,13 @@ it('warns only while device biometrics is the sole enabled primary factor',async
  expect(wrapper.text()).not.toContain('another enabled factor');wrapper.unmount()
  enabled=['webauthn-platform']
 })
+it('shows the sole-biometrics warning on the device biometrics tab beside its toggle',async()=>{
+ enabled=['webauthn-platform','recovery-code']
+ const {wrapper}=await mountAt(Mfa,'/t/acme/mfa?tab=webauthn-platform',respond)
+ expect(wrapper.find('#factor-webauthn-platform').exists()).toBe(true)
+ expect(wrapper.text()).toContain('another enabled factor');wrapper.unmount()
+ enabled=['webauthn-platform']
+})
 it('uses enforced WebAuthn labels, platform warning and extension UV settings',async()=>{
  const roaming=await mountAt(Mfa,'/t/acme/mfa?tab=webauthn-roaming',respond)
  expect(roaming.wrapper.get('[data-factor="webauthn-roaming"]').text()).not.toContain('Plan 33b');roaming.wrapper.unmount();document.body.innerHTML=''

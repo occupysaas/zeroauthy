@@ -62,12 +62,12 @@ session.
   link closes it); the Docs and Source links move to the bottom of the drawer and
   the tenant and account chips shorten, so the header never scrolls sideways.
 - **Sidebar:** one list of sections in groups: Home; Applications
-  (Applications, APIs); Authentication (Database, Passwordless email,
-  Passwordless SMS, Social, Enterprise); User management (Users, Roles,
+  (Applications, APIs); Authentication (Database, Passwordless, Social,
+  Enterprise); User management (Users, Roles,
   Organizations); Security (Attack protection, Multi-factor); Actions;
-  Branding (Universal Login, Phone providers, Phone templates, Email
-  templates, Custom domains); Monitoring (Logs, Log streams, Event streams,
-  Actions logs); Settings (Tenant settings); System (Operators, system tenant
+  Branding (Universal Login, Phone templates, Email templates, Custom
+  domains); Monitoring (Logs, Log streams, Event streams, Actions logs);
+  Settings (Tenant settings, Email provider, Phone provider); System (Operators, system tenant
   only). Every section is live. The current section stays marked on its
   detail and create screens too. Groups start collapsed; each group heading
   (bold, in red, with a chevron) expands or collapses its group without
