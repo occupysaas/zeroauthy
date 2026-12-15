@@ -6,6 +6,39 @@ All notable changes to zeroauthy are recorded here. The format follows
 
 ## [Unreleased]
 
+## [1.0.0-rc.3.4]
+
+A point release on rc.3.3: the console's navigation is reorganised and its
+forms are tidied up.
+
+### Changed
+
+- Console: Email provider and Phone provider are their own pages in the
+  Settings group of the sidebar. They are used to sign in and verify users,
+  so they sit with the tenant-wide settings rather than under Branding as on
+  Auth0. Branding keeps Phone templates and Email templates (Templates and
+  Preview).
+- Console: Passwordless is one page with Email and SMS tabs, each linking to
+  its provider page.
+- Console: Actions shows Library, Triggers, Execution lookup, Token exchange
+  profiles and Modules as a tab bar. Actions logs stays under Monitoring.
+- Console: Multi-factor auth has a Settings tab (policy, enrollment flags,
+  security-key user verification, refresh provider availability) and one tab
+  per factor holding that factor's provider, template and phone settings.
+- Console URLs changed with these pages: `/phone-providers` is now
+  `/phone-provider`, the Email provider is at `/email-provider`, and
+  `/passwordless/email` and `/passwordless/sms` are `/passwordless?tab=email`
+  and `?tab=sms`. The old paths are not redirected.
+- Docker base images are pinned by digest.
+
+### Fixed
+
+- Console: buttons beside labelled fields line up with the inputs instead of
+  the labels (Action dependencies and secrets, Execution lookup, trigger
+  bindings, organization and user roles, SCIM and directory-sync mappings,
+  self-service revoke, and the search rows).
+- Console: the Organizations pager has space above it.
+
 ## [1.0.0-rc.3.3]
 
 A point release on rc.3.2: read replicas, loading indicators across the
@@ -511,7 +544,8 @@ lists what comes next (Plans 35 onward).
 - Auth0 Deploy CLI 9.x cannot export Guardian factor providers because of a
   bug in the tool itself; the server's provider API works (D-0059).
 
-[Unreleased]: https://github.com/occupysaas/zeroauthy/compare/v1.0.0-rc.3.3...HEAD
+[Unreleased]: https://github.com/occupysaas/zeroauthy/compare/v1.0.0-rc.3.4...HEAD
+[1.0.0-rc.3.4]: https://github.com/occupysaas/zeroauthy/releases/tag/v1.0.0-rc.3.4
 [1.0.0-rc.3.3]: https://github.com/occupysaas/zeroauthy/releases/tag/v1.0.0-rc.3.3
 [1.0.0-rc.3.2]: https://github.com/occupysaas/zeroauthy/releases/tag/v1.0.0-rc.3.2
 [1.0.0-rc.3.1]: https://github.com/occupysaas/zeroauthy/releases/tag/v1.0.0-rc.3.1
