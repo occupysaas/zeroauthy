@@ -6,6 +6,12 @@ All notable changes to zeroauthy are recorded here. The format follows
 
 ## [Unreleased]
 
+## [1.0.0-rc.3.3]
+
+A point release on rc.3.2: read replicas, loading indicators across the
+console, new applications that can sign in straight away, and dependency
+and Go security updates.
+
 ### Added
 
 - Read replicas for PostgreSQL and MySQL: `storage.replica_dsn` sends the
@@ -19,6 +25,27 @@ All notable changes to zeroauthy are recorded here. The format follows
   (default 20, as before).
 - A JMeter login load test in `tests/load/` for BlazeMeter, with a local
   podman stack that checks the test plan still works (not a benchmark).
+
+### Changed
+
+- A new first-party application starts with every connection of its tenant
+  enabled, as on Auth0, so its hosted login page works at once. The tenant
+  flag `flags.enable_client_connections` (default `true`) turns this off.
+  Third-party applications and the Admin tenant's `Operators` connection
+  are left out. The console's Quick start shows the "no connection"
+  reminder only while an application has none (#154).
+- Console: every area filled by a request shows a spinner while it loads.
+  Reloads (paging, filters, search, refresh) keep what is on screen and
+  overlay the spinner, and the spinner stops moving under reduced motion.
+- Dependency updates: the MySQL driver (1.11.0), SQLite (modernc 1.64.0),
+  the console's npm packages, and the pinned GitHub Actions.
+
+### Fixed
+
+- Console: closing Create tenant (Escape, Cancel or ×) returns keyboard
+  focus to the tenant switcher (#167).
+- Console: on phones, a populated Users table scrolls inside its own area
+  instead of making the whole page scroll sideways (#169).
 
 ### Security
 
@@ -484,7 +511,8 @@ lists what comes next (Plans 35 onward).
 - Auth0 Deploy CLI 9.x cannot export Guardian factor providers because of a
   bug in the tool itself; the server's provider API works (D-0059).
 
-[Unreleased]: https://github.com/occupysaas/zeroauthy/compare/v1.0.0-rc.3.2...HEAD
+[Unreleased]: https://github.com/occupysaas/zeroauthy/compare/v1.0.0-rc.3.3...HEAD
+[1.0.0-rc.3.3]: https://github.com/occupysaas/zeroauthy/releases/tag/v1.0.0-rc.3.3
 [1.0.0-rc.3.2]: https://github.com/occupysaas/zeroauthy/releases/tag/v1.0.0-rc.3.2
 [1.0.0-rc.3.1]: https://github.com/occupysaas/zeroauthy/releases/tag/v1.0.0-rc.3.1
 [1.0.0-rc.3]: https://github.com/occupysaas/zeroauthy/releases/tag/v1.0.0-rc.3
