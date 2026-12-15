@@ -36,7 +36,7 @@ onModalClosed(load)
     <LoadingRegion v-else :loading="loading" :loaded="organizations.length > 0">
       <p v-if="!organizations.length" class="card empty">{{ t('orgs.empty') }}</p>
         <table v-else class="data"><thead><tr><th>{{ t('orgs.name') }}</th><th>{{ t('orgs.displayName') }}</th></tr></thead><tbody><tr v-for="org in organizations" :key="org.id"><td><RouterLink :to="{ name: 'organization', params: { tenant: tenant.name, id: org.id } }">{{ org.name }}</RouterLink></td><td>{{ org.display_name }}</td></tr></tbody></table>
-        <div class="row"><Button :disabled="loading || !from" @click="goto('')">{{ t('orgs.firstPage') }}</Button><Button :disabled="loading || !next" @click="goto(next)">{{ t('next') }}</Button></div>
+        <div class="row mt-3"><Button :disabled="loading || !from" @click="goto('')">{{ t('orgs.firstPage') }}</Button><Button :disabled="loading || !next" @click="goto(next)">{{ t('next') }}</Button></div>
     </LoadingRegion>
     <RouterView />
   </div><Banner v-else kind="error">{{ t('unknownTenant') }}</Banner>

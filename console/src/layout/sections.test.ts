@@ -21,6 +21,23 @@ describe('sections', () => {
     expect(missing).toEqual([])
   })
 
+  it('lists the email and phone providers under Settings and the templates under Branding', () => {
+    const group = (g: string) => sections.filter((s) => s.group === g).map((s) => s.key)
+    expect(group('navGroup.settings')).toEqual(['settings', 'email-provider', 'phone-provider'])
+    expect(group('navGroup.branding')).toEqual(['branding', 'phone-templates', 'emails', 'custom-domains'])
+    expect(routes.find((r) => r.name === 'email-provider')?.path).toBe('/t/:tenant/email-provider')
+    expect(routes.find((r) => r.name === 'phone-provider')?.path).toBe('/t/:tenant/phone-provider')
+    expect(routes.some((r) => r.name === 'phone-providers')).toBe(false)
+  })
+
+  it('lists one Passwordless entry under Authentication', () => {
+    const keys = sections.filter((s) => s.group === 'navGroup.authentication').map((s) => s.key)
+    expect(keys).toContain('passwordless')
+    expect(keys).not.toContain('passwordless-email')
+    expect(keys).not.toContain('passwordless-sms')
+    expect(routes.find((r) => r.name === 'passwordless')?.path).toBe('/t/:tenant/passwordless')
+  })
+
   it('has unique keys', () => {
     const keys = sections.map((s) => s.key)
     expect(new Set(keys).size).toBe(keys.length)

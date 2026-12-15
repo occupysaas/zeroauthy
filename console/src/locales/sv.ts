@@ -59,7 +59,9 @@ const sv: Translated<MessageSchema> = {
     grant: "Passnyckel", devices: "Enhetsinställningar", iosEnabled: "Konfigurera iOS", androidEnabled: "Konfigurera Android", iosTeam: "iOS team-ID", iosBundle: "iOS paket-ID", androidPackage: "Android-paketnamn", fingerprints: "Android SHA-256 certifikat fingeravtryck", fingerprintsHint: "Ange ett fingeravtryck per rad.",
   },
   phone: {
-    providers: "Telefonleverantörer", templates: "Telefonmallar", passwordlessEmail: "Lösenordslös e-post", passwordlessSMS: "Lösenordslöst SMS",
+    emailProviderLink: "Inställningar för e-postleverantör",
+    phoneProviderLink: "Inställningar för telefonleverantör",
+    templates: "Telefonmallar",
     provider: "Leverantör", custom: "Anpassad åtgärd", disabled: "Inaktiverad", default: "Leverantörs standard", text: "SMS", voice: "Röst",
     action: "Utplacerad åtgärd", actionHint: "Spara ersätter custom-phone-provider triggerbindning med denna åtgärd.", chooseAction: "Välj en utplacerad telefonåtgärd",
     remove: "Ta bort leverantör", removeConfirm: "Telefonleveransen stoppas tills en annan leverantör har konfigurerats.",
@@ -71,11 +73,11 @@ const sv: Translated<MessageSchema> = {
     gateway: "SMS-gateway", syntax: "Mall syntax", macros: "Markdown med makron", forward: "Vidarebefordra begäran om information", gatewayURL: "Gateway HTTPS URL", audience: "Gateway publik", method: "Gateway-autentiseringsmetod", subjectGateway: "Gateway ämne", secretBase64: "Gateway-hemligheten är base64-kodad", secret: "Gateway hemlighet",
     testConnection: "Försök med sparad anslutning", client: "Klient-ID", clientHint: "Använd ett program som är aktiverat för den här anslutningen med lösenordslöst OTP-beviljande.", sendType: "Skicka", code: "Kod", link: "Magisk länk",
     refreshProvider: "Uppdatera leverantörens tillgänglighet",
-    mfaSettings: "Inställningar för leverantör, mall och telefon",
     providerRequired: "Konfigurera en aktiverad telefonleverantör innan du aktiverar SMS eller röst.", voiceUnavailable: "Den konfigurerade leverantören stöder inte röst.", identifier: "Identifierare för telefonnummer", identifierHint: "Aktivering validerar alla befintliga telefonnummer och vägrar ogiltiga eller dubbletter av identifierare. Lös de angivna användarna och försök igen.",
     verified: "Telefon verifierad", phoneChangeHint: "Om du ändrar telefonnumret rensas verifieringen. Markera det verifierat först efter att du självständigt kontrollerat äganderätten.",
   },
   mfa: {
+    settingsTab: "Inställningar",
     userTab: "MFA", factors: "Faktorer", policy: "Kräv MFA", never: "Aldrig", always: "Alltid", adaptive: "Adaptiv",
     adaptiveNote: "Lokal regel fram till plan 40: Adaptiv utmanar enheter som inte har setts för den här användaren under de senaste 30 dagarna.",
     showList: "Visa faktorlista vid anmälan", customize: "Anpassa MFA i post-login Actions",
@@ -645,6 +647,9 @@ const sv: Translated<MessageSchema> = {
   },
   plannedTip: "{when}: {apis}",
   nav: {
+    passwordless: "Lösenordslös",
+    emailProvider: "E-postleverantör",
+    phoneProvider: "Telefonleverantör",
     home: "Hem",
     forms: "Blanketter",
     applications: "Applikationer",
@@ -1853,8 +1858,6 @@ const sv: Translated<MessageSchema> = {
   },
 
   emails: {
-    title: "E-postmeddelanden",
-    providerTab: "Leverantör",
     templatesTab: "Mallar",
     previewTab: "Förhandsgranska och testa",
     loading: "Läser in e-postinställningar...",
@@ -1929,6 +1932,7 @@ const sv: Translated<MessageSchema> = {
   },
 
   actions: {
+    editorNavigation: "Åtgärdssidor",
     startTemplate: "Börja med en mall", blankTemplate: "Tom", stripeTemplate: "Stripe-kund (efter inloggning)", templateSecretsHint: "Ange STRIPE_SECRET_KEY. STRIPE_API_BASE är valfritt; lämna tomt för Stripe.",
     invalidModuleDraft: "Modulnamn tillåter 1–255 tecken; koden tillåter upp till 65 536 tecken.", moduleCodeHint: "Modulkod för Node.js 22. {used} av 65 536 tecken.",
     modules: "Moduler", moduleEditor: "Modulredigerare", createModule: "Skapa modul", modulesHint: "Publicera delad kod och fäst en publicerad version i varje åtgärd.", noModules: "Inga moduler ännu.",

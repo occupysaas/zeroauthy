@@ -21,8 +21,7 @@ export const sections: Section[] = [
   { key: 'applications', label: 'nav.applications', group: 'navGroup.applications', path: 'applications', status: 'live' },
   { key: 'apis', label: 'nav.apis', group: 'navGroup.applications', path: 'apis', status: 'live' },
   { key: 'connections', label: 'nav.connections', group: 'navGroup.authentication', path: 'connections', status: 'live' },
-  { key: 'passwordless-email', label: 'phone.passwordlessEmail', group: 'navGroup.authentication', path: 'passwordless/email', status: 'live' },
-  { key: 'passwordless-sms', label: 'phone.passwordlessSMS', group: 'navGroup.authentication', path: 'passwordless/sms', status: 'live' },
+  { key: 'passwordless', label: 'nav.passwordless', group: 'navGroup.authentication', path: 'passwordless', status: 'live' },
   { key: 'social', label: 'nav.social', group: 'navGroup.authentication', path: 'social', status: 'live' },
   { key: 'enterprise', label: 'nav.enterprise', group: 'navGroup.authentication', path: 'enterprise', status: 'live' },
   { key: 'self-service', label: 'nav.selfService', group: 'navGroup.authentication', path: 'self-service', status: 'live' },
@@ -43,7 +42,6 @@ export const sections: Section[] = [
   { key: 'actions', label: 'nav.actions', group: 'navGroup.actions', path: 'actions', status: 'live' },
   { key: 'forms', label: 'nav.forms', group: 'navGroup.actions', path: 'forms', status: 'live' },
   { key: 'branding', label: 'nav.branding', group: 'navGroup.branding', path: 'branding', status: 'live' },
-  { key: 'phone-providers', label: 'phone.providers', group: 'navGroup.branding', path: 'phone-providers', status: 'live' },
   { key: 'phone-templates', label: 'phone.templates', group: 'navGroup.branding', path: 'phone-templates', status: 'live' },
   { key: 'emails', label: 'nav.emails', group: 'navGroup.branding', path: 'emails', status: 'live' },
   { key: 'custom-domains', label: 'nav.customDomains', group: 'navGroup.branding', path: 'custom-domains', status: 'live' },
@@ -52,6 +50,8 @@ export const sections: Section[] = [
   { key: 'event-streams', label: 'events.title', group: 'navGroup.monitoring', path: 'event-streams', status: 'live' },
   { key: 'actions-logs', label: 'monitor.actionsLogs', group: 'navGroup.monitoring', path: 'actions-logs', status: 'live' },
   { key: 'settings', label: 'nav.settings', group: 'navGroup.settings', path: 'settings', status: 'live' },
+  { key: 'email-provider', label: 'nav.emailProvider', group: 'navGroup.settings', path: 'email-provider', status: 'live' },
+  { key: 'phone-provider', label: 'nav.phoneProvider', group: 'navGroup.settings', path: 'phone-provider', status: 'live' },
   { key: 'operators', label: 'nav.operators', group: 'navGroup.system', path: 'operators', status: 'live', systemOnly: true },
 ]
 

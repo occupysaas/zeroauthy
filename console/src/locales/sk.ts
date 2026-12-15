@@ -58,7 +58,9 @@ const sk: Translated<MessageSchema> = {
     grant: "Prístupový kľúč", devices: "Nastavenia zariadenia", iosEnabled: "Konfigurovať iOS", androidEnabled: "Konfigurovať Android", iosTeam: "ID tímu iOS", iosBundle: "ID balíka iOS", androidPackage: "Názov balíka Android", fingerprints: "Odtlačky certifikátu Android SHA-256", fingerprintsHint: "Zadajte jeden odtlačok na riadok.",
   },
   phone: {
-    providers: "Poskytovatelia telefónnych služieb", templates: "Telefónne šablóny", passwordlessEmail: "E-mail bez hesla", passwordlessSMS: "SMS bez hesla",
+    emailProviderLink: "Nastavenia poskytovateľa e-mailu",
+    phoneProviderLink: "Nastavenia poskytovateľa telefónnych služieb",
+    templates: "Telefónne šablóny",
     provider: "Poskytovateľ", custom: "Vlastná akcia", disabled: "Zakázané", default: "Predvolené nastavenie poskytovateľa", text: "SMS", voice: "Hlas",
     action: "Nasadená akcia", actionHint: "Uložením sa väzba spúšťača custom-phone-provider nahradí touto akciou.", chooseAction: "Vyberte nasadenú telefónnu akciu",
     remove: "Odstrániť poskytovateľa", removeConfirm: "Doručovanie cez telefón sa zastaví, kým nebude nakonfigurovaný iný poskytovateľ.",
@@ -70,11 +72,11 @@ const sk: Translated<MessageSchema> = {
     gateway: "SMS brána", syntax: "Syntax šablóny", macros: "Markdown s makrami", forward: "Preposielať informácie o požiadavke", gatewayURL: "HTTPS URL brány", audience: "Publikum brány", method: "Spôsob autentifikácie brány", subjectGateway: "Subjekt brány", secretBase64: "Tajný kľúč brány je zakódovaný pomocou base64", secret: "Tajný kľúč brány",
     testConnection: "Vyskúšať uložené pripojenie", client: "ID klienta", clientHint: "Použite aplikáciu povolenú pre toto pripojenie s oprávnením OTP bez hesla.", sendType: "Odoslať", code: "Kód", link: "Prihlasovací odkaz",
     refreshProvider: "Obnoviť dostupnosť poskytovateľa",
-    mfaSettings: "Nastavenia poskytovateľa, šablóny a telefónu",
     providerRequired: "Pred povolením SMS alebo hlasu nakonfigurujte povoleného poskytovateľa telefónnych služieb.", voiceUnavailable: "Nakonfigurovaný poskytovateľ nepodporuje hlas.", identifier: "Identifikátor telefónneho čísla", identifierHint: "Pri povolení sa overí každé existujúce telefónne číslo a odmietnu sa neplatné alebo duplicitné identifikátory. Opravte uvedených používateľov a skúste to znova.",
     verified: "Telefón overený", phoneChangeHint: "Zmena telefónneho čísla zruší overenie. Označte ho ako overené až po nezávislom overení vlastníctva.",
   },
   mfa: {
+    settingsTab: "Nastavenia",
     userTab: "MFA", factors: "Faktory", policy: "Vyžadovať MFA", never: "Nikdy", always: "Vždy", adaptive: "Adaptívne",
     adaptiveNote: "Lokálne pravidlo do plánu 40: adaptívny režim vyzýva zariadenia, ktoré sa u tohto používateľa nevyskytli za posledných 30 dní.",
     showList: "Zobraziť zoznam faktorov pri registrácii", customize: "Prispôsobiť MFA v akciách po prihlásení",
@@ -643,6 +645,9 @@ const sk: Translated<MessageSchema> = {
   },
   plannedTip: "{when}: {apis}",
   nav: {
+    passwordless: "Bez hesla",
+    emailProvider: "Poskytovateľ e-mailu",
+    phoneProvider: "Poskytovateľ telefónnych služieb",
     home: "Domov",
     forms: "Formuláre",
     applications: "Aplikácie",
@@ -1851,8 +1856,6 @@ const sk: Translated<MessageSchema> = {
   },
 
   emails: {
-    title: "E-maily",
-    providerTab: "Poskytovateľ",
     templatesTab: "Šablóny",
     previewTab: "Náhľad a test",
     loading: "Načítavajú sa nastavenia e-mailu…",
@@ -1927,6 +1930,7 @@ const sk: Translated<MessageSchema> = {
   },
 
   actions: {
+    editorNavigation: "Stránky akcie",
     startTemplate: "Začať zo šablóny", blankTemplate: "Prázdna", stripeTemplate: "Zákazník Stripe (po prihlásení)", templateSecretsHint: "Zadajte STRIPE_SECRET_KEY. STRIPE_API_BASE je voliteľný; prázdna hodnota použije Stripe.",
     invalidModuleDraft: "Názvy modulov povoľujú 1–255 znakov; kód povoľuje najviac 65 536 znakov.", moduleCodeHint: "Kód modulu Node.js 22. {used} zo 65 536 znakov.",
     modules: "Moduly", moduleEditor: "Editor modulov", createModule: "Vytvoriť modul", modulesHint: "Publikujte zdieľaný kód a v každej akcii pripnite publikovanú verziu.", noModules: "Zatiaľ žiadne moduly.",

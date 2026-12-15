@@ -9,7 +9,9 @@ import Field from '../../ui/Field.vue'
 import Button from '../../ui/Button.vue'
 import { providers } from '../branding/phone'
 import MfaConfiguration from './MfaConfiguration.vue'
-import { configurations } from './configuration'
+import { configFactor, configurations } from './configuration'
+import { TabsContent, TabsList, TabsRoot, TabsTrigger } from 'reka-ui'
+import { useTabQuery } from '../../ui/tabQuery'
 import { mfaUnavailable, useMfaScope } from './scope'
 const { t } = useI18n(),
   { api } = useServices(),
@@ -25,6 +27,10 @@ const names = [
   'webauthn-platform',
   'recovery-code',
 ] as const
+// Settings first, then one tab per factor, security keys leading.
+const factorTabs = ['webauthn-roaming', 'webauthn-platform', 'otp', 'sms', 'email', 'recovery-code', 'push-notification', 'duo'] as const
+const tab = useTabQuery(['settings', ...factorTabs] as const, 'settings')
+const factorConfigs = (name: string) => configurations.filter((c) => c.route !== 'phone/message-types' && configFactor(c) === name)
 const factors = ref<GuardianFactors>([]),
   policy = ref<GuardianPolicies[number] | ''>(''),
   showList = ref(false),
@@ -255,97 +261,103 @@ async function setFlag(name: 'mfa_show_factor_list_on_enrollment' | 'customize_m
       >{{ error }} <Button @click="load">{{ t('retry') }}</Button></Banner
     >
     <Spinner v-if="loading" />
-    <fieldset v-if="!loading && !unavailable" :disabled="busy" class="card stack border-0">
-      <legend>{{ t('mfa.factors') }}</legend>
-      <div v-for="name in names" :key="name" :data-factor="name" class="stack">
-        <label :for="'factor-' + name"
-          ><input
-            :id="'factor-' + name"
-            type="checkbox"
-            :disabled="name === 'sms' && !phoneReady && !voiceReady"
-            :checked="factors.some((f) => f.name === name && f.enabled)"
-            @change="toggle(name, $event)"
-          />
-          {{ t(`mfa.factorNames.${name}`) }}</label
-        >
-        <p v-if="name === 'sms' && !phoneReady && !voiceReady" class="muted">
-          {{ t('phone.providerRequired') }} {{ providerError }}
-        </p>
-        <p v-else class="muted">
-          {{ t(`mfa.${status(name)}`) }}
-          <span v-if="factors.some((f) => f.name === name && f.trial_expired)">{{ t('mfa.trialExpired') }}</span>
-        </p>
-      </div>
-      <Field id="webauthn-uv" :label="t('passkeys.uv')"><select id="webauthn-uv" :value="uv" :disabled="!uvReady" @change="setUV"><option v-for="value in ['discouraged', 'preferred', 'required']" :key="value" :value="value">{{ t(`passkeys.uvValues.${value}`) }}</option></select></Field>
-      <Banner v-if="platformAlone" kind="warn">{{ t('passkeys.platformWarning') }}</Banner>
-      <fieldset class="stack">
-        <legend>{{ t('phone.delivery') }}</legend>
-        <label
-          ><input
-            id="phone-sms"
-            type="checkbox"
-            :checked="messageTypes.includes('sms')"
-            :disabled="!phoneReady"
-            @change="setMessageType('sms', $event)"
-          />
-          {{ t('phone.text') }}</label
-        >
-        <label
-          ><input
-            id="phone-voice"
-            type="checkbox"
-            :checked="messageTypes.includes('voice')"
-            :disabled="!voiceReady"
-            @change="setMessageType('voice', $event)"
-          />
-          {{ t('phone.voice') }}</label
-        >
-        <Button variant="ghost" @click="load">{{ t('phone.refreshProvider') }}</Button>
-        <p v-if="!phoneReady && !voiceReady" class="muted">{{ t('phone.providerRequired') }}</p>
-        <p v-else-if="!voiceReady" class="muted">{{ t('phone.voiceUnavailable') }}</p>
-      </fieldset>
-      <fieldset class="stack">
-        <legend>{{ t('mfa.policy') }}</legend>
-        <label
-          v-for="p in [
-            { value: '', label: 'never' },
-            { value: 'all-applications', label: 'always' },
-            { value: 'confidence-score', label: 'adaptive' },
-          ]"
-          :key="p.value"
-          ><input type="radio" name="mfa-policy" :value="p.value" :checked="policy === p.value" @change="setPolicy" />
-          {{ t(`mfa.${p.label}`) }}</label
-        >
-        <p class="muted">{{ t('mfa.adaptiveNote') }}</p>
-      </fieldset>
-      <label for="mfa_show_factor_list_on_enrollment"
-        ><input
-          id="mfa_show_factor_list_on_enrollment"
-          type="checkbox"
-          :checked="showList"
-          @change="setFlag('mfa_show_factor_list_on_enrollment', $event)"
-        />
-        {{ t('mfa.showList') }}</label
-      >
-      <label for="customize_mfa_in_postlogin_action"
-        ><input
-          id="customize_mfa_in_postlogin_action"
-          type="checkbox"
-          :checked="customize"
-          @change="setFlag('customize_mfa_in_postlogin_action', $event)"
-        />
-        {{ t('mfa.customize') }}</label
-      >
-    </fieldset>
-    <details v-if="!loading && !unavailable" class="stack">
-      <summary>{{ t('phone.mfaSettings') }}</summary>
-      <MfaConfiguration
-        v-for="config in configurations.filter((item) => item.route !== 'phone/message-types')"
-        :key="config.route"
-        :tenant="tenant"
-        :config="config"
-      />
-    </details>
+    <TabsRoot v-if="!loading && !unavailable" v-model="tab">
+      <TabsList class="tabs flex-wrap" :aria-label="t('nav.mfa')">
+        <TabsTrigger class="tab" value="settings">{{ t('mfa.settingsTab') }}</TabsTrigger>
+        <TabsTrigger v-for="name in factorTabs" :key="name" class="tab" :value="name">{{ t(`mfa.factorNames.${name}`) }}</TabsTrigger>
+      </TabsList>
+      <TabsContent value="settings">
+        <fieldset :disabled="busy" class="card stack border-0">
+          <fieldset class="stack">
+            <legend>{{ t('mfa.policy') }}</legend>
+            <label
+              v-for="p in [
+                { value: '', label: 'never' },
+                { value: 'all-applications', label: 'always' },
+                { value: 'confidence-score', label: 'adaptive' },
+              ]"
+              :key="p.value"
+              ><input type="radio" name="mfa-policy" :value="p.value" :checked="policy === p.value" @change="setPolicy" />
+              {{ t(`mfa.${p.label}`) }}</label
+            >
+            <p class="muted">{{ t('mfa.adaptiveNote') }}</p>
+          </fieldset>
+          <label for="mfa_show_factor_list_on_enrollment"
+            ><input
+              id="mfa_show_factor_list_on_enrollment"
+              type="checkbox"
+              :checked="showList"
+              @change="setFlag('mfa_show_factor_list_on_enrollment', $event)"
+            />
+            {{ t('mfa.showList') }}</label
+          >
+          <label for="customize_mfa_in_postlogin_action"
+            ><input
+              id="customize_mfa_in_postlogin_action"
+              type="checkbox"
+              :checked="customize"
+              @change="setFlag('customize_mfa_in_postlogin_action', $event)"
+            />
+            {{ t('mfa.customize') }}</label
+          >
+          <Field id="webauthn-uv" :label="t('passkeys.uv')"><select id="webauthn-uv" :value="uv" :disabled="!uvReady" @change="setUV"><option v-for="value in ['discouraged', 'preferred', 'required']" :key="value" :value="value">{{ t(`passkeys.uvValues.${value}`) }}</option></select></Field>
+          <Banner v-if="platformAlone" kind="warn">{{ t('passkeys.platformWarning') }}</Banner>
+          <div><Button @click="load">{{ t('phone.refreshProvider') }}</Button></div>
+        </fieldset>
+      </TabsContent>
+      <TabsContent v-for="name in factorTabs" :key="name" :value="name">
+        <div class="stack">
+          <fieldset :disabled="busy" class="card stack border-0">
+            <div :data-factor="name" class="stack">
+              <label :for="'factor-' + name"
+                ><input
+                  :id="'factor-' + name"
+                  type="checkbox"
+                  :disabled="name === 'sms' && !phoneReady && !voiceReady"
+                  :checked="factors.some((f) => f.name === name && f.enabled)"
+                  @change="toggle(name, $event)"
+                />
+                {{ t(`mfa.factorNames.${name}`) }}</label
+              >
+              <p v-if="name === 'sms' && !phoneReady && !voiceReady" class="muted">
+                {{ t('phone.providerRequired') }} {{ providerError }}
+              </p>
+              <p v-else class="muted">
+                {{ t(`mfa.${status(name)}`) }}
+                <span v-if="factors.some((f) => f.name === name && f.trial_expired)">{{ t('mfa.trialExpired') }}</span>
+              </p>
+            </div>
+            <Banner v-if="name === 'webauthn-platform' && platformAlone" kind="warn">{{ t('passkeys.platformWarning') }}</Banner>
+            <fieldset v-if="name === 'sms'" class="stack">
+              <legend>{{ t('phone.delivery') }}</legend>
+              <label
+                ><input
+                  id="phone-sms"
+                  type="checkbox"
+                  :checked="messageTypes.includes('sms')"
+                  :disabled="!phoneReady"
+                  @change="setMessageType('sms', $event)"
+                />
+                {{ t('phone.text') }}</label
+              >
+              <label
+                ><input
+                  id="phone-voice"
+                  type="checkbox"
+                  :checked="messageTypes.includes('voice')"
+                  :disabled="!voiceReady"
+                  @change="setMessageType('voice', $event)"
+                />
+                {{ t('phone.voice') }}</label
+              >
+              <p v-if="!phoneReady && !voiceReady" class="muted">{{ t('phone.providerRequired') }}</p>
+              <p v-else-if="!voiceReady" class="muted">{{ t('phone.voiceUnavailable') }}</p>
+            </fieldset>
+          </fieldset>
+          <MfaConfiguration v-for="config in factorConfigs(name)" :key="config.route" :tenant="tenant" :config="config" />
+        </div>
+      </TabsContent>
+    </TabsRoot>
   </div>
   <Banner v-else kind="error">{{ t('unknownTenant') }}</Banner>
 </template>

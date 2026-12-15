@@ -58,7 +58,9 @@ const hr: Translated<MessageSchema> = {
     grant: "Pristupni ključ", devices: "Postavke uređaja", iosEnabled: "Konfiguriraj iOS", androidEnabled: "Konfiguriraj Android", iosTeam: "ID tima za iOS", iosBundle: "ID paketa za iOS", androidPackage: "Naziv paketa za Android", fingerprints: "Otisci SHA-256 certifikata za Android", fingerprintsHint: "Unesite jedan otisak po retku.",
   },
   phone: {
-    providers: "Davatelji telefonskih usluga", templates: "Telefonski predlošci", passwordlessEmail: "E-pošta bez lozinke", passwordlessSMS: "SMS bez lozinke",
+    emailProviderLink: "Postavke davatelja usluge e-pošte",
+    phoneProviderLink: "Postavke davatelja telefonskih usluga",
+    templates: "Telefonski predlošci",
     provider: "Davatelj usluge", custom: "Prilagođeni Action", disabled: "Onemogućeno", default: "Zadano davatelja usluge", text: "SMS", voice: "Glas",
     action: "Objavljeni Action", actionHint: "Spremanjem se veza okidača custom-phone-provider zamjenjuje ovim Actionom.", chooseAction: "Odaberite objavljeni telefonski Action",
     remove: "Izbriši davatelja usluge", removeConfirm: "Telefonska dostava zaustavit će se dok se ne konfigurira drugi davatelj usluge.",
@@ -70,11 +72,11 @@ const hr: Translated<MessageSchema> = {
     gateway: "SMS pristupnik", syntax: "Sintaksa predloška", macros: "Markdown s makronaredbama", forward: "Proslijedi podatke o zahtjevu", gatewayURL: "HTTPS URL pristupnika", audience: "Publika pristupnika", method: "Način autentifikacije pristupnika", subjectGateway: "Subjekt pristupnika", secretBase64: "Tajna pristupnika kodirana je u base64", secret: "Tajna pristupnika",
     testConnection: "Isprobaj spremljenu vezu", client: "ID klijenta", clientHint: "Koristite aplikaciju omogućenu za ovu vezu s dodjelom passwordless OTP.", sendType: "Pošalji", code: "Kod", link: "Čarobna poveznica",
     refreshProvider: "Osvježi dostupnost davatelja usluge",
-    mfaSettings: "Postavke davatelja usluge, predložaka i telefona",
     providerRequired: "Konfigurirajte omogućenog davatelja telefonskih usluga prije omogućavanja SMS-a ili glasa.", voiceUnavailable: "Konfigurirani davatelj usluge ne podržava glas.", identifier: "Identifikator telefonskog broja", identifierHint: "Omogućavanje provjerava sve postojeće telefonske brojeve i odbija nevaljane ili duplicirane identifikatore. Riješite navedene korisnike i pokušajte ponovno.",
     verified: "Telefon potvrđen", phoneChangeHint: "Promjena telefonskog broja uklanja potvrdu. Označite ga potvrđenim tek nakon neovisne provjere vlasništva.",
   },
   mfa: {
+    settingsTab: "Postavke",
     userTab: "MFA", factors: "Faktori", policy: "Zahtijevaj MFA", never: "Nikada", always: "Uvijek", adaptive: "Prilagodljivo",
     adaptiveNote: "Lokalno pravilo do Plana 40: prilagodljivi način zahtijeva provjeru uređaja koji za ovog korisnika nisu viđeni u posljednjih 30 dana.",
     showList: "Prikaži popis faktora pri registraciji", customize: "Prilagodi MFA u Actionima nakon prijave",
@@ -643,6 +645,9 @@ const hr: Translated<MessageSchema> = {
   },
   plannedTip: "{when}: {apis}",
   nav: {
+    passwordless: "Bez lozinke",
+    emailProvider: "Davatelj usluge e-pošte",
+    phoneProvider: "Davatelj telefonskih usluga",
     home: "Početna",
     forms: "Obrasci",
     applications: "Aplikacije",
@@ -1851,8 +1856,6 @@ const hr: Translated<MessageSchema> = {
   },
 
   emails: {
-    title: "Poruke e-pošte",
-    providerTab: "Davatelj usluge",
     templatesTab: "Predlošci",
     previewTab: "Pretpregled i test",
     loading: "Učitavanje postavki e-pošte…",
@@ -1927,6 +1930,7 @@ const hr: Translated<MessageSchema> = {
   },
 
   actions: {
+    editorNavigation: "Stranice akcije",
     startTemplate: "Započni iz predloška", blankTemplate: "Prazno", stripeTemplate: "Stripe korisnik (nakon prijave)", templateSecretsHint: "Unesite STRIPE_SECRET_KEY. STRIPE_API_BASE nije obavezan; ostavite prazno za Stripe.",
     invalidModuleDraft: "Nazivi modula dopuštaju 1–255 znakova; kod dopušta do 65 536 znakova.", moduleCodeHint: "Kod modula Node.js 22. {used} od 65 536 znakova.",
     modules: "Moduli", moduleEditor: "Uređivač modula", createModule: "Stvori modul", modulesHint: "Objavite zajednički kod i prikvačite objavljenu verziju u svakom Actionu.", noModules: "Još nema modula.",

@@ -177,7 +177,7 @@ async function send() {
 </script>
 <template>
   <section v-if="tenant" class="stack max-w-3xl">
-    <h1>{{ t('phone.providers') }}</h1>
+    <h1>{{ t('nav.phoneProvider') }}</h1>
     <Banner v-if="tenant.seeded" kind="warn">{{ t('seededBanner') }}</Banner>
     <Banner v-if="error" kind="error"
       >{{ error }} <Button v-if="failed" @click="load">{{ t('retry') }}</Button></Banner

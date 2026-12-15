@@ -58,7 +58,9 @@ const bg: Translated<MessageSchema> = {
     grant: "Ключ за достъп", devices: "Настройки на устройството", iosEnabled: "Конфигуриране на iOS", androidEnabled: "Конфигуриране на Android", iosTeam: "ID на екипа в iOS", iosBundle: "ID на пакета в iOS", androidPackage: "Име на пакета за Android", fingerprints: "SHA-256 отпечатъци на сертификати за Android", fingerprintsHint: "Въведете по един отпечатък на ред.",
   },
   phone: {
-    providers: "Телефонни доставчици", templates: "Телефонни шаблони", passwordlessEmail: "Имейл без парола", passwordlessSMS: "SMS без парола",
+    emailProviderLink: "Настройки на доставчика на имейл",
+    phoneProviderLink: "Настройки на телефонния доставчик",
+    templates: "Телефонни шаблони",
     provider: "Доставчик", custom: "Персонализирано действие", disabled: "Изключено", default: "По подразбиране за доставчика", text: "SMS", voice: "Глас",
     action: "Внедрено действие", actionHint: "Записването заменя обвързването на тригера custom-phone-provider с това действие.", chooseAction: "Изберете внедрено телефонно действие",
     remove: "Изтриване на доставчик", removeConfirm: "Доставянето по телефон ще спре, докато не бъде конфигуриран друг доставчик.",
@@ -70,11 +72,11 @@ const bg: Translated<MessageSchema> = {
     gateway: "SMS шлюз", syntax: "Синтаксис на шаблона", macros: "Markdown с макроси", forward: "Препращане на информацията за заявката", gatewayURL: "HTTPS URL на шлюза", audience: "Аудитория на шлюза", method: "Метод за удостоверяване на шлюза", subjectGateway: "Субект на шлюза", secretBase64: "Тайната на шлюза е кодирана с base64", secret: "Тайна на шлюза",
     testConnection: "Изпробване на записаната връзка", client: "ID на клиента", clientHint: "Използвайте приложение, активирано за тази връзка, с предоставяне на OTP без парола.", sendType: "Изпращане", code: "Код", link: "Връзка за директен вход",
     refreshProvider: "Обновяване на наличността на доставчиците",
-    mfaSettings: "Настройки на доставчика, шаблона и телефона",
     providerRequired: "Конфигурирайте активен телефонен доставчик, преди да активирате SMS или глас.", voiceUnavailable: "Конфигурираният доставчик не поддържа глас.", identifier: "Идентификатор с телефонен номер", identifierHint: "Активирането проверява всеки съществуващ телефонен номер и отхвърля невалидни или дублирани идентификатори. Отстранете проблемите с изброените потребители и опитайте отново.",
     verified: "Телефонът е потвърден", phoneChangeHint: "Промяната на телефонния номер премахва потвърждението. Отбелязвайте го като потвърден само след независима проверка на собствеността.",
   },
   mfa: {
+    settingsTab: "Настройки",
     userTab: "MFA", factors: "Фактори", policy: "Изискване на MFA", never: "Никога", always: "Винаги", adaptive: "Адаптивно",
     adaptiveNote: "Локално правило до План 40: адаптивният режим изисква проверка на устройства, които не са използвани от този потребител през последните 30 дни.",
     showList: "Показване на списъка с фактори при регистрация", customize: "Персонализиране на MFA в действията след вход",
@@ -643,6 +645,9 @@ const bg: Translated<MessageSchema> = {
   },
   plannedTip: "{when}: {apis}",
   nav: {
+    passwordless: "Без парола",
+    emailProvider: "Доставчик на имейл",
+    phoneProvider: "Телефонен доставчик",
     home: "Начало",
     forms: "Формуляри",
     applications: "Приложения",
@@ -1851,8 +1856,6 @@ const bg: Translated<MessageSchema> = {
   },
 
   emails: {
-    title: "Имейли",
-    providerTab: "Доставчик",
     templatesTab: "Шаблони",
     previewTab: "Преглед и тест",
     loading: "Зареждане на настройките за имейл…",
@@ -1927,6 +1930,7 @@ const bg: Translated<MessageSchema> = {
   },
 
   actions: {
+    editorNavigation: "Страници на действието",
     startTemplate: "Започнете от шаблон", blankTemplate: "Празен", stripeTemplate: "Клиент на Stripe (след вход)", templateSecretsHint: "Въведете STRIPE_SECRET_KEY. STRIPE_API_BASE е незадължителен; оставете празно за Stripe.",
     invalidModuleDraft: "Имената на модулите позволяват 1–255 знака; кодът позволява до 65 536 знака.", moduleCodeHint: "Код на модул за Node.js 22. {used} от 65 536 знака.",
     modules: "Модули", moduleEditor: "Редактор на модули", createModule: "Създаване на модул", modulesHint: "Публикувайте споделен код и фиксирайте публикувана версия във всяко действие.", noModules: "Все още няма модули.",

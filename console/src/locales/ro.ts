@@ -58,7 +58,9 @@ const ro: Translated<MessageSchema> = {
     grant: "Cheie de acces", devices: "Setările dispozitivului", iosEnabled: "Configurați iOS", androidEnabled: "Configurați Android", iosTeam: "ID echipă iOS", iosBundle: "ID pachet iOS", androidPackage: "Nume pachet Android", fingerprints: "Amprentele SHA-256 ale certificatului Android", fingerprintsHint: "Introduceți câte o amprentă pe linie.",
   },
   phone: {
-    providers: "Furnizori de telefonie", templates: "Șabloane pentru telefonie", passwordlessEmail: "E-mail fără parolă", passwordlessSMS: "SMS fără parolă",
+    emailProviderLink: "Setările furnizorului de e-mail",
+    phoneProviderLink: "Setările furnizorului de telefonie",
+    templates: "Șabloane pentru telefonie",
     provider: "Furnizor", custom: "Action personalizată", disabled: "Dezactivat", default: "Valoarea implicită a furnizorului", text: "SMS", voice: "Voce",
     action: "Action implementată", actionHint: "Salvarea înlocuiește asocierea declanșatorului custom-phone-provider cu această Action.", chooseAction: "Alegeți o Action de telefonie implementată",
     remove: "Ștergeți furnizorul", removeConfirm: "Livrarea prin telefonie se va opri până la configurarea altui furnizor.",
@@ -70,11 +72,11 @@ const ro: Translated<MessageSchema> = {
     gateway: "Gateway SMS", syntax: "Sintaxa șablonului", macros: "Markdown cu macrocomenzi", forward: "Redirecționați informațiile cererii", gatewayURL: "URL HTTPS al gateway-ului", audience: "Audiența gateway-ului", method: "Metoda de autentificare a gateway-ului", subjectGateway: "Subiectul gateway-ului", secretBase64: "Secretul gateway-ului este codificat base64", secret: "Secretul gateway-ului",
     testConnection: "Încercați conexiunea salvată", client: "ID client", clientHint: "Folosiți o aplicație activată pentru această conexiune cu autorizarea OTP fără parolă.", sendType: "Trimiteți", code: "Cod", link: "Legătură magică",
     refreshProvider: "Actualizați disponibilitatea furnizorului",
-    mfaSettings: "Setări pentru furnizor, șablon și telefonie",
     providerRequired: "Configurați un furnizor de telefonie activat înainte de activarea SMS sau a vocii.", voiceUnavailable: "Furnizorul configurat nu acceptă voce.", identifier: "Identificator de număr de telefon", identifierHint: "Activarea validează toate numerele de telefon existente și refuză identificatorii invalizi sau duplicați. Rezolvați problemele utilizatorilor enumerați și încercați din nou.",
     verified: "Telefon verificat", phoneChangeHint: "Modificarea numărului de telefon anulează verificarea. Marcați-l ca verificat numai după verificarea independentă a deținerii.",
   },
   mfa: {
+    settingsTab: "Setări",
     userTab: "MFA", factors: "Factori", policy: "Impuneți MFA", never: "Niciodată", always: "Întotdeauna", adaptive: "Adaptiv",
     adaptiveNote: "Regulă locală până la Planul 40: modul adaptiv solicită verificarea dispozitivelor neîntâlnite pentru acest utilizator în ultimele 30 de zile.",
     showList: "Afișați lista factorilor la înrolare", customize: "Personalizați MFA în Actions de după autentificare",
@@ -643,6 +645,9 @@ const ro: Translated<MessageSchema> = {
   },
   plannedTip: "{when}: {apis}",
   nav: {
+    passwordless: "Fără parolă",
+    emailProvider: "Furnizor de e-mail",
+    phoneProvider: "Furnizor de telefonie",
     home: "Acasă",
     forms: "Formulare",
     applications: "Aplicații",
@@ -1851,8 +1856,6 @@ const ro: Translated<MessageSchema> = {
   },
 
   emails: {
-    title: "E-mailuri",
-    providerTab: "Furnizor",
     templatesTab: "Șabloane",
     previewTab: "Previzualizare și testare",
     loading: "Se încarcă setările de e-mail…",
@@ -1927,6 +1930,7 @@ const ro: Translated<MessageSchema> = {
   },
 
   actions: {
+    editorNavigation: "Paginile acțiunii",
     startTemplate: "Pornește de la un șablon", blankTemplate: "Gol", stripeTemplate: "Client Stripe (după autentificare)", templateSecretsHint: "Introduceți STRIPE_SECRET_KEY. STRIPE_API_BASE este opțional; lăsați gol pentru Stripe.",
     invalidModuleDraft: "Numele modulelor permit 1–255 de caractere; codul permite cel mult 65.536 de caractere.", moduleCodeHint: "Cod de modul Node.js 22. {used} din 65.536 de caractere.",
     modules: "Module", moduleEditor: "Editor de module", createModule: "Creați un modul", modulesHint: "Publicați cod partajat și fixați o versiune publicată în fiecare Action.", noModules: "Nu există încă module.",

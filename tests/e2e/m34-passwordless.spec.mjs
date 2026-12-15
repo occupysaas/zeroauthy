@@ -474,13 +474,13 @@ test("operator phone console responses and Action execution logs contain no clea
     await submit(page);
     await page.waitForURL(/\/admin\/t\//);
     await page.goto(
-      "https://system.e2e.test/admin/t/passwordless/phone-providers",
+      "https://system.e2e.test/admin/t/passwordless/phone-provider",
     );
     await page.waitForLoadState("networkidle");
     const { emailConnection } = await state();
     const recipient = "operator-try34@e2e.local";
     const before = await mailCheckpoint();
-    await page.goto("https://system.e2e.test/admin/t/passwordless/passwordless/email");
+    await page.goto("https://system.e2e.test/admin/t/passwordless/passwordless?tab=email");
     await page.fill("#passwordless-client", "m34-spa");
     await page.fill("#passwordless-to", recipient);
     const response = page.waitForResponse(

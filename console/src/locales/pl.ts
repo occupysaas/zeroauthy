@@ -59,7 +59,9 @@ const pl: Translated<MessageSchema> = {
     grant: "Klucz dostępu", devices: "Ustawienia urządzenia", iosEnabled: "Skonfiguruj iOS", androidEnabled: "Skonfiguruj Androida", iosTeam: "Identyfikator zespołu iOS", iosBundle: "Identyfikator pakietu iOS", androidPackage: "Nazwa pakietu Androida", fingerprints: "Odciski palców certyfikatu Androida SHA-256", fingerprintsHint: "Wprowadź jeden odcisk palca w każdym wierszu.",
   },
   phone: {
-    providers: "Dostawcy telefonii", templates: "Szablony telefonów", passwordlessEmail: "E-mail bez hasła", passwordlessSMS: "SMS-y bez hasła",
+    emailProviderLink: "Ustawienia dostawcy poczty e-mail",
+    phoneProviderLink: "Ustawienia dostawcy telefonii",
+    templates: "Szablony telefonów",
     provider: "Dostawca", custom: "Akcja niestandardowa", disabled: "Niepełnosprawny", default: "Domyślny dostawca", text: "SMS", voice: "Głos",
     action: "Wdrożona akcja", actionHint: "Zapisanie powoduje zastąpienie powiązania wyzwalacza custom-phone-provider tą akcją.", chooseAction: "Wybierz wdrożoną akcję telefonu",
     remove: "Usuń dostawcę", removeConfirm: "Dostarczanie telefonu zostanie wstrzymane do czasu skonfigurowania innego dostawcy.",
@@ -71,11 +73,11 @@ const pl: Translated<MessageSchema> = {
     gateway: "Bramka SMS", syntax: "Składnia szablonu", macros: "Markdown z makrami", forward: "Przekaż informacje dotyczące żądania", gatewayURL: "Adres URL HTTPS bramy", audience: "Publiczność bramy", method: "Metoda uwierzytelniania bramy", subjectGateway: "Temat bramy", secretBase64: "Sekret bramy jest zakodowany w formacie base64", secret: "Sekret bramy",
     testConnection: "Spróbuj zapisanego połączenia", client: "Identyfikator klienta", clientHint: "Proszę użyć aplikacji obsługującej to połączenie z zezwoleniem OTP bez hasła.", sendType: "Wyślij", code: "Kod", link: "Magiczne połączenie",
     refreshProvider: "Odśwież dostępność dostawcy",
-    mfaSettings: "Ustawienia dostawcy, szablonu i telefonu",
     providerRequired: "Przed włączeniem wiadomości SMS lub połączeń głosowych skonfiguruj włączonego operatora telefonii.", voiceUnavailable: "Skonfigurowany dostawca nie obsługuje głosu.", identifier: "Identyfikator numeru telefonu", identifierHint: "Włączenie sprawdza każdy istniejący numer telefonu i odrzuca nieprawidłowe lub zduplikowane identyfikatory. Rozwiąż listę użytkowników i spróbuj ponownie.",
     verified: "Telefon zweryfikowany", phoneChangeHint: "Zmiana numeru telefonu kasuje weryfikację. Oznacz go jako zweryfikowany dopiero po niezależnym sprawdzeniu własności.",
   },
   mfa: {
+    settingsTab: "Ustawienia",
     userTab: "MFA", factors: "Czynniki", policy: "Wymagaj MSZ", never: "Nigdy", always: "Zawsze", adaptive: "Adaptacyjny",
     adaptiveNote: "Reguła lokalna do Planu 40: Wyzwania adaptacyjne, urządzenia, których ten użytkownik nie widział w ciągu ostatnich 30 dni.",
     showList: "Pokaż listę czynników podczas rejestracji", customize: "Dostosuj MFA w akcjach post-login",
@@ -645,6 +647,9 @@ const pl: Translated<MessageSchema> = {
   },
   plannedTip: "{when}: {apis}",
   nav: {
+    passwordless: "Bez hasła",
+    emailProvider: "Dostawca poczty e-mail",
+    phoneProvider: "Dostawca telefonii",
     home: "Dom",
     forms: "Formularze",
     applications: "Aplikacje",
@@ -1853,8 +1858,6 @@ const pl: Translated<MessageSchema> = {
   },
 
   emails: {
-    title: "E-maile",
-    providerTab: "Dostawca",
     templatesTab: "Szablony",
     previewTab: "Podgląd i test",
     loading: "Ładowanie ustawień poczty e-mail…",
@@ -1929,6 +1932,7 @@ const pl: Translated<MessageSchema> = {
   },
 
   actions: {
+    editorNavigation: "Strony akcji",
     startTemplate: "Zacznij od szablonu", blankTemplate: "Pusty", stripeTemplate: "Klient Stripe (po zalogowaniu)", templateSecretsHint: "Wpisz STRIPE_SECRET_KEY. STRIPE_API_BASE jest opcjonalny; pozostaw puste, aby użyć Stripe.",
     invalidModuleDraft: "Nazwy modułów dopuszczają długość od 1 do 255 znaków; kod dopuszcza maksymalnie 65 536 znaków.", moduleCodeHint: "Kod modułu dla Node.js 22. {used} z 65 536 znaków.",
     modules: "Moduły", moduleEditor: "Edytor modułów", createModule: "Utwórz moduł", modulesHint: "Opublikuj udostępniony kod i przypnij opublikowaną wersję w każdej akcji.", noModules: "Nie ma jeszcze modułów.",

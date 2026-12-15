@@ -59,7 +59,9 @@ const it: Translated<MessageSchema> = {
     grant: "Passkey", devices: "Impostazioni del dispositivo", iosEnabled: "Configura iOS", androidEnabled: "Configura Android", iosTeam: "ID squadra iOS", iosBundle: "ID pacchetto iOS", androidPackage: "Nome del pacchetto Android", fingerprints: "Impronte digitali del certificato Android SHA-256", fingerprintsHint: "Inserisca un'impronta digitale per riga.",
   },
   phone: {
-    providers: "Operatori telefonici", templates: "Modelli di telefono", passwordlessEmail: "E-mail senza password", passwordlessSMS: "SMS senza password",
+    emailProviderLink: "Impostazioni del provider di posta elettronica",
+    phoneProviderLink: "Impostazioni dell'operatore telefonico",
+    templates: "Modelli di telefono",
     provider: "Fornitore", custom: "Azione personalizzata", disabled: "Disabilitato", default: "Impostazione predefinita del fornitore", text: "SMS", voice: "Voce",
     action: "Azione schierata", actionHint: "Il salvataggio sostituisce l'associazione del trigger custom-phone-provider con questa azione.", chooseAction: "Scelga un'azione del telefono distribuito",
     remove: "Elimina fornitore", removeConfirm: "La consegna telefonica verrà interrotta finché non verrà configurato un altro provider.",
@@ -71,11 +73,11 @@ const it: Translated<MessageSchema> = {
     gateway: "Gateway SMS", syntax: "Sintassi del modello", macros: "Ribasso con le macro", forward: "Inoltra richiesta informazioni", gatewayURL: "URL HTTPS del gateway", audience: "Pubblico di passaggio", method: "Metodo di autenticazione del gateway", subjectGateway: "Oggetto del gateway", secretBase64: "Il segreto del gateway è codificato in base64", secret: "Segreto del passaggio",
     testConnection: "Prova la connessione salvata", client: "ID client", clientHint: "Utilizzi un'applicazione abilitata per questa connessione con la concessione OTP senza password.", sendType: "Invia", code: "Codice", link: "Collegamento magico",
     refreshProvider: "Aggiorna la disponibilità del fornitore",
-    mfaSettings: "Impostazioni del provider, del modello e del telefono",
     providerRequired: "Configura un provider telefonico abilitato prima di abilitare SMS o voce.", voiceUnavailable: "Il provider configurato non supporta la voce.", identifier: "Identificatore del numero di telefono", identifierHint: "L'abilitazione convalida ogni numero di telefono esistente e rifiuta identificatori non validi o duplicati. Risolvi gli utenti elencati e riprova.",
     verified: "Telefono verificato", phoneChangeHint: "La modifica del numero di telefono annulla la verifica. Contrassegnalo come verificato solo dopo aver verificato in modo indipendente la proprietà.",
   },
   mfa: {
+    settingsTab: "Impostazioni",
     userTab: "MFA", factors: "Fattori", policy: "Richiedi l'AMF", never: "Mai", always: "Sempre", adaptive: "Adattivo",
     adaptiveNote: "Regola locale fino al Piano 40: Adaptive sfida i dispositivi non visti da questo utente negli ultimi 30 giorni.",
     showList: "Mostra l'elenco dei fattori al momento della registrazione", customize: "Personalizza l'MFA nelle azioni post-login",
@@ -645,6 +647,9 @@ const it: Translated<MessageSchema> = {
   },
   plannedTip: "{when}: {apis}",
   nav: {
+    passwordless: "Senza password",
+    emailProvider: "Provider di posta elettronica",
+    phoneProvider: "Operatore telefonico",
     home: "Pagina iniziale",
     forms: "Forme",
     applications: "Applicazioni",
@@ -1853,8 +1858,6 @@ const it: Translated<MessageSchema> = {
   },
 
   emails: {
-    title: "E-mail",
-    providerTab: "Fornitore",
     templatesTab: "Modelli",
     previewTab: "Anteprima e prova",
     loading: "Caricamento delle impostazioni e-mail…",
@@ -1929,6 +1932,7 @@ const it: Translated<MessageSchema> = {
   },
 
   actions: {
+    editorNavigation: "Pagine dell'azione",
     startTemplate: "Inizia da un modello", blankTemplate: "Vuoto", stripeTemplate: "Cliente Stripe (dopo l’accesso)", templateSecretsHint: "Inserisci STRIPE_SECRET_KEY. STRIPE_API_BASE è facoltativo; lascialo vuoto per usare Stripe.",
     invalidModuleDraft: "I nomi dei moduli consentono da 1 a 255 caratteri; il codice consente fino a 65.536 caratteri.", moduleCodeHint: "Codice del modulo per Node.js 22. {used} di 65.536 caratteri.",
     modules: "Moduli", moduleEditor: "Editor del modulo", createModule: "Crea modulo", modulesHint: "Pubblica codice condiviso e aggiungi una versione pubblicata in ciascuna azione.", noModules: "Nessun modulo ancora.",

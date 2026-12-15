@@ -58,7 +58,9 @@ const id: Translated<MessageSchema> = {
     grant: "Kunci sandi", devices: "Pengaturan Perangkat", iosEnabled: "Konfigurasikan iOS", androidEnabled: "Konfigurasikan Android", iosTeam: "ID tim iOS", iosBundle: "ID bundel iOS", androidPackage: "Nama paket Android", fingerprints: "Sidik jari sertifikat SHA-256 Android", fingerprintsHint: "Masukkan satu sidik jari per baris.",
   },
   phone: {
-    providers: "Penyedia telepon", templates: "Templat telepon", passwordlessEmail: "Email tanpa kata sandi", passwordlessSMS: "SMS tanpa kata sandi",
+    emailProviderLink: "Pengaturan penyedia email",
+    phoneProviderLink: "Pengaturan penyedia telepon",
+    templates: "Templat telepon",
     provider: "Penyedia", custom: "Action Kustom", disabled: "Nonaktif", default: "Bawaan penyedia", text: "SMS", voice: "Suara",
     action: "Action yang diterapkan", actionHint: "Menyimpan akan mengganti pengikatan pemicu custom-phone-provider dengan Action ini.", chooseAction: "Pilih Action telepon yang telah diterapkan",
     remove: "Hapus penyedia", removeConfirm: "Pengiriman telepon akan berhenti hingga penyedia lain dikonfigurasikan.",
@@ -70,11 +72,11 @@ const id: Translated<MessageSchema> = {
     gateway: "Gateway SMS", syntax: "Sintaks templat", macros: "Markdown dengan makro", forward: "Teruskan informasi permintaan", gatewayURL: "URL HTTPS gateway", audience: "Audience gateway", method: "Metode autentikasi gateway", subjectGateway: "Subjek gateway", secretBase64: "Rahasia gateway dikodekan dengan base64", secret: "Rahasia gateway",
     testConnection: "Coba koneksi tersimpan", client: "ID klien", clientHint: "Gunakan aplikasi yang diaktifkan untuk koneksi ini dengan grant OTP tanpa kata sandi.", sendType: "Kirim", code: "Kode", link: "Tautan ajaib",
     refreshProvider: "Muat ulang ketersediaan penyedia",
-    mfaSettings: "Pengaturan penyedia, templat, dan telepon",
     providerRequired: "Konfigurasikan penyedia telepon aktif sebelum mengaktifkan SMS atau suara.", voiceUnavailable: "Penyedia yang dikonfigurasikan tidak mendukung suara.", identifier: "Pengidentifikasi nomor telepon", identifierHint: "Mengaktifkan akan memvalidasi setiap nomor telepon yang ada dan menolak pengidentifikasi yang tidak valid atau duplikat. Selesaikan masalah pengguna yang tercantum dan coba lagi.",
     verified: "Telepon terverifikasi", phoneChangeHint: "Mengubah nomor telepon menghapus verifikasi. Tandai sebagai terverifikasi hanya setelah memeriksa kepemilikan secara independen.",
   },
   mfa: {
+    settingsTab: "Pengaturan",
     userTab: "MFA", factors: "Faktor", policy: "Wajibkan MFA", never: "Tidak pernah", always: "Selalu", adaptive: "Adaptif",
     adaptiveNote: "Aturan lokal hingga Plan 40: Adaptif meminta verifikasi perangkat yang belum terlihat untuk pengguna ini dalam 30 hari terakhir.",
     showList: "Tampilkan daftar faktor saat pendaftaran", customize: "Sesuaikan MFA dalam Actions setelah masuk",
@@ -643,6 +645,9 @@ const id: Translated<MessageSchema> = {
   },
   plannedTip: "{when}: {apis}",
   nav: {
+    passwordless: "Tanpa kata sandi",
+    emailProvider: "Penyedia email",
+    phoneProvider: "Penyedia telepon",
     home: "Beranda",
     forms: "Formulir",
     applications: "Aplikasi",
@@ -1851,8 +1856,6 @@ const id: Translated<MessageSchema> = {
   },
 
   emails: {
-    title: "Email",
-    providerTab: "Penyedia",
     templatesTab: "Templat",
     previewTab: "Pratinjau dan uji coba",
     loading: "Memuat pengaturan email…",
@@ -1927,6 +1930,7 @@ const id: Translated<MessageSchema> = {
   },
 
   actions: {
+    editorNavigation: "Halaman tindakan",
     startTemplate: "Mulai dari templat", blankTemplate: "Kosong", stripeTemplate: "Pelanggan Stripe (setelah masuk)", templateSecretsHint: "Masukkan STRIPE_SECRET_KEY. STRIPE_API_BASE opsional; biarkan kosong untuk menggunakan Stripe.",
     invalidModuleDraft: "Nama modul mengizinkan 1–255 karakter; kode mengizinkan hingga 65.536 karakter.", moduleCodeHint: "Kode modul Node.js 22. {used} dari 65.536 karakter.",
     modules: "Modul", moduleEditor: "Editor modul", createModule: "Buat modul", modulesHint: "Publikasikan kode bersama dan sematkan versi yang dipublikasikan dalam setiap Action.", noModules: "Belum ada modul.",

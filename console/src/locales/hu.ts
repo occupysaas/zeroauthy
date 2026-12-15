@@ -58,7 +58,9 @@ const hu: Translated<MessageSchema> = {
     grant: "Hozzáférési kulcs", devices: "Eszközbeállítások", iosEnabled: "iOS beállítása", androidEnabled: "Android beállítása", iosTeam: "iOS-csapatazonosító", iosBundle: "iOS-csomagazonosító", androidPackage: "Android-csomagnév", fingerprints: "Android SHA-256 tanúsítvány-ujjlenyomatok", fingerprintsHint: "Soronként egy ujjlenyomatot adjon meg.",
   },
   phone: {
-    providers: "Telefonszolgáltatók", templates: "Telefonsablonok", passwordlessEmail: "Jelszó nélküli e-mail", passwordlessSMS: "Jelszó nélküli SMS",
+    emailProviderLink: "E-mail-szolgáltató beállításai",
+    phoneProviderLink: "Telefonszolgáltató beállításai",
+    templates: "Telefonsablonok",
     provider: "Szolgáltató", custom: "Egyéni Action", disabled: "Letiltva", default: "Szolgáltatói alapérték", text: "SMS", voice: "Hang",
     action: "Üzembe helyezett Action", actionHint: "A mentés a custom-phone-provider eseményindító kötését erre az Actionre cseréli.", chooseAction: "Válasszon üzembe helyezett telefonos Actiont",
     remove: "Szolgáltató törlése", removeConfirm: "A telefonos kézbesítés leáll, amíg másik szolgáltatót nem állít be.",
@@ -70,11 +72,11 @@ const hu: Translated<MessageSchema> = {
     gateway: "SMS-átjáró", syntax: "Sablonszintaxis", macros: "Markdown makrókkal", forward: "Kérésadatok továbbítása", gatewayURL: "Az átjáró HTTPS URL-je", audience: "Az átjáró célközönsége", method: "Az átjáró hitelesítési módja", subjectGateway: "Az átjáró alanya", secretBase64: "Az átjárótitok base64-kódolt", secret: "Átjárótitok",
     testConnection: "Mentett kapcsolat kipróbálása", client: "Ügyfélazonosító", clientHint: "Használjon ehhez a kapcsolathoz engedélyezett alkalmazást a jelszó nélküli OTP-engedélyezéssel.", sendType: "Küldés", code: "Kód", link: "Varázshivatkozás",
     refreshProvider: "Szolgáltatói elérhetőség frissítése",
-    mfaSettings: "Szolgáltató-, sablon- és telefonbeállítások",
     providerRequired: "Az SMS vagy hang engedélyezése előtt állítson be engedélyezett telefonszolgáltatót.", voiceUnavailable: "A beállított szolgáltató nem támogatja a hangot.", identifier: "Telefonszám-azonosító", identifierHint: "Az engedélyezés minden meglévő telefonszámot ellenőriz, és elutasítja az érvénytelen vagy ismétlődő azonosítókat. Rendezze a felsorolt felhasználók problémáit, majd próbálja újra.",
     verified: "Telefon ellenőrizve", phoneChangeHint: "A telefonszám módosítása törli az ellenőrzést. Csak a tulajdonjog független ellenőrzése után jelölje ellenőrzöttnek.",
   },
   mfa: {
+    settingsTab: "Beállítások",
     userTab: "MFA", factors: "Tényezők", policy: "MFA megkövetelése", never: "Soha", always: "Mindig", adaptive: "Adaptív",
     adaptiveNote: "Helyi szabály a 40. tervig: az adaptív mód ellenőrzést kér azoktól az eszközöktől, amelyeket a felhasználónál az elmúlt 30 napban nem láttak.",
     showList: "Tényezőlista megjelenítése regisztráláskor", customize: "MFA testreszabása bejelentkezés utáni Actions használatával",
@@ -643,6 +645,9 @@ const hu: Translated<MessageSchema> = {
   },
   plannedTip: "{when}: {apis}",
   nav: {
+    passwordless: "Jelszó nélkül",
+    emailProvider: "E-mail-szolgáltató",
+    phoneProvider: "Telefonszolgáltató",
     home: "Kezdőlap",
     forms: "Űrlapok",
     applications: "Alkalmazások",
@@ -1851,8 +1856,6 @@ const hu: Translated<MessageSchema> = {
   },
 
   emails: {
-    title: "E-mailek",
-    providerTab: "Szolgáltató",
     templatesTab: "Sablonok",
     previewTab: "Előnézet és teszt",
     loading: "E-mail-beállítások betöltése…",
@@ -1927,6 +1930,7 @@ const hu: Translated<MessageSchema> = {
   },
 
   actions: {
+    editorNavigation: "Művelet oldalai",
     startTemplate: "Kezdés sablonból", blankTemplate: "Üres", stripeTemplate: "Stripe-ügyfél (bejelentkezés után)", templateSecretsHint: "Adja meg a STRIPE_SECRET_KEY értékét. A STRIPE_API_BASE opcionális; a Stripe használatához hagyja üresen.",
     invalidModuleDraft: "A modulnevek 1–255 karakteresek lehetnek; a kód legfeljebb 65 536 karakter lehet.", moduleCodeHint: "Node.js 22-modulkód. {used} / 65 536 karakter.",
     modules: "Modulok", moduleEditor: "Modulszerkesztő", createModule: "Modul létrehozása", modulesHint: "Tegyen közzé megosztott kódot, és rögzítsen egy közzétett verziót minden Action műveletben.", noModules: "Még nincsenek modulok.",

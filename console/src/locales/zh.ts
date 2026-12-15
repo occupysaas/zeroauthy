@@ -59,7 +59,9 @@ const zh: MessageSchema = {
     grant: "通行密钥", devices: "设备设置", iosEnabled: "配置iOS", androidEnabled: "配置安卓", iosTeam: "iOS 团队 ID", iosBundle: "iOS 捆绑 ID", androidPackage: "安卓包名", fingerprints: "Android SHA-256 证书指纹", fingerprintsHint: "每行输入一个指纹。",
   },
   phone: {
-    providers: "电话提供商", templates: "电话模板", passwordlessEmail: "无密码电子邮件", passwordlessSMS: "无密码 SMS",
+    emailProviderLink: "电子邮件提供商设置",
+    phoneProviderLink: "电话提供商设置",
+    templates: "电话模板",
     provider: "提供者", custom: "自定义操作", disabled: "已禁用", default: "提供商默认值", text: "SMS", voice: "语音",
     action: "部署行动", actionHint: "保存将用此操作替换自定义电话提供商触发器绑定。", chooseAction: "选择已部署的电话操作",
     remove: "删除提供商", removeConfirm: "电话传送将停止，直到配置另一个提供商。",
@@ -71,11 +73,11 @@ const zh: MessageSchema = {
     gateway: "SMS 网关", syntax: "模板语法", macros: "带有宏的 Markdown", forward: "转发请求信息", gatewayURL: "网关 HTTPS URL", audience: "网关观众", method: "网关认证方式", subjectGateway: "网关主题", secretBase64: "网关秘密采用 Base64 编码", secret: "网关秘密",
     testConnection: "尝试保存的连接", client: "客户ID", clientHint: "使用为此连接启用且具有无密码 OTP 授权的应用程序。", sendType: "发送", code: "代码", link: "魔法链接",
     refreshProvider: "刷新提供商可用性",
-    mfaSettings: "提供商、模板和电话设置",
     providerRequired: "在启用 SMS 或语音之前配置已启用的电话提供商。", voiceUnavailable: "配置的提供商不支持语音。", identifier: "电话号码标识符", identifierHint: "启用会验证每个现有电话号码并拒绝无效或重复的标识符。解析列出的用户并重试。",
     verified: "电话已验证", phoneChangeHint: "更改电话号码可清除验证。仅在独立检查所有权后才将其标记为已验证。",
   },
   mfa: {
+    settingsTab: "设置",
     userTab: "MFA", factors: "因素", policy: "需要MFA", never: "从来没有", always: "总是", adaptive: "自适应",
     adaptiveNote: "计划 40 完成前的本地规则：自适应 MFA 会对该用户在过去 30 天内未使用过的设备要求额外验证。",
     showList: "显示注册时的因素列表", customize: "在登录后操作中自定义 MFA",
@@ -645,6 +647,9 @@ const zh: MessageSchema = {
   },
   plannedTip: "{when}: {apis}",
   nav: {
+    passwordless: "无密码",
+    emailProvider: "电子邮件提供商",
+    phoneProvider: "电话提供商",
     home: "首页",
     forms: "表格",
     applications: "应用程序",
@@ -1853,8 +1858,6 @@ const zh: MessageSchema = {
   },
 
   emails: {
-    title: "电子邮件",
-    providerTab: "提供者",
     templatesTab: "模板",
     previewTab: "预览和测试",
     loading: "正在加载电子邮件设置...",
@@ -1929,6 +1932,7 @@ const zh: MessageSchema = {
   },
 
   actions: {
+    editorNavigation: "操作页面",
     startTemplate: "从模板开始", blankTemplate: "空白", stripeTemplate: "Stripe 客户（登录后）", templateSecretsHint: "请输入 STRIPE_SECRET_KEY。STRIPE_API_BASE 为可选项；留空以使用 Stripe。",
     invalidModuleDraft: "模块名称允许 1–255 个字符；代码最多允许 65,536 个字符。", moduleCodeHint: "Node.js 22个模块代码。 {used} 共 65,536 个字符。",
     modules: "模块", moduleEditor: "模块编辑器", createModule: "创建模块", modulesHint: "发布共享代码并在每个操作中固定已发布的版本。", noModules: "还没有模块。",

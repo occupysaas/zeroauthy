@@ -4,6 +4,7 @@ import Branding from './Branding.vue'
 import PhoneProviders from './PhoneProviders.vue'
 import PhoneTemplates from './PhoneTemplates.vue'
 import Emails from '../emails/Emails.vue'
+import EmailProvider from '../emails/EmailProvider.vue'
 import CustomDomains from '../custom-domains/CustomDomains.vue'
 import DomainDetail from '../custom-domains/DomainDetail.vue'
 import SelfServiceList from '../self-service/List.vue'
@@ -17,10 +18,11 @@ const tab = (name: string) => ({ within: active, open: () => openTab(name) })
 describe('branding, email, domain and self-service loading states', () => {
   it('Universal Login editor', () => expectLoadingStates(Branding, '/t/acme/branding', { within: active }))
   it.each(['Prompts', 'Rendering'])('branding %s tab', (name) => expectLoadingStates(Branding, '/t/acme/branding', tab(name)))
-  it('phone providers', () => expectLoadingStates(PhoneProviders, '/t/acme/phone-providers'))
+  it('phone provider', () => expectLoadingStates(PhoneProviders, '/t/acme/phone-provider'))
   it('phone templates', () => expectLoadingStates(PhoneTemplates, '/t/acme/phone-templates'))
-  it('email provider', () => expectLoadingStates(Emails, '/t/acme/emails', { within: active }))
-  it.each(['Templates', 'Preview and test'])('email %s tab', (name) => expectLoadingStates(Emails, '/t/acme/emails', tab(name)))
+  it('email provider', () => expectLoadingStates(EmailProvider, '/t/acme/email-provider'))
+  it('email templates', () => expectLoadingStates(Emails, '/t/acme/emails', { within: active }))
+  it.each(['Preview and test'])('email %s tab', (name) => expectLoadingStates(Emails, '/t/acme/emails', tab(name)))
   it('custom domains', () => expectLoadingStates(CustomDomains, '/t/acme/custom-domains'))
   it('custom domain detail', () => expectLoadingStates(DomainDetail, '/t/acme/custom-domains/cd_1'))
   it('self-service profiles', () => expectLoadingStates(SelfServiceList, '/t/acme/self-service'))

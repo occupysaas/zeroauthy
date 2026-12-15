@@ -58,7 +58,9 @@ const nb: Translated<MessageSchema> = {
     grant: "Tilgangsnøkkel", devices: "Enhetsinnstillinger", iosEnabled: "Konfigurer iOS", androidEnabled: "Konfigurer Android", iosTeam: "iOS-team-ID", iosBundle: "iOS-pakke-ID", androidPackage: "Android-pakkenavn", fingerprints: "Fingeravtrykk for Android SHA-256-sertifikater", fingerprintsHint: "Skriv inn ett fingeravtrykk per linje.",
   },
   phone: {
-    providers: "Telefonleverandører", templates: "Telefonmaler", passwordlessEmail: "Passordløs e-post", passwordlessSMS: "Passordløs SMS",
+    emailProviderLink: "Innstillinger for e-postleverandør",
+    phoneProviderLink: "Innstillinger for telefonleverandør",
+    templates: "Telefonmaler",
     provider: "Leverandør", custom: "Egendefinert Action", disabled: "Deaktivert", default: "Leverandørstandard", text: "SMS", voice: "Tale",
     action: "Utrullet Action", actionHint: "Lagring erstatter utløserbindingen for custom-phone-provider med denne Action.", chooseAction: "Velg en utrullet telefon-Action",
     remove: "Slett leverandør", removeConfirm: "Telefonlevering stopper til en annen leverandør er konfigurert.",
@@ -70,11 +72,11 @@ const nb: Translated<MessageSchema> = {
     gateway: "SMS-gateway", syntax: "Malsyntaks", macros: "Markdown med makroer", forward: "Videresend forespørselsinformasjon", gatewayURL: "Gatewayens HTTPS-URL", audience: "Gatewayens målgruppe", method: "Gatewayens autentiseringsmetode", subjectGateway: "Gatewayens subjekt", secretBase64: "Gatewayhemmeligheten er base64-kodet", secret: "Gatewayhemmelighet",
     testConnection: "Prøv lagret tilkobling", client: "Klient-ID", clientHint: "Bruk en applikasjon som er aktivert for denne tilkoblingen med passordløs OTP-tildeling.", sendType: "Send", code: "Kode", link: "Magisk lenke",
     refreshProvider: "Oppdater leverandørtilgjengelighet",
-    mfaSettings: "Leverandør-, mal- og telefoninnstillinger",
     providerRequired: "Konfigurer en aktivert telefonleverandør før du aktiverer SMS eller tale.", voiceUnavailable: "Den konfigurerte leverandøren støtter ikke tale.", identifier: "Telefonnummeridentifikator", identifierHint: "Aktivering validerer alle eksisterende telefonnumre og avviser ugyldige eller dupliserte identifikatorer. Rett opp de oppførte brukerne og prøv igjen.",
     verified: "Telefon bekreftet", phoneChangeHint: "Endring av telefonnummer fjerner bekreftelsen. Merk det som bekreftet først etter uavhengig kontroll av eierskap.",
   },
   mfa: {
+    settingsTab: "Innstillinger",
     userTab: "MFA", factors: "Faktorer", policy: "Krev MFA", never: "Aldri", always: "Alltid", adaptive: "Adaptiv",
     adaptiveNote: "Lokal regel frem til plan 40: Adaptiv utfordrer enheter som ikke er sett for denne brukeren de siste 30 dagene.",
     showList: "Vis faktorliste ved registrering", customize: "Tilpass MFA i Actions etter innlogging",
@@ -643,6 +645,9 @@ const nb: Translated<MessageSchema> = {
   },
   plannedTip: "{when}: {apis}",
   nav: {
+    passwordless: "Passordløs",
+    emailProvider: "E-postleverandør",
+    phoneProvider: "Telefonleverandør",
     home: "Hjem",
     forms: "Skjemaer",
     applications: "Applikasjoner",
@@ -1851,8 +1856,6 @@ const nb: Translated<MessageSchema> = {
   },
 
   emails: {
-    title: "E-poster",
-    providerTab: "Leverandør",
     templatesTab: "Maler",
     previewTab: "Forhåndsvis og test",
     loading: "Laster e-postinnstillinger…",
@@ -1927,6 +1930,7 @@ const nb: Translated<MessageSchema> = {
   },
 
   actions: {
+    editorNavigation: "Handlingssider",
     startTemplate: "Start fra en mal", blankTemplate: "Tom", stripeTemplate: "Stripe-kunde (etter innlogging)", templateSecretsHint: "Skriv inn STRIPE_SECRET_KEY. STRIPE_API_BASE er valgfri; la feltet stå tomt for Stripe.",
     invalidModuleDraft: "Modulnavn tillater 1–255 tegn; kode tillater opptil 65 536 tegn.", moduleCodeHint: "Node.js 22-modulkode. {used} av 65 536 tegn.",
     modules: "Moduler", moduleEditor: "Modulredigering", createModule: "Opprett modul", modulesHint: "Publiser delt kode og fest en publisert versjon i hver Action.", noModules: "Ingen moduler ennå.",

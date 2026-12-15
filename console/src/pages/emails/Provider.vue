@@ -142,7 +142,7 @@ async function remove() {
 
 <template>
   <section class="grid max-w-2xl gap-4" aria-labelledby="email-provider-heading">
-    <h2 id="email-provider-heading" class="m-0">{{ t('emails.providerTab') }}</h2>
+    <h1 id="email-provider-heading" class="m-0">{{ t('nav.emailProvider') }}</h1>
     <Spinner v-if="loading" :label="t('emails.loading')" />
     <Banner v-else-if="loadFailed" kind="error">{{ error }} <Button variant="ghost" @click="load">{{ t('emails.retry') }}</Button></Banner>
     <template v-else>

@@ -58,7 +58,9 @@ const th: Translated<MessageSchema> = {
     grant: "พาสคีย์", devices: "การตั้งค่าอุปกรณ์", iosEnabled: "กำหนดค่า iOS", androidEnabled: "กำหนดค่า Android", iosTeam: "ID ทีม iOS", iosBundle: "ID บันเดิล iOS", androidPackage: "ชื่อแพ็กเกจ Android", fingerprints: "ลายนิ้วมือใบรับรอง Android SHA-256", fingerprintsHint: "กรุณาป้อนลายนิ้วมือหนึ่งรายการต่อบรรทัด",
   },
   phone: {
-    providers: "ผู้ให้บริการโทรศัพท์", templates: "เทมเพลตโทรศัพท์", passwordlessEmail: "อีเมลแบบไม่ใช้รหัสผ่าน", passwordlessSMS: "SMS แบบไม่ใช้รหัสผ่าน",
+    emailProviderLink: "การตั้งค่าผู้ให้บริการอีเมล",
+    phoneProviderLink: "การตั้งค่าผู้ให้บริการโทรศัพท์",
+    templates: "เทมเพลตโทรศัพท์",
     provider: "ผู้ให้บริการ", custom: "Action กำหนดเอง", disabled: "ปิดใช้งาน", default: "ค่าเริ่มต้นของผู้ให้บริการ", text: "SMS", voice: "เสียง",
     action: "Action ที่นำไปใช้แล้ว", actionHint: "การบันทึกจะแทนที่การผูกทริกเกอร์ custom-phone-provider ด้วย Action นี้", chooseAction: "เลือก Action โทรศัพท์ที่นำไปใช้แล้ว",
     remove: "ลบผู้ให้บริการ", removeConfirm: "การส่งทางโทรศัพท์จะหยุดจนกว่าจะกำหนดค่าผู้ให้บริการรายอื่น",
@@ -70,11 +72,11 @@ const th: Translated<MessageSchema> = {
     gateway: "เกตเวย์ SMS", syntax: "ไวยากรณ์เทมเพลต", macros: "Markdown พร้อมมาโคร", forward: "ส่งต่อข้อมูลคำขอ", gatewayURL: "URL HTTPS ของเกตเวย์", audience: "กลุ่มเป้าหมายของเกตเวย์", method: "วิธียืนยันตัวตนของเกตเวย์", subjectGateway: "ผู้ถือสิทธิ์ของเกตเวย์", secretBase64: "ความลับเกตเวย์เข้ารหัสแบบ base64", secret: "ความลับเกตเวย์",
     testConnection: "ทดลองการเชื่อมต่อที่บันทึกไว้", client: "ID ไคลเอนต์", clientHint: "ใช้แอปพลิเคชันที่เปิดใช้กับการเชื่อมต่อนี้และมีแกรนต์ OTP แบบไม่ใช้รหัสผ่าน", sendType: "ส่ง", code: "รหัส", link: "ลิงก์เข้าสู่ระบบทันที",
     refreshProvider: "รีเฟรชความพร้อมของผู้ให้บริการ",
-    mfaSettings: "การตั้งค่าผู้ให้บริการ เทมเพลต และโทรศัพท์",
     providerRequired: "กำหนดค่าผู้ให้บริการโทรศัพท์ที่เปิดใช้งานก่อนเปิด SMS หรือเสียง", voiceUnavailable: "ผู้ให้บริการที่กำหนดค่าไว้ไม่รองรับเสียง", identifier: "ตัวระบุหมายเลขโทรศัพท์", identifierHint: "เมื่อเปิดใช้ ระบบจะตรวจสอบหมายเลขโทรศัพท์ที่มีอยู่ทุกรายการและปฏิเสธตัวระบุที่ไม่ถูกต้องหรือซ้ำกัน โปรดแก้ไขผู้ใช้ที่แสดงแล้วลองอีกครั้ง",
     verified: "ยืนยันโทรศัพท์แล้ว", phoneChangeHint: "การเปลี่ยนหมายเลขโทรศัพท์จะล้างการยืนยัน โปรดระบุว่ายืนยันแล้วเมื่อได้ตรวจสอบความเป็นเจ้าของแยกต่างหากเท่านั้น",
   },
   mfa: {
+    settingsTab: "การตั้งค่า",
     userTab: "MFA", factors: "ปัจจัย", policy: "บังคับใช้ MFA", never: "ไม่ใช้เลย", always: "เสมอ", adaptive: "ปรับตามความเสี่ยง",
     adaptiveNote: "กฎภายในจนถึงแผน 40: โหมดปรับตามความเสี่ยงจะท้าทายอุปกรณ์ที่ไม่พบสำหรับผู้ใช้นี้ใน 30 วันที่ผ่านมา",
     showList: "แสดงรายการปัจจัยขณะลงทะเบียน", customize: "ปรับแต่ง MFA ใน Actions หลังเข้าสู่ระบบ",
@@ -643,6 +645,9 @@ const th: Translated<MessageSchema> = {
   },
   plannedTip: "{when}: {apis}",
   nav: {
+    passwordless: "ไม่ใช้รหัสผ่าน",
+    emailProvider: "ผู้ให้บริการอีเมล",
+    phoneProvider: "ผู้ให้บริการโทรศัพท์",
     home: "หน้าหลัก",
     forms: "แบบฟอร์ม",
     applications: "แอปพลิเคชัน",
@@ -1851,8 +1856,6 @@ const th: Translated<MessageSchema> = {
   },
 
   emails: {
-    title: "อีเมล",
-    providerTab: "ผู้ให้บริการ",
     templatesTab: "เทมเพลต",
     previewTab: "ดูตัวอย่างและทดสอบ",
     loading: "กำลังโหลดการตั้งค่าอีเมล…",
@@ -1927,6 +1930,7 @@ const th: Translated<MessageSchema> = {
   },
 
   actions: {
+    editorNavigation: "หน้าของการดำเนินการ",
     startTemplate: "เริ่มจากเทมเพลต", blankTemplate: "ว่าง", stripeTemplate: "ลูกค้า Stripe (หลังเข้าสู่ระบบ)", templateSecretsHint: "ป้อน STRIPE_SECRET_KEY ส่วน STRIPE_API_BASE ไม่บังคับ เว้นว่างเพื่อใช้ Stripe",
     invalidModuleDraft: "ชื่อโมดูลยาวได้ 1–255 อักขระ โค้ดยาวได้สูงสุด 65,536 อักขระ", moduleCodeHint: "โค้ดโมดูล Node.js 22 จำนวน {used} จาก 65,536 อักขระ",
     modules: "โมดูล", moduleEditor: "ตัวแก้ไขโมดูล", createModule: "สร้างโมดูล", modulesHint: "เผยแพร่โค้ดที่ใช้ร่วมกันและตรึงเวอร์ชันที่เผยแพร่ในแต่ละ Action", noModules: "ยังไม่มีโมดูล",

@@ -59,7 +59,9 @@ const de: Translated<MessageSchema> = {
     grant: "Passkey", devices: "Geräteeinstellungen", iosEnabled: "Konfigurieren Sie iOS", androidEnabled: "Konfigurieren Sie Android", iosTeam: "iOS Team-ID", iosBundle: "iOS Bundle-ID", androidPackage: "Name des Android-Pakets", fingerprints: "Fingerabdrücke des Android SHA-256-Zertifikats", fingerprintsHint: "Geben Sie einen Fingerabdruck pro Zeile ein.",
   },
   phone: {
-    providers: "Telefonanbieter", templates: "Telefonvorlagen", passwordlessEmail: "Passwortlose E-Mail", passwordlessSMS: "Passwortlose SMS",
+    emailProviderLink: "E-Mail-Anbieter-Einstellungen",
+    phoneProviderLink: "Telefonanbieter-Einstellungen",
+    templates: "Telefonvorlagen",
     provider: "Anbieter", custom: "Benutzerdefinierte Aktion", disabled: "Deaktiviert", default: "Anbietervorgabe", text: "SMS", voice: "Stimme",
     action: "Bereitgestellte Aktion", actionHint: "Beim Speichern wird die Triggerbindung custom-phone-provider durch diese Aktion ersetzt.", chooseAction: "Wählen Sie eine Aktion für das bereitgestellte Telefon aus",
     remove: "Anbieter löschen", removeConfirm: "Die Telefonzustellung wird gestoppt, bis ein anderer Anbieter konfiguriert wird.",
@@ -71,11 +73,11 @@ const de: Translated<MessageSchema> = {
     gateway: "SMS-Gateway", syntax: "Vorlagensyntax", macros: "Markdown mit Makros", forward: "Anfrageinformationen weiterleiten", gatewayURL: "Gateway-HTTPS-URL", audience: "Gateway-Publikum", method: "Gateway-Authentifizierungsmethode", subjectGateway: "Gateway-Betreff", secretBase64: "Das Gateway-Geheimnis ist Base64-codiert", secret: "Gateway-Geheimnis",
     testConnection: "Versuchen Sie es mit einer gespeicherten Verbindung", client: "Client-ID", clientHint: "Verwenden Sie eine für diese Verbindung aktivierte Anwendung mit der passwortlosen OTP-Gewährung.", sendType: "Senden", code: "Code", link: "Magischer Link",
     refreshProvider: "Anbieterverfügbarkeit aktualisieren",
-    mfaSettings: "Anbieter, Vorlage und Telefoneinstellungen",
     providerRequired: "Konfigurieren Sie einen aktivierten Telefonanbieter, bevor Sie SMS oder Sprache aktivieren.", voiceUnavailable: "Der konfigurierte Anbieter unterstützt keine Sprache.", identifier: "Telefonnummern-ID", identifierHint: "Durch die Aktivierung wird jede vorhandene Telefonnummer validiert und ungültige oder doppelte Kennungen abgelehnt. Lösen Sie die aufgelisteten Benutzer auf und versuchen Sie es erneut.",
     verified: "Telefon verifiziert", phoneChangeHint: "Durch Ändern der Telefonnummer wird die Verifizierung gelöscht. Markieren Sie es erst als verifiziert, nachdem Sie den Besitz unabhängig überprüft haben.",
   },
   mfa: {
+    settingsTab: "Einstellungen",
     userTab: "MFA", factors: "Faktoren", policy: "MFA erforderlich", never: "Niemals", always: "Immer", adaptive: "Adaptiv",
     adaptiveNote: "Lokale Regel bis Plan 40: Adaptive Challenges-Geräte wurden für diesen Benutzer in den letzten 30 Tagen nicht gesehen.",
     showList: "Faktorliste bei der Einschreibung vorzeigen", customize: "Passen Sie MFA in post-login-Aktionen an",
@@ -645,6 +647,9 @@ const de: Translated<MessageSchema> = {
   },
   plannedTip: "{when}: {apis}",
   nav: {
+    passwordless: "Passwortlos",
+    emailProvider: "E-Mail-Anbieter",
+    phoneProvider: "Telefonanbieter",
     home: "Startseite",
     forms: "Formulare",
     applications: "Anwendungen",
@@ -1853,8 +1858,6 @@ const de: Translated<MessageSchema> = {
   },
 
   emails: {
-    title: "E-Mails",
-    providerTab: "Anbieter",
     templatesTab: "Vorlagen",
     previewTab: "Vorschau und Test",
     loading: "E-Mail-Einstellungen werden geladen…",
@@ -1929,6 +1932,7 @@ const de: Translated<MessageSchema> = {
   },
 
   actions: {
+    editorNavigation: "Aktionsseiten",
     startTemplate: "Mit einer Vorlage beginnen", blankTemplate: "Leer", stripeTemplate: "Stripe-Kunde (nach Anmeldung)", templateSecretsHint: "STRIPE_SECRET_KEY eingeben. STRIPE_API_BASE ist optional; leer lassen, um Stripe zu verwenden.",
     invalidModuleDraft: "Modulnamen dürfen 1–255 Zeichen lang sein; Der Code erlaubt bis zu 65.536 Zeichen.", moduleCodeHint: "Modulcode für Node.js 22. {used} von 65.536 Zeichen.",
     modules: "Module", moduleEditor: "Moduleditor", createModule: "Modul erstellen", modulesHint: "Veröffentlichen Sie freigegebenen Code und pinnen Sie in jeder Aktion eine veröffentlichte Version an.", noModules: "Noch keine Module.",

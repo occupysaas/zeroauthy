@@ -58,7 +58,9 @@ const uk: Translated<MessageSchema> = {
     grant: "Ключ доступу", devices: "Налаштування пристрою", iosEnabled: "Налаштувати iOS", androidEnabled: "Налаштувати Android", iosTeam: "ID команди iOS", iosBundle: "ID пакета iOS", androidPackage: "Назва пакета Android", fingerprints: "Відбитки сертифіката Android SHA-256", fingerprintsHint: "Введіть один відбиток на рядок.",
   },
   phone: {
-    providers: "Постачальники телефонії", templates: "Шаблони телефонних повідомлень", passwordlessEmail: "Електронна пошта без пароля", passwordlessSMS: "SMS без пароля",
+    emailProviderLink: "Налаштування постачальника електронної пошти",
+    phoneProviderLink: "Налаштування постачальника телефонії",
+    templates: "Шаблони телефонних повідомлень",
     provider: "Постачальник", custom: "Власна Action", disabled: "Вимкнено", default: "Типове значення постачальника", text: 'SMS', voice: "Голос",
     action: "Розгорнута Action", actionHint: "Збереження замінює прив’язку тригера custom-phone-provider цією Action.", chooseAction: "Виберіть розгорнуту телефонну Action",
     remove: "Видалити постачальника", removeConfirm: "Доставка телефонних повідомлень припиниться до налаштування іншого постачальника.",
@@ -70,11 +72,11 @@ const uk: Translated<MessageSchema> = {
     gateway: "Шлюз SMS", syntax: "Синтаксис шаблону", macros: "Markdown із макросами", forward: "Пересилати інформацію запиту", gatewayURL: "URL HTTPS шлюзу", audience: "Аудиторія шлюзу", method: "Спосіб автентифікації шлюзу", subjectGateway: "Суб’єкт шлюзу", secretBase64: "Секрет шлюзу закодовано в base64", secret: "Секрет шлюзу",
     testConnection: "Перевірити збережене підключення", client: "ID клієнта", clientHint: "Використовуйте застосунок, увімкнений для цього підключення, із наданням доступу OTP без пароля.", sendType: "Надіслати", code: "Код", link: "Чарівне посилання",
     refreshProvider: "Оновити доступність постачальників",
-    mfaSettings: "Налаштування постачальника, шаблону та телефону",
     providerRequired: "Налаштуйте ввімкненого телефонного постачальника перед увімкненням SMS або голосу.", voiceUnavailable: "Налаштований постачальник не підтримує голос.", identifier: "Ідентифікатор номера телефону", identifierHint: "Увімкнення перевіряє всі наявні номери телефонів і відхиляє недійсні або дубльовані ідентифікатори. Виправте перелічених користувачів і спробуйте знову.",
     verified: "Телефон підтверджено", phoneChangeHint: "Зміна номера телефону скасовує підтвердження. Позначайте його підтвердженим лише після незалежної перевірки володіння.",
   },
   mfa: {
+    settingsTab: "Налаштування",
     userTab: 'MFA', factors: "Фактори", policy: "Вимагати MFA", never: "Ніколи", always: "Завжди", adaptive: "Адаптивно",
     adaptiveNote: "Локальне правило до Плану 40: адаптивний режим запитує підтвердження на пристроях, які цей користувач не використовував протягом останніх 30 днів.",
     showList: "Показувати список факторів під час реєстрації", customize: "Налаштовувати MFA в Actions після входу",
@@ -643,6 +645,9 @@ const uk: Translated<MessageSchema> = {
   },
   plannedTip: '{when}: {apis}',
   nav: {
+    passwordless: "Без пароля",
+    emailProvider: "Постачальник електронної пошти",
+    phoneProvider: "Постачальник телефонії",
     home: "Головна",
     forms: "Форми",
     applications: "Застосунки",
@@ -1851,8 +1856,6 @@ const uk: Translated<MessageSchema> = {
   },
 
   emails: {
-    title: "Електронні листи",
-    providerTab: "Постачальник",
     templatesTab: "Шаблони",
     previewTab: "Перегляд і тест",
     loading: "Завантаження налаштувань електронної пошти…",
@@ -1927,6 +1930,7 @@ const uk: Translated<MessageSchema> = {
   },
 
   actions: {
+    editorNavigation: "Сторінки дії",
     startTemplate: "Почати з шаблону", blankTemplate: "Порожній", stripeTemplate: "Клієнт Stripe (після входу)", templateSecretsHint: "Введіть STRIPE_SECRET_KEY. STRIPE_API_BASE необов’язковий; залиште порожнім для Stripe.",
     invalidModuleDraft: "Назви модулів можуть містити 1–255 символів; код — до 65 536 символів.", moduleCodeHint: "Код модуля Node.js 22. {used} із 65 536 символів.",
     modules: "Модулі", moduleEditor: "Редактор модулів", createModule: "Створити модуль", modulesHint: "Публікуйте спільний код і закріплюйте опубліковану версію в кожній Action.", noModules: "Модулів ще немає.",

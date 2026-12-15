@@ -58,7 +58,9 @@ const sl: Translated<MessageSchema> = {
     grant: "Ključ za dostop", devices: "Nastavitve naprave", iosEnabled: "Nastavi iOS", androidEnabled: "Nastavi Android", iosTeam: "ID ekipe iOS", iosBundle: "ID paketa iOS", androidPackage: "Ime paketa Android", fingerprints: "Prstni odtisi potrdil Android SHA-256", fingerprintsHint: "V vsako vrstico vnesite en prstni odtis.",
   },
   phone: {
-    providers: "Ponudniki telefonije", templates: "Telefonske predloge", passwordlessEmail: "E-pošta brez gesla", passwordlessSMS: "SMS brez gesla",
+    emailProviderLink: "Nastavitve ponudnika e-pošte",
+    phoneProviderLink: "Nastavitve ponudnika telefonije",
+    templates: "Telefonske predloge",
     provider: "Ponudnik", custom: "Dejanje po meri", disabled: "Onemogočeno", default: "Privzeto pri ponudniku", text: "SMS", voice: "Glas",
     action: "Nameščeno dejanje", actionHint: "Shranjevanje zamenja povezavo sprožilca custom-phone-provider s tem dejanjem.", chooseAction: "Izberite nameščeno telefonsko dejanje",
     remove: "Izbriši ponudnika", removeConfirm: "Dostava po telefonu bo ustavljena, dokler ne nastavite drugega ponudnika.",
@@ -70,11 +72,11 @@ const sl: Translated<MessageSchema> = {
     gateway: "Prehod SMS", syntax: "Skladnja predloge", macros: "Markdown z makri", forward: "Posreduj podatke o zahtevi", gatewayURL: "URL HTTPS prehoda", audience: "Ciljna publika prehoda", method: "Način overjanja prehoda", subjectGateway: "Subjekt prehoda", secretBase64: "Skrivnost prehoda je kodirana z base64", secret: "Skrivnost prehoda",
     testConnection: "Preizkusi shranjeno povezavo", client: "ID odjemalca", clientHint: "Uporabite aplikacijo, omogočeno za to povezavo, z odobritvijo OTP brez gesla.", sendType: "Pošlji", code: "Koda", link: "Povezava za prijavo",
     refreshProvider: "Osveži razpoložljivost ponudnikov",
-    mfaSettings: "Nastavitve ponudnika, predlog in telefonije",
     providerRequired: "Preden omogočite SMS ali glas, nastavite omogočenega ponudnika telefonije.", voiceUnavailable: "Nastavljeni ponudnik ne podpira glasu.", identifier: "Identifikator telefonske številke", identifierHint: "Omogočanje preveri vse obstoječe telefonske številke in zavrne neveljavne ali podvojene identifikatorje. Odpravite težave pri navedenih uporabnikih in poskusite znova.",
     verified: "Telefonska številka preverjena", phoneChangeHint: "Sprememba telefonske številke razveljavi preverjanje. Kot preverjeno jo označite šele po neodvisnem preverjanju lastništva.",
   },
   mfa: {
+    settingsTab: "Nastavitve",
     userTab: "MFA", factors: "Dejavniki", policy: "Zahtevaj MFA", never: "Nikoli", always: "Vedno", adaptive: "Prilagodljivo",
     adaptiveNote: "Lokalno pravilo do načrta 40: prilagodljivi način zahteva dodaten izziv za naprave, ki pri tem uporabniku niso bile zaznane zadnjih 30 dni.",
     showList: "Pokaži seznam dejavnikov ob registraciji", customize: "Prilagodi MFA v dejanjih po prijavi",
@@ -643,6 +645,9 @@ const sl: Translated<MessageSchema> = {
   },
   plannedTip: "{when}: {apis}",
   nav: {
+    passwordless: "Brez gesla",
+    emailProvider: "Ponudnik e-pošte",
+    phoneProvider: "Ponudnik telefonije",
     home: "Domov",
     forms: "Obrazci",
     applications: "Aplikacije",
@@ -1851,8 +1856,6 @@ const sl: Translated<MessageSchema> = {
   },
 
   emails: {
-    title: "E-poštna sporočila",
-    providerTab: "Ponudnik",
     templatesTab: "Predloge",
     previewTab: "Predogled in preizkus",
     loading: "Nalaganje nastavitev e-pošte …",
@@ -1927,6 +1930,7 @@ const sl: Translated<MessageSchema> = {
   },
 
   actions: {
+    editorNavigation: "Strani dejanja",
     startTemplate: "Začni s predlogo", blankTemplate: "Prazno", stripeTemplate: "Stranka Stripe (po prijavi)", templateSecretsHint: "Vnesite STRIPE_SECRET_KEY. STRIPE_API_BASE ni obvezen; pustite prazno za Stripe.",
     invalidModuleDraft: "Imena modulov dovoljujejo 1–255 znakov; koda dovoljuje največ 65.536 znakov.", moduleCodeHint: "Koda modula Node.js 22. {used} od 65.536 znakov.",
     modules: "Moduli", moduleEditor: "Urejevalnik modulov", createModule: "Ustvari modul", modulesHint: "Objavite skupno kodo in v vsakem dejanju pripnite objavljeno različico.", noModules: "Modulov še ni.",

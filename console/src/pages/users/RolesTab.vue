@@ -107,11 +107,11 @@ async function change(method: 'POST' | 'DELETE', id = selected.value) {
       >{{ actionError }} <Button @click="load">{{ t('rbac.reload') }}</Button></Banner
     >
     <section class="card stack">
-      <form class="row" @submit.prevent="search">
+      <form class="row field-row" @submit.prevent="search">
         <Field id="assign-role-filter" :label="t('rbac.roleSearch')"><input id="assign-role-filter" v-model="filter" type="search" /></Field
         ><Button type="submit">{{ t('rbac.filter') }}</Button>
       </form>
-      <form class="row" @submit.prevent="change('POST')">
+      <form class="row field-row" @submit.prevent="change('POST')">
         <Field id="assign-role" :label="t('rbac.assignRole')"
           ><select id="assign-role" v-model="selected">
             <option value="">{{ t('rbac.chooseRole') }}</option>

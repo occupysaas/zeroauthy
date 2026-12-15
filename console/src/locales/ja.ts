@@ -59,7 +59,9 @@ const ja: MessageSchema = {
     grant: "パスキー", devices: "デバイスの設定", iosEnabled: "iOSを構成する", androidEnabled: "Androidの設定", iosTeam: "iOS チーム ID", iosBundle: "iOS バンドル ID", androidPackage: "Androidのパッケージ名", fingerprints: "Android SHA-256 証明書のフィンガープリント", fingerprintsHint: "1 行に 1 つの指紋を入力します。",
   },
   phone: {
-    providers: "電話プロバイダー", templates: "電話テンプレート", passwordlessEmail: "パスワードなしのメール", passwordlessSMS: "パスワードレス SMS",
+    emailProviderLink: "メールプロバイダーの設定",
+    phoneProviderLink: "電話プロバイダーの設定",
+    templates: "電話テンプレート",
     provider: "プロバイダー", custom: "カスタムアクション", disabled: "無効", default: "プロバイダーのデフォルト", text: "SMS", voice: "声",
     action: "導入されたアクション", actionHint: "保存すると、カスタム電話プロバイダー トリガー バインディングがこのアクションに置き換えられます。", chooseAction: "導入された電話のアクションを選択してください",
     remove: "プロバイダーの削除", removeConfirm: "別のプロバイダーが設定されるまで、電話の配信は停止します。",
@@ -71,11 +73,11 @@ const ja: MessageSchema = {
     gateway: "SMS ゲートウェイ", syntax: "テンプレートの構文", macros: "マクロを使用したマークダウン", forward: "転送リクエスト情報", gatewayURL: "ゲートウェイ HTTPS URL", audience: "ゲートウェイオーディエンス", method: "ゲートウェイ認証方式", subjectGateway: "ゲートウェイの件名", secretBase64: "ゲートウェイのシークレットはbase64でエンコードされています", secret: "ゲートウェイシークレット",
     testConnection: "保存された接続を試してください", client: "クライアント ID", clientHint: "パスワードなしの OTP 許可を使用して、この接続に対して有効になっているアプリケーションを使用します。", sendType: "送信", code: "コード", link: "マジックリンク",
     refreshProvider: "プロバイダーの可用性を更新する",
-    mfaSettings: "プロバイダー、テンプレート、電話の設定",
     providerRequired: "SMS または音声を有効にする前に、有効な電話プロバイダーを構成します。", voiceUnavailable: "構成されたプロバイダーは音声をサポートしていません。", identifier: "電話番号識別子", identifierHint: "有効にすると、既存のすべての電話番号が検証され、無効な識別子または重複した識別子が拒否されます。リストされているユーザーを解決して、再試行してください。",
     verified: "電話認証済み", phoneChangeHint: "電話番号を変更すると認証が解除されます。所有権を個別に確認した後でのみ、検証済みとマークします。",
   },
   mfa: {
+    settingsTab: "設定",
     userTab: "MFA", factors: "要因", policy: "MFAが必要", never: "決してしない", always: "いつも", adaptive: "アダプティブ",
     adaptiveNote: "プラン40までの暫定ルール：適応型MFAでは、このユーザーが過去30日間に使用していない端末に追加認証を求めます。",
     showList: "登録時の要素リストを表示", customize: "ログイン後のアクションで MFA をカスタマイズする",
@@ -645,6 +647,9 @@ const ja: MessageSchema = {
   },
   plannedTip: "{when}: {apis}",
   nav: {
+    passwordless: "パスワードレス",
+    emailProvider: "メールプロバイダー",
+    phoneProvider: "電話プロバイダー",
     home: "ホーム",
     forms: "フォーム",
     applications: "アプリケーション",
@@ -1853,8 +1858,6 @@ const ja: MessageSchema = {
   },
 
   emails: {
-    title: "メール",
-    providerTab: "プロバイダー",
     templatesTab: "テンプレート",
     previewTab: "プレビューとテスト",
     loading: "電子メール設定を読み込んでいます…",
@@ -1929,6 +1932,7 @@ const ja: MessageSchema = {
   },
 
   actions: {
+    editorNavigation: "アクションのページ",
     startTemplate: "テンプレートから開始", blankTemplate: "空白", stripeTemplate: "Stripe 顧客（ログイン後）", templateSecretsHint: "STRIPE_SECRET_KEY を入力してください。STRIPE_API_BASE は任意です。Stripe を使う場合は空欄にします。",
     invalidModuleDraft: "モジュール名には 1 ～ 255 文字を使用できます。コードでは最大 65,536 文字を使用できます。", moduleCodeHint: "Node.js 22 モジュール コード。 {used}/65,536 文字。",
     modules: "モジュール", moduleEditor: "モジュールエディタ", createModule: "モジュールの作成", modulesHint: "共有コードを公開し、各アクションで公開バージョンを固定します。", noModules: "まだモジュールがありません。",

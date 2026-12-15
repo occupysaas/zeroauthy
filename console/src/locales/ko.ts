@@ -59,7 +59,9 @@ const ko: MessageSchema = {
     grant: "패스키", devices: "장치 설정", iosEnabled: "iOS 구성", androidEnabled: "안드로이드 구성", iosTeam: "iOS 팀 ID", iosBundle: "iOS 묶음 ID", androidPackage: "안드로이드 패키지 이름", fingerprints: "Android SHA-256 인증서 지문", fingerprintsHint: "한 줄에 하나의 지문을 입력하세요.",
   },
   phone: {
-    providers: "전화 제공업체", templates: "전화 템플릿", passwordlessEmail: "비밀번호 없는 이메일", passwordlessSMS: "비밀번호 없음 SMS",
+    emailProviderLink: "이메일 제공업체 설정",
+    phoneProviderLink: "전화 제공업체 설정",
+    templates: "전화 템플릿",
     provider: "공급자", custom: "맞춤 작업", disabled: "사용 안 함", default: "공급자 기본값", text: "SMS", voice: "음성",
     action: "배포된 작업", actionHint: "저장하면 맞춤 전화 제공업체 트리거 바인딩이 이 작업으로 대체됩니다.", chooseAction: "배포된 전화 작업 선택",
     remove: "제공업체 삭제", removeConfirm: "다른 공급자가 구성될 때까지 전화 배달이 중단됩니다.",
@@ -71,11 +73,11 @@ const ko: MessageSchema = {
     gateway: "SMS 게이트웨이", syntax: "템플릿 구문", macros: "매크로를 사용한 마크다운", forward: "요청 정보 전달", gatewayURL: "게이트웨이 HTTPS URL", audience: "게이트웨이 청중", method: "게이트웨이 인증 방법", subjectGateway: "게이트웨이 주제", secretBase64: "게이트웨이 비밀번호는 base64로 인코딩되어 있습니다.", secret: "게이트웨이 비밀",
     testConnection: "저장된 연결을 사용해 보세요", client: "클라이언트 ID", clientHint: "비밀번호 없는 OTP 권한을 통해 이 연결이 활성화된 애플리케이션을 사용하세요.", sendType: "보내기", code: "코드", link: "매직링크",
     refreshProvider: "공급자 가용성 새로 고침",
-    mfaSettings: "공급자, 템플릿 및 전화 설정",
     providerRequired: "SMS 또는 음성을 활성화하기 전에 활성화된 전화 공급자를 구성하십시오.", voiceUnavailable: "구성된 공급자가 음성을 지원하지 않습니다.", identifier: "전화번호 식별자", identifierHint: "활성화하면 모든 기존 전화번호의 유효성을 검사하고 유효하지 않거나 중복된 식별자를 거부합니다. 나열된 사용자를 해결하고 다시 시도하십시오.",
     verified: "전화 확인됨", phoneChangeHint: "전화번호를 변경하면 인증이 취소됩니다. 독립적으로 소유권을 확인한 후에만 확인됨으로 표시하세요.",
   },
   mfa: {
+    settingsTab: "설정",
     userTab: "MFA", factors: "요인", policy: "MFA 필요", never: "절대로", always: "항상", adaptive: "적응형",
     adaptiveNote: "계획 40까지 적용되는 임시 규칙입니다. 적응형 MFA는 사용자가 지난 30일 동안 사용하지 않은 기기에서 추가 인증을 요구합니다.",
     showList: "등록 시 요소 목록 표시", customize: "로그인 후 작업에서 MFA 사용자 정의",
@@ -645,6 +647,9 @@ const ko: MessageSchema = {
   },
   plannedTip: "{when}: {apis}",
   nav: {
+    passwordless: "비밀번호 없는 로그인",
+    emailProvider: "이메일 제공업체",
+    phoneProvider: "전화 제공업체",
     home: "홈",
     forms: "양식",
     applications: "애플리케이션",
@@ -1853,8 +1858,6 @@ const ko: MessageSchema = {
   },
 
   emails: {
-    title: "이메일",
-    providerTab: "공급자",
     templatesTab: "템플릿",
     previewTab: "미리보기 및 테스트",
     loading: "이메일 설정 로드 중…",
@@ -1929,6 +1932,7 @@ const ko: MessageSchema = {
   },
 
   actions: {
+    editorNavigation: "작업 페이지",
     startTemplate: "템플릿에서 시작", blankTemplate: "빈 템플릿", stripeTemplate: "Stripe 고객 (로그인 후)", templateSecretsHint: "STRIPE_SECRET_KEY를 입력하세요. STRIPE_API_BASE는 선택 사항이며 Stripe를 사용하려면 비워 두세요.",
     invalidModuleDraft: "모듈 이름은 1~255자까지 허용됩니다. 코드에서는 최대 65,536자를 허용합니다.", moduleCodeHint: "Node.js 22 모듈 코드. 65,536자 중 {used}입니다.",
     modules: "모듈", moduleEditor: "모듈 편집기", createModule: "모듈 생성", modulesHint: "공유 코드를 게시하고 각 작업에 게시된 버전을 고정하세요.", noModules: "아직 모듈이 없습니다.",

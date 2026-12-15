@@ -134,7 +134,7 @@ onModalClosed(load)
     <!-- The hint and error sit under the whole row, so the search box, the
          connection filter and the buttons share one baseline. -->
     <form class="mb-4" role="search" @submit.prevent="search">
-      <div class="row flex-wrap items-end">
+      <div class="row field-row flex-wrap">
         <div class="min-w-64 flex-1">
           <Field id="users-search" :label="t('users.search')">
             <input id="users-search" v-model="text" type="search" autocomplete="off" spellcheck="false" :aria-invalid="!!searchError" :aria-describedby="'users-search-hint' + (searchError ? ' users-search-error' : '')" />
@@ -148,7 +148,7 @@ onModalClosed(load)
           <Spinner v-if="connectionsLoading" size="sm" />
         </Field>
         <Button variant="primary" type="submit">{{ t('users.searchSubmit') }}</Button>
-        <SearchHelp />
+        <SearchHelp class="field-row-action" />
       </div>
       <p id="users-search-hint" class="m-0 mt-1 text-sm text-muted">{{ t('users.searchHint') }}</p>
       <p v-if="searchError" id="users-search-error" class="m-0 mt-1 text-sm text-danger" role="alert">{{ searchError }}</p>

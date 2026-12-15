@@ -58,7 +58,9 @@ const hi: Translated<MessageSchema> = {
     grant: "पासकी", devices: "डिवाइस सेटिंग", iosEnabled: "iOS कॉन्फ़िगर करें", androidEnabled: "Android कॉन्फ़िगर करें", iosTeam: "iOS टीम ID", iosBundle: "iOS बंडल ID", androidPackage: "Android पैकेज नाम", fingerprints: "Android SHA-256 प्रमाणपत्र फ़िंगरप्रिंट", fingerprintsHint: "प्रत्येक पंक्ति में एक फ़िंगरप्रिंट दर्ज करें।",
   },
   phone: {
-    providers: "फ़ोन प्रदाता", templates: "फ़ोन टेम्पलेट", passwordlessEmail: "पासवर्ड रहित ईमेल", passwordlessSMS: "पासवर्ड रहित SMS",
+    emailProviderLink: "ईमेल प्रदाता सेटिंग्स",
+    phoneProviderLink: "फ़ोन प्रदाता सेटिंग्स",
+    templates: "फ़ोन टेम्पलेट",
     provider: "प्रदाता", custom: "कस्टम Action", disabled: "अक्षम", default: "प्रदाता का डिफ़ॉल्ट", text: "SMS", voice: "वॉइस",
     action: "तैनात Action", actionHint: "सहेजने पर custom-phone-provider ट्रिगर का बाइंडिंग इस Action से बदल दिया जाएगा।", chooseAction: "तैनात फ़ोन Action चुनें",
     remove: "प्रदाता हटाएँ", removeConfirm: "दूसरा प्रदाता कॉन्फ़िगर होने तक फ़ोन डिलीवरी बंद रहेगी।",
@@ -70,11 +72,11 @@ const hi: Translated<MessageSchema> = {
     gateway: "SMS गेटवे", syntax: "टेम्पलेट सिंटैक्स", macros: "मैक्रो वाला Markdown", forward: "अनुरोध की जानकारी आगे भेजें", gatewayURL: "गेटवे HTTPS URL", audience: "गेटवे ऑडियंस", method: "गेटवे प्रमाणीकरण विधि", subjectGateway: "गेटवे विषय", secretBase64: "गेटवे सीक्रेट base64 एन्कोडेड है", secret: "गेटवे सीक्रेट",
     testConnection: "सहेजा गया कनेक्शन आज़माएँ", client: "क्लाइंट ID", clientHint: "इस कनेक्शन के लिए सक्षम एप्लिकेशन का उपयोग पासवर्ड रहित OTP ग्रांट के साथ करें।", sendType: "भेजें", code: "कोड", link: "मैजिक लिंक",
     refreshProvider: "प्रदाता की उपलब्धता रीफ़्रेश करें",
-    mfaSettings: "प्रदाता, टेम्पलेट और फ़ोन सेटिंग",
     providerRequired: "SMS या वॉइस सक्षम करने से पहले सक्षम फ़ोन प्रदाता कॉन्फ़िगर करें।", voiceUnavailable: "कॉन्फ़िगर किया गया प्रदाता वॉइस का समर्थन नहीं करता।", identifier: "फ़ोन नंबर पहचानकर्ता", identifierHint: "सक्षम करने पर हर मौजूदा फ़ोन नंबर की जाँच होती है और अमान्य या दोहरे पहचानकर्ता अस्वीकार होते हैं। सूचीबद्ध उपयोगकर्ताओं की समस्याएँ हल करके फिर प्रयास करें।",
     verified: "फ़ोन सत्यापित", phoneChangeHint: "फ़ोन नंबर बदलने से सत्यापन हट जाता है। स्वामित्व की स्वतंत्र जाँच के बाद ही इसे सत्यापित चिह्नित करें।",
   },
   mfa: {
+    settingsTab: "सेटिंग्स",
     userTab: "MFA", factors: "कारक", policy: "MFA अनिवार्य करें", never: "कभी नहीं", always: "हमेशा", adaptive: "अनुकूली",
     adaptiveNote: "Plan 40 तक स्थानीय नियम: अनुकूली मोड उन डिवाइस को चुनौती देता है जो पिछले 30 दिनों में इस उपयोगकर्ता के लिए नहीं देखे गए।",
     showList: "नामांकन पर कारक सूची दिखाएँ", customize: "लॉगिन के बाद के Actions में MFA अनुकूलित करें",
@@ -643,6 +645,9 @@ const hi: Translated<MessageSchema> = {
   },
   plannedTip: "{when}: {apis}",
   nav: {
+    passwordless: "पासवर्ड रहित",
+    emailProvider: "ईमेल प्रदाता",
+    phoneProvider: "फ़ोन प्रदाता",
     home: "होम",
     forms: "फ़ॉर्म",
     applications: "एप्लिकेशन",
@@ -1851,8 +1856,6 @@ const hi: Translated<MessageSchema> = {
   },
 
   emails: {
-    title: "ईमेल",
-    providerTab: "प्रदाता",
     templatesTab: "टेम्पलेट",
     previewTab: "पूर्वावलोकन और परीक्षण",
     loading: "ईमेल सेटिंग लोड हो रही हैं…",
@@ -1927,6 +1930,7 @@ const hi: Translated<MessageSchema> = {
   },
 
   actions: {
+    editorNavigation: "क्रिया पृष्ठ",
     startTemplate: "टेम्पलेट से शुरू करें", blankTemplate: "खाली", stripeTemplate: "Stripe ग्राहक (लॉगिन के बाद)", templateSecretsHint: "STRIPE_SECRET_KEY दर्ज करें। STRIPE_API_BASE वैकल्पिक है; Stripe के लिए इसे खाली छोड़ें।",
     invalidModuleDraft: "मॉड्यूल नाम में 1–255 वर्ण अनुमत हैं; कोड में अधिकतम 65,536 वर्ण।", moduleCodeHint: "Node.js 22 मॉड्यूल कोड। 65,536 में से {used} वर्ण।",
     modules: "मॉड्यूल", moduleEditor: "मॉड्यूल संपादक", createModule: "मॉड्यूल बनाएँ", modulesHint: "साझा कोड प्रकाशित करें और हर Action में प्रकाशित संस्करण पिन करें।", noModules: "अभी कोई मॉड्यूल नहीं है।",

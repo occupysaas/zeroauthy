@@ -58,7 +58,9 @@ const vi: Translated<MessageSchema> = {
     grant: "Khóa truy cập", devices: "Cài đặt thiết bị", iosEnabled: "Cấu hình iOS", androidEnabled: "Cấu hình Android", iosTeam: "ID nhóm iOS", iosBundle: "ID gói iOS", androidPackage: "Tên gói Android", fingerprints: "Dấu vân tay chứng chỉ SHA-256 Android", fingerprintsHint: "Nhập mỗi dòng một dấu vân tay.",
   },
   phone: {
-    providers: "Nhà cung cấp điện thoại", templates: "Mẫu điện thoại", passwordlessEmail: "Email không mật khẩu", passwordlessSMS: "SMS không mật khẩu",
+    emailProviderLink: "Cài đặt nhà cung cấp email",
+    phoneProviderLink: "Cài đặt nhà cung cấp điện thoại",
+    templates: "Mẫu điện thoại",
     provider: "Nhà cung cấp", custom: "Action tùy chỉnh", disabled: "Đã tắt", default: "Mặc định của nhà cung cấp", text: "SMS", voice: "Thoại",
     action: "Action đã triển khai", actionHint: "Lưu sẽ thay thế liên kết trình kích hoạt custom-phone-provider bằng Action này.", chooseAction: "Chọn Action điện thoại đã triển khai",
     remove: "Xóa nhà cung cấp", removeConfirm: "Việc gửi qua điện thoại sẽ dừng cho đến khi cấu hình nhà cung cấp khác.",
@@ -70,11 +72,11 @@ const vi: Translated<MessageSchema> = {
     gateway: "Cổng SMS", syntax: "Cú pháp mẫu", macros: "Markdown với macro", forward: "Chuyển tiếp thông tin yêu cầu", gatewayURL: "URL HTTPS của cổng", audience: "Đối tượng nhận của cổng", method: "Phương thức xác thực cổng", subjectGateway: "Chủ thể của cổng", secretBase64: "Bí mật cổng được mã hóa base64", secret: "Bí mật cổng",
     testConnection: "Thử kết nối đã lưu", client: "ID máy khách", clientHint: "Sử dụng ứng dụng đã bật cho kết nối này với quyền cấp OTP không mật khẩu.", sendType: "Gửi", code: "Mã", link: "Liên kết đăng nhập",
     refreshProvider: "Làm mới tình trạng khả dụng của nhà cung cấp",
-    mfaSettings: "Cài đặt nhà cung cấp, mẫu và điện thoại",
     providerRequired: "Cấu hình nhà cung cấp điện thoại được bật trước khi bật SMS hoặc thoại.", voiceUnavailable: "Nhà cung cấp được cấu hình không hỗ trợ thoại.", identifier: "Định danh số điện thoại", identifierHint: "Khi bật, hệ thống xác thực mọi số điện thoại hiện có và từ chối định danh không hợp lệ hoặc trùng lặp. Xử lý những người dùng được liệt kê rồi thử lại.",
     verified: "Điện thoại đã xác minh", phoneChangeHint: "Thay đổi số điện thoại sẽ xóa trạng thái xác minh. Chỉ đánh dấu đã xác minh sau khi kiểm tra quyền sở hữu độc lập.",
   },
   mfa: {
+    settingsTab: "Cài đặt",
     userTab: "MFA", factors: "Yếu tố", policy: "Yêu cầu MFA", never: "Không bao giờ", always: "Luôn luôn", adaptive: "Thích ứng",
     adaptiveNote: "Quy tắc cục bộ đến Plan 40: Thích ứng yêu cầu xác minh các thiết bị chưa xuất hiện với người dùng này trong 30 ngày qua.",
     showList: "Hiển thị danh sách yếu tố khi đăng ký", customize: "Tùy chỉnh MFA trong Actions sau đăng nhập",
@@ -643,6 +645,9 @@ const vi: Translated<MessageSchema> = {
   },
   plannedTip: "{when}: {apis}",
   nav: {
+    passwordless: "Không mật khẩu",
+    emailProvider: "Nhà cung cấp email",
+    phoneProvider: "Nhà cung cấp điện thoại",
     home: "Trang chủ",
     forms: "Biểu mẫu",
     applications: "Ứng dụng",
@@ -1851,8 +1856,6 @@ const vi: Translated<MessageSchema> = {
   },
 
   emails: {
-    title: "Email",
-    providerTab: "Nhà cung cấp",
     templatesTab: "Mẫu",
     previewTab: "Xem trước và thử nghiệm",
     loading: "Đang tải cài đặt email…",
@@ -1927,6 +1930,7 @@ const vi: Translated<MessageSchema> = {
   },
 
   actions: {
+    editorNavigation: "Các trang hành động",
     startTemplate: "Bắt đầu từ mẫu", blankTemplate: "Trống", stripeTemplate: "Khách hàng Stripe (sau đăng nhập)", templateSecretsHint: "Nhập STRIPE_SECRET_KEY. STRIPE_API_BASE là tùy chọn; để trống để dùng Stripe.",
     invalidModuleDraft: "Tên mô-đun cho phép 1–255 ký tự; mã cho phép tối đa 65.536 ký tự.", moduleCodeHint: "Mã mô-đun Node.js 22. {used} trên 65.536 ký tự.",
     modules: "Mô-đun", moduleEditor: "Trình soạn thảo mô-đun", createModule: "Tạo mô-đun", modulesHint: "Xuất bản mã dùng chung và ghim phiên bản đã xuất bản trong mỗi Action.", noModules: "Chưa có mô-đun.",

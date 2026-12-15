@@ -59,7 +59,9 @@ const tr: MessageSchema = {
     grant: "Geçiş anahtarı", devices: "Cihaz Ayarları", iosEnabled: "iOS'i Yapılandır", androidEnabled: "Android'i yapılandır", iosTeam: "iOS ekip ID", iosBundle: "iOS paket ID", androidPackage: "Android paket adı", fingerprints: "Android SHA-256 sertifikası parmak izleri", fingerprintsHint: "Her satıra bir parmak izi girin.",
   },
   phone: {
-    providers: "Telefon sağlayıcıları", templates: "Telefon şablonları", passwordlessEmail: "Şifresiz e-posta", passwordlessSMS: "Şifresiz SMS",
+    emailProviderLink: "E-posta sağlayıcısı ayarları",
+    phoneProviderLink: "Telefon sağlayıcısı ayarları",
+    templates: "Telefon şablonları",
     provider: "sağlayıcı", custom: "Özel Eylem", disabled: "Devre dışı", default: "Sağlayıcı varsayılanı", text: "SMS", voice: "Ses",
     action: "Dağıtılan Eylem", actionHint: "Kaydetme, özel telefon sağlayıcı tetik bağlamasını bu Eylemle değiştirir.", chooseAction: "Dağıtılan bir telefon eylemi seçin",
     remove: "Sağlayıcıyı sil", removeConfirm: "Başka bir sağlayıcı yapılandırılana kadar telefon dağıtımı duracaktır.",
@@ -71,11 +73,11 @@ const tr: MessageSchema = {
     gateway: "SMS ağ geçidi", syntax: "Şablon sözdizimi", macros: "Makrolarla işaretleme", forward: "İstek bilgilerini iletme", gatewayURL: "Ağ Geçidi HTTPS URL", audience: "Ağ geçidi kitlesi", method: "Ağ geçidi kimlik doğrulama yöntemi", subjectGateway: "Ağ geçidi konusu", secretBase64: "Ağ geçidi sırrı base64 ile kodlanmıştır", secret: "Ağ geçidi sırrı",
     testConnection: "Kayıtlı bağlantıyı deneyin", client: "Müşteri ID", clientHint: "Bu bağlantı için şifresiz OTP izniyle etkinleştirilen bir uygulamayı kullanın.", sendType: "Gönder", code: "Kod", link: "Sihirli bağlantı",
     refreshProvider: "Sağlayıcı kullanılabilirliğini yenile",
-    mfaSettings: "Sağlayıcı, şablon ve telefon ayarları",
     providerRequired: "SMS veya sesi etkinleştirmeden önce etkin bir telefon sağlayıcısını yapılandırın.", voiceUnavailable: "Yapılandırılmış sağlayıcı sesi desteklemiyor.", identifier: "Telefon numarası tanımlayıcı", identifierHint: "Etkinleştirme, mevcut tüm telefon numaralarını doğrular ve geçersiz veya yinelenen tanımlayıcıları reddeder. Listelenen kullanıcıları çözümleyip tekrar deneyin.",
     verified: "Telefon doğrulandı", phoneChangeHint: "Telefon numarasını değiştirmek doğrulamayı temizler. Yalnızca sahipliği bağımsız olarak kontrol ettikten sonra doğrulanmış olarak işaretleyin.",
   },
   mfa: {
+    settingsTab: "Ayarlar",
     userTab: "MFA", factors: "Faktörler", policy: "MFA gerektir", never: "Asla", always: "Her zaman", adaptive: "Uyarlanabilir",
     adaptiveNote: "Plan 40 tamamlanana kadar geçerli yerel kural: Uyarlanabilir MFA, bu kullanıcının son 30 gün içinde kullanmadığı cihazlarda ek doğrulama ister.",
     showList: "Kayıtta faktör listesini göster", customize: "Giriş sonrası İşlemlerde MFA'i özelleştirin",
@@ -645,6 +647,9 @@ const tr: MessageSchema = {
   },
   plannedTip: "{when}: {apis}",
   nav: {
+    passwordless: "Şifresiz",
+    emailProvider: "E-posta sağlayıcısı",
+    phoneProvider: "Telefon sağlayıcısı",
     home: "Ana sayfa",
     forms: "Formlar",
     applications: "Uygulamalar",
@@ -1853,8 +1858,6 @@ const tr: MessageSchema = {
   },
 
   emails: {
-    title: "E-postalar",
-    providerTab: "sağlayıcı",
     templatesTab: "Şablonlar",
     previewTab: "Önizleme ve test etme",
     loading: "E-posta ayarları yükleniyor…",
@@ -1929,6 +1932,7 @@ const tr: MessageSchema = {
   },
 
   actions: {
+    editorNavigation: "Eylem sayfaları",
     startTemplate: "Şablondan başla", blankTemplate: "Boş", stripeTemplate: "Stripe müşterisi (giriş sonrası)", templateSecretsHint: "STRIPE_SECRET_KEY girin. STRIPE_API_BASE isteğe bağlıdır; Stripe için boş bırakın.",
     invalidModuleDraft: "Modül adları 1-255 karaktere izin verir; kod en fazla 65.536 karaktere izin verir.", moduleCodeHint: "Node.js 22 modül kodu. {used} / 65.536 karakter.",
     modules: "Modüller", moduleEditor: "Modül editörü", createModule: "Modül oluştur", modulesHint: "Paylaşılan kodu yayınlayın ve her Eylemde yayınlanmış bir sürümü sabitleyin.", noModules: "Henüz modül yok.",

@@ -57,7 +57,9 @@ const en = {
     grant: 'Passkey', devices: 'Device Settings', iosEnabled: 'Configure iOS', androidEnabled: 'Configure Android', iosTeam: 'iOS team ID', iosBundle: 'iOS bundle ID', androidPackage: 'Android package name', fingerprints: 'Android SHA-256 certificate fingerprints', fingerprintsHint: 'Enter one fingerprint per line.',
   },
   phone: {
-    providers: 'Phone providers', templates: 'Phone templates', passwordlessEmail: 'Passwordless email', passwordlessSMS: 'Passwordless SMS',
+    emailProviderLink: 'Email provider settings',
+    phoneProviderLink: 'Phone provider settings',
+    templates: 'Phone templates',
     provider: 'Provider', custom: 'Custom Action', disabled: 'Disabled', default: 'Provider default', text: 'SMS', voice: 'Voice',
     action: 'Deployed Action', actionHint: 'Saving replaces the custom-phone-provider trigger binding with this Action.', chooseAction: 'Choose a deployed phone Action',
     remove: 'Delete provider', removeConfirm: 'Phone delivery will stop until another provider is configured.',
@@ -69,11 +71,11 @@ const en = {
     gateway: 'SMS gateway', syntax: 'Template syntax', macros: 'Markdown with macros', forward: 'Forward request information', gatewayURL: 'Gateway HTTPS URL', audience: 'Gateway audience', method: 'Gateway authentication method', subjectGateway: 'Gateway subject', secretBase64: 'Gateway secret is base64 encoded', secret: 'Gateway secret',
     testConnection: 'Try saved connection', client: 'Client ID', clientHint: 'Use an application enabled for this connection with the passwordless OTP grant.', sendType: 'Send', code: 'Code', link: 'Magic link',
     refreshProvider: 'Refresh provider availability',
-    mfaSettings: 'Provider, template and phone settings',
     providerRequired: 'Configure an enabled phone provider before enabling SMS or voice.', voiceUnavailable: 'The configured provider does not support voice.', identifier: 'Phone number identifier', identifierHint: 'Enabling validates every existing phone number and refuses invalid or duplicate identifiers. Resolve the listed users and try again.',
     verified: 'Phone verified', phoneChangeHint: 'Changing the phone number clears verification. Mark it verified only after independently checking ownership.',
   },
   mfa: {
+    settingsTab: 'Settings',
     userTab: 'MFA', factors: 'Factors', policy: 'Require MFA', never: 'Never', always: 'Always', adaptive: 'Adaptive',
     adaptiveNote: 'Local rule until Plan 40: Adaptive challenges devices not seen for this user in the last 30 days.',
     showList: 'Show factor list on enrollment', customize: 'Customize MFA in post-login Actions',
@@ -630,6 +632,9 @@ const en = {
   },
   plannedTip: '{when}: {apis}',
   nav: {
+    passwordless: 'Passwordless',
+    emailProvider: 'Email provider',
+    phoneProvider: 'Phone provider',
     home: 'Home',
     forms: 'Forms',
     applications: 'Applications',
@@ -1842,8 +1847,6 @@ const en = {
   },
 
   emails: {
-    title: 'Emails',
-    providerTab: 'Provider',
     templatesTab: 'Templates',
     previewTab: 'Preview and test',
     loading: 'Loading email settings…',
@@ -1918,6 +1921,7 @@ const en = {
   },
 
   actions: {
+    editorNavigation: 'Action pages',
     startTemplate: "Start from a template", blankTemplate: "Blank", stripeTemplate: "Stripe customer (post-login)", templateSecretsHint: "Enter STRIPE_SECRET_KEY. STRIPE_API_BASE is optional; leave it blank to use Stripe.",
     invalidModuleDraft: 'Module names allow 1–255 characters; code allows up to 65,536 characters.', moduleCodeHint: 'Node.js 22 module code. {used} of 65,536 characters.',
     modules: 'Modules', moduleEditor: 'Module editor', createModule: 'Create module', modulesHint: 'Publish shared code and pin a published version in each Action.', noModules: 'No modules yet.',

@@ -69,7 +69,7 @@ onModalClosed(load)
       <h1 class="m-0">{{ t('rbac.title') }}</h1>
       <span class="flex-1" /><CreateLink :to="{ name: 'role-new', params: { tenant: tenant.name } }">{{ t('rbac.create') }}</CreateLink>
     </div>
-    <form class="row items-end" @submit.prevent="search">
+    <form class="row field-row" @submit.prevent="search">
       <Field id="role-filter" :label="t('rbac.filter')"><input id="role-filter" v-model="filter" type="search" /></Field
       ><Button type="submit">{{ t('rbac.filter') }}</Button>
     </form>

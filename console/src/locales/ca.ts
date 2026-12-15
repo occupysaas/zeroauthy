@@ -58,7 +58,9 @@ const ca: Translated<MessageSchema> = {
     grant: "Clau d’accés", devices: "Configuració del dispositiu", iosEnabled: "Configura iOS", androidEnabled: "Configura Android", iosTeam: "ID de l’equip d’iOS", iosBundle: "ID del paquet d’iOS", androidPackage: "Nom del paquet d’Android", fingerprints: "Empremtes SHA-256 del certificat d’Android", fingerprintsHint: "Introduïu una empremta per línia.",
   },
   phone: {
-    providers: "Proveïdors de telefonia", templates: "Plantilles de telefonia", passwordlessEmail: "Correu electrònic sense contrasenya", passwordlessSMS: "SMS sense contrasenya",
+    emailProviderLink: "Configuració del proveïdor de correu electrònic",
+    phoneProviderLink: "Configuració del proveïdor de telefonia",
+    templates: "Plantilles de telefonia",
     provider: "Proveïdor", custom: "Action personalitzada", disabled: "Desactivat", default: "Valor per defecte del proveïdor", text: "SMS", voice: "Veu",
     action: "Action desplegada", actionHint: "En desar, se substitueix la vinculació de l’activador custom-phone-provider per aquesta Action.", chooseAction: "Trieu una Action de telefonia desplegada",
     remove: "Suprimeix el proveïdor", removeConfirm: "L’enviament de missatges telefònics s’aturarà fins que es configuri un altre proveïdor.",
@@ -70,11 +72,11 @@ const ca: Translated<MessageSchema> = {
     gateway: "Passarel·la SMS", syntax: "Sintaxi de la plantilla", macros: "Markdown amb macros", forward: "Reenvia la informació de la sol·licitud", gatewayURL: "URL HTTPS de la passarel·la", audience: "Destinatari de la passarel·la", method: "Mètode d’autenticació de la passarel·la", subjectGateway: "Subjecte de la passarel·la", secretBase64: "El secret de la passarel·la està codificat en base64", secret: "Secret de la passarel·la",
     testConnection: "Prova la connexió desada", client: "ID del client", clientHint: "Feu servir una aplicació activada per a aquesta connexió amb la concessió OTP sense contrasenya.", sendType: "Envia", code: "Codi", link: "Enllaç màgic",
     refreshProvider: "Actualitza la disponibilitat del proveïdor",
-    mfaSettings: "Configuració del proveïdor, les plantilles i el telèfon",
     providerRequired: "Configureu un proveïdor de telefonia activat abans d’activar els SMS o la veu.", voiceUnavailable: "El proveïdor configurat no admet veu.", identifier: "Identificador de número de telèfon", identifierHint: "L’activació valida tots els números de telèfon existents i rebutja els identificadors no vàlids o duplicats. Corregiu els usuaris indicats i torneu-ho a provar.",
     verified: "Telèfon verificat", phoneChangeHint: "Canviar el número de telèfon n’esborra la verificació. Marqueu-lo com a verificat només després de comprovar-ne la titularitat de manera independent.",
   },
   mfa: {
+    settingsTab: "Configuració",
     userTab: "MFA", factors: "Factors", policy: "Requereix MFA", never: "Mai", always: "Sempre", adaptive: "Adaptatiu",
     adaptiveNote: "Regla local fins al Pla 40: el mode adaptatiu planteja un repte als dispositius que no s’han vist per a aquest usuari durant els últims 30 dies.",
     showList: "Mostra la llista de factors durant el registre", customize: "Personalitza MFA a les Actions posteriors a l’inici de sessió",
@@ -643,6 +645,9 @@ const ca: Translated<MessageSchema> = {
   },
   plannedTip: "{when}: {apis}",
   nav: {
+    passwordless: "Sense contrasenya",
+    emailProvider: "Proveïdor de correu electrònic",
+    phoneProvider: "Proveïdor de telefonia",
     home: "Inici",
     forms: "Formularis",
     applications: "Aplicacions",
@@ -1851,8 +1856,6 @@ const ca: Translated<MessageSchema> = {
   },
 
   emails: {
-    title: "Correus electrònics",
-    providerTab: "Proveïdor",
     templatesTab: "Plantilles",
     previewTab: "Previsualització i prova",
     loading: "S’està carregant la configuració de correu electrònic…",
@@ -1927,6 +1930,7 @@ const ca: Translated<MessageSchema> = {
   },
 
   actions: {
+    editorNavigation: "Pàgines de l'acció",
     startTemplate: "Comença amb una plantilla", blankTemplate: "En blanc", stripeTemplate: "Client de Stripe (després de l’entrada)", templateSecretsHint: "Introdueix STRIPE_SECRET_KEY. STRIPE_API_BASE és opcional; deixa’l en blanc per usar Stripe.",
     invalidModuleDraft: "Els noms de mòdul admeten d’1 a 255 caràcters; el codi admet fins a 65.536 caràcters.", moduleCodeHint: "Codi de mòdul Node.js 22. {used} de 65.536 caràcters.",
     modules: "Mòduls", moduleEditor: "Editor de mòduls", createModule: "Crea un mòdul", modulesHint: "Publiqueu codi compartit i fixeu una versió publicada a cada Action.", noModules: "Encara no hi ha mòduls.",

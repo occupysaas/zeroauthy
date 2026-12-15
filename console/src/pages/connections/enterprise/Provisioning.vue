@@ -129,7 +129,7 @@ type ScimTokenScopes = NonNullable<Parameters<typeof api.createScimToken>[2]['sc
       <form class="card stack" @submit.prevent="save">
         <Field id="scim-uid" :label="t('scim.userIdAttribute')"><input id="scim-uid" v-model="uid" required maxlength="256" /></Field>
         <h3>{{ t('scim.mapping') }}</h3>
-        <div v-for="(m, i) in mapping" :key="i" class="row">
+        <div v-for="(m, i) in mapping" :key="i" class="row field-row">
           <Field :id="'scim-auth0-' + i" :label="t('scim.auth0')"><input :id="'scim-auth0-' + i" v-model="m.auth0" required maxlength="256" /></Field
           ><Field :id="'scim-attr-' + i" :label="t('scim.scimAttr')"><input :id="'scim-attr-' + i" v-model="m.scim" required maxlength="256" /></Field
           ><Button :disabled="locked" @click="mapping.splice(i, 1)">{{ t('scim.removeMapping') }}</Button>

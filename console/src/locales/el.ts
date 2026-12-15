@@ -58,7 +58,9 @@ const el: Translated<MessageSchema> = {
     grant: "Κλειδί πρόσβασης", devices: "Ρυθμίσεις συσκευής", iosEnabled: "Διαμόρφωση iOS", androidEnabled: "Διαμόρφωση Android", iosTeam: "Αναγνωριστικό ομάδας iOS", iosBundle: "Αναγνωριστικό πακέτου iOS", androidPackage: "Όνομα πακέτου Android", fingerprints: "Αποτυπώματα πιστοποιητικών SHA-256 Android", fingerprintsHint: "Εισαγάγετε ένα αποτύπωμα ανά γραμμή.",
   },
   phone: {
-    providers: "Πάροχοι τηλεφωνίας", templates: "Πρότυπα τηλεφωνικών μηνυμάτων", passwordlessEmail: "Email χωρίς κωδικό πρόσβασης", passwordlessSMS: "SMS χωρίς κωδικό πρόσβασης",
+    emailProviderLink: "Ρυθμίσεις παρόχου email",
+    phoneProviderLink: "Ρυθμίσεις παρόχου τηλεφωνίας",
+    templates: "Πρότυπα τηλεφωνικών μηνυμάτων",
     provider: "Πάροχος", custom: "Προσαρμοσμένη Action", disabled: "Απενεργοποιημένο", default: "Προεπιλογή παρόχου", text: "SMS", voice: "Φωνή",
     action: "Δημοσιευμένη Action", actionHint: "Η αποθήκευση αντικαθιστά τη σύνδεση εναύσματος custom-phone-provider με αυτή την Action.", chooseAction: "Επιλέξτε δημοσιευμένη Action τηλεφωνίας",
     remove: "Διαγραφή παρόχου", removeConfirm: "Η παράδοση τηλεφωνικών μηνυμάτων θα σταματήσει μέχρι να διαμορφωθεί άλλος πάροχος.",
@@ -70,11 +72,11 @@ const el: Translated<MessageSchema> = {
     gateway: "Πύλη SMS", syntax: "Σύνταξη προτύπου", macros: "Markdown με μακροεντολές", forward: "Προώθηση πληροφοριών αιτήματος", gatewayURL: "URL HTTPS πύλης", audience: "Κοινό πύλης", method: "Μέθοδος ελέγχου ταυτότητας πύλης", subjectGateway: "Υποκείμενο πύλης", secretBase64: "Το μυστικό της πύλης είναι κωδικοποιημένο σε base64", secret: "Μυστικό πύλης",
     testConnection: "Δοκιμή αποθηκευμένης σύνδεσης", client: "Αναγνωριστικό πελάτη", clientHint: "Χρησιμοποιήστε εφαρμογή ενεργοποιημένη για αυτή τη σύνδεση με παραχώρηση OTP χωρίς κωδικό πρόσβασης.", sendType: "Αποστολή", code: "Κωδικός", link: "Μαγικός σύνδεσμος",
     refreshProvider: "Ανανέωση διαθεσιμότητας παρόχων",
-    mfaSettings: "Ρυθμίσεις παρόχου, προτύπων και τηλεφωνίας",
     providerRequired: "Διαμορφώστε ενεργό πάροχο τηλεφωνίας πριν ενεργοποιήσετε SMS ή φωνή.", voiceUnavailable: "Ο διαμορφωμένος πάροχος δεν υποστηρίζει φωνή.", identifier: "Αναγνωριστικό αριθμού τηλεφώνου", identifierHint: "Η ενεργοποίηση επικυρώνει κάθε υπάρχοντα αριθμό τηλεφώνου και απορρίπτει μη έγκυρα ή διπλότυπα αναγνωριστικά. Διορθώστε τους χρήστες που παρατίθενται και δοκιμάστε ξανά.",
     verified: "Επαληθευμένο τηλέφωνο", phoneChangeHint: "Η αλλαγή του αριθμού τηλεφώνου καταργεί την επαλήθευση. Σημειώστε τον ως επαληθευμένο μόνο αφού ελέγξετε ανεξάρτητα την κατοχή του.",
   },
   mfa: {
+    settingsTab: "Ρυθμίσεις",
     userTab: "MFA", factors: "Παράγοντες", policy: "Απαίτηση MFA", never: "Ποτέ", always: "Πάντα", adaptive: "Προσαρμοστικό",
     adaptiveNote: "Τοπικός κανόνας έως το Plan 40: η προσαρμοστική λειτουργία ελέγχει συσκευές που δεν έχουν εμφανιστεί για αυτόν τον χρήστη τις τελευταίες 30 ημέρες.",
     showList: "Εμφάνιση λίστας παραγόντων κατά την εγγραφή", customize: "Προσαρμογή MFA σε Actions μετά τη σύνδεση",
@@ -643,6 +645,9 @@ const el: Translated<MessageSchema> = {
   },
   plannedTip: "{when}: {apis}",
   nav: {
+    passwordless: "Χωρίς κωδικό πρόσβασης",
+    emailProvider: "Πάροχος email",
+    phoneProvider: "Πάροχος τηλεφωνίας",
     home: "Αρχική",
     forms: "Φόρμες",
     applications: "Εφαρμογές",
@@ -1851,8 +1856,6 @@ const el: Translated<MessageSchema> = {
   },
 
   emails: {
-    title: "Ηλεκτρονικό ταχυδρομείο",
-    providerTab: "Πάροχος",
     templatesTab: "Πρότυπα",
     previewTab: "Προεπισκόπηση και δοκιμή",
     loading: "Φόρτωση ρυθμίσεων email…",
@@ -1927,6 +1930,7 @@ const el: Translated<MessageSchema> = {
   },
 
   actions: {
+    editorNavigation: "Σελίδες ενέργειας",
     startTemplate: "Έναρξη από πρότυπο", blankTemplate: "Κενό", stripeTemplate: "Πελάτης Stripe (μετά τη σύνδεση)", templateSecretsHint: "Εισαγάγετε STRIPE_SECRET_KEY. Το STRIPE_API_BASE είναι προαιρετικό· αφήστε το κενό για το Stripe.",
     invalidModuleDraft: "Τα ονόματα λειτουργικών μονάδων επιτρέπουν 1–255 χαρακτήρες· ο κώδικας επιτρέπει έως 65.536 χαρακτήρες.", moduleCodeHint: "Κώδικας λειτουργικής μονάδας Node.js 22. {used} από 65.536 χαρακτήρες.",
     modules: "Λειτουργικές μονάδες", moduleEditor: "Επεξεργαστής λειτουργικής μονάδας", createModule: "Δημιουργία λειτουργικής μονάδας", modulesHint: "Δημοσιεύστε κοινόχρηστο κώδικα και καρφιτσώστε δημοσιευμένη έκδοση σε κάθε Action.", noModules: "Δεν υπάρχουν λειτουργικές μονάδες ακόμη.",
