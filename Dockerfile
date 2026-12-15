@@ -8,7 +8,7 @@
 # ships Node.js because Actions, custom database scripts and social profile
 # scripts run in Node (social scripts need Node 25+; see docs/social-connections.md).
 
-FROM --platform=$BUILDPLATFORM golang:1.27.5-bookworm AS build
+FROM --platform=$BUILDPLATFORM golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f AS build
 ARG TARGETOS
 ARG TARGETARCH
 ARG VERSION=dev
@@ -21,7 +21,7 @@ RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath -buildvcs
       -o /out/zeroauthy ./cmd/zeroauthy \
  && mkdir -p /out/data
 
-FROM node:26-bookworm-slim
+FROM node:26-bookworm-slim@sha256:4a5807762790d6e489c993634938788d597859e636be4c5219f4f3690119ba2f
 ARG VERSION=dev
 LABEL org.opencontainers.image.title="zeroauthy" \
       org.opencontainers.image.description="Open-source, Auth0-compatible identity server" \
