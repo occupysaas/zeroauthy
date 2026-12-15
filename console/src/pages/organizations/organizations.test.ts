@@ -45,3 +45,9 @@ it('edits settings, rejects metadata limits, previews branding and deletes', asy
   confirm.click(); await flushPromises()
   expect(router.currentRoute.value.name).toBe('organizations'); wrapper.unmount()
 })
+it('spaces the pager from the table', async () => {
+  const { wrapper } = await mountAt(List, '/t/acme/organizations', () => ({ status: 200, body: { organizations: [org], next: 'next-page' } }))
+  const first = wrapper.findAll('button').find(b => b.text() === 'First page')!
+  expect(first.element.parentElement!.classList.contains('mt-3')).toBe(true)
+  wrapper.unmount()
+})
