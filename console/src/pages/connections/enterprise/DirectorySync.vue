@@ -158,7 +158,7 @@ const callback = computed(() => 'https://' + props.tenant.host + '/directory-pro
           ><textarea id="dirsync-group-ids" v-model="groupIDs" rows="4" spellcheck="false"
         /></Field>
         <h3>{{ t('scim.mapping') }}</h3>
-        <div v-for="(m, i) in mapping" :key="i" class="row">
+        <div v-for="(m, i) in mapping" :key="i" class="row field-row">
           <Field :id="'dirsync-auth0-' + i" :label="t('scim.auth0')"><input :id="'dirsync-auth0-' + i" v-model="m.auth0" required maxlength="256" /></Field
           ><Field :id="'dirsync-idp-' + i" :label="t('dirsync.idpAttr')"><input :id="'dirsync-idp-' + i" v-model="m.idp" required maxlength="256" /></Field
           ><Button :disabled="locked" @click="mapping.splice(i, 1)">{{ t('scim.removeMapping') }}</Button>

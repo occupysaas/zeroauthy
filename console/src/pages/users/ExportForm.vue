@@ -144,14 +144,14 @@ async function submit() {
             <span class="mono">{{ f }}</span>
           </label>
         </div>
-        <div v-for="(e, i) in extras" :key="e.key" class="row items-start" role="group" :aria-label="t('jobs.export.extraGroup', { n: i + 1 })">
+        <div v-for="(e, i) in extras" :key="e.key" class="row field-row" role="group" :aria-label="t('jobs.export.extraGroup', { n: i + 1 })">
           <Field :id="'export-extra-name-' + e.key" :label="t('jobs.export.fieldName')">
             <input :id="'export-extra-name-' + e.key" v-model="e.name" type="text" class="mono" autocomplete="off" spellcheck="false" :placeholder="t('jobs.export.fieldNamePlaceholder')" />
           </Field>
           <Field :id="'export-extra-as-' + e.key" :label="t('jobs.export.exportAs')">
             <input :id="'export-extra-as-' + e.key" v-model="e.exportAs" type="text" autocomplete="off" spellcheck="false" />
           </Field>
-          <Button class="self-end" @click="removeField(e.key)">{{ t('jobs.export.removeField') }}</Button>
+          <Button @click="removeField(e.key)">{{ t('jobs.export.removeField') }}</Button>
         </div>
         <p v-if="errors.fields" id="export-fields-error" class="m-0 text-sm text-danger" role="alert">{{ errors.fields }}</p>
         <div class="row">

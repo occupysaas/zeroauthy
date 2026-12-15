@@ -229,6 +229,17 @@
     flex-wrap: wrap;
   }
 
+  /* A row of labelled Fields with a button beside them: the button lines up
+     with the inputs (below the one-line label and the Field gap), even when
+     a Field shows a hint or an error under its input. */
+  .field-row {
+    align-items: flex-start;
+  }
+
+  .field-row > :is(button, a, .field-row-action) {
+    margin-top: calc(1lh + 0.25rem);
+  }
+
   .stack {
     display: grid;
     gap: 1rem;

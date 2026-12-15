@@ -162,7 +162,7 @@ const remove = () =>
         <Banner v-if="ticket" kind="info"
           >{{ t('ssso.ticketOnce') }} <code data-testid="ssso-ticket">{{ ticket }}</code></Banner
         >
-        <form class="row" @submit.prevent="revoke">
+        <form class="row field-row" @submit.prevent="revoke">
           <Field id="ssso-revoke" :label="t('ssso.revokeValue')"><input id="ssso-revoke" v-model="revokeValue" autocomplete="off" /></Field
           ><Button type="submit" :disabled="busy || !revokeValue.trim() || tenant.seeded">{{ t('ssso.revoke') }}</Button>
         </form>

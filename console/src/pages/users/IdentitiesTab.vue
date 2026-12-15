@@ -117,13 +117,13 @@ function emailOf(i: UserIdentity): string {
     <section class="card stack" aria-labelledby="link-title">
       <h2 id="link-title" class="m-0">{{ t('userd.linkTitle') }}</h2>
       <p class="muted m-0">{{ t('userd.linkHint') }}</p>
-      <form class="row items-start" role="search" @submit.prevent="search">
+      <form class="row field-row" role="search" @submit.prevent="search">
         <div class="flex-1">
           <Field id="link-search" :label="t('users.search')" :hint="t('users.searchHint')">
             <input id="link-search" v-model="query" type="search" autocomplete="off" spellcheck="false" />
           </Field>
         </div>
-        <Button class="self-end" type="submit" :disabled="searching">{{ t('users.searchSubmit') }}</Button>
+        <Button type="submit" :disabled="searching">{{ t('users.searchSubmit') }}</Button>
       </form>
       <Banner v-if="searchError" kind="error">{{ searchError }}</Banner>
       <Spinner v-else-if="searching" />
