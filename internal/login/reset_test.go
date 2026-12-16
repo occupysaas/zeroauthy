@@ -162,14 +162,14 @@ func TestForgotPasswordFlow(t *testing.T) {
 	post := func(pw, confirm string) *httptest.ResponseRecorder {
 		return b.do(t, "POST", "/u/reset-password", url.Values{"ticket": {ticket}, "csrf": {m[1]}, "password": {pw}, "password_confirm": {confirm}})
 	}
-	if rec := post("new password 123", "different 123"); rec.Code != 400 || !strings.Contains(rec.Body.String(), "do not match") {
+	if rec := post("new password 123", "different 123"); rec.Code != 400 || !strings.Contains(rec.Body.String(), "ne correspondent pas") {
 		t.Fatalf("mismatch = %d", rec.Code)
 	}
 	if rec := post("short", "short"); rec.Code != 400 {
 		t.Fatalf("weak password = %d", rec.Code)
 	}
 	b.cookies[session.CookieName] = sessionCookie // this browser is signed in too
-	if rec := post("new password 123", "new password 123"); rec.Code != 200 || !strings.Contains(rec.Body.String(), "Password changed") {
+	if rec := post("new password 123", "new password 123"); rec.Code != 200 || !strings.Contains(rec.Body.String(), "Mot de passe modifié") {
 		t.Fatalf("reset = %d %s", rec.Code, rec.Body)
 	}
 	if b.cookies[session.CookieName] != nil || b.cookies["za_reset"] != nil {
@@ -183,7 +183,7 @@ func TestForgotPasswordFlow(t *testing.T) {
 		t.Fatal("refresh token survived the reset")
 	}
 	// The ticket cannot be used again.
-	if rec := post("another password 1", "another password 1"); rec.Code != 400 || !usedLinkPage(rec.Body.String()) {
+	if rec := post("another password 1", "another password 1"); rec.Code != 400 || !strings.Contains(rec.Body.String(), "Lien invalide") || !strings.Contains(rec.Body.String(), "Ce lien a déjà été utilisé") {
 		t.Fatalf("replay = %d %s", rec.Code, rec.Body)
 	}
 	// The new password works; the old one does not.

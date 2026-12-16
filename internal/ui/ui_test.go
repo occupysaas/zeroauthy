@@ -284,7 +284,7 @@ func TestRenderLoginLocalized(t *testing.T) {
 	rec := httptest.NewRecorder()
 	RenderLogin(rec, 200, TenantView(tn, i18n.New(tn, "fr")), LoginData{State: "st", CSRF: "cs"})
 	body := rec.Body.String()
-	for _, want := range []string{`<html lang="fr" dir="ltr">`, "Connexion", "Continuer", "Email or username"} {
+	for _, want := range []string{`<html lang="fr" dir="ltr">`, "Connexion", "Continuer", "Adresse e-mail ou nom d"} {
 		if !strings.Contains(body, want) {
 			t.Errorf("body lacks %q", want)
 		}
