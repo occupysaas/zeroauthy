@@ -32,10 +32,11 @@ const testCode = "482913"
 
 // providerHit is one request seen by the fake Twilio/SNS/gateway server.
 type providerHit struct {
-	path string
-	form url.Values
-	json map[string]any
-	auth string
+	path  string
+	form  url.Values
+	json  map[string]any
+	auth  string
+	token string
 }
 
 type fakeProviders struct {
@@ -46,7 +47,7 @@ type fakeProviders struct {
 
 func (f *fakeProviders) handler(w http.ResponseWriter, r *http.Request) {
 	raw, _ := io.ReadAll(r.Body)
-	h := providerHit{path: r.URL.Path, auth: r.Header.Get("Authorization")}
+	h := providerHit{path: r.URL.Path, auth: r.Header.Get("Authorization"), token: r.Header.Get("X-LOX24-AUTH-TOKEN")}
 	if strings.HasPrefix(r.Header.Get("Content-Type"), "application/json") {
 		_ = json.Unmarshal(raw, &h.json)
 	} else {
@@ -63,6 +64,10 @@ func (f *fakeProviders) handler(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(status)
 	if strings.Contains(r.URL.Path, "/sns/") {
 		_, _ = io.WriteString(w, `<PublishResponse><PublishResult><MessageId>m1</MessageId></PublishResult></PublishResponse>`)
+		return
+	}
+	if r.Header.Get("X-LOX24-AUTH-TOKEN") != "" {
+		_, _ = io.WriteString(w, `{"uuid":"lox1"}`)
 		return
 	}
 	_, _ = io.WriteString(w, `{"sid":"SM1"}`)
@@ -156,6 +161,7 @@ func newEnv(t *testing.T) *env {
 	plain := httptest.NewServer(http.HandlerFunc(f.handler))
 	t.Cleanup(plain.Close)
 	useEndpoints(t, plain.URL, plain.URL+"/sns/")
+	SetTestLox24Endpoint(plain.URL)
 	// The gateway client reaches the TLS fake whatever host the URL names.
 	addr := srv.Listener.Addr().String()
 	gw := &http.Client{Transport: &http.Transport{
@@ -535,6 +541,53 @@ func TestTemplateRenderVariables(t *testing.T) {
 		t.Fatalf("disabled template: %v", err)
 	}
 	e.fake.none(t)
+}
+
+func TestDispatcherLox24Branding(t *testing.T) {
+	e := newEnv(t)
+	e.consolidated(true)
+	e.provider("lox24", `{"sender_id":"Brand","delivery_methods":["text","voice"]}`, map[string]string{"api_token": "lox-token"}, false)
+	route := Route{Purpose: "verify"}
+	e.template("otp_verify", "Code {{ code }}", "Code {{ code }}", "")
+	if _, err := e.d.Send(e.ctx, "t1", route, msg("otp_verify", "text")); err != nil {
+		t.Fatal(err)
+	}
+	h := e.fake.last(t)
+	if h.path != "/sms" || h.token != "lox-token" || h.json["service_code"] != "direct" || h.json["sender_id"] != "Brand" ||
+		h.json["text"] != "Code "+testCode || h.json["phone"] != "+14155550100" {
+		t.Fatalf("lox24 text = %+v", h)
+	}
+	if _, ok := h.json["voice_lang"]; ok {
+		t.Fatalf("text must omit voice_lang: %+v", h)
+	}
+	e.template("otp_verify", "Code {{ code }}", "Code {{ code }}", "Acme")
+	if _, err := e.d.Send(e.ctx, "t1", route, msg("otp_verify", "text")); err != nil {
+		t.Fatal(err)
+	}
+	if h = e.fake.last(t); h.json["sender_id"] != "Acme" {
+		t.Fatalf("brand sender_id = %+v", h)
+	}
+	e.template("otp_verify", "Code {{ code }}", "Code {{ code }}", "+15550001111")
+	ctx := WithRequest(e.ctx, Request{Language: "pl-PL"})
+	if _, err := e.d.Send(ctx, "t1", route, msg("otp_verify", "voice")); err != nil {
+		t.Fatal(err)
+	}
+	h = e.fake.last(t)
+	if h.path != "/sms" || h.json["service_code"] != "text2speech_ssml" || h.json["voice_lang"] != "PL" ||
+		h.json["sender_id"] != "+15550001111" || h.json["text"] != `<speak>Code <say-as interpret-as="characters">482913</say-as></speak>` {
+		t.Fatalf("lox24 voice = %+v", h)
+	}
+	e.template("otp_verify", "Code {{ code }}", "Code {{ code }}", "+1 (555) 000")
+	if _, err := e.d.Send(e.ctx, "t1", route, msg("otp_verify", "text")); err != nil {
+		t.Fatal(err)
+	}
+	if h = e.fake.last(t); h.json["sender_id"] != "Brand" {
+		t.Fatalf("invalid from fallback = %+v", h)
+	}
+	methods, err := e.d.DeliveryMethods(e.ctx, "t1", route)
+	if err != nil || len(methods) != 2 || methods[0] != "text" || methods[1] != "voice" {
+		t.Fatalf("lox24 delivery methods = %v, %v", methods, err)
+	}
 }
 
 func TestSMSGatewayJWTAndSSRF(t *testing.T) {

@@ -7269,7 +7269,10 @@ export interface components {
          * @description Public provider settings. `twilio`: `sid` (required), `default_from`,
          *     `mssid`. `sns` (zeroauthy extension): `region` (required), `sender_id`,
          *     `sms_type` (`Transactional` or `Promotional`), `delivery_methods`
-         *     limited to `text`. `custom`: `delivery_methods` only.
+         *     limited to `text`. `lox24` (zeroauthy extension): `sender_id` optional
+         *     (phone number or 1-11 alphanumeric characters or spaces),
+         *     `delivery_methods` `text` and/or `voice`. `custom`: `delivery_methods`
+         *     only.
          */
         PhoneProviderConfiguration: {
             sid?: string;
@@ -7283,18 +7286,20 @@ export interface components {
         };
         /**
          * @description Sealed with the master key and never returned. `twilio`: `auth_token`.
-         *     `sns`: `access_key_id` and `secret_access_key`. `custom`: empty.
+         *     `sns`: `access_key_id` and `secret_access_key`. `lox24`: `api_token`.
+         *     `custom`: empty.
          */
         PhoneProviderCredentials: {
             auth_token?: string;
             access_key_id?: string;
             secret_access_key?: string;
+            api_token?: string;
         };
         PhoneProvider: {
             id?: string;
             tenant?: string;
             /** @enum {string} */
-            name: "twilio" | "custom" | "sns";
+            name: "twilio" | "custom" | "sns" | "lox24";
             /** @enum {string} */
             channel?: "phone";
             disabled?: boolean;
@@ -7306,14 +7311,14 @@ export interface components {
         };
         PhoneProviderCreate: {
             /** @enum {string} */
-            name: "twilio" | "custom" | "sns";
+            name: "twilio" | "custom" | "sns" | "lox24";
             disabled?: boolean;
             configuration?: components["schemas"]["PhoneProviderConfiguration"];
             credentials: components["schemas"]["PhoneProviderCredentials"];
         };
         PhoneProviderUpdate: {
             /** @enum {string} */
-            name?: "twilio" | "custom" | "sns";
+            name?: "twilio" | "custom" | "sns" | "lox24";
             disabled?: boolean;
             configuration?: components["schemas"]["PhoneProviderConfiguration"];
             credentials?: components["schemas"]["PhoneProviderCredentials"];

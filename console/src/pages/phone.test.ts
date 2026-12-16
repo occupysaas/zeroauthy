@@ -133,6 +133,24 @@ it('supports SNS secrets and Custom deployed Action picker and binding', async (
   ).toBe(true)
   wrapper.unmount()
 })
+it('supports LOX24 configuration and write-only API token', async () => {
+  const { wrapper, calls } = await mountAt(routePage('phone-provider'), '/t/acme/phone-provider', reply)
+  await wrapper.get('#phone-provider-name').setValue('lox24')
+  expect(wrapper.find('#configuration-sender_id').exists()).toBe(true)
+  expect(wrapper.find('#credential-api_token').exists()).toBe(true)
+  expect(wrapper.findAll('input[type="checkbox"]').at(-1)!.attributes('disabled')).toBeUndefined()
+  await wrapper.get('#configuration-sender_id').setValue('ZeroAuth')
+  await wrapper.get('#credential-api_token').setValue('lox-token')
+  calls.length = 0
+  await wrapper.get('#save-phone-provider').trigger('click')
+  await flushPromises()
+  expect(calls.find((c) => c.method === 'PATCH')?.body).toMatchObject({
+    name: 'lox24',
+    credentials: { api_token: 'lox-token' },
+    configuration: { sender_id: 'ZeroAuth' },
+  })
+  wrapper.unmount()
+})
 it('edits phone templates with escaped preview and saved-template try', async () => {
   const { wrapper, calls } = await mountAt(routePage('phone-templates'), '/t/acme/phone-templates', reply)
   expect(wrapper.find('#phone-template-text').exists()).toBe(true)

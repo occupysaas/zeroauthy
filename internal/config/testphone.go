@@ -9,10 +9,12 @@ import (
 )
 
 // TestPhone redirects the Twilio and SNS adapters to local fakes (D-0060 LR4).
-type TestPhone struct{ Twilio, SNS, Gateway string }
+type TestPhone struct{ Twilio, SNS, Gateway, Lox24 string }
 
 // Active reports whether any endpoint is overridden.
-func (t TestPhone) Active() bool { return t.Twilio != "" || t.SNS != "" || t.Gateway != "" }
+func (t TestPhone) Active() bool {
+	return t.Twilio != "" || t.SNS != "" || t.Gateway != "" || t.Lox24 != ""
+}
 
 // TestPhoneEndpoints reads ZA_TEST_MODE and ZA_TEST_PHONE_ENDPOINTS from
 // environ ("KEY=value" entries). The latter is "twilio=URL,sns=URL" and is an
@@ -39,13 +41,15 @@ func TestPhoneEndpoints(environ []string) (TestPhone, error) {
 		name, endpoint, ok := strings.Cut(strings.TrimSpace(part), "=")
 		u, err := url.Parse(endpoint)
 		if !ok || err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Host == "" {
-			return TestPhone{}, errors.New("config: ZA_TEST_PHONE_ENDPOINTS entries must be twilio=URL, sns=URL or gateway=URL")
+			return TestPhone{}, errors.New("config: ZA_TEST_PHONE_ENDPOINTS entries must be twilio=URL, sns=URL, lox24=URL or gateway=URL")
 		}
 		switch name {
 		case "twilio":
 			out.Twilio = endpoint
 		case "sns":
 			out.SNS = endpoint
+		case "lox24":
+			out.Lox24 = endpoint
 		case "gateway":
 			out.Gateway = endpoint
 		default:

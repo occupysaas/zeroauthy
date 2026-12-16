@@ -9,12 +9,12 @@ import (
 )
 
 // EndpointSet holds the provider base URLs. SNS may contain "{region}".
-type EndpointSet struct{ Twilio, SNS, Gateway string }
+type EndpointSet struct{ Twilio, SNS, Gateway, Lox24 string }
 
 // Endpoints are the fixed vendor URLs (D-0060 LR4). Tenants cannot change
 // them; only SetTestEndpoints, fed by config.TestPhoneEndpoints under
 // ZA_TEST_MODE=1, redirects them to local fakes.
-var Endpoints = EndpointSet{Twilio: "https://api.twilio.com", SNS: "https://sns.{region}.amazonaws.com/"}
+var Endpoints = EndpointSet{Twilio: "https://api.twilio.com", SNS: "https://sns.{region}.amazonaws.com/", Lox24: "https://api.lox24.eu"}
 
 var testEndpoints bool
 
@@ -31,6 +31,14 @@ func SetTestEndpoints(twilio, sns string, gateway ...string) {
 		Endpoints.Gateway = gateway[0]
 	}
 	testEndpoints = twilio != "" || sns != "" || Endpoints.Gateway != ""
+}
+
+// SetTestLox24Endpoint redirects the LOX24 adapter to a local fake.
+func SetTestLox24Endpoint(lox24 string) {
+	if lox24 != "" {
+		Endpoints.Lox24 = strings.TrimRight(lox24, "/")
+		testEndpoints = true
+	}
 }
 
 // NewHTTPClient returns the provider client: SSRF-guarded dialer (private

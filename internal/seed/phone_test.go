@@ -185,6 +185,8 @@ func TestSeedPhoneGuardianCredentials(t *testing.T) {
 func TestSeedPhoneInvalidConfiguration(t *testing.T) {
 	for _, yaml := range []string{
 		`tenants: [{name: acme, phone_provider: {name: sns, configuration: {region: us-east-1, delivery_methods: [voice]}, credentials: {access_key_id: '${AWS_KEY}', secret_access_key: '${AWS_SECRET}'}}}]`,
+		`tenants: [{name: acme, phone_provider: {name: lox24, configuration: {sender_id: 'bad!', delivery_methods: [text]}, credentials: {api_token: '${LOX_TOKEN}'}}}]`,
+		`tenants: [{name: acme, phone_provider: {name: lox24, configuration: {delivery_methods: [text]}, credentials: {}}}]`,
 		`tenants: [{name: acme, phone_templates: [{type: otp_verify, content: {syntax: unsafe}}]}]`,
 		`tenants: [{name: acme, phone_templates: [{type: otp_verify, content: {body: {text: '{% if %}'}}}]}]`,
 		`tenants: [{name: acme, guardian: {phone_settings: {otp_length: 2, otp_expiration_time: 300}}}]`,
@@ -193,6 +195,39 @@ func TestSeedPhoneInvalidConfiguration(t *testing.T) {
 		if _, err := Parse([]byte(yaml)); err == nil {
 			t.Fatalf("accepted invalid phone seed: %s", yaml)
 		}
+	}
+}
+
+func TestSeedLox24PhoneProvider(t *testing.T) {
+	ctx := context.Background()
+	st := memory.New()
+	w := testWrapper(t)
+	t.Setenv("LOX_TOKEN", "lox-seed-token")
+	f, err := Parse([]byte(`tenants:
+- name: acme
+  phone_provider:
+    name: lox24
+    configuration: {sender_id: Acme, delivery_methods: [text, voice]}
+    credentials: {api_token: '${LOX_TOKEN}'}
+`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err = Apply(ctx, st, f, fixedNow, w); err != nil {
+		t.Fatal(err)
+	}
+	tn, _ := st.Tenants().GetByName(ctx, "acme")
+	ps, err := st.Phone().ListPhoneProviders(ctx, tn.ID)
+	if err != nil || len(ps) != 1 || ps[0].Name != "lox24" {
+		t.Fatalf("providers=%v err=%v", ps, err)
+	}
+	raw, err := keys.OpenBound(w, phone.ProviderCredentialsLabel, phone.ProviderCredentialsAAD(tn.ID, "lox24"), ps[0].SealedCredentials)
+	if err != nil || !strings.Contains(string(raw), "lox-seed-token") {
+		t.Fatalf("credentials unavailable: %v", err)
+	}
+	var cfg map[string]any
+	if err = json.Unmarshal(ps[0].Configuration, &cfg); err != nil || cfg["sender_id"] != "Acme" {
+		t.Fatalf("configuration=%v err=%v", cfg, err)
 	}
 }
 

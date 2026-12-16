@@ -66,6 +66,7 @@ func TestPhoneInventory(t *testing.T) {
 		{Name: "twilio", Extension: false, DeliveryMethods: []string{"text", "voice"}},
 		{Name: "custom", Extension: false, DeliveryMethods: []string{"text", "voice"}},
 		{Name: "sns", Extension: true, DeliveryMethods: []string{"text"}},
+		{Name: "lox24", Extension: true, DeliveryMethods: []string{"text", "voice"}},
 	}
 	if got := phonerules.ProviderNames(); !reflect.DeepEqual(got, wantProviders) {
 		t.Errorf("providers: %+v", got)

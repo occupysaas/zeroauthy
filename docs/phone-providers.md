@@ -2,7 +2,8 @@
 
 Configure a tenant provider through `POST /api/v2/branding/phone/providers`.
 Twilio supports text and voice. The `sns` provider is a zeroauthy extension
-and supports text only. Custom providers execute a deployed, bound
+and supports text only. The `lox24` provider is a zeroauthy extension and
+supports text and voice. Custom providers execute a deployed, bound
 `custom-phone-provider` Action. Credentials are write-only and sealed with
 the tenant and provider name; an older storage plugin without Phone v1 fails
 closed. Use the provider and template `try` endpoints before enabling traffic.
@@ -29,6 +30,16 @@ AWS region, `delivery_methods: [text]`, optional `sender_id` and `sms_type`
 (`Transactional` or `Promotional`). Supply `access_key_id` and
 `secret_access_key` privately. This extension signs SNS Query requests with
 SigV4. Native SNS is preferable when no custom Action is needed.
+
+For native LOX24 delivery, obtain an API token and supply it write-only as
+`api_token`. Set `delivery_methods` to `text`, `voice` or both, and
+optionally set `sender_id` to a phone number or 1 to 11 letters, digits or
+spaces; when omitted, LOX24 sends from `Auth`. Text delivery uses LOX24's
+`direct` service code. Voice delivery sends `text2speech_ssml` and
+automatically chooses `voice_lang` from the login request language or the
+message locale when it is one of LOX24's supported voice languages. Requests
+go to the fixed endpoint `https://api.lox24.eu/sms` with the
+`X-LOX24-AUTH-TOKEN` header; tenants cannot override the endpoint.
 
 A seed uses the existing whole environment-reference syntax for secrets:
 

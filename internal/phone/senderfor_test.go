@@ -12,6 +12,7 @@ func TestSenderFor(t *testing.T) {
 	for _, p := range []store.PhoneProvider{
 		{Name: "twilio", Configuration: []byte(`{"sid":"AC1","default_from":"+1555"}`), SealedCredentials: []byte(`{"auth_token":"t"}`)},
 		{Name: "sns", Configuration: []byte(`{"region":"us-east-1"}`), SealedCredentials: []byte(`{"access_key_id":"a","secret_access_key":"s"}`)},
+		{Name: "lox24", Configuration: []byte(`{"sender_id":"Acme","delivery_methods":["text","voice"]}`), SealedCredentials: []byte(`{"api_token":"t"}`)},
 	} {
 		if s, err := SenderFor(p, id, nil); err != nil || s == nil {
 			t.Fatalf("%s: %v", p.Name, err)

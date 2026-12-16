@@ -133,7 +133,8 @@ export async function mailbox(email, before = new Set()) {
   }, "tenant SMTP code");
 }
 export const twilioSecret = "Plan34-Twilio-Auth-Secret-2026",
-  snsSecret = "Plan34-SNS-Secret-2026";
+  snsSecret = "Plan34-SNS-Secret-2026",
+  lox24Secret = "Plan34-LOX24-Token-2026";
 export const otpGrant = "http://auth0.com/oauth/grant-type/passwordless/otp";
 export async function phoneRecords() {
   return (await fetch("http://127.0.0.1:9184/_requests")).json();
@@ -150,9 +151,10 @@ export async function phoneCode(number, before = 0, kind) {
         if (kind && r.kind !== kind) continue;
         const text = JSON.stringify(r.form ?? r.body);
         if (!text.includes(number) && !text.includes(number.slice(1))) continue;
-        let code = (r.form?.Body ?? r.form?.Message ?? r.body ?? "").match(
-          /\b\d{6}\b/,
-        )?.[0];
+        const content = r.kind?.startsWith("lox24")
+          ? JSON.parse(r.body).text
+          : (r.form?.Body ?? r.form?.Message ?? r.body ?? "");
+        let code = content.match(/\b\d{6}\b/)?.[0];
         if (r.form?.Twiml)
           code = r.form.Twiml.match(/(?:\d[. ]+){5}\d/)?.[0].replace(/\D/g, "");
         if (code) {
@@ -223,7 +225,16 @@ export async function provider(name = "twilio") {
               delivery_methods: ["text"],
             },
           }
-        : {
+        : name === "lox24"
+          ? {
+              name,
+              credentials: { api_token: lox24Secret },
+              configuration: {
+                sender_id: "ZA34",
+                delivery_methods: ["text", "voice"],
+              },
+            }
+          : {
             name: "custom",
             credentials: {},
             configuration: { delivery_methods: ["text", "voice"] },
@@ -266,6 +277,7 @@ async function setup() {
     [clientSecret, "client secret"],
     [twilioSecret, "provider credential"],
     [snsSecret, "provider credential"],
+    [lox24Secret, "provider credential"],
     ["Plan34-Guardian-Auth-Secret-2026", "provider credential"],
     ["Plan34-Gateway-Secret-2026", "provider credential"],
     ["Plan34-Receiver-Bearer-2026", "receiver secret"],

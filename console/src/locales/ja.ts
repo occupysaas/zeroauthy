@@ -66,7 +66,7 @@ const ja: MessageSchema = {
     action: "導入されたアクション", actionHint: "保存すると、カスタム電話プロバイダー トリガー バインディングがこのアクションに置き換えられます。", chooseAction: "導入された電話のアクションを選択してください",
     remove: "プロバイダーの削除", removeConfirm: "別のプロバイダーが設定されるまで、電話の配信は停止します。",
     tryProvider: "プロバイダーを試す", realSend: "これにより、実際のメッセージが送信され、テナントの送信バジェットが使用されます。", to: "目的地", delivery: "配送方法", send: "送信テスト", accepted: "テストメッセージが受け入れられました。",
-    fields: { sid: "Twilio アカウント SID", default_from: "送信者", mssid: "メッセージング サービス SID", region: "AWS 地域", sender_id: "送信者 ID", sms_type: "SMS型", auth_token: "認証トークン", access_key_id: "アクセスキー ID", secret_access_key: "シークレットアクセスキー" },
+    fields: { sid: "Twilio アカウント SID", default_from: "送信者", mssid: "メッセージング サービス SID", region: "AWS 地域", sender_id: "送信者 ID", sms_type: "SMS型", auth_token: "認証トークン", access_key_id: "アクセスキー ID", secret_access_key: "シークレットアクセスキー", api_token: "API トークン" },
     templateType: "テンプレート", templateTypes: { otp_verify: "コードを検証する", otp_enroll: "登録コード", change_password: "パスワードの変更", blocked_account: "ブロックされたアカウント", password_breach: "パスワード侵害" },
     reset: "デフォルトにリセットする", preview: "プレビュー", previewHint: "コード、アプリケーション名、テナント名の置換例。 Liquid 条件とフィルターは、送信時にサーバーによって評価されます。", tryTemplate: "保存したテンプレートを試す", saveBeforeTry: "テストを送信する前に変更を保存します。",
     codeLength: "コード長", lifetime: "コードの有効期間 (秒)", subject: "メールの件名", authParams: "リンクパラメータ（JSONエンコード文字列）", body: "メッセージ本文", consolidated: "SMS は、テナントの電話プロバイダーと検証テンプレートを使用します。接続ゲートウェイの設定は無視されます。",

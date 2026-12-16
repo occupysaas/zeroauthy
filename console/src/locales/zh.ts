@@ -66,7 +66,7 @@ const zh: MessageSchema = {
     action: "部署行动", actionHint: "保存将用此操作替换自定义电话提供商触发器绑定。", chooseAction: "选择已部署的电话操作",
     remove: "删除提供商", removeConfirm: "电话传送将停止，直到配置另一个提供商。",
     tryProvider: "尝试提供商", realSend: "这会发送真实消息并使用租户发送预算。", to: "目的地", delivery: "发货方式", send: "发送测试", accepted: "测试消息已接受。",
-    fields: { sid: "Twilio 帐户 SID", default_from: "发件人", mssid: "消息服务 SID", region: "AWS 地区", sender_id: "发件人 ID", sms_type: "SMS类型", auth_token: "身份验证令牌", access_key_id: "访问密钥 ID", secret_access_key: "秘密访问密钥" },
+    fields: { sid: "Twilio 帐户 SID", default_from: "发件人", mssid: "消息服务 SID", region: "AWS 地区", sender_id: "发件人 ID", sms_type: "SMS类型", auth_token: "身份验证令牌", access_key_id: "访问密钥 ID", secret_access_key: "秘密访问密钥", api_token: "API 令牌" },
     templateType: "模板", templateTypes: { otp_verify: "验证码", otp_enroll: "报名代码", change_password: "更改密码", blocked_account: "帐户被冻结", password_breach: "密码泄露" },
     reset: "重置为默认值", preview: "预览", previewHint: "代码、应用程序名称和租户名称的示例替换。 Liquid 条件和过滤器在发送时由服务器进行评估。", tryTemplate: "尝试保存的模板", saveBeforeTry: "在发送测试之前保存更改。",
     codeLength: "代码长度", lifetime: "代码生命周期（秒）", subject: "电子邮件主题", authParams: "链接参数（JSON编码字符串）", body: "消息正文", consolidated: "SMS 使用租户电话提供商和验证模板。连接网关设置将被忽略。",

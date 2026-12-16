@@ -360,6 +360,9 @@ func (d *Dispatcher) Send(ctx context.Context, tid string, r Route, m Message) (
 			// would be rejected, so the provider's sender_id applies.
 			m.From = ""
 		}
+		if pr.Name == "lox24" && m.From != "" && !lox24SenderIDValid(m.From) {
+			m.From = ""
+		}
 		return s.Send(ctx, m)
 	case "guardian-twilio":
 		plain, err := keys.OpenBound(d.Wrapper, guardianProviderLabel, []string{tid, guardianKey(p.guardian, "providers/twilio")}, p.gSealed)

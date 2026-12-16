@@ -165,6 +165,11 @@ func phoneProviderValues(p *SeedPhoneProvider, resolve bool) ([]byte, []byte, er
 			return nil, nil, store.ErrInvalid
 		}
 	}
+	if p.Name == "lox24" {
+		if v, ok := p.Configuration["sender_id"]; ok && !regexp.MustCompile(`^(\+?[1-9]\d{0,14}|[A-Za-z0-9 ]{1,11})$`).MatchString(v.(string)) {
+			return nil, nil, store.ErrInvalid
+		}
+	}
 	creds := map[string]string{}
 	for key, value := range p.Credentials {
 		if !slices.Contains(schema.Credentials, key) {

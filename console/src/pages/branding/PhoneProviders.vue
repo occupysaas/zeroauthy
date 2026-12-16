@@ -36,10 +36,18 @@ const fields = computed(() =>
     ? ['sid', 'default_from', 'mssid']
     : name.value === 'sns'
       ? ['region', 'sender_id', 'sms_type']
-      : []
+      : name.value === 'lox24'
+        ? ['sender_id']
+        : []
 )
 const secrets = computed(() =>
-  name.value === 'twilio' ? ['auth_token'] : name.value === 'sns' ? ['access_key_id', 'secret_access_key'] : []
+  name.value === 'twilio'
+    ? ['auth_token']
+    : name.value === 'sns'
+      ? ['access_key_id', 'secret_access_key']
+      : name.value === 'lox24'
+        ? ['api_token']
+        : []
 )
 function clearSecrets() {
   for (const k of Object.keys(credentials)) delete credentials[k]
@@ -188,6 +196,7 @@ async function send() {
         ><select id="phone-provider-name" v-model="name">
           <option value="twilio">Twilio</option>
           <option value="sns">Amazon SNS</option>
+          <option value="lox24">LOX24</option>
           <option value="custom">{{ t('phone.custom') }}</option>
         </select></Field
       >

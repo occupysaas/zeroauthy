@@ -123,9 +123,10 @@ func phoneProviderJSON(t *store.Tenant, p *store.PhoneProvider) map[string]any {
 var (
 	snsRegionRE   = regexp.MustCompile(`^[a-z]{2}(-[a-z0-9]+)+-[0-9]$`)
 	snsSenderIDRE = regexp.MustCompile(`^[A-Za-z0-9-]{1,11}$`)
+	lox24SenderRE = regexp.MustCompile(`^(\+?[1-9]\d{0,14}|[A-Za-z0-9 ]{1,11})$`)
 )
 
-var phoneCredentialMax = map[string]int{"auth_token": 255, "access_key_id": 128, "secret_access_key": 255}
+var phoneCredentialMax = map[string]int{"auth_token": 255, "access_key_id": 128, "secret_access_key": 255, "api_token": 255}
 
 // validatePhoneConfiguration enforces the flattened PhoneProviderConfiguration
 // per provider (phonerules provider_schemas) and returns the stored form.
@@ -192,6 +193,10 @@ func validatePhoneConfiguration(name string, raw json.RawMessage) (map[string]an
 		}
 		if s, ok := out["sms_type"].(string); ok && s != "Transactional" && s != "Promotional" {
 			return nil, badBody("configuration.sms_type must be Transactional or Promotional")
+		}
+	case "lox24":
+		if s, ok := out["sender_id"].(string); ok && !lox24SenderRE.MatchString(s) {
+			return nil, badBody("configuration.sender_id must be a phone number or 1 to 11 letters, digits or spaces")
 		}
 	}
 	return out, nil
@@ -282,7 +287,7 @@ func rawName(raw map[string]json.RawMessage) (string, bool, error) {
 		return "", true, badBody("name must be a string")
 	}
 	if _, known := phoneRules().providers[s]; !known {
-		return "", true, badBody("name must be one of twilio, custom, sns")
+		return "", true, badBody("name must be one of twilio, custom, sns, lox24")
 	}
 	return s, true, nil
 }

@@ -3,6 +3,7 @@ package phone
 import (
 	"bytes"
 	"context"
+	"encoding/json"
 	"io"
 	"log/slog"
 	"net/http"
@@ -17,6 +18,7 @@ type captured struct {
 	method, path, auth string
 	form               url.Values
 	header             http.Header
+	raw                []byte
 }
 
 func fake(t *testing.T, status int, ctype, body string) (*httptest.Server, *captured, *int32) {
@@ -28,6 +30,7 @@ func fake(t *testing.T, status int, ctype, body string) (*httptest.Server, *capt
 		raw, _ := io.ReadAll(r.Body)
 		c.method, c.path, c.auth, c.header = r.Method, r.URL.Path, r.Header.Get("Authorization"), r.Header.Clone()
 		c.form, _ = url.ParseQuery(string(raw))
+		c.raw = raw
 		w.Header().Set("Content-Type", ctype)
 		w.WriteHeader(status)
 		_, _ = io.WriteString(w, body)
@@ -40,6 +43,13 @@ func useEndpoints(t *testing.T, twilio, sns string) {
 	t.Helper()
 	old, oldTest := Endpoints, testEndpoints
 	SetTestEndpoints(twilio, sns)
+	t.Cleanup(func() { Endpoints, testEndpoints = old, oldTest })
+}
+
+func useLox24Endpoint(t *testing.T, endpoint string) {
+	t.Helper()
+	old, oldTest := Endpoints, testEndpoints
+	SetTestLox24Endpoint(endpoint)
 	t.Cleanup(func() { Endpoints, testEndpoints = old, oldTest })
 }
 
@@ -199,6 +209,164 @@ func TestSNSVoiceUnsupported(t *testing.T) {
 	}
 }
 
+func TestLox24TextRequest(t *testing.T) {
+	srv, c, _ := fake(t, 201, "application/json", `{"uuid":"u-1"}`)
+	useLox24Endpoint(t, srv.URL+"/")
+	s := NewLox24(Lox24Config{Token: "lox-token"}, NewHTTPClient())
+	res, err := s.Send(context.Background(), Message{To: "+14155550100", DeliveryMethod: "text", Body: "hello"})
+	if err != nil || res.ProviderMessageID != "u-1" {
+		t.Fatalf("res=%+v err=%v", res, err)
+	}
+	if c.method != "POST" || c.path != "/sms" {
+		t.Fatalf("%s %s", c.method, c.path)
+	}
+	if c.header.Get("Accept") != "application/json" || c.header.Get("Content-Type") != "application/json" || c.header.Get("X-LOX24-AUTH-TOKEN") != "lox-token" {
+		t.Fatalf("headers=%v", c.header)
+	}
+	decode := func() map[string]any {
+		t.Helper()
+		var body map[string]any
+		if err := json.Unmarshal(c.raw, &body); err != nil {
+			t.Fatalf("body=%s err=%v", c.raw, err)
+		}
+		return body
+	}
+	body := decode()
+	if body["sender_id"] != "Auth" || body["service_code"] != "direct" || body["text"] != "hello" || body["phone"] != "+14155550100" {
+		t.Fatalf("body=%v", body)
+	}
+	if _, ok := body["voice_lang"]; ok {
+		t.Fatalf("text body must omit voice_lang: %v", body)
+	}
+	s = NewLox24(Lox24Config{Token: "lox-token", SenderID: "Brand1"}, NewHTTPClient())
+	if _, err := s.Send(context.Background(), Message{To: "+14155550100", DeliveryMethod: "text", Body: "x"}); err != nil {
+		t.Fatal(err)
+	}
+	if body = decode(); body["sender_id"] != "Brand1" {
+		t.Fatalf("sender_id=%v", body["sender_id"])
+	}
+	if _, err := s.Send(context.Background(), Message{To: "+14155550100", DeliveryMethod: "text", Body: "x", From: "+15550001111"}); err != nil {
+		t.Fatal(err)
+	}
+	if body = decode(); body["sender_id"] != "+15550001111" {
+		t.Fatalf("sender_id=%v", body["sender_id"])
+	}
+}
+
+func TestLox24VoiceSSMLRequest(t *testing.T) {
+	srv, c, _ := fake(t, 201, "application/json", `{"uuid":"u-2"}`)
+	useLox24Endpoint(t, srv.URL)
+	s := NewLox24(Lox24Config{Token: "lox-token"}, NewHTTPClient())
+	ctx := WithRequest(context.Background(), Request{Language: "pl-PL"})
+	res, err := s.Send(ctx, Message{To: "+14155550100", DeliveryMethod: "voice", Body: `Your code is 1.2.3.4.5.6 <&>`, Code: "123456", Locale: "de"})
+	if err != nil || res.ProviderMessageID != "u-2" {
+		t.Fatalf("res=%+v err=%v", res, err)
+	}
+	var body map[string]any
+	if err := json.Unmarshal(c.raw, &body); err != nil {
+		t.Fatal(err)
+	}
+	if body["service_code"] != "text2speech_ssml" || body["text"] != `<speak>Your code is <say-as interpret-as="characters">123456</say-as> &lt;&amp;&gt;</speak>` || body["voice_lang"] != "PL" {
+		t.Fatalf("body=%v", body)
+	}
+	if _, err := s.Send(context.Background(), Message{To: "+14155550100", DeliveryMethod: "voice", Body: "code 123456 &", Code: "123456", Locale: "uk"}); err != nil {
+		t.Fatal(err)
+	}
+	body = nil
+	if err := json.Unmarshal(c.raw, &body); err != nil {
+		t.Fatal(err)
+	}
+	if body["text"] != `<speak>code <say-as interpret-as="characters">123456</say-as> &amp;</speak>` || body["voice_lang"] != "UK" {
+		t.Fatalf("body=%v", body)
+	}
+	for _, tc := range []struct {
+		ctx    context.Context
+		locale string
+		want   string
+	}{
+		{context.Background(), "pl-PL", "PL"},
+		{context.Background(), "uk", "UK"},
+		{WithRequest(context.Background(), Request{Language: "de-DE"}), "pl", "DE"},
+		{context.Background(), "xx-YY", ""},
+		{context.Background(), "", ""},
+	} {
+		if _, err := s.Send(tc.ctx, Message{To: "+14155550100", DeliveryMethod: "voice", Body: "x", Locale: tc.locale}); err != nil {
+			t.Fatal(err)
+		}
+		body = nil
+		if err := json.Unmarshal(c.raw, &body); err != nil {
+			t.Fatal(err)
+		}
+		got, ok := body["voice_lang"]
+		if tc.want == "" {
+			if ok {
+				t.Errorf("locale %q: unexpected voice_lang %v", tc.locale, got)
+			}
+		} else if !ok || got != tc.want {
+			t.Errorf("locale %q: voice_lang=%v want %q", tc.locale, got, tc.want)
+		}
+	}
+}
+
+func TestLox24ErrorClasses(t *testing.T) {
+	sentinelToken := "lox-secret-token"
+	for _, tc := range []struct {
+		status int
+		body   string
+		want   ErrorClass
+	}{
+		{400, `{"violations":[{"propertyPath":"phone","message":"bad +14155550100"}]}`, ClassInvalidNumber},
+		{422, `{"detail":"phone is invalid"}`, ClassInvalidNumber},
+		{400, `{"violations":[{"propertyPath":"text","message":"long"}]}`, ClassUnreachable},
+		{401, `{"detail":"bad token"}`, ClassProviderAuth},
+		{403, `{"detail":"forbidden"}`, ClassProviderAuth},
+		{429, `{"detail":"slow down"}`, ClassRateLimited},
+		{402, `{"detail":"no credit"}`, ClassUnreachable},
+		{503, `oops`, ClassTransient},
+	} {
+		srv, _, _ := fake(t, tc.status, "application/json", tc.body)
+		useLox24Endpoint(t, srv.URL)
+		s := NewLox24(Lox24Config{Token: sentinelToken}, NewHTTPClient())
+		_, err := s.Send(context.Background(), Message{To: "+14155550100", DeliveryMethod: "text", Body: "x", Code: "424242"})
+		if ClassOf(err) != tc.want {
+			t.Errorf("%d %s: class=%q err=%v", tc.status, tc.body, ClassOf(err), err)
+		}
+		if err != nil {
+			for _, bad := range []string{sentinelToken, "424242", "+14155550100", "14155550100", "bad token"} {
+				if strings.Contains(err.Error(), bad) {
+					t.Errorf("%d %s: error leaks %q: %v", tc.status, tc.body, bad, err)
+				}
+			}
+		}
+	}
+	// Unreachable server is transient.
+	srv, _, _ := fake(t, 200, "", "")
+	useLox24Endpoint(t, srv.URL)
+	srv.Close()
+	_, err := NewLox24(Lox24Config{Token: "tok"}, NewHTTPClient()).Send(context.Background(), Message{To: "+14155550100", DeliveryMethod: "text", Body: "x"})
+	if ClassOf(err) != ClassTransient {
+		t.Fatalf("network err=%v", err)
+	}
+	// Unknown delivery method makes no HTTP call.
+	srv, _, n := fake(t, 201, "application/json", `{"uuid":"u"}`)
+	useLox24Endpoint(t, srv.URL)
+	_, err = NewLox24(Lox24Config{Token: "tok"}, NewHTTPClient()).Send(context.Background(), Message{To: "+14155550100", DeliveryMethod: "fax", Body: "x"})
+	if ClassOf(err) != ClassUnsupportedDelivery || atomic.LoadInt32(n) != 0 {
+		t.Fatalf("err=%v hits=%d", err, atomic.LoadInt32(n))
+	}
+	// No redirects.
+	target, _, followed := fake(t, 201, "application/json", `{"uuid":"u"}`)
+	redir := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		http.Redirect(w, r, target.URL, http.StatusTemporaryRedirect)
+	}))
+	defer redir.Close()
+	useLox24Endpoint(t, redir.URL)
+	_, err = NewLox24(Lox24Config{Token: "tok"}, NewHTTPClient()).Send(context.Background(), Message{To: "+14155550100", DeliveryMethod: "text", Body: "x"})
+	if err == nil || atomic.LoadInt32(followed) != 0 {
+		t.Fatalf("err=%v followed=%d", err, atomic.LoadInt32(followed))
+	}
+}
+
 func TestSenderNeverLogsSecrets(t *testing.T) {
 	var buf bytes.Buffer
 	old := slog.Default()
@@ -206,14 +374,16 @@ func TestSenderNeverLogsSecrets(t *testing.T) {
 	t.Cleanup(func() { slog.SetDefault(old) })
 	srv, _, _ := fake(t, 400, "application/json", `{"code":21211,"message":"bad +14155550100 code 424242"}`)
 	useEndpoints(t, srv.URL, srv.URL)
+	useLox24Endpoint(t, srv.URL)
 	m := Message{To: "+14155550100", DeliveryMethod: "text", Body: "your code is 424242", Code: "424242"}
 	_, _ = NewTwilio(TwilioConfig{SID: "AC1", AuthToken: "twilio-secret-token", DefaultFrom: "+1555"}, NewHTTPClient()).Send(context.Background(), m)
 	_, _ = NewSNS(SNSConfig{Region: "us-east-1", AccessKeyID: "AKIDSECRETID", Secret: "sns-secret-key"}, NewHTTPClient()).Send(context.Background(), m)
+	_, _ = NewLox24(Lox24Config{Token: "lox24-secret-token", SenderID: "Auth"}, NewHTTPClient()).Send(context.Background(), m)
 	out := buf.String()
 	if out == "" {
 		t.Fatal("expected a masked failure log")
 	}
-	for _, bad := range []string{"twilio-secret-token", "sns-secret-key", "AKIDSECRETID", "424242", "+14155550100", "14155550100"} {
+	for _, bad := range []string{"twilio-secret-token", "sns-secret-key", "AKIDSECRETID", "lox24-secret-token", "424242", "+14155550100", "14155550100"} {
 		if strings.Contains(out, bad) {
 			t.Fatalf("log leaks %q: %s", bad, out)
 		}

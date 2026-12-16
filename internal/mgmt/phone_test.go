@@ -2,6 +2,7 @@ package mgmt_test
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"io"
 	"log/slog"
@@ -204,6 +205,81 @@ func bindCustomPhoneAction(t *testing.T, e *clientsEnv) {
 	a := ae.Deploy(t, e.tn.ID, "custom-phone-provider", "phone", "exports.onExecuteCustomPhoneProvider = async () => {};")
 	if _, err := e.st.Actions().ReplaceBindings(t.Context(), e.tn.ID, "custom-phone-provider", []store.Binding{{ActionID: a.ID, DisplayName: "phone"}}); err != nil {
 		t.Fatal(err)
+	}
+}
+
+func TestPhoneProviderLox24(t *testing.T) {
+	e, _ := newPhoneEnv(t)
+	type hit struct {
+		path, token, accept, ctype string
+		body                       map[string]any
+	}
+	var hits []hit
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		raw, _ := io.ReadAll(r.Body)
+		var body map[string]any
+		_ = json.Unmarshal(raw, &body)
+		hits = append(hits, hit{path: r.URL.Path, token: r.Header.Get("X-LOX24-AUTH-TOKEN"), accept: r.Header.Get("Accept"), ctype: r.Header.Get("Content-Type"), body: body})
+		w.WriteHeader(201)
+		_, _ = io.WriteString(w, `{"uuid":"lox1"}`)
+	}))
+	t.Cleanup(srv.Close)
+	old := phone.Endpoints
+	phone.SetTestLox24Endpoint(srv.URL)
+	t.Cleanup(func() { phone.Endpoints = old })
+
+	post := func(body map[string]any) (*httptest.ResponseRecorder, map[string]any) {
+		return e.phone(t, "POST", "/x", body, allPhoneScopes, e.h.CreatePhoneProvider)
+	}
+	const secret1 = "SENTINEL_LOX24_TOKEN"
+	const secret2 = "SENTINEL_LOX24_TOKEN_2"
+	for _, body := range []map[string]any{
+		{"name": "lox24", "credentials": map[string]any{"api_token": secret1}, "configuration": map[string]any{"sender_id": "bad!", "delivery_methods": []string{"text"}}},
+		{"name": "lox24", "credentials": map[string]any{"api_token": secret1}, "configuration": map[string]any{"sender_id": strings.Repeat("a", 12), "delivery_methods": []string{"text"}}},
+		{"name": "lox24", "credentials": map[string]any{}, "configuration": map[string]any{"delivery_methods": []string{"text"}}},
+	} {
+		if rec, _ := post(body); rec.Code != 400 {
+			t.Fatalf("invalid lox24 %v: %d %s", body, rec.Code, rec.Body)
+		}
+	}
+	rec, out := post(map[string]any{"name": "lox24", "credentials": map[string]any{"api_token": secret1}, "configuration": map[string]any{"sender_id": "Acme", "delivery_methods": []string{"text", "voice"}}})
+	if rec.Code != 201 || out["name"] != "lox24" || strings.Contains(rec.Body.String(), secret1) || strings.Contains(rec.Body.String(), "credentials") {
+		t.Fatalf("lox24 create: %d %s", rec.Code, rec.Body)
+	}
+	id, _ := out["id"].(string)
+	rec, got := e.phone(t, "GET", "/x", nil, allPhoneScopes, func(w http.ResponseWriter, r *http.Request) { e.h.GetPhoneProvider(w, r, id) })
+	cfg, _ := got["configuration"].(map[string]any)
+	if rec.Code != 200 || cfg["sender_id"] != "Acme" || strings.Contains(rec.Body.String(), secret1) {
+		t.Fatalf("lox24 get: %d %s", rec.Code, rec.Body)
+	}
+	rec, _ = e.phone(t, "PATCH", "/x", map[string]any{"configuration": map[string]any{"sender_id": "no!", "delivery_methods": []string{"text"}}}, allPhoneScopes, func(w http.ResponseWriter, r *http.Request) { e.h.UpdatePhoneProvider(w, r, id) })
+	if rec.Code != 400 {
+		t.Fatalf("lox24 bad update: %d %s", rec.Code, rec.Body)
+	}
+	rec, upd := e.phone(t, "PATCH", "/x", map[string]any{"credentials": map[string]any{"api_token": secret2}, "configuration": map[string]any{"sender_id": "Brand2", "delivery_methods": []string{"text", "voice"}}}, allPhoneScopes, func(w http.ResponseWriter, r *http.Request) { e.h.UpdatePhoneProvider(w, r, id) })
+	if rec.Code != 200 || upd["name"] != "lox24" || strings.Contains(rec.Body.String(), secret2) || strings.Contains(rec.Body.String(), secret1) {
+		t.Fatalf("lox24 update: %d %s", rec.Code, rec.Body)
+	}
+	if rec := e.tryProvider(t, id, map[string]any{"to": "+14155550100", "delivery_method": "text"}); rec.Code != 202 {
+		t.Fatalf("lox24 try text: %d %s", rec.Code, rec.Body)
+	}
+	if len(hits) != 1 || hits[0].path != "/sms" || hits[0].token != secret2 || hits[0].accept != "application/json" || hits[0].ctype != "application/json" ||
+		hits[0].body["service_code"] != "direct" || hits[0].body["sender_id"] != "Brand2" || hits[0].body["phone"] != "+14155550100" || hits[0].body["text"] == "" {
+		t.Fatalf("lox24 text hit = %+v", hits)
+	}
+	if _, ok := hits[0].body["voice_lang"]; ok {
+		t.Fatalf("text try must omit voice_lang: %+v", hits[0].body)
+	}
+	if rec := e.tryProvider(t, id, map[string]any{"to": "+14155550101", "delivery_method": "voice"}); rec.Code != 202 {
+		t.Fatalf("lox24 try voice: %d %s", rec.Code, rec.Body)
+	}
+	if len(hits) != 2 {
+		t.Fatalf("hits = %d", len(hits))
+	}
+	voice := hits[1]
+	text, _ := voice.body["text"].(string)
+	if voice.body["service_code"] != "text2speech_ssml" || !strings.HasPrefix(text, "<speak>") || !strings.HasSuffix(text, "</speak>") {
+		t.Fatalf("lox24 voice hit = %+v", voice)
 	}
 }
 

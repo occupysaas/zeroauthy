@@ -259,7 +259,7 @@ parameter on the routes zeroauthy serves. [Management API](docs/management-api.m
 | Risk assessment | settings, connection-bound known devices, `clear` |
 | Keys | signing keys (rotate, revoke), custom signing JWKS, `/keys/encryption` (rekey, customer-provided root keys) ([signing keys](docs/signing-keys.md), [encryption keys](docs/encryption-keys.md)) |
 | Email | `/emails/provider` (`smtp`, `sendgrid`, `mailgun`, `mandrill`, `sparkpost`, `ses`, `azure_cs`, `ms365`, `resend`, custom), `/email-templates` ([email](docs/email.md)) |
-| Phone | phone providers (Twilio, custom, plus `sns` as an extension), phone templates ([phone providers](docs/phone-providers.md)) |
+| Phone | phone providers (Twilio, custom, plus `sns` and `lox24` as extensions), phone templates ([phone providers](docs/phone-providers.md)) |
 | Guardian | factors, policies, phone and SMS providers, templates, enrollments |
 | Branding | branding, themes, page templates, prompts, custom text, partials, ACUL rendering |
 | Custom domains | `/custom-domains` with TXT verification and automatic certificates ([custom domains](docs/custom-domains.md)) |
