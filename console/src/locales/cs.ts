@@ -73,6 +73,7 @@ const cs: Translated<MessageSchema> = {
     testConnection: "Vyzkoušet uložené připojení", client: "ID klienta", clientHint: "Použijte aplikaci povolenou pro toto připojení s udělením OTP bez hesla.", sendType: "Odeslat", code: "Kód", link: "Kouzelný odkaz",
     refreshProvider: "Obnovit dostupnost poskytovatelů",
     providerRequired: "Před povolením SMS nebo hlasu nastavte zapnutého telefonního poskytovatele.", voiceUnavailable: "Nastavený poskytovatel nepodporuje hlas.", identifier: "Identifikátor telefonního čísla", identifierHint: "Zapnutí ověří všechna existující telefonní čísla a odmítne neplatné nebo duplicitní identifikátory. Vyřešte uvedené uživatele a zkuste to znovu.",
+    lox24VoiceSenderRequired: "Hlas LOX24 vyžaduje identifikátor odesílatele E.164, například +15550001111.", lox24VoiceSenderHint: "Hlas potřebuje identifikátor odesílatele E.164, například +15550001111.",
     verified: "Telefon ověřen", phoneChangeHint: "Změna telefonního čísla zruší ověření. Označte je za ověřené až po nezávislé kontrole vlastnictví.",
   },
   mfa: {

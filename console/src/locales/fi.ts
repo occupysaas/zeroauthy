@@ -73,6 +73,7 @@ const fi: Translated<MessageSchema> = {
     testConnection: "Kokeile tallennettua yhteyttä", client: "Asiakastunnus", clientHint: "Käytä tälle yhteydelle sallittua sovellusta, jolla on salasanaton OTP-valtuutus.", sendType: "Lähetä", code: "Koodi", link: "Kirjautumislinkki",
     refreshProvider: "Päivitä palveluntarjoajien saatavuus",
     providerRequired: "Määritä käytössä oleva puhelinpalveluntarjoaja ennen tekstiviestien tai puheluiden käyttöönottoa.", voiceUnavailable: "Määritetty palveluntarjoaja ei tue puheluita.", identifier: "Puhelinnumerotunniste", identifierHint: "Käyttöönotto tarkistaa kaikki nykyiset puhelinnumerot ja hylkää virheelliset tai toistuvat tunnisteet. Korjaa luetellut käyttäjät ja yritä uudelleen.",
+    lox24VoiceSenderRequired: "LOX24-puhe vaatii E.164-lähettäjätunnisteen, esimerkiksi +15550001111.", lox24VoiceSenderHint: "Puhe tarvitsee E.164-lähettäjätunnisteen, kuten +15550001111.",
     verified: "Puhelin vahvistettu", phoneChangeHint: "Puhelinnumeron vaihtaminen poistaa vahvistuksen. Merkitse vahvistetuksi vasta tarkistettuasi omistajuuden riippumattomasti.",
   },
   mfa: {

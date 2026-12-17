@@ -74,6 +74,7 @@ const ja: MessageSchema = {
     testConnection: "保存された接続を試してください", client: "クライアント ID", clientHint: "パスワードなしの OTP 許可を使用して、この接続に対して有効になっているアプリケーションを使用します。", sendType: "送信", code: "コード", link: "マジックリンク",
     refreshProvider: "プロバイダーの可用性を更新する",
     providerRequired: "SMS または音声を有効にする前に、有効な電話プロバイダーを構成します。", voiceUnavailable: "構成されたプロバイダーは音声をサポートしていません。", identifier: "電話番号識別子", identifierHint: "有効にすると、既存のすべての電話番号が検証され、無効な識別子または重複した識別子が拒否されます。リストされているユーザーを解決して、再試行してください。",
+    lox24VoiceSenderRequired: "LOX24 の音声には E.164 送信者 ID（例: +15550001111）が必要です。", lox24VoiceSenderHint: "音声には +15550001111 のような E.164 送信者 ID が必要です。",
     verified: "電話認証済み", phoneChangeHint: "電話番号を変更すると認証が解除されます。所有権を個別に確認した後でのみ、検証済みとマークします。",
   },
   mfa: {

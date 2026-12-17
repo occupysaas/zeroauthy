@@ -74,6 +74,7 @@ const zh: MessageSchema = {
     testConnection: "尝试保存的连接", client: "客户ID", clientHint: "使用为此连接启用且具有无密码 OTP 授权的应用程序。", sendType: "发送", code: "代码", link: "魔法链接",
     refreshProvider: "刷新提供商可用性",
     providerRequired: "在启用 SMS 或语音之前配置已启用的电话提供商。", voiceUnavailable: "配置的提供商不支持语音。", identifier: "电话号码标识符", identifierHint: "启用会验证每个现有电话号码并拒绝无效或重复的标识符。解析列出的用户并重试。",
+    lox24VoiceSenderRequired: "LOX24 语音需要 E.164 发送方 ID，例如 +15550001111。", lox24VoiceSenderHint: "语音需要 E.164 发送方 ID，例如 +15550001111。",
     verified: "电话已验证", phoneChangeHint: "更改电话号码可清除验证。仅在独立检查所有权后才将其标记为已验证。",
   },
   mfa: {

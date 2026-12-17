@@ -207,7 +207,7 @@ func TestSeedLox24PhoneProvider(t *testing.T) {
 - name: acme
   phone_provider:
     name: lox24
-    configuration: {sender_id: Acme, delivery_methods: [text, voice]}
+    configuration: {sender_id: '+491701234567', delivery_methods: [text, voice]}
     credentials: {api_token: '${LOX_TOKEN}'}
 `))
 	if err != nil {
@@ -226,8 +226,36 @@ func TestSeedLox24PhoneProvider(t *testing.T) {
 		t.Fatalf("credentials unavailable: %v", err)
 	}
 	var cfg map[string]any
-	if err = json.Unmarshal(ps[0].Configuration, &cfg); err != nil || cfg["sender_id"] != "Acme" {
+	if err = json.Unmarshal(ps[0].Configuration, &cfg); err != nil || cfg["sender_id"] != "+491701234567" {
 		t.Fatalf("configuration=%v err=%v", cfg, err)
+	}
+}
+
+func TestSeedLox24SenderIDValidation(t *testing.T) {
+	t.Setenv("LOX_TOKEN", "lox-seed-token")
+	yaml := func(cfg string) []byte {
+		return []byte(`tenants: [{name: acme, phone_provider: {name: lox24, configuration: {` + cfg + `}, credentials: {api_token: '${LOX_TOKEN}'}}}]`)
+	}
+	for _, ok := range []string{
+		`sender_id: '+491701234567', delivery_methods: [voice]`,
+		`sender_id: Acme, delivery_methods: [text]`,
+		`delivery_methods: [text]`,
+	} {
+		if _, err := Parse(yaml(ok)); err != nil {
+			t.Fatalf("accepted valid config %q: %v", ok, err)
+		}
+	}
+	for name, bad := range map[string]string{
+		"numeric sender_id":    `sender_id: 4915112345678, delivery_methods: [text]`,
+		"voice missing sender": `delivery_methods: [voice]`,
+		"voice alphanumeric":   `sender_id: Acme, delivery_methods: [voice]`,
+		"all-space sender":     `sender_id: '   ', delivery_methods: [text]`,
+	} {
+		t.Run(name, func(t *testing.T) {
+			if _, err := Parse(yaml(bad)); err == nil {
+				t.Fatalf("accepted invalid config %q", bad)
+			}
+		})
 	}
 }
 

@@ -8,6 +8,7 @@ import (
 	"reflect"
 	"regexp"
 	"slices"
+	"strings"
 	"time"
 
 	"github.com/getkin/kin-openapi/openapi3"
@@ -104,6 +105,13 @@ func validatePhoneSchema(body map[string]any, value any) error {
 	return s.VisitJSON(v, openapi3.VisitAsRequest())
 }
 
+var (
+	snsRegionRE   = regexp.MustCompile(`^[a-z]{2}(-[a-z0-9]+)+-[0-9]$`)
+	snsSenderIDRE = regexp.MustCompile(`^[A-Za-z0-9-]{1,11}$`)
+	lox24SenderRE = regexp.MustCompile(`^(\+?[1-9]\d{0,14}|[A-Za-z0-9 ]{1,11})$`)
+	lox24E164RE   = regexp.MustCompile(`^\+[1-9]\d{1,14}$`)
+)
+
 func phoneProviderValues(p *SeedPhoneProvider, resolve bool) ([]byte, []byte, error) {
 	var schema phonerules.ProviderSchema
 	for _, s := range phonerules.ProviderSchemas() {
@@ -155,19 +163,32 @@ func phoneProviderValues(p *SeedPhoneProvider, resolve bool) ([]byte, []byte, er
 	}
 	if p.Name == "sns" {
 		region, _ := p.Configuration["region"].(string)
-		if !regexp.MustCompile(`^[a-z]{2}(-[a-z0-9]+)+-[0-9]$`).MatchString(region) {
+		if !snsRegionRE.MatchString(region) {
 			return nil, nil, store.ErrInvalid
 		}
-		if v, ok := p.Configuration["sender_id"]; ok && !regexp.MustCompile(`^[A-Za-z0-9-]{1,11}$`).MatchString(v.(string)) {
-			return nil, nil, store.ErrInvalid
+		if v, ok := p.Configuration["sender_id"]; ok {
+			s, ok := v.(string)
+			if !ok || !snsSenderIDRE.MatchString(s) {
+				return nil, nil, store.ErrInvalid
+			}
 		}
 		if v, ok := p.Configuration["sms_type"]; ok && v != "Transactional" && v != "Promotional" {
 			return nil, nil, store.ErrInvalid
 		}
 	}
 	if p.Name == "lox24" {
-		if v, ok := p.Configuration["sender_id"]; ok && !regexp.MustCompile(`^(\+?[1-9]\d{0,14}|[A-Za-z0-9 ]{1,11})$`).MatchString(v.(string)) {
-			return nil, nil, store.ErrInvalid
+		if v, ok := p.Configuration["sender_id"]; ok {
+			s, ok := v.(string)
+			if !ok || strings.TrimSpace(s) == "" || !lox24SenderRE.MatchString(s) {
+				return nil, nil, store.ErrInvalid
+			}
+		}
+		if seen["voice"] {
+			v, ok := p.Configuration["sender_id"]
+			s, _ := v.(string)
+			if !ok || !lox24E164RE.MatchString(s) {
+				return nil, nil, store.ErrInvalid
+			}
 		}
 	}
 	creds := map[string]string{}

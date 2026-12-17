@@ -20,11 +20,18 @@ type lox24 struct {
 	hc  *http.Client
 }
 
-var lox24SenderRE = regexp.MustCompile(`^(\+?[1-9]\d{0,14}|[A-Za-z0-9 ]{1,11})$`)
+var (
+	lox24SenderRE = regexp.MustCompile(`^(\+?[1-9]\d{0,14}|[A-Za-z0-9 ]{1,11})$`)
+	lox24E164RE   = regexp.MustCompile(`^\+[1-9]\d{1,14}$`)
+)
 
 var lox24VoiceLangs = []string{"EN", "DE", "FR", "IT", "ES", "PL", "NL", "RO", "PT", "CS", "HU", "SV", "DA", "FI", "SK", "HR", "TR", "RU", "BG", "UK"}
 
-func lox24SenderIDValid(s string) bool { return lox24SenderRE.MatchString(s) }
+func lox24SenderIDValid(s string) bool {
+	return strings.TrimSpace(s) != "" && lox24SenderRE.MatchString(s)
+}
+
+func lox24E164Valid(s string) bool { return lox24E164RE.MatchString(s) }
 
 // NewLox24 sends SMS and voice through the LOX24 SMS API. A nil hc uses
 // NewHTTPClient.
@@ -47,20 +54,28 @@ func (l *lox24) Send(ctx context.Context, m Message) (Result, error) {
 	case "text", "":
 		payload.ServiceCode = "direct"
 		payload.Text = m.Body
+		switch {
+		case lox24SenderIDValid(m.From):
+			payload.SenderID = m.From
+		case lox24SenderIDValid(l.cfg.SenderID):
+			payload.SenderID = l.cfg.SenderID
+		default:
+			payload.SenderID = "Auth"
+		}
 	case "voice":
 		payload.ServiceCode = "text2speech_ssml"
 		payload.Text = buildLox24SSML(m.Body, m.Code)
 		payload.VoiceLang = lox24VoiceLang(ctx, m)
+		switch {
+		case lox24E164Valid(m.From):
+			payload.SenderID = m.From
+		case lox24E164Valid(l.cfg.SenderID):
+			payload.SenderID = l.cfg.SenderID
+		default:
+			return Result{}, &SendError{Class: ClassUnsupportedDelivery, Err: errors.New("voice needs an E.164 sender_id")}
+		}
 	default:
 		return Result{}, &SendError{Class: ClassUnsupportedDelivery, Err: errors.New("unknown delivery method")}
-	}
-	switch {
-	case m.From != "" && lox24SenderIDValid(m.From):
-		payload.SenderID = m.From
-	case l.cfg.SenderID != "":
-		payload.SenderID = l.cfg.SenderID
-	default:
-		payload.SenderID = "Auth"
 	}
 	body, err := json.Marshal(payload)
 	if err != nil {
@@ -126,8 +141,11 @@ func lox24VoiceLang(ctx context.Context, m Message) string {
 
 func lox24Class(status int, raw []byte) ErrorClass {
 	switch {
-	case status == http.StatusUnauthorized || status == http.StatusForbidden:
+	case status == http.StatusUnauthorized:
 		return ClassProviderAuth
+	case status == http.StatusForbidden:
+		// LOX24 answers 403 when the account is not activated.
+		return ClassUnreachable
 	case status == http.StatusTooManyRequests:
 		return ClassRateLimited
 	case status == http.StatusBadRequest || status == http.StatusUnprocessableEntity:
@@ -143,6 +161,11 @@ func lox24Class(status int, raw []byte) ErrorClass {
 	return ClassUnreachable
 }
 
+// lox24PhoneViolation detects the destination-phone validation failure. LOX24
+// API v2 is built on API Platform with rfc_7807_compliant_errors: false and
+// returns ConstraintViolationList JSON on 400/422 validation failures, with a
+// detail such as "phone: Destination phone number is wrong!" and
+// violations[].propertyPath.
 func lox24PhoneViolation(raw []byte) bool {
 	var doc struct {
 		Detail     string `json:"detail"`

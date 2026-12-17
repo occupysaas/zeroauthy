@@ -7270,7 +7270,8 @@ export interface components {
          *     `mssid`. `sns` (zeroauthy extension): `region` (required), `sender_id`,
          *     `sms_type` (`Transactional` or `Promotional`), `delivery_methods`
          *     limited to `text`. `lox24` (zeroauthy extension): `sender_id` optional
-         *     (phone number or 1-11 alphanumeric characters or spaces),
+         *     for `text` (phone number or 1-11 alphanumeric characters or spaces) and
+         *     required as an E.164 phone number when `voice` is enabled,
          *     `delivery_methods` `text` and/or `voice`. `custom`: `delivery_methods`
          *     only.
          */

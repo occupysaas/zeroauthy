@@ -73,6 +73,7 @@ const sl: Translated<MessageSchema> = {
     testConnection: "Preizkusi shranjeno povezavo", client: "ID odjemalca", clientHint: "Uporabite aplikacijo, omogočeno za to povezavo, z odobritvijo OTP brez gesla.", sendType: "Pošlji", code: "Koda", link: "Povezava za prijavo",
     refreshProvider: "Osveži razpoložljivost ponudnikov",
     providerRequired: "Preden omogočite SMS ali glas, nastavite omogočenega ponudnika telefonije.", voiceUnavailable: "Nastavljeni ponudnik ne podpira glasu.", identifier: "Identifikator telefonske številke", identifierHint: "Omogočanje preveri vse obstoječe telefonske številke in zavrne neveljavne ali podvojene identifikatorje. Odpravite težave pri navedenih uporabnikih in poskusite znova.",
+    lox24VoiceSenderRequired: "Glas LOX24 zahteva E.164 identifikator pošiljatelja, na primer +15550001111.", lox24VoiceSenderHint: "Glas potrebuje E.164 identifikator pošiljatelja, kot je +15550001111.",
     verified: "Telefonska številka preverjena", phoneChangeHint: "Sprememba telefonske številke razveljavi preverjanje. Kot preverjeno jo označite šele po neodvisnem preverjanju lastništva.",
   },
   mfa: {

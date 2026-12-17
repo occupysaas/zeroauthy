@@ -74,6 +74,7 @@ const ko: MessageSchema = {
     testConnection: "저장된 연결을 사용해 보세요", client: "클라이언트 ID", clientHint: "비밀번호 없는 OTP 권한을 통해 이 연결이 활성화된 애플리케이션을 사용하세요.", sendType: "보내기", code: "코드", link: "매직링크",
     refreshProvider: "공급자 가용성 새로 고침",
     providerRequired: "SMS 또는 음성을 활성화하기 전에 활성화된 전화 공급자를 구성하십시오.", voiceUnavailable: "구성된 공급자가 음성을 지원하지 않습니다.", identifier: "전화번호 식별자", identifierHint: "활성화하면 모든 기존 전화번호의 유효성을 검사하고 유효하지 않거나 중복된 식별자를 거부합니다. 나열된 사용자를 해결하고 다시 시도하십시오.",
+    lox24VoiceSenderRequired: "LOX24 음성은 E.164 발신자 ID(예: +15550001111)가 필요합니다.", lox24VoiceSenderHint: "음성에는 +15550001111 같은 E.164 발신자 ID가 필요합니다.",
     verified: "전화 확인됨", phoneChangeHint: "전화번호를 변경하면 인증이 취소됩니다. 독립적으로 소유권을 확인한 후에만 확인됨으로 표시하세요.",
   },
   mfa: {

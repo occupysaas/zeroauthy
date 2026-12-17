@@ -74,6 +74,7 @@ const it: Translated<MessageSchema> = {
     testConnection: "Prova la connessione salvata", client: "ID client", clientHint: "Utilizzi un'applicazione abilitata per questa connessione con la concessione OTP senza password.", sendType: "Invia", code: "Codice", link: "Collegamento magico",
     refreshProvider: "Aggiorna la disponibilità del fornitore",
     providerRequired: "Configura un provider telefonico abilitato prima di abilitare SMS o voce.", voiceUnavailable: "Il provider configurato non supporta la voce.", identifier: "Identificatore del numero di telefono", identifierHint: "L'abilitazione convalida ogni numero di telefono esistente e rifiuta identificatori non validi o duplicati. Risolvi gli utenti elencati e riprova.",
+    lox24VoiceSenderRequired: "La voce LOX24 richiede un ID mittente E.164, ad esempio +15550001111.", lox24VoiceSenderHint: "La voce richiede un ID mittente E.164 come +15550001111.",
     verified: "Telefono verificato", phoneChangeHint: "La modifica del numero di telefono annulla la verifica. Contrassegnalo come verificato solo dopo aver verificato in modo indipendente la proprietà.",
   },
   mfa: {

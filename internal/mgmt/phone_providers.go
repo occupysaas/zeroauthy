@@ -10,6 +10,7 @@ import (
 	"regexp"
 	"slices"
 	"strconv"
+	"strings"
 	"sync"
 	"time"
 
@@ -124,6 +125,7 @@ var (
 	snsRegionRE   = regexp.MustCompile(`^[a-z]{2}(-[a-z0-9]+)+-[0-9]$`)
 	snsSenderIDRE = regexp.MustCompile(`^[A-Za-z0-9-]{1,11}$`)
 	lox24SenderRE = regexp.MustCompile(`^(\+?[1-9]\d{0,14}|[A-Za-z0-9 ]{1,11})$`)
+	lox24E164RE   = regexp.MustCompile(`^\+[1-9]\d{1,14}$`)
 )
 
 var phoneCredentialMax = map[string]int{"auth_token": 255, "access_key_id": 128, "secret_access_key": 255, "api_token": 255}
@@ -195,8 +197,14 @@ func validatePhoneConfiguration(name string, raw json.RawMessage) (map[string]an
 			return nil, badBody("configuration.sms_type must be Transactional or Promotional")
 		}
 	case "lox24":
-		if s, ok := out["sender_id"].(string); ok && !lox24SenderRE.MatchString(s) {
+		if s, ok := out["sender_id"].(string); ok && (strings.TrimSpace(s) == "" || !lox24SenderRE.MatchString(s)) {
 			return nil, badBody("configuration.sender_id must be a phone number or 1 to 11 letters, digits or spaces")
+		}
+		if slices.Contains(methods, "voice") {
+			s, ok := out["sender_id"].(string)
+			if !ok || !lox24E164RE.MatchString(s) {
+				return nil, badBody("configuration.sender_id must be an E.164 phone number for voice")
+			}
 		}
 	}
 	return out, nil

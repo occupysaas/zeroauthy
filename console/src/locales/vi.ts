@@ -73,6 +73,7 @@ const vi: Translated<MessageSchema> = {
     testConnection: "Thử kết nối đã lưu", client: "ID máy khách", clientHint: "Sử dụng ứng dụng đã bật cho kết nối này với quyền cấp OTP không mật khẩu.", sendType: "Gửi", code: "Mã", link: "Liên kết đăng nhập",
     refreshProvider: "Làm mới tình trạng khả dụng của nhà cung cấp",
     providerRequired: "Cấu hình nhà cung cấp điện thoại được bật trước khi bật SMS hoặc thoại.", voiceUnavailable: "Nhà cung cấp được cấu hình không hỗ trợ thoại.", identifier: "Định danh số điện thoại", identifierHint: "Khi bật, hệ thống xác thực mọi số điện thoại hiện có và từ chối định danh không hợp lệ hoặc trùng lặp. Xử lý những người dùng được liệt kê rồi thử lại.",
+    lox24VoiceSenderRequired: "Giọng nói LOX24 yêu cầu ID người gửi E.164, ví dụ +15550001111.", lox24VoiceSenderHint: "Giọng nói cần ID người gửi E.164 như +15550001111.",
     verified: "Điện thoại đã xác minh", phoneChangeHint: "Thay đổi số điện thoại sẽ xóa trạng thái xác minh. Chỉ đánh dấu đã xác minh sau khi kiểm tra quyền sở hữu độc lập.",
   },
   mfa: {

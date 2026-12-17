@@ -230,7 +230,7 @@ export async function provider(name = "twilio") {
               name,
               credentials: { api_token: lox24Secret },
               configuration: {
-                sender_id: "ZA34",
+                sender_id: "+15550001111",
                 delivery_methods: ["text", "voice"],
               },
             }

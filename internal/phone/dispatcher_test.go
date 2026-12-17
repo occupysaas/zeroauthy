@@ -546,14 +546,14 @@ func TestTemplateRenderVariables(t *testing.T) {
 func TestDispatcherLox24Branding(t *testing.T) {
 	e := newEnv(t)
 	e.consolidated(true)
-	e.provider("lox24", `{"sender_id":"Brand","delivery_methods":["text","voice"]}`, map[string]string{"api_token": "lox-token"}, false)
+	e.provider("lox24", `{"sender_id":"+15550002222","delivery_methods":["text","voice"]}`, map[string]string{"api_token": "lox-token"}, false)
 	route := Route{Purpose: "verify"}
 	e.template("otp_verify", "Code {{ code }}", "Code {{ code }}", "")
 	if _, err := e.d.Send(e.ctx, "t1", route, msg("otp_verify", "text")); err != nil {
 		t.Fatal(err)
 	}
 	h := e.fake.last(t)
-	if h.path != "/sms" || h.token != "lox-token" || h.json["service_code"] != "direct" || h.json["sender_id"] != "Brand" ||
+	if h.path != "/sms" || h.token != "lox-token" || h.json["service_code"] != "direct" || h.json["sender_id"] != "+15550002222" ||
 		h.json["text"] != "Code "+testCode || h.json["phone"] != "+14155550100" {
 		t.Fatalf("lox24 text = %+v", h)
 	}
@@ -577,11 +577,18 @@ func TestDispatcherLox24Branding(t *testing.T) {
 		h.json["sender_id"] != "+15550001111" || h.json["text"] != `<speak>Code <say-as interpret-as="characters">482913</say-as></speak>` {
 		t.Fatalf("lox24 voice = %+v", h)
 	}
+	e.template("otp_verify", "Code {{ code }}", "Code {{ code }}", "Acme")
+	if _, err := e.d.Send(ctx, "t1", route, msg("otp_verify", "voice")); err != nil {
+		t.Fatal(err)
+	}
+	if h = e.fake.last(t); h.json["sender_id"] != "+15550002222" || h.json["service_code"] != "text2speech_ssml" {
+		t.Fatalf("voice alphanumeric from fallback = %+v", h)
+	}
 	e.template("otp_verify", "Code {{ code }}", "Code {{ code }}", "+1 (555) 000")
 	if _, err := e.d.Send(e.ctx, "t1", route, msg("otp_verify", "text")); err != nil {
 		t.Fatal(err)
 	}
-	if h = e.fake.last(t); h.json["sender_id"] != "Brand" {
+	if h = e.fake.last(t); h.json["sender_id"] != "+15550002222" {
 		t.Fatalf("invalid from fallback = %+v", h)
 	}
 	methods, err := e.d.DeliveryMethods(e.ctx, "t1", route)

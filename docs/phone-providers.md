@@ -32,9 +32,11 @@ AWS region, `delivery_methods: [text]`, optional `sender_id` and `sms_type`
 SigV4. Native SNS is preferable when no custom Action is needed.
 
 For native LOX24 delivery, obtain an API token and supply it write-only as
-`api_token`. Set `delivery_methods` to `text`, `voice` or both, and
+`api_token`. Set `delivery_methods` to `text`, `voice` or both. For `text`,
 optionally set `sender_id` to a phone number or 1 to 11 letters, digits or
-spaces; when omitted, LOX24 sends from `Auth`. Text delivery uses LOX24's
+spaces; when omitted, LOX24 sends from `Auth`. For `voice`, `sender_id` is
+required and must be an E.164 phone number, and a template `from` that is not
+E.164 falls back to the provider's `sender_id`. Text delivery uses LOX24's
 `direct` service code. Voice delivery sends `text2speech_ssml` and
 automatically chooses `voice_lang` from the login request language or the
 message locale when it is one of LOX24's supported voice languages. Requests

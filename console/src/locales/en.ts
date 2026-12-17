@@ -72,6 +72,7 @@ const en = {
     testConnection: 'Try saved connection', client: 'Client ID', clientHint: 'Use an application enabled for this connection with the passwordless OTP grant.', sendType: 'Send', code: 'Code', link: 'Magic link',
     refreshProvider: 'Refresh provider availability',
     providerRequired: 'Configure an enabled phone provider before enabling SMS or voice.', voiceUnavailable: 'The configured provider does not support voice.', identifier: 'Phone number identifier', identifierHint: 'Enabling validates every existing phone number and refuses invalid or duplicate identifiers. Resolve the listed users and try again.',
+    lox24VoiceSenderRequired: 'LOX24 voice requires an E.164 sender ID, for example +15550001111.', lox24VoiceSenderHint: 'Voice needs an E.164 sender ID such as +15550001111.',
     verified: 'Phone verified', phoneChangeHint: 'Changing the phone number clears verification. Mark it verified only after independently checking ownership.',
   },
   mfa: {

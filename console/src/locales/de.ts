@@ -74,6 +74,7 @@ const de: Translated<MessageSchema> = {
     testConnection: "Versuchen Sie es mit einer gespeicherten Verbindung", client: "Client-ID", clientHint: "Verwenden Sie eine für diese Verbindung aktivierte Anwendung mit der passwortlosen OTP-Gewährung.", sendType: "Senden", code: "Code", link: "Magischer Link",
     refreshProvider: "Anbieterverfügbarkeit aktualisieren",
     providerRequired: "Konfigurieren Sie einen aktivierten Telefonanbieter, bevor Sie SMS oder Sprache aktivieren.", voiceUnavailable: "Der konfigurierte Anbieter unterstützt keine Sprache.", identifier: "Telefonnummern-ID", identifierHint: "Durch die Aktivierung wird jede vorhandene Telefonnummer validiert und ungültige oder doppelte Kennungen abgelehnt. Lösen Sie die aufgelisteten Benutzer auf und versuchen Sie es erneut.",
+    lox24VoiceSenderRequired: "LOX24-Sprache erfordert eine E.164-Absender-ID, zum Beispiel +15550001111.", lox24VoiceSenderHint: "Sprache benötigt eine E.164-Absender-ID wie +15550001111.",
     verified: "Telefon verifiziert", phoneChangeHint: "Durch Ändern der Telefonnummer wird die Verifizierung gelöscht. Markieren Sie es erst als verifiziert, nachdem Sie den Besitz unabhängig überprüft haben.",
   },
   mfa: {

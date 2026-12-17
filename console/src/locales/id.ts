@@ -73,6 +73,7 @@ const id: Translated<MessageSchema> = {
     testConnection: "Coba koneksi tersimpan", client: "ID klien", clientHint: "Gunakan aplikasi yang diaktifkan untuk koneksi ini dengan grant OTP tanpa kata sandi.", sendType: "Kirim", code: "Kode", link: "Tautan ajaib",
     refreshProvider: "Muat ulang ketersediaan penyedia",
     providerRequired: "Konfigurasikan penyedia telepon aktif sebelum mengaktifkan SMS atau suara.", voiceUnavailable: "Penyedia yang dikonfigurasikan tidak mendukung suara.", identifier: "Pengidentifikasi nomor telepon", identifierHint: "Mengaktifkan akan memvalidasi setiap nomor telepon yang ada dan menolak pengidentifikasi yang tidak valid atau duplikat. Selesaikan masalah pengguna yang tercantum dan coba lagi.",
+    lox24VoiceSenderRequired: "Suara LOX24 memerlukan ID pengirim E.164, misalnya +15550001111.", lox24VoiceSenderHint: "Suara memerlukan ID pengirim E.164 seperti +15550001111.",
     verified: "Telepon terverifikasi", phoneChangeHint: "Mengubah nomor telepon menghapus verifikasi. Tandai sebagai terverifikasi hanya setelah memeriksa kepemilikan secara independen.",
   },
   mfa: {

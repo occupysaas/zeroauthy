@@ -74,6 +74,7 @@ const pl: Translated<MessageSchema> = {
     testConnection: "Spróbuj zapisanego połączenia", client: "Identyfikator klienta", clientHint: "Proszę użyć aplikacji obsługującej to połączenie z zezwoleniem OTP bez hasła.", sendType: "Wyślij", code: "Kod", link: "Magiczne połączenie",
     refreshProvider: "Odśwież dostępność dostawcy",
     providerRequired: "Przed włączeniem wiadomości SMS lub połączeń głosowych skonfiguruj włączonego operatora telefonii.", voiceUnavailable: "Skonfigurowany dostawca nie obsługuje głosu.", identifier: "Identyfikator numeru telefonu", identifierHint: "Włączenie sprawdza każdy istniejący numer telefonu i odrzuca nieprawidłowe lub zduplikowane identyfikatory. Rozwiąż listę użytkowników i spróbuj ponownie.",
+    lox24VoiceSenderRequired: "Głos LOX24 wymaga identyfikatora nadawcy E.164, na przykład +15550001111.", lox24VoiceSenderHint: "Głos wymaga identyfikatora nadawcy E.164, takiego jak +15550001111.",
     verified: "Telefon zweryfikowany", phoneChangeHint: "Zmiana numeru telefonu kasuje weryfikację. Oznacz go jako zweryfikowany dopiero po niezależnym sprawdzeniu własności.",
   },
   mfa: {

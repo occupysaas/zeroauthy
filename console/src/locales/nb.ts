@@ -73,6 +73,7 @@ const nb: Translated<MessageSchema> = {
     testConnection: "Prøv lagret tilkobling", client: "Klient-ID", clientHint: "Bruk en applikasjon som er aktivert for denne tilkoblingen med passordløs OTP-tildeling.", sendType: "Send", code: "Kode", link: "Magisk lenke",
     refreshProvider: "Oppdater leverandørtilgjengelighet",
     providerRequired: "Konfigurer en aktivert telefonleverandør før du aktiverer SMS eller tale.", voiceUnavailable: "Den konfigurerte leverandøren støtter ikke tale.", identifier: "Telefonnummeridentifikator", identifierHint: "Aktivering validerer alle eksisterende telefonnumre og avviser ugyldige eller dupliserte identifikatorer. Rett opp de oppførte brukerne og prøv igjen.",
+    lox24VoiceSenderRequired: "LOX24-tale krever en E.164 avsender-ID, for eksempel +15550001111.", lox24VoiceSenderHint: "Tale krever en E.164 avsender-ID som +15550001111.",
     verified: "Telefon bekreftet", phoneChangeHint: "Endring av telefonnummer fjerner bekreftelsen. Merk det som bekreftet først etter uavhengig kontroll av eierskap.",
   },
   mfa: {

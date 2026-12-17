@@ -117,6 +117,10 @@ async function save() {
   const entered = Object.fromEntries(Object.entries(credentials).filter(([, v]) => v.trim()))
   clearSecrets()
   try {
+    for (const f of fields.value) if (typeof config[f] === 'string') config[f] = config[f].trim()
+    if (name.value === 'lox24' && voice.value && !/^\+[1-9]\d{1,14}$/.test(config.sender_id ?? '')) {
+      throw new Error(t('phone.lox24VoiceSenderRequired'))
+    }
     const configuration: NonNullable<ProviderWrite['configuration']> = {
       delivery_methods: [
         ...(text.value ? ['text' as const] : []),
@@ -202,6 +206,7 @@ async function send() {
       >
       <label><input v-model="disabled" type="checkbox" /> {{ t('phone.disabled') }}</label>
       <Field v-for="f in fields" :id="'configuration-' + f" :key="f" :label="t(`phone.fields.${f}`)"
+        :hint="f === 'sender_id' && name === 'lox24' && voice ? t('phone.lox24VoiceSenderHint') : undefined"
         ><select v-if="f === 'sms_type'" :id="'configuration-' + f" v-model="config[f]">
           <option value="">{{ t('phone.default') }}</option>
           <option>Transactional</option>

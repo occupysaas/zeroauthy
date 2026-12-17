@@ -74,6 +74,7 @@ const sv: Translated<MessageSchema> = {
     testConnection: "Försök med sparad anslutning", client: "Klient-ID", clientHint: "Använd ett program som är aktiverat för den här anslutningen med lösenordslöst OTP-beviljande.", sendType: "Skicka", code: "Kod", link: "Magisk länk",
     refreshProvider: "Uppdatera leverantörens tillgänglighet",
     providerRequired: "Konfigurera en aktiverad telefonleverantör innan du aktiverar SMS eller röst.", voiceUnavailable: "Den konfigurerade leverantören stöder inte röst.", identifier: "Identifierare för telefonnummer", identifierHint: "Aktivering validerar alla befintliga telefonnummer och vägrar ogiltiga eller dubbletter av identifierare. Lös de angivna användarna och försök igen.",
+    lox24VoiceSenderRequired: "LOX24-röst kräver ett E.164-avsändar-ID, till exempel +15550001111.", lox24VoiceSenderHint: "Röst behöver ett E.164-avsändar-ID som +15550001111.",
     verified: "Telefon verifierad", phoneChangeHint: "Om du ändrar telefonnumret rensas verifieringen. Markera det verifierat först efter att du självständigt kontrollerat äganderätten.",
   },
   mfa: {

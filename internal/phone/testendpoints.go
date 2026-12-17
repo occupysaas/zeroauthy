@@ -18,6 +18,13 @@ var Endpoints = EndpointSet{Twilio: "https://api.twilio.com", SNS: "https://sns.
 
 var testEndpoints bool
 
+// SnapshotTestEndpoints returns a function restoring Endpoints and the test
+// endpoint guard to their current values.
+func SnapshotTestEndpoints() func() {
+	old, oldTest := Endpoints, testEndpoints
+	return func() { Endpoints, testEndpoints = old, oldTest }
+}
+
 // SetTestEndpoints redirects the adapters to local fakes. Empty values keep
 // the vendor URL. It also allows the guarded client to reach loopback.
 func SetTestEndpoints(twilio, sns string, gateway ...string) {

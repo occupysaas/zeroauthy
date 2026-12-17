@@ -73,6 +73,7 @@ const ro: Translated<MessageSchema> = {
     testConnection: "Încercați conexiunea salvată", client: "ID client", clientHint: "Folosiți o aplicație activată pentru această conexiune cu autorizarea OTP fără parolă.", sendType: "Trimiteți", code: "Cod", link: "Legătură magică",
     refreshProvider: "Actualizați disponibilitatea furnizorului",
     providerRequired: "Configurați un furnizor de telefonie activat înainte de activarea SMS sau a vocii.", voiceUnavailable: "Furnizorul configurat nu acceptă voce.", identifier: "Identificator de număr de telefon", identifierHint: "Activarea validează toate numerele de telefon existente și refuză identificatorii invalizi sau duplicați. Rezolvați problemele utilizatorilor enumerați și încercați din nou.",
+    lox24VoiceSenderRequired: "Vocea LOX24 necesită un ID expeditor E.164, de exemplu +15550001111.", lox24VoiceSenderHint: "Vocea necesită un ID expeditor E.164, cum ar fi +15550001111.",
     verified: "Telefon verificat", phoneChangeHint: "Modificarea numărului de telefon anulează verificarea. Marcați-l ca verificat numai după verificarea independentă a deținerii.",
   },
   mfa: {

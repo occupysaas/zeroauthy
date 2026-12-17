@@ -9,6 +9,7 @@ import Mfa from './security/Mfa.vue'
 import DetailsTab from './users/DetailsTab.vue'
 import ConnectionList from './connections/List.vue'
 import UserMfa from './users/UserMfa.vue'
+import type { PhoneProvider } from './branding/phone'
 const provider = {
   id: 'p1',
   name: 'twilio',
@@ -134,11 +135,19 @@ it('supports SNS secrets and Custom deployed Action picker and binding', async (
   wrapper.unmount()
 })
 it('supports LOX24 configuration and write-only API token', async () => {
-  const { wrapper, calls } = await mountAt(routePage('phone-provider'), '/t/acme/phone-provider', reply)
+  const { wrapper, calls } = await mountAt(routePage('phone-provider'), '/t/acme/phone-provider', (c) => {
+    if (c.method === 'PATCH' && c.url.endsWith('/providers/p1')) {
+      const body = c.body as { name: PhoneProvider['name']; configuration: PhoneProvider['configuration'] }
+      return { status: 200, body: { ...provider, id: 'p1', name: body.name, configuration: body.configuration } }
+    }
+    return reply(c)
+  })
   await wrapper.get('#phone-provider-name').setValue('lox24')
   expect(wrapper.find('#configuration-sender_id').exists()).toBe(true)
   expect(wrapper.find('#credential-api_token').exists()).toBe(true)
-  expect(wrapper.findAll('input[type="checkbox"]').at(-1)!.attributes('disabled')).toBeUndefined()
+  const voice = wrapper.findAll('input[type="checkbox"]').at(-1)!
+  expect(voice.attributes('disabled')).toBeUndefined()
+  await voice.setValue(false)
   await wrapper.get('#configuration-sender_id').setValue('ZeroAuth')
   await wrapper.get('#credential-api_token').setValue('lox-token')
   calls.length = 0
@@ -147,7 +156,27 @@ it('supports LOX24 configuration and write-only API token', async () => {
   expect(calls.find((c) => c.method === 'PATCH')?.body).toMatchObject({
     name: 'lox24',
     credentials: { api_token: 'lox-token' },
-    configuration: { sender_id: 'ZeroAuth' },
+    configuration: { sender_id: 'ZeroAuth', delivery_methods: ['text'] },
+  })
+  await voice.setValue(true)
+  expect(wrapper.get('#configuration-sender_id-hint').text()).toContain('E.164')
+  calls.length = 0
+  await wrapper.get('#save-phone-provider').trigger('click')
+  await flushPromises()
+  expect(calls).toHaveLength(0)
+  expect(wrapper.text()).toContain('LOX24 voice requires an E.164 sender ID')
+  await wrapper.get('#configuration-sender_id').setValue('')
+  calls.length = 0
+  await wrapper.get('#save-phone-provider').trigger('click')
+  await flushPromises()
+  expect(calls).toHaveLength(0)
+  await wrapper.get('#configuration-sender_id').setValue('+15550001111')
+  calls.length = 0
+  await wrapper.get('#save-phone-provider').trigger('click')
+  await flushPromises()
+  expect(calls.find((c) => c.method === 'PATCH')?.body).toMatchObject({
+    name: 'lox24',
+    configuration: { sender_id: '+15550001111', delivery_methods: ['text', 'voice'] },
   })
   wrapper.unmount()
 })

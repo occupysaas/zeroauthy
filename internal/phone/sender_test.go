@@ -41,16 +41,14 @@ func fake(t *testing.T, status int, ctype, body string) (*httptest.Server, *capt
 
 func useEndpoints(t *testing.T, twilio, sns string) {
 	t.Helper()
-	old, oldTest := Endpoints, testEndpoints
+	t.Cleanup(SnapshotTestEndpoints())
 	SetTestEndpoints(twilio, sns)
-	t.Cleanup(func() { Endpoints, testEndpoints = old, oldTest })
 }
 
 func useLox24Endpoint(t *testing.T, endpoint string) {
 	t.Helper()
-	old, oldTest := Endpoints, testEndpoints
+	t.Cleanup(SnapshotTestEndpoints())
 	SetTestLox24Endpoint(endpoint)
-	t.Cleanup(func() { Endpoints, testEndpoints = old, oldTest })
 }
 
 func TestTwilioTextRequest(t *testing.T) {
@@ -256,7 +254,7 @@ func TestLox24TextRequest(t *testing.T) {
 func TestLox24VoiceSSMLRequest(t *testing.T) {
 	srv, c, _ := fake(t, 201, "application/json", `{"uuid":"u-2"}`)
 	useLox24Endpoint(t, srv.URL)
-	s := NewLox24(Lox24Config{Token: "lox-token"}, NewHTTPClient())
+	s := NewLox24(Lox24Config{Token: "lox-token", SenderID: "+491701234567"}, NewHTTPClient())
 	ctx := WithRequest(context.Background(), Request{Language: "pl-PL"})
 	res, err := s.Send(ctx, Message{To: "+14155550100", DeliveryMethod: "voice", Body: `Your code is 1.2.3.4.5.6 <&>`, Code: "123456", Locale: "de"})
 	if err != nil || res.ProviderMessageID != "u-2" {
@@ -266,7 +264,7 @@ func TestLox24VoiceSSMLRequest(t *testing.T) {
 	if err := json.Unmarshal(c.raw, &body); err != nil {
 		t.Fatal(err)
 	}
-	if body["service_code"] != "text2speech_ssml" || body["text"] != `<speak>Your code is <say-as interpret-as="characters">123456</say-as> &lt;&amp;&gt;</speak>` || body["voice_lang"] != "PL" {
+	if body["service_code"] != "text2speech_ssml" || body["text"] != `<speak>Your code is <say-as interpret-as="characters">123456</say-as> &lt;&amp;&gt;</speak>` || body["voice_lang"] != "PL" || body["sender_id"] != "+491701234567" {
 		t.Fatalf("body=%v", body)
 	}
 	if _, err := s.Send(context.Background(), Message{To: "+14155550100", DeliveryMethod: "voice", Body: "code 123456 &", Code: "123456", Locale: "uk"}); err != nil {
@@ -308,6 +306,50 @@ func TestLox24VoiceSSMLRequest(t *testing.T) {
 	}
 }
 
+func TestLox24VoiceRequiresE164SenderID(t *testing.T) {
+	srv, c, n := fake(t, 201, "application/json", `{"uuid":"u-3"}`)
+	useLox24Endpoint(t, srv.URL)
+	for _, cfg := range []Lox24Config{
+		{Token: "lox-token"},
+		{Token: "lox-token", SenderID: "Brand1"},
+		{Token: "lox-token", SenderID: "   "},
+	} {
+		s := NewLox24(cfg, NewHTTPClient())
+		_, err := s.Send(context.Background(), Message{To: "+14155550100", DeliveryMethod: "voice", Body: "x", From: "Acme"})
+		if ClassOf(err) != ClassUnsupportedDelivery || atomic.LoadInt32(n) != 0 {
+			t.Fatalf("cfg=%+v err=%v hits=%d", cfg, err, atomic.LoadInt32(n))
+		}
+	}
+	// A template from that is E.164 wins over the provider sender_id.
+	s := NewLox24(Lox24Config{Token: "lox-token", SenderID: "Brand1"}, NewHTTPClient())
+	if _, err := s.Send(context.Background(), Message{To: "+14155550100", DeliveryMethod: "voice", Body: "x", From: "+15550001111"}); err != nil {
+		t.Fatal(err)
+	}
+	var body map[string]any
+	if err := json.Unmarshal(c.raw, &body); err != nil {
+		t.Fatal(err)
+	}
+	if body["sender_id"] != "+15550001111" {
+		t.Fatalf("sender_id=%v", body["sender_id"])
+	}
+}
+
+func TestLox24TextSenderIDFallback(t *testing.T) {
+	srv, c, _ := fake(t, 201, "application/json", `{"uuid":"u-4"}`)
+	useLox24Endpoint(t, srv.URL)
+	s := NewLox24(Lox24Config{Token: "lox-token", SenderID: "   "}, NewHTTPClient())
+	if _, err := s.Send(context.Background(), Message{To: "+14155550100", DeliveryMethod: "text", Body: "x", From: "   "}); err != nil {
+		t.Fatal(err)
+	}
+	var body map[string]any
+	if err := json.Unmarshal(c.raw, &body); err != nil {
+		t.Fatal(err)
+	}
+	if body["sender_id"] != "Auth" {
+		t.Fatalf("sender_id=%v", body["sender_id"])
+	}
+}
+
 func TestLox24ErrorClasses(t *testing.T) {
 	sentinelToken := "lox-secret-token"
 	for _, tc := range []struct {
@@ -319,7 +361,7 @@ func TestLox24ErrorClasses(t *testing.T) {
 		{422, `{"detail":"phone is invalid"}`, ClassInvalidNumber},
 		{400, `{"violations":[{"propertyPath":"text","message":"long"}]}`, ClassUnreachable},
 		{401, `{"detail":"bad token"}`, ClassProviderAuth},
-		{403, `{"detail":"forbidden"}`, ClassProviderAuth},
+		{403, `{"detail":"forbidden"}`, ClassUnreachable},
 		{429, `{"detail":"slow down"}`, ClassRateLimited},
 		{402, `{"detail":"no credit"}`, ClassUnreachable},
 		{503, `oops`, ClassTransient},

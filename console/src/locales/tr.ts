@@ -74,6 +74,7 @@ const tr: MessageSchema = {
     testConnection: "Kayıtlı bağlantıyı deneyin", client: "Müşteri ID", clientHint: "Bu bağlantı için şifresiz OTP izniyle etkinleştirilen bir uygulamayı kullanın.", sendType: "Gönder", code: "Kod", link: "Sihirli bağlantı",
     refreshProvider: "Sağlayıcı kullanılabilirliğini yenile",
     providerRequired: "SMS veya sesi etkinleştirmeden önce etkin bir telefon sağlayıcısını yapılandırın.", voiceUnavailable: "Yapılandırılmış sağlayıcı sesi desteklemiyor.", identifier: "Telefon numarası tanımlayıcı", identifierHint: "Etkinleştirme, mevcut tüm telefon numaralarını doğrular ve geçersiz veya yinelenen tanımlayıcıları reddeder. Listelenen kullanıcıları çözümleyip tekrar deneyin.",
+    lox24VoiceSenderRequired: "LOX24 sesi E.164 gönderici kimliği gerektirir, örneğin +15550001111.", lox24VoiceSenderHint: "Ses için +15550001111 gibi bir E.164 gönderici kimliği gerekir.",
     verified: "Telefon doğrulandı", phoneChangeHint: "Telefon numarasını değiştirmek doğrulamayı temizler. Yalnızca sahipliği bağımsız olarak kontrol ettikten sonra doğrulanmış olarak işaretleyin.",
   },
   mfa: {

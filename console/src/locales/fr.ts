@@ -74,6 +74,7 @@ const fr: Translated<MessageSchema> = {
     testConnection: "Essayez la connexion enregistrée", client: "Identifiant client", clientHint: "Utilisez une application activée pour cette connexion avec l'octroi OTP sans mot de passe.", sendType: "Envoyer", code: "Code", link: "Lien magique",
     refreshProvider: "Actualiser la disponibilité du fournisseur",
     providerRequired: "Configurez un fournisseur de téléphone activé avant d'activer les SMS ou la voix.", voiceUnavailable: "Le fournisseur configuré ne prend pas en charge la voix.", identifier: "Identifiant du numéro de téléphone", identifierHint: "L'activation valide chaque numéro de téléphone existant et refuse les identifiants invalides ou en double. Résolvez les utilisateurs répertoriés et réessayez.",
+    lox24VoiceSenderRequired: "La voix LOX24 exige un identifiant d'expéditeur E.164, par exemple +15550001111.", lox24VoiceSenderHint: "La voix nécessite un identifiant d'expéditeur E.164 tel que +15550001111.",
     verified: "Téléphone vérifié", phoneChangeHint: "La modification du numéro de téléphone efface la vérification. Marquez-le comme vérifié uniquement après avoir vérifié indépendamment la propriété.",
   },
   mfa: {

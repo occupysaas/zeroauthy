@@ -73,6 +73,7 @@ const ca: Translated<MessageSchema> = {
     testConnection: "Prova la connexió desada", client: "ID del client", clientHint: "Feu servir una aplicació activada per a aquesta connexió amb la concessió OTP sense contrasenya.", sendType: "Envia", code: "Codi", link: "Enllaç màgic",
     refreshProvider: "Actualitza la disponibilitat del proveïdor",
     providerRequired: "Configureu un proveïdor de telefonia activat abans d’activar els SMS o la veu.", voiceUnavailable: "El proveïdor configurat no admet veu.", identifier: "Identificador de número de telèfon", identifierHint: "L’activació valida tots els números de telèfon existents i rebutja els identificadors no vàlids o duplicats. Corregiu els usuaris indicats i torneu-ho a provar.",
+    lox24VoiceSenderRequired: "La veu de LOX24 requereix un identificador de remitent E.164, per exemple +15550001111.", lox24VoiceSenderHint: "La veu necessita un identificador de remitent E.164, com ara +15550001111.",
     verified: "Telèfon verificat", phoneChangeHint: "Canviar el número de telèfon n’esborra la verificació. Marqueu-lo com a verificat només després de comprovar-ne la titularitat de manera independent.",
   },
   mfa: {

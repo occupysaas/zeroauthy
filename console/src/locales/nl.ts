@@ -74,6 +74,7 @@ const nl: Translated<MessageSchema> = {
     testConnection: "Probeer de opgeslagen verbinding", client: "Client-ID", clientHint: "Gebruik een applicatie die is ingeschakeld voor deze verbinding met de wachtwoordloze OTP-toekenning.", sendType: "Verzenden", code: "Code", link: "Magische link",
     refreshProvider: "Beschikbaarheid van provider vernieuwen",
     providerRequired: "Configureer een ingeschakelde telefoonprovider voordat u SMS of spraak inschakelt.", voiceUnavailable: "De geconfigureerde provider ondersteunt geen spraak.", identifier: "Telefoonnummer-ID", identifierHint: "Als u dit inschakelt, wordt elk bestaand telefoonnummer gevalideerd en worden ongeldige of dubbele identificatiegegevens geweigerd. Los de vermelde gebruikers op en probeer het opnieuw.",
+    lox24VoiceSenderRequired: "LOX24-stem vereist een E.164 afzender-ID, bijvoorbeeld +15550001111.", lox24VoiceSenderHint: "Stem heeft een E.164 afzender-ID nodig, zoals +15550001111.",
     verified: "Telefoon geverifieerd", phoneChangeHint: "Als u het telefoonnummer wijzigt, wordt de verificatie gewist. Markeer het alleen als geverifieerd nadat het eigendom onafhankelijk is gecontroleerd.",
   },
   mfa: {
