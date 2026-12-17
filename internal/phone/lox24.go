@@ -11,6 +11,7 @@ import (
 	"regexp"
 	"slices"
 	"strings"
+	"unicode/utf8"
 )
 
 type Lox24Config struct{ Token, SenderID string }
@@ -33,6 +34,40 @@ func lox24SenderIDValid(s string) bool {
 
 func lox24E164Valid(s string) bool { return lox24E164RE.MatchString(s) }
 
+const (
+	lox24MaxGSMChars     = 1530
+	lox24MaxUnicodeChars = 670
+)
+
+const lox24GSMBasic = "@£$¥èéùìòÇ\nØø\rÅåΔ_ΦΓΛΩΠΨΣΘΞ\x1bÆæßÉ" +
+	" !\"#$%&'()*+,-./0123456789:;<=>?¡ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÑÜ§" +
+	"¿abcdefghijklmnopqrstuvwxyzäöñüà¤"
+
+const lox24GSMExtended = "^€{}\\[]~|\f"
+
+func lox24TextAllowed(s string) bool {
+	if !utf8.ValidString(s) {
+		return false
+	}
+	gsm, runes := 0, 0
+	unicode := false
+	for _, r := range s {
+		runes++
+		switch {
+		case strings.ContainsRune(lox24GSMBasic, r):
+			gsm++
+		case strings.ContainsRune(lox24GSMExtended, r):
+			gsm += 2
+		default:
+			unicode = true
+		}
+	}
+	if unicode {
+		return runes <= lox24MaxUnicodeChars
+	}
+	return gsm <= lox24MaxGSMChars
+}
+
 // NewLox24 sends SMS and voice through the LOX24 SMS API. A nil hc uses
 // NewHTTPClient.
 func NewLox24(cfg Lox24Config, hc *http.Client) Sender {
@@ -43,12 +78,16 @@ func NewLox24(cfg Lox24Config, hc *http.Client) Sender {
 }
 
 func (l *lox24) Send(ctx context.Context, m Message) (Result, error) {
+	if strings.TrimSpace(m.Body) == "" {
+		return Result{}, &SendError{Class: ClassUnsupportedDelivery, Err: errors.New("empty message body")}
+	}
 	payload := struct {
-		SenderID    string `json:"sender_id"`
-		Text        string `json:"text"`
-		Phone       string `json:"phone"`
-		ServiceCode string `json:"service_code"`
-		VoiceLang   string `json:"voice_lang,omitempty"`
+		SenderID         string `json:"sender_id"`
+		Text             string `json:"text"`
+		Phone            string `json:"phone"`
+		ServiceCode      string `json:"service_code"`
+		VoiceLang        string `json:"voice_lang,omitempty"`
+		AttemptsCountMax int    `json:"attempts_count_max,omitempty"`
 	}{Phone: m.To}
 	switch m.DeliveryMethod {
 	case "text", "":
@@ -65,6 +104,7 @@ func (l *lox24) Send(ctx context.Context, m Message) (Result, error) {
 	case "voice":
 		payload.ServiceCode = "text2speech_ssml"
 		payload.Text = buildLox24SSML(m.Body, m.Code)
+		payload.AttemptsCountMax = 1
 		payload.VoiceLang = lox24VoiceLang(ctx, m)
 		switch {
 		case lox24E164Valid(m.From):
@@ -76,6 +116,9 @@ func (l *lox24) Send(ctx context.Context, m Message) (Result, error) {
 		}
 	default:
 		return Result{}, &SendError{Class: ClassUnsupportedDelivery, Err: errors.New("unknown delivery method")}
+	}
+	if !lox24TextAllowed(payload.Text) {
+		return Result{}, &SendError{Class: ClassUnsupportedDelivery, Err: errors.New("message text exceeds LOX24 length limit")}
 	}
 	body, err := json.Marshal(payload)
 	if err != nil {

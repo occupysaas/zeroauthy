@@ -236,6 +236,9 @@ func TestLox24TextRequest(t *testing.T) {
 	if _, ok := body["voice_lang"]; ok {
 		t.Fatalf("text body must omit voice_lang: %v", body)
 	}
+	if _, ok := body["attempts_count_max"]; ok {
+		t.Fatalf("text body must omit attempts_count_max: %v", body)
+	}
 	s = NewLox24(Lox24Config{Token: "lox-token", SenderID: "Brand1"}, NewHTTPClient())
 	if _, err := s.Send(context.Background(), Message{To: "+14155550100", DeliveryMethod: "text", Body: "x"}); err != nil {
 		t.Fatal(err)
@@ -264,7 +267,7 @@ func TestLox24VoiceSSMLRequest(t *testing.T) {
 	if err := json.Unmarshal(c.raw, &body); err != nil {
 		t.Fatal(err)
 	}
-	if body["service_code"] != "text2speech_ssml" || body["text"] != `<speak>Your code is <say-as interpret-as="characters">123456</say-as> &lt;&amp;&gt;</speak>` || body["voice_lang"] != "PL" || body["sender_id"] != "+491701234567" {
+	if body["service_code"] != "text2speech_ssml" || body["text"] != `<speak>Your code is <say-as interpret-as="characters">123456</say-as> &lt;&amp;&gt;</speak>` || body["voice_lang"] != "PL" || body["sender_id"] != "+491701234567" || body["attempts_count_max"] != float64(1) {
 		t.Fatalf("body=%v", body)
 	}
 	if _, err := s.Send(context.Background(), Message{To: "+14155550100", DeliveryMethod: "voice", Body: "code 123456 &", Code: "123456", Locale: "uk"}); err != nil {
@@ -347,6 +350,54 @@ func TestLox24TextSenderIDFallback(t *testing.T) {
 	}
 	if body["sender_id"] != "Auth" {
 		t.Fatalf("sender_id=%v", body["sender_id"])
+	}
+}
+
+func TestLox24TextValidation(t *testing.T) {
+	cases := []struct {
+		name     string
+		delivery string
+		body     string
+		ok       bool
+	}{
+		{"blank text", "text", "", false},
+		{"whitespace text", "text", "   \n\t", false},
+		{"blank voice", "voice", "", false},
+		{"whitespace voice", "voice", "   \n\t", false},
+		{"invalid utf8", "text", "\xff", false},
+		{"1530 gsm", "text", strings.Repeat("a", 1530), true},
+		{"1531 gsm", "text", strings.Repeat("a", 1531), false},
+		{"1531 marker body", "text", strings.Repeat("Z", 1531), false},
+		{"765 extended", "text", strings.Repeat("€", 765), true},
+		{"766 extended", "text", strings.Repeat("€", 766), false},
+		{"1529 gsm plus extended", "text", strings.Repeat("a", 1529) + "€", false},
+		{"670 unicode", "text", strings.Repeat("П", 670), true},
+		{"671 unicode", "text", strings.Repeat("П", 671), false},
+		{"670 gsm plus unicode", "text", strings.Repeat("a", 670) + "П", false},
+		{"voice ssml over unicode limit", "voice", strings.Repeat("П", 660), false},
+		{"voice ssml unicode within limit", "voice", strings.Repeat("П", 600), true},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			srv, _, n := fake(t, 201, "application/json", `{"uuid":"u-ok"}`)
+			useLox24Endpoint(t, srv.URL)
+			s := NewLox24(Lox24Config{Token: "secret-token", SenderID: "+491701234567"}, NewHTTPClient())
+			_, err := s.Send(context.Background(), Message{To: "+14155550100", DeliveryMethod: tc.delivery, Body: tc.body, Code: "987654"})
+			if tc.ok {
+				if err != nil || atomic.LoadInt32(n) != 1 {
+					t.Fatalf("err=%v hits=%d", err, atomic.LoadInt32(n))
+				}
+				return
+			}
+			if ClassOf(err) != ClassUnsupportedDelivery || atomic.LoadInt32(n) != 0 {
+				t.Fatalf("class=%q err=%v hits=%d", ClassOf(err), err, atomic.LoadInt32(n))
+			}
+			for _, bad := range []string{"secret-token", "987654", "+14155550100", "14155550100", "ZZZZZZZZ"} {
+				if strings.Contains(err.Error(), bad) {
+					t.Fatalf("error leaks %q: %v", bad, err)
+				}
+			}
+		})
 	}
 }
 

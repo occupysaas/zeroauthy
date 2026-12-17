@@ -3077,7 +3077,7 @@
         "api_token"
       ],
       "working": "configured and not disabled",
-      "wire": "POST https://api.lox24.eu/sms JSON (sender_id, text, phone, service_code direct|text2speech_ssml, optional voice_lang), X-LOX24-AUTH-TOKEN header, 201 returns uuid. voice requires an E.164 sender_id; 400/422 validation responses return API Platform detail and violations[].propertyPath, and 403 denotes an unactivated account. https://doc.lox24.eu/api/operations/api_sms_post_collection/"
+      "wire": "POST https://api.lox24.eu/sms JSON (sender_id, text, phone, service_code direct|text2speech_ssml, optional voice_lang, attempts_count_max), X-LOX24-AUTH-TOKEN header, 201 returns uuid. attempts_count_max is 1 for voice and omitted for SMS; text is limited to 1530 GSM-7 or 670 Unicode characters (after SSML wrapping for voice), and blank text is rejected before sending. voice requires an E.164 sender_id; 400/422 validation responses return API Platform detail and violations[].propertyPath, and 403 denotes an unactivated account. https://doc.lox24.eu/api/operations/api_sms_post_collection/"
     }
   ],
   "templates": [
