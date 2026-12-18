@@ -1,0 +1,693 @@
+{
+  "login": {
+    "login": {
+      "title": "Iniciar sesión",
+      "logoAltText": "${companyName}",
+      "description": "Inicia sesión en ${companyName} para continuar a ${clientName}.",
+      "usernamePlaceholder": "Correo electrónico o nombre de usuario",
+      "passwordPlaceholder": "Contraseña",
+      "buttonText": "Continuar",
+      "signupActionText": "¿Eres nuevo?",
+      "signupActionLinkText": "Crear una cuenta",
+      "wrong-credentials": "Correo electrónico/nombre de usuario o contraseña incorrectos.",
+      "user-blocked": "Esta cuenta ha sido bloqueada. Ponte en contacto con el soporte de la aplicación.",
+      "password-change-required": "La contraseña de esta cuenta debe restablecerse antes de poder iniciar sesión. Elige \"¿Olvidaste tu contraseña?\" abajo para establecer una nueva.",
+      "forgotPasswordText": "¿Olvidaste tu contraseña?"
+    }
+  },
+  "signup": {
+    "signup": {
+      "title": "Crea tu cuenta",
+      "logoAltText": "${companyName}",
+      "description": "Regístrate en ${companyName} para continuar a ${clientName}.",
+      "emailPlaceholder": "Correo electrónico",
+      "usernamePlaceholder": "Nombre de usuario",
+      "passwordPlaceholder": "Contraseña",
+      "buttonText": "Registrarse",
+      "loginActionText": "¿Ya tienes una cuenta?",
+      "loginActionLinkText": "Iniciar sesión",
+      "email-in-use": "Ya existe una cuenta con este correo electrónico o nombre de usuario.",
+      "invalid-username": "El nombre de usuario debe tener 1-64 caracteres: letras, dígitos y _ . + -."
+    }
+  },
+  "logout": {
+    "logout": {
+      "pageTitle": "Cerrar sesión",
+      "title": "¿Cerrar sesión?",
+      "description": "Una aplicación ha solicitado cerrar tu sesión. ¿Quieres cerrar sesión?",
+      "acceptButtonText": "Cerrar sesión"
+    }
+  },
+  "reset-password": {
+    "reset-password-request": {
+      "title": "¿Olvidaste tu contraseña?",
+      "descriptionEmail": "Introduce la dirección de correo de tu cuenta de ${companyName} y te enviaremos un enlace para restablecer tu contraseña.",
+      "emailPlaceholder": "Correo electrónico",
+      "buttonText": "Enviar enlace de restablecimiento",
+      "backToLoginLinkText": "Volver a iniciar sesión"
+    },
+    "reset-password-email": {
+      "title": "Revisa tu correo electrónico",
+      "emailDescription": "Si existe una cuenta para esa dirección, hemos enviado un enlace para restablecer su contraseña. El enlace caduca en 24 horas."
+    },
+    "reset-password": {
+      "title": "Elige una nueva contraseña",
+      "description": "Introduce una nueva contraseña para tu cuenta de ${companyName}.",
+      "passwordPlaceholder": "Nueva contraseña",
+      "reEnterpasswordPlaceholder": "Confirmar nueva contraseña",
+      "buttonText": "Restablecer contraseña",
+      "password-mismatch": "Las contraseñas no coinciden."
+    },
+    "reset-password-success": {
+      "eventTitle": "Contraseña cambiada",
+      "description": "Tu contraseña ha cambiado. Ya puedes iniciar sesión con tu nueva contraseña."
+    },
+    "reset-password-error": {
+      "eventTitleExpired": "Enlace caducado",
+      "descriptionExpired": "Para restablecer tu contraseña, vuelve a la página de inicio de sesión y selecciona \"¿Olvidaste tu contraseña?\" para enviar un nuevo correo.",
+      "eventTitleUsed": "Enlace no válido",
+      "descriptionUsed": "Este enlace ya se ha usado. Para restablecer tu contraseña, vuelve a la página de inicio de sesión y selecciona \"¿Olvidaste tu contraseña?\" para enviar un nuevo correo.",
+      "eventTitleGeneric": "Enlace caducado",
+      "descriptionGeneric": "Para restablecer tu contraseña, vuelve a la página de inicio de sesión y selecciona \"¿Olvidaste tu contraseña?\" para enviar un nuevo correo."
+    },
+    "reset-password-mfa-webauthn-roaming-challenge": {
+      "title": "Verifica tu restablecimiento con una llave de seguridad",
+      "description": "Usa tu llave de seguridad registrada antes de elegir una nueva contraseña.",
+      "buttonText": "Usar llave de seguridad",
+      "tryAnotherMethodText": "Usar otro método de verificación"
+    },
+    "reset-password-mfa-webauthn-platform-challenge": {
+      "title": "Verifica tu restablecimiento con este dispositivo",
+      "description": "Confirma el restablecimiento de la contraseña con la biometría o el bloqueo de pantalla de tu dispositivo.",
+      "buttonText": "Continuar",
+      "tryAnotherMethodText": "Probar otro método"
+    }
+  },
+  "email-verification": {
+    "email-verification-result": {
+      "verifiedTitle": "Correo electrónico verificado",
+      "verifiedDescription": "Tu dirección de correo electrónico se verificó correctamente.",
+      "errorTitle": "Error",
+      "errorDescription": "No se pudo verificar tu dirección de correo electrónico.",
+      "alreadyVerifiedDescription": "Esta cuenta ya está verificada."
+    }
+  },
+  "consent": {
+    "consent": {
+      "pageTitle": "Autorizar aplicación",
+      "title": "¿Permitir ${clientName}?",
+      "acceptButtonText": "Permitir",
+      "declineButtonText": "Denegar"
+    }
+  },
+  "device-flow": {
+    "device-code-activation": {
+      "pageTitle": "Activar un dispositivo",
+      "title": "Conectar un dispositivo",
+      "description": "Introduce el código que muestra tu dispositivo.",
+      "placeholder": "Código del dispositivo",
+      "buttonText": "Continuar",
+      "logoAltText": "${companyName}",
+      "invalid-code": "Ese código no es válido.",
+      "invalid-expired-code": "Ese código no es válido o ha caducado. Comprueba el código en tu dispositivo e inténtalo de nuevo.",
+      "no-code": "Introduce un código para continuar."
+    },
+    "device-code-confirmation": {
+      "pageTitle": "Confirma tu dispositivo",
+      "title": "¿Es este tu dispositivo?",
+      "description": "Comprueba que este código coincide con el que aparece en tu dispositivo.",
+      "inputCodeLabel": "Código del dispositivo",
+      "confirmationText": "Confirma solo si lo iniciaste en un dispositivo de tu propiedad. Entonces ${clientName} podrá iniciarte sesión.",
+      "confirmButtonText": "Confirmar",
+      "cancelButtonText": "Cancelar",
+      "logoAltText": "${companyName}"
+    },
+    "device-code-activation-allowed": {
+      "pageTitle": "Dispositivo conectado",
+      "eventTitle": "Tu dispositivo está conectado",
+      "description": "Ya puedes volver a tu dispositivo."
+    },
+    "device-code-activation-denied": {
+      "pageTitle": "Dispositivo no conectado",
+      "eventTitle": "Dispositivo no conectado",
+      "description": "No se concedió acceso a tu dispositivo a tu cuenta. Puedes cerrar esta ventana."
+    }
+  },
+  "zeroauthy": {
+    "consent": {
+      "description": "${clientName} solicita permiso para:",
+      "externalApp": "${clientName} no está operado por ${companyName}. Si lo permites, te redirigiremos a ${callbackDomain}.",
+      "externalDeviceApp": "${clientName} no está operado por ${companyName}. Permítelo solo si confías en él.",
+      "confirmTitle": "¿Continuar a ${clientName}?",
+      "confirmDescription": "Continúa solo si iniciaste este inicio de sesión. Te redirigiremos a ${callbackDomain}.",
+      "confirmButtonText": "Continuar",
+      "cancelButtonText": "Cancelar"
+    },
+    "layout": {
+      "logoAltText": "${companyName}"
+    },
+    "common": {
+      "phone-backoff": "Espera ${minutes} minutos antes de solicitar otro código telefónico.",
+      "password-leaked": "Esta contraseña ha aparecido en una filtración de datos. Elige una contraseña diferente o restablécela antes de iniciar sesión.",
+      "breach-unavailable": "La comprobación de seguridad de la contraseña no está disponible temporalmente. Inténtalo de nuevo más tarde.",
+      "too-many-attempts": "Demasiados intentos. Inténtalo de nuevo más tarde.",
+      "hosted-form-changed": "Este formulario ha cambiado. Revísalo y envíalo de nuevo.",
+      "hosted-fields-invalid": "Revisa los campos adicionales e inténtalo de nuevo."
+    },
+    "login": {
+      "description-no-client": "Inicia sesión en ${companyName} para continuar.",
+      "social-button": "Continuar con ${connectionName}",
+      "social-separator": "o"
+    },
+    "signup": {
+      "description-no-client": "Regístrate en ${companyName} para continuar.",
+      "password-too-long": "La contraseña es demasiado larga.",
+      "password-too-short": "La contraseña debe tener al menos ${min} caracteres.",
+      "password-character-classes": "La contraseña debe contener al menos ${count} de: minúsculas, mayúsculas, dígitos, símbolos.",
+      "password-character-types": "La contraseña debe contener ${types}.",
+      "password-identical-characters": "La contraseña no debe contener tres o más caracteres idénticos seguidos.",
+      "password-sequential-characters": "La contraseña no debe contener tres o más caracteres secuenciales, como abc o 321.",
+      "password-in-history": "La contraseña se usó recientemente.",
+      "password-in-dictionary": "La contraseña es demasiado común.",
+      "password-personal-info": "La contraseña no debe contener información personal.",
+      "username-too-short": "El nombre de usuario debe tener al menos ${min} caracteres.",
+      "username-too-long": "El nombre de usuario debe tener como máximo ${max} caracteres."
+    },
+    "email-reset-password": {
+      "subject": "Restablece tu contraseña de ${companyName}",
+      "heading": "Restablece tu contraseña",
+      "body": "Recibimos una solicitud para restablecer la contraseña de tu cuenta de ${companyName}. El siguiente enlace funciona una sola vez y caduca en 24 horas. Si no lo solicitaste, puedes ignorar este correo.",
+      "button": "Elige una nueva contraseña"
+    },
+    "email-verify-email": {
+      "subject": "Verifica tu dirección de correo electrónico de ${companyName}",
+      "heading": "Verifica tu dirección de correo electrónico",
+      "body": "Confirma que esta es la dirección de correo de tu cuenta de ${companyName}. El siguiente enlace funciona una sola vez y caduca en 5 días. Si no creaste una cuenta, puedes ignorar este correo.",
+      "button": "Verificar mi dirección de correo electrónico"
+    },
+    "email-welcome": {
+      "subject": "Bienvenido a ${companyName}",
+      "heading": "Bienvenido",
+      "body": "Tu cuenta de ${companyName} está lista. Ya puedes iniciar sesión y continuar a tu aplicación."
+    },
+    "email-blocked-account": {
+      "subject": "Tu cuenta de ${companyName} se bloqueó temporalmente",
+      "body": "Bloqueamos los intentos de inicio de sesión en tu cuenta de ${companyName} tras repetidos fallos. Si fuiste tú, espera antes de intentarlo de nuevo. Si no fuiste tú, restablece tu contraseña."
+    },
+    "email-stolen-credentials": {
+      "subject": "Elige una nueva contraseña para ${companyName}",
+      "body": "La contraseña usada para tu cuenta de ${companyName} apareció en una filtración de datos conocida. Bloqueamos el inicio de sesión. Elige una contraseña nueva y única antes de intentarlo de nuevo."
+    },
+    "email-import-done": {
+      "subject": "La importación de usuarios ${job} en ${tenant} ha finalizado",
+      "subject-failed": "La importación de usuarios ${job} en ${tenant} no finalizó",
+      "heading": "La importación de usuarios ha finalizado",
+      "heading-failed": "La importación de usuarios no finalizó",
+      "body": "La importación ${job} en la conexión ${connection} del inquilino ${tenant} ha procesado todos los registros de su archivo.",
+      "body-failed": "La importación ${job} en la conexión ${connection} del inquilino ${tenant} se detuvo antes de procesar su archivo. Se conservan los registros confirmados antes de detenerse.",
+      "counts": "Usuarios nuevos: ${inserted}. Usuarios actualizados: ${updated}. Registros con errores: ${failed}. Registros en total: ${total}.",
+      "details": "Motivo: ${details}",
+      "footer": "El trabajo y sus errores de registro seguirán disponibles en la consola y en la API de administración durante 24 horas. Recibes este correo porque eres operador de este inquilino."
+    },
+    "error": {
+      "title": "Algo salió mal",
+      "description": "Vuelve a la aplicación e inténtalo de nuevo.",
+      "session-expired": "Tu sesión de inicio de sesión ha caducado o no es válida. Vuelve a la aplicación y empieza de nuevo.",
+      "no-connection": "No hay ningún método de inicio de sesión habilitado para esta aplicación.",
+      "connection-unavailable": "Este método de inicio de sesión no está disponible en este momento. Inténtalo de nuevo más tarde o contacta con tu administrador.",
+      "signup-disabled": "El registro no está disponible para esta aplicación.",
+      "server-error": "Algo salió mal por nuestra parte. Inténtalo de nuevo.",
+      "reference": "Referencia: ${reference}",
+      "invalid-request": "La aplicación envió una solicitud que no se pudo completar.",
+      "access-denied": "No se concedió acceso a la aplicación a tu cuenta.",
+      "logout-unknown-client": "La aplicación que solicitó cerrar tu sesión no está registrada. Sigues con la sesión iniciada.",
+      "logout-url-not-allowed": "La dirección a la que volver después de cerrar sesión no está permitida para esta aplicación. Sigues con la sesión iniciada.",
+      "logout-invalid": "La solicitud de cierre de sesión no era válida. Sigues con la sesión iniciada.",
+      "social-failed": "No pudimos iniciar sesión con ese proveedor. Vuelve a la aplicación e inténtalo de nuevo.",
+      "social-denied": "El inicio de sesión en el proveedor se canceló o se rechazó. Vuelve a la aplicación para intentarlo de nuevo.",
+      "social-email-required": "Tu cuenta de GitHub necesita una dirección de correo principal verificada para iniciar sesión."
+    },
+    "reset": {
+      "not-changed": "No se pudo cambiar tu contraseña. Inténtalo de nuevo o contacta con soporte."
+    },
+    "logged-out": {
+      "title": "Has cerrado sesión",
+      "description": "Tu sesión ha finalizado.",
+      "hint": "Puedes cerrar esta ventana."
+    },
+    "form-post": {
+      "title": "Continuando…",
+      "buttonText": "Continuar"
+    },
+    "captcha": {
+      "invalid": "Completa la verificación e inténtalo de nuevo.",
+      "unavailable": "La verificación no está disponible. Vuelve a intentarlo o contacta con soporte.",
+      "help": "Completa esta verificación para continuar.",
+      "javascript": "Activa JavaScript para completar la verificación.",
+      "retry": "Si la verificación no se carga o caduca, vuelve a cargar esta página e inténtalo de nuevo."
+    },
+    "email-invitation": {
+      "subject": "Tu invitación a la organización",
+      "heading": "Estás invitado",
+      "body": "Sigue este enlace para unirte a la organización.",
+      "action": "Aceptar invitación",
+      "expiry": "Esta invitación caduca el"
+    },
+    "login-passwordless": {
+      "email-description": "Introduce tu dirección de correo electrónico y te enviaremos un código para iniciar sesión en ${companyName}.",
+      "sms-description": "Introduce tu número de teléfono y te enviaremos un código por mensaje de texto para iniciar sesión en ${companyName}.",
+      "invalid-email": "Introduce una dirección de correo electrónico válida.",
+      "invalid-phone": "Introduce un número de teléfono válido, incluido el prefijo del país (por ejemplo, +14155550123).",
+      "country-not-allowed": "No se pueden usar números de teléfono de este país.",
+      "too-many-sends": "Se solicitaron demasiados códigos. Espera un rato antes de pedir otro.",
+      "send-failed": "No se pudo enviar el código. Inténtalo de nuevo en un momento."
+    },
+    "phone": {
+      "numberLabel": "Número de teléfono (incluido el prefijo del país)",
+      "phoneCodeLabel": "Código de verificación por teléfono",
+      "emailCodeLabel": "Código de verificación por correo",
+      "unableSend": "No se puede enviar el código de verificación",
+      "enterCodes": "Introduce los códigos de verificación y envía tus datos",
+      "invalidCode": "Código de verificación no válido",
+      "invalidNumber": "Número de teléfono no válido",
+      "switchMethod": "Cambiar SMS/voz",
+      "methodUnavailable": "Método de entrega no disponible",
+      "unableEnroll": "No se puede registrar este número de teléfono",
+      "factorLabel": "Teléfono (SMS o voz)",
+      "countryLabel": "País"
+    },
+    "ciba": {
+      "pageTitle": "Aprobar una solicitud",
+      "title": "Aprobar una solicitud",
+      "description": "${clientName} te pide que apruebes un inicio de sesión.",
+      "bindingLabel": "Código de solicitud",
+      "bindingText": "Comprueba que este código coincide con el que muestra la aplicación antes de aprobar.",
+      "scopesLabel": "Recibirá",
+      "approveButtonText": "Aprobar",
+      "denyButtonText": "Denegar",
+      "approvedTitle": "Solicitud aprobada",
+      "approvedText": "Puedes cerrar esta ventana y volver a la aplicación.",
+      "deniedTitle": "Solicitud denegada",
+      "deniedText": "Se informó a la aplicación de que denegaste la solicitud.",
+      "expiredText": "Esta solicitud ha caducado, ya se respondió o no existe.",
+      "wrongUserText": "Inicia sesión como el usuario al que se dirige esta solicitud."
+    },
+    "forms": {
+      "title": "Cuéntanos más",
+      "required": "Este campo es obligatorio.",
+      "too_long": "Este valor es demasiado largo.",
+      "too_short": "Este valor es demasiado corto.",
+      "too_small": "Este valor es demasiado pequeño.",
+      "too_large": "Este valor es demasiado grande.",
+      "invalid_email": "Introduce una dirección de correo electrónico válida.",
+      "invalid_number": "Introduce un número.",
+      "invalid_url": "Introduce una URL válida.",
+      "invalid_date": "Introduce una fecha válida.",
+      "invalid_option": "Elige una de las opciones.",
+      "invalid_phone": "Introduce un número de teléfono válido.",
+      "captcha": "Completa la verificación.",
+      "unavailable": "Este campo no está disponible.",
+      "too_many_attempts": "Demasiados intentos. Espera e inténtalo de nuevo."
+    }
+  },
+  "login-id": {
+    "login-id": {
+      "title": "Iniciar sesión",
+      "description": "Introduce tu correo electrónico o nombre de usuario para continuar a ${companyName}.",
+      "usernamePlaceholder": "Correo electrónico o nombre de usuario",
+      "buttonText": "Continuar",
+      "invalid-identifier": "Introduce tu correo electrónico o nombre de usuario.",
+      "emailPlaceholder": "Dirección de correo electrónico",
+      "phonePlaceholder": "Número de teléfono",
+      "passkeyButtonText": "Iniciar sesión con una clave de acceso",
+      "passkey-authentication-failed": "No pudimos verificar esa clave de acceso. Inténtalo de nuevo o continúa con tu contraseña.",
+      "passkey-not-allowed": "Las claves de acceso no están disponibles para este inicio de sesión.",
+      "no-passkey": "Elige otra forma de iniciar sesión.",
+      "invalid-passkey": "No pudimos verificar esa clave de acceso.",
+      "conflict-password-passkey": "Elige una contraseña o una clave de acceso para continuar.",
+      "password-not-allowed": "Elige otra forma de iniciar sesión."
+    }
+  },
+  "login-password": {
+    "login-password": {
+      "title": "Introduce tu contraseña",
+      "description": "Continúa iniciando sesión en ${companyName}.",
+      "passwordPlaceholder": "Contraseña",
+      "buttonText": "Iniciar sesión",
+      "editEmailText": "Usar otra cuenta"
+    }
+  },
+  "organizations": {
+    "organization-selection": {
+      "title": "Elige tu organización",
+      "description": "Busca tu organización para continuar.",
+      "organizationName": "Nombre de la organización",
+      "email": "Dirección de correo electrónico",
+      "personal": "Continuar sin organización",
+      "buttonText": "Continuar",
+      "invalid-organization": "No se puede continuar con esa organización.",
+      "logoAltText": "${companyName}"
+    },
+    "organization-picker": {
+      "title": "Elige tu organización",
+      "description": "Selecciona una organización para continuar.",
+      "invalid-organization": "Elige una de las organizaciones disponibles.",
+      "logoAltText": "${companyName}"
+    }
+  },
+  "mfa": {
+    "mfa-begin-enroll-options": {
+      "title": "Autenticación multifactor",
+      "description": "Verifica tu identidad para continuar.",
+      "buttonText": "Continuar",
+      "codeLabel": "Código de verificación",
+      "rememberMeText": "Recordar este navegador durante 30 días",
+      "tryAnotherMethodText": "Probar otro método",
+      "resendActionText": "Reenviar código",
+      "qrCodeLabel": "Escanea con tu aplicación de autenticación",
+      "manualEntryText": "Introduce el código manualmente",
+      "acknowledgeText": "Guardé mi código de recuperación",
+      "alreadyShownText": "Tu código de recuperación ya se ha mostrado. Confirma que lo guardaste.",
+      "successText": "Registro completado. Puedes cerrar esta página.",
+      "otpText": "Aplicación de autenticación",
+      "emailText": "Correo electrónico",
+      "recovery-codeText": "Código de recuperación",
+      "invalidCode": "El código no es válido o ha caducado. Inténtalo de nuevo.",
+      "tooManyAttempts": "Demasiados intentos. Inténtalo de nuevo más tarde.",
+      "webauthn-roamingText": "Llave de seguridad",
+      "webauthn-platformText": "Biometría del dispositivo"
+    },
+    "mfa-enroll-result": {
+      "title": "Autenticación multifactor",
+      "description": "Verifica tu identidad para continuar.",
+      "buttonText": "Continuar",
+      "codeLabel": "Código de verificación",
+      "rememberMeText": "Recordar este navegador durante 30 días",
+      "tryAnotherMethodText": "Probar otro método",
+      "resendActionText": "Reenviar código",
+      "qrCodeLabel": "Escanea con tu aplicación de autenticación",
+      "manualEntryText": "Introduce el código manualmente",
+      "acknowledgeText": "Guardé mi código de recuperación",
+      "alreadyShownText": "Tu código de recuperación ya se ha mostrado. Confirma que lo guardaste.",
+      "successText": "Registro completado. Puedes cerrar esta página.",
+      "otpText": "Aplicación de autenticación",
+      "emailText": "Correo electrónico",
+      "recovery-codeText": "Código de recuperación",
+      "invalidCode": "El código no es válido o ha caducado. Inténtalo de nuevo.",
+      "tooManyAttempts": "Demasiados intentos. Inténtalo de nuevo más tarde.",
+      "invalidTicket": "Ticket de registro no válido o caducado."
+    },
+    "mfa-login-options": {
+      "title": "Autenticación multifactor",
+      "description": "Verifica tu identidad para continuar.",
+      "buttonText": "Continuar",
+      "codeLabel": "Código de verificación",
+      "rememberMeText": "Recordar este navegador durante 30 días",
+      "tryAnotherMethodText": "Probar otro método",
+      "resendActionText": "Reenviar código",
+      "qrCodeLabel": "Escanea con tu aplicación de autenticación",
+      "manualEntryText": "Introduce el código manualmente",
+      "acknowledgeText": "Guardé mi código de recuperación",
+      "alreadyShownText": "Tu código de recuperación ya se ha mostrado. Confirma que lo guardaste.",
+      "successText": "Registro completado. Puedes cerrar esta página.",
+      "otpText": "Aplicación de autenticación",
+      "emailText": "Correo electrónico",
+      "recovery-codeText": "Código de recuperación",
+      "invalidCode": "El código no es válido o ha caducado. Inténtalo de nuevo.",
+      "tooManyAttempts": "Demasiados intentos. Inténtalo de nuevo más tarde.",
+      "webauthn-roamingText": "Llave de seguridad",
+      "webauthn-platformText": "Biometría del dispositivo"
+    },
+    "mfa-detect-browser-capabilities": {
+      "title": "Comprueba tu navegador",
+      "description": "Comprobando qué métodos de verificación admite este navegador. Si la comprobación no se ejecuta, continúa para ver tus otros métodos.",
+      "buttonText": "Continuar"
+    }
+  },
+  "mfa-otp": {
+    "mfa-otp-enrollment-qr": {
+      "title": "Autenticación multifactor",
+      "description": "Verifica tu identidad para continuar.",
+      "buttonText": "Continuar",
+      "codeLabel": "Código de verificación",
+      "rememberMeText": "Recordar este navegador durante 30 días",
+      "tryAnotherMethodText": "Probar otro método",
+      "resendActionText": "Reenviar código",
+      "qrCodeLabel": "Escanea con tu aplicación de autenticación",
+      "manualEntryText": "Introduce el código manualmente",
+      "acknowledgeText": "Guardé mi código de recuperación",
+      "alreadyShownText": "Tu código de recuperación ya se ha mostrado. Confirma que lo guardaste.",
+      "successText": "Registro completado. Puedes cerrar esta página.",
+      "otpText": "Aplicación de autenticación",
+      "emailText": "Correo electrónico",
+      "recovery-codeText": "Código de recuperación",
+      "invalidCode": "El código no es válido o ha caducado. Inténtalo de nuevo.",
+      "tooManyAttempts": "Demasiados intentos. Inténtalo de nuevo más tarde."
+    },
+    "mfa-otp-enrollment-code": {
+      "title": "Autenticación multifactor",
+      "description": "Verifica tu identidad para continuar.",
+      "buttonText": "Continuar",
+      "codeLabel": "Código de verificación",
+      "rememberMeText": "Recordar este navegador durante 30 días",
+      "tryAnotherMethodText": "Probar otro método",
+      "resendActionText": "Reenviar código",
+      "qrCodeLabel": "Escanea con tu aplicación de autenticación",
+      "manualEntryText": "Introduce el código manualmente",
+      "acknowledgeText": "Guardé mi código de recuperación",
+      "alreadyShownText": "Tu código de recuperación ya se ha mostrado. Confirma que lo guardaste.",
+      "successText": "Registro completado. Puedes cerrar esta página.",
+      "otpText": "Aplicación de autenticación",
+      "emailText": "Correo electrónico",
+      "recovery-codeText": "Código de recuperación",
+      "invalidCode": "El código no es válido o ha caducado. Inténtalo de nuevo.",
+      "tooManyAttempts": "Demasiados intentos. Inténtalo de nuevo más tarde."
+    },
+    "mfa-otp-challenge": {
+      "title": "Autenticación multifactor",
+      "description": "Verifica tu identidad para continuar.",
+      "buttonText": "Continuar",
+      "codeLabel": "Código de verificación",
+      "rememberMeText": "Recordar este navegador durante 30 días",
+      "tryAnotherMethodText": "Probar otro método",
+      "resendActionText": "Reenviar código",
+      "qrCodeLabel": "Escanea con tu aplicación de autenticación",
+      "manualEntryText": "Introduce el código manualmente",
+      "acknowledgeText": "Guardé mi código de recuperación",
+      "alreadyShownText": "Tu código de recuperación ya se ha mostrado. Confirma que lo guardaste.",
+      "successText": "Registro completado. Puedes cerrar esta página.",
+      "otpText": "Aplicación de autenticación",
+      "emailText": "Correo electrónico",
+      "recovery-codeText": "Código de recuperación",
+      "invalidCode": "El código no es válido o ha caducado. Inténtalo de nuevo.",
+      "tooManyAttempts": "Demasiados intentos. Inténtalo de nuevo más tarde."
+    }
+  },
+  "mfa-email": {
+    "mfa-email-challenge": {
+      "title": "Autenticación multifactor",
+      "description": "Verifica tu identidad para continuar.",
+      "buttonText": "Continuar",
+      "codeLabel": "Código de verificación",
+      "rememberMeText": "Recordar este navegador durante 30 días",
+      "tryAnotherMethodText": "Probar otro método",
+      "resendActionText": "Reenviar código",
+      "qrCodeLabel": "Escanea con tu aplicación de autenticación",
+      "manualEntryText": "Introduce el código manualmente",
+      "acknowledgeText": "Guardé mi código de recuperación",
+      "alreadyShownText": "Tu código de recuperación ya se ha mostrado. Confirma que lo guardaste.",
+      "successText": "Registro completado. Puedes cerrar esta página.",
+      "otpText": "Aplicación de autenticación",
+      "emailText": "Correo electrónico",
+      "recovery-codeText": "Código de recuperación",
+      "invalidCode": "El código no es válido o ha caducado. Inténtalo de nuevo.",
+      "tooManyAttempts": "Demasiados intentos. Inténtalo de nuevo más tarde."
+    },
+    "mfa-email-list": {
+      "title": "Autenticación multifactor",
+      "description": "Verifica tu identidad para continuar.",
+      "buttonText": "Continuar",
+      "codeLabel": "Código de verificación",
+      "rememberMeText": "Recordar este navegador durante 30 días",
+      "tryAnotherMethodText": "Probar otro método",
+      "resendActionText": "Reenviar código",
+      "qrCodeLabel": "Escanea con tu aplicación de autenticación",
+      "manualEntryText": "Introduce el código manualmente",
+      "acknowledgeText": "Guardé mi código de recuperación",
+      "alreadyShownText": "Tu código de recuperación ya se ha mostrado. Confirma que lo guardaste.",
+      "successText": "Registro completado. Puedes cerrar esta página.",
+      "otpText": "Aplicación de autenticación",
+      "emailText": "Correo electrónico",
+      "recovery-codeText": "Código de recuperación",
+      "invalidCode": "El código no es válido o ha caducado. Inténtalo de nuevo.",
+      "tooManyAttempts": "Demasiados intentos. Inténtalo de nuevo más tarde."
+    }
+  },
+  "mfa-recovery-code": {
+    "mfa-recovery-code-enrollment": {
+      "title": "Autenticación multifactor",
+      "description": "Verifica tu identidad para continuar.",
+      "buttonText": "Continuar",
+      "codeLabel": "Código de verificación",
+      "rememberMeText": "Recordar este navegador durante 30 días",
+      "tryAnotherMethodText": "Probar otro método",
+      "resendActionText": "Reenviar código",
+      "qrCodeLabel": "Escanea con tu aplicación de autenticación",
+      "manualEntryText": "Introduce el código manualmente",
+      "acknowledgeText": "Guardé mi código de recuperación",
+      "alreadyShownText": "Tu código de recuperación ya se ha mostrado. Confirma que lo guardaste.",
+      "successText": "Registro completado. Puedes cerrar esta página.",
+      "otpText": "Aplicación de autenticación",
+      "emailText": "Correo electrónico",
+      "recovery-codeText": "Código de recuperación",
+      "invalidCode": "El código no es válido o ha caducado. Inténtalo de nuevo.",
+      "tooManyAttempts": "Demasiados intentos. Inténtalo de nuevo más tarde."
+    },
+    "mfa-recovery-code-challenge": {
+      "title": "Autenticación multifactor",
+      "description": "Verifica tu identidad para continuar.",
+      "buttonText": "Continuar",
+      "codeLabel": "Código de verificación",
+      "rememberMeText": "Recordar este navegador durante 30 días",
+      "tryAnotherMethodText": "Probar otro método",
+      "resendActionText": "Reenviar código",
+      "qrCodeLabel": "Escanea con tu aplicación de autenticación",
+      "manualEntryText": "Introduce el código manualmente",
+      "acknowledgeText": "Guardé mi código de recuperación",
+      "alreadyShownText": "Tu código de recuperación ya se ha mostrado. Confirma que lo guardaste.",
+      "successText": "Registro completado. Puedes cerrar esta página.",
+      "otpText": "Aplicación de autenticación",
+      "emailText": "Correo electrónico",
+      "recovery-codeText": "Código de recuperación",
+      "invalidCode": "El código no es válido o ha caducado. Inténtalo de nuevo.",
+      "tooManyAttempts": "Demasiados intentos. Inténtalo de nuevo más tarde."
+    }
+  },
+  "login-passwordless": {
+    "login-passwordless-email-link": {
+      "pageTitle": "Finalizar inicio de sesión",
+      "title": "Finalizar inicio de sesión",
+      "description": "Selecciona el botón de abajo para finalizar el inicio de sesión con el enlace de tu correo electrónico.",
+      "buttonText": "Iniciar sesión",
+      "logoAltText": "${companyName}"
+    },
+    "login-passwordless-email-code": {
+      "pageTitle": "Introduce tu código",
+      "title": "Revisa tu correo electrónico",
+      "description": "Enviamos un correo electrónico con un código de un solo uso a la dirección de abajo. Introdúcelo para continuar a ${clientName}.",
+      "codePlaceholder": "Código de un solo uso",
+      "buttonText": "Continuar",
+      "resendText": "¿Aún no tienes código?",
+      "resendActionText": "Enviar un código nuevo",
+      "editText": "Usar otra dirección de correo electrónico",
+      "logoAltText": "${companyName}",
+      "invalid-code": "Ese código es incorrecto o ha caducado. Compruébalo o pide uno nuevo."
+    },
+    "login-passwordless-sms-otp": {
+      "pageTitle": "Introduce tu código",
+      "title": "Revisa tu teléfono",
+      "description": "Enviamos un mensaje de texto con un código de un solo uso al número de abajo. Introdúcelo para continuar a ${clientName}.",
+      "codePlaceholder": "Código de un solo uso",
+      "buttonText": "Continuar",
+      "resendText": "¿Aún no tienes código?",
+      "resendActionText": "Enviar un código nuevo",
+      "editText": "Usar otro número de teléfono",
+      "logoAltText": "${companyName}",
+      "invalid-code": "Ese código es incorrecto o ha caducado. Compruébalo o pide uno nuevo."
+    }
+  },
+  "signup-id": {
+    "signup-id": {
+      "title": "Crea tu cuenta",
+      "description": "Introduce tus datos para continuar.",
+      "nameLabel": "Nombre completo",
+      "givenNameLabel": "Nombre",
+      "familyNameLabel": "Apellidos",
+      "nicknameLabel": "Apodo",
+      "buttonText": "Continuar"
+    }
+  },
+  "signup-password": {
+    "signup-password": {
+      "title": "Elige una contraseña",
+      "description": "Crea una contraseña para tu cuenta."
+    }
+  },
+  "passkeys": {
+    "passkey-enrollment": {
+      "title": "Crear una clave de acceso",
+      "description": "Usa una clave de acceso para iniciar sesión más rápido.",
+      "createButtonText": "Crear una clave de acceso",
+      "usePasswordButtonText": "Crear una contraseña",
+      "backButtonText": "Volver",
+      "passkey-enrollment-failure": "No pudimos crear tu clave de acceso. Inténtalo de nuevo.",
+      "continueButtonText": "Continuar sin clave de acceso",
+      "checkboxText": "Esperar 30 días antes de volver a preguntar"
+    },
+    "passkey-enrollment-local": {
+      "title": "Crear una clave de acceso en este dispositivo",
+      "description": "Guarda una clave de acceso aquí para tu próximo inicio de sesión.",
+      "createButtonText": "Crear una clave de acceso",
+      "continueButtonText": "Continuar sin clave de acceso",
+      "checkboxText": "Esperar 30 días antes de volver a preguntar"
+    }
+  },
+  "mfa-webauthn": {
+    "mfa-webauthn-roaming-enrollment": {
+      "title": "Añadir una llave de seguridad",
+      "description": "Conecta tu llave de seguridad y sigue las instrucciones de tu navegador.",
+      "buttonText": "Configurar llave de seguridad",
+      "rememberMeText": "Recordar este navegador",
+      "tryAnotherMethodText": "Usar otro método de verificación"
+    },
+    "mfa-webauthn-roaming-challenge": {
+      "title": "Verificar con tu llave de seguridad",
+      "description": "Conecta la llave de seguridad que registraste para este sitio.",
+      "buttonText": "Usar llave de seguridad",
+      "rememberMeText": "Recordar este navegador",
+      "tryAnotherMethodText": "Usar otro método de verificación"
+    },
+    "mfa-webauthn-change-key-nickname": {
+      "title": "Asigna un nombre a tu autenticador",
+      "description": "Elige un nombre de 1 a 20 caracteres para poder reconocer este autenticador.",
+      "nameLabel": "Nombre del autenticador",
+      "buttonText": "Guardar nombre",
+      "tryAnotherMethodText": "Usar otro método de verificación"
+    },
+    "mfa-webauthn-enrollment-success": {
+      "title": "Autenticador añadido",
+      "description": "Tu autenticador está listo para futuras verificaciones.",
+      "buttonText": "Continuar"
+    },
+    "mfa-webauthn-not-available-error": {
+      "title": "Las llaves de seguridad no están disponibles",
+      "description": "Este navegador no puede usar una llave de seguridad. Elige otro método de verificación o vuelve con un navegador compatible.",
+      "tryAnotherMethodText": "Usar otro método de verificación"
+    },
+    "mfa-webauthn-error": {
+      "title": "No se pudo verificar la llave de seguridad",
+      "description": "No pudimos verificar esta llave de seguridad. Inténtalo de nuevo o usa otro método.",
+      "too-many-webauthn-challenge-attempts-error": "Ha habido demasiados intentos con la llave de seguridad. Espera antes de intentarlo de nuevo.",
+      "tryAnotherMethodText": "Usar otro método de verificación",
+      "buttonText": "Volver a intentar con la llave de seguridad",
+      "rememberMeText": "Recordar este navegador"
+    },
+    "mfa-webauthn-platform-enrollment": {
+      "title": "Añadir biometría del dispositivo",
+      "description": "Usa este dispositivo para verificar futuros inicios de sesión.",
+      "continueButtonText": "Continuar",
+      "snoozeEnrollmentButtonText": "Recordármelo más tarde",
+      "refuseAddingDeviceText": "No en este dispositivo",
+      "skipAddingDeviceText": "Ahora no",
+      "rememberMeText": "Recordar este navegador",
+      "tryAnotherMethodText": "Probar otro método"
+    },
+    "mfa-webauthn-platform-challenge": {
+      "title": "Verificar con este dispositivo",
+      "description": "Usa la biometría o el bloqueo de pantalla de tu dispositivo para continuar.",
+      "buttonText": "Continuar",
+      "rememberMeText": "Recordar este navegador",
+      "tryAnotherMethodText": "Probar otro método"
+    }
+  }
+}
