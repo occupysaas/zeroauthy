@@ -236,7 +236,7 @@
       "hint": "Vous pouvez fermer cette fenêtre."
     },
     "form-post": {
-      "title": "Poursuite…",
+      "title": "En cours…",
       "buttonText": "Continuer"
     },
     "captcha": {
@@ -293,7 +293,7 @@
       "wrongUserText": "Connectez-vous avec l’utilisateur concerné par cette demande."
     },
     "forms": {
-      "title": "Dites-nous en plus",
+      "title": "Dites-nous-en plus",
       "required": "Ce champ est obligatoire.",
       "too_long": "Cette valeur est trop longue.",
       "too_short": "Cette valeur est trop courte.",

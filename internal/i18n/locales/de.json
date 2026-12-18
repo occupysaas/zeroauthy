@@ -168,7 +168,7 @@
       "password-identical-characters": "Das Passwort darf nicht drei oder mehr gleiche Zeichen in Folge enthalten.",
       "password-sequential-characters": "Das Passwort darf nicht drei oder mehr aufeinanderfolgende Zeichen enthalten, wie abc oder 321.",
       "password-in-history": "Das Passwort wurde vor Kurzem verwendet.",
-      "password-in-dictionary": "Das Passwort ist zu verbreitet.",
+      "password-in-dictionary": "Das Passwort ist zu häufig.",
       "password-personal-info": "Das Passwort darf keine persönlichen Informationen enthalten.",
       "username-too-short": "Der Benutzername muss mindestens ${min} Zeichen lang sein.",
       "username-too-long": "Der Benutzername darf höchstens ${max} Zeichen lang sein."

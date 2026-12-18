@@ -136,10 +136,10 @@
   "zeroauthy": {
     "consent": {
       "description": "${clientName} solicita permiso para:",
-      "externalApp": "${clientName} no está operado por ${companyName}. Si lo permites, serás enviado a ${callbackDomain}.",
+      "externalApp": "${clientName} no está operado por ${companyName}. Si lo permites, te redirigiremos a ${callbackDomain}.",
       "externalDeviceApp": "${clientName} no está operado por ${companyName}. Permítelo solo si confías en él.",
       "confirmTitle": "¿Continuar a ${clientName}?",
-      "confirmDescription": "Continúa solo si iniciaste este inicio de sesión. Serás enviado a ${callbackDomain}.",
+      "confirmDescription": "Continúa solo si iniciaste este inicio de sesión. Te redirigiremos a ${callbackDomain}.",
       "confirmButtonText": "Continuar",
       "cancelButtonText": "Cancelar"
     },
@@ -148,7 +148,7 @@
     },
     "common": {
       "phone-backoff": "Espera ${minutes} minutos antes de solicitar otro código telefónico.",
-      "password-leaked": "Esta contraseña ha aparecido en una filtración de datos. Elige una contraseña diferente o restablécala antes de iniciar sesión.",
+      "password-leaked": "Esta contraseña ha aparecido en una filtración de datos. Elige una contraseña diferente o restablécela antes de iniciar sesión.",
       "breach-unavailable": "La comprobación de seguridad de la contraseña no está disponible temporalmente. Inténtalo de nuevo más tarde.",
       "too-many-attempts": "Demasiados intentos. Inténtalo de nuevo más tarde.",
       "hosted-form-changed": "Este formulario ha cambiado. Revísalo y envíalo de nuevo.",
