@@ -43,6 +43,17 @@ func SenderFor(p store.PhoneProvider, unseal func([]byte) ([]byte, error), hc *h
 			return nil, err
 		}
 		return NewSNS(SNSConfig{Region: cfg.Region, AccessKeyID: creds.AccessKeyID, Secret: creds.SecretAccessKey, SenderID: cfg.SenderID, SMSType: cfg.SMSType}, hc), nil
+	case "lox24":
+		var cfg struct {
+			SenderID string `json:"sender_id"`
+		}
+		var creds struct {
+			APIToken string `json:"api_token"`
+		}
+		if err := open(p, unseal, &cfg, &creds); err != nil {
+			return nil, err
+		}
+		return NewLox24(Lox24Config{Token: creds.APIToken, SenderID: cfg.SenderID}, hc), nil
 	}
 	return nil, ErrActionProvider
 }

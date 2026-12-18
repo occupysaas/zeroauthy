@@ -65,7 +65,7 @@ const fi: Translated<MessageSchema> = {
     action: "Käyttöönotettu Action", actionHint: "Tallentaminen korvaa custom-phone-provider-käynnistimen sidonnan tällä Actionilla.", chooseAction: "Valitse käyttöönotettu puhelin-Action",
     remove: "Poista palveluntarjoaja", removeConfirm: "Puhelintoimitukset keskeytyvät, kunnes toinen palveluntarjoaja määritetään.",
     tryProvider: "Kokeile palveluntarjoajaa", realSend: "Tämä lähettää oikean viestin ja käyttää vuokraajan lähetysbudjettia.", to: "Kohde", delivery: "Toimitustapa", send: "Lähetä testi", accepted: "Testiviesti hyväksytty.",
-    fields: { sid: "Twilio-tilin SID", default_from: "Lähettäjä", mssid: "Viestipalvelun SID", region: "AWS-alue", sender_id: "Lähettäjän tunnus", sms_type: "Tekstiviestin tyyppi", auth_token: "Todennustunniste", access_key_id: "Käyttöavaimen tunnus", secret_access_key: "Salainen käyttöavain" },
+    fields: { sid: "Twilio-tilin SID", default_from: "Lähettäjä", mssid: "Viestipalvelun SID", region: "AWS-alue", sender_id: "Lähettäjän tunnus", sms_type: "Tekstiviestin tyyppi", auth_token: "Todennustunniste", access_key_id: "Käyttöavaimen tunnus", secret_access_key: "Salainen käyttöavain", api_token: "API-todennustunniste" },
     templateType: "Viestipohja", templateTypes: { otp_verify: "Vahvistuskoodi", otp_enroll: "Rekisteröintikoodi", change_password: "Salasanan vaihto", blocked_account: "Estetty tili", password_breach: "Salasanavuoto" },
     reset: "Palauta oletus", preview: "Esikatselu", previewHint: "Esimerkkikorvaukset koodille, sovelluksen nimelle ja vuokraajan nimelle. Palvelin käsittelee Liquid-ehdot ja -suodattimet lähetettäessä.", tryTemplate: "Kokeile tallennettua viestipohjaa", saveBeforeTry: "Tallenna muutokset ennen testin lähettämistä.",
     codeLength: "Koodin pituus", lifetime: "Koodin voimassaoloaika (sekuntia)", subject: "Sähköpostin aihe", authParams: "Linkin parametrit (JSON-koodattu merkkijono)", body: "Viestin sisältö", consolidated: "Tekstiviesti käyttää vuokraajan puhelinpalveluntarjoajaa ja vahvistusviestipohjaa. Yhteyden yhdyskäytäväasetuksia ei huomioida.",
@@ -73,6 +73,7 @@ const fi: Translated<MessageSchema> = {
     testConnection: "Kokeile tallennettua yhteyttä", client: "Asiakastunnus", clientHint: "Käytä tälle yhteydelle sallittua sovellusta, jolla on salasanaton OTP-valtuutus.", sendType: "Lähetä", code: "Koodi", link: "Kirjautumislinkki",
     refreshProvider: "Päivitä palveluntarjoajien saatavuus",
     providerRequired: "Määritä käytössä oleva puhelinpalveluntarjoaja ennen tekstiviestien tai puheluiden käyttöönottoa.", voiceUnavailable: "Määritetty palveluntarjoaja ei tue puheluita.", identifier: "Puhelinnumerotunniste", identifierHint: "Käyttöönotto tarkistaa kaikki nykyiset puhelinnumerot ja hylkää virheelliset tai toistuvat tunnisteet. Korjaa luetellut käyttäjät ja yritä uudelleen.",
+    lox24VoiceSenderRequired: "LOX24-puhe vaatii E.164-lähettäjätunnisteen, esimerkiksi +15550001111.", lox24VoiceSenderHint: "Puhe tarvitsee E.164-lähettäjätunnisteen, kuten +15550001111.",
     verified: "Puhelin vahvistettu", phoneChangeHint: "Puhelinnumeron vaihtaminen poistaa vahvistuksen. Merkitse vahvistetuksi vasta tarkistettuasi omistajuuden riippumattomasti.",
   },
   mfa: {

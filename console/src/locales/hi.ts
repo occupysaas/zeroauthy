@@ -65,7 +65,7 @@ const hi: Translated<MessageSchema> = {
     action: "तैनात Action", actionHint: "सहेजने पर custom-phone-provider ट्रिगर का बाइंडिंग इस Action से बदल दिया जाएगा।", chooseAction: "तैनात फ़ोन Action चुनें",
     remove: "प्रदाता हटाएँ", removeConfirm: "दूसरा प्रदाता कॉन्फ़िगर होने तक फ़ोन डिलीवरी बंद रहेगी।",
     tryProvider: "प्रदाता आज़माएँ", realSend: "इससे वास्तविक संदेश भेजा जाता है और टेनेंट का प्रेषण बजट उपयोग होता है।", to: "गंतव्य", delivery: "डिलीवरी विधि", send: "परीक्षण भेजें", accepted: "परीक्षण संदेश स्वीकार किया गया।",
-    fields: { sid: "Twilio खाता SID", default_from: "प्रेषक", mssid: "मैसेजिंग सेवा SID", region: "AWS क्षेत्र", sender_id: "प्रेषक ID", sms_type: "SMS प्रकार", auth_token: "प्रमाणीकरण टोकन", access_key_id: "ऐक्सेस कुंजी ID", secret_access_key: "गोपनीय ऐक्सेस कुंजी" },
+    fields: { sid: "Twilio खाता SID", default_from: "प्रेषक", mssid: "मैसेजिंग सेवा SID", region: "AWS क्षेत्र", sender_id: "प्रेषक ID", sms_type: "SMS प्रकार", auth_token: "प्रमाणीकरण टोकन", access_key_id: "ऐक्सेस कुंजी ID", secret_access_key: "गोपनीय ऐक्सेस कुंजी", api_token: "API टोकन" },
     templateType: "टेम्पलेट", templateTypes: { otp_verify: "सत्यापन कोड", otp_enroll: "नामांकन कोड", change_password: "पासवर्ड परिवर्तन", blocked_account: "अवरुद्ध खाता", password_breach: "पासवर्ड लीक" },
     reset: "डिफ़ॉल्ट पर रीसेट करें", preview: "पूर्वावलोकन", previewHint: "कोड, एप्लिकेशन नाम और टेनेंट नाम के लिए नमूना प्रतिस्थापन। भेजते समय सर्वर Liquid शर्तों और फ़िल्टर का मूल्यांकन करता है।", tryTemplate: "सहेजा गया टेम्पलेट आज़माएँ", saveBeforeTry: "परीक्षण भेजने से पहले बदलाव सहेजें।",
     codeLength: "कोड की लंबाई", lifetime: "कोड की वैधता (सेकंड)", subject: "ईमेल विषय", authParams: "लिंक पैरामीटर (JSON एन्कोडेड स्ट्रिंग)", body: "संदेश का मुख्य भाग", consolidated: "SMS टेनेंट के फ़ोन प्रदाता और सत्यापन टेम्पलेट का उपयोग करता है। कनेक्शन गेटवे सेटिंग अनदेखी की जाती हैं।",
@@ -73,6 +73,7 @@ const hi: Translated<MessageSchema> = {
     testConnection: "सहेजा गया कनेक्शन आज़माएँ", client: "क्लाइंट ID", clientHint: "इस कनेक्शन के लिए सक्षम एप्लिकेशन का उपयोग पासवर्ड रहित OTP ग्रांट के साथ करें।", sendType: "भेजें", code: "कोड", link: "मैजिक लिंक",
     refreshProvider: "प्रदाता की उपलब्धता रीफ़्रेश करें",
     providerRequired: "SMS या वॉइस सक्षम करने से पहले सक्षम फ़ोन प्रदाता कॉन्फ़िगर करें।", voiceUnavailable: "कॉन्फ़िगर किया गया प्रदाता वॉइस का समर्थन नहीं करता।", identifier: "फ़ोन नंबर पहचानकर्ता", identifierHint: "सक्षम करने पर हर मौजूदा फ़ोन नंबर की जाँच होती है और अमान्य या दोहरे पहचानकर्ता अस्वीकार होते हैं। सूचीबद्ध उपयोगकर्ताओं की समस्याएँ हल करके फिर प्रयास करें।",
+    lox24VoiceSenderRequired: "LOX24 वॉइस के लिए E.164 प्रेषक पहचानकर्ता आवश्यक है, उदाहरण +15550001111।", lox24VoiceSenderHint: "वॉइस के लिए E.164 प्रेषक पहचानकर्ता चाहिए, जैसे +15550001111।",
     verified: "फ़ोन सत्यापित", phoneChangeHint: "फ़ोन नंबर बदलने से सत्यापन हट जाता है। स्वामित्व की स्वतंत्र जाँच के बाद ही इसे सत्यापित चिह्नित करें।",
   },
   mfa: {

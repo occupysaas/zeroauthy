@@ -66,7 +66,7 @@ const nl: Translated<MessageSchema> = {
     action: "Ingezette actie", actionHint: "Opslaan vervangt de custom-phone-provider-triggerbinding door deze actie.", chooseAction: "Kies een geïmplementeerde telefoonactie",
     remove: "Aanbieder verwijderen", removeConfirm: "De telefonische bezorging stopt totdat een andere provider is geconfigureerd.",
     tryProvider: "Probeer aanbieder", realSend: "Hiermee wordt een echt bericht verzonden en wordt gebruik gemaakt van het verzendbudget van de tenant.", to: "Bestemming", delivery: "Leveringswijze", send: "Test verzenden", accepted: "Testbericht geaccepteerd.",
-    fields: { sid: "Twilio-account-SID", default_from: "Afzender", mssid: "Berichtenservice SID", region: "AWS-regio", sender_id: "Afzender-ID", sms_type: "SMS-type", auth_token: "Authenticatietoken", access_key_id: "Toegangssleutel-ID", secret_access_key: "Geheime toegangssleutel" },
+    fields: { sid: "Twilio-account-SID", default_from: "Afzender", mssid: "Berichtenservice SID", region: "AWS-regio", sender_id: "Afzender-ID", sms_type: "SMS-type", auth_token: "Authenticatietoken", access_key_id: "Toegangssleutel-ID", secret_access_key: "Geheime toegangssleutel", api_token: "API-token" },
     templateType: "Sjabloon", templateTypes: { otp_verify: "Verifieer code", otp_enroll: "Inschrijfcode", change_password: "Wachtwoord wijzigen", blocked_account: "Geblokkeerde rekening", password_breach: "Wachtwoordinbreuk" },
     reset: "Resetten naar standaard", preview: "Voorbeeld", previewHint: "Voorbeeldvervanging voor code, applicatienaam en tenantnaam. Vloeistofcondities en filters worden bij verzending door de server geëvalueerd.", tryTemplate: "Probeer de opgeslagen sjabloon", saveBeforeTry: "Sla de wijzigingen op voordat u een test verzendt.",
     codeLength: "Codelengte", lifetime: "Levensduur van code (seconden)", subject: "E-mailonderwerp", authParams: "Linkparameters (JSON-gecodeerde tekenreeks)", body: "Berichttekst", consolidated: "SMS maakt gebruik van de telefoonprovider van de tenant en de verificatiesjabloon. Instellingen voor de verbindingsgateway worden genegeerd.",
@@ -74,6 +74,7 @@ const nl: Translated<MessageSchema> = {
     testConnection: "Probeer de opgeslagen verbinding", client: "Client-ID", clientHint: "Gebruik een applicatie die is ingeschakeld voor deze verbinding met de wachtwoordloze OTP-toekenning.", sendType: "Verzenden", code: "Code", link: "Magische link",
     refreshProvider: "Beschikbaarheid van provider vernieuwen",
     providerRequired: "Configureer een ingeschakelde telefoonprovider voordat u SMS of spraak inschakelt.", voiceUnavailable: "De geconfigureerde provider ondersteunt geen spraak.", identifier: "Telefoonnummer-ID", identifierHint: "Als u dit inschakelt, wordt elk bestaand telefoonnummer gevalideerd en worden ongeldige of dubbele identificatiegegevens geweigerd. Los de vermelde gebruikers op en probeer het opnieuw.",
+    lox24VoiceSenderRequired: "LOX24-stem vereist een E.164 afzender-ID, bijvoorbeeld +15550001111.", lox24VoiceSenderHint: "Stem heeft een E.164 afzender-ID nodig, zoals +15550001111.",
     verified: "Telefoon geverifieerd", phoneChangeHint: "Als u het telefoonnummer wijzigt, wordt de verificatie gewist. Markeer het alleen als geverifieerd nadat het eigendom onafhankelijk is gecontroleerd.",
   },
   mfa: {

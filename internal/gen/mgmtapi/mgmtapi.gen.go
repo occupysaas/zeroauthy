@@ -7524,6 +7524,7 @@ func (e PhoneProviderChannel) Valid() bool {
 // Defines values for PhoneProviderName.
 const (
 	PhoneProviderNameCustom PhoneProviderName = "custom"
+	PhoneProviderNameLox24  PhoneProviderName = "lox24"
 	PhoneProviderNameSns    PhoneProviderName = "sns"
 	PhoneProviderNameTwilio PhoneProviderName = "twilio"
 )
@@ -7532,6 +7533,8 @@ const (
 func (e PhoneProviderName) Valid() bool {
 	switch e {
 	case PhoneProviderNameCustom:
+		return true
+	case PhoneProviderNameLox24:
 		return true
 	case PhoneProviderNameSns:
 		return true
@@ -7563,6 +7566,7 @@ func (e PhoneProviderConfigurationSmsType) Valid() bool {
 // Defines values for PhoneProviderCreateName.
 const (
 	PhoneProviderCreateNameCustom PhoneProviderCreateName = "custom"
+	PhoneProviderCreateNameLox24  PhoneProviderCreateName = "lox24"
 	PhoneProviderCreateNameSns    PhoneProviderCreateName = "sns"
 	PhoneProviderCreateNameTwilio PhoneProviderCreateName = "twilio"
 )
@@ -7571,6 +7575,8 @@ const (
 func (e PhoneProviderCreateName) Valid() bool {
 	switch e {
 	case PhoneProviderCreateNameCustom:
+		return true
+	case PhoneProviderCreateNameLox24:
 		return true
 	case PhoneProviderCreateNameSns:
 		return true
@@ -7602,6 +7608,7 @@ func (e PhoneProviderProtectionType) Valid() bool {
 // Defines values for PhoneProviderUpdateName.
 const (
 	PhoneProviderUpdateNameCustom PhoneProviderUpdateName = "custom"
+	PhoneProviderUpdateNameLox24  PhoneProviderUpdateName = "lox24"
 	PhoneProviderUpdateNameSns    PhoneProviderUpdateName = "sns"
 	PhoneProviderUpdateNameTwilio PhoneProviderUpdateName = "twilio"
 )
@@ -7610,6 +7617,8 @@ const (
 func (e PhoneProviderUpdateName) Valid() bool {
 	switch e {
 	case PhoneProviderUpdateNameCustom:
+		return true
+	case PhoneProviderUpdateNameLox24:
 		return true
 	case PhoneProviderUpdateNameSns:
 		return true
@@ -17577,7 +17586,11 @@ type PhoneProvider struct {
 	// Configuration Public provider settings. `twilio`: `sid` (required), `default_from`,
 	// `mssid`. `sns` (zeroauthy extension): `region` (required), `sender_id`,
 	// `sms_type` (`Transactional` or `Promotional`), `delivery_methods`
-	// limited to `text`. `custom`: `delivery_methods` only.
+	// limited to `text`. `lox24` (zeroauthy extension): `sender_id` optional
+	// for `text` (phone number or 1-11 alphanumeric characters or spaces) and
+	// required as an E.164 phone number when `voice` is enabled,
+	// `delivery_methods` `text` and/or `voice`. `custom`: `delivery_methods`
+	// only.
 	Configuration *PhoneProviderConfiguration `json:"configuration,omitempty"`
 	CreatedAt     *time.Time                  `json:"created_at,omitempty"`
 	Disabled      *bool                       `json:"disabled,omitempty"`
@@ -17596,7 +17609,11 @@ type PhoneProviderName string
 // PhoneProviderConfiguration Public provider settings. `twilio`: `sid` (required), `default_from`,
 // `mssid`. `sns` (zeroauthy extension): `region` (required), `sender_id`,
 // `sms_type` (`Transactional` or `Promotional`), `delivery_methods`
-// limited to `text`. `custom`: `delivery_methods` only.
+// limited to `text`. `lox24` (zeroauthy extension): `sender_id` optional
+// for `text` (phone number or 1-11 alphanumeric characters or spaces) and
+// required as an E.164 phone number when `voice` is enabled,
+// `delivery_methods` `text` and/or `voice`. `custom`: `delivery_methods`
+// only.
 type PhoneProviderConfiguration struct {
 	DefaultFrom     *string                            `json:"default_from,omitempty"`
 	DeliveryMethods PhoneDeliveryMethods               `json:"delivery_methods"`
@@ -17615,7 +17632,11 @@ type PhoneProviderCreate struct {
 	// Configuration Public provider settings. `twilio`: `sid` (required), `default_from`,
 	// `mssid`. `sns` (zeroauthy extension): `region` (required), `sender_id`,
 	// `sms_type` (`Transactional` or `Promotional`), `delivery_methods`
-	// limited to `text`. `custom`: `delivery_methods` only.
+	// limited to `text`. `lox24` (zeroauthy extension): `sender_id` optional
+	// for `text` (phone number or 1-11 alphanumeric characters or spaces) and
+	// required as an E.164 phone number when `voice` is enabled,
+	// `delivery_methods` `text` and/or `voice`. `custom`: `delivery_methods`
+	// only.
 	Configuration *PhoneProviderConfiguration `json:"configuration,omitempty"`
 	Credentials   *PhoneProviderCredentials   `json:"credentials,omitempty"`
 	Disabled      *bool                       `json:"disabled,omitempty"`
@@ -17626,9 +17647,11 @@ type PhoneProviderCreate struct {
 type PhoneProviderCreateName string
 
 // PhoneProviderCredentials Sealed with the master key and never returned. `twilio`: `auth_token`.
-// `sns`: `access_key_id` and `secret_access_key`. `custom`: empty.
+// `sns`: `access_key_id` and `secret_access_key`. `lox24`: `api_token`.
+// `custom`: empty.
 type PhoneProviderCredentials struct {
 	AccessKeyId     *string `json:"access_key_id,omitempty"`
+	ApiToken        *string `json:"api_token,omitempty"`
 	AuthToken       *string `json:"auth_token,omitempty"`
 	SecretAccessKey *string `json:"secret_access_key,omitempty"`
 }
@@ -17646,7 +17669,11 @@ type PhoneProviderUpdate struct {
 	// Configuration Public provider settings. `twilio`: `sid` (required), `default_from`,
 	// `mssid`. `sns` (zeroauthy extension): `region` (required), `sender_id`,
 	// `sms_type` (`Transactional` or `Promotional`), `delivery_methods`
-	// limited to `text`. `custom`: `delivery_methods` only.
+	// limited to `text`. `lox24` (zeroauthy extension): `sender_id` optional
+	// for `text` (phone number or 1-11 alphanumeric characters or spaces) and
+	// required as an E.164 phone number when `voice` is enabled,
+	// `delivery_methods` `text` and/or `voice`. `custom`: `delivery_methods`
+	// only.
 	Configuration *PhoneProviderConfiguration `json:"configuration,omitempty"`
 	Credentials   *PhoneProviderCredentials   `json:"credentials,omitempty"`
 	Disabled      *bool                       `json:"disabled,omitempty"`

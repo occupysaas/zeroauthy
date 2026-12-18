@@ -66,7 +66,7 @@ const ja: MessageSchema = {
     action: "導入されたアクション", actionHint: "保存すると、カスタム電話プロバイダー トリガー バインディングがこのアクションに置き換えられます。", chooseAction: "導入された電話のアクションを選択してください",
     remove: "プロバイダーの削除", removeConfirm: "別のプロバイダーが設定されるまで、電話の配信は停止します。",
     tryProvider: "プロバイダーを試す", realSend: "これにより、実際のメッセージが送信され、テナントの送信バジェットが使用されます。", to: "目的地", delivery: "配送方法", send: "送信テスト", accepted: "テストメッセージが受け入れられました。",
-    fields: { sid: "Twilio アカウント SID", default_from: "送信者", mssid: "メッセージング サービス SID", region: "AWS 地域", sender_id: "送信者 ID", sms_type: "SMS型", auth_token: "認証トークン", access_key_id: "アクセスキー ID", secret_access_key: "シークレットアクセスキー" },
+    fields: { sid: "Twilio アカウント SID", default_from: "送信者", mssid: "メッセージング サービス SID", region: "AWS 地域", sender_id: "送信者 ID", sms_type: "SMS型", auth_token: "認証トークン", access_key_id: "アクセスキー ID", secret_access_key: "シークレットアクセスキー", api_token: "API トークン" },
     templateType: "テンプレート", templateTypes: { otp_verify: "コードを検証する", otp_enroll: "登録コード", change_password: "パスワードの変更", blocked_account: "ブロックされたアカウント", password_breach: "パスワード侵害" },
     reset: "デフォルトにリセットする", preview: "プレビュー", previewHint: "コード、アプリケーション名、テナント名の置換例。 Liquid 条件とフィルターは、送信時にサーバーによって評価されます。", tryTemplate: "保存したテンプレートを試す", saveBeforeTry: "テストを送信する前に変更を保存します。",
     codeLength: "コード長", lifetime: "コードの有効期間 (秒)", subject: "メールの件名", authParams: "リンクパラメータ（JSONエンコード文字列）", body: "メッセージ本文", consolidated: "SMS は、テナントの電話プロバイダーと検証テンプレートを使用します。接続ゲートウェイの設定は無視されます。",
@@ -74,6 +74,7 @@ const ja: MessageSchema = {
     testConnection: "保存された接続を試してください", client: "クライアント ID", clientHint: "パスワードなしの OTP 許可を使用して、この接続に対して有効になっているアプリケーションを使用します。", sendType: "送信", code: "コード", link: "マジックリンク",
     refreshProvider: "プロバイダーの可用性を更新する",
     providerRequired: "SMS または音声を有効にする前に、有効な電話プロバイダーを構成します。", voiceUnavailable: "構成されたプロバイダーは音声をサポートしていません。", identifier: "電話番号識別子", identifierHint: "有効にすると、既存のすべての電話番号が検証され、無効な識別子または重複した識別子が拒否されます。リストされているユーザーを解決して、再試行してください。",
+    lox24VoiceSenderRequired: "LOX24 の音声には E.164 送信者 ID（例: +15550001111）が必要です。", lox24VoiceSenderHint: "音声には +15550001111 のような E.164 送信者 ID が必要です。",
     verified: "電話認証済み", phoneChangeHint: "電話番号を変更すると認証が解除されます。所有権を個別に確認した後でのみ、検証済みとマークします。",
   },
   mfa: {

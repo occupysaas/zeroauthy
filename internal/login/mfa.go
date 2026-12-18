@@ -454,7 +454,7 @@ func (h *Handlers) startMFAMethod(w http.ResponseWriter, r *http.Request, f *mfa
 				} else {
 					var c *mfa.Challenge
 					if factor == "phone" && f.page.Method != "" {
-						c, err = h.MFA.BeginPhoneChallenge(r.Context(), f.res.Tenant.ID, f.pending.UserID, f.page.AuthenticatorID, f.page.Method)
+						c, err = h.MFA.BeginPhoneChallenge(phone.WithRequest(r.Context(), phone.Request{Language: f.view.L.Lang()}), f.res.Tenant.ID, f.pending.UserID, f.page.AuthenticatorID, f.page.Method)
 					} else {
 						c, err = h.MFA.BeginChallenge(r.Context(), f.res.Tenant.ID, f.pending.UserID, f.page.AuthenticatorID, r.Host)
 					}
@@ -667,7 +667,7 @@ func (h *Handlers) MFASubmit(w http.ResponseWriter, r *http.Request) {
 				number = n
 			}
 		}
-		e, err := svc.BeginPhoneEnroll(r.Context(), f.res.Tenant.ID, f.pending.UserID, number, method)
+		e, err := svc.BeginPhoneEnroll(phone.WithRequest(r.Context(), phone.Request{Language: f.view.L.Lang()}), f.res.Tenant.ID, f.pending.UserID, number, method)
 		if err != nil {
 			_ = h.saveMFAPage(r, f, "mfa-page")
 			if h.renderPhoneBackoff(w, r, f, err) {
@@ -701,7 +701,7 @@ func (h *Handlers) MFASubmit(w http.ResponseWriter, r *http.Request) {
 			h.fail(w, r, errTxn, f.flow)
 			return
 		}
-		c, err := h.MFA.BeginPhoneChallenge(r.Context(), f.res.Tenant.ID, f.pending.UserID, f.page.AuthenticatorID, method)
+		c, err := h.MFA.BeginPhoneChallenge(phone.WithRequest(r.Context(), phone.Request{Language: f.view.L.Lang()}), f.res.Tenant.ID, f.pending.UserID, f.page.AuthenticatorID, method)
 		if err != nil {
 			_ = h.saveMFAPage(r, f, "mfa-page")
 			if h.renderPhoneBackoff(w, r, f, err) {
@@ -736,7 +736,7 @@ func (h *Handlers) MFASubmit(w http.ResponseWriter, r *http.Request) {
 		var c *mfa.Challenge
 		var err error
 		if f.page.Factor == "phone" {
-			c, err = h.MFA.BeginPhoneChallenge(r.Context(), f.res.Tenant.ID, f.pending.UserID, f.page.AuthenticatorID, f.page.Method)
+			c, err = h.MFA.BeginPhoneChallenge(phone.WithRequest(r.Context(), phone.Request{Language: f.view.L.Lang()}), f.res.Tenant.ID, f.pending.UserID, f.page.AuthenticatorID, f.page.Method)
 		} else {
 			c, err = h.MFA.BeginChallenge(r.Context(), f.res.Tenant.ID, f.pending.UserID, f.page.AuthenticatorID, r.Host)
 		}

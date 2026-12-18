@@ -3000,6 +3000,14 @@
       "delivery_methods": [
         "text"
       ]
+    },
+    {
+      "name": "lox24",
+      "extension": true,
+      "delivery_methods": [
+        "text",
+        "voice"
+      ]
     }
   ],
   "provider_schemas": [
@@ -3054,6 +3062,22 @@
       ],
       "working": "configured and not disabled",
       "wire": "POST https://sns.{region}.amazonaws.com/ Action=Publish&Version=2010-03-31&PhoneNumber&Message, MessageAttributes AWS.SNS.SMS.SenderID and AWS.SNS.SMS.SMSType (Transactional|Promotional), SigV4 service sns. delivery_methods is [text] only; voice reports unsupported_delivery. https://docs.aws.amazon.com/sns/latest/api/API_Publish.html"
+    },
+    {
+      "name": "lox24",
+      "source": "https://doc.lox24.eu/api/operations/api_sms_post_collection/",
+      "configuration": [
+        "sender_id",
+        "delivery_methods"
+      ],
+      "required": [
+        "delivery_methods"
+      ],
+      "credentials": [
+        "api_token"
+      ],
+      "working": "configured and not disabled",
+      "wire": "POST https://api.lox24.eu/sms JSON (sender_id, text, phone, service_code direct|text2speech_ssml, optional voice_lang, attempts_count_max), X-LOX24-AUTH-TOKEN header, 201 returns uuid. attempts_count_max is 1 for voice and omitted for SMS; text is limited to 1530 GSM-7 or 670 Unicode characters (after SSML wrapping for voice), and blank text is rejected before sending. voice requires an E.164 sender_id; 400/422 validation responses return API Platform detail and violations[].propertyPath, and 403 denotes an unactivated account. https://doc.lox24.eu/api/operations/api_sms_post_collection/"
     }
   ],
   "templates": [

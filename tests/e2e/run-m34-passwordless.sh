@@ -55,7 +55,7 @@ YAML
 go build -o "$root/zeroauthy" ./cmd/zeroauthy
 go build -o "$root/phone-fakes" ./tests/e2e/phone-fakes
 go build -o "$root/sql-sinks" ./tests/e2e/sql-sinks
-export ZA_TEST_MODE=1 ZA_TEST_PHONE_ENDPOINTS="twilio=http://127.0.0.1:9184,sns=http://127.0.0.1:9184,gateway=https://127.0.0.1:9183/gateway"
+export ZA_TEST_MODE=1 ZA_TEST_PHONE_ENDPOINTS="twilio=http://127.0.0.1:9184,sns=http://127.0.0.1:9184,lox24=http://127.0.0.1:9184,gateway=https://127.0.0.1:9183/gateway"
 for backend in ${E2E_M34_BACKENDS:-sqlite memory}; do
  export E2E_M34_BACKEND="$backend"
  export E2E_M34_WORK="$root/$backend"

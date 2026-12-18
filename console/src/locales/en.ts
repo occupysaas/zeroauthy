@@ -64,7 +64,7 @@ const en = {
     action: 'Deployed Action', actionHint: 'Saving replaces the custom-phone-provider trigger binding with this Action.', chooseAction: 'Choose a deployed phone Action',
     remove: 'Delete provider', removeConfirm: 'Phone delivery will stop until another provider is configured.',
     tryProvider: 'Try provider', realSend: 'This sends a real message and uses the tenant send budget.', to: 'Destination', delivery: 'Delivery method', send: 'Send test', accepted: 'Test message accepted.',
-    fields: { sid: 'Twilio account SID', default_from: 'Sender', mssid: 'Messaging service SID', region: 'AWS region', sender_id: 'Sender ID', sms_type: 'SMS type', auth_token: 'Auth token', access_key_id: 'Access key ID', secret_access_key: 'Secret access key' },
+    fields: { sid: 'Twilio account SID', default_from: 'Sender', mssid: 'Messaging service SID', region: 'AWS region', sender_id: 'Sender ID', sms_type: 'SMS type', auth_token: 'Auth token', access_key_id: 'Access key ID', secret_access_key: 'Secret access key', api_token: 'API token' },
     templateType: 'Template', templateTypes: { otp_verify: 'Verify code', otp_enroll: 'Enrollment code', change_password: 'Password change', blocked_account: 'Blocked account', password_breach: 'Password breach' },
     reset: 'Reset to default', preview: 'Preview', previewHint: 'Sample substitution for code, application name and tenant name. Liquid conditions and filters are evaluated by the server when sent.', tryTemplate: 'Try saved template', saveBeforeTry: 'Save changes before sending a test.',
     codeLength: 'Code length', lifetime: 'Code lifetime (seconds)', subject: 'Email subject', authParams: 'Link parameters (JSON encoded string)', body: 'Message body', consolidated: 'SMS uses the tenant phone provider and verification template. Connection gateway settings are ignored.',
@@ -72,6 +72,7 @@ const en = {
     testConnection: 'Try saved connection', client: 'Client ID', clientHint: 'Use an application enabled for this connection with the passwordless OTP grant.', sendType: 'Send', code: 'Code', link: 'Magic link',
     refreshProvider: 'Refresh provider availability',
     providerRequired: 'Configure an enabled phone provider before enabling SMS or voice.', voiceUnavailable: 'The configured provider does not support voice.', identifier: 'Phone number identifier', identifierHint: 'Enabling validates every existing phone number and refuses invalid or duplicate identifiers. Resolve the listed users and try again.',
+    lox24VoiceSenderRequired: 'LOX24 voice requires an E.164 sender ID, for example +15550001111.', lox24VoiceSenderHint: 'Voice needs an E.164 sender ID such as +15550001111.',
     verified: 'Phone verified', phoneChangeHint: 'Changing the phone number clears verification. Mark it verified only after independently checking ownership.',
   },
   mfa: {

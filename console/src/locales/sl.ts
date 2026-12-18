@@ -65,7 +65,7 @@ const sl: Translated<MessageSchema> = {
     action: "Nameščeno dejanje", actionHint: "Shranjevanje zamenja povezavo sprožilca custom-phone-provider s tem dejanjem.", chooseAction: "Izberite nameščeno telefonsko dejanje",
     remove: "Izbriši ponudnika", removeConfirm: "Dostava po telefonu bo ustavljena, dokler ne nastavite drugega ponudnika.",
     tryProvider: "Preizkusi ponudnika", realSend: "To pošlje pravo sporočilo in porabi del najemnikove kvote pošiljanja.", to: "Cilj", delivery: "Način dostave", send: "Pošlji preizkus", accepted: "Preizkusno sporočilo je sprejeto.",
-    fields: { sid: "SID računa Twilio", default_from: "Pošiljatelj", mssid: "SID storitve za sporočila", region: "Regija AWS", sender_id: "ID pošiljatelja", sms_type: "Vrsta SMS", auth_token: "Žeton za overjanje", access_key_id: "ID ključa za dostop", secret_access_key: "Skrivni ključ za dostop" },
+    fields: { sid: "SID računa Twilio", default_from: "Pošiljatelj", mssid: "SID storitve za sporočila", region: "Regija AWS", sender_id: "ID pošiljatelja", sms_type: "Vrsta SMS", auth_token: "Žeton za overjanje", access_key_id: "ID ključa za dostop", secret_access_key: "Skrivni ključ za dostop", api_token: "Žeton API" },
     templateType: "Predloga", templateTypes: { otp_verify: "Koda za preverjanje", otp_enroll: "Koda za registracijo", change_password: "Sprememba gesla", blocked_account: "Blokiran račun", password_breach: "Razkrito geslo" },
     reset: "Ponastavi na privzeto", preview: "Predogled", previewHint: "Vzorčna zamenjava kode, imena aplikacije in imena najemnika. Strežnik ob pošiljanju ovrednoti pogoje in filtre Liquid.", tryTemplate: "Preizkusi shranjeno predlogo", saveBeforeTry: "Pred pošiljanjem preizkusa shranite spremembe.",
     codeLength: "Dolžina kode", lifetime: "Veljavnost kode (sekunde)", subject: "Zadeva e-pošte", authParams: "Parametri povezave (niz v zapisu JSON)", body: "Vsebina sporočila", consolidated: "SMS uporablja najemnikovega ponudnika telefonije in predlogo za preverjanje. Nastavitve prehoda povezave se prezrejo.",
@@ -73,6 +73,7 @@ const sl: Translated<MessageSchema> = {
     testConnection: "Preizkusi shranjeno povezavo", client: "ID odjemalca", clientHint: "Uporabite aplikacijo, omogočeno za to povezavo, z odobritvijo OTP brez gesla.", sendType: "Pošlji", code: "Koda", link: "Povezava za prijavo",
     refreshProvider: "Osveži razpoložljivost ponudnikov",
     providerRequired: "Preden omogočite SMS ali glas, nastavite omogočenega ponudnika telefonije.", voiceUnavailable: "Nastavljeni ponudnik ne podpira glasu.", identifier: "Identifikator telefonske številke", identifierHint: "Omogočanje preveri vse obstoječe telefonske številke in zavrne neveljavne ali podvojene identifikatorje. Odpravite težave pri navedenih uporabnikih in poskusite znova.",
+    lox24VoiceSenderRequired: "Glas LOX24 zahteva E.164 identifikator pošiljatelja, na primer +15550001111.", lox24VoiceSenderHint: "Glas potrebuje E.164 identifikator pošiljatelja, kot je +15550001111.",
     verified: "Telefonska številka preverjena", phoneChangeHint: "Sprememba telefonske številke razveljavi preverjanje. Kot preverjeno jo označite šele po neodvisnem preverjanju lastništva.",
   },
   mfa: {

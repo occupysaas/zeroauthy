@@ -66,7 +66,7 @@ const ko: MessageSchema = {
     action: "배포된 작업", actionHint: "저장하면 맞춤 전화 제공업체 트리거 바인딩이 이 작업으로 대체됩니다.", chooseAction: "배포된 전화 작업 선택",
     remove: "제공업체 삭제", removeConfirm: "다른 공급자가 구성될 때까지 전화 배달이 중단됩니다.",
     tryProvider: "제공업체 사용해 보기", realSend: "이는 실제 메시지를 보내고 테넌트 전송 예산을 사용합니다.", to: "목적지", delivery: "배송 방법", send: "테스트 보내기", accepted: "테스트 메시지가 승인되었습니다.",
-    fields: { sid: "Twilio 계정 SID", default_from: "보낸 사람", mssid: "메시징 서비스 SID", region: "AWS 지역", sender_id: "발신자 ID", sms_type: "SMS 종류", auth_token: "인증 토큰", access_key_id: "액세스 키 ID", secret_access_key: "비밀 액세스 키" },
+    fields: { sid: "Twilio 계정 SID", default_from: "보낸 사람", mssid: "메시징 서비스 SID", region: "AWS 지역", sender_id: "발신자 ID", sms_type: "SMS 종류", auth_token: "인증 토큰", access_key_id: "액세스 키 ID", secret_access_key: "비밀 액세스 키", api_token: "API 토큰" },
     templateType: "템플릿", templateTypes: { otp_verify: "코드 확인", otp_enroll: "등록 코드", change_password: "비밀번호 변경", blocked_account: "차단된 계정", password_breach: "비밀번호 위반" },
     reset: "기본값으로 재설정", preview: "미리보기", previewHint: "코드, 애플리케이션 이름 및 테넌트 이름에 대한 샘플 대체입니다. Liquid 조건과 필터는 전송 시 서버에 의해 평가됩니다.", tryTemplate: "저장된 템플릿을 사용해 보세요", saveBeforeTry: "테스트를 보내기 전에 변경 사항을 저장하십시오.",
     codeLength: "코드 길이", lifetime: "코드 수명(초)", subject: "이메일 제목", authParams: "링크 매개변수(JSON 인코딩된 문자열)", body: "메시지 본문", consolidated: "SMS은 테넌트 전화 공급자 및 확인 템플릿을 사용합니다. 연결 게이트웨이 설정은 무시됩니다.",
@@ -74,6 +74,7 @@ const ko: MessageSchema = {
     testConnection: "저장된 연결을 사용해 보세요", client: "클라이언트 ID", clientHint: "비밀번호 없는 OTP 권한을 통해 이 연결이 활성화된 애플리케이션을 사용하세요.", sendType: "보내기", code: "코드", link: "매직링크",
     refreshProvider: "공급자 가용성 새로 고침",
     providerRequired: "SMS 또는 음성을 활성화하기 전에 활성화된 전화 공급자를 구성하십시오.", voiceUnavailable: "구성된 공급자가 음성을 지원하지 않습니다.", identifier: "전화번호 식별자", identifierHint: "활성화하면 모든 기존 전화번호의 유효성을 검사하고 유효하지 않거나 중복된 식별자를 거부합니다. 나열된 사용자를 해결하고 다시 시도하십시오.",
+    lox24VoiceSenderRequired: "LOX24 음성은 E.164 발신자 ID(예: +15550001111)가 필요합니다.", lox24VoiceSenderHint: "음성에는 +15550001111 같은 E.164 발신자 ID가 필요합니다.",
     verified: "전화 확인됨", phoneChangeHint: "전화번호를 변경하면 인증이 취소됩니다. 독립적으로 소유권을 확인한 후에만 확인됨으로 표시하세요.",
   },
   mfa: {

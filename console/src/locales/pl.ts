@@ -66,7 +66,7 @@ const pl: Translated<MessageSchema> = {
     action: "Wdrożona akcja", actionHint: "Zapisanie powoduje zastąpienie powiązania wyzwalacza custom-phone-provider tą akcją.", chooseAction: "Wybierz wdrożoną akcję telefonu",
     remove: "Usuń dostawcę", removeConfirm: "Dostarczanie telefonu zostanie wstrzymane do czasu skonfigurowania innego dostawcy.",
     tryProvider: "Wypróbuj dostawcę", realSend: "Spowoduje to wysłanie prawdziwego komunikatu i wykorzystanie budżetu wysyłania dzierżawy.", to: "Miejsce docelowe", delivery: "Sposób dostawy", send: "Wyślij test", accepted: "Wiadomość testowa zaakceptowana.",
-    fields: { sid: "Identyfikator SID konta Twilio", default_from: "Nadawca", mssid: "Identyfikator SID usługi przesyłania wiadomości", region: "Region AWS-a", sender_id: "Identyfikator nadawcy", sms_type: "Typ SMS-a", auth_token: "Token uwierzytelniający", access_key_id: "Identyfikator klucza dostępu", secret_access_key: "Tajny klucz dostępu" },
+    fields: { sid: "Identyfikator SID konta Twilio", default_from: "Nadawca", mssid: "Identyfikator SID usługi przesyłania wiadomości", region: "Region AWS-a", sender_id: "Identyfikator nadawcy", sms_type: "Typ SMS-a", auth_token: "Token uwierzytelniający", access_key_id: "Identyfikator klucza dostępu", secret_access_key: "Tajny klucz dostępu", api_token: "Token API" },
     templateType: "Szablon", templateTypes: { otp_verify: "Zweryfikuj kod", otp_enroll: "Kod rejestracyjny", change_password: "Zmiana hasła", blocked_account: "Zablokowane konto", password_breach: "Złamanie hasła" },
     reset: "Przywróć ustawienia domyślne", preview: "Podgląd", previewHint: "Przykładowe podstawienie kodu, nazwy aplikacji i nazwy dzierżawy. Warunki cieczy i filtry są oceniane przez serwer po wysłaniu.", tryTemplate: "Wypróbuj zapisany szablon", saveBeforeTry: "Zapisz zmiany przed wysłaniem testu.",
     codeLength: "Długość kodu", lifetime: "Czas życia kodu (sekundy)", subject: "Temat wiadomości e-mail", authParams: "Parametry łącza (ciąg zakodowany w formacie JSON)", body: "Treść wiadomości", consolidated: "SMS korzysta z dostawcy usług telefonicznych i szablonu weryfikacji. Ustawienia bramy połączenia są ignorowane.",
@@ -74,6 +74,7 @@ const pl: Translated<MessageSchema> = {
     testConnection: "Spróbuj zapisanego połączenia", client: "Identyfikator klienta", clientHint: "Proszę użyć aplikacji obsługującej to połączenie z zezwoleniem OTP bez hasła.", sendType: "Wyślij", code: "Kod", link: "Magiczne połączenie",
     refreshProvider: "Odśwież dostępność dostawcy",
     providerRequired: "Przed włączeniem wiadomości SMS lub połączeń głosowych skonfiguruj włączonego operatora telefonii.", voiceUnavailable: "Skonfigurowany dostawca nie obsługuje głosu.", identifier: "Identyfikator numeru telefonu", identifierHint: "Włączenie sprawdza każdy istniejący numer telefonu i odrzuca nieprawidłowe lub zduplikowane identyfikatory. Rozwiąż listę użytkowników i spróbuj ponownie.",
+    lox24VoiceSenderRequired: "Głos LOX24 wymaga identyfikatora nadawcy E.164, na przykład +15550001111.", lox24VoiceSenderHint: "Głos wymaga identyfikatora nadawcy E.164, takiego jak +15550001111.",
     verified: "Telefon zweryfikowany", phoneChangeHint: "Zmiana numeru telefonu kasuje weryfikację. Oznacz go jako zweryfikowany dopiero po niezależnym sprawdzeniu własności.",
   },
   mfa: {

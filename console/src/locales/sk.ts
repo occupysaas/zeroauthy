@@ -65,7 +65,7 @@ const sk: Translated<MessageSchema> = {
     action: "Nasadená akcia", actionHint: "Uložením sa väzba spúšťača custom-phone-provider nahradí touto akciou.", chooseAction: "Vyberte nasadenú telefónnu akciu",
     remove: "Odstrániť poskytovateľa", removeConfirm: "Doručovanie cez telefón sa zastaví, kým nebude nakonfigurovaný iný poskytovateľ.",
     tryProvider: "Vyskúšať poskytovateľa", realSend: "Odošle sa skutočná správa a použije sa rozpočet odosielania nájomníka.", to: "Cieľ", delivery: "Spôsob doručenia", send: "Odoslať test", accepted: "Testovacia správa prijatá.",
-    fields: { sid: "SID účtu Twilio", default_from: "Odosielateľ", mssid: "SID služby správ", region: "Región AWS", sender_id: "ID odosielateľa", sms_type: "Typ SMS", auth_token: "Autentifikačný token", access_key_id: "ID prístupového kľúča", secret_access_key: "Tajný prístupový kľúč" },
+    fields: { sid: "SID účtu Twilio", default_from: "Odosielateľ", mssid: "SID služby správ", region: "Región AWS", sender_id: "ID odosielateľa", sms_type: "Typ SMS", auth_token: "Autentifikačný token", access_key_id: "ID prístupového kľúča", secret_access_key: "Tajný prístupový kľúč", api_token: "API token" },
     templateType: "Šablóna", templateTypes: { otp_verify: "Overovací kód", otp_enroll: "Registračný kód", change_password: "Zmena hesla", blocked_account: "Zablokovaný účet", password_breach: "Únik hesla" },
     reset: "Obnoviť predvolené", preview: "Náhľad", previewHint: "Ukážkové nahradenie kódu, názvu aplikácie a názvu nájomníka. Podmienky a filtre Liquid vyhodnocuje server pri odoslaní.", tryTemplate: "Vyskúšať uloženú šablónu", saveBeforeTry: "Pred odoslaním testu uložte zmeny.",
     codeLength: "Dĺžka kódu", lifetime: "Platnosť kódu (sekundy)", subject: "Predmet e-mailu", authParams: "Parametre odkazu (reťazec zakódovaný vo formáte JSON)", body: "Telo správy", consolidated: "SMS používa poskytovateľa telefónnych služieb nájomníka a overovaciu šablónu. Nastavenia brány pripojenia sa ignorujú.",
@@ -73,6 +73,7 @@ const sk: Translated<MessageSchema> = {
     testConnection: "Vyskúšať uložené pripojenie", client: "ID klienta", clientHint: "Použite aplikáciu povolenú pre toto pripojenie s oprávnením OTP bez hesla.", sendType: "Odoslať", code: "Kód", link: "Prihlasovací odkaz",
     refreshProvider: "Obnoviť dostupnosť poskytovateľa",
     providerRequired: "Pred povolením SMS alebo hlasu nakonfigurujte povoleného poskytovateľa telefónnych služieb.", voiceUnavailable: "Nakonfigurovaný poskytovateľ nepodporuje hlas.", identifier: "Identifikátor telefónneho čísla", identifierHint: "Pri povolení sa overí každé existujúce telefónne číslo a odmietnu sa neplatné alebo duplicitné identifikátory. Opravte uvedených používateľov a skúste to znova.",
+    lox24VoiceSenderRequired: "Hlas LOX24 vyžaduje identifikátor odosielateľa E.164, napríklad +15550001111.", lox24VoiceSenderHint: "Hlas potrebuje identifikátor odosielateľa E.164, napríklad +15550001111.",
     verified: "Telefón overený", phoneChangeHint: "Zmena telefónneho čísla zruší overenie. Označte ho ako overené až po nezávislom overení vlastníctva.",
   },
   mfa: {

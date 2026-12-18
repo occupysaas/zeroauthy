@@ -530,8 +530,8 @@ func TestTestEndpointsRequireTestMode(t *testing.T) {
 	if err == nil || !strings.Contains(err.Error(), "ZA_TEST_MODE=1") {
 		t.Fatalf("err=%v", err)
 	}
-	cfg, err := Load("", []string{sysHost, dsn, "ZA_TEST_MODE=1", "ZA_TEST_PHONE_ENDPOINTS=twilio=http://127.0.0.1:1,sns=http://127.0.0.1:2"})
-	if err != nil || cfg.TestPhone.Twilio != "http://127.0.0.1:1" || cfg.TestPhone.SNS != "http://127.0.0.1:2" {
+	cfg, err := Load("", []string{sysHost, dsn, "ZA_TEST_MODE=1", "ZA_TEST_PHONE_ENDPOINTS=twilio=http://127.0.0.1:1,sns=http://127.0.0.1:2,lox24=http://127.0.0.1:3"})
+	if err != nil || cfg.TestPhone.Twilio != "http://127.0.0.1:1" || cfg.TestPhone.SNS != "http://127.0.0.1:2" || cfg.TestPhone.Lox24 != "http://127.0.0.1:3" || !cfg.TestPhone.Active() {
 		t.Fatalf("cfg=%+v err=%v", cfg, err)
 	}
 	if _, err := Load("", []string{sysHost, dsn, "ZA_TEST_MODE=1", "ZA_TEST_PHONE_ENDPOINTS=bogus=http://x"}); err == nil {

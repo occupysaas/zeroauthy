@@ -65,7 +65,7 @@ const da: Translated<MessageSchema> = {
     action: "Udrullet Action", actionHint: "Lagring erstatter triggerbindingen custom-phone-provider med denne Action.", chooseAction: "Vælg en udrullet telefon-Action",
     remove: "Slet udbyder", removeConfirm: "Telefonlevering stopper, indtil en anden udbyder er konfigureret.",
     tryProvider: "Prøv udbyder", realSend: "Dette sender en rigtig meddelelse og bruger tenantens afsendelsesbudget.", to: "Destination", delivery: "Leveringsmetode", send: "Send test", accepted: "Testmeddelelse accepteret.",
-    fields: { sid: "Twilio-konto-SID", default_from: "Afsender", mssid: "Meddelelsestjeneste-SID", region: "AWS-region", sender_id: "Afsender-ID", sms_type: "SMS-type", auth_token: "Godkendelsestoken", access_key_id: "Adgangsnøgle-ID", secret_access_key: "Hemmelig adgangsnøgle" },
+    fields: { sid: "Twilio-konto-SID", default_from: "Afsender", mssid: "Meddelelsestjeneste-SID", region: "AWS-region", sender_id: "Afsender-ID", sms_type: "SMS-type", auth_token: "Godkendelsestoken", access_key_id: "Adgangsnøgle-ID", secret_access_key: "Hemmelig adgangsnøgle", api_token: "API-token" },
     templateType: "Skabelon", templateTypes: { otp_verify: "Bekræftelseskode", otp_enroll: "Tilmeldingskode", change_password: "Adgangskodeændring", blocked_account: "Blokeret konto", password_breach: "Kompromitteret adgangskode" },
     reset: "Nulstil til standard", preview: "Forhåndsvisning", previewHint: "Eksempelværdier for kode, applikationsnavn og tenantnavn. Liquid-betingelser og -filtre evalueres af serveren ved afsendelse.", tryTemplate: "Prøv gemt skabelon", saveBeforeTry: "Gem ændringer før afsendelse af en test.",
     codeLength: "Kodelængde", lifetime: "Kodens levetid (sekunder)", subject: "E-mailemne", authParams: "Linkparametre (JSON-kodet streng)", body: "Meddelelsestekst", consolidated: "SMS bruger tenantens telefonudbyder og bekræftelsesskabelon. Forbindelsens gatewayindstillinger ignoreres.",
@@ -73,6 +73,7 @@ const da: Translated<MessageSchema> = {
     testConnection: "Prøv gemt forbindelse", client: "Klient-ID", clientHint: "Brug en applikation, der er aktiveret for denne forbindelse, med passwordless OTP-grant.", sendType: "Send", code: "Kode", link: "Magisk link",
     refreshProvider: "Opdatér udbydertilgængelighed",
     providerRequired: "Konfigurér en aktiveret telefonudbyder, før SMS eller tale aktiveres.", voiceUnavailable: "Den konfigurerede udbyder understøtter ikke tale.", identifier: "Telefonnummeridentifikator", identifierHint: "Aktivering validerer alle eksisterende telefonnumre og afviser ugyldige eller dublerede identifikatorer. Ret de anførte brugere, og prøv igen.",
+    lox24VoiceSenderRequired: "LOX24-tale kræver et E.164-afsender-id, for eksempel +15550001111.", lox24VoiceSenderHint: "Tale kræver et E.164-afsender-id som +15550001111.",
     verified: "Telefon bekræftet", phoneChangeHint: "Ændring af telefonnummeret fjerner bekræftelsen. Markér det kun som bekræftet efter en uafhængig kontrol af ejerskabet.",
   },
   mfa: {

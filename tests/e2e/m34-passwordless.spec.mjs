@@ -207,8 +207,9 @@ test("hosted SMS Twilio, SNS, custom Action and gateway route to real local tran
     for (const [i, name, kind] of [
       [0, "twilio", "twilio_message"],
       [1, "sns", "sns_publish"],
-      [2, "custom", "gateway"],
-      [3, "sms_gateway", "gateway"],
+      [2, "lox24", "lox24_sms"],
+      [3, "custom", "gateway"],
+      [4, "sms_gateway", "gateway"],
     ]) {
       if (name === "sms_gateway") {
         await api("tenants/settings", "PATCH", {

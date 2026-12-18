@@ -36,10 +36,18 @@ const fields = computed(() =>
     ? ['sid', 'default_from', 'mssid']
     : name.value === 'sns'
       ? ['region', 'sender_id', 'sms_type']
-      : []
+      : name.value === 'lox24'
+        ? ['sender_id']
+        : []
 )
 const secrets = computed(() =>
-  name.value === 'twilio' ? ['auth_token'] : name.value === 'sns' ? ['access_key_id', 'secret_access_key'] : []
+  name.value === 'twilio'
+    ? ['auth_token']
+    : name.value === 'sns'
+      ? ['access_key_id', 'secret_access_key']
+      : name.value === 'lox24'
+        ? ['api_token']
+        : []
 )
 function clearSecrets() {
   for (const k of Object.keys(credentials)) delete credentials[k]
@@ -109,6 +117,10 @@ async function save() {
   const entered = Object.fromEntries(Object.entries(credentials).filter(([, v]) => v.trim()))
   clearSecrets()
   try {
+    for (const f of fields.value) if (typeof config[f] === 'string') config[f] = config[f].trim()
+    if (name.value === 'lox24' && voice.value && !/^\+[1-9]\d{1,14}$/.test(config.sender_id ?? '')) {
+      throw new Error(t('phone.lox24VoiceSenderRequired'))
+    }
     const configuration: NonNullable<ProviderWrite['configuration']> = {
       delivery_methods: [
         ...(text.value ? ['text' as const] : []),
@@ -188,11 +200,13 @@ async function send() {
         ><select id="phone-provider-name" v-model="name">
           <option value="twilio">Twilio</option>
           <option value="sns">Amazon SNS</option>
+          <option value="lox24">LOX24</option>
           <option value="custom">{{ t('phone.custom') }}</option>
         </select></Field
       >
       <label><input v-model="disabled" type="checkbox" /> {{ t('phone.disabled') }}</label>
       <Field v-for="f in fields" :id="'configuration-' + f" :key="f" :label="t(`phone.fields.${f}`)"
+        :hint="f === 'sender_id' && name === 'lox24' && voice ? t('phone.lox24VoiceSenderHint') : undefined"
         ><select v-if="f === 'sms_type'" :id="'configuration-' + f" v-model="config[f]">
           <option value="">{{ t('phone.default') }}</option>
           <option>Transactional</option>

@@ -66,7 +66,7 @@ const sv: Translated<MessageSchema> = {
     action: "Utplacerad åtgärd", actionHint: "Spara ersätter custom-phone-provider triggerbindning med denna åtgärd.", chooseAction: "Välj en utplacerad telefonåtgärd",
     remove: "Ta bort leverantör", removeConfirm: "Telefonleveransen stoppas tills en annan leverantör har konfigurerats.",
     tryProvider: "Prova leverantör", realSend: "Detta skickar ett riktigt budskap och använder klientorganisationens sändbudget.", to: "Destination", delivery: "Leveranssätt", send: "Skicka test", accepted: "Testmeddelandet accepterat.",
-    fields: { sid: "Twilio konto SID", default_from: "Avsändare", mssid: "Meddelandetjänst SID", region: "AWS-regionen", sender_id: "Avsändar-ID", sms_type: "SMS typ", auth_token: "Auth token", access_key_id: "Åtkomstnyckel-ID", secret_access_key: "Hemlig åtkomstnyckel" },
+    fields: { sid: "Twilio konto SID", default_from: "Avsändare", mssid: "Meddelandetjänst SID", region: "AWS-regionen", sender_id: "Avsändar-ID", sms_type: "SMS typ", auth_token: "Auth token", access_key_id: "Åtkomstnyckel-ID", secret_access_key: "Hemlig åtkomstnyckel", api_token: "API-token" },
     templateType: "Mall", templateTypes: { otp_verify: "Verifiera koden", otp_enroll: "Registreringskod", change_password: "Lösenordsändring", blocked_account: "Spärrat konto", password_breach: "Lösenordsbrott" },
     reset: "Återställ till standard", preview: "Förhandsgranska", previewHint: "Provbyte av kod, applikationsnamn och klientorganisationnamn. Vätskeförhållanden och filter utvärderas av servern när de skickas.", tryTemplate: "Prova sparad mall", saveBeforeTry: "Spara ändringar innan du skickar ett test.",
     codeLength: "Kodens längd", lifetime: "Kodens livslängd (sekunder)", subject: "E-postämne", authParams: "Länkparametrar (JSON-kodad sträng)", body: "Meddelandetext", consolidated: "SMS använder klientorganisationens telefonleverantör och verifieringsmall. Inställningar för anslutningsgateway ignoreras.",
@@ -74,6 +74,7 @@ const sv: Translated<MessageSchema> = {
     testConnection: "Försök med sparad anslutning", client: "Klient-ID", clientHint: "Använd ett program som är aktiverat för den här anslutningen med lösenordslöst OTP-beviljande.", sendType: "Skicka", code: "Kod", link: "Magisk länk",
     refreshProvider: "Uppdatera leverantörens tillgänglighet",
     providerRequired: "Konfigurera en aktiverad telefonleverantör innan du aktiverar SMS eller röst.", voiceUnavailable: "Den konfigurerade leverantören stöder inte röst.", identifier: "Identifierare för telefonnummer", identifierHint: "Aktivering validerar alla befintliga telefonnummer och vägrar ogiltiga eller dubbletter av identifierare. Lös de angivna användarna och försök igen.",
+    lox24VoiceSenderRequired: "LOX24-röst kräver ett E.164-avsändar-ID, till exempel +15550001111.", lox24VoiceSenderHint: "Röst behöver ett E.164-avsändar-ID som +15550001111.",
     verified: "Telefon verifierad", phoneChangeHint: "Om du ändrar telefonnumret rensas verifieringen. Markera det verifierat först efter att du självständigt kontrollerat äganderätten.",
   },
   mfa: {

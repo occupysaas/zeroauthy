@@ -65,7 +65,7 @@ const hu: Translated<MessageSchema> = {
     action: "Üzembe helyezett Action", actionHint: "A mentés a custom-phone-provider eseményindító kötését erre az Actionre cseréli.", chooseAction: "Válasszon üzembe helyezett telefonos Actiont",
     remove: "Szolgáltató törlése", removeConfirm: "A telefonos kézbesítés leáll, amíg másik szolgáltatót nem állít be.",
     tryProvider: "Szolgáltató kipróbálása", realSend: "Ez valódi üzenetet küld, és a bérlő küldési keretét használja.", to: "Cél", delivery: "Kézbesítési mód", send: "Teszt küldése", accepted: "A tesztüzenet elfogadva.",
-    fields: { sid: "Twilio-fiók SID", default_from: "Feladó", mssid: "Üzenetküldő szolgáltatás SID", region: "AWS-régió", sender_id: "Feladóazonosító", sms_type: "SMS-típus", auth_token: "Hitelesítési token", access_key_id: "Hozzáférési kulcs azonosítója", secret_access_key: "Titkos hozzáférési kulcs" },
+    fields: { sid: "Twilio-fiók SID", default_from: "Feladó", mssid: "Üzenetküldő szolgáltatás SID", region: "AWS-régió", sender_id: "Feladóazonosító", sms_type: "SMS-típus", auth_token: "Hitelesítési token", access_key_id: "Hozzáférési kulcs azonosítója", secret_access_key: "Titkos hozzáférési kulcs", api_token: "API token" },
     templateType: "Sablon", templateTypes: { otp_verify: "Ellenőrzőkód", otp_enroll: "Regisztrációs kód", change_password: "Jelszómódosítás", blocked_account: "Blokkolt fiók", password_breach: "Kiszivárgott jelszó" },
     reset: "Alapérték visszaállítása", preview: "Előnézet", previewHint: "Példahelyettesítés kódhoz, alkalmazásnévhez és bérlőnévhez. A Liquid-feltételeket és -szűrőket a kiszolgáló küldéskor értékeli ki.", tryTemplate: "Mentett sablon kipróbálása", saveBeforeTry: "Tesztküldés előtt mentse a módosításokat.",
     codeLength: "Kódhossz", lifetime: "A kód élettartama (másodperc)", subject: "E-mail tárgya", authParams: "Hivatkozásparaméterek (JSON-kódolt karakterlánc)", body: "Üzenettörzs", consolidated: "Az SMS a bérlő telefonszolgáltatóját és ellenőrzési sablonját használja. A kapcsolat átjáróbeállításai figyelmen kívül maradnak.",
@@ -73,6 +73,7 @@ const hu: Translated<MessageSchema> = {
     testConnection: "Mentett kapcsolat kipróbálása", client: "Ügyfélazonosító", clientHint: "Használjon ehhez a kapcsolathoz engedélyezett alkalmazást a jelszó nélküli OTP-engedélyezéssel.", sendType: "Küldés", code: "Kód", link: "Varázshivatkozás",
     refreshProvider: "Szolgáltatói elérhetőség frissítése",
     providerRequired: "Az SMS vagy hang engedélyezése előtt állítson be engedélyezett telefonszolgáltatót.", voiceUnavailable: "A beállított szolgáltató nem támogatja a hangot.", identifier: "Telefonszám-azonosító", identifierHint: "Az engedélyezés minden meglévő telefonszámot ellenőriz, és elutasítja az érvénytelen vagy ismétlődő azonosítókat. Rendezze a felsorolt felhasználók problémáit, majd próbálja újra.",
+    lox24VoiceSenderRequired: "A LOX24 hang E.164 feladóazonosítót igényel, például +15550001111.", lox24VoiceSenderHint: "A hang E.164 feladóazonosítót igényel, például +15550001111.",
     verified: "Telefon ellenőrizve", phoneChangeHint: "A telefonszám módosítása törli az ellenőrzést. Csak a tulajdonjog független ellenőrzése után jelölje ellenőrzöttnek.",
   },
   mfa: {

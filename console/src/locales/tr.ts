@@ -66,7 +66,7 @@ const tr: MessageSchema = {
     action: "Dağıtılan Eylem", actionHint: "Kaydetme, özel telefon sağlayıcı tetik bağlamasını bu Eylemle değiştirir.", chooseAction: "Dağıtılan bir telefon eylemi seçin",
     remove: "Sağlayıcıyı sil", removeConfirm: "Başka bir sağlayıcı yapılandırılana kadar telefon dağıtımı duracaktır.",
     tryProvider: "Sağlayıcıyı deneyin", realSend: "Bu, gerçek bir mesaj gönderir ve kiracının gönderme bütçesini kullanır.", to: "Hedef", delivery: "Teslimat yöntemi", send: "Testi gönder", accepted: "Test mesajı kabul edildi.",
-    fields: { sid: "Twilio hesap SID", default_from: "Gönderen", mssid: "Mesajlaşma hizmeti SID", region: "AWS bölge", sender_id: "Gönderen ID", sms_type: "SMS türü", auth_token: "Kimlik doğrulama jetonu", access_key_id: "Erişim anahtarı ID", secret_access_key: "Gizli erişim anahtarı" },
+    fields: { sid: "Twilio hesap SID", default_from: "Gönderen", mssid: "Mesajlaşma hizmeti SID", region: "AWS bölge", sender_id: "Gönderen ID", sms_type: "SMS türü", auth_token: "Kimlik doğrulama jetonu", access_key_id: "Erişim anahtarı ID", secret_access_key: "Gizli erişim anahtarı", api_token: "API jetonu" },
     templateType: "Şablon", templateTypes: { otp_verify: "Kodu doğrula", otp_enroll: "Kayıt kodu", change_password: "Şifre değişikliği", blocked_account: "Hesap engellendi", password_breach: "Şifre ihlali" },
     reset: "Varsayılana sıfırla", preview: "Önizleme", previewHint: "Kod, uygulama adı ve kiracı adı için örnek ikame. Liquid koşullar ve filtreler gönderildiğinde sunucu tarafından değerlendirilir.", tryTemplate: "Kaydedilen şablonu deneyin", saveBeforeTry: "Testi göndermeden önce değişiklikleri kaydedin.",
     codeLength: "Kod uzunluğu", lifetime: "Kod ömrü (saniye)", subject: "E-posta konusu", authParams: "Bağlantı parametreleri (JSON kodlanmış dize)", body: "Mesaj gövdesi", consolidated: "SMS kiracı telefon sağlayıcısını ve doğrulama şablonunu kullanıyor. Bağlantı ağ geçidi ayarları dikkate alınmaz.",
@@ -74,6 +74,7 @@ const tr: MessageSchema = {
     testConnection: "Kayıtlı bağlantıyı deneyin", client: "Müşteri ID", clientHint: "Bu bağlantı için şifresiz OTP izniyle etkinleştirilen bir uygulamayı kullanın.", sendType: "Gönder", code: "Kod", link: "Sihirli bağlantı",
     refreshProvider: "Sağlayıcı kullanılabilirliğini yenile",
     providerRequired: "SMS veya sesi etkinleştirmeden önce etkin bir telefon sağlayıcısını yapılandırın.", voiceUnavailable: "Yapılandırılmış sağlayıcı sesi desteklemiyor.", identifier: "Telefon numarası tanımlayıcı", identifierHint: "Etkinleştirme, mevcut tüm telefon numaralarını doğrular ve geçersiz veya yinelenen tanımlayıcıları reddeder. Listelenen kullanıcıları çözümleyip tekrar deneyin.",
+    lox24VoiceSenderRequired: "LOX24 sesi E.164 gönderici kimliği gerektirir, örneğin +15550001111.", lox24VoiceSenderHint: "Ses için +15550001111 gibi bir E.164 gönderici kimliği gerekir.",
     verified: "Telefon doğrulandı", phoneChangeHint: "Telefon numarasını değiştirmek doğrulamayı temizler. Yalnızca sahipliği bağımsız olarak kontrol ettikten sonra doğrulanmış olarak işaretleyin.",
   },
   mfa: {

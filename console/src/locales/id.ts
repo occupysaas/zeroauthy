@@ -65,7 +65,7 @@ const id: Translated<MessageSchema> = {
     action: "Action yang diterapkan", actionHint: "Menyimpan akan mengganti pengikatan pemicu custom-phone-provider dengan Action ini.", chooseAction: "Pilih Action telepon yang telah diterapkan",
     remove: "Hapus penyedia", removeConfirm: "Pengiriman telepon akan berhenti hingga penyedia lain dikonfigurasikan.",
     tryProvider: "Coba penyedia", realSend: "Ini mengirim pesan sungguhan dan menggunakan anggaran pengiriman tenant.", to: "Tujuan", delivery: "Metode pengiriman", send: "Kirim uji coba", accepted: "Pesan uji coba diterima.",
-    fields: { sid: "SID akun Twilio", default_from: "Pengirim", mssid: "SID layanan pesan", region: "Wilayah AWS", sender_id: "ID pengirim", sms_type: "Jenis SMS", auth_token: "Token autentikasi", access_key_id: "ID kunci akses", secret_access_key: "Kunci akses rahasia" },
+    fields: { sid: "SID akun Twilio", default_from: "Pengirim", mssid: "SID layanan pesan", region: "Wilayah AWS", sender_id: "ID pengirim", sms_type: "Jenis SMS", auth_token: "Token autentikasi", access_key_id: "ID kunci akses", secret_access_key: "Kunci akses rahasia", api_token: "Token API" },
     templateType: "Templat", templateTypes: { otp_verify: "Kode verifikasi", otp_enroll: "Kode pendaftaran", change_password: "Perubahan kata sandi", blocked_account: "Akun diblokir", password_breach: "Kebocoran kata sandi" },
     reset: "Kembalikan ke bawaan", preview: "Pratinjau", previewHint: "Substitusi contoh untuk kode, nama aplikasi, dan nama tenant. Kondisi dan filter Liquid dievaluasi oleh server saat dikirim.", tryTemplate: "Coba templat tersimpan", saveBeforeTry: "Simpan perubahan sebelum mengirim uji coba.",
     codeLength: "Panjang kode", lifetime: "Masa berlaku kode (detik)", subject: "Subjek email", authParams: "Parameter tautan (string berformat JSON)", body: "Isi pesan", consolidated: "SMS menggunakan penyedia telepon dan templat verifikasi tenant. Pengaturan gateway koneksi diabaikan.",
@@ -73,6 +73,7 @@ const id: Translated<MessageSchema> = {
     testConnection: "Coba koneksi tersimpan", client: "ID klien", clientHint: "Gunakan aplikasi yang diaktifkan untuk koneksi ini dengan grant OTP tanpa kata sandi.", sendType: "Kirim", code: "Kode", link: "Tautan ajaib",
     refreshProvider: "Muat ulang ketersediaan penyedia",
     providerRequired: "Konfigurasikan penyedia telepon aktif sebelum mengaktifkan SMS atau suara.", voiceUnavailable: "Penyedia yang dikonfigurasikan tidak mendukung suara.", identifier: "Pengidentifikasi nomor telepon", identifierHint: "Mengaktifkan akan memvalidasi setiap nomor telepon yang ada dan menolak pengidentifikasi yang tidak valid atau duplikat. Selesaikan masalah pengguna yang tercantum dan coba lagi.",
+    lox24VoiceSenderRequired: "Suara LOX24 memerlukan ID pengirim E.164, misalnya +15550001111.", lox24VoiceSenderHint: "Suara memerlukan ID pengirim E.164 seperti +15550001111.",
     verified: "Telepon terverifikasi", phoneChangeHint: "Mengubah nomor telepon menghapus verifikasi. Tandai sebagai terverifikasi hanya setelah memeriksa kepemilikan secara independen.",
   },
   mfa: {

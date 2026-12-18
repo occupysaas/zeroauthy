@@ -65,7 +65,7 @@ const vi: Translated<MessageSchema> = {
     action: "Action đã triển khai", actionHint: "Lưu sẽ thay thế liên kết trình kích hoạt custom-phone-provider bằng Action này.", chooseAction: "Chọn Action điện thoại đã triển khai",
     remove: "Xóa nhà cung cấp", removeConfirm: "Việc gửi qua điện thoại sẽ dừng cho đến khi cấu hình nhà cung cấp khác.",
     tryProvider: "Thử nhà cung cấp", realSend: "Thao tác này gửi tin nhắn thật và sử dụng ngân sách gửi của tenant.", to: "Đích đến", delivery: "Phương thức gửi", send: "Gửi thử", accepted: "Tin nhắn thử nghiệm đã được chấp nhận.",
-    fields: { sid: "SID tài khoản Twilio", default_from: "Người gửi", mssid: "SID dịch vụ nhắn tin", region: "Khu vực AWS", sender_id: "ID người gửi", sms_type: "Loại SMS", auth_token: "Mã thông báo xác thực", access_key_id: "ID khóa truy cập", secret_access_key: "Khóa truy cập bí mật" },
+    fields: { sid: "SID tài khoản Twilio", default_from: "Người gửi", mssid: "SID dịch vụ nhắn tin", region: "Khu vực AWS", sender_id: "ID người gửi", sms_type: "Loại SMS", auth_token: "Mã thông báo xác thực", access_key_id: "ID khóa truy cập", secret_access_key: "Khóa truy cập bí mật", api_token: "Mã thông báo API" },
     templateType: "Mẫu", templateTypes: { otp_verify: "Mã xác minh", otp_enroll: "Mã đăng ký", change_password: "Đổi mật khẩu", blocked_account: "Tài khoản bị chặn", password_breach: "Rò rỉ mật khẩu" },
     reset: "Đặt lại về mặc định", preview: "Xem trước", previewHint: "Giá trị thay thế mẫu cho mã, tên ứng dụng và tên tenant. Máy chủ đánh giá điều kiện và bộ lọc Liquid khi gửi.", tryTemplate: "Thử mẫu đã lưu", saveBeforeTry: "Lưu thay đổi trước khi gửi thử.",
     codeLength: "Độ dài mã", lifetime: "Thời hạn mã (giây)", subject: "Tiêu đề email", authParams: "Tham số liên kết (chuỗi được mã hóa JSON)", body: "Nội dung tin nhắn", consolidated: "SMS sử dụng nhà cung cấp điện thoại và mẫu xác minh của tenant. Cài đặt cổng kết nối bị bỏ qua.",
@@ -73,6 +73,7 @@ const vi: Translated<MessageSchema> = {
     testConnection: "Thử kết nối đã lưu", client: "ID máy khách", clientHint: "Sử dụng ứng dụng đã bật cho kết nối này với quyền cấp OTP không mật khẩu.", sendType: "Gửi", code: "Mã", link: "Liên kết đăng nhập",
     refreshProvider: "Làm mới tình trạng khả dụng của nhà cung cấp",
     providerRequired: "Cấu hình nhà cung cấp điện thoại được bật trước khi bật SMS hoặc thoại.", voiceUnavailable: "Nhà cung cấp được cấu hình không hỗ trợ thoại.", identifier: "Định danh số điện thoại", identifierHint: "Khi bật, hệ thống xác thực mọi số điện thoại hiện có và từ chối định danh không hợp lệ hoặc trùng lặp. Xử lý những người dùng được liệt kê rồi thử lại.",
+    lox24VoiceSenderRequired: "Giọng nói LOX24 yêu cầu ID người gửi E.164, ví dụ +15550001111.", lox24VoiceSenderHint: "Giọng nói cần ID người gửi E.164 như +15550001111.",
     verified: "Điện thoại đã xác minh", phoneChangeHint: "Thay đổi số điện thoại sẽ xóa trạng thái xác minh. Chỉ đánh dấu đã xác minh sau khi kiểm tra quyền sở hữu độc lập.",
   },
   mfa: {

@@ -2492,10 +2492,11 @@ provider. The full routing table is `phonerules.Routing()`.
 own SMS service; zeroauthy has none, so it sends through the tenant branding
 phone provider; with none configured delivery fails closed with
 `gd_send_sms_failure` and the factor is not offered to new enrollments. (2)
-`sns` (Amazon SNS, `text` only, `voice` reports unsupported delivery) is a
-marked zeroauthy extension provider name; `twilio`, `custom`, `auth0` and
+`sns` (Amazon SNS, `text` only, `voice` reports unsupported delivery) and
+`lox24` (LOX24, `text` and `voice`) are marked zeroauthy extension provider
+names; `twilio`, `custom`, `auth0` and
 `phone-message-hook` keep Auth0's meaning everywhere. (3) A provider *works*
-when native (`twilio`, `sns`) and configured and not disabled, or Action-backed
+when native (`twilio`, `sns`, `lox24`) and configured and not disabled, or Action-backed
 (`custom`, `phone-message-hook`) with a deployed, bound Action. Only a working
 provider makes a factor or SMS connection offerable; a send-time failure
 (provider error, Node runner unavailable, Action error) is a delivery failure
@@ -2667,7 +2668,7 @@ advertised in discovery.
 `/passwordless/verify_redirect` is served.
 **P14** phone-provider-protection is always available (Auth0 gates it by plan
 with 403) and reads `{"type":"default"}` when unset (Auth0 documents 404).
-**P15** the `sns` configuration and credential fields.
+**P15** the `sns` and `lox24` configuration and credential fields.
 **P16** published provider responses require `credentials` without defining it;
 responses omit credentials.
 **P17** Auth0's guide shows `twilio_token` in connection responses; zeroauthy

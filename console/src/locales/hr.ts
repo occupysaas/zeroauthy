@@ -65,7 +65,7 @@ const hr: Translated<MessageSchema> = {
     action: "Objavljeni Action", actionHint: "Spremanjem se veza okidača custom-phone-provider zamjenjuje ovim Actionom.", chooseAction: "Odaberite objavljeni telefonski Action",
     remove: "Izbriši davatelja usluge", removeConfirm: "Telefonska dostava zaustavit će se dok se ne konfigurira drugi davatelj usluge.",
     tryProvider: "Isprobaj davatelja usluge", realSend: "Ovime se šalje stvarna poruka i troši proračun slanja zakupca.", to: "Odredište", delivery: "Način dostave", send: "Pošalji test", accepted: "Testna poruka prihvaćena.",
-    fields: { sid: "SID računa Twilio", default_from: "Pošiljatelj", mssid: "SID usluge slanja poruka", region: "AWS regija", sender_id: "ID pošiljatelja", sms_type: "Vrsta SMS-a", auth_token: "Token za autentifikaciju", access_key_id: "ID pristupnog ključa", secret_access_key: "Tajni pristupni ključ" },
+    fields: { sid: "SID računa Twilio", default_from: "Pošiljatelj", mssid: "SID usluge slanja poruka", region: "AWS regija", sender_id: "ID pošiljatelja", sms_type: "Vrsta SMS-a", auth_token: "Token za autentifikaciju", access_key_id: "ID pristupnog ključa", secret_access_key: "Tajni pristupni ključ", api_token: "API token" },
     templateType: "Predložak", templateTypes: { otp_verify: "Kod za potvrdu", otp_enroll: "Kod za registraciju", change_password: "Promjena lozinke", blocked_account: "Blokirani račun", password_breach: "Kompromitirana lozinka" },
     reset: "Vrati zadano", preview: "Pretpregled", previewHint: "Primjer zamjene koda, naziva aplikacije i naziva zakupca. Poslužitelj procjenjuje Liquid uvjete i filtre pri slanju.", tryTemplate: "Isprobaj spremljeni predložak", saveBeforeTry: "Spremite promjene prije slanja testa.",
     codeLength: "Duljina koda", lifetime: "Trajanje koda (sekunde)", subject: "Predmet e-pošte", authParams: "Parametri poveznice (niz kodiran u JSON-u)", body: "Tijelo poruke", consolidated: "SMS koristi davatelja telefonskih usluga zakupca i predložak za potvrdu. Postavke pristupnika veze zanemaruju se.",
@@ -73,6 +73,7 @@ const hr: Translated<MessageSchema> = {
     testConnection: "Isprobaj spremljenu vezu", client: "ID klijenta", clientHint: "Koristite aplikaciju omogućenu za ovu vezu s dodjelom passwordless OTP.", sendType: "Pošalji", code: "Kod", link: "Čarobna poveznica",
     refreshProvider: "Osvježi dostupnost davatelja usluge",
     providerRequired: "Konfigurirajte omogućenog davatelja telefonskih usluga prije omogućavanja SMS-a ili glasa.", voiceUnavailable: "Konfigurirani davatelj usluge ne podržava glas.", identifier: "Identifikator telefonskog broja", identifierHint: "Omogućavanje provjerava sve postojeće telefonske brojeve i odbija nevaljane ili duplicirane identifikatore. Riješite navedene korisnike i pokušajte ponovno.",
+    lox24VoiceSenderRequired: "LOX24 glas zahtijeva E.164 identifikator pošiljatelja, na primjer +15550001111.", lox24VoiceSenderHint: "Glas treba E.164 identifikator pošiljatelja, poput +15550001111.",
     verified: "Telefon potvrđen", phoneChangeHint: "Promjena telefonskog broja uklanja potvrdu. Označite ga potvrđenim tek nakon neovisne provjere vlasništva.",
   },
   mfa: {

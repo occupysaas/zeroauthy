@@ -65,7 +65,7 @@ const ro: Translated<MessageSchema> = {
     action: "Action implementată", actionHint: "Salvarea înlocuiește asocierea declanșatorului custom-phone-provider cu această Action.", chooseAction: "Alegeți o Action de telefonie implementată",
     remove: "Ștergeți furnizorul", removeConfirm: "Livrarea prin telefonie se va opri până la configurarea altui furnizor.",
     tryProvider: "Încercați furnizorul", realSend: "Se trimite un mesaj real și se folosește bugetul de trimitere al entității găzduite.", to: "Destinație", delivery: "Metodă de livrare", send: "Trimiteți testul", accepted: "Mesaj de test acceptat.",
-    fields: { sid: "SID cont Twilio", default_from: "Expeditor", mssid: "SID serviciu de mesagerie", region: "Regiune AWS", sender_id: "ID expeditor", sms_type: "Tip SMS", auth_token: "Token de autentificare", access_key_id: "ID cheie de acces", secret_access_key: "Cheie de acces secretă" },
+    fields: { sid: "SID cont Twilio", default_from: "Expeditor", mssid: "SID serviciu de mesagerie", region: "Regiune AWS", sender_id: "ID expeditor", sms_type: "Tip SMS", auth_token: "Token de autentificare", access_key_id: "ID cheie de acces", secret_access_key: "Cheie de acces secretă", api_token: "Token API" },
     templateType: "Șablon", templateTypes: { otp_verify: "Cod de verificare", otp_enroll: "Cod de înrolare", change_password: "Schimbarea parolei", blocked_account: "Cont blocat", password_breach: "Parolă compromisă" },
     reset: "Restabiliți valoarea implicită", preview: "Previzualizare", previewHint: "Substituție exemplificativă pentru cod, numele aplicației și numele entității găzduite. Condițiile și filtrele Liquid sunt evaluate de server la trimitere.", tryTemplate: "Încercați șablonul salvat", saveBeforeTry: "Salvați modificările înainte de trimiterea unui test.",
     codeLength: "Lungimea codului", lifetime: "Durata de valabilitate a codului (secunde)", subject: "Subiect e-mail", authParams: "Parametrii legăturii (șir codificat JSON)", body: "Corpul mesajului", consolidated: "SMS folosește furnizorul de telefonie și șablonul de verificare ale entității găzduite. Setările gateway-ului conexiunii sunt ignorate.",
@@ -73,6 +73,7 @@ const ro: Translated<MessageSchema> = {
     testConnection: "Încercați conexiunea salvată", client: "ID client", clientHint: "Folosiți o aplicație activată pentru această conexiune cu autorizarea OTP fără parolă.", sendType: "Trimiteți", code: "Cod", link: "Legătură magică",
     refreshProvider: "Actualizați disponibilitatea furnizorului",
     providerRequired: "Configurați un furnizor de telefonie activat înainte de activarea SMS sau a vocii.", voiceUnavailable: "Furnizorul configurat nu acceptă voce.", identifier: "Identificator de număr de telefon", identifierHint: "Activarea validează toate numerele de telefon existente și refuză identificatorii invalizi sau duplicați. Rezolvați problemele utilizatorilor enumerați și încercați din nou.",
+    lox24VoiceSenderRequired: "Vocea LOX24 necesită un ID expeditor E.164, de exemplu +15550001111.", lox24VoiceSenderHint: "Vocea necesită un ID expeditor E.164, cum ar fi +15550001111.",
     verified: "Telefon verificat", phoneChangeHint: "Modificarea numărului de telefon anulează verificarea. Marcați-l ca verificat numai după verificarea independentă a deținerii.",
   },
   mfa: {

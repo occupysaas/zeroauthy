@@ -1,5 +1,5 @@
-// Command phone-fakes is a local fake of Twilio Messages and Calls, SNS Publish
-// and an SMS gateway for E2E runs. Every request is appended to a JSON-lines
+// Command phone-fakes is a local fake of Twilio Messages and Calls, SNS Publish,
+// LOX24 SMS API and an SMS gateway for E2E runs. Every request is appended to a JSON-lines
 // log (-log) and served from GET /_requests; DELETE /_requests clears it. A
 // recipient ending in 9999 gets a provider "invalid number" error.
 package main
@@ -20,7 +20,7 @@ import (
 
 type record struct {
 	Time    string            `json:"time"`
-	Kind    string            `json:"kind"` // twilio_message|twilio_call|sns_publish|gateway
+	Kind    string            `json:"kind"` // twilio_message|twilio_call|sns_publish|lox24_sms|lox24_voice|gateway
 	Method  string            `json:"method"`
 	Path    string            `json:"path"`
 	Auth    string            `json:"authorization,omitempty"`
@@ -89,6 +89,28 @@ func (s *server) handler() http.Handler {
 		}
 		w.WriteHeader(http.StatusCreated)
 		fmt.Fprintf(w, `{"sid":"SMfake%06d","status":"queued"}`, n)
+	})
+	mux.HandleFunc("/sms", func(w http.ResponseWriter, r *http.Request) {
+		raw, _ := io.ReadAll(io.LimitReader(r.Body, 1<<20))
+		var body struct {
+			Phone       string `json:"phone"`
+			ServiceCode string `json:"service_code"`
+		}
+		_ = json.Unmarshal(raw, &body)
+		kind := "lox24_sms"
+		if strings.HasPrefix(body.ServiceCode, "text2speech") {
+			kind = "lox24_voice"
+		}
+		n := s.add(record{Time: now(), Kind: kind, Method: r.Method, Path: r.URL.Path, Body: string(raw),
+			Headers: map[string]string{"X-LOX24-AUTH-TOKEN": r.Header.Get("X-LOX24-AUTH-TOKEN")}})
+		w.Header().Set("Content-Type", "application/json")
+		if strings.HasSuffix(body.Phone, "9999") {
+			w.WriteHeader(http.StatusBadRequest)
+			_, _ = io.WriteString(w, `{"detail":"invalid phone","violations":[{"propertyPath":"phone","message":"invalid"}]}`)
+			return
+		}
+		w.WriteHeader(http.StatusCreated)
+		fmt.Fprintf(w, `{"uuid":"loxfake-%06d"}`, n)
 	})
 	mux.HandleFunc("/gateway", func(w http.ResponseWriter, r *http.Request) {
 		raw, _ := io.ReadAll(io.LimitReader(r.Body, 1<<20))

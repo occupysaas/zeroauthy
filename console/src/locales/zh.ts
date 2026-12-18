@@ -66,7 +66,7 @@ const zh: MessageSchema = {
     action: "部署行动", actionHint: "保存将用此操作替换自定义电话提供商触发器绑定。", chooseAction: "选择已部署的电话操作",
     remove: "删除提供商", removeConfirm: "电话传送将停止，直到配置另一个提供商。",
     tryProvider: "尝试提供商", realSend: "这会发送真实消息并使用租户发送预算。", to: "目的地", delivery: "发货方式", send: "发送测试", accepted: "测试消息已接受。",
-    fields: { sid: "Twilio 帐户 SID", default_from: "发件人", mssid: "消息服务 SID", region: "AWS 地区", sender_id: "发件人 ID", sms_type: "SMS类型", auth_token: "身份验证令牌", access_key_id: "访问密钥 ID", secret_access_key: "秘密访问密钥" },
+    fields: { sid: "Twilio 帐户 SID", default_from: "发件人", mssid: "消息服务 SID", region: "AWS 地区", sender_id: "发件人 ID", sms_type: "SMS类型", auth_token: "身份验证令牌", access_key_id: "访问密钥 ID", secret_access_key: "秘密访问密钥", api_token: "API 令牌" },
     templateType: "模板", templateTypes: { otp_verify: "验证码", otp_enroll: "报名代码", change_password: "更改密码", blocked_account: "帐户被冻结", password_breach: "密码泄露" },
     reset: "重置为默认值", preview: "预览", previewHint: "代码、应用程序名称和租户名称的示例替换。 Liquid 条件和过滤器在发送时由服务器进行评估。", tryTemplate: "尝试保存的模板", saveBeforeTry: "在发送测试之前保存更改。",
     codeLength: "代码长度", lifetime: "代码生命周期（秒）", subject: "电子邮件主题", authParams: "链接参数（JSON编码字符串）", body: "消息正文", consolidated: "SMS 使用租户电话提供商和验证模板。连接网关设置将被忽略。",
@@ -74,6 +74,7 @@ const zh: MessageSchema = {
     testConnection: "尝试保存的连接", client: "客户ID", clientHint: "使用为此连接启用且具有无密码 OTP 授权的应用程序。", sendType: "发送", code: "代码", link: "魔法链接",
     refreshProvider: "刷新提供商可用性",
     providerRequired: "在启用 SMS 或语音之前配置已启用的电话提供商。", voiceUnavailable: "配置的提供商不支持语音。", identifier: "电话号码标识符", identifierHint: "启用会验证每个现有电话号码并拒绝无效或重复的标识符。解析列出的用户并重试。",
+    lox24VoiceSenderRequired: "LOX24 语音需要 E.164 发送方 ID，例如 +15550001111。", lox24VoiceSenderHint: "语音需要 E.164 发送方 ID，例如 +15550001111。",
     verified: "电话已验证", phoneChangeHint: "更改电话号码可清除验证。仅在独立检查所有权后才将其标记为已验证。",
   },
   mfa: {
