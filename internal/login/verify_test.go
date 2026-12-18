@@ -271,7 +271,7 @@ func TestEmailVerificationErrorsLocalized(t *testing.T) {
 	alice := e.user(t, "alice@acme.test")
 	expired := e.issueVerification(t, alice.UserID, "Username-Password-Authentication", "https://app.acme.test/done", true, "fr", -time.Minute)
 	rec := b.do(t, "GET", verifyPath+expired, nil)
-	if rec.Code != 400 || !strings.Contains(rec.Body.String(), `lang="fr"`) || !strings.Contains(rec.Body.String(), "could not be verified") {
+	if rec.Code != 400 || !strings.Contains(rec.Body.String(), `lang="fr"`) || !strings.Contains(rec.Body.String(), "pas pu être vérifiée") {
 		t.Fatalf("expired = %d %s", rec.Code, rec.Body)
 	}
 	if e.verified(t, alice.UserID) {

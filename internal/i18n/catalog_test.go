@@ -10,6 +10,7 @@ import (
 	"regexp"
 	"slices"
 	"strconv"
+	"strings"
 	"testing"
 )
 
@@ -86,6 +87,27 @@ func usedKeys(t *testing.T) []string {
 		}
 	}
 	return used
+}
+
+// Shipped non-English locales must translate every English key.
+func TestShippedLocalesComplete(t *testing.T) {
+	for _, tag := range []string{"de", "es", "fr", "it"} {
+		texts, ok := catalogs[tag]
+		if !ok {
+			t.Errorf("%s: locale is not shipped", tag)
+			continue
+		}
+		for _, k := range EnglishKeys() {
+			v, ok := texts[k]
+			if !ok {
+				t.Errorf("%s: missing key %q", tag, k)
+				continue
+			}
+			if strings.TrimSpace(v) == "" {
+				t.Errorf("%s: empty value for %q", tag, k)
+			}
+		}
+	}
 }
 
 // aliasKeys are Auth0 keys used from Go code only as tenant custom text;

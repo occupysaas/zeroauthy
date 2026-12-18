@@ -1,4 +1,360 @@
 {
+  "login": {
+    "login": {
+      "title": "Se connecter",
+      "logoAltText": "${companyName}",
+      "description": "Connectez-vous à ${companyName} pour continuer vers ${clientName}.",
+      "usernamePlaceholder": "Adresse e-mail ou nom d'utilisateur",
+      "passwordPlaceholder": "Mot de passe",
+      "buttonText": "Continuer",
+      "signupActionText": "Vous êtes nouveau ?",
+      "signupActionLinkText": "Créer un compte",
+      "wrong-credentials": "Adresse e-mail/nom d'utilisateur ou mot de passe incorrect.",
+      "user-blocked": "Ce compte a été bloqué. Contactez le support de l'application.",
+      "password-change-required": "Le mot de passe de ce compte doit être réinitialisé avant que vous puissiez vous connecter. Choisissez « Mot de passe oublié ? » ci-dessous pour en définir un nouveau.",
+      "forgotPasswordText": "Mot de passe oublié ?"
+    }
+  },
+  "signup": {
+    "signup": {
+      "title": "Créez votre compte",
+      "logoAltText": "${companyName}",
+      "description": "Inscrivez-vous à ${companyName} pour continuer vers ${clientName}.",
+      "emailPlaceholder": "E-mail",
+      "usernamePlaceholder": "Nom d'utilisateur",
+      "passwordPlaceholder": "Mot de passe",
+      "buttonText": "S'inscrire",
+      "loginActionText": "Vous avez déjà un compte ?",
+      "loginActionLinkText": "Se connecter",
+      "email-in-use": "Un compte avec cette adresse e-mail ou ce nom d'utilisateur existe déjà.",
+      "invalid-username": "Le nom d'utilisateur doit contenir 1-64 caractères : lettres, chiffres et _ . + -."
+    }
+  },
+  "logout": {
+    "logout": {
+      "pageTitle": "Se déconnecter",
+      "title": "Se déconnecter ?",
+      "description": "Une application demande de mettre fin à votre session. Voulez-vous vous déconnecter ?",
+      "acceptButtonText": "Se déconnecter"
+    }
+  },
+  "reset-password": {
+    "reset-password-request": {
+      "title": "Mot de passe oublié ?",
+      "descriptionEmail": "Saisissez l'adresse e-mail de votre compte ${companyName} et nous vous enverrons un lien pour réinitialiser votre mot de passe.",
+      "emailPlaceholder": "E-mail",
+      "buttonText": "Envoyer le lien de réinitialisation",
+      "backToLoginLinkText": "Retour à la connexion"
+    },
+    "reset-password-email": {
+      "title": "Consultez votre messagerie",
+      "emailDescription": "Si un compte existe pour cette adresse, nous lui avons envoyé un lien pour réinitialiser son mot de passe. Le lien expire dans 24 heures."
+    },
+    "reset-password": {
+      "title": "Choisissez un nouveau mot de passe",
+      "description": "Saisissez un nouveau mot de passe pour votre compte ${companyName}.",
+      "passwordPlaceholder": "Nouveau mot de passe",
+      "reEnterpasswordPlaceholder": "Confirmer le nouveau mot de passe",
+      "buttonText": "Réinitialiser le mot de passe",
+      "password-mismatch": "Les mots de passe ne correspondent pas."
+    },
+    "reset-password-success": {
+      "eventTitle": "Mot de passe modifié",
+      "description": "Votre mot de passe a été modifié. Vous pouvez maintenant vous connecter avec votre nouveau mot de passe."
+    },
+    "reset-password-error": {
+      "eventTitleExpired": "Lien expiré",
+      "descriptionExpired": "Pour réinitialiser votre mot de passe, revenez à la page de connexion et sélectionnez « Mot de passe oublié ? » pour recevoir un nouvel e-mail.",
+      "eventTitleUsed": "Lien invalide",
+      "descriptionUsed": "Ce lien a déjà été utilisé. Pour réinitialiser votre mot de passe, revenez à la page de connexion et sélectionnez « Mot de passe oublié ? » pour recevoir un nouvel e-mail.",
+      "eventTitleGeneric": "Lien expiré",
+      "descriptionGeneric": "Pour réinitialiser votre mot de passe, revenez à la page de connexion et sélectionnez « Mot de passe oublié ? » pour recevoir un nouvel e-mail."
+    },
+    "reset-password-mfa-webauthn-roaming-challenge": {
+      "title": "Vérifiez votre réinitialisation avec une clé de sécurité",
+      "description": "Utilisez votre clé de sécurité enregistrée avant de choisir un nouveau mot de passe.",
+      "buttonText": "Utiliser la clé de sécurité",
+      "tryAnotherMethodText": "Utiliser une autre méthode de vérification"
+    },
+    "reset-password-mfa-webauthn-platform-challenge": {
+      "title": "Vérifiez votre réinitialisation avec cet appareil",
+      "description": "Confirmez la réinitialisation du mot de passe avec la biométrie ou le verrouillage de l'écran de votre appareil.",
+      "buttonText": "Continuer",
+      "tryAnotherMethodText": "Essayer une autre méthode"
+    }
+  },
+  "email-verification": {
+    "email-verification-result": {
+      "verifiedTitle": "Adresse e-mail vérifiée",
+      "verifiedDescription": "Votre adresse e-mail a été vérifiée avec succès.",
+      "errorTitle": "Erreur",
+      "errorDescription": "Votre adresse e-mail n'a pas pu être vérifiée.",
+      "alreadyVerifiedDescription": "Ce compte est déjà vérifié."
+    }
+  },
+  "consent": {
+    "consent": {
+      "pageTitle": "Autoriser l'application",
+      "title": "Autoriser ${clientName} ?",
+      "acceptButtonText": "Autoriser",
+      "declineButtonText": "Refuser"
+    }
+  },
+  "device-flow": {
+    "device-code-activation": {
+      "pageTitle": "Activer un appareil",
+      "title": "Connecter un appareil",
+      "description": "Saisissez le code affiché sur votre appareil.",
+      "placeholder": "Code de l'appareil",
+      "buttonText": "Continuer",
+      "logoAltText": "${companyName}",
+      "invalid-code": "Ce code n'est pas valide.",
+      "invalid-expired-code": "Ce code n'est pas valide ou a expiré. Vérifiez le code sur votre appareil et réessayez.",
+      "no-code": "Saisissez un code pour continuer."
+    },
+    "device-code-confirmation": {
+      "pageTitle": "Confirmer votre appareil",
+      "title": "Est-ce votre appareil ?",
+      "description": "Vérifiez que ce code correspond à celui affiché sur votre appareil.",
+      "inputCodeLabel": "Code de l'appareil",
+      "confirmationText": "Confirmez uniquement si vous avez lancé cette opération sur un appareil que vous possédez. ${clientName} pourra alors vous connecter.",
+      "confirmButtonText": "Confirmer",
+      "cancelButtonText": "Annuler",
+      "logoAltText": "${companyName}"
+    },
+    "device-code-activation-allowed": {
+      "pageTitle": "Appareil connecté",
+      "eventTitle": "Votre appareil est connecté",
+      "description": "Vous pouvez maintenant revenir à votre appareil."
+    },
+    "device-code-activation-denied": {
+      "pageTitle": "Appareil non connecté",
+      "eventTitle": "Appareil non connecté",
+      "description": "L'accès à votre compte n'a pas été accordé à votre appareil. Vous pouvez fermer cette fenêtre."
+    }
+  },
+  "zeroauthy": {
+    "consent": {
+      "description": "${clientName} demande l'autorisation d'accéder à :",
+      "externalApp": "${clientName} n'est pas exploité par ${companyName}. Si vous l'autorisez, vous serez redirigé vers ${callbackDomain}.",
+      "externalDeviceApp": "${clientName} n'est pas exploité par ${companyName}. Ne l'autorisez que si vous lui faites confiance.",
+      "confirmTitle": "Continuer vers ${clientName} ?",
+      "confirmDescription": "Continuez uniquement si vous avez lancé cette connexion. Vous serez redirigé vers ${callbackDomain}.",
+      "confirmButtonText": "Continuer",
+      "cancelButtonText": "Annuler"
+    },
+    "layout": {
+      "logoAltText": "${companyName}"
+    },
+    "common": {
+      "phone-backoff": "Patientez ${minutes} minutes avant de demander un autre code téléphonique.",
+      "password-leaked": "Ce mot de passe est apparu dans une fuite de données. Choisissez un autre mot de passe ou réinitialisez-le avant de vous connecter.",
+      "breach-unavailable": "La vérification de sécurité du mot de passe est temporairement indisponible. Veuillez réessayer plus tard.",
+      "too-many-attempts": "Trop de tentatives. Veuillez réessayer plus tard.",
+      "hosted-form-changed": "Ce formulaire a changé. Vérifiez-le et soumettez-le à nouveau.",
+      "hosted-fields-invalid": "Vérifiez les champs supplémentaires et réessayez."
+    },
+    "login": {
+      "description-no-client": "Connectez-vous à ${companyName} pour continuer.",
+      "social-button": "Continuer avec ${connectionName}",
+      "social-separator": "ou"
+    },
+    "signup": {
+      "description-no-client": "Inscrivez-vous à ${companyName} pour continuer.",
+      "password-too-long": "Le mot de passe est trop long.",
+      "password-too-short": "Le mot de passe doit contenir au moins ${min} caractères.",
+      "password-character-classes": "Le mot de passe doit contenir au moins ${count} des éléments suivants : lettres minuscules, lettres majuscules, chiffres, symboles.",
+      "password-character-types": "Le mot de passe doit contenir ${types}.",
+      "password-identical-characters": "Le mot de passe ne doit pas contenir trois caractères identiques ou plus à la suite.",
+      "password-sequential-characters": "Le mot de passe ne doit pas contenir trois caractères séquentiels ou plus, comme abc ou 321.",
+      "password-in-history": "Le mot de passe a été utilisé récemment.",
+      "password-in-dictionary": "Le mot de passe est trop courant.",
+      "password-personal-info": "Le mot de passe ne doit pas contenir d'informations personnelles.",
+      "username-too-short": "Le nom d'utilisateur doit contenir au moins ${min} caractères.",
+      "username-too-long": "Le nom d'utilisateur doit contenir au maximum ${max} caractères."
+    },
+    "email-reset-password": {
+      "subject": "Réinitialisez votre mot de passe ${companyName}",
+      "heading": "Réinitialisez votre mot de passe",
+      "body": "Nous avons reçu une demande de réinitialisation du mot de passe de votre compte ${companyName}. Le lien ci-dessous fonctionne une seule fois et expire dans 24 heures. Si vous n'êtes pas à l'origine de cette demande, vous pouvez ignorer cet e-mail.",
+      "button": "Choisissez un nouveau mot de passe"
+    },
+    "email-verify-email": {
+      "subject": "Vérifiez votre adresse e-mail ${companyName}",
+      "heading": "Vérifiez votre adresse e-mail",
+      "body": "Veuillez confirmer qu'il s'agit de l'adresse e-mail de votre compte ${companyName}. Le lien ci-dessous fonctionne une seule fois et expire dans 5 jours. Si vous n'avez pas créé de compte, vous pouvez ignorer cet e-mail.",
+      "button": "Vérifier mon adresse e-mail"
+    },
+    "email-welcome": {
+      "subject": "Bienvenue sur ${companyName}",
+      "heading": "Bienvenue",
+      "body": "Votre compte ${companyName} est prêt. Vous pouvez maintenant vous connecter et continuer vers votre application."
+    },
+    "email-blocked-account": {
+      "subject": "Votre compte ${companyName} a été temporairement bloqué",
+      "body": "Nous avons bloqué les tentatives de connexion à votre compte ${companyName} après plusieurs échecs. S'il s'agissait de vous, patientez avant de réessayer. Sinon, réinitialisez votre mot de passe."
+    },
+    "email-stolen-credentials": {
+      "subject": "Choisissez un nouveau mot de passe pour ${companyName}",
+      "body": "Le mot de passe utilisé pour votre compte ${companyName} est apparu dans une fuite de données connue. Nous avons bloqué la connexion. Choisissez un nouveau mot de passe unique avant de réessayer."
+    },
+    "email-import-done": {
+      "subject": "L'importation des utilisateurs ${job} sur ${tenant} est terminée",
+      "subject-failed": "L'importation des utilisateurs ${job} sur ${tenant} ne s'est pas terminée",
+      "heading": "L'importation des utilisateurs est terminée",
+      "heading-failed": "L'importation des utilisateurs ne s'est pas terminée",
+      "body": "L'importation ${job} dans la connexion ${connection} du locataire ${tenant} a traité tous les enregistrements de son fichier.",
+      "body-failed": "L'importation ${job} dans la connexion ${connection} du locataire ${tenant} s'est arrêtée avant de traiter son fichier. Les enregistrements validés avant l'arrêt sont conservés.",
+      "counts": "Nouveaux utilisateurs : ${inserted}. Utilisateurs mis à jour : ${updated}. Enregistrements en erreur : ${failed}. Enregistrements au total : ${total}.",
+      "details": "Raison : ${details}",
+      "footer": "La tâche et ses erreurs d'enregistrement restent disponibles dans la console et l'API Management pendant 24 heures. Vous recevez cet e-mail car vous êtes opérateur de ce locataire."
+    },
+    "error": {
+      "title": "Une erreur s'est produite",
+      "description": "Revenez à l'application et réessayez.",
+      "session-expired": "Votre session de connexion a expiré ou n'est pas valide. Revenez à l'application et recommencez.",
+      "no-connection": "Aucune méthode de connexion n'est activée pour cette application.",
+      "connection-unavailable": "Cette méthode de connexion n'est pas disponible pour le moment. Réessayez plus tard ou contactez votre administrateur.",
+      "signup-disabled": "L'inscription n'est pas disponible pour cette application.",
+      "server-error": "Une erreur s'est produite de notre côté. Veuillez réessayer.",
+      "reference": "Référence : ${reference}",
+      "invalid-request": "L'application a envoyé une demande qui n'a pas pu être traitée.",
+      "access-denied": "L'accès à votre compte n'a pas été accordé à l'application.",
+      "logout-unknown-client": "L'application qui a demandé votre déconnexion n'est pas enregistrée. Vous êtes toujours connecté.",
+      "logout-url-not-allowed": "L'adresse de retour après la déconnexion n'est pas autorisée pour cette application. Vous êtes toujours connecté.",
+      "logout-invalid": "La demande de déconnexion n'était pas valide. Vous êtes toujours connecté.",
+      "social-failed": "Nous n'avons pas pu vous connecter avec ce fournisseur. Revenez à l'application et réessayez.",
+      "social-denied": "La connexion chez le fournisseur a été annulée ou refusée. Revenez à l'application pour réessayer.",
+      "social-email-required": "Votre compte GitHub a besoin d'une adresse e-mail principale vérifiée pour se connecter."
+    },
+    "reset": {
+      "not-changed": "Votre mot de passe n'a pas pu être modifié. Réessayez ou contactez le support."
+    },
+    "logged-out": {
+      "title": "Vous êtes déconnecté",
+      "description": "Votre session est terminée.",
+      "hint": "Vous pouvez fermer cette fenêtre."
+    },
+    "form-post": {
+      "title": "En cours…",
+      "buttonText": "Continuer"
+    },
+    "captcha": {
+      "invalid": "Terminez la vérification et réessayez.",
+      "unavailable": "La vérification est indisponible. Veuillez réessayer ou contacter le support.",
+      "help": "Terminez cette vérification pour continuer.",
+      "javascript": "Activez JavaScript pour terminer la vérification.",
+      "retry": "Si la vérification ne se charge pas ou expire, rechargez cette page et réessayez."
+    },
+    "email-invitation": {
+      "subject": "Votre invitation à l'organisation",
+      "heading": "Vous êtes invité",
+      "body": "Suivez ce lien pour rejoindre l'organisation.",
+      "action": "Accepter l'invitation",
+      "expiry": "Cette invitation expire le"
+    },
+    "login-passwordless": {
+      "email-description": "Saisissez votre adresse e-mail et nous vous enverrons un code pour vous connecter à ${companyName}.",
+      "sms-description": "Saisissez votre numéro de téléphone et nous vous enverrons un code par SMS pour vous connecter à ${companyName}.",
+      "invalid-email": "Saisissez une adresse e-mail valide.",
+      "invalid-phone": "Saisissez un numéro de téléphone valide, avec l'indicatif du pays (par exemple +14155550123).",
+      "country-not-allowed": "Les numéros de ce pays ne peuvent pas être utilisés ici.",
+      "too-many-sends": "Trop de codes ont été demandés. Patientez avant d'en demander un autre.",
+      "send-failed": "Le code n'a pas pu être envoyé. Réessayez dans un instant."
+    },
+    "phone": {
+      "numberLabel": "Numéro de téléphone (avec indicatif pays)",
+      "phoneCodeLabel": "Code de vérification du téléphone",
+      "emailCodeLabel": "Code de vérification par e-mail",
+      "unableSend": "Impossible d’envoyer le code de vérification",
+      "enterCodes": "Saisissez les codes de vérification et envoyez vos informations",
+      "invalidCode": "Code de vérification invalide",
+      "invalidNumber": "Numéro de téléphone invalide",
+      "switchMethod": "Changer entre SMS et appel vocal",
+      "methodUnavailable": "Mode de réception indisponible",
+      "unableEnroll": "Impossible d’inscrire ce numéro de téléphone",
+      "factorLabel": "Téléphone (SMS ou appel vocal)",
+      "countryLabel": "Pays"
+    },
+    "ciba": {
+      "pageTitle": "Approuver une demande",
+      "title": "Approuver une demande",
+      "description": "${clientName} vous demande d’approuver une connexion.",
+      "bindingLabel": "Code de la demande",
+      "bindingText": "Vérifiez que ce code correspond à celui affiché par l’application avant d’approuver.",
+      "scopesLabel": "Elle recevra",
+      "approveButtonText": "Approuver",
+      "denyButtonText": "Refuser",
+      "approvedTitle": "Demande approuvée",
+      "approvedText": "Vous pouvez fermer cette fenêtre et revenir à l’application.",
+      "deniedTitle": "Demande refusée",
+      "deniedText": "L’application a été informée que vous avez refusé la demande.",
+      "expiredText": "Cette demande a expiré, a déjà reçu une réponse ou n’existe pas.",
+      "wrongUserText": "Connectez-vous avec l’utilisateur concerné par cette demande."
+    },
+    "forms": {
+      "title": "Dites-nous-en plus",
+      "required": "Ce champ est obligatoire.",
+      "too_long": "Cette valeur est trop longue.",
+      "too_short": "Cette valeur est trop courte.",
+      "too_small": "Cette valeur est trop petite.",
+      "too_large": "Cette valeur est trop grande.",
+      "invalid_email": "Saisissez une adresse e-mail valide.",
+      "invalid_number": "Saisissez un nombre.",
+      "invalid_url": "Saisissez une URL valide.",
+      "invalid_date": "Saisissez une date valide.",
+      "invalid_option": "Choisissez l’une des options.",
+      "invalid_phone": "Saisissez un numéro de téléphone valide.",
+      "captcha": "Effectuez la vérification.",
+      "unavailable": "Ce champ n’est pas disponible.",
+      "too_many_attempts": "Trop de tentatives. Patientez puis réessayez."
+    }
+  },
+  "login-id": {
+    "login-id": {
+      "title": "Se connecter",
+      "description": "Saisissez votre adresse e-mail ou votre nom d'utilisateur pour continuer vers ${companyName}.",
+      "usernamePlaceholder": "Adresse e-mail ou nom d'utilisateur",
+      "buttonText": "Continuer",
+      "invalid-identifier": "Saisissez votre adresse e-mail ou votre nom d'utilisateur.",
+      "emailPlaceholder": "Adresse e-mail",
+      "phonePlaceholder": "Numéro de téléphone",
+      "passkeyButtonText": "Se connecter avec une clé d'accès",
+      "passkey-authentication-failed": "Nous n'avons pas pu vérifier cette clé d'accès. Réessayez ou continuez avec votre mot de passe.",
+      "passkey-not-allowed": "Les clés d'accès ne sont pas disponibles pour cette connexion.",
+      "no-passkey": "Choisissez une autre méthode de connexion.",
+      "invalid-passkey": "Nous n'avons pas pu vérifier cette clé d'accès.",
+      "conflict-password-passkey": "Choisissez un mot de passe ou une clé d'accès pour continuer.",
+      "password-not-allowed": "Choisissez une autre méthode de connexion."
+    }
+  },
+  "login-password": {
+    "login-password": {
+      "title": "Saisissez votre mot de passe",
+      "description": "Continuez la connexion à ${companyName}.",
+      "passwordPlaceholder": "Mot de passe",
+      "buttonText": "Se connecter",
+      "editEmailText": "Utiliser un autre compte"
+    }
+  },
+  "organizations": {
+    "organization-selection": {
+      "title": "Choisissez votre organisation",
+      "description": "Recherchez votre organisation pour continuer.",
+      "organizationName": "Nom de l'organisation",
+      "email": "Adresse e-mail",
+      "personal": "Continuer sans organisation",
+      "buttonText": "Continuer",
+      "invalid-organization": "Impossible de continuer avec cette organisation.",
+      "logoAltText": "${companyName}"
+    },
+    "organization-picker": {
+      "title": "Choisissez votre organisation",
+      "description": "Sélectionnez une organisation pour continuer.",
+      "invalid-organization": "Choisissez l'une des organisations disponibles.",
+      "logoAltText": "${companyName}"
+    }
+  },
   "mfa": {
     "mfa-begin-enroll-options": {
       "title": "Authentification multifacteur",
@@ -17,7 +373,9 @@
       "emailText": "E-mail",
       "recovery-codeText": "Code de récupération",
       "invalidCode": "Le code est incorrect ou a expiré. Réessayez.",
-      "tooManyAttempts": "Trop de tentatives. Réessayez plus tard."
+      "tooManyAttempts": "Trop de tentatives. Réessayez plus tard.",
+      "webauthn-roamingText": "Clé de sécurité",
+      "webauthn-platformText": "Biométrie de l'appareil"
     },
     "mfa-enroll-result": {
       "title": "Authentification multifacteur",
@@ -56,7 +414,14 @@
       "emailText": "E-mail",
       "recovery-codeText": "Code de récupération",
       "invalidCode": "Le code est incorrect ou a expiré. Réessayez.",
-      "tooManyAttempts": "Trop de tentatives. Réessayez plus tard."
+      "tooManyAttempts": "Trop de tentatives. Réessayez plus tard.",
+      "webauthn-roamingText": "Clé de sécurité",
+      "webauthn-platformText": "Biométrie de l'appareil"
+    },
+    "mfa-detect-browser-capabilities": {
+      "title": "Vérifier votre navigateur",
+      "description": "Vérification des méthodes de vérification prises en charge par ce navigateur. Si la vérification ne se lance pas, continuez pour voir vos autres méthodes.",
+      "buttonText": "Continuer"
     }
   },
   "mfa-otp": {
@@ -198,72 +563,14 @@
       "tooManyAttempts": "Trop de tentatives. Réessayez plus tard."
     }
   },
-  "login-id": {
-    "login-id": {
-      "emailPlaceholder": "Adresse e-mail",
-      "phonePlaceholder": "Numéro de téléphone"
-    }
-  },
-  "zeroauthy": {
-    "common": {"phone-backoff": "Patientez ${minutes} minutes avant de demander un autre code téléphonique."},
-    "login-passwordless": {
-      "email-description": "Saisissez votre adresse e-mail et nous vous enverrons un code pour vous connecter à ${companyName}.",
-      "sms-description": "Saisissez votre numéro de téléphone et nous vous enverrons un code par SMS pour vous connecter à ${companyName}.",
-      "invalid-email": "Saisissez une adresse e-mail valide.",
-      "invalid-phone": "Saisissez un numéro de téléphone valide, avec l'indicatif du pays (par exemple +14155550123).",
-      "country-not-allowed": "Les numéros de ce pays ne peuvent pas être utilisés ici.",
-      "too-many-sends": "Trop de codes ont été demandés. Patientez avant d'en demander un autre.",
-      "send-failed": "Le code n'a pas pu être envoyé. Réessayez dans un instant."
-    },
-    "phone": {
-      "numberLabel": "Numéro de téléphone (avec indicatif pays)",
-      "phoneCodeLabel": "Code de vérification du téléphone",
-      "emailCodeLabel": "Code de vérification par e-mail",
-      "unableSend": "Impossible d’envoyer le code de vérification",
-      "enterCodes": "Saisissez les codes de vérification et envoyez vos informations",
-      "invalidCode": "Code de vérification invalide",
-      "invalidNumber": "Numéro de téléphone invalide",
-      "switchMethod": "Changer entre SMS et appel vocal",
-      "methodUnavailable": "Mode de réception indisponible",
-      "unableEnroll": "Impossible d’inscrire ce numéro de téléphone",
-      "factorLabel": "Téléphone (SMS ou appel vocal)",
-      "countryLabel": "Pays"
-    },
-    "ciba": {
-      "pageTitle": "Approuver une demande",
-      "title": "Approuver une demande",
-      "description": "${clientName} vous demande d’approuver une connexion.",
-      "bindingLabel": "Code de la demande",
-      "bindingText": "Vérifiez que ce code correspond à celui affiché par l’application avant d’approuver.",
-      "scopesLabel": "Elle recevra",
-      "approveButtonText": "Approuver",
-      "denyButtonText": "Refuser",
-      "approvedTitle": "Demande approuvée",
-      "approvedText": "Vous pouvez fermer cette fenêtre et revenir à l’application.",
-      "deniedTitle": "Demande refusée",
-      "deniedText": "L’application a été informée que vous avez refusé la demande.",
-      "expiredText": "Cette demande a expiré, a déjà reçu une réponse ou n’existe pas.",
-      "wrongUserText": "Connectez-vous avec l’utilisateur concerné par cette demande."
-    },
-    "forms": {
-      "title": "Dites-nous en plus",
-      "required": "Ce champ est obligatoire.",
-      "too_long": "Cette valeur est trop longue.",
-      "too_short": "Cette valeur est trop courte.",
-      "too_small": "Cette valeur est trop petite.",
-      "too_large": "Cette valeur est trop grande.",
-      "invalid_email": "Saisissez une adresse e-mail valide.",
-      "invalid_number": "Saisissez un nombre.",
-      "invalid_url": "Saisissez une URL valide.",
-      "invalid_date": "Saisissez une date valide.",
-      "invalid_option": "Choisissez l’une des options.",
-      "invalid_phone": "Saisissez un numéro de téléphone valide.",
-      "captcha": "Effectuez la vérification.",
-      "unavailable": "Ce champ n’est pas disponible.",
-      "too_many_attempts": "Trop de tentatives. Patientez puis réessayez."
-    }
-  },
   "login-passwordless": {
+    "login-passwordless-email-link": {
+      "pageTitle": "Terminer la connexion",
+      "title": "Terminer la connexion",
+      "description": "Sélectionnez le bouton ci-dessous pour terminer la connexion avec le lien de votre e-mail.",
+      "buttonText": "Se connecter",
+      "logoAltText": "${companyName}"
+    },
     "login-passwordless-email-code": {
       "pageTitle": "Saisissez votre code",
       "title": "Consultez votre messagerie",
@@ -287,6 +594,100 @@
       "editText": "Utiliser un autre numéro",
       "logoAltText": "${companyName}",
       "invalid-code": "Ce code est incorrect ou a expiré. Vérifiez-le ou demandez-en un nouveau."
+    }
+  },
+  "signup-id": {
+    "signup-id": {
+      "title": "Créez votre compte",
+      "description": "Saisissez vos informations pour continuer.",
+      "nameLabel": "Nom complet",
+      "givenNameLabel": "Prénom",
+      "familyNameLabel": "Nom de famille",
+      "nicknameLabel": "Surnom",
+      "buttonText": "Continuer"
+    }
+  },
+  "signup-password": {
+    "signup-password": {
+      "title": "Choisissez un mot de passe",
+      "description": "Créez un mot de passe pour votre compte."
+    }
+  },
+  "passkeys": {
+    "passkey-enrollment": {
+      "title": "Créer une clé d'accès",
+      "description": "Utilisez une clé d'accès pour une connexion plus rapide.",
+      "createButtonText": "Créer une clé d'accès",
+      "usePasswordButtonText": "Créer un mot de passe",
+      "backButtonText": "Retour",
+      "passkey-enrollment-failure": "Nous n'avons pas pu créer votre clé d'accès. Veuillez réessayer.",
+      "continueButtonText": "Continuer sans clé d'accès",
+      "checkboxText": "Attendre 30 jours avant de redemander"
+    },
+    "passkey-enrollment-local": {
+      "title": "Créer une clé d'accès sur cet appareil",
+      "description": "Enregistrez une clé d'accès ici pour votre prochaine connexion.",
+      "createButtonText": "Créer une clé d'accès",
+      "continueButtonText": "Continuer sans clé d'accès",
+      "checkboxText": "Attendre 30 jours avant de redemander"
+    }
+  },
+  "mfa-webauthn": {
+    "mfa-webauthn-roaming-enrollment": {
+      "title": "Ajouter une clé de sécurité",
+      "description": "Connectez votre clé de sécurité et suivez les instructions de votre navigateur.",
+      "buttonText": "Configurer la clé de sécurité",
+      "rememberMeText": "Mémoriser ce navigateur",
+      "tryAnotherMethodText": "Utiliser une autre méthode de vérification"
+    },
+    "mfa-webauthn-roaming-challenge": {
+      "title": "Vérifier avec votre clé de sécurité",
+      "description": "Connectez la clé de sécurité que vous avez enregistrée pour ce site.",
+      "buttonText": "Utiliser la clé de sécurité",
+      "rememberMeText": "Mémoriser ce navigateur",
+      "tryAnotherMethodText": "Utiliser une autre méthode de vérification"
+    },
+    "mfa-webauthn-change-key-nickname": {
+      "title": "Nommez votre authentificateur",
+      "description": "Choisissez un nom de 1 à 20 caractères pour reconnaître cet authentificateur.",
+      "nameLabel": "Nom de l'authentificateur",
+      "buttonText": "Enregistrer le nom",
+      "tryAnotherMethodText": "Utiliser une autre méthode de vérification"
+    },
+    "mfa-webauthn-enrollment-success": {
+      "title": "Authentificateur ajouté",
+      "description": "Votre authentificateur est prêt pour les prochaines vérifications.",
+      "buttonText": "Continuer"
+    },
+    "mfa-webauthn-not-available-error": {
+      "title": "Les clés de sécurité ne sont pas disponibles",
+      "description": "Ce navigateur ne peut pas utiliser de clé de sécurité. Choisissez une autre méthode de vérification ou revenez avec un navigateur compatible.",
+      "tryAnotherMethodText": "Utiliser une autre méthode de vérification"
+    },
+    "mfa-webauthn-error": {
+      "title": "Échec de la vérification par clé de sécurité",
+      "description": "Nous n'avons pas pu vérifier cette clé de sécurité. Réessayez ou utilisez une autre méthode.",
+      "too-many-webauthn-challenge-attempts-error": "Trop de tentatives avec la clé de sécurité. Patientez avant de réessayer.",
+      "tryAnotherMethodText": "Utiliser une autre méthode de vérification",
+      "buttonText": "Réessayer avec la clé de sécurité",
+      "rememberMeText": "Mémoriser ce navigateur"
+    },
+    "mfa-webauthn-platform-enrollment": {
+      "title": "Ajouter la biométrie de l'appareil",
+      "description": "Utilisez cet appareil pour vérifier vos futures connexions.",
+      "continueButtonText": "Continuer",
+      "snoozeEnrollmentButtonText": "Me le rappeler plus tard",
+      "refuseAddingDeviceText": "Pas sur cet appareil",
+      "skipAddingDeviceText": "Pas maintenant",
+      "rememberMeText": "Mémoriser ce navigateur",
+      "tryAnotherMethodText": "Essayer une autre méthode"
+    },
+    "mfa-webauthn-platform-challenge": {
+      "title": "Vérifier avec cet appareil",
+      "description": "Utilisez la biométrie ou le verrouillage de l'écran de votre appareil pour continuer.",
+      "buttonText": "Continuer",
+      "rememberMeText": "Mémoriser ce navigateur",
+      "tryAnotherMethodText": "Essayer une autre méthode"
     }
   }
 }

@@ -16,7 +16,7 @@ test('ui_locales=fr renders a French login page, then login completes', async ({
   await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
   await expect(page.locator('h1')).toHaveText('Connexion à E2E');
   await expect(page.locator('button[type=submit]')).toHaveText('Continuer');
-  await expect(page.locator('label[for=password]')).toHaveText('Password'); // English fallback
+  await expect(page.locator('label[for=password]')).toHaveText('Mot de passe');
   await page.fill('#username', 'alice@e2e.local');
   await page.fill('#password', 'Correct-Horse-Battery-9');
   await page.click('button[type=submit]');

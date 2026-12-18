@@ -599,8 +599,8 @@ func TestLoginPagesFollowUILocales(t *testing.T) {
 	b := e.browser("acme.example.test")
 	rec, state, csrf := b.begin(t, "ui_locales", "fr")
 	body := rec.Body.String()
-	if !strings.Contains(body, `lang="fr"`) || !strings.Contains(body, "Connexion") || !strings.Contains(body, "Email or username") {
-		t.Fatalf("login page not French with English fallback:\n%s", body)
+	if !strings.Contains(body, `lang="fr"`) || !strings.Contains(body, "Connexion") || !strings.Contains(body, "Adresse e-mail ou nom d") {
+		t.Fatalf("login page not in French:\n%s", body)
 	}
 	// A failed login keeps the transaction's language, error included.
 	rec = b.do(t, "POST", "/u/login", url.Values{"state": {state}, "csrf": {csrf}, "username": {"alice@acme.test"}, "password": {"wrong"}})

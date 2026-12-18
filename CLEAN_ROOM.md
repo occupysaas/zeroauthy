@@ -123,6 +123,10 @@ remain off limits (see below).
 - When public sources leave behavior unspecified, resolve it using
   RFC/OpenID semantics and log the decision in `docs/compat/decisions.md`.
 - Known differences from Auth0 are listed in `docs/compatibility.md`.
+- The hosted-page locale catalogs in `internal/i18n/locales/` (`de.json`,
+  `es.json`, `fr.json`, `it.json`, alongside `en.json`) are original
+  translations written for zeroauthy and are not taken from Auth0's
+  localized Universal Login text.
 
 ## Contributor attestation
 
