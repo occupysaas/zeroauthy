@@ -318,6 +318,7 @@ const tr: MessageSchema = {
     groupIDs: "Google grup ID'leri (her satıra bir tane)", idpAttr: "Google Directory özniteliği", save: "Kaydet",
   },
   rbac: {
+    noMatch: "Bu aramayla eşleşen rol yok.",
     myOrgVisible: "Kuruluş yöneticileri bu rolü atayabilir (My Organization API)",
     title: "Roller", back: "Rollere geri dön", create: "Rol oluştur", name: "Rol adı", description: "Açıklama",
     filter: "Rolleri filtrele", empty: "Henüz rol yok", settings: "Ayarlar", permissions: "İzinler", users: "Kullanıcılar",

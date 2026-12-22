@@ -317,6 +317,7 @@ const hr: Translated<MessageSchema> = {
     groupIDs: "ID-evi Google grupa (jedan po retku)", idpAttr: "Atribut Google Directory", save: "Spremi",
   },
   rbac: {
+    noMatch: "Nema uloga koje odgovaraju ovom pretraživanju.",
     myOrgVisible: "Administratori organizacije mogu dodijeliti ovu ulogu (My Organization API)",
     title: "Uloge", back: "Natrag na uloge", create: "Stvori ulogu", name: "Naziv uloge", description: "Opis",
     filter: "Filtriraj uloge", empty: "Još nema uloga", settings: "Postavke", permissions: "Dozvole", users: "Korisnici",

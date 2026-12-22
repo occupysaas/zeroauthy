@@ -317,6 +317,7 @@ const ca: Translated<MessageSchema> = {
     groupIDs: "ID dels grups de Google (un per línia)", idpAttr: "Atribut de Google Directory", save: "Desa",
   },
   rbac: {
+    noMatch: "Cap rol coincideix amb aquesta cerca.",
     myOrgVisible: "Els administradors de l’organització poden assignar aquest rol (My Organization API)",
     title: "Rols", back: "Torna als rols", create: "Crea un rol", name: "Nom del rol", description: "Descripció",
     filter: "Filtra els rols", empty: "Encara no hi ha rols", settings: "Configuració", permissions: "Permisos", users: "Usuaris",

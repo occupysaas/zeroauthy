@@ -317,6 +317,7 @@ const da: Translated<MessageSchema> = {
     groupIDs: "Google-gruppe-ID'er (ét pr. linje)", idpAttr: "Google Directory-attribut", save: "Gem",
   },
   rbac: {
+    noMatch: "Ingen roller matcher denne søgning.",
     myOrgVisible: "Organisationsadministratorer må tildele denne rolle (My Organization API)",
     title: "Roller", back: "Tilbage til roller", create: "Opret rolle", name: "Rollenavn", description: "Beskrivelse",
     filter: "Filtrér roller", empty: "Ingen roller endnu", settings: "Indstillinger", permissions: "Tilladelser", users: "Brugere",

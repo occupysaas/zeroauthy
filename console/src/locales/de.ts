@@ -318,6 +318,7 @@ const de: Translated<MessageSchema> = {
     groupIDs: "Google-Gruppen-IDs (eine pro Zeile)", idpAttr: "Google Directory-Attribut", save: "Speichern",
   },
   rbac: {
+    noMatch: "Keine Rollen entsprechen dieser Suche.",
     myOrgVisible: "Organisationsadministratoren können diese Rolle zuweisen (My Organization API)",
     title: "Rollen", back: "Zurück zu den Rollen", create: "Rolle erstellen", name: "Rollenname", description: "Beschreibung",
     filter: "Rollen filtern", empty: "Noch keine Rollen", settings: "Einstellungen", permissions: "Berechtigungen", users: "Benutzer",

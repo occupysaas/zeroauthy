@@ -268,6 +268,7 @@ const en = {
     groupIDs: 'Google group IDs (one per line)', idpAttr: 'Google Directory attribute', save: 'Save',
   },
   rbac: {
+    noMatch: "No roles match this search.",
     myOrgVisible: 'Organization administrators may assign this role (My Organization API)',
     title: 'Roles', back: 'Back to roles', create: 'Create role', name: 'Role name', description: 'Description',
     filter: 'Filter roles', empty: 'No roles yet', settings: 'Settings', permissions: 'Permissions', users: 'Users',

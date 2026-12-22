@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Spinner from '../../ui/Spinner.vue'
 import LoadingRegion from '../../ui/LoadingRegion.vue'
 import { onBeforeUnmount, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -7,25 +8,20 @@ import { errorMessage, useServices } from '../../context'
 import Banner from '../../ui/Banner.vue'
 import Button from '../../ui/Button.vue'
 import Field from '../../ui/Field.vue'
+import AssignmentPicker from '../roles/AssignmentPicker.vue'
 import Pager from '../roles/Pager.vue'
 const props = defineProps<{ tenant: SystemTenant; user: User }>(),
   { t } = useI18n(),
   { api } = useServices()
 const roles = ref<Role[]>([]),
-  choices = ref<Role[]>([]),
   page = ref(0),
   total = ref(0),
-  choicePage = ref(0),
-  choiceTotal = ref(0),
-  selected = ref(''),
-  filter = ref(''),
   loading = ref(true),
   busy = ref(false),
   error = ref(''),
   actionError = ref('')
 let epoch = 0,
-  seq = 0,
-  choiceSeq = 0
+  seq = 0
 async function load() {
   const mine = ++seq,
     current = epoch
@@ -42,57 +38,37 @@ async function load() {
     if (current === epoch && mine === seq) loading.value = false
   }
 }
-async function loadChoices() {
-  const mine = ++choiceSeq,
-    current = epoch
-  try {
-    const result = await api.listRoles(props.tenant, { page: choicePage.value, per_page: 20, name_filter: filter.value })
-    if (current !== epoch || mine !== choiceSeq) return
-    choices.value = result.roles
-    choiceTotal.value = result.total
-  } catch (e) {
-    if (current === epoch && mine === choiceSeq) actionError.value = errorMessage(e)
-  }
-}
 watch(
   () => [props.tenant.host, props.user.user_id],
   () => {
     ++epoch
     ++seq
-    ++choiceSeq
     page.value = 0
-    choicePage.value = 0
-    selected.value = ''
     roles.value = []
-    choices.value = []
     actionError.value = ''
     busy.value = false
     void load()
-    void loadChoices()
   },
   { immediate: true },
 )
 onBeforeUnmount(() => {
   ++epoch
   ++seq
-  ++choiceSeq
 })
 function goto(next: number) {
   page.value = next
   void load()
 }
-function search() {
-  choicePage.value = 0
-  void loadChoices()
-}
-async function change(method: 'POST' | 'DELETE', id = selected.value) {
+async function change(method: 'POST' | 'DELETE', id: string) {
   if (!id || busy.value) return
   const current = epoch
   busy.value = true
   actionError.value = ''
   try {
     await api.changeUserRoles(props.tenant, props.user.user_id ?? '', method, [id])
-    if (current === epoch) await load()
+    if (current !== epoch) return
+    if (method === 'POST') page.value = 0
+    await load()
   } catch (e) {
     if (current === epoch) actionError.value = t('sentences', { first: errorMessage(e), second: t('rbac.uncertain') })
   } finally {
@@ -106,29 +82,14 @@ async function change(method: 'POST' | 'DELETE', id = selected.value) {
     <Banner v-if="actionError" kind="error"
       >{{ actionError }} <Button @click="load">{{ t('rbac.reload') }}</Button></Banner
     >
-    <section class="card stack">
-      <form class="row field-row" @submit.prevent="search">
-        <Field id="assign-role-filter" :label="t('rbac.roleSearch')"><input id="assign-role-filter" v-model="filter" type="search" /></Field
-        ><Button type="submit">{{ t('rbac.filter') }}</Button>
-      </form>
-      <form class="row field-row" @submit.prevent="change('POST')">
-        <Field id="assign-role" :label="t('rbac.assignRole')"
-          ><select id="assign-role" v-model="selected">
-            <option value="">{{ t('rbac.chooseRole') }}</option>
-            <option v-for="role in choices" :key="role.id" :value="role.id">{{ role.name }}</option>
-          </select></Field
-        ><Button type="submit" :disabled="busy || !selected">{{ t('rbac.assignRole') }}</Button>
-      </form>
-      <Pager
-        v-if="choiceTotal > 20"
-        :page="choicePage"
-        :total="choiceTotal"
-        @change="
-          choicePage = $event;
-          loadChoices()
-        "
-      />
-    </section>
+    <div class="card row field-row">
+      <Field id="assign-role" :label="t('rbac.assignRole')" class="min-w-0 flex-1">
+        <AssignmentPicker id="assign-role" kind="role" :key="JSON.stringify([tenant.host, user.user_id])"
+          :tenant="tenant" :disabled="busy || loading" :assigned="roles.map(role => role.id)"
+          model-value="" @update:model-value="change('POST', $event)" />
+      </Field>
+      <span v-if="busy" class="field-row-action flex min-h-10 items-center"><Spinner size="sm" /></span>
+    </div>
     <Banner v-if="error" kind="error"
       >{{ error }} <Button @click="load">{{ t('retry') }}</Button></Banner
     >

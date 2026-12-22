@@ -318,6 +318,7 @@ const pl: Translated<MessageSchema> = {
     groupIDs: "Identyfikatory grup Google (po jednym w wierszu)", idpAttr: "Atrybut katalogu Google", save: "Zapisz",
   },
   rbac: {
+    noMatch: "Brak ról pasujących do wyszukiwania.",
     myOrgVisible: "Administratorzy organizacji mogą przypisać tę rolę (interfejs API mojej organizacji)",
     title: "Role", back: "Wracając do ról", create: "Utwórz rolę", name: "Nazwa roli", description: "Opis",
     filter: "Filtruj role", empty: "Nie ma jeszcze żadnych ról", settings: "Ustawienia", permissions: "Uprawnienia", users: "Użytkownicy",

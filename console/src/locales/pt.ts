@@ -318,6 +318,7 @@ const pt: Translated<MessageSchema> = {
     groupIDs: "IDs de grupos do Google (um por linha)", idpAttr: "Atributo do Diretório do Google", save: "Salvar",
   },
   rbac: {
+    noMatch: "Nenhuma função corresponde a esta pesquisa.",
     myOrgVisible: "Os administradores da organização podem atribuir esta função (API Minha Organização)",
     title: "Funções", back: "De volta aos papéis", create: "Criar função", name: "Nome da função", description: "Descrição",
     filter: "Filtrar funções", empty: "Ainda não há funções", settings: "Configurações", permissions: "Permissões", users: "Usuários",

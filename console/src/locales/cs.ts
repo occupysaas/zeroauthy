@@ -317,6 +317,7 @@ const cs: Translated<MessageSchema> = {
     groupIDs: "ID skupin Google (jedno na řádek)", idpAttr: "Atribut Google Directory", save: "Uložit",
   },
   rbac: {
+    noMatch: "Hledání neodpovídají žádné role.",
     myOrgVisible: "Správci organizace mohou tuto roli přiřazovat (My Organization API)",
     title: "Role", back: "Zpět na role", create: "Vytvořit roli", name: "Název role", description: "Popis",
     filter: "Filtrovat role", empty: "Zatím žádné role", settings: "Nastavení", permissions: "Oprávnění", users: "Uživatelé",

@@ -318,6 +318,7 @@ const zh: MessageSchema = {
     groupIDs: "Google 组 ID（每行一个）", idpAttr: "Google 目录属性", save: "保存",
   },
   rbac: {
+    noMatch: "没有符合搜索条件的角色。",
     myOrgVisible: "组织管理员可以分配此角色 (My Organization API)",
     title: "角色", back: "回到角色", create: "创建角色", name: "角色名称", description: "描述",
     filter: "过滤角色", empty: "还没有角色", settings: "设置", permissions: "权限", users: "用户",

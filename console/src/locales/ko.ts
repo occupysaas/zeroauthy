@@ -318,6 +318,7 @@ const ko: MessageSchema = {
     groupIDs: "Google 그룹 ID(한 줄에 하나씩)", idpAttr: "Google 디렉토리 속성", save: "저장",
   },
   rbac: {
+    noMatch: "검색 조건과 일치하는 역할이 없습니다.",
     myOrgVisible: "조직 관리자는 이 역할을 할당할 수 있습니다. (My Organization API)",
     title: "역할", back: "역할로 돌아가기", create: "역할 만들기", name: "역할 이름", description: "설명",
     filter: "역할 필터링", empty: "아직 역할이 없습니다.", settings: "설정", permissions: "권한", users: "사용자",

@@ -58,8 +58,8 @@ session.
 - **Header:** the brand (black bar, "authy" in red), the tenant switcher
   (with "Create tenant"), links to the docs and the source, the language
   menu (globe icon) and the account menu (theme, sign out). Below 768px the
-  sidebar moves behind a ☰ menu button in the header (a drawer; Escape or a
-  link closes it); the Docs and Source links move to the bottom of the drawer and
+  ☰ button opens a drawer over the page. Escape, the close button, a tap
+  outside or a section link closes it. Docs and Source move to the bottom and
   the tenant and account chips shorten, so the header never scrolls sideways.
 - **Sidebar:** one list of sections in groups: Home; Applications
   (Applications, APIs); Authentication (Database, Passwordless, Social,
@@ -69,12 +69,12 @@ session.
   domains); Monitoring (Logs, Log streams, Event streams, Actions logs);
   Settings (Tenant settings, Email provider, Phone provider); System (Operators, system tenant
   only). Every section is live. The current section stays marked on its
-  detail and create screens too. Groups start collapsed; each group heading
-  (bold, in red, with a chevron) expands or collapses its group without
-  touching the others, and the group holding the current page always shows.
-  On wide screens the |← button beside Home closes the sidebar
-  and a ☰ button in the header reopens it. The browser remembers
-  both choices. Feature guides: [Actions](actions.md),
+  detail and create screens too. Section headings work as an accordion. Open a
+  group to see its links and close the previous group. Select the same
+  heading again to collapse it. On wide screens the |← button beside Home
+  closes the sidebar so the page can use the full width. The ☰ button in
+  the header reopens it. The browser remembers the sidebar setting and the
+  last group you expanded. Feature guides: [Actions](actions.md),
   [MFA](mfa.md), [passwordless](passwordless.md),
   [phone providers](phone-providers.md), [organizations](organizations.md),
   [roles](rbac.md), [logs](logs.md), [event streams](event-streams.md).

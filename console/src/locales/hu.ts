@@ -317,6 +317,7 @@ const hu: Translated<MessageSchema> = {
     groupIDs: "Google-csoportazonosítók (soronként egy)", idpAttr: "Google Directory-attribútum", save: "Mentés",
   },
   rbac: {
+    noMatch: "Nincs a keresésnek megfelelő szerepkör.",
     myOrgVisible: "A szervezet rendszergazdái hozzárendelhetik ezt a szerepkört (My Organization API)",
     title: "Szerepkörök", back: "Vissza a szerepkörökhöz", create: "Szerepkör létrehozása", name: "Szerepkör neve", description: "Leírás",
     filter: "Szerepkörök szűrése", empty: "Még nincsenek szerepkörök", settings: "Beállítások", permissions: "Engedélyek", users: "Felhasználók",

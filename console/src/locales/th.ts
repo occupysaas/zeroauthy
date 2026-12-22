@@ -317,6 +317,7 @@ const th: Translated<MessageSchema> = {
     groupIDs: "ID กลุ่ม Google (หนึ่งรายการต่อบรรทัด)", idpAttr: "แอตทริบิวต์ Google Directory", save: "บันทึก",
   },
   rbac: {
+    noMatch: "ไม่พบบทบาทที่ตรงกับการค้นหานี้",
     myOrgVisible: "ผู้ดูแลระบบองค์กรสามารถกำหนดบทบาทนี้ได้ (My Organization API)",
     title: "บทบาท", back: "กลับไปยังบทบาท", create: "สร้างบทบาท", name: "ชื่อบทบาท", description: "คำอธิบาย",
     filter: "กรองบทบาท", empty: "ยังไม่มีบทบาท", settings: "การตั้งค่า", permissions: "สิทธิ์", users: "ผู้ใช้",
