@@ -204,6 +204,47 @@ The areas are `identity`, `oauth`, `orgs`, `runtime` and `tenancy`
 ones named. A new suite must be added to an area, or `pkg/storetest`'s own
 test fails.
 
+## Reviewing translations
+
+Run `cd console && npm test -- src/locales/parity.test.ts` after installing
+the console dependencies. The same tests run under `make console`. They use
+only checked-in catalogs. They cover the console and the hosted login, error
+and email messages in `internal/i18n/locales`.
+
+For a side-by-side review, run the following from the repository root,
+substituting the target locale for `es`.
+
+```sh
+cd console
+VITE_REVIEW_TRANSLATIONS=es npm test -- --silent=false src/locales/parity.test.ts > /tmp/review-es.log
+```
+
+Each review row shows the surface, locale, message key, English source and
+translation. Search for the key in the UI or template to see the action a
+reader takes. Have a fluent reviewer check ambiguous words when adding a
+locale or changing a feature. Check the meaning of the whole sentence,
+including negation, time limits and placeholders.
+
+| Context | Intended meaning |
+| --- | --- |
+| Forms and Actions execution | A run of software |
+| Encryption key state | Lifecycle status |
+| Refresh button | Reload displayed data |
+| OAuth scope | Requested or granted access |
+| Security key | A physical authenticator |
+| Token, secret, signing key | A credential, confidential value or cryptographic key, respectively |
+| Claim, grant, realm | An assertion, authorization or authentication domain, respectively |
+
+`console/src/locales/terminology.json` records preferred standalone labels.
+The groups in `parity.test.ts` bind each meaning to specific keys. Add a
+regression example there for confirmed mistranslations. Keep different
+meanings separate, such as a refresh button and a refresh token. Allow
+inflection in sentences and preserve provider brand names.
+
+The tests catch selected known errors and likely English copies. They cannot
+judge every translation. Shared log inventory descriptions are excluded
+from the prose check and review output because they come from one source.
+
 ## Wall-clock checks
 
 A test that asserts something finished within a real-time limit can fail on a

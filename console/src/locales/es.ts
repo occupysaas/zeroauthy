@@ -1556,7 +1556,7 @@ const es: Translated<MessageSchema> = {
     typeSearch: "Buscar tipos de conexión", typeNone: "Ningún tipo de conexión coincide", typePick: "Elija un tipo de conexión para configurarlo.",
     strategies: {
       'google-oauth2': "Google",
-      oauth2: "Custom OAuth 2",
+      oauth2: "OAuth 2 personalizado",
       oidc: "Conexión OpenID",
       okta: "Okta Workforce",
       windowslive: "Cuenta personal de Microsoft",
@@ -1582,7 +1582,7 @@ const es: Translated<MessageSchema> = {
       shopify: "Shopify",
       twitter: "X (Twitter)",
       yahoo: "Yahoo",
-      oauth1: "Custom OAuth 1.0a",
+      oauth1: "OAuth 1.0a personalizado",
       baidu: "Baidu",
       bitly: "Bitly",
       daccount: "d cuenta",
