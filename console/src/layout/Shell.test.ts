@@ -101,6 +101,7 @@ describe('Shell menu drawer', () => {
     await button.trigger('click')
     await flushPromises()
     expect(button.attributes('aria-expanded')).toBe('true')
+    expect(wrapper.get('dialog[open] nav').element).toBe(wrapper.get(nav).element)
     expect(document.activeElement).toBe(wrapper.get(`${nav} a`).element)
 
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
@@ -159,6 +160,20 @@ describe('Shell collapsible groups', () => {
     expect(groupButton(again.wrapper, 'Security').attributes('aria-expanded')).toBe('false')
     expect(window.localStorage.getItem('zeroauthy.console.navGroupsOpen')).toBeNull()
     again.wrapper.unmount()
+  })
+
+  it('switches groups and lets the current group collapse', async () => {
+    const { wrapper } = await mountShell('/t/acme/network-acls')
+    const security = groupButton(wrapper, 'Security')
+    const monitoring = groupButton(wrapper, 'Monitoring')
+    await security.trigger('click')
+    expect(security.attributes('aria-expanded')).toBe('false')
+    await security.trigger('click')
+    await monitoring.trigger('click')
+    expect(security.attributes('aria-expanded')).toBe('false')
+    expect(monitoring.attributes('aria-expanded')).toBe('true')
+    expect(wrapper.findAll(`${nav} h2 button[aria-expanded="true"]`)).toHaveLength(1)
+    wrapper.unmount()
   })
 
   it('ignores the old collapsed-groups preference', async () => {

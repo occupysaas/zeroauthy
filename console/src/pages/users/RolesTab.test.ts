@@ -1,6 +1,6 @@
 import { defineComponent, h, ref } from 'vue'
 import { flushPromises } from '@vue/test-utils'
-import { afterEach, expect, it } from 'vitest'
+import { afterEach, expect, it, vi } from 'vitest'
 import { mountAt } from '../../test/mount'
 import { tenant, type Reply } from '../../test/services'
 import RolesTab from './RolesTab.vue'
@@ -27,8 +27,12 @@ it('assigns and removes roles through user-role endpoints and pages current assi
       body: { roles: assigned ? [{ id: 'rol_1', name: 'Editors', description: '' }] : [], total: assigned ? 21 : 0, start: 0, limit: 20 },
     }
   })
-  await wrapper.get('#assign-role').setValue('rol_1')
-  await wrapper.findAll('form')[1]!.trigger('submit')
+  await wrapper.get('#assign-role').setValue('Edit')
+  await vi.waitFor(() => expect(document.querySelector('[role=option]')?.textContent).toContain('Editors'))
+  expect(calls.some(c => c.method === 'POST')).toBe(false)
+  expect(new URL(calls.at(-1)!.url).searchParams.get('name_filter')).toBe('Edit')
+  expect(wrapper.findAll('button').some(b => b.text() === 'Assign role')).toBe(false)
+  document.querySelector<HTMLElement>('[role=option]')!.click()
   await flushPromises()
   expect(calls.find((c) => c.method === 'POST')!.body).toEqual({ roles: ['rol_1'] })
   await wrapper
@@ -67,21 +71,17 @@ it('discards a late assignment response after changing tenant and keeps the new 
       },
     }
   })
-  await wrapper.get('#assign-role').setValue('rol_1')
-  await wrapper.findAll('form')[1]!.trigger('submit')
+  await wrapper.get('#assign-role').setValue('Old')
+  await vi.waitFor(() => expect(document.querySelector('[role=option]')?.textContent).toContain('Old role'))
+  document.querySelector<HTMLElement>('[role=option]')!.click()
   await flushPromises()
   selected.value = tenant('other')
   await flushPromises()
   finish({ status: 204 })
   await flushPromises()
-  expect(wrapper.text()).toContain('New role')
-  expect(wrapper.text()).not.toContain('Old role')
-  await wrapper.get('#assign-role').setValue('rol_1')
-  expect(
-    wrapper
-      .findAll('button')
-      .find((b) => b.text() === 'Assign role')!
-      .attributes('disabled'),
-  ).toBeUndefined()
+  expect(wrapper.get('#assign-role').attributes('disabled')).toBeUndefined()
+  await wrapper.get('#assign-role').setValue('New')
+  await vi.waitFor(() => expect(document.querySelector('[role=option]')?.textContent).toContain('New role'))
+  expect(document.querySelector('[role=listbox]')?.textContent).not.toContain('Old role')
   wrapper.unmount()
 })

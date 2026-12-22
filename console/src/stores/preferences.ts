@@ -18,9 +18,9 @@ export const usePreferencesStore = defineStore('preferences', {
       saveSidebarCollapsed(v)
     },
 
-    // toggleGroup expands or collapses one sidebar group, leaving the others.
-    toggleGroup(group: string): void {
-      this.openGroups = this.openGroups.includes(group) ? this.openGroups.filter((g) => g !== group) : [...this.openGroups, group]
+    // Keep the existing storage format for older consoles.
+    toggleGroup(group: string, isOpen?: boolean): void {
+      this.openGroups = (isOpen ?? this.openGroups.includes(group)) ? [] : [group]
       saveOpenGroups(this.openGroups)
     },
 

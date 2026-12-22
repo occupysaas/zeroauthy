@@ -317,6 +317,7 @@ const ro: Translated<MessageSchema> = {
     groupIDs: "ID-uri de grup Google (câte unul pe linie)", idpAttr: "Atribut Google Directory", save: "Salvați",
   },
   rbac: {
+    noMatch: "Niciun rol nu corespunde acestei căutări.",
     myOrgVisible: "Administratorii organizației pot atribui acest rol (My Organization API)",
     title: "Roluri", back: "Înapoi la roluri", create: "Creați un rol", name: "Numele rolului", description: "Descriere",
     filter: "Filtrați rolurile", empty: "Nu există încă roluri", settings: "Setări", permissions: "Permisiuni", users: "Utilizatori",

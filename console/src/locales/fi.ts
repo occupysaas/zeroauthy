@@ -317,6 +317,7 @@ const fi: Translated<MessageSchema> = {
     groupIDs: "Google-ryhmätunnukset (yksi rivillä)", idpAttr: "Google Directory -attribuutti", save: "Tallenna",
   },
   rbac: {
+    noMatch: "Hakua vastaavia rooleja ei löytynyt.",
     myOrgVisible: "Organisaation ylläpitäjät voivat määrittää tämän roolin (My Organization API)",
     title: "Roolit", back: "Takaisin rooleihin", create: "Luo rooli", name: "Roolin nimi", description: "Kuvaus",
     filter: "Suodata rooleja", empty: "Ei vielä rooleja", settings: "Asetukset", permissions: "Käyttöoikeudet", users: "Käyttäjät",

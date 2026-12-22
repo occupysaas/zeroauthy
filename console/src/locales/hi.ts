@@ -317,6 +317,7 @@ const hi: Translated<MessageSchema> = {
     groupIDs: "Google समूह ID (प्रत्येक पंक्ति में एक)", idpAttr: "Google Directory विशेषता", save: "सहेजें",
   },
   rbac: {
+    noMatch: "इस खोज से मेल खाने वाली कोई भूमिका नहीं मिली।",
     myOrgVisible: "संगठन व्यवस्थापक यह भूमिका सौंप सकते हैं (My Organization API)",
     title: "भूमिकाएँ", back: "भूमिकाओं पर लौटें", create: "भूमिका बनाएँ", name: "भूमिका का नाम", description: "विवरण",
     filter: "भूमिकाएँ फ़िल्टर करें", empty: "अभी कोई भूमिका नहीं है", settings: "सेटिंग", permissions: "अनुमतियाँ", users: "उपयोगकर्ता",

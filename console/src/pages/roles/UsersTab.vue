@@ -7,6 +7,7 @@ import { errorMessage, useServices } from '../../context'
 import Banner from '../../ui/Banner.vue'
 import Button from '../../ui/Button.vue'
 import Field from '../../ui/Field.vue'
+import AssignmentPicker from './AssignmentPicker.vue'
 import Pager from './Pager.vue'
 const props = defineProps<{ tenant: SystemTenant; roleId: string }>(),
   { t } = useI18n(),
@@ -67,7 +68,12 @@ async function change(method: 'POST' | 'DELETE', id = userID.value) {
   try {
     if (method === 'POST') await api.assignRoleUsers(props.tenant, props.roleId, [id])
     else await api.changeUserRoles(props.tenant, id, 'DELETE', [props.roleId])
-    if (current === epoch) await load()
+    if (current !== epoch) return
+    if (method === 'POST') {
+      userID.value = ''
+      page.value = 0
+    }
+    await load()
   } catch (e) {
     if (current === epoch) actionError.value = t('sentences', { first: errorMessage(e), second: t('rbac.uncertain') })
   } finally {
@@ -81,9 +87,12 @@ async function change(method: 'POST' | 'DELETE', id = userID.value) {
     <Banner v-if="actionError" kind="error"
       >{{ actionError }} <Button @click="load">{{ t('rbac.reload') }}</Button></Banner
     >
-    <form class="card row" @submit.prevent="change('POST')">
-      <Field id="role-user-id" :label="t('rbac.userID')"><input id="role-user-id" v-model="userID" required autocomplete="off" /></Field
-      ><Button type="submit" :disabled="busy || !userID">{{ t('rbac.assignUser') }}</Button>
+    <form class="card flex flex-wrap items-end gap-2" @submit.prevent="change('POST')">
+      <Field id="role-user-search" :label="t('users.search')" class="min-w-0 flex-[1_1_16rem]">
+        <AssignmentPicker id="role-user-search" kind="user" :key="JSON.stringify([tenant.host, roleId])" v-model="userID" :tenant="tenant"
+          :disabled="busy" :assigned="users.map(user => user.user_id)" />
+      </Field>
+      <Button type="submit" variant="primary" :disabled="busy || !userID">{{ t('rbac.assignUser') }}</Button>
     </form>
     <Banner v-if="error" kind="error"
       >{{ error }} <Button @click="load">{{ t('retry') }}</Button></Banner

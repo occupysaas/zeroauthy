@@ -317,6 +317,7 @@ const id: Translated<MessageSchema> = {
     groupIDs: "ID grup Google (satu per baris)", idpAttr: "Atribut Google Directory", save: "Simpan",
   },
   rbac: {
+    noMatch: "Tidak ada peran yang cocok dengan pencarian ini.",
     myOrgVisible: "Administrator organisasi boleh menetapkan peran ini (My Organization API)",
     title: "Peran", back: "Kembali ke peran", create: "Buat peran", name: "Nama peran", description: "Deskripsi",
     filter: "Filter peran", empty: "Belum ada peran", settings: "Pengaturan", permissions: "Izin", users: "Pengguna",

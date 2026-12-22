@@ -318,6 +318,7 @@ const ja: MessageSchema = {
     groupIDs: "Google グループ ID (1 行に 1 つ)", idpAttr: "Google ディレクトリ属性", save: "保存",
   },
   rbac: {
+    noMatch: "検索条件に一致するロールはありません。",
     myOrgVisible: "組織管理者はこの役割を割り当てることができます (My Organization API)",
     title: "ロール", back: "役割に戻る", create: "ロールの作成", name: "役割名", description: "説明",
     filter: "フィルターロール", empty: "まだ役割がありません", settings: "設定", permissions: "権限", users: "ユーザー",

@@ -317,6 +317,7 @@ const uk: Translated<MessageSchema> = {
     groupIDs: "ID груп Google (один на рядок)", idpAttr: "Атрибут Google Directory", save: "Зберегти",
   },
   rbac: {
+    noMatch: "Немає ролей, що відповідають цьому запиту.",
     myOrgVisible: "Адміністратори організації можуть призначати цю роль (My Organization API)",
     title: "Ролі", back: "Назад до ролей", create: "Створити роль", name: "Назва ролі", description: "Опис",
     filter: "Фільтрувати ролі", empty: "Ролей ще немає", settings: "Налаштування", permissions: "Дозволи", users: "Користувачі",

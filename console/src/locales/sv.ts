@@ -318,6 +318,7 @@ const sv: Translated<MessageSchema> = {
     groupIDs: "Google-grupp-id:n (ett per rad)", idpAttr: "Google Directory-attribut", save: "Spara",
   },
   rbac: {
+    noMatch: "Inga roller matchar sökningen.",
     myOrgVisible: "Organisationsadministratörer kan tilldela denna roll (My Organization API)",
     title: "Roller", back: "Tillbaka till rollerna", create: "Skapa roll", name: "Rollnamn", description: "Beskrivning",
     filter: "Filtrera roller", empty: "Inga roller än", settings: "Inställningar", permissions: "Behörigheter", users: "Användare",

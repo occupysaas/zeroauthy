@@ -318,6 +318,7 @@ const nl: Translated<MessageSchema> = {
     groupIDs: "Google-groeps-ID's (één per regel)", idpAttr: "Google Directory-kenmerk", save: "Opslaan",
   },
   rbac: {
+    noMatch: "Geen rollen gevonden voor deze zoekopdracht.",
     myOrgVisible: "Organisatiebeheerders kunnen deze rol toewijzen (Mijn organisatie-API)",
     title: "Rollen", back: "Terug naar rollen", create: "Rol creëren", name: "Rolnaam", description: "Beschrijving",
     filter: "Rollen filteren", empty: "Nog geen rollen", settings: "Instellingen", permissions: "Machtigingen", users: "Gebruikers",

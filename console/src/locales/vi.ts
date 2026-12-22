@@ -317,6 +317,7 @@ const vi: Translated<MessageSchema> = {
     groupIDs: "ID nhóm Google (mỗi dòng một ID)", idpAttr: "Thuộc tính Google Directory", save: "Lưu",
   },
   rbac: {
+    noMatch: "Không có vai trò nào phù hợp với tìm kiếm này.",
     myOrgVisible: "Quản trị viên tổ chức có thể gán vai trò này (My Organization API)",
     title: "Vai trò", back: "Quay lại vai trò", create: "Tạo vai trò", name: "Tên vai trò", description: "Mô tả",
     filter: "Lọc vai trò", empty: "Chưa có vai trò", settings: "Cài đặt", permissions: "Quyền", users: "Người dùng",

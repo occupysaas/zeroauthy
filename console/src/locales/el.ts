@@ -317,6 +317,7 @@ const el: Translated<MessageSchema> = {
     groupIDs: "Αναγνωριστικά ομάδων Google (ένα ανά γραμμή)", idpAttr: "Χαρακτηριστικό Google Directory", save: "Αποθήκευση",
   },
   rbac: {
+    noMatch: "Δεν βρέθηκαν ρόλοι που να ταιριάζουν με αυτήν την αναζήτηση.",
     myOrgVisible: "Οι διαχειριστές οργανισμού μπορούν να αναθέτουν αυτόν τον ρόλο (My Organization API)",
     title: "Ρόλοι", back: "Επιστροφή στους ρόλους", create: "Δημιουργία ρόλου", name: "Όνομα ρόλου", description: "Περιγραφή",
     filter: "Φιλτράρισμα ρόλων", empty: "Δεν υπάρχουν ρόλοι ακόμη", settings: "Ρυθμίσεις", permissions: "Δικαιώματα", users: "Χρήστες",

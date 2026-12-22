@@ -99,7 +99,7 @@ test('an operator manages applications in the console', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'E2E SPA' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Console app' })).toHaveCount(0);
 
-  // 7b. The sidebar: groups start collapsed, expand independently and stay
+  // 7b. The sidebar: groups expand one at a time and stay
   //     expanded across a reload; the sidebar closes and the header's ☰
   //     reopens it.
   const sections = page.getByRole('navigation', { name: 'Sections' });
@@ -115,6 +115,37 @@ test('an operator manages applications in the console', async ({ page }) => {
   await sections.getByRole('button', { name: 'Close sidebar' }).click();
   await expect(sections).toBeHidden();
   await page.reload();
+  await expect(sections).toBeHidden();
+  const originalSize = page.viewportSize();
+  await page.setViewportSize({ width: 1680, height: 900 });
+  const main = page.locator('#main');
+  await expect.poll(() => main.evaluate(el => el.clientWidth === document.documentElement.clientWidth)).toBe(true);
+
+  // The mobile drawer overlays the page even with a collapsed desktop sidebar.
+  await page.setViewportSize({ width: 390, height: 640 });
+  const menu = page.getByRole('button', { name: 'Menu', exact: true });
+  const drawer = page.getByRole('dialog', { name: 'Menu', exact: true });
+  const top = await main.evaluate(el => el.getBoundingClientRect().top);
+  await menu.click();
+  await expect(drawer).toBeVisible();
+  expect(await drawer.evaluate(el => el.matches(':modal'))).toBe(true);
+  expect(await main.evaluate(el => el.getBoundingClientRect().top)).toBe(top);
+  await expect(sections.getByRole('link', { name: 'Home' })).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  expect(await drawer.evaluate(el => el.contains(document.activeElement))).toBe(true);
+  await page.keyboard.press('Escape');
+  await expect(menu).toBeFocused();
+  await menu.click();
+  await page.mouse.click(380, 200);
+  await expect(drawer).toBeHidden();
+  await menu.click();
+  const monitoring = sections.getByRole('button', { name: 'Monitoring', exact: true });
+  await monitoring.click();
+  await expect(security).toHaveAttribute('aria-expanded', 'false');
+  await security.click();
+  await expect(monitoring).toHaveAttribute('aria-expanded', 'false');
+  await page.setViewportSize(originalSize);
+  await expect(drawer).toBeHidden();
   await expect(sections).toBeHidden();
   await page.getByRole('button', { name: 'Open sidebar' }).click();
   await expect(sections).toBeVisible();

@@ -49,12 +49,17 @@ function tip(s: Section): string | undefined {
   return isPlanned(s) ? t('plannedTip', { when: t(plannedWhenKey(s.status)), apis: s.status.api.join(', ') }) : undefined
 }
 
-// Groups start collapsed, expand one at a time and stay as the operator left
-// them; the group holding the current page always shows, so its mark is
-// never hidden.
+// Restore the last expanded group on reload. Navigating to another
+// section reveals its links, but the operator can collapse it afterwards.
 const prefs = usePreferencesStore()
-function groupOpen(g: { group?: string; items: Section[] }): boolean {
-  return !g.group || prefs.openGroups.includes(g.group) || g.items.some((s) => s.key === current.value)
+const activeGroup = computed(() => groups.value.find(g => g.items.some(s => s.key === current.value))?.group)
+const expanded = ref<string | undefined>([...prefs.openGroups].reverse().find(key => groups.value.some(g => g.group === key)) ?? activeGroup.value)
+watch(current, () => {
+  if (activeGroup.value) expanded.value = activeGroup.value
+})
+function toggleGroup(group: string) {
+  prefs.toggleGroup(group, expanded.value === group)
+  expanded.value = prefs.openGroups.at(-1)
 }
 
 // On wide screens the sidebar can be closed; the header's ☰ reopens it.
@@ -72,18 +77,21 @@ async function openSidebar() {
 }
 
 const open = ref(false)
+const drawer = useTemplateRef<HTMLDialogElement>('drawer')
 const button = useTemplateRef<HTMLButtonElement>('menuButton')
 const sidebar = useTemplateRef<HTMLElement>('sidebar')
 
-async function toggle() {
-  open.value = !open.value
-  if (!open.value) return
+async function showDrawer() {
+  open.value = true
   await nextTick()
+  if (!open.value) return
+  drawer.value?.showModal()
   sidebar.value?.querySelector('a')?.focus()
 }
 
 function close() {
   if (!open.value) return
+  drawer.value?.close()
   open.value = false
   button.value?.focus()
 }
@@ -91,8 +99,21 @@ function close() {
 function onKey(e: KeyboardEvent) {
   if (e.key === 'Escape' && !e.defaultPrevented) close()
 }
-onMounted(() => document.addEventListener('keydown', onKey))
-onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
+const wide = window.matchMedia('(min-width: 48rem)')
+function onResize() {
+  if (wide.matches && open.value) {
+    close()
+    nextTick(() => (prefs.sidebarCollapsed ? opener.value : sidebar.value?.querySelector('a'))?.focus())
+  }
+}
+onMounted(() => {
+  document.addEventListener('keydown', onKey)
+  wide.addEventListener('change', onResize)
+})
+onBeforeUnmount(() => {
+  document.removeEventListener('keydown', onKey)
+  wide.removeEventListener('change', onResize)
+})
 watch(() => route.fullPath, close)
 usePageTitle(computed(() => route.path), computed(() => tenant.value?.name))
 </script>
@@ -108,7 +129,7 @@ usePageTitle(computed(() => route.path), computed(() => tenant.value?.name))
       aria-controls="sections-nav"
       :aria-expanded="open"
       :aria-label="t('menu')"
-      @click="toggle"
+      @click="showDrawer"
     >
       ☰
     </button>
@@ -136,30 +157,56 @@ usePageTitle(computed(() => route.path), computed(() => tenant.value?.name))
     <AccountMenu />
   </header>
   <div class="flex min-h-[calc(100vh-3.5rem)] max-md:flex-col">
-    <nav
+    <component
+      :is="open ? 'dialog' : 'div'"
       v-if="tenant"
-      id="sections-nav"
-      ref="sidebar"
-      class="w-56 shrink-0 border-r-[3px] border-rule px-2 py-4 max-md:w-auto max-md:border-r-0 max-md:border-b-[3px]"
-      :class="{ 'max-md:hidden': !open, 'md:hidden': prefs.sidebarCollapsed }"
-      :aria-label="t('navSections')"
+      ref="drawer"
+      :class="open ? 'sidebar-drawer' : 'contents'"
+      :aria-label="open ? t('menu') : undefined"
+      @cancel.prevent="close"
+      @click.self="close"
     >
-      <ul class="m-0 grid list-none gap-0.5 p-0">
-        <template v-for="(g, i) in groups" :key="g.group ?? ''">
-          <li v-if="g.group">
-            <h2 class="m-0 mt-3">
-              <button
-                type="button"
-                class="flex w-full cursor-pointer items-center gap-2 border-0 bg-transparent px-3 py-1.5 text-left text-xs font-bold tracking-widest text-accent uppercase hover:bg-active"
-                :aria-expanded="groupOpen(g)"
-                :aria-controls="'nav-group-' + i"
-                @click="prefs.toggleGroup(g.group)"
-              ><span class="flex-1">{{ t(g.group) }}</span><svg aria-hidden="true" class="size-3 shrink-0 transition-transform" :class="{ '-rotate-90': !groupOpen(g) }" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" /></svg></button>
-            </h2>
-            <ul v-show="groupOpen(g)" :id="'nav-group-' + i" class="m-0 grid list-none gap-0.5 p-0">
-              <li v-for="s in g.items" :key="s.key">
+      <nav
+        id="sections-nav"
+        ref="sidebar"
+        class="w-56 shrink-0 border-r-[3px] border-rule px-2 py-4 max-md:min-h-full max-md:w-full max-md:border-r-0"
+        :class="{ 'max-md:hidden': !open, 'md:hidden': prefs.sidebarCollapsed }"
+        :aria-label="t('navSections')"
+      >
+        <ul class="m-0 grid list-none gap-0.5 p-0">
+          <template v-for="(g, i) in groups" :key="g.group ?? ''">
+            <li v-if="g.group">
+              <h2 class="m-0 mt-1">
+                <button
+                  type="button"
+                  class="flex w-full cursor-pointer items-center gap-2 border-0 bg-transparent min-h-11 px-3 py-2 text-left text-xs font-bold tracking-widest text-accent uppercase hover:bg-active"
+                  :aria-expanded="expanded === g.group"
+                  :aria-controls="'nav-group-' + i"
+                  @click="toggleGroup(g.group)"
+                ><span class="flex-1">{{ t(g.group) }}</span><svg aria-hidden="true" class="size-3 shrink-0 motion-safe:transition-transform" :class="{ '-rotate-90': expanded !== g.group }" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" /></svg></button>
+              </h2>
+              <ul v-show="expanded === g.group" :id="'nav-group-' + i" class="m-0 grid list-none gap-0.5 pl-2">
+                <li v-for="s in g.items" :key="s.key">
+                  <RouterLink
+                    class="flex items-center gap-2 border-l-[3px] border-transparent px-3 py-2 font-bold text-text no-underline hover:bg-active aria-[current=page]:border-accent aria-[current=page]:bg-active"
+                    @click="close"
+                    :to="{ name: s.key, params: { tenant: tenant.name } }"
+                    :class="{ 'border-accent bg-active': s.key === current }"
+                    :title="tip(s)"
+                    active-class=""
+                    exact-active-class="active"
+                  >
+                    <span>{{ t(s.label) }}</span>
+                    <Tag v-if="isPlanned(s)">{{ t('planned') }}</Tag>
+                  </RouterLink>
+                </li>
+              </ul>
+            </li>
+            <template v-else>
+              <li v-for="s in g.items" :key="s.key" class="flex items-stretch">
                 <RouterLink
-                  class="flex items-center gap-2 border-l-[3px] border-transparent px-3 py-2 font-bold text-text no-underline hover:bg-active aria-[current=page]:border-accent aria-[current=page]:bg-active"
+                  @click="close"
+                  class="flex flex-1 items-center gap-2 border-l-[3px] border-transparent px-3 py-2 font-bold text-text no-underline hover:bg-active aria-[current=page]:border-accent aria-[current=page]:bg-active"
                   :to="{ name: s.key, params: { tenant: tenant.name } }"
                   :class="{ 'border-accent bg-active': s.key === current }"
                   :title="tip(s)"
@@ -169,44 +216,30 @@ usePageTitle(computed(() => route.path), computed(() => tenant.value?.name))
                   <span>{{ t(s.label) }}</span>
                   <Tag v-if="isPlanned(s)">{{ t('planned') }}</Tag>
                 </RouterLink>
+                <button
+                  v-if="s.key === 'home'"
+                  type="button"
+                  class="flex cursor-pointer items-center rounded border-0 bg-transparent px-2.5 text-text hover:bg-active max-md:min-w-11 max-md:justify-center"
+                  aria-controls="sections-nav"
+                  aria-expanded="true"
+                  :aria-label="t('sidebar.collapse')"
+                  :title="t('sidebar.collapse')"
+                  @click="open ? close() : closeSidebar()"
+                >
+                  <span v-if="open" aria-hidden="true" class="text-2xl">×</span>
+                  <svg v-else aria-hidden="true" class="size-4 shrink-0" viewBox="0 0 16 16"><path d="M2 3v10M14 8H5M9 4L5 8l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </button>
               </li>
-            </ul>
-          </li>
-          <template v-else>
-            <li v-for="s in g.items" :key="s.key" class="flex items-stretch">
-              <RouterLink
-                class="flex flex-1 items-center gap-2 border-l-[3px] border-transparent px-3 py-2 font-bold text-text no-underline hover:bg-active aria-[current=page]:border-accent aria-[current=page]:bg-active"
-                :to="{ name: s.key, params: { tenant: tenant.name } }"
-                :class="{ 'border-accent bg-active': s.key === current }"
-                :title="tip(s)"
-                active-class=""
-                exact-active-class="active"
-              >
-                <span>{{ t(s.label) }}</span>
-                <Tag v-if="isPlanned(s)">{{ t('planned') }}</Tag>
-              </RouterLink>
-              <button
-                v-if="s.key === 'home'"
-                type="button"
-                class="flex cursor-pointer items-center rounded border-0 bg-transparent px-2.5 text-text hover:bg-active max-md:hidden"
-                aria-controls="sections-nav"
-                aria-expanded="true"
-                :aria-label="t('sidebar.collapse')"
-                :title="t('sidebar.collapse')"
-                @click="closeSidebar"
-              >
-                <svg aria-hidden="true" class="size-4 shrink-0" viewBox="0 0 16 16"><path d="M2 3v10M14 8H5M9 4L5 8l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              </button>
-            </li>
+            </template>
           </template>
-        </template>
-        <li class="mt-4 border-t border-rule pt-2 md:hidden">
-          <a class="block px-3 py-2 font-bold text-text no-underline hover:bg-active" :href="docsTreeURL()" target="_blank" rel="noopener noreferrer">{{ t('docs') }}</a>
-          <a class="block px-3 py-2 font-bold text-text no-underline hover:bg-active" :href="sourceURL" target="_blank" rel="noopener noreferrer">{{ t('source') }}</a>
-        </li>
-      </ul>
-    </nav>
-    <main id="main" tabindex="-1" class="max-w-6xl min-w-0 flex-1 px-8 py-6 focus:outline-none max-md:p-4">
+          <li class="mt-4 border-t border-rule pt-2 md:hidden">
+            <a class="block px-3 py-2 font-bold text-text no-underline hover:bg-active" :href="docsTreeURL()" target="_blank" rel="noopener noreferrer">{{ t('docs') }}</a>
+            <a class="block px-3 py-2 font-bold text-text no-underline hover:bg-active" :href="sourceURL" target="_blank" rel="noopener noreferrer">{{ t('source') }}</a>
+          </li>
+        </ul>
+      </nav>
+    </component>
+    <main id="main" tabindex="-1" class="min-w-0 flex-1 px-8 py-6 focus:outline-none max-md:p-4">
       <Spinner v-if="!tenants.loaded" size="lg" data-testid="shell-loading" />
       <RouterView />
     </main>

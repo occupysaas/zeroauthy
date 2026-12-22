@@ -317,6 +317,7 @@ const sk: Translated<MessageSchema> = {
     groupIDs: "ID skupín Google (jedno na riadok)", idpAttr: "Atribút Google Directory", save: "Uložiť",
   },
   rbac: {
+    noMatch: "Vyhľadávaniu nezodpovedajú žiadne roly.",
     myOrgVisible: "Správcovia organizácie môžu priraďovať túto rolu (My Organization API)",
     title: "Roly", back: "Späť na roly", create: "Vytvoriť rolu", name: "Názov roly", description: "Popis",
     filter: "Filtrovať roly", empty: "Zatiaľ žiadne roly", settings: "Nastavenia", permissions: "Oprávnenia", users: "Používatelia",

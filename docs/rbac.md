@@ -10,6 +10,15 @@ Roles and Permissions tabs. A permission inherited from a role is removed by
 changing the role or membership; deleting a direct assignment leaves inherited
 sources in place.
 
+To add a user, open the role’s **Users** tab and start typing a name or
+email address. Select a match and choose **Assign user**. Check the user ID
+in the suggestions if two accounts have similar names. The search shows up
+to ten matches, so type a longer prefix to narrow the results.
+
+From a user’s **Roles** tab, type part of the role name in **Assign role**.
+Click a result or highlight it with the arrow keys and press Enter. Selecting
+the role assigns it immediately. Typing alone does not change membership.
+
 ## Scope and permissions claims
 
 For an API with RBAC enabled, the access token's `scope` contains requested API

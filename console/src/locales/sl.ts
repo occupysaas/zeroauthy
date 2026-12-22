@@ -317,6 +317,7 @@ const sl: Translated<MessageSchema> = {
     groupIDs: "ID-ji skupin Google (po eden na vrstico)", idpAttr: "Atribut Google Directory", save: "Shrani",
   },
   rbac: {
+    noMatch: "Nobena vloga ne ustreza temu iskanju.",
     myOrgVisible: "Skrbniki organizacije lahko dodelijo to vlogo (My Organization API)",
     title: "Vloge", back: "Nazaj na vloge", create: "Ustvari vlogo", name: "Ime vloge", description: "Opis",
     filter: "Filtriraj vloge", empty: "Vlog še ni", settings: "Nastavitve", permissions: "Dovoljenja", users: "Uporabniki",

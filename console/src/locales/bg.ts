@@ -317,6 +317,7 @@ const bg: Translated<MessageSchema> = {
     groupIDs: "ID на групите в Google (по един на ред)", idpAttr: "Атрибут от Google Directory", save: "Записване",
   },
   rbac: {
+    noMatch: "Няма роли, съответстващи на това търсене.",
     myOrgVisible: "Администраторите на организации могат да присвояват тази роля (My Organization API)",
     title: "Роли", back: "Назад към ролите", create: "Създаване на роля", name: "Име на ролята", description: "Описание",
     filter: "Филтриране на роли", empty: "Все още няма роли", settings: "Настройки", permissions: "Разрешения", users: "Потребители",
