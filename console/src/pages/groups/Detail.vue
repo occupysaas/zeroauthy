@@ -9,6 +9,7 @@ import { errorMessage, useServices, useTenant } from '../../context'
 import Banner from '../../ui/Banner.vue'
 import RouteModal from '../../ui/RouteModal.vue'
 import Button from '../../ui/Button.vue'
+import AssignmentPicker from '../roles/AssignmentPicker.vue'
 import Field from '../../ui/Field.vue'
 import ConfirmDialog from '../../ui/ConfirmDialog.vue'
 const { t } = useI18n(),
@@ -159,9 +160,12 @@ async function remove() {
           <Button v-if="next" class="mt-3" :disabled="busy" @click="more">{{ t('groups.more') }}</Button></TabsContent
         ><TabsContent value="roles">
           <p class="muted">{{ t('groups.rolesHint') }} {{ t('rbac.expiry') }}</p>
-          <form class="card row" @submit.prevent="changeRole('POST', roleID)">
-            <Field id="group-role-id" :label="t('groups.roleID')"><input id="group-role-id" v-model="roleID" required autocomplete="off" /></Field
-            ><Button type="submit" :disabled="busy || !roleID">{{ t('groups.assignRole') }}</Button>
+          <form class="card flex flex-wrap items-end gap-2" @submit.prevent="changeRole('POST', roleID)">
+            <Field id="group-role-id" :label="t('rbac.name')" class="min-w-0 flex-[1_1_16rem]">
+              <AssignmentPicker id="group-role-id" kind="role" :key="JSON.stringify([tenant.host, group.id])"
+                v-model="roleID" :tenant="tenant" :disabled="busy" :assigned="roles.map(r => r.id)" />
+            </Field>
+            <Button type="submit" :disabled="busy || !roleID">{{ t('groups.assignRole') }}</Button>
           </form>
           <p v-if="roles.length === 0" class="card empty">{{ t('groups.noRoles') }}</p>
           <table v-else class="data">

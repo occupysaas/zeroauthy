@@ -246,6 +246,7 @@ const id: Translated<MessageSchema> = {
   },
   next: "Berikutnya", previous: "Sebelumnya",
   orgs: {
+    noMatch: "Tidak ada hasil yang cocok.",
     legacySearch: "Pencarian tidak tersedia dengan penyedia penyimpanan ini. Anda dapat menelusuri organisasi per halaman.",
     connectionEnabled: "Diaktifkan untuk masuk", localConnectionName: "Nama koneksi organisasi", delegationHint: "Hanya disimpan: tingkat delegasi ini menjelaskan akses yang dimaksud. Pengaturan ini tidak memberikan izin atau memberlakukan administrasi terdelegasi.", organization_access_level: "Tingkat delegasi organisasi", organization_member_access_level: "Tingkat delegasi anggota", level_none: "Tidak ada", level_readonly: "Hanya baca", level_limited: "Terbatas", level_full: "Penuh", legacyConnections: "Penyedia penyimpanan ini hanya mendukung koneksi aktif. Nama koneksi dan pengaturan delegasi tidak tersedia.",
     invitations: "Undangan", applications: "Aplikasi", apiGrants: "Grant API", discoveryDomains: "Domain Penemuan",

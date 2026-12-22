@@ -6,6 +6,7 @@ import type { Role, SystemTenant } from '../../api/client'
 import { useServices } from '../../context'
 import Banner from '../../ui/Banner.vue'
 import Button from '../../ui/Button.vue'
+import AssignmentPicker from '../roles/AssignmentPicker.vue'
 import Field from '../../ui/Field.vue'
 import Pager from '../roles/Pager.vue'
 import { usePanel } from './context'
@@ -15,12 +16,15 @@ const { loaded, loading, error, busy, reloadRequired, load, change } = usePanel(
 function goto(next: number) { page.value = next; void load() }
 function assign(method: 'POST' | 'DELETE', id = roleId.value) {
   if (!id || (method === 'POST' && total.value >= 50)) return
-  void change(() => api.changeOrganizationMemberRoles(props.tenant, props.organizationId, props.userId, method, [id]))
+  void change(() => api.changeOrganizationMemberRoles(props.tenant, props.organizationId, props.userId, method, [id]), async () => { roleId.value = ''; await load() })
 }
 </script>
 <template>
   <div class="stack"><p>{{ t('orgs.roleLimit') }}</p><Banner v-if="error" kind="error">{{ error }} <Button :disabled="busy" @click="load">{{ t('retry') }}</Button></Banner><Banner v-if="reloadRequired" kind="error">{{ t('orgs.uncertain') }}</Banner>
-    <form class="row field-row" @submit.prevent="assign('POST')"><Field id="organization-role-id" :label="t('orgs.roleID')"><input id="organization-role-id" v-model="roleId" required /></Field><Button type="submit" :disabled="busy || reloadRequired || !roleId || total >= 50">{{ t('orgs.assignRole') }}</Button></form>
+    <form class="row field-row" @submit.prevent="assign('POST')"><Field id="organization-role-id" :label="t('rbac.name')" class="min-w-0 flex-[1_1_16rem]">
+        <AssignmentPicker id="organization-role-id" kind="role" :key="JSON.stringify([tenant.host, organizationId, userId])" :tenant="tenant"
+          :disabled="busy || loading || reloadRequired || total >= 50" v-model="roleId" :assigned="roles.map(r => r.id)" />
+      </Field><Button type="submit" :disabled="busy || reloadRequired || !roleId || total >= 50">{{ t('orgs.assignRole') }}</Button></form>
     <LoadingRegion :loading="loading" :loaded="loaded"><p v-if="!roles.length">{{ t('orgs.noRoles') }}</p><div v-for="role in roles" :key="role.id" class="row"><span>{{ role.name }}</span><code>{{ role.id }}</code><Button variant="danger" :disabled="busy || reloadRequired" @click="assign('DELETE', role.id)">{{ t('orgs.removeRole') }}</Button></div><Pager :page="page" :total="total" :busy="busy" @change="goto" /></LoadingRegion>
   </div>
 </template>

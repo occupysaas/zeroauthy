@@ -247,6 +247,7 @@ const zh: MessageSchema = {
   },
   next: "下一步", previous: "上一页",
   orgs: {
+    noMatch: "未找到匹配项。",
     legacySearch: "此存储提供商无法进行搜索。您可以按页面浏览组织。",
     connectionEnabled: "已启用登录", localConnectionName: "组织连接名称", delegationHint: "仅存储：这些委派级别描述了预期的访问权限。他们不授予权限或强制执行委派管理。", organization_access_level: "组织授权级别", organization_member_access_level: "成员委派级别", level_none: "无", level_readonly: "只读", level_limited: "受限", level_full: "完全", legacyConnections: "此存储提供程序仅支持已启用的连接。连接名称和委派设置不可用。",
     invitations: "邀请函", applications: "应用程序", apiGrants: "API 授权", discoveryDomains: "发现域",

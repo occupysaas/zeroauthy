@@ -247,6 +247,7 @@ const ja: MessageSchema = {
   },
   next: "次へ", previous: "前へ",
   orgs: {
+    noMatch: "一致する項目はありません。",
     legacySearch: "このストレージ プロバイダーでは検索は利用できません。組織をページごとに参照できます。",
     connectionEnabled: "ログイン可能", localConnectionName: "組織接続名", delegationHint: "保存のみ: これらの委任レベルは、意図されたアクセスを記述します。権限を付与したり、委任された管理を強制したりすることはありません。", organization_access_level: "組織の委任レベル", organization_member_access_level: "メンバーの委任レベル", level_none: "なし", level_readonly: "読み取り専用", level_limited: "限定", level_full: "フル", legacyConnections: "このストレージ プロバイダーは、有効な接続のみをサポートします。接続名と委任設定は使用できません。",
     invitations: "招待状", applications: "アプリケーション", apiGrants: "API 認可", discoveryDomains: "ディスカバリードメイン",

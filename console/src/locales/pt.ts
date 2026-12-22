@@ -247,6 +247,7 @@ const pt: Translated<MessageSchema> = {
   },
   next: "Próximo", previous: "Anterior",
   orgs: {
+    noMatch: "Nenhum resultado encontrado.",
     legacySearch: "A pesquisa não está disponível com este provedor de armazenamento. Você pode navegar pelas organizações por página.",
     connectionEnabled: "Habilitado para login", localConnectionName: "Nome da conexão da organização", delegationHint: "Somente armazenado: esses níveis de delegação descrevem o acesso pretendido. Eles não concedem permissões nem impõem administração delegada.", organization_access_level: "Nível de delegação da organização", organization_member_access_level: "Nível de delegação de membros", level_none: "Nenhum", level_readonly: "Somente leitura", level_limited: "Limitado", level_full: "Completo", legacyConnections: "Este provedor de armazenamento oferece suporte apenas a conexões habilitadas. Os nomes das conexões e as configurações de delegação não estão disponíveis.",
     invitations: "Convites", applications: "Aplicativos", apiGrants: "Concessões de API", discoveryDomains: "Domínios de descoberta",

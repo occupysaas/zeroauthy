@@ -246,6 +246,7 @@ const fi: Translated<MessageSchema> = {
   },
   next: "Seuraava", previous: "Edellinen",
   orgs: {
+    noMatch: "Ei osumia.",
     legacySearch: "Haku ei ole käytettävissä tällä tallennuspalveluntarjoajalla. Voit selata organisaatioita sivuittain.",
     connectionEnabled: "Sallittu kirjautumiseen", localConnectionName: "Organisaatioyhteyden nimi", delegationHint: "Vain tallennettu: nämä delegointitasot kuvaavat tarkoitettua käyttöoikeutta. Ne eivät myönnä oikeuksia tai toteuta delegoitua hallintaa.", organization_access_level: "Organisaation delegointitaso", organization_member_access_level: "Jäsenen delegointitaso", level_none: "Ei mitään", level_readonly: "Vain luku", level_limited: "Rajoitettu", level_full: "Täysi", legacyConnections: "Tämä tallennuspalveluntarjoaja tukee vain käyttöönotettuja yhteyksiä. Yhteysnimet ja delegointiasetukset eivät ole käytettävissä.",
     invitations: "Kutsut", applications: "Sovellukset", apiGrants: "API-valtuutukset", discoveryDomains: "Tunnistustoimialueet",

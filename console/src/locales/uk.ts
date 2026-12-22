@@ -246,6 +246,7 @@ const uk: Translated<MessageSchema> = {
   },
   next: "Далі", previous: "Назад",
   orgs: {
+    noMatch: "Збігів не знайдено.",
     legacySearch: "Пошук недоступний із цим постачальником сховища. Ви можете переглядати організації посторінково.",
     connectionEnabled: "Увімкнено для входу", localConnectionName: "Назва підключення організації", delegationHint: "Лише зберігається: ці рівні делегування описують передбачуваний доступ. Вони не надають дозволів і не забезпечують делегованого адміністрування.", organization_access_level: "Рівень делегування організації", organization_member_access_level: "Рівень делегування учасника", level_none: "Немає", level_readonly: "Лише читання", level_limited: "Обмежений", level_full: "Повний", legacyConnections: "Цей постачальник сховища підтримує лише ввімкнені підключення. Назви підключень і налаштування делегування недоступні.",
     invitations: "Запрошення", applications: "Застосунки", apiGrants: "Надання доступу API", discoveryDomains: "Домени виявлення",

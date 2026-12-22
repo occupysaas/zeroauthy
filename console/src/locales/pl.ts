@@ -247,6 +247,7 @@ const pl: Translated<MessageSchema> = {
   },
   next: "Następny", previous: "Poprzedni",
   orgs: {
+    noMatch: "Brak wyników.",
     legacySearch: "Wyszukiwanie jest niedostępne u tego dostawcy pamięci masowej. Możesz przeglądać organizacje według stron.",
     connectionEnabled: "Włączono możliwość logowania", localConnectionName: "Nazwa połączenia organizacji", delegationHint: "Tylko przechowywane: te poziomy delegowania opisują zamierzony dostęp. Nie przyznają uprawnień ani nie wymuszają delegowanej administracji.", organization_access_level: "Poziom delegacji organizacji", organization_member_access_level: "Poziom delegacji członkowskiej", level_none: "Żadne", level_readonly: "Tylko do odczytu", level_limited: "Ograniczona", level_full: "Pełny", legacyConnections: "Ten dostawca pamięci masowej obsługuje tylko włączone połączenia. Nazwy połączeń i ustawienia delegowania są niedostępne.",
     invitations: "Zaproszenia", applications: "Aplikacje", apiGrants: "Dotacje API", discoveryDomains: "Domeny odkrywcze",

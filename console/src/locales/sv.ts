@@ -247,6 +247,7 @@ const sv: Translated<MessageSchema> = {
   },
   next: "Nästa", previous: "Föregående",
   orgs: {
+    noMatch: "Inga träffar.",
     legacySearch: "Sökning är inte tillgänglig med denna lagringsleverantör. Du kan bläddra bland organisationer efter sida.",
     connectionEnabled: "Aktiverad för inloggning", localConnectionName: "Organisationens anslutningsnamn", delegationHint: "Endast lagrad: dessa delegeringsnivåer beskriver avsedd åtkomst. De ger inte tillstånd eller upprätthåller delegerad administration.", organization_access_level: "Organisationsdelegationsnivå", organization_member_access_level: "Medlemsdelegationsnivå", level_none: "Inga", level_readonly: "Endast läs", level_limited: "Begränsad", level_full: "Full", legacyConnections: "Denna lagringsleverantör stöder endast aktiverade anslutningar. Anslutningsnamn och delegeringsinställningar är inte tillgängliga.",
     invitations: "Inbjudningar", applications: "Applikationer", apiGrants: "API-bidrag", discoveryDomains: "Discovery Domains",

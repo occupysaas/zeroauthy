@@ -246,6 +246,7 @@ const da: Translated<MessageSchema> = {
   },
   next: "Næste", previous: "Forrige",
   orgs: {
+    noMatch: "Ingen resultater.",
     legacySearch: "Søgning er utilgængelig med denne lagerudbyder. De kan gennemse organisationer sidevis.",
     connectionEnabled: "Aktiveret til login", localConnectionName: "Organisationsforbindelsens navn", delegationHint: "Kun gemt: disse delegeringsniveauer beskriver tilsigtet adgang. De giver ikke tilladelser eller håndhæver delegeret administration.", organization_access_level: "Organisationens delegeringsniveau", organization_member_access_level: "Medlemmets delegeringsniveau", level_none: "Ingen", level_readonly: "Skrivebeskyttet", level_limited: "Begrænset", level_full: "Fuld", legacyConnections: "Denne lagerudbyder understøtter kun aktiverede forbindelser. Forbindelsesnavne og delegeringsindstillinger er utilgængelige.",
     invitations: "Invitationer", applications: "Applikationer", apiGrants: "API-tildelinger", discoveryDomains: "Registreringsdomæner",

@@ -246,6 +246,7 @@ const hi: Translated<MessageSchema> = {
   },
   next: "अगला", previous: "पिछला",
   orgs: {
+    noMatch: "कोई मिलान नहीं मिला।",
     legacySearch: "इस स्टोरेज प्रदाता में खोज अनुपलब्ध है। आप पृष्ठ के अनुसार संगठन देख सकते हैं।",
     connectionEnabled: "लॉगिन के लिए सक्षम", localConnectionName: "संगठन कनेक्शन नाम", delegationHint: "केवल संग्रहीत: ये प्रत्यायोजन स्तर इच्छित पहुँच बताते हैं। ये अनुमति नहीं देते और न ही प्रत्यायोजित प्रशासन लागू करते हैं।", organization_access_level: "संगठन प्रत्यायोजन स्तर", organization_member_access_level: "सदस्य प्रत्यायोजन स्तर", level_none: "कोई नहीं", level_readonly: "केवल पढ़ने योग्य", level_limited: "सीमित", level_full: "पूर्ण", legacyConnections: "यह स्टोरेज प्रदाता केवल सक्षम कनेक्शन का समर्थन करता है। कनेक्शन नाम और प्रत्यायोजन सेटिंग अनुपलब्ध हैं।",
     invitations: "आमंत्रण", applications: "एप्लिकेशन", apiGrants: "API ग्रांट", discoveryDomains: "खोज डोमेन",

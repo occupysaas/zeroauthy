@@ -246,6 +246,7 @@ const bg: Translated<MessageSchema> = {
   },
   next: "Напред", previous: "Назад",
   orgs: {
+    noMatch: "Няма съвпадения.",
     legacySearch: "Търсенето не е достъпно с този доставчик на хранилище. Можете да разглеждате организациите по страници.",
     connectionEnabled: "Активирано за вход", localConnectionName: "Име на връзката в организацията", delegationHint: "Само се съхранява: тези нива на делегиране описват предвидения достъп. Те не предоставят разрешения и не налагат делегирано администриране.", organization_access_level: "Ниво на делегиране за организацията", organization_member_access_level: "Ниво на делегиране за член", level_none: "Няма", level_readonly: "Само за четене", level_limited: "Ограничено", level_full: "Пълно", legacyConnections: "Този доставчик на хранилище поддържа само активирани връзки. Имената на връзките и настройките за делегиране са недостъпни.",
     invitations: "Покани", applications: "Приложения", apiGrants: "Предоставяния на API", discoveryDomains: "Домейни за откриване",

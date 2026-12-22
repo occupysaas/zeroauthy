@@ -246,6 +246,7 @@ const ro: Translated<MessageSchema> = {
   },
   next: "Următorul", previous: "Anteriorul",
   orgs: {
+    noMatch: "Nu s-au găsit rezultate.",
     legacySearch: "Căutarea este indisponibilă cu acest furnizor de stocare. Puteți răsfoi organizațiile pe pagini.",
     connectionEnabled: "Activată pentru autentificare", localConnectionName: "Numele conexiunii organizației", delegationHint: "Doar stocate: aceste niveluri de delegare descriu accesul intenționat. Nu acordă permisiuni și nu impun administrarea delegată.", organization_access_level: "Nivelul de delegare al organizației", organization_member_access_level: "Nivelul de delegare al membrului", level_none: "Niciunul", level_readonly: "Doar citire", level_limited: "Limitat", level_full: "Complet", legacyConnections: "Acest furnizor de stocare acceptă numai conexiunile activate. Numele conexiunilor și setările de delegare sunt indisponibile.",
     invitations: "Invitații", applications: "Aplicații", apiGrants: "Autorizări API", discoveryDomains: "Domenii de descoperire",

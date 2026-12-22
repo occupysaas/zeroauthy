@@ -247,6 +247,7 @@ const ko: MessageSchema = {
   },
   next: "다음", previous: "이전",
   orgs: {
+    noMatch: "일치하는 항목이 없습니다.",
     legacySearch: "이 저장소 제공업체에서는 검색을 사용할 수 없습니다. 페이지별로 조직을 찾아볼 수 있습니다.",
     connectionEnabled: "로그인이 활성화되었습니다.", localConnectionName: "조직 연결 이름", delegationHint: "저장 전용: 이러한 위임 수준은 의도된 액세스를 설명합니다. 권한을 부여하거나 위임된 관리를 시행하지 않습니다.", organization_access_level: "조직 위임 수준", organization_member_access_level: "회원 위임 수준", level_none: "없음", level_readonly: "읽기 전용", level_limited: "제한적", level_full: "전체", legacyConnections: "이 스토리지 제공자는 활성화된 연결만 지원합니다. 연결 이름 및 위임 설정을 사용할 수 없습니다.",
     invitations: "초대장", applications: "애플리케이션", apiGrants: "API 권한 부여", discoveryDomains: "검색 도메인",

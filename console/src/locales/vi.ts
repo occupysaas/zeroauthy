@@ -246,6 +246,7 @@ const vi: Translated<MessageSchema> = {
   },
   next: "Tiếp", previous: "Trước",
   orgs: {
+    noMatch: "Không tìm thấy kết quả phù hợp.",
     legacySearch: "Tìm kiếm không khả dụng với nhà cung cấp lưu trữ này. Bạn có thể duyệt tổ chức theo trang.",
     connectionEnabled: "Được bật để đăng nhập", localConnectionName: "Tên kết nối tổ chức", delegationHint: "Chỉ lưu: các mức ủy nhiệm này mô tả quyền truy cập dự kiến. Chúng không cấp quyền hoặc thực thi quản trị được ủy nhiệm.", organization_access_level: "Mức ủy nhiệm tổ chức", organization_member_access_level: "Mức ủy nhiệm thành viên", level_none: "Không có", level_readonly: "Chỉ đọc", level_limited: "Giới hạn", level_full: "Đầy đủ", legacyConnections: "Nhà cung cấp lưu trữ này chỉ hỗ trợ kết nối được bật. Tên kết nối và cài đặt ủy nhiệm không khả dụng.",
     invitations: "Lời mời", applications: "Ứng dụng", apiGrants: "Quyền cấp API", discoveryDomains: "Miền khám phá",

@@ -246,6 +246,7 @@ const hr: Translated<MessageSchema> = {
   },
   next: "Sljedeće", previous: "Prethodno",
   orgs: {
+    noMatch: "Nema podudaranja.",
     legacySearch: "Pretraživanje nije dostupno s ovim davateljem pohrane. Organizacije možete pregledavati po stranicama.",
     connectionEnabled: "Omogućeno za prijavu", localConnectionName: "Naziv veze organizacije", delegationHint: "Samo pohranjeno: ove razine delegiranja opisuju predviđeni pristup. Ne dodjeljuju dozvole niti provode delegiranu administraciju.", organization_access_level: "Razina delegiranja organizacije", organization_member_access_level: "Razina delegiranja člana", level_none: "Ništa", level_readonly: "Samo čitanje", level_limited: "Ograničeno", level_full: "Potpuno", legacyConnections: "Ovaj davatelj pohrane podržava samo omogućene veze. Nazivi veza i postavke delegiranja nisu dostupni.",
     invitations: "Pozivnice", applications: "Aplikacije", apiGrants: "API dodjele", discoveryDomains: "Domene za otkrivanje",

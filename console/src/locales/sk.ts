@@ -246,6 +246,7 @@ const sk: Translated<MessageSchema> = {
   },
   next: "Ďalej", previous: "Predchádzajúce",
   orgs: {
+    noMatch: "Nenašli sa žiadne zhody.",
     legacySearch: "Vyhľadávanie nie je s týmto poskytovateľom úložiska dostupné. Organizácie môžete prezerať po stranách.",
     connectionEnabled: "Povolené na prihlásenie", localConnectionName: "Názov pripojenia organizácie", delegationHint: "Iba uložené: tieto úrovne delegovania opisujú zamýšľaný prístup. Neudeľujú oprávnenia ani nevynucujú delegovanú správu.", organization_access_level: "Úroveň delegovania organizácie", organization_member_access_level: "Úroveň delegovania člena", level_none: "Žiadne", level_readonly: "Iba na čítanie", level_limited: "Obmedzené", level_full: "Úplné", legacyConnections: "Tento poskytovateľ úložiska podporuje iba povolené pripojenia. Názvy pripojení a nastavenia delegovania nie sú dostupné.",
     invitations: "Pozvánky", applications: "Aplikácie", apiGrants: "Oprávnenia API", discoveryDomains: "Domény na zisťovanie",

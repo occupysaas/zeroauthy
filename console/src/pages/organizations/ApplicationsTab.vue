@@ -6,6 +6,7 @@ import type { OrganizationClientAssociation, SystemTenant } from '../../api/clie
 import { useServices } from '../../context'
 import Banner from '../../ui/Banner.vue'
 import Button from '../../ui/Button.vue'
+import AssignmentPicker from '../roles/AssignmentPicker.vue'
 import Field from '../../ui/Field.vue'
 import { usePanel } from './context'
 const props = defineProps<{ tenant: SystemTenant; organizationId: string }>(), { api } = useServices(), { t } = useI18n()
@@ -20,7 +21,10 @@ function goto(cursor: string) { from.value = cursor; void load() }
 <template>
  <div class="stack"><Banner v-if="error" kind="error">{{ error }} <Button :disabled="busy" @click="load">{{ t('retry') }}</Button></Banner><Banner v-if="reloadRequired" kind="error">{{ t('orgs.uncertain') }}</Banner>
  <section class="card stack"><label><input id="organization-entitlement" v-model="entitlement" type="checkbox" :disabled="blocked" /> {{ t('orgs.entitlement') }}</label><p>{{ t(entitlement ? 'orgs.entitlementOn' : 'orgs.entitlementOff') }}</p><Button :disabled="blocked" @click="saveEntitlement">{{ t('orgs.saveEntitlement') }}</Button></section>
- <form class="card stack" @submit.prevent="associate"><Field id="organization-client" :label="t('orgs.clientID')"><input id="organization-client" v-model="client" required /></Field><label><input v-model="memberAccess" type="checkbox" /> {{ t('orgs.memberAccess') }}</label><Button type="submit" :disabled="blocked || !client.trim()">{{ t('orgs.associateApplication') }}</Button></form>
+ <form class="card stack" @submit.prevent="associate"><Field id="organization-client" :label="t('monitor.application')" class="min-w-0 flex-[1_1_16rem]">
+        <AssignmentPicker id="organization-client" kind="application" :key="JSON.stringify([tenant.host, organizationId])" :tenant="tenant"
+          :disabled="blocked" v-model="client" :assigned="entries.map(e => e.client_id)" />
+      </Field><label><input v-model="memberAccess" type="checkbox" /> {{ t('orgs.memberAccess') }}</label><Button type="submit" :disabled="blocked || !client.trim()">{{ t('orgs.associateApplication') }}</Button></form>
  <LoadingRegion :loading="loading" :loaded="loaded"><section v-for="entry in entries" :key="entry.client_id" class="card row"><span>{{ entry.client?.name }}</span><code>{{ entry.client_id }}</code><label><input type="checkbox" :checked="entry.use_for_member_access" :disabled="blocked" @change="update(entry.client_id, ($event.target as HTMLInputElement).checked)" /> {{ t('orgs.memberAccess') }}</label><Button variant="danger" :disabled="blocked" @click="update(entry.client_id)">{{ t('orgs.removeAssociation') }}</Button></section><div class="row"><Button :disabled="blocked || !from" @click="goto('')">{{ t('orgs.firstPage') }}</Button><Button :disabled="blocked || !next" @click="goto(next)">{{ t('next') }}</Button></div></LoadingRegion>
  </div>
 </template>

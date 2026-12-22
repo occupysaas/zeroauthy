@@ -246,6 +246,7 @@ const hu: Translated<MessageSchema> = {
   },
   next: "Következő", previous: "Előző",
   orgs: {
+    noMatch: "Nincs találat.",
     legacySearch: "A keresés nem érhető el ezzel a tárolószolgáltatóval. A szervezeteket oldalanként böngészheti.",
     connectionEnabled: "Bejelentkezéshez engedélyezve", localConnectionName: "Szervezeti kapcsolat neve", delegationHint: "Csak tárolva: ezek a delegálási szintek a kívánt hozzáférést írják le. Nem adnak engedélyeket és nem kényszerítenek ki delegált felügyeletet.", organization_access_level: "Szervezeti delegálási szint", organization_member_access_level: "Tagi delegálási szint", level_none: "Nincs", level_readonly: "Csak olvasható", level_limited: "Korlátozott", level_full: "Teljes", legacyConnections: "Ez a tárolószolgáltató csak engedélyezett kapcsolatokat támogat. A kapcsolatnevek és delegálási beállítások nem érhetők el.",
     invitations: "Meghívók", applications: "Alkalmazások", apiGrants: "API-engedélyezések", discoveryDomains: "Felderítési tartományok",

@@ -246,6 +246,7 @@ const th: Translated<MessageSchema> = {
   },
   next: "ถัดไป", previous: "ก่อนหน้า",
   orgs: {
+    noMatch: "ไม่พบรายการที่ตรงกัน",
     legacySearch: "ผู้ให้บริการจัดเก็บข้อมูลนี้ไม่รองรับการค้นหา คุณสามารถเรียกดูองค์กรทีละหน้าได้",
     connectionEnabled: "เปิดใช้สำหรับเข้าสู่ระบบ", localConnectionName: "ชื่อการเชื่อมต่อองค์กร", delegationHint: "เก็บไว้เท่านั้น: ระดับการมอบหมายเหล่านี้อธิบายการเข้าถึงที่ตั้งใจไว้ ไม่ได้ให้สิทธิ์หรือบังคับใช้การดูแลระบบที่มอบหมาย", organization_access_level: "ระดับการมอบหมายองค์กร", organization_member_access_level: "ระดับการมอบหมายสมาชิก", level_none: "ไม่มี", level_readonly: "อ่านอย่างเดียว", level_limited: "จำกัด", level_full: "เต็มรูปแบบ", legacyConnections: "ผู้ให้บริการจัดเก็บข้อมูลนี้รองรับเฉพาะการเชื่อมต่อที่เปิดใช้ ชื่อการเชื่อมต่อและการตั้งค่าการมอบหมายใช้ไม่ได้",
     invitations: "คำเชิญ", applications: "แอปพลิเคชัน", apiGrants: "แกรนต์ API", discoveryDomains: "โดเมนค้นหาองค์กร",

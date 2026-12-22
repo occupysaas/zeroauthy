@@ -52,6 +52,17 @@ test('console administrator attests domain ownership and tenant navigation isola
  await page.goto(`https://system.e2e.test/admin/t/organizations/organizations/${f.org}`);await page.getByRole('tab',{name:'Discovery Domains',exact:true}).click();await page.fill('#organization-domain','console30.e2e.local');await page.getByRole('button',{name:'Add pending domain',exact:true}).click();await expect(page.getByText('Pending — unavailable for discovery',{exact:true})).toBeVisible();
  await page.getByRole('button',{name:'Attest verified',exact:true}).click();await expect(page.getByRole('dialog')).toContainText('The server does not perform a DNS ownership check');await page.locator('[data-attest]').click();await expect(page.getByText('Verified by administrator attestation',{exact:true})).toBeVisible();
  const domains=await api(`organizations/${f.org}/discovery-domains`);expect(domains.body.domains.find(x=>x.domain==='console30.e2e.local').status).toBe('verified');
+ await page.getByRole('tab', { name: 'API Grants', exact: true }).click();
+ await page.fill('#organization-grant', 'Plan30 machine');
+ const grants = page.getByRole('option').filter({hasText:'read:data'});
+ await expect(grants.first()).toBeVisible();
+ await grants.first().click();
+ await expect(page.getByRole('button', {name:'Associate API grant'})).toBeEnabled();
+ await page.getByRole('tab', {name:'Invitations', exact:true}).click();
+ await page.fill('#invitation-client','m24-spa');
+ await page.getByRole('option').filter({hasText:'m24-spa'}).click();
+ await page.fill('#invitation-connection','Username-Password');
+ await page.getByRole('option').filter({hasText:f.connection}).click();
  await page.goto('https://system.e2e.test/admin/t/system/organizations');await expect(page.getByRole('heading',{name:'Plan30 Invitations',exact:true})).toHaveCount(0);
  await page.goto(`https://system.e2e.test/admin/t/organizations/organizations/${f.org}`);await page.getByRole('tab',{name:'Discovery Domains',exact:true}).click();await expect(page.getByText('console30.e2e.local',{exact:true})).toBeVisible();
 });

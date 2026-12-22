@@ -197,6 +197,7 @@ const en = {
   },
   next: 'Next', previous: 'Previous',
   orgs: {
+    noMatch: "No matches found.",
     legacySearch: 'Search is unavailable with this storage provider. You can browse organizations by page.',
     connectionEnabled: 'Enabled for login', localConnectionName: 'Organization connection name', delegationHint: 'Stored only: these delegation levels describe intended access. They do not grant permissions or enforce delegated administration.', organization_access_level: 'Organization delegation level', organization_member_access_level: 'Member delegation level', level_none: 'None', level_readonly: 'Read only', level_limited: 'Limited', level_full: 'Full', legacyConnections: 'This storage provider supports enabled connections only. Connection names and delegation settings are unavailable.',
     invitations: 'Invitations', applications: 'Applications', apiGrants: 'API Grants', discoveryDomains: 'Discovery Domains',

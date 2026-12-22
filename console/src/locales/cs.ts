@@ -246,6 +246,7 @@ const cs: Translated<MessageSchema> = {
   },
   next: "Další", previous: "Předchozí",
   orgs: {
+    noMatch: "Nenalezeny žádné shody.",
     legacySearch: "Tento poskytovatel úložiště nepodporuje hledání. Organizace lze procházet po stránkách.",
     connectionEnabled: "Povoleno pro přihlášení", localConnectionName: "Název připojení organizace", delegationHint: "Pouze uloženo: tyto úrovně delegování popisují zamýšlený přístup. Neudělují oprávnění ani nevynucují delegovanou správu.", organization_access_level: "Úroveň delegování organizace", organization_member_access_level: "Úroveň delegování člena", level_none: "Žádné", level_readonly: "Pouze pro čtení", level_limited: "Omezená", level_full: "Plná", legacyConnections: "Tento poskytovatel úložiště podporuje jen povolená připojení. Názvy připojení a nastavení delegování nejsou dostupné.",
     invitations: "Pozvánky", applications: "Aplikace", apiGrants: "Udělení přístupu API", discoveryDomains: "Domény zjišťování",

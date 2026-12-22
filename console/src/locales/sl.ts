@@ -246,6 +246,7 @@ const sl: Translated<MessageSchema> = {
   },
   next: "Naprej", previous: "Nazaj",
   orgs: {
+    noMatch: "Ni zadetkov.",
     legacySearch: "Iskanje pri tem ponudniku shrambe ni na voljo. Organizacije lahko pregledujete po straneh.",
     connectionEnabled: "Omogočeno za prijavo", localConnectionName: "Ime povezave organizacije", delegationHint: "Samo shranjeno: te ravni delegiranja opisujejo predvideni dostop. Ne podelijo dovoljenj in ne uveljavljajo delegiranega skrbništva.", organization_access_level: "Raven delegiranja organizacije", organization_member_access_level: "Raven delegiranja člana", level_none: "Brez", level_readonly: "Samo branje", level_limited: "Omejeno", level_full: "Polno", legacyConnections: "Ta ponudnik shrambe podpira samo omogočene povezave. Imena povezav in nastavitve delegiranja niso na voljo.",
     invitations: "Vabila", applications: "Aplikacije", apiGrants: "Odobritve API", discoveryDomains: "Domene za odkrivanje",

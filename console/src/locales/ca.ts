@@ -246,6 +246,7 @@ const ca: Translated<MessageSchema> = {
   },
   next: "Següent", previous: "Anterior",
   orgs: {
+    noMatch: "No s’ha trobat cap coincidència.",
     legacySearch: "La cerca no està disponible amb aquest proveïdor d’emmagatzematge. Podeu navegar per les organitzacions per pàgines.",
     connectionEnabled: "Activat per a l’inici de sessió", localConnectionName: "Nom de la connexió de l’organització", delegationHint: "Només desat: aquests nivells de delegació descriuen l’accés previst. No concedeixen permisos ni apliquen administració delegada.", organization_access_level: "Nivell de delegació de l’organització", organization_member_access_level: "Nivell de delegació dels membres", level_none: "Cap", level_readonly: "Només lectura", level_limited: "Limitat", level_full: "Complet", legacyConnections: "Aquest proveïdor d’emmagatzematge només admet connexions activades. Els noms de connexió i la configuració de delegació no estan disponibles.",
     invitations: "Invitacions", applications: "Aplicacions", apiGrants: "Concessions d’API", discoveryDomains: "Dominis de descobriment",

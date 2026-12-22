@@ -247,6 +247,7 @@ const es: Translated<MessageSchema> = {
   },
   next: "Siguiente", previous: "Anterior",
   orgs: {
+    noMatch: "No se encontraron coincidencias.",
     legacySearch: "La búsqueda no está disponible con este proveedor de almacenamiento. Puede buscar organizaciones por página.",
     connectionEnabled: "Habilitado para iniciar sesión", localConnectionName: "Nombre de conexión de la organización", delegationHint: "Solo almacenado: estos niveles de delegación describen el acceso previsto. No otorgan permisos ni imponen la administración delegada.", organization_access_level: "Nivel de delegación de la organización", organization_member_access_level: "Nivel de delegación de miembros", level_none: "Ninguno", level_readonly: "Sólo lectura", level_limited: "Limitado", level_full: "completo", legacyConnections: "Este proveedor de almacenamiento solo admite conexiones habilitadas. Los nombres de conexión y la configuración de delegación no están disponibles.",
     invitations: "Invitaciones", applications: "Aplicaciones", apiGrants: "Subvenciones API", discoveryDomains: "Dominios de descubrimiento",

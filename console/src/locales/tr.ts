@@ -247,6 +247,7 @@ const tr: MessageSchema = {
   },
   next: "Sonraki", previous: "Önceki",
   orgs: {
+    noMatch: "Eşleşme bulunamadı.",
     legacySearch: "Bu depolama sağlayıcısında arama kullanılamıyor. Kuruluşlara sayfa sayfa göz atabilirsiniz.",
     connectionEnabled: "Giriş için etkinleştirildi", localConnectionName: "Kuruluş bağlantı adı", delegationHint: "Yalnızca saklanır: bu yetki devri düzeyleri amaçlanan erişimi tanımlar. İzin vermez ve devredilen yönetimi zorunlu kılmaz.", organization_access_level: "Kuruluş yetki devri düzeyi", organization_member_access_level: "Üye yetki devri düzeyi", level_none: "Yok", level_readonly: "Salt okunur", level_limited: "Sınırlı", level_full: "Tam", legacyConnections: "Bu depolama sağlayıcısı yalnızca etkin bağlantıları destekler. Bağlantı adları ve yetki devri ayarları kullanılamaz.",
     invitations: "Davetiyeler", applications: "Uygulamalar", apiGrants: "API yetkilendirmeleri", discoveryDomains: "Keşif alan adları",

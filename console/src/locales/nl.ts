@@ -247,6 +247,7 @@ const nl: Translated<MessageSchema> = {
   },
   next: "Volgende", previous: "Vorige",
   orgs: {
+    noMatch: "Geen resultaten gevonden.",
     legacySearch: "Zoeken is niet beschikbaar bij deze opslagprovider. U kunt per pagina door organisaties bladeren.",
     connectionEnabled: "Ingeschakeld voor inloggen", localConnectionName: "Verbindingsnaam van organisatie", delegationHint: "Alleen opgeslagen: deze delegatieniveaus beschrijven de beoogde toegang. Ze verlenen geen machtigingen en dwingen geen gedelegeerd beheer af.", organization_access_level: "Delegatieniveau van de organisatie", organization_member_access_level: "Niveau van delegatie van leden", level_none: "Geen", level_readonly: "Alleen lezen", level_limited: "Beperkt", level_full: "Vol", legacyConnections: "Deze opslagprovider ondersteunt alleen ingeschakelde verbindingen. Verbindingsnamen en delegatie-instellingen zijn niet beschikbaar.",
     invitations: "Uitnodigingen", applications: "Toepassingen", apiGrants: "API-subsidies", discoveryDomains: "Ontdekkingsdomeinen",
