@@ -1,3 +1,4 @@
+import { pickOption } from '../test/pickOption'
 import { flushPromises, type VueWrapper } from '@vue/test-utils'
 import type { Component } from 'vue'
 import { afterEach, expect, it, vi } from 'vitest'
@@ -290,4 +291,19 @@ it('execution view shows session and linking effect names without values', async
  const { wrapper: w } = await setup('execution-view', '/t/acme/actions/executions/ex1', () => ok(enriched))
  expect(w.text()).toContain('session.revoke')
  expect(w.text()).toContain('authentication.setPrimaryUser')
+})
+
+it('filters by selected user and application and accepts historical IDs', async () => {
+ const { wrapper, router } = await setup('logs', '/t/acme/logs', c => {
+  if (c.url.includes('/users?')) return ok({ users: [{ user_id: 'u1', name: 'Example' }], total: 1 })
+  if (c.url.includes('/clients?')) return ok({ clients: [{ client_id: 'c1', name: 'Portal' }], total: 1 })
+  return logs()
+ })
+ await pickOption(wrapper, 'logs-user', 'Exam', 'Example')
+ await pickOption(wrapper, 'logs-client', 'Port', 'Portal')
+ await wrapper.get('form').trigger('submit'); await flushPromises()
+ expect(router.currentRoute.value.query).toMatchObject({ user: 'u1', client: 'c1' })
+ await wrapper.get('#logs-user').setValue('deleted')
+ await wrapper.get('form').trigger('submit'); await flushPromises()
+ expect(router.currentRoute.value.query.user).toBe('deleted')
 })

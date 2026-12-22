@@ -1,3 +1,4 @@
+import { pickOption } from '../../test/pickOption'
 import { flushPromises } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import { mountAt } from '../../test/mount'
@@ -128,4 +129,23 @@ describe('ACUL rendering editor', () => {
     wrapper.unmount()
   })
 
+})
+
+it('saves application and organization IDs and domain hostnames from suggestions', async () => {
+  const { wrapper, calls } = await mountAt(Rendering, '/t/acme/branding', c => {
+    if (c.url.includes('/clients?')) return { status: 200, body: { clients: [{ client_id: 'app1', name: 'Portal' }], total: 1 } }
+    if (c.url.includes('/organizations/search')) return { status: 200, body: { organizations: [{ id: 'org1', name: 'partners' }] } }
+    if (c.url.endsWith('/custom-domains')) return { status: 200, body: [{ domain: 'login.example.test', custom_domain_id: 'cd_1' }] }
+    return { status: 200, body: config }
+  })
+  await wrapper.get('[data-add-filter=clients]').trigger('click')
+  await wrapper.get('[data-add-filter=domains]').trigger('click')
+  await pickOption(wrapper, 'filter-clients-1-id', 'Port', 'app1')
+  await pickOption(wrapper, 'filter-organizations-0-id', 'part', 'org1')
+  await pickOption(wrapper, 'filter-domains-0-id', 'login', 'login.example.test')
+  await wrapper.get('form').trigger('submit'); await flushPromises()
+  expect(calls.find(c => c.method === 'PATCH')?.body).toMatchObject({ filters: {
+    clients: [...config.filters.clients, { id: 'app1' }], organizations: [{ id: 'org1' }], domains: [{ id: 'login.example.test' }],
+  } })
+  wrapper.unmount()
 })

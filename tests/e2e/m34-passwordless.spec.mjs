@@ -482,7 +482,26 @@ test("operator phone console responses and Action execution logs contain no clea
     const recipient = "operator-try34@e2e.local";
     const before = await mailCheckpoint();
     await page.goto("https://system.e2e.test/admin/t/passwordless/passwordless?tab=email");
-    await page.fill("#passwordless-client", "m34-spa");
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send("Network.enable");
+    await cdp.send("Network.emulateNetworkConditions", {
+      offline: false, latency: 2000, downloadThroughput: 50_000, uploadThroughput: 50_000,
+    });
+    let release;
+    const held = new Promise(resolve => { release = resolve; });
+    await page.route("**/api/v2/clients?*", async route => {
+      await held;
+      await route.fallback();
+    }, { times: 1 });
+    try {
+      await page.fill("#passwordless-client", "Browser");
+      await expect(page.getByRole("listbox").getByRole("status")).toBeVisible();
+    } finally {
+      release();
+    }
+    await expect(page.getByRole("listbox").getByRole("option")).toHaveCount(1, { timeout: 15000 });
+    await cdp.detach();
+    await page.getByRole("option").filter({ hasText: "m34-spa" }).click();
     await page.fill("#passwordless-to", recipient);
     const response = page.waitForResponse(
       "https://system.e2e.test/api/system/tenants/passwordless/connections/" +

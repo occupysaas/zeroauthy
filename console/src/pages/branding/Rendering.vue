@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AssignmentPicker from '../roles/AssignmentPicker.vue'
 import Spinner from '../../ui/Spinner.vue'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -161,7 +162,7 @@ async function save() {
             <fieldset v-for="group in groups" :key="group" class="grid gap-2"><legend>{{ t(`rendering.${group}`) }}</legend>
               <div v-for="(row, i) in filters[group]" :key="i" class="grid gap-2">
                 <select :id="`filter-${group}-${i}-kind`" v-model="row.kind" :aria-label="t('rendering.match')"><option value="id">ID</option><option value="metadata">metadata</option></select>
-                <Field v-if="row.kind === 'id'" :id="`filter-${group}-${i}-id`" label="ID"><input :id="`filter-${group}-${i}-id`" v-model="row.id" /></Field>
+                <Field v-if="row.kind === 'id'" :id="`filter-${group}-${i}-id`" :label="t(`rendering.${group}`)"><AssignmentPicker v-if="tenant" :key="tenant.host + resource" :tenant="tenant" :disabled="disabled" allow-custom :kind="group === 'clients' ? 'application' : group === 'domains' ? 'domain' : 'organization'" :id="`filter-${group}-${i}-id`" v-model="row.id" /></Field>
                 <Field v-else :id="`filter-${group}-${i}-metadata`" :label="t('rendering.metadata')"><textarea :id="`filter-${group}-${i}-metadata`" v-model="row.metadata" /></Field>
                 <Button @click="filters[group].splice(i, 1)">{{ t('rendering.remove') }}</Button>
               </div>

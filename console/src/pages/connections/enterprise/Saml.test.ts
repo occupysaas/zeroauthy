@@ -1,3 +1,4 @@
+import { pickOption } from '../../../test/pickOption'
 import { mount, flushPromises } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import { servicesKey } from '../../../context'
@@ -9,7 +10,7 @@ import Create from './Create.vue'
 const pem = '-----BEGIN CERTIFICATE-----\nMIIBthrowaway\n-----END CERTIFICATE-----'
 const item = connection('con_saml', { name: 'corp-saml', strategy: 'samlp', options: { signInEndpoint: 'https://idp.example/sso', signingCert: pem, thumbprints: ['ab'], thumbprints_sha384: ['cd'], fieldsMap: { email: 'mail' } } })
 async function settings() {
- const { services, calls, pinia, i18n } = fakeServices(() => ({ status: 200, body: item }))
+ const { services, calls, pinia, i18n } = fakeServices(c => ({ status: 200, body: c.url.includes('/clients?') ? { clients: [{ client_id: 'app', name: 'Portal' }], total: 1 } : item }))
  const wrapper = mount(SamlSettings, { props: { tenant: tenant('acme'), connection: item }, attachTo: document.body, global: { plugins: [pinia, i18n], provide: { [servicesKey as symbol]: services } } })
  await flushPromises(); return { wrapper, calls }
 }
@@ -48,7 +49,7 @@ describe('SAML connections', () => {
   expect(sp).toContain('urn:auth0:acme:corp-saml')
   expect(sp).toContain('/samlp/metadata?connection=corp-saml')
   await wrapper.get('#saml-idp').setValue(true)
-  await wrapper.get('#saml-idp-client').setValue('app')
+  await pickOption(wrapper, 'saml-idp-client', 'Portal', 'app')
   await wrapper.get('form').trigger('submit'); await flushPromises()
   const options = (calls.find(c => c.method === 'PATCH')?.body as { options: Record<string, unknown> }).options
   expect(options).toMatchObject({ signInEndpoint: 'https://idp.example/sso', signingCert: pem, fieldsMap: { email: 'mail' }, idpinitiated: { enabled: true, client_id: 'app' } })
