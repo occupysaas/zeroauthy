@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AssignmentPicker from '../roles/AssignmentPicker.vue'
 import Spinner from '../../ui/Spinner.vue'
 import { onBeforeUnmount, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -150,8 +151,8 @@ const remove = () =>
         <h3>{{ t('ssso.tickets') }}</h3>
         <form class="stack" @submit.prevent="createTicket">
           <Field id="ssso-new-conn" :label="t('ssso.newConnection')"><input id="ssso-new-conn" v-model="newConn" maxlength="128" /></Field>
-          <Field id="ssso-existing-conn" :label="t('ssso.existingConnection')"><input id="ssso-existing-conn" v-model="existingConn" /></Field>
-          <Field id="ssso-clients" :label="t('ssso.clients')"><input id="ssso-clients" v-model="clients" /></Field>
+          <Field id="ssso-existing-conn" :label="t('ssso.existingConnection')"><AssignmentPicker :key="tenant.host + (profile.id ?? '')" id="ssso-existing-conn" v-model="existingConn" :tenant="tenant" kind="connection" allow-custom :disabled="busy || tenant.seeded"/></Field>
+          <Field id="ssso-clients" :label="t('ssso.clients')"><AssignmentPicker :key="tenant.host + (profile.id ?? '')" id="ssso-clients" v-model="clients" :tenant="tenant" kind="application" allow-custom comma-separated :disabled="busy || tenant.seeded"/></Field>
           <Field id="ssso-ttl" :label="t('ssso.ttl')"><input id="ssso-ttl" v-model="ttl" inputmode="numeric" pattern="[0-9]*" /></Field>
           <Field id="ssso-domains" :label="t('ssso.domains')"><input id="ssso-domains" v-model="domains" /></Field>
           <label class="row"><input v-model="provisioning" type="checkbox" /> {{ t('ssso.provisioning') }}</label>

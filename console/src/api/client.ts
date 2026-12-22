@@ -429,6 +429,9 @@ export class Api {
     const path = userId === undefined ? '/api/v2/organizations' : userPath(userId) + '/organizations'
     return this.tenantRequest(t, 'GET', path, { query: { page, per_page: 20, include_totals: true } })
   }
+  allOrganizations(t: SystemTenant) {
+    return collect(page => this.listOrganizations(t, page).then(r => ({ items: r.organizations, total: r.total })))
+  }
   searchOrganizations(t: SystemTenant, q: string, parser: 'lucene' | 'scim', from?: string): Promise<components['schemas']['IISearchOrganizationsPaginatedResponseContent']> {
     return this.tenantRequest(t, 'GET', '/api/v2/organizations/search', { query: { q, parser, from, take: 20 } })
   }

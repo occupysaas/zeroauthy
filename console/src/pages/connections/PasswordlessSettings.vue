@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AssignmentPicker from '../roles/AssignmentPicker.vue'
 import Spinner from '../../ui/Spinner.vue'
 import { ref, reactive, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -193,7 +194,7 @@ async function save() {
 async function testSend() {
   const c = capture()
   const id = connection.value?.id
-  if (!c || !id || busy.value) return
+  if (!c || !id || busy.value || !client.value || failed.value) return
   busy.value = true
   error.value = ''
   notice.value = ''
@@ -304,8 +305,8 @@ async function testSend() {
     <form v-if="connection" class="card stack" @submit.prevent="testSend">
       <h2>{{ t('phone.testConnection') }}</h2>
       <p class="muted">{{ t('phone.realSend') }} {{ t('phone.clientHint') }}</p>
-      <Field id="passwordless-client" :label="t('phone.client')"
-        ><input id="passwordless-client" v-model="client" required /></Field
+      <Field id="passwordless-client" :label="t('monitor.application')"
+        ><AssignmentPicker :key="tenant.host + connection.id" id="passwordless-client" v-model="client" :tenant="tenant" kind="application" :disabled="busy || failed" :passwordless-connection="connection.id"/></Field
       ><Field id="passwordless-to" :label="t('phone.to')"
         ><input id="passwordless-to" v-model="to" :type="strategy === 'email' ? 'email' : 'tel'" required /></Field
       ><Field v-if="strategy === 'email'" id="passwordless-send" :label="t('phone.sendType')"
@@ -313,7 +314,7 @@ async function testSend() {
           <option value="code">{{ t('phone.code') }}</option>
           <option value="link">{{ t('phone.link') }}</option>
         </select></Field
-      ><Button id="try-passwordless" type="submit" :disabled="busy || failed">{{ t('phone.send') }}</Button>
+      ><Button id="try-passwordless" type="submit" :disabled="busy || failed || !client">{{ t('phone.send') }}</Button>
     </form>
     <Banner v-if="notice" role="status">{{ notice }}</Banner>
   </section>
