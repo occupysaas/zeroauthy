@@ -218,6 +218,7 @@ const ja: MessageSchema = {
     allTypes: "すべてのイベントタイプ", failedOnly: "失敗ステータス", apply: "フィルターを適用する", eventID: "イベント ID", noDeliveries: "一致する失敗した配信はありません。", redeliver: "再配達", redeliverAll: "一致するものをすべて再配信する", redeliverHint: "すべてのページにわたって、適用されたフィルターに一致するすべての失敗したイベントをキューに入れます。処理は、ストリームが無効になっている間も含め、バックグラウンドで行われます。", queueAll: "すべて一致するものをキューに入れる", queued: "キューに入れられました", queuedOne: "再配達が待機中です。保存された結果を確認するには、後で更新してください。", queuedAll: "一致する失敗したイベントはすべて、再配信のためにキューに入れられています。保存された結果を確認するには、後で更新してください。", refresh: "更新", conflict: "イベントは失敗しなくなったか、すでにキューに入れられています。更新して現在の配信を確認します。",
   },
   monitor: {
+    refreshedUsers: "セッションまたはトークンを更新したユーザー数（日別）",
     logs: "ログ", streams: "ログストリーム", actionsLogs: "アクションログ", execution: "アクションの実行",
     search: "ログの検索", searchHint: "field:value、引用符で囲まれた値、接頭辞ワイルドカード、AND、OR、NOT、および範囲を使用します。例: type:s AND user_id:\"user-123\"。検索語は 5 つまでです。",
     streamType: "ストリームの種類", type: "イベントの種類", user: "ユーザー ID", application: "アプリケーション", connection: "接続", from: "開始日時 (UTC)", to: "終了日時 (UTC)", failures: "失敗のみ", failureHint: "失敗カテゴリは、最初の 1,000 件の一致イベント内でチェックされます。日付範囲を絞り込むか、検索して古い障害を検査します。", apply: "フィルターを適用する", clear: "フィルターをクリアする", live: "ライブ",

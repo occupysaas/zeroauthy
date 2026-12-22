@@ -67,9 +67,11 @@ it('stream resume sends status active', async () => {
  await click(w, 'Resume'); expect(calls.find(c => c.method === 'PATCH')!.body).toEqual({ status: 'active' })
 })
 it('home shows logins and signups', async () => {
- const { wrapper: w, calls } = await setup('home', '/t/acme/', c => c.url.includes('/stats/daily') ? ok([{ date: '2026-10-30T00:00:00Z', logins: 7, signups: 3 }]) : c.url.endsWith('/active-users') ? ok(12) : ok({ total: 2 }))
+ const { wrapper: w, calls } = await setup('home', '/t/acme/', c => c.url.includes('/stats/daily') ? ok([{ date: '2026-10-30T00:00:00Z', logins: 7, signups: 3, refreshed_users: 5 }]) : c.url.endsWith('/active-users') ? ok(12) : ok({ total: 2 }))
  expect(w.text()).toContain('Logins'); expect(w.text()).toContain('Signups'); expect(w.get('[data-testid=active-users]').text()).toBe('12')
  expect(w.get('[data-testid=daily-stats]').text()).toContain('7'); expect(w.get('[data-testid=daily-stats]').text()).toContain('3')
+ expect(w.get('[data-testid=daily-stats] tbody tr').findAll('td').map(cell => cell.text())).toEqual(['2026-10-30','7','3','5'])
+ expect(w.get('[data-testid=daily-stats] svg title').text()).toContain('Users with session or token refreshes per day: 5')
  expect(new URL(calls.find(c => c.url.includes('/stats/daily'))!.url).searchParams.has('from')).toBe(true)
 })
 it('tenant switch drops stale log replies', async () => {

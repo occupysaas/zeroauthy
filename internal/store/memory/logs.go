@@ -11,6 +11,11 @@ import (
 
 const logCapacity = 10000
 
+type refreshKey struct {
+	tenant, user string
+	day          time.Time
+}
+
 type storedLog struct {
 	event     store.LogEvent
 	committed time.Time
@@ -66,7 +71,24 @@ func (r logs) AppendLogs(ctx context.Context, events []store.LogEvent, deltas []
 	if r.s.tx {
 		committed = time.Time{}
 	}
+	statFor := func(tid string, day time.Time) *store.DailyStat {
+		k := key{tid, day.Format("2006-01-02")}
+		stat := r.s.logStats[k]
+		if stat == nil {
+			stat = &store.DailyStat{Day: day, CreatedAt: now}
+			r.s.logStats[k] = stat
+		}
+		stat.UpdatedAt = now
+		return stat
+	}
 	for _, e := range events {
+		if e.IsUserRefresh() {
+			k := refreshKey{e.TenantID, e.UserID, utcDay(e.Date)}
+			if !r.s.refreshSeen[k] {
+				r.s.refreshSeen[k] = true
+				statFor(k.tenant, k.day).RefreshedUsers++
+			}
+		}
 		r.s.logSeq++
 		e.Seq = r.s.logSeq
 		e.ID = store.FormatLogID(e.Seq)
@@ -85,17 +107,10 @@ func (r logs) AppendLogs(ctx context.Context, events []store.LogEvent, deltas []
 		ring.append(storedLog{event: cloneLog(e), committed: stamp, pending: r.s.tx})
 	}
 	for _, d := range deltas {
-		day := utcDay(d.Day)
-		k := key{d.TenantID, day.Format("2006-01-02")}
-		stat := r.s.logStats[k]
-		if stat == nil {
-			stat = &store.DailyStat{Day: day, CreatedAt: now}
-			r.s.logStats[k] = stat
-		}
+		stat := statFor(d.TenantID, utcDay(d.Day))
 		stat.Logins += d.Logins
 		stat.Signups += d.Signups
 		stat.LeakedPasswords += d.LeakedPasswords
-		stat.UpdatedAt = now
 	}
 	return nil
 }
@@ -224,6 +239,11 @@ func (r logs) PurgeLogs(ctx context.Context, before time.Time, limit int) (int, 
 	}
 	r.s.lock()
 	defer r.s.unlock()
+	for k := range r.s.refreshSeen {
+		if k.day.Before(utcDay(before)) {
+			delete(r.s.refreshSeen, k)
+		}
+	}
 	n := 0
 	for _, ring := range r.s.logEvents {
 		kept := make([]storedLog, 0, len(ring.events))
@@ -243,6 +263,11 @@ func (r logs) PurgeLogs(ctx context.Context, before time.Time, limit int) (int, 
 	return n, nil
 }
 func (s *Store) deleteTenantLogs(tid string) {
+	for k := range s.refreshSeen {
+		if k.tenant == tid {
+			delete(s.refreshSeen, k)
+		}
+	}
 	delete(s.logEvents, tid)
 	purge(s.logStreams, tid)
 	purge(s.logStats, tid)

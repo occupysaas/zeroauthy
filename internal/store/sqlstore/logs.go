@@ -72,6 +72,11 @@ func (r logs) AppendLogs(ctx context.Context, events []store.LogEvent, stats []s
 			committed[id] = stamp
 		}
 		for _, e := range events {
+			if e.IsUserRefresh() {
+				if err := t.countRefresh(ctx, e, now); err != nil {
+					return err
+				}
+			}
 			body := e.Body
 			if body == nil {
 				body = []byte{}
@@ -110,6 +115,30 @@ func (r logs) AppendLogs(ctx context.Context, events []store.LogEvent, stats []s
 		}
 		return nil
 	})
+}
+
+// Called before the event insert, under the same tenant lock as log
+// sequence allocation. A locking read sees prior commits on MySQL as well
+// as earlier inserts in this batch. No new persistent user identifiers.
+func (s *Store) countRefresh(ctx context.Context, e store.LogEvent, now string) error {
+	day := logDay(e.Date)
+	end := day.AddDate(0, 0, 1).Add(-time.Nanosecond)
+	var seq int64
+	err := s.queryRow(ctx, `SELECT seq FROM tenant_logs WHERE tenant_id=? AND user_id=? AND date BETWEEN ? AND ? AND type IN ('ssa','sertft') LIMIT 1`+s.d.forUpdate, e.TenantID, e.UserID, logTime(day), logTime(end)).Scan(&seq)
+	if err == nil {
+		return nil
+	}
+	if !errors.Is(err, sql.ErrNoRows) {
+		return err
+	}
+	q := `INSERT INTO log_refresh_daily (tenant_id,day,legacy_silent,refreshed_users,created_at,updated_at) VALUES (?,?,0,1,?,?)`
+	if s.d.name == "mysql" {
+		q += ` ON DUPLICATE KEY UPDATE refreshed_users=refreshed_users+1,updated_at=VALUES(updated_at)`
+	} else {
+		q += ` ON CONFLICT (tenant_id,day) DO UPDATE SET refreshed_users=log_refresh_daily.refreshed_users+1,updated_at=excluded.updated_at`
+	}
+	_, err = s.exec(ctx, q, e.TenantID, logTime(day), now, now)
+	return err
 }
 
 const logCols = `tenant_id,seq,log_id,date,type,user_id,client_id,connection_id,organization_id,ip,body`
@@ -239,7 +268,7 @@ func (r logs) DeleteTenantLogs(ctx context.Context, tid string) error {
 		if err := t.lockRBAC(ctx, tid); err != nil && !errors.Is(err, store.ErrNotFound) {
 			return err
 		}
-		for _, table := range []string{"tenant_logs", "log_streams", "log_stats_daily"} {
+		for _, table := range []string{"tenant_logs", "log_streams", "log_stats_daily", "log_refresh_daily"} {
 			if _, err := t.exec(ctx, `DELETE FROM `+table+` WHERE tenant_id=?`, tid); err != nil {
 				return err
 			}
@@ -457,7 +486,12 @@ func (r logs) DailyStats(ctx context.Context, tid string, from, to time.Time) ([
 	if to.Before(from) {
 		return nil, store.ErrInvalid
 	}
-	rows, err := r.s.query(ctx, `SELECT day,logins,signups,leaked_passwords,created_at,updated_at FROM log_stats_daily WHERE tenant_id=? AND day>=? AND day<=? ORDER BY day`, tid, logTime(from), logTime(to))
+	rows, err := r.s.query(ctx, `SELECT day,SUM(logins),SUM(signups),SUM(leaked_passwords),SUM(refreshed_users),MIN(created_at),MAX(updated_at)
+ FROM (
+ SELECT day,logins,signups,leaked_passwords,0 AS refreshed_users,created_at,updated_at FROM log_stats_daily WHERE tenant_id=? AND day BETWEEN ? AND ?
+ UNION ALL
+ SELECT day,-legacy_silent,0,0,refreshed_users,created_at,updated_at FROM log_refresh_daily WHERE tenant_id=? AND day BETWEEN ? AND ?
+ ) AS activity GROUP BY day ORDER BY day`, tid, logTime(from), logTime(to), tid, logTime(from), logTime(to))
 	if err != nil {
 		return nil, err
 	}
@@ -466,9 +500,10 @@ func (r logs) DailyStats(ctx context.Context, tid string, from, to time.Time) ([
 	for rows.Next() {
 		var s store.DailyStat
 		var day, c, u string
-		if err := rows.Scan(&day, &s.Logins, &s.Signups, &s.LeakedPasswords, &c, &u); err != nil {
+		if err := rows.Scan(&day, &s.Logins, &s.Signups, &s.LeakedPasswords, &s.RefreshedUsers, &c, &u); err != nil {
 			return nil, err
 		}
+		s.Logins = max(0, s.Logins)
 		s.Day = fromLogTime(day)
 		s.CreatedAt = fromLogTime(c)
 		s.UpdatedAt = fromLogTime(u)

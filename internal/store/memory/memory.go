@@ -51,6 +51,7 @@ type state struct {
 	logEvents              map[string]*logRing
 	logStreams             map[key]*store.LogStream
 	logStats               map[key]*store.DailyStat
+	refreshSeen            map[refreshKey]bool
 	logSeq                 int64
 	roles                  map[key]*store.Role
 	orgInvitations         map[orgIIKey]*store.OrganizationInvitation
@@ -164,7 +165,7 @@ func New() *Store {
 		guardian: map[string]*store.GuardianSettings{}, authenticators: map[key]*store.Authenticator{}, mfaTokens: map[key]*store.MFAToken{}, challenges: map[key]*store.MFAChallenge{}, tickets: map[key]*store.EnrollmentTicket{}, browsers: map[key]*store.MFABrowser{},
 		phoneBackoff: map[key]*store.PhoneBackoff{}, phoneProviders: map[key]*store.PhoneProvider{}, phoneTemplates: map[key]*store.PhoneTemplate{}, passwordlessCodes: map[key]*store.PasswordlessCode{}, webauthnSnoozes: map[key]*store.WebAuthnSnooze{},
 		tenantEvents: map[string]*eventRing{}, eventStreams: map[key]*store.EventStream{}, eventDeliveries: map[deliveryKey]*store.EventDelivery{},
-		logEvents: map[string]*logRing{}, logStreams: map[key]*store.LogStream{}, logStats: map[key]*store.DailyStat{},
+		logEvents: map[string]*logRing{}, logStreams: map[key]*store.LogStream{}, logStats: map[key]*store.DailyStat{}, refreshSeen: map[refreshKey]bool{},
 		modules: map[key]*store.ActionModule{}, moduleVersions: map[key]*store.ActionModuleVersion{}, actionJobs: map[key]*store.ActionJob{},
 		actions: map[key]*store.Action{}, actionVersions: map[key]*store.ActionVersion{}, builds: map[key]*store.Build{},
 		bindingSets: map[key]bool{}, artifacts: map[key][]byte{}, bindings: map[key][]store.Binding{}, executions: map[key]*store.Execution{}, continues: map[key]*store.ContinueState{},

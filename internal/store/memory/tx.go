@@ -104,7 +104,8 @@ func (s *Store) snapshot() *state {
 		guardian: cloneMap(s.guardian, cloneGuardian), authenticators: cloneMap(s.authenticators, cloneAuthenticator), mfaTokens: cloneMap(s.mfaTokens, cloneMFAToken), challenges: cloneMap(s.challenges, cloneChallenge), tickets: cloneMap(s.tickets, cloneValue[store.EnrollmentTicket]), browsers: cloneMap(s.browsers, cloneValue[store.MFABrowser]),
 		phoneBackoff: cloneMap(s.phoneBackoff, func(b *store.PhoneBackoff) *store.PhoneBackoff { c := *b; return &c }), phoneProviders: cloneMap(s.phoneProviders, cloneProvider), phoneTemplates: cloneMap(s.phoneTemplates, clonePhoneTemplate), passwordlessCodes: cloneMap(s.passwordlessCodes, clonePasswordlessCode), webauthnSnoozes: cloneMap(s.webauthnSnoozes, cloneSnooze),
 		tenantEvents: cloneEventRings(s.tenantEvents), eventStreams: cloneMap(s.eventStreams, cloneEventStream), eventDeliveries: cloneMap(s.eventDeliveries, cloneEventDelivery), eventSeq: s.eventSeq,
-		logEvents: cloneLogRings(s.logEvents), logStreams: cloneMap(s.logStreams, cloneLogStream), logStats: cloneMap(s.logStats, cloneValue[store.DailyStat]), logSeq: s.logSeq,
+		refreshSeen: maps.Clone(s.refreshSeen),
+		logEvents:   cloneLogRings(s.logEvents), logStreams: cloneMap(s.logStreams, cloneLogStream), logStats: cloneMap(s.logStats, cloneValue[store.DailyStat]), logSeq: s.logSeq,
 		modules: cloneMap(s.modules, cloneModule), moduleVersions: cloneMap(s.moduleVersions, cloneModuleVersion), actionJobs: cloneMap(s.actionJobs, cloneActionJob),
 		actions: cloneMap(s.actions, cloneAction), actionVersions: cloneMap(s.actionVersions, cloneActionVersion), builds: cloneMap(s.builds, cloneBuild),
 		bindingSets: maps.Clone(s.bindingSets), artifacts: cloneArtifacts(s.artifacts), bindings: cloneBindingLists(s.bindings), executions: cloneMap(s.executions, cloneExecution), continues: cloneMap(s.continues, cloneContinue),
@@ -193,6 +194,7 @@ func (s *Store) restore(snap *state) {
 	s.phoneBackoff = snap.phoneBackoff
 	s.phoneProviders, s.phoneTemplates, s.passwordlessCodes, s.webauthnSnoozes = snap.phoneProviders, snap.phoneTemplates, snap.passwordlessCodes, snap.webauthnSnoozes
 	s.tenantEvents, s.eventStreams, s.eventDeliveries, s.eventSeq = snap.tenantEvents, snap.eventStreams, snap.eventDeliveries, snap.eventSeq
+	s.refreshSeen = snap.refreshSeen
 	s.logEvents, s.logStreams, s.logStats, s.logSeq = snap.logEvents, snap.logStreams, snap.logStats, snap.logSeq
 	s.actions, s.actionVersions, s.builds, s.artifacts = snap.actions, snap.actionVersions, snap.builds, snap.artifacts
 	s.modules, s.moduleVersions, s.actionJobs = snap.modules, snap.moduleVersions, snap.actionJobs

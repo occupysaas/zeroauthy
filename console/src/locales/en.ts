@@ -168,6 +168,7 @@ const en = {
     allTypes: 'All event types', failedOnly: 'Failed status', apply: 'Apply filters', eventID: 'Event ID', noDeliveries: 'No matching failed deliveries.', redeliver: 'Redeliver', redeliverAll: 'Redeliver all matching', redeliverHint: 'Queue every failed event matching the applied filters, across all pages. Processing happens in the background, including while the stream is disabled.', queueAll: 'Queue all matching', queued: 'Queued', queuedOne: 'Redelivery queued. Refresh later to see the stored result.', queuedAll: 'All matching failed events have been queued for redelivery. Refresh later to see stored results.', refresh: 'Refresh', conflict: 'The event is no longer failed or is already queued. Refresh to see the current deliveries.',
   },
   monitor: {
+    refreshedUsers: "Users with session or token refreshes per day",
     logs: 'Logs', streams: 'Log streams', actionsLogs: 'Actions logs', execution: 'Action execution',
     search: 'Search logs', searchHint: 'Use field:value, quoted values, prefix wildcards, AND, OR, NOT and ranges. For example: type:s AND user_id:"user-123". Up to five search terms.',
     streamType: 'Stream type', type: 'Event type', user: 'User ID', application: 'Application', connection: 'Connection', from: 'From (UTC)', to: 'Through (UTC)', failures: 'Failures only', failureHint: 'Failure categories are checked within the first 1,000 matching events. Narrow the date range or search to inspect older failures.', apply: 'Apply filters', clear: 'Clear filters', live: 'Live',

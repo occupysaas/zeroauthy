@@ -218,6 +218,7 @@ const zh: MessageSchema = {
     allTypes: "所有事件类型", failedOnly: "失败状态", apply: "应用过滤器", eventID: "活动 ID", noDeliveries: "没有匹配的失败交付。", redeliver: "重新交付", redeliverAll: "重新发送所有匹配的", redeliverHint: "将所有页面中与应用的过滤器匹配的每个失败事件排队。处理在后台进行，包括在禁用流时。", queueAll: "将所有匹配的队列", queued: "排队", queuedOne: "重新投递排队。稍后刷新即可查看存储的结果。", queuedAll: "所有匹配的失败事件均已排队等待重新传送。稍后刷新即可查看存储的结果。", refresh: "刷新", conflict: "该事件不再失败或已排队。刷新即可查看当前的交付情况。",
   },
   monitor: {
+    refreshedUsers: "每日刷新会话或令牌的用户数",
     logs: "日志", streams: "日志流", actionsLogs: "操作日志", execution: "动作执行",
     search: "搜索日志", searchHint: "使用 field:value、带引号的值、前缀通配符、AND、OR、NOT 和范围。例如：type:s AND user_id:\"user-123\"。最多五个搜索词。",
     streamType: "码流类型", type: "事件类型", user: "用户 ID", application: "应用程序", connection: "连接", from: "起始时间（UTC）", to: "结束时间（UTC）", failures: "仅失败", failureHint: "在前 1,000 个匹配事件中检查故障类别。缩小日期范围或搜索以检查较早的故障。", apply: "应用过滤器", clear: "清除过滤器", live: "直播",

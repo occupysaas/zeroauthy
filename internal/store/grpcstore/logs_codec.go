@@ -111,6 +111,7 @@ func dailyStatToPB(v *store.DailyStat) (*storev1.DailyStatMsg, error) {
 		return nil, err
 	}
 	out := &storev1.DailyStatMsg{
+		RefreshedUsers:  int64(v.RefreshedUsers),
 		Logins:          int64(v.Logins),
 		Signups:         int64(v.Signups),
 		LeakedPasswords: int64(v.LeakedPasswords),
@@ -126,6 +127,7 @@ func dailyStatFromPB(v *storev1.DailyStatMsg) (*store.DailyStat, error) {
 		return nil, nil
 	}
 	out := &store.DailyStat{
+		RefreshedUsers:  int(v.RefreshedUsers),
 		Logins:          int(v.Logins),
 		Signups:         int(v.Signups),
 		LeakedPasswords: int(v.LeakedPasswords),

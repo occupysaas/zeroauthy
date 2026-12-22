@@ -42,6 +42,7 @@ func dailyStatsWindow(r *http.Request, now time.Time) (time.Time, time.Time, err
 }
 
 type dailyStatView struct {
+	RefreshedUsers  int    `json:"refreshed_users"`
 	Date            string `json:"date"`
 	Logins          int    `json:"logins"`
 	Signups         int    `json:"signups"`
@@ -78,7 +79,7 @@ func (h *Handlers) GetDailyStats(w http.ResponseWriter, r *http.Request) {
 			row = store.DailyStat{CreatedAt: day, UpdatedAt: day}
 		}
 		out = append(out, dailyStatView{
-			Date: day.Format(time.RFC3339), Logins: row.Logins,
+			Date: day.Format(time.RFC3339), Logins: row.Logins, RefreshedUsers: row.RefreshedUsers,
 			Signups: row.Signups, LeakedPasswords: row.LeakedPasswords,
 			CreatedAt: row.CreatedAt.UTC().Format(time.RFC3339Nano),
 			UpdatedAt: row.UpdatedAt.UTC().Format(time.RFC3339Nano),

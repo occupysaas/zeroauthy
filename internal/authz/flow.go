@@ -158,7 +158,7 @@ func (h *Handlers) approve(w http.ResponseWriter, r *http.Request, res tenant.Re
 	if h.requireMFA(w, r, res, client, fr, sess, eff) {
 		return
 	}
-	staged := cookieHeaders{header: make(http.Header)}
+	staged := loginCommit{header: make(http.Header)}
 	var code string
 	var policyError *Error
 	err := orglogin.WithMembershipEvents(r.Context(), h.Store, func(ctx context.Context, tx store.Store) error {
@@ -253,7 +253,7 @@ func (h *Handlers) approve(w http.ResponseWriter, r *http.Request, res tenant.Re
 	for _, cookie := range staged.Header().Values("Set-Cookie") {
 		w.Header().Add("Set-Cookie", cookie)
 	}
-	h.loginSucceeded(w, r, res, client, fr, sess)
+	h.loginSucceeded(w, r, res, client, fr, sess, !staged.fresh)
 	if fr.SAML != "" {
 		if h.SAML == nil {
 			http.Error(w, "internal error", http.StatusInternalServerError)
@@ -317,7 +317,7 @@ func (h *Handlers) decideDevice(w http.ResponseWriter, r *http.Request, res tena
 		return
 	}
 	if dec.Status == store.DeviceCodeApproved {
-		h.loginSucceeded(w, r, res, &store.Client{ClientID: fr.ClientID}, fr, &store.LoginSession{UserID: dec.UserID})
+		h.loginSucceeded(w, r, res, &store.Client{ClientID: fr.ClientID}, fr, &store.LoginSession{UserID: dec.UserID}, false)
 	}
 	redirect(w, r, page)
 }
@@ -325,7 +325,7 @@ func (h *Handlers) decideDevice(w http.ResponseWriter, r *http.Request, res tena
 // loginSucceeded records only a committed authorization, after Actions, access
 // policy, consent and final organization checks. Signup's ss describes the
 // separate user-creation outcome; this event counts its completed login once.
-func (h *Handlers) loginSucceeded(w http.ResponseWriter, r *http.Request, res tenant.Resolved, client *store.Client, fr flowReq, sess *store.LoginSession) {
+func (h *Handlers) loginSucceeded(w http.ResponseWriter, r *http.Request, res tenant.Resolved, client *store.Client, fr flowReq, sess *store.LoginSession, reused bool) {
 	// Record confidence only for a committed login while the confidence-score
 	// policy is active, and reuse a still-valid device cookie rather than
 	// inserting a row per authorization. Unsupported old plugins retain their
@@ -345,7 +345,7 @@ func (h *Handlers) loginSucceeded(w http.ResponseWriter, r *http.Request, res te
 	if slices.ContainsFunc(sess.AuthMethods, func(m store.AuthMethod) bool { return m.Name == "passkey" }) {
 		e.Details = map[string]any{"prompts": []map[string]any{{"name": "login-id", "performed_amr": []string{"phr"}}}}
 	}
-	if slices.Contains(fr.Prompts(), "none") {
+	if reused || slices.Contains(fr.Prompts(), "none") {
 		e.Type = "ssa"
 	}
 	logs.RecordEvent(r.Context(), logs.RecorderFromContext(r.Context()), e)
@@ -373,9 +373,12 @@ func (h *Handlers) recordKnownDevice(w http.ResponseWriter, r *http.Request, res
 	return h.Sessions.SetKnownDevice(r.Context(), w, u, sess.Connection)
 }
 
-// Only cookie headers are staged until the enclosing store commit succeeds.
-type cookieHeaders struct{ header http.Header }
+// The authorization outcome and cookies become visible only after commit.
+type loginCommit struct {
+	header http.Header
+	fresh  bool
+}
 
-func (w *cookieHeaders) Header() http.Header         { return w.header }
-func (w *cookieHeaders) Write(p []byte) (int, error) { return len(p), nil }
-func (w *cookieHeaders) WriteHeader(int)             {}
+func (w *loginCommit) Header() http.Header         { return w.header }
+func (w *loginCommit) Write(p []byte) (int, error) { return len(p), nil }
+func (w *loginCommit) WriteHeader(int)             {}

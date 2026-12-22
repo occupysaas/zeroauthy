@@ -246,7 +246,7 @@ type consentScopesKey struct{}
 
 // commitLogin is the single boundary for non-Action authorization effects.
 // Cookie headers are staged by approve alongside code/device issuance.
-func (h *Handlers) commitLogin(w http.ResponseWriter, r *http.Request, res tenant.Resolved, fr flowReq, sess *store.LoginSession, eff *actions.Effects) error {
+func (h *Handlers) commitLogin(w *loginCommit, r *http.Request, res tenant.Resolved, fr flowReq, sess *store.LoginSession, eff *actions.Effects) error {
 	ctx := r.Context()
 	p, err := h.pendingLogin(ctx, r, res)
 	if err != nil {
@@ -432,6 +432,7 @@ func (h *Handlers) commitLogin(w http.ResponseWriter, r *http.Request, res tenan
 		if err = h.Store.Users().RecordLogin(ctx, res.Tenant.ID, sess.UserID, sess.AuthenticatedAt, sess.InitialIP); err != nil {
 			return err
 		}
+		w.fresh = true
 	}
 	if txn != nil {
 		if err = h.Store.AuthTransactions().Delete(ctx, res.Tenant.ID, txn.ID); err != nil {
