@@ -28,7 +28,7 @@ const sv: Translated<MessageSchema> = {
   callbacksHint: "Svarswebbadresser (wreply) är programmets tillåtna återuppringningsadresser; returadresser för utloggning är dess tillåtna utloggningsadresser.",
   usage: "Användning", loginURL: "Inloggnings-URL", metadata: "Federationsmetadata", realmsAccepted: "Accepterade sfärer", issuer: "Emittent",
   source: "Federationsmetadata", fromServer: "ADFS-server", fromXML: "Metadatadokument", server: "ADFS-server eller metadata-URL", serverHint: "Ett värdnamn, till exempel adfs.example.com, eller en URL för HTTPS-metadata.",
-  xml: "Federation metadata XML", realm: "Realm identifierare", callback: "Slutpunkt för ADFS-förtroendepartens förtroende:", userIdAttribute: "Användar-ID-anspråk", emailVerified: "Lita på e-postadresser som verifierade",
+  xml: "XML för federationsmetadata", realm: "Realm identifierare", callback: "Slutpunkt för ADFS-förtroendepartens förtroende:", userIdAttribute: "Användar-ID-anspråk", emailVerified: "Lita på e-postadresser som verifierade",
  },
  dcr41: {
   enable: "Dynamisk klientregistrering", enableHint: "Vem som helst kan registrera en tredjepartsapplikation på /oidc/register utan token. Konfigurera standardbehörigheter för tredjepartsprogram först.",
