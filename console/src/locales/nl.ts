@@ -218,6 +218,7 @@ const nl: Translated<MessageSchema> = {
     allTypes: "Alle soorten evenementen", failedOnly: "Mislukte status", apply: "Pas filters toe", eventID: "Gebeurtenis-ID", noDeliveries: "Geen overeenkomende mislukte leveringen.", redeliver: "Opnieuw bezorgen", redeliverAll: "Lever alle bijpassende opnieuw", redeliverHint: "Zet elke mislukte gebeurtenis die overeenkomt met de toegepaste filters in de wachtrij, op alle pagina's. De verwerking vindt op de achtergrond plaats, ook als de stream is uitgeschakeld.", queueAll: "Wachtrij die allemaal overeenkomen", queued: "In de wachtrij", queuedOne: "Opnieuw bezorgen in wachtrij. Vernieuw later om het opgeslagen resultaat te zien.", queuedAll: "Alle overeenkomende mislukte gebeurtenissen zijn in de wachtrij geplaatst voor herlevering. Vernieuw later om opgeslagen resultaten te bekijken.", refresh: "Vernieuwen", conflict: "De gebeurtenis is niet langer mislukt of staat al in de wachtrij. Vernieuw om de huidige leveringen te zien.",
   },
   monitor: {
+    refreshedUsers: "Gebruikers met een vernieuwde sessie of token per dag",
     logs: "Logboeken", streams: "Streams loggen", actionsLogs: "Actielogboeken", execution: "Uitvoering van actie",
     search: "Zoek logboeken", searchHint: "Gebruik field:value, waarden tussen aanhalingstekens, jokertekens voor voorvoegsels, AND, OR, NOT en bereiken. Bijvoorbeeld: type:s AND user_id:\"user-123\". Maximaal vijf zoektermen.",
     streamType: "Streamtype", type: "Type evenement", user: "Gebruikers-ID", application: "Applicatie", connection: "Verbinding", from: "Van (UTC)", to: "Via (UTC)", failures: "Alleen mislukkingen", failureHint: "Storingscategorieën worden gecontroleerd binnen de eerste 1.000 overeenkomende gebeurtenissen. Beperk het datumbereik of zoek om oudere storingen te inspecteren.", apply: "Pas filters toe", clear: "Filters wissen", live: "Leef",
@@ -247,6 +248,7 @@ const nl: Translated<MessageSchema> = {
   },
   next: "Volgende", previous: "Vorige",
   orgs: {
+    noMatch: "Geen resultaten gevonden.",
     legacySearch: "Zoeken is niet beschikbaar bij deze opslagprovider. U kunt per pagina door organisaties bladeren.",
     connectionEnabled: "Ingeschakeld voor inloggen", localConnectionName: "Verbindingsnaam van organisatie", delegationHint: "Alleen opgeslagen: deze delegatieniveaus beschrijven de beoogde toegang. Ze verlenen geen machtigingen en dwingen geen gedelegeerd beheer af.", organization_access_level: "Delegatieniveau van de organisatie", organization_member_access_level: "Niveau van delegatie van leden", level_none: "Geen", level_readonly: "Alleen lezen", level_limited: "Beperkt", level_full: "Vol", legacyConnections: "Deze opslagprovider ondersteunt alleen ingeschakelde verbindingen. Verbindingsnamen en delegatie-instellingen zijn niet beschikbaar.",
     invitations: "Uitnodigingen", applications: "Toepassingen", apiGrants: "API-subsidies", discoveryDomains: "Ontdekkingsdomeinen",

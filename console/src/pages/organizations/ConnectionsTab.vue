@@ -6,6 +6,7 @@ import { ApiError, type Connection, type OrganizationConnection, type Organizati
 import { useServices } from '../../context'
 import Banner from '../../ui/Banner.vue'
 import Button from '../../ui/Button.vue'
+import AssignmentPicker from '../roles/AssignmentPicker.vue'
 import Field from '../../ui/Field.vue'
 import Pager from '../roles/Pager.vue'
 import { enterpriseStrategies } from '../connections/social/social'
@@ -52,7 +53,10 @@ function remove(entry: OrganizationConnection) {
 </script>
 <template>
   <div class="stack"><p>{{ t('orgs.connectionLimit') }}</p><Banner v-if="error" kind="error">{{ error }} <Button :disabled="busy" @click="load">{{ t('retry') }}</Button></Banner><Banner v-if="reloadRequired" kind="error">{{ t('orgs.uncertain') }}</Banner>
-    <form class="card row" @submit.prevent="enable"><Field id="organization-connection" :label="t('orgs.selectConnection')"><select id="organization-connection" v-model="selected"><option value="" disabled>{{ t('orgs.selectConnection') }}</option><option v-for="c in connections.filter(c => !entries.some(e => e.connection_id === c.id))" :key="c.id" :value="c.id">{{ c.name }}</option></select></Field><Button type="submit" :disabled="blocked || !selected || total >= 50">{{ t('orgs.enable') }}</Button></form>
+    <form class="card flex flex-wrap items-end gap-2" @submit.prevent="enable"><Field id="organization-connection" :label="t('orgs.selectConnection')" class="min-w-0 flex-[1_1_16rem]">
+        <AssignmentPicker id="organization-connection" kind="connection" :key="JSON.stringify([tenant.host, organizationId])" :tenant="tenant"
+          :disabled="blocked || total >= 50" v-model="selected" :connections="connections" :assigned="entries.map(e => e.connection_id)" />
+      </Field><Button type="submit" :disabled="blocked || !selected || total >= 50">{{ t('orgs.enable') }}</Button></form>
     <LoadingRegion :loading="loading" :loaded="loaded"><p v-if="!entries.length">{{ t('orgs.noConnections') }}</p>
       <section v-for="entry in entries.slice(page * 20, (page + 1) * 20)" :key="entry.connection_id" class="card stack" :data-connection="entry.connection_id"><h3>{{ entry.organization_connection_name || entry.connection?.name }}</h3><code>{{ entry.connection?.strategy }}</code>
         <template v-if="extended"><label><input type="checkbox" data-flag="is_enabled" :checked="entry.is_enabled !== false" :disabled="blocked" @change="update(entry, 'is_enabled', $event)" /> {{ t('orgs.connectionEnabled') }}</label>

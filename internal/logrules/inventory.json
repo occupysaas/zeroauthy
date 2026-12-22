@@ -1203,7 +1203,7 @@
         {
           "file": "internal/authz/handlers.go",
           "function": "Authorize",
-          "when": "prompt=none outcome; successful authorization is counted once, not also as s."
+          "when": "Successful session reuse, including prompt=none. Counts toward daily refreshed users only."
         }
       ]
     },
@@ -2897,7 +2897,7 @@
       "category": "auth.silent_auth.success",
       "emitted": true,
       "plan": 31,
-      "stats_kind": "logins",
+      "stats_kind": "",
       "source": "https://auth0.com/docs/tenant-logs/auth-silent-auth-success/ssa",
       "origin": "public-catalog",
       "note": "Plan 31 implementation target.",
@@ -4433,7 +4433,7 @@
     "Public page body calls the Lucene parameter q but embedded OpenAPI labels it search; local wire parameter remains q for pinned SDK/CLI compatibility. search is not an accepted alias.",
     "Checkpoint from overrides q and ignores projection/totals/sort/page as explicitly documented. take-only recent mode is local, ascending sequence. Two-second settlement is local and cannot by itself prove commit-order safety; stores must serialize assignment and commit visibility.",
     "No universal upstream redaction marker, per-resource body allowlist, sink-secret read marker or PATCH marker semantics proven; all frozen as conservative local behavior.",
-    "Daily default 7 days inclusive and max 366 days, empty-day rows and totals count capped at 1000 are local bounds; upstream max/default not stated in reviewed docs. Stats codes count s/ssa/sepft once per successful login, ss once per registration, each breach code once. Token exchanges do not double-count logins.",
+    "Daily default 7 days inclusive and max 366 days, empty-day rows and totals count capped at 1000 are local bounds; upstream max/default not stated in reviewed docs. Stats codes count s/sepft once per successful login, ssa/sertft once per refreshed user per UTC day, ss once per registration, each breach code once. Token exchanges do not double-count logins.",
     "startFrom is an ISO8601 datetime in public API, not a log ID. Persist internal StartFrom time.Time in storage/SQL/protobuf; worker skips older Date rows while advancing checkpoint. Public reads omit startFrom. This extends the shared storage model for exact replay under Date/Seq skew.",
     "Public vendor APIs establish accepted requests, not Auth0 private adapter mappings. Exact envelope/tag mappings above are local and need mock verification; no vendor accounts were called.",
     "Current log object may contain security_context; omitted unless trustworthy signals exist. location_info intentionally omitted. New catalog fields such as environment_name/is_mobile are not synthesized; Management Log uses isMobile.",

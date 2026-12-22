@@ -2179,7 +2179,8 @@ Further frozen contracts and evidence gaps:
   reversed/invalid dates are 400, and missing days return zero counters. The
   `date` is RFC3339 midnight UTC; synthetic rows use that same midnight for
   `created_at` and `updated_at` (local deterministic timestamps). Local
-  stats mapping is `s`/`ssa`/`sepft` to logins, `ss` to signups, and each
+  stats mapping is `s`/`sepft` to logins, `ssa`/`sertft` to distinct refreshed
+  users per UTC day, `ss` to signups, and each
   password-breach code to leaked_passwords. A flow chooses its matching login
   success code once; subsequent code/refresh exchanges do not double-count.
   [Active users](https://auth0.com/docs/api/management/v2/stats/get-active-users)

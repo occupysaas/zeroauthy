@@ -217,6 +217,7 @@ const hu: Translated<MessageSchema> = {
     allTypes: "Minden eseménytípus", failedOnly: "Hibaállapot", apply: "Szűrők alkalmazása", eventID: "Eseményazonosító", noDeliveries: "Nincs megfelelő sikertelen kézbesítés.", redeliver: "Újrakézbesítés", redeliverAll: "Minden találat újrakézbesítése", redeliverHint: "Állítsa sorba az alkalmazott szűrőknek megfelelő összes sikertelen eseményt minden oldalról. A feldolgozás a háttérben történik, letiltott folyam mellett is.", queueAll: "Minden találat sorba állítása", queued: "Sorba állítva", queuedOne: "Újrakézbesítés sorba állítva. Később frissítsen a tárolt eredmény megtekintéséhez.", queuedAll: "Minden megfelelő sikertelen esemény újrakézbesítése sorba állítva. Később frissítsen a tárolt eredmények megtekintéséhez.", refresh: "Frissítés", conflict: "Az esemény már nem sikertelen, vagy már sorban áll. Frissítsen az aktuális kézbesítések megtekintéséhez.",
   },
   monitor: {
+    refreshedUsers: "Munkamenetet vagy tokent frissítő felhasználók naponta",
     logs: "Naplók", streams: "Naplófolyamok", actionsLogs: "Actions-naplók", execution: "Action végrehajtása",
     search: "Keresés a naplókban", searchHint: "Használjon field:value párokat, idézőjeles értékeket, előtag-helyettesítőket, AND, OR, NOT operátorokat és tartományokat. Például: type:s AND user_id:\"user-123\". Legfeljebb öt keresőkifejezés.",
     streamType: "Folyamtípus", type: "Eseménytípus", user: "Felhasználóazonosító", application: "Alkalmazás", connection: "Kapcsolat", from: "Ettől (UTC)", to: "Eddig (UTC)", failures: "Csak hibák", failureHint: "A hibakategóriák ellenőrzése az első 1000 megfelelő eseményen belül történik. Szűkítse a dátumtartományt vagy keresést a régebbi hibák vizsgálatához.", apply: "Szűrők alkalmazása", clear: "Szűrők törlése", live: "Élő",
@@ -246,6 +247,7 @@ const hu: Translated<MessageSchema> = {
   },
   next: "Következő", previous: "Előző",
   orgs: {
+    noMatch: "Nincs találat.",
     legacySearch: "A keresés nem érhető el ezzel a tárolószolgáltatóval. A szervezeteket oldalanként böngészheti.",
     connectionEnabled: "Bejelentkezéshez engedélyezve", localConnectionName: "Szervezeti kapcsolat neve", delegationHint: "Csak tárolva: ezek a delegálási szintek a kívánt hozzáférést írják le. Nem adnak engedélyeket és nem kényszerítenek ki delegált felügyeletet.", organization_access_level: "Szervezeti delegálási szint", organization_member_access_level: "Tagi delegálási szint", level_none: "Nincs", level_readonly: "Csak olvasható", level_limited: "Korlátozott", level_full: "Teljes", legacyConnections: "Ez a tárolószolgáltató csak engedélyezett kapcsolatokat támogat. A kapcsolatnevek és delegálási beállítások nem érhetők el.",
     invitations: "Meghívók", applications: "Alkalmazások", apiGrants: "API-engedélyezések", discoveryDomains: "Felderítési tartományok",

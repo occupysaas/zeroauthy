@@ -217,6 +217,7 @@ const vi: Translated<MessageSchema> = {
     allTypes: "Tất cả loại sự kiện", failedOnly: "Trạng thái thất bại", apply: "Áp dụng bộ lọc", eventID: "ID sự kiện", noDeliveries: "Không có lần gửi thất bại khớp.", redeliver: "Gửi lại", redeliverAll: "Gửi lại tất cả kết quả khớp", redeliverHint: "Đưa mọi sự kiện thất bại khớp với bộ lọc đã áp dụng vào hàng đợi, trên tất cả trang. Xử lý diễn ra trong nền, kể cả khi luồng bị tắt.", queueAll: "Đưa tất cả kết quả khớp vào hàng đợi", queued: "Đã xếp hàng", queuedOne: "Đã xếp hàng gửi lại. Làm mới sau để xem kết quả đã lưu.", queuedAll: "Tất cả sự kiện thất bại khớp đã được xếp hàng gửi lại. Làm mới sau để xem kết quả đã lưu.", refresh: "Làm mới", conflict: "Sự kiện không còn thất bại hoặc đã nằm trong hàng đợi. Làm mới để xem các lần gửi hiện tại.",
   },
   monitor: {
+    refreshedUsers: "Số người dùng làm mới phiên hoặc mã thông báo mỗi ngày",
     logs: "Nhật ký", streams: "Luồng nhật ký", actionsLogs: "Nhật ký Actions", execution: "Thực thi Action",
     search: "Tìm kiếm nhật ký", searchHint: "Sử dụng field:value, giá trị trong dấu ngoặc kép, ký tự đại diện tiền tố, AND, OR, NOT và khoảng. Ví dụ: type:s AND user_id:\"user-123\". Tối đa năm từ khóa tìm kiếm.",
     streamType: "Loại luồng", type: "Loại sự kiện", user: "ID người dùng", application: "Ứng dụng", connection: "Kết nối", from: "Từ (UTC)", to: "Đến hết (UTC)", failures: "Chỉ thất bại", failureHint: "Danh mục thất bại được kiểm tra trong 1.000 sự kiện khớp đầu tiên. Thu hẹp khoảng ngày hoặc tìm kiếm để kiểm tra thất bại cũ hơn.", apply: "Áp dụng bộ lọc", clear: "Xóa bộ lọc", live: "Trực tiếp",
@@ -246,6 +247,7 @@ const vi: Translated<MessageSchema> = {
   },
   next: "Tiếp", previous: "Trước",
   orgs: {
+    noMatch: "Không tìm thấy kết quả phù hợp.",
     legacySearch: "Tìm kiếm không khả dụng với nhà cung cấp lưu trữ này. Bạn có thể duyệt tổ chức theo trang.",
     connectionEnabled: "Được bật để đăng nhập", localConnectionName: "Tên kết nối tổ chức", delegationHint: "Chỉ lưu: các mức ủy nhiệm này mô tả quyền truy cập dự kiến. Chúng không cấp quyền hoặc thực thi quản trị được ủy nhiệm.", organization_access_level: "Mức ủy nhiệm tổ chức", organization_member_access_level: "Mức ủy nhiệm thành viên", level_none: "Không có", level_readonly: "Chỉ đọc", level_limited: "Giới hạn", level_full: "Đầy đủ", legacyConnections: "Nhà cung cấp lưu trữ này chỉ hỗ trợ kết nối được bật. Tên kết nối và cài đặt ủy nhiệm không khả dụng.",
     invitations: "Lời mời", applications: "Ứng dụng", apiGrants: "Quyền cấp API", discoveryDomains: "Miền khám phá",

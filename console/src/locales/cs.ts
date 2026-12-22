@@ -217,6 +217,7 @@ const cs: Translated<MessageSchema> = {
     allTypes: "Všechny typy událostí", failedOnly: "Stav selhání", apply: "Použít filtry", eventID: "ID události", noDeliveries: "Žádná odpovídající neúspěšná doručení.", redeliver: "Doručit znovu", redeliverAll: "Znovu doručit vše odpovídající", redeliverHint: "Zařadit do fronty všechny neúspěšné události odpovídající použitým filtrům na všech stránkách. Zpracování běží na pozadí i při zakázaném proudu.", queueAll: "Zařadit vše odpovídající do fronty", queued: "Ve frontě", queuedOne: "Opětovné doručení zařazeno do fronty. Pro uložený výsledek obnovte zobrazení později.", queuedAll: "Všechny odpovídající neúspěšné události byly zařazeny do fronty opětovného doručení. Pro uložené výsledky obnovte zobrazení později.", refresh: "Obnovit", conflict: "Událost již nemá stav selhání nebo je ve frontě. Obnovte zobrazení aktuálních doručení.",
   },
   monitor: {
+    refreshedUsers: "Uživatelé s obnovením relace nebo tokenu za den",
     logs: "Protokoly", streams: "Proudy protokolů", actionsLogs: "Protokoly Actions", execution: "Spuštění Action",
     search: "Hledat v protokolech", searchHint: "Použijte field:value, hodnoty v uvozovkách, zástupné znaky pro předpony, AND, OR, NOT a rozsahy. Například: type:s AND user_id:\"user-123\". Nejvýše pět podmínek hledání.",
     streamType: "Typ proudu", type: "Typ události", user: "ID uživatele", application: "Aplikace", connection: "Připojení", from: "Od (UTC)", to: "Do (UTC)", failures: "Pouze chyby", failureHint: "Kategorie chyb se kontrolují v prvních 1 000 odpovídajících událostech. Pro starší chyby zužte období nebo hledání.", apply: "Použít filtry", clear: "Vymazat filtry", live: "Živě",
@@ -246,6 +247,7 @@ const cs: Translated<MessageSchema> = {
   },
   next: "Další", previous: "Předchozí",
   orgs: {
+    noMatch: "Nenalezeny žádné shody.",
     legacySearch: "Tento poskytovatel úložiště nepodporuje hledání. Organizace lze procházet po stránkách.",
     connectionEnabled: "Povoleno pro přihlášení", localConnectionName: "Název připojení organizace", delegationHint: "Pouze uloženo: tyto úrovně delegování popisují zamýšlený přístup. Neudělují oprávnění ani nevynucují delegovanou správu.", organization_access_level: "Úroveň delegování organizace", organization_member_access_level: "Úroveň delegování člena", level_none: "Žádné", level_readonly: "Pouze pro čtení", level_limited: "Omezená", level_full: "Plná", legacyConnections: "Tento poskytovatel úložiště podporuje jen povolená připojení. Názvy připojení a nastavení delegování nejsou dostupné.",
     invitations: "Pozvánky", applications: "Aplikace", apiGrants: "Udělení přístupu API", discoveryDomains: "Domény zjišťování",

@@ -45,7 +45,14 @@ type DailyStatDelta struct {
 	Day                              time.Time
 	Logins, Signups, LeakedPasswords int
 }
+
+// Refresh events share one distinct-user count per tenant and UTC day.
+func (e LogEvent) IsUserRefresh() bool {
+	return e.UserID != "" && (e.Type == "ssa" || e.Type == "sertft")
+}
+
 type DailyStat struct {
+	RefreshedUsers                   int
 	Day                              time.Time
 	Logins, Signups, LeakedPasswords int
 	CreatedAt, UpdatedAt             time.Time

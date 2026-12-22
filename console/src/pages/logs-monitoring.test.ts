@@ -1,3 +1,4 @@
+import { pickOption } from '../test/pickOption'
 import { flushPromises, type VueWrapper } from '@vue/test-utils'
 import type { Component } from 'vue'
 import { afterEach, expect, it, vi } from 'vitest'
@@ -67,9 +68,11 @@ it('stream resume sends status active', async () => {
  await click(w, 'Resume'); expect(calls.find(c => c.method === 'PATCH')!.body).toEqual({ status: 'active' })
 })
 it('home shows logins and signups', async () => {
- const { wrapper: w, calls } = await setup('home', '/t/acme/', c => c.url.includes('/stats/daily') ? ok([{ date: '2026-10-30T00:00:00Z', logins: 7, signups: 3 }]) : c.url.endsWith('/active-users') ? ok(12) : ok({ total: 2 }))
+ const { wrapper: w, calls } = await setup('home', '/t/acme/', c => c.url.includes('/stats/daily') ? ok([{ date: '2026-10-30T00:00:00Z', logins: 7, signups: 3, refreshed_users: 5 }]) : c.url.endsWith('/active-users') ? ok(12) : ok({ total: 2 }))
  expect(w.text()).toContain('Logins'); expect(w.text()).toContain('Signups'); expect(w.get('[data-testid=active-users]').text()).toBe('12')
  expect(w.get('[data-testid=daily-stats]').text()).toContain('7'); expect(w.get('[data-testid=daily-stats]').text()).toContain('3')
+ expect(w.get('[data-testid=daily-stats] tbody tr').findAll('td').map(cell => cell.text())).toEqual(['2026-10-30','7','3','5'])
+ expect(w.get('[data-testid=daily-stats] svg title').text()).toContain('Users with session or token refreshes per day: 5')
  expect(new URL(calls.find(c => c.url.includes('/stats/daily'))!.url).searchParams.has('from')).toBe(true)
 })
 it('tenant switch drops stale log replies', async () => {
@@ -288,4 +291,19 @@ it('execution view shows session and linking effect names without values', async
  const { wrapper: w } = await setup('execution-view', '/t/acme/actions/executions/ex1', () => ok(enriched))
  expect(w.text()).toContain('session.revoke')
  expect(w.text()).toContain('authentication.setPrimaryUser')
+})
+
+it('filters by selected user and application and accepts historical IDs', async () => {
+ const { wrapper, router } = await setup('logs', '/t/acme/logs', c => {
+  if (c.url.includes('/users?')) return ok({ users: [{ user_id: 'u1', name: 'Example' }], total: 1 })
+  if (c.url.includes('/clients?')) return ok({ clients: [{ client_id: 'c1', name: 'Portal' }], total: 1 })
+  return logs()
+ })
+ await pickOption(wrapper, 'logs-user', 'Exam', 'Example')
+ await pickOption(wrapper, 'logs-client', 'Port', 'Portal')
+ await wrapper.get('form').trigger('submit'); await flushPromises()
+ expect(router.currentRoute.value.query).toMatchObject({ user: 'u1', client: 'c1' })
+ await wrapper.get('#logs-user').setValue('deleted')
+ await wrapper.get('form').trigger('submit'); await flushPromises()
+ expect(router.currentRoute.value.query.user).toBe('deleted')
 })

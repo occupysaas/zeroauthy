@@ -237,6 +237,25 @@ func testLogs(t *testing.T, f Factory) {
 		_, err = s.Logs().PurgeLogs(ctx, at, 0)
 		mustErrIs(t, err, store.ErrInvalid)
 	})
+	t.Run("LogsRefreshedUsers", func(t *testing.T) {
+		s, ctx, at := logsFixture(t, f)
+		day := at.UTC().Truncate(24 * time.Hour)
+		event := func(code, user string, offset time.Duration) store.LogEvent {
+			return store.LogEvent{TenantID: "ten_logs", Type: code, UserID: user, Date: day.Add(offset)}
+		}
+		for range 2 {
+			mustNoErr(t, s.Logs().AppendLogs(ctx, []store.LogEvent{
+				event("ssa", "first", 0), event("sertft", "first", time.Hour), event("sertft", "second", 2*time.Hour),
+				event("sertft", "", 0), event("fertft", "failed", 0), event("fsa", "failed", 0), event("ssa", "first", 24*time.Hour),
+				{TenantID: "ten_other", Type: "ssa", UserID: "other", Date: day},
+			}, nil))
+		}
+		stats, err := s.Logs().DailyStats(ctx, "ten_logs", day, day.Add(24*time.Hour))
+		mustNoErr(t, err)
+		if len(stats) != 2 || stats[0].RefreshedUsers != 2 || stats[1].RefreshedUsers != 1 || stats[0].Logins != 0 {
+			t.Fatalf("daily distinct users: %+v", stats)
+		}
+	})
 	t.Run("LogsStatsUpsert", func(t *testing.T) {
 		s, ctx, at := logsFixture(t, f)
 		local := at.In(time.FixedZone("plus", 3600))

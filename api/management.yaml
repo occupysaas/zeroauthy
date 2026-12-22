@@ -12437,7 +12437,7 @@ paths:
     get:
       operationId: GetDailyStats
       summary: Read UTC daily authentication counters
-      description: DailyStat[] with date at RFC3339 midnight UTC, logins, signups, leaked_passwords, created_at, updated_at;
+      description: DailyStat[] with date at RFC3339 midnight UTC, logins, refreshed_users, signups, leaked_passwords, created_at, updated_at;
         UTC RFC3339 timestamps. See D-0057 for local behavior.
       tags:
       - stats
@@ -12463,7 +12463,7 @@ paths:
           pattern: ^[0-9]{8}$
       responses:
         '200':
-          description: DailyStat[] with date at RFC3339 midnight UTC, logins, signups, leaked_passwords, created_at,
+          description: DailyStat[] with date at RFC3339 midnight UTC, logins, refreshed_users, signups, leaked_passwords, created_at,
             updated_at; UTC RFC3339 timestamps
           content:
             application/json:
@@ -26696,6 +26696,10 @@ components:
         signups:
           type: integer
           minimum: 0
+        refreshed_users:
+          type: integer
+          minimum: 0
+          description: Distinct users with successful session reuse or refresh-token exchange on this UTC day.
         leaked_passwords:
           type: integer
           minimum: 0
@@ -26710,6 +26714,7 @@ components:
       - logins
       - signups
       - leaked_passwords
+      - refreshed_users
       - created_at
       - updated_at
     IISearchParserEnum:

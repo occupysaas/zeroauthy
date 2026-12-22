@@ -4172,7 +4172,7 @@ export interface paths {
         };
         /**
          * Read UTC daily authentication counters
-         * @description DailyStat[] with date at RFC3339 midnight UTC, logins, signups, leaked_passwords, created_at, updated_at; UTC RFC3339 timestamps. See D-0057 for local behavior.
+         * @description DailyStat[] with date at RFC3339 midnight UTC, logins, refreshed_users, signups, leaked_passwords, created_at, updated_at; UTC RFC3339 timestamps. See D-0057 for local behavior.
          */
         get: operations["GetDailyStats"];
         put?: never;
@@ -9761,6 +9761,8 @@ export interface components {
             date: string;
             logins: number;
             signups: number;
+            /** @description Distinct users with successful session reuse or refresh-token exchange on this UTC day. */
+            refreshed_users: number;
             leaked_passwords: number;
             /** Format: date-time */
             created_at: string;
@@ -26395,7 +26397,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description DailyStat[] with date at RFC3339 midnight UTC, logins, signups, leaked_passwords, created_at, updated_at; UTC RFC3339 timestamps */
+            /** @description DailyStat[] with date at RFC3339 midnight UTC, logins, refreshed_users, signups, leaked_passwords, created_at, updated_at; UTC RFC3339 timestamps */
             200: {
                 headers: {
                     [name: string]: unknown;

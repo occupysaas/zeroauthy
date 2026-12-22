@@ -1,3 +1,4 @@
+import { pickOption } from '../test/pickOption'
 import { defineComponent, h } from 'vue'
 import { flushPromises } from '@vue/test-utils'
 import { afterEach, expect, it } from 'vitest'
@@ -27,7 +28,15 @@ function reply(c: Call): Reply {
     return { status: 200, body: provider }
   if (u.pathname.endsWith('/branding/phone/providers'))
     return { status: 200, body: c.method === 'GET' ? { providers: [provider] } : provider }
-  if (u.pathname.endsWith('/clients')) return { status: 200, body: { clients: [], total: 0 } }
+  if (u.pathname.endsWith('/clients')) {
+    const otp = 'http://auth0.com/oauth/grant-type/passwordless/otp'
+    const clients = u.pathname.includes('/connections/') ? [{ client_id: 'client1' }, { client_id: 'client2' }] : [
+      { client_id: 'client1', name: 'Browser', grant_types: [otp] },
+      { client_id: 'client2', name: 'Browser without OTP' },
+      { client_id: 'client3', name: 'Browser disabled', grant_types: [otp] },
+    ]
+    return { status: 200, body: { clients, total: clients.length } }
+  }
   if (u.pathname.endsWith('/actions/actions'))
     return {
       status: 200,
@@ -211,7 +220,7 @@ it.each(['email', 'sms'])('configures passwordless %s and sends a test through t
   await wrapper.get('#save-passwordless').trigger('click')
   await flushPromises()
   expect(calls.some((c) => c.method === 'PATCH' && JSON.stringify(c.body).includes('"length":8'))).toBe(true)
-  await wrapper.get('#passwordless-client').setValue('client1')
+  await pickOption(wrapper, 'passwordless-client', 'Browser', 'client1')
   await wrapper.get('#passwordless-to').setValue(strategy === 'email' ? 'test@example.test' : '+15551234567')
   if (strategy === 'email') await wrapper.get('#passwordless-send').setValue('link')
   calls.length = 0

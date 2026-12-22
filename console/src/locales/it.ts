@@ -218,6 +218,7 @@ const it: Translated<MessageSchema> = {
     allTypes: "Tutti i tipi di eventi", failedOnly: "Stato non riuscito", apply: "Applica filtri", eventID: "ID evento", noDeliveries: "Nessuna consegna non riuscita corrispondente.", redeliver: "Riconsegna", redeliverAll: "Riconsegna tutte le corrispondenze", redeliverHint: "Metti in coda tutti gli eventi non riusciti che corrispondono ai filtri applicati, su tutte le pagine. L'elaborazione avviene in background, anche quando lo streaming è disabilitato.", queueAll: "Metti in coda tutte le corrispondenze", queued: "In coda", queuedOne: "Riconsegna in coda. Aggiorna più tardi per vedere il risultato memorizzato.", queuedAll: "Tutti gli eventi non riusciti corrispondenti sono stati messi in coda per la riconsegna. Aggiorna più tardi per vedere i risultati memorizzati.", refresh: "Aggiorna", conflict: "L'evento non è più fallito o è già in coda. Aggiorna per vedere le consegne attuali.",
   },
   monitor: {
+    refreshedUsers: "Utenti con rinnovo di sessione o token al giorno",
     logs: "Registri", streams: "Registra flussi", actionsLogs: "Registri delle azioni", execution: "Esecuzione dell'azione",
     search: "Cerca nei log", searchHint: "Usi field:value, valori tra virgolette, caratteri jolly di prefisso, AND, OR, NOT e intervalli. Ad esempio: type:s AND user_id:\"user-123\". Fino a cinque termini di ricerca.",
     streamType: "Tipo di flusso", type: "Tipo di evento", user: "ID utente", application: "Applicazione", connection: "Connessione", from: "Da (UTC)", to: "Attraverso (UTC)", failures: "Solo fallimenti", failureHint: "Le categorie di errore vengono controllate entro i primi 1.000 eventi corrispondenti. Restringi l'intervallo di date o esegui una ricerca per esaminare gli errori più vecchi.", apply: "Applica filtri", clear: "Cancella filtri", live: "Vivi",
@@ -247,6 +248,7 @@ const it: Translated<MessageSchema> = {
   },
   next: "Avanti", previous: "Precedente",
   orgs: {
+    noMatch: "Nessun risultato trovato.",
     legacySearch: "La ricerca non è disponibile con questo provider di archiviazione. Può sfogliare le organizzazioni per pagina.",
     connectionEnabled: "Abilitato per l'accesso", localConnectionName: "Nome della connessione dell'organizzazione", delegationHint: "Solo archiviato: questi livelli di delega descrivono l'accesso previsto. Non concedono autorizzazioni né applicano l'amministrazione delegata.", organization_access_level: "Livello di delega dell'organizzazione", organization_member_access_level: "Livello di delegazione dei membri", level_none: "Nessuno", level_readonly: "Sola lettura", level_limited: "Limitato", level_full: "Pieno", legacyConnections: "Questo provider di archiviazione supporta solo connessioni abilitate. I nomi delle connessioni e le impostazioni di delega non sono disponibili.",
     invitations: "Inviti", applications: "Applicazioni", apiGrants: "Concessioni API", discoveryDomains: "Domini di scoperta",

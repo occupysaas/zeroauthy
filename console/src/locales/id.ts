@@ -217,6 +217,7 @@ const id: Translated<MessageSchema> = {
     allTypes: "Semua jenis peristiwa", failedOnly: "Status gagal", apply: "Terapkan filter", eventID: "ID peristiwa", noDeliveries: "Tidak ada pengiriman gagal yang cocok.", redeliver: "Kirim ulang", redeliverAll: "Kirim ulang semua yang cocok", redeliverHint: "Antrekan setiap peristiwa gagal yang cocok dengan filter yang diterapkan, di seluruh halaman. Pemrosesan berlangsung di latar belakang, termasuk saat aliran nonaktif.", queueAll: "Antrekan semua yang cocok", queued: "Dalam antrean", queuedOne: "Pengiriman ulang diantrekan. Muat ulang nanti untuk melihat hasil tersimpan.", queuedAll: "Semua peristiwa gagal yang cocok telah diantrekan untuk dikirim ulang. Muat ulang nanti untuk melihat hasil tersimpan.", refresh: "Muat ulang", conflict: "Peristiwa tidak lagi gagal atau sudah dalam antrean. Muat ulang untuk melihat pengiriman saat ini.",
   },
   monitor: {
+    refreshedUsers: "Pengguna dengan pembaruan sesi atau token per hari",
     logs: "Log", streams: "Aliran log", actionsLogs: "Log Actions", execution: "Eksekusi Action",
     search: "Cari log", searchHint: "Gunakan field:value, nilai bertanda kutip, wildcard awalan, AND, OR, NOT, dan rentang. Misalnya: type:s AND user_id:\"user-123\". Hingga lima istilah pencarian.",
     streamType: "Jenis aliran", type: "Jenis peristiwa", user: "ID pengguna", application: "Aplikasi", connection: "Koneksi", from: "Dari (UTC)", to: "Sampai (UTC)", failures: "Hanya kegagalan", failureHint: "Kategori kegagalan diperiksa dalam 1.000 peristiwa cocok pertama. Persempit rentang tanggal atau pencarian untuk memeriksa kegagalan yang lebih lama.", apply: "Terapkan filter", clear: "Hapus filter", live: "Langsung",
@@ -246,6 +247,7 @@ const id: Translated<MessageSchema> = {
   },
   next: "Berikutnya", previous: "Sebelumnya",
   orgs: {
+    noMatch: "Tidak ada hasil yang cocok.",
     legacySearch: "Pencarian tidak tersedia dengan penyedia penyimpanan ini. Anda dapat menelusuri organisasi per halaman.",
     connectionEnabled: "Diaktifkan untuk masuk", localConnectionName: "Nama koneksi organisasi", delegationHint: "Hanya disimpan: tingkat delegasi ini menjelaskan akses yang dimaksud. Pengaturan ini tidak memberikan izin atau memberlakukan administrasi terdelegasi.", organization_access_level: "Tingkat delegasi organisasi", organization_member_access_level: "Tingkat delegasi anggota", level_none: "Tidak ada", level_readonly: "Hanya baca", level_limited: "Terbatas", level_full: "Penuh", legacyConnections: "Penyedia penyimpanan ini hanya mendukung koneksi aktif. Nama koneksi dan pengaturan delegasi tidak tersedia.",
     invitations: "Undangan", applications: "Aplikasi", apiGrants: "Grant API", discoveryDomains: "Domain Penemuan",

@@ -217,6 +217,7 @@ const sk: Translated<MessageSchema> = {
     allTypes: "Všetky typy udalostí", failedOnly: "Stav zlyhania", apply: "Použiť filtre", eventID: "ID udalosti", noDeliveries: "Žiadne zodpovedajúce neúspešné doručenia.", redeliver: "Znova doručiť", redeliverAll: "Znova doručiť všetky zodpovedajúce", redeliverHint: "Zaradí do frontu každú neúspešnú udalosť zodpovedajúcu použitým filtrom zo všetkých strán. Spracovanie prebieha na pozadí aj pri zakázanom toku.", queueAll: "Zaradiť všetky zodpovedajúce do frontu", queued: "Vo fronte", queuedOne: "Opätovné doručenie zaradené do frontu. Neskôr obnovte zobrazenie a pozrite si uložený výsledok.", queuedAll: "Všetky zodpovedajúce neúspešné udalosti boli zaradené do frontu na opätovné doručenie. Neskôr obnovte zobrazenie a pozrite si uložené výsledky.", refresh: "Obnoviť", conflict: "Udalosť už nie je neúspešná alebo je už vo fronte. Obnovte zobrazenie a pozrite si aktuálne doručenia.",
   },
   monitor: {
+    refreshedUsers: "Používatelia s obnovenou reláciou alebo tokenom za deň",
     logs: "Denníky", streams: "Toky denníkov", actionsLogs: "Denníky akcií", execution: "Vykonanie akcie",
     search: "Hľadať v denníkoch", searchHint: "Použite field:value, hodnoty v úvodzovkách, zástupné znaky prefixov, AND, OR, NOT a rozsahy. Napríklad: type:s AND user_id:\"user-123\". Najviac päť vyhľadávacích výrazov.",
     streamType: "Typ toku", type: "Typ udalosti", user: "ID používateľa", application: "Aplikácia", connection: "Pripojenie", from: "Od (UTC)", to: "Do (UTC)", failures: "Iba zlyhania", failureHint: "Kategórie zlyhaní sa kontrolujú v prvých 1 000 zodpovedajúcich udalostiach. Na preskúmanie starších zlyhaní zúžte časový rozsah alebo vyhľadávanie.", apply: "Použiť filtre", clear: "Vymazať filtre", live: "Naživo",
@@ -246,6 +247,7 @@ const sk: Translated<MessageSchema> = {
   },
   next: "Ďalej", previous: "Predchádzajúce",
   orgs: {
+    noMatch: "Nenašli sa žiadne zhody.",
     legacySearch: "Vyhľadávanie nie je s týmto poskytovateľom úložiska dostupné. Organizácie môžete prezerať po stranách.",
     connectionEnabled: "Povolené na prihlásenie", localConnectionName: "Názov pripojenia organizácie", delegationHint: "Iba uložené: tieto úrovne delegovania opisujú zamýšľaný prístup. Neudeľujú oprávnenia ani nevynucujú delegovanú správu.", organization_access_level: "Úroveň delegovania organizácie", organization_member_access_level: "Úroveň delegovania člena", level_none: "Žiadne", level_readonly: "Iba na čítanie", level_limited: "Obmedzené", level_full: "Úplné", legacyConnections: "Tento poskytovateľ úložiska podporuje iba povolené pripojenia. Názvy pripojení a nastavenia delegovania nie sú dostupné.",
     invitations: "Pozvánky", applications: "Aplikácie", apiGrants: "Oprávnenia API", discoveryDomains: "Domény na zisťovanie",

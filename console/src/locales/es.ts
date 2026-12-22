@@ -218,6 +218,7 @@ const es: Translated<MessageSchema> = {
     allTypes: "Todo tipo de eventos", failedOnly: "Estado fallido", apply: "Aplicar filtros", eventID: "ID de evento", noDeliveries: "No hay entregas fallidas coincidentes.", redeliver: "Volver a entregar", redeliverAll: "Volver a entregar todas las coincidencias", redeliverHint: "Ponga en cola todos los eventos fallidos que coincidan con los filtros aplicados, en todas las páginas. El procesamiento ocurre en segundo plano, incluso cuando la transmisión está deshabilitada.", queueAll: "Poner en cola todas las coincidencias", queued: "En cola", queuedOne: "Reenvío en cola. Actualice más tarde para ver el resultado almacenado.", queuedAll: "Todos los eventos fallidos coincidentes se han puesto en cola para su reenvío. Actualice más tarde para ver los resultados almacenados.", refresh: "Actualizar", conflict: "El evento ya no falló ni ya está en cola. Actualiza para ver las entregas actuales.",
   },
   monitor: {
+    refreshedUsers: "Usuarios con renovación de sesión o token por día",
     logs: "Registros", streams: "Secuencias de registros", actionsLogs: "Registros de acciones", execution: "Ejecución de acciones",
     search: "Registros de búsqueda", searchHint: "Use field:value, valores entre comillas, comodines de prefijo, AND, OR, NOT y rangos. Por ejemplo: type:s AND user_id:\"user-123\". Hasta cinco términos de búsqueda.",
     streamType: "tipo de flujo", type: "Tipo de evento", user: "ID de usuario", application: "Aplicación", connection: "Conexión", from: "Desde (UTC)", to: "A través de (UTC)", failures: "Solo fallas", failureHint: "Las categorías de fallas se verifican dentro de los primeros 1000 eventos coincidentes. Limite el rango de fechas o busque para inspeccionar fallas más antiguas.", apply: "Aplicar filtros", clear: "Limpiar filtros", live: "en vivo",
@@ -247,6 +248,7 @@ const es: Translated<MessageSchema> = {
   },
   next: "Siguiente", previous: "Anterior",
   orgs: {
+    noMatch: "No se encontraron coincidencias.",
     legacySearch: "La búsqueda no está disponible con este proveedor de almacenamiento. Puede buscar organizaciones por página.",
     connectionEnabled: "Habilitado para iniciar sesión", localConnectionName: "Nombre de conexión de la organización", delegationHint: "Solo almacenado: estos niveles de delegación describen el acceso previsto. No otorgan permisos ni imponen la administración delegada.", organization_access_level: "Nivel de delegación de la organización", organization_member_access_level: "Nivel de delegación de miembros", level_none: "Ninguno", level_readonly: "Sólo lectura", level_limited: "Limitado", level_full: "completo", legacyConnections: "Este proveedor de almacenamiento solo admite conexiones habilitadas. Los nombres de conexión y la configuración de delegación no están disponibles.",
     invitations: "Invitaciones", applications: "Aplicaciones", apiGrants: "Subvenciones API", discoveryDomains: "Dominios de descubrimiento",

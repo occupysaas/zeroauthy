@@ -217,6 +217,7 @@ const hr: Translated<MessageSchema> = {
     allTypes: "Sve vrste događaja", failedOnly: "Status neuspjeha", apply: "Primijeni filtre", eventID: "ID događaja", noDeliveries: "Nema odgovarajućih neuspjelih dostava.", redeliver: "Ponovno dostavi", redeliverAll: "Ponovno dostavi sve odgovarajuće", redeliverHint: "Stavite u red čekanja svaki neuspjeli događaj koji odgovara primijenjenim filtrima, sa svih stranica. Obrada se odvija u pozadini, uključujući dok je tok onemogućen.", queueAll: "Stavi sve odgovarajuće u red čekanja", queued: "U redu čekanja", queuedOne: "Ponovna dostava stavljena je u red čekanja. Osvježite kasnije za prikaz pohranjenog rezultata.", queuedAll: "Svi odgovarajući neuspjeli događaji stavljeni su u red čekanja za ponovnu dostavu. Osvježite kasnije za prikaz pohranjenih rezultata.", refresh: "Osvježi", conflict: "Događaj više nema status neuspjeha ili je već u redu čekanja. Osvježite za prikaz trenutačnih dostava.",
   },
   monitor: {
+    refreshedUsers: "Korisnici s obnovljenom sesijom ili tokenom po danu",
     logs: "Zapisnici", streams: "Tokovi zapisnika", actionsLogs: "Zapisnici Actiona", execution: "Izvršavanje Actiona",
     search: "Pretraži zapisnike", searchHint: "Koristite field:value, vrijednosti u navodnicima, zamjenske znakove za prefikse, AND, OR, NOT i raspone. Primjer: type:s AND user_id:\"user-123\". Do pet pojmova pretraživanja.",
     streamType: "Vrsta toka", type: "Vrsta događaja", user: "ID korisnika", application: "Aplikacija", connection: "Veza", from: "Od (UTC)", to: "Zaključno s (UTC)", failures: "Samo neuspjesi", failureHint: "Kategorije neuspjeha provjeravaju se među prvih 1000 odgovarajućih događaja. Suzite datumski raspon ili pretraživanje kako biste pregledali starije neuspjehe.", apply: "Primijeni filtre", clear: "Očisti filtre", live: "Uživo",
@@ -246,6 +247,7 @@ const hr: Translated<MessageSchema> = {
   },
   next: "Sljedeće", previous: "Prethodno",
   orgs: {
+    noMatch: "Nema podudaranja.",
     legacySearch: "Pretraživanje nije dostupno s ovim davateljem pohrane. Organizacije možete pregledavati po stranicama.",
     connectionEnabled: "Omogućeno za prijavu", localConnectionName: "Naziv veze organizacije", delegationHint: "Samo pohranjeno: ove razine delegiranja opisuju predviđeni pristup. Ne dodjeljuju dozvole niti provode delegiranu administraciju.", organization_access_level: "Razina delegiranja organizacije", organization_member_access_level: "Razina delegiranja člana", level_none: "Ništa", level_readonly: "Samo čitanje", level_limited: "Ograničeno", level_full: "Potpuno", legacyConnections: "Ovaj davatelj pohrane podržava samo omogućene veze. Nazivi veza i postavke delegiranja nisu dostupni.",
     invitations: "Pozivnice", applications: "Aplikacije", apiGrants: "API dodjele", discoveryDomains: "Domene za otkrivanje",

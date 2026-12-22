@@ -217,6 +217,7 @@ const ro: Translated<MessageSchema> = {
     allTypes: "Toate tipurile de evenimente", failedOnly: "Stare de eșec", apply: "Aplicați filtrele", eventID: "ID eveniment", noDeliveries: "Nicio livrare eșuată corespunzătoare.", redeliver: "Relivrați", redeliverAll: "Relivrați toate potrivirile", redeliverHint: "Puneți în coadă fiecare eveniment eșuat care corespunde filtrelor aplicate, de pe toate paginile. Procesarea are loc în fundal, inclusiv cât timp fluxul este dezactivat.", queueAll: "Puneți toate potrivirile în coadă", queued: "În coadă", queuedOne: "Relivrarea a fost pusă în coadă. Actualizați mai târziu pentru a vedea rezultatul stocat.", queuedAll: "Toate evenimentele eșuate corespunzătoare au fost puse în coada de relivrare. Actualizați mai târziu pentru a vedea rezultatele stocate.", refresh: "Actualizați", conflict: "Evenimentul nu mai are stare de eșec sau este deja în coadă. Actualizați pentru a vedea livrările curente.",
   },
   monitor: {
+    refreshedUsers: "Utilizatori cu sesiune sau token reînnoit pe zi",
     logs: "Jurnale", streams: "Fluxuri de jurnale", actionsLogs: "Jurnalele Actions", execution: "Execuția Action",
     search: "Căutați în jurnale", searchHint: "Folosiți field:value, valori între ghilimele, metacaractere pentru prefix, AND, OR, NOT și intervale. De exemplu: type:s AND user_id:\"user-123\". Cel mult cinci termeni de căutare.",
     streamType: "Tip de flux", type: "Tip de eveniment", user: "ID utilizator", application: "Aplicație", connection: "Conexiune", from: "De la (UTC)", to: "Până la (UTC)", failures: "Numai eșecuri", failureHint: "Categoriile de eșec sunt verificate în primele 1.000 de evenimente corespunzătoare. Restrângeți intervalul de date sau căutarea pentru a inspecta eșecurile mai vechi.", apply: "Aplicați filtrele", clear: "Goliți filtrele", live: "În direct",
@@ -246,6 +247,7 @@ const ro: Translated<MessageSchema> = {
   },
   next: "Următorul", previous: "Anteriorul",
   orgs: {
+    noMatch: "Nu s-au găsit rezultate.",
     legacySearch: "Căutarea este indisponibilă cu acest furnizor de stocare. Puteți răsfoi organizațiile pe pagini.",
     connectionEnabled: "Activată pentru autentificare", localConnectionName: "Numele conexiunii organizației", delegationHint: "Doar stocate: aceste niveluri de delegare descriu accesul intenționat. Nu acordă permisiuni și nu impun administrarea delegată.", organization_access_level: "Nivelul de delegare al organizației", organization_member_access_level: "Nivelul de delegare al membrului", level_none: "Niciunul", level_readonly: "Doar citire", level_limited: "Limitat", level_full: "Complet", legacyConnections: "Acest furnizor de stocare acceptă numai conexiunile activate. Numele conexiunilor și setările de delegare sunt indisponibile.",
     invitations: "Invitații", applications: "Aplicații", apiGrants: "Autorizări API", discoveryDomains: "Domenii de descoperire",

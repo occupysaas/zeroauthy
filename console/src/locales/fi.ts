@@ -217,6 +217,7 @@ const fi: Translated<MessageSchema> = {
     allTypes: "Kaikki tapahtumatyypit", failedOnly: "Epäonnistumisen tila", apply: "Käytä suodattimia", eventID: "Tapahtumatunnus", noDeliveries: "Ei vastaavia epäonnistuneita toimituksia.", redeliver: "Toimita uudelleen", redeliverAll: "Toimita kaikki vastaavat uudelleen", redeliverHint: "Jonota kaikki käytettyjä suodattimia vastaavat epäonnistuneet tapahtumat kaikilta sivuilta. Käsittely tapahtuu taustalla myös virran ollessa poissa käytöstä.", queueAll: "Jonota kaikki vastaavat", queued: "Jonossa", queuedOne: "Uudelleentoimitus jonotettu. Päivitä myöhemmin nähdäksesi tallennetun tuloksen.", queuedAll: "Kaikki vastaavat epäonnistuneet tapahtumat on jonotettu uudelleentoimitukseen. Päivitä myöhemmin nähdäksesi tallennetut tulokset.", refresh: "Päivitä", conflict: "Tapahtuma ei ole enää epäonnistunut tai on jo jonossa. Päivitä nähdäksesi nykyiset toimitukset.",
   },
   monitor: {
+    refreshedUsers: "Istunnon tai tunnisteen päivittäneet käyttäjät päivässä",
     logs: "Lokit", streams: "Lokivirrat", actionsLogs: "Actionien lokit", execution: "Actionin suoritus",
     search: "Hae lokeista", searchHint: "Käytä syntaksia field:value, lainausmerkeillä rajattuja arvoja, etuliitteen jokerimerkkejä, AND-, OR- ja NOT-operaattoreita sekä alueita. Esimerkiksi: type:s AND user_id:\"user-123\". Enintään viisi hakutermiä.",
     streamType: "Virran tyyppi", type: "Tapahtumatyyppi", user: "Käyttäjätunnus", application: "Sovellus", connection: "Yhteys", from: "Alkaen (UTC)", to: "Asti (UTC)", failures: "Vain epäonnistumiset", failureHint: "Virheluokat tarkistetaan ensimmäisistä 1 000 vastaavasta tapahtumasta. Rajaa aikaväliä tai hakua tarkastellaksesi vanhempia virheitä.", apply: "Käytä suodattimia", clear: "Tyhjennä suodattimet", live: "Reaaliaikainen",
@@ -246,6 +247,7 @@ const fi: Translated<MessageSchema> = {
   },
   next: "Seuraava", previous: "Edellinen",
   orgs: {
+    noMatch: "Ei osumia.",
     legacySearch: "Haku ei ole käytettävissä tällä tallennuspalveluntarjoajalla. Voit selata organisaatioita sivuittain.",
     connectionEnabled: "Sallittu kirjautumiseen", localConnectionName: "Organisaatioyhteyden nimi", delegationHint: "Vain tallennettu: nämä delegointitasot kuvaavat tarkoitettua käyttöoikeutta. Ne eivät myönnä oikeuksia tai toteuta delegoitua hallintaa.", organization_access_level: "Organisaation delegointitaso", organization_member_access_level: "Jäsenen delegointitaso", level_none: "Ei mitään", level_readonly: "Vain luku", level_limited: "Rajoitettu", level_full: "Täysi", legacyConnections: "Tämä tallennuspalveluntarjoaja tukee vain käyttöönotettuja yhteyksiä. Yhteysnimet ja delegointiasetukset eivät ole käytettävissä.",
     invitations: "Kutsut", applications: "Sovellukset", apiGrants: "API-valtuutukset", discoveryDomains: "Tunnistustoimialueet",

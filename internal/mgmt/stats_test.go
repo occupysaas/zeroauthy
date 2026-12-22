@@ -27,7 +27,10 @@ func TestDailyStats(t *testing.T) {
 	e := newClientsEnv(t)
 	a := statsAPI(t, e.h)
 	day := time.Date(2026, 10, 30, 0, 0, 0, 0, time.UTC)
-	if err := e.st.Logs().AppendLogs(t.Context(), nil, []store.DailyStatDelta{
+	if err := e.st.Logs().AppendLogs(t.Context(), []store.LogEvent{
+		{TenantID: e.tn.ID, Type: "ssa", UserID: "one", Date: day},
+		{TenantID: e.tn.ID, Type: "sertft", UserID: "one", Date: day},
+	}, []store.DailyStatDelta{
 		{TenantID: e.tn.ID, Day: day, Logins: 2, Signups: 1},
 		{TenantID: e.tn.ID, Day: day, Logins: 1, LeakedPasswords: 2},
 		{TenantID: e.tn.ID, Day: day.AddDate(0, 0, -2), Signups: 3},
@@ -45,7 +48,7 @@ func TestDailyStats(t *testing.T) {
 	}
 	for i, raw := range rows {
 		row := raw.(map[string]any)
-		if len(row) != 6 || row["date"] != day.AddDate(0, 0, i-2).Format(time.RFC3339) {
+		if len(row) != 7 || row["date"] != day.AddDate(0, 0, i-2).Format(time.RFC3339) {
 			t.Fatal(row)
 		}
 		for _, k := range []string{"created_at", "updated_at"} {
@@ -54,10 +57,10 @@ func TestDailyStats(t *testing.T) {
 			}
 		}
 	}
-	if row := rows[2].(map[string]any); row["logins"] != float64(3) || row["signups"] != float64(1) || row["leaked_passwords"] != float64(2) {
+	if row := rows[2].(map[string]any); row["refreshed_users"] != float64(1) || row["logins"] != float64(3) || row["signups"] != float64(1) || row["leaked_passwords"] != float64(2) {
 		t.Fatal(row)
 	}
-	if row := rows[1].(map[string]any); row["logins"] != float64(0) || row["signups"] != float64(0) || row["leaked_passwords"] != float64(0) || row["created_at"] != "2026-10-29T00:00:00Z" || row["updated_at"] != row["created_at"] {
+	if row := rows[1].(map[string]any); row["refreshed_users"] != float64(0) || row["logins"] != float64(0) || row["signups"] != float64(0) || row["leaked_passwords"] != float64(0) || row["created_at"] != "2026-10-29T00:00:00Z" || row["updated_at"] != row["created_at"] {
 		t.Fatal(row)
 	}
 }

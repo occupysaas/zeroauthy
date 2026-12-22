@@ -217,6 +217,7 @@ const da: Translated<MessageSchema> = {
     allTypes: "Alle hændelsestyper", failedOnly: "Fejlstatus", apply: "Anvend filtre", eventID: "Hændelses-ID", noDeliveries: "Ingen matchende mislykkede leveringer.", redeliver: "Genlever", redeliverAll: "Genlever alle matchende", redeliverHint: "Sæt alle mislykkede hændelser, der matcher de anvendte filtre, i kø på tværs af alle sider. Behandling sker i baggrunden, også mens strømmen er deaktiveret.", queueAll: "Sæt alle matchende i kø", queued: "I kø", queuedOne: "Genlevering sat i kø. Opdatér senere for at se det gemte resultat.", queuedAll: "Alle matchende mislykkede hændelser er sat i kø til genlevering. Opdatér senere for at se gemte resultater.", refresh: "Opdatér", conflict: "Hændelsen er ikke længere mislykket eller er allerede i kø. Opdatér for at se de aktuelle leveringer.",
   },
   monitor: {
+    refreshedUsers: "Brugere med fornyet session eller token pr. dag",
     logs: "Logge", streams: "Logstrømme", actionsLogs: "Actions-logge", execution: "Action-udførelse",
     search: "Søg i logge", searchHint: "Brug field:value, citerede værdier, præfiksjokertegn, AND, OR, NOT og intervaller. F.eks.: type:s AND user_id:\"user-123\". Højst fem søgetermer.",
     streamType: "Strømtype", type: "Hændelsestype", user: "Bruger-ID", application: "Applikation", connection: "Forbindelse", from: "Fra (UTC)", to: "Til og med (UTC)", failures: "Kun fejl", failureHint: "Fejlkategorier kontrolleres blandt de første 1.000 matchende hændelser. Begræns datointervallet eller søgningen for at undersøge ældre fejl.", apply: "Anvend filtre", clear: "Ryd filtre", live: "Live",
@@ -246,6 +247,7 @@ const da: Translated<MessageSchema> = {
   },
   next: "Næste", previous: "Forrige",
   orgs: {
+    noMatch: "Ingen resultater.",
     legacySearch: "Søgning er utilgængelig med denne lagerudbyder. De kan gennemse organisationer sidevis.",
     connectionEnabled: "Aktiveret til login", localConnectionName: "Organisationsforbindelsens navn", delegationHint: "Kun gemt: disse delegeringsniveauer beskriver tilsigtet adgang. De giver ikke tilladelser eller håndhæver delegeret administration.", organization_access_level: "Organisationens delegeringsniveau", organization_member_access_level: "Medlemmets delegeringsniveau", level_none: "Ingen", level_readonly: "Skrivebeskyttet", level_limited: "Begrænset", level_full: "Fuld", legacyConnections: "Denne lagerudbyder understøtter kun aktiverede forbindelser. Forbindelsesnavne og delegeringsindstillinger er utilgængelige.",
     invitations: "Invitationer", applications: "Applikationer", apiGrants: "API-tildelinger", discoveryDomains: "Registreringsdomæner",

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AssignmentPicker from '../../roles/AssignmentPicker.vue'
 import { computed, reactive, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { Connection, SystemTenant } from '../../../api/client'
@@ -75,7 +76,7 @@ async function save() {
    <label class="check"><input id="saml-disable-signout" v-model="draft.disableSignout" type="checkbox" /> {{ t('saml37.disableSignout') }}</label>
    <label class="check"><input id="saml-idp" v-model="draft.idp" type="checkbox" /> {{ t('saml37.idpInitiated') }}</label>
    <template v-if="draft.idp">
-    <Field id="saml-idp-client" :label="t('saml37.idpClient')"><input id="saml-idp-client" v-model="draft.idpClient" type="text" spellcheck="false" /></Field>
+    <Field id="saml-idp-client" :label="t('saml37.idpClient')"><AssignmentPicker :key="tenant.host + connection.id" id="saml-idp-client" v-model="draft.idpClient" :tenant="tenant" kind="application" allow-custom :disabled="busy || tenant.seeded"/></Field>
     <Field id="saml-idp-query" :label="t('saml37.idpQuery')"><input id="saml-idp-query" v-model="draft.idpQuery" type="text" spellcheck="false" /></Field>
    </template>
    <Field id="saml-fields" :label="t('saml37.fieldsMap')" :error="errors.fields"><textarea id="saml-fields" v-model="draft.fields" rows="6" spellcheck="false" :aria-invalid="!!errors.fields" /></Field>

@@ -413,7 +413,7 @@ func TestMigration66AllDrivers(t *testing.T) {
 	for name, mk := range dialectsUnderTest(t) {
 		t.Run(name, func(t *testing.T) {
 			s := mk(t)
-			if s.LatestVersion() != 66 {
+			if s.LatestVersion() != 67 {
 				t.Fatalf("LatestVersion = %d", s.LatestVersion())
 			}
 			if _, err := s.db.Exec(s.d.rebind("INSERT INTO replica_heartbeats (instance_id, beat_ms) VALUES (?, ?)"), "x", 1); err != nil {

@@ -1,3 +1,4 @@
+import { pickOption } from '../../test/pickOption'
 import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, expect, it } from 'vitest'
 import { servicesKey } from '../../context'
@@ -30,15 +31,15 @@ it('searches users then adds and removes membership', async () => {
     if (c.url.includes('/users?')) return { status: 200, body: { users: [{ user_id: 'auth0|a', email: 'a@test' }], total: 1 } }
     return { status: 200, body: { members: added ? [{ user_id: 'auth0|a', email: 'a@test' }] : [], total: added ? 1 : 0 } }
   })
-  await wrapper.get('#organization-user-search').setValue('email:"a@test"'); await wrapper.get('form').trigger('submit'); await flushPromises()
-  await wrapper.findAll('button').find(b => b.text() === 'Add member')!.trigger('click'); await flushPromises()
+  await pickOption(wrapper, 'organization-user-search', 'a@', 'a@test')
+  await wrapper.get('form').trigger('submit'); await flushPromises()
   expect(calls.find(c => c.method === 'POST')!.body).toEqual({ members: ['auth0|a'] })
   await wrapper.findAll('button').find(b => b.text() === 'Remove member')!.trigger('click'); await flushPromises()
   expect(calls.find(c => c.method === 'DELETE')!.body).toEqual({ members: ['auth0|a'] }); wrapper.unmount()
 })
 it('assigns a member role using the scoped path and displays role limit', async () => {
-  const { wrapper, calls } = await setup(MemberRoles, { userId: 'auth0|a' }, c => c.method !== 'GET' ? { status: 204 } : { status: 200, body: { roles: [{ id: 'rol_a', name: 'Editor', description: '' }], total: 1 } })
-  await wrapper.get('#organization-role-id').setValue('rol_a'); await wrapper.get('form').trigger('submit'); await flushPromises()
+  const { wrapper, calls } = await setup(MemberRoles, { userId: 'auth0|a' }, c => c.method !== 'GET' ? { status: 204 } : c.url.includes('/members/') ? { status: 200, body: { roles: [], total: 0 } } : { status: 200, body: { roles: [{ id: 'rol_a', name: 'Editor', description: '' }], total: 1 } })
+  await pickOption(wrapper, 'organization-role-id', 'Edit', 'Editor'); await wrapper.get('form').trigger('submit'); await flushPromises()
   const call = calls.find(c => c.method === 'POST')!
   expect(call.url).toContain('/members/auth0%7Ca/roles'); expect(call.body).toEqual({ roles: ['rol_a'] }); expect(wrapper.text()).toContain('50'); wrapper.unmount()
 })
@@ -55,9 +56,9 @@ it('enables and disables a connection and clears the successful enable selection
     if (c.method === 'DELETE') { enabled = false; return { status: 204 } }
     return { status: 200, body: c.url.includes('/organizations/') ? { connections: enabled ? [{ connection_id: 'db', connection: { name: 'Database', strategy: 'auth0' } }] : [], total: enabled ? 1 : 0 } : { connections: [connection('db')], total: 1 } }
   })
-  await wrapper.get('#organization-connection').setValue('db'); await wrapper.get('form').trigger('submit'); await flushPromises()
+  await pickOption(wrapper, 'organization-connection', 'Users', 'Users db'); await wrapper.get('form').trigger('submit'); await flushPromises()
   expect(calls.find(c => c.method === 'POST')!.body).toEqual({ connection_id: 'db' })
-  expect((wrapper.get('#organization-connection').element as HTMLSelectElement).value).toBe('')
+  expect((wrapper.get('#organization-connection').element as HTMLInputElement).value).toBe('')
   expect(wrapper.findAll('button').find(b => b.text() === 'Enable connection')!.attributes('disabled')).toBeDefined()
   await wrapper.findAll('button').find(b => b.text() === 'Remove connection')!.trigger('click'); await flushPromises()
   expect(calls.find(c => c.method === 'DELETE')!.url).toContain('/connections/db'); expect(wrapper.text()).toContain('No associated connections'); wrapper.unmount()

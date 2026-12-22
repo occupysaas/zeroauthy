@@ -217,6 +217,7 @@ const ca: Translated<MessageSchema> = {
     allTypes: "Tots els tipus d’esdeveniments", failedOnly: "Estat de l’error", apply: "Aplica els filtres", eventID: "ID de l’esdeveniment", noDeliveries: "No hi ha enviaments fallits coincidents.", redeliver: "Reenvia", redeliverAll: "Reenvia tots els coincidents", redeliverHint: "Poseu a la cua tots els esdeveniments fallits que coincideixin amb els filtres aplicats, de totes les pàgines. El processament es fa en segon pla, fins i tot amb el flux desactivat.", queueAll: "Posa tots els coincidents a la cua", queued: "En cua", queuedOne: "Reenviament en cua. Actualitzeu més tard per veure el resultat desat.", queuedAll: "Tots els esdeveniments fallits coincidents s’han posat a la cua per reenviar-los. Actualitzeu més tard per veure els resultats desats.", refresh: "Actualitza", conflict: "L’esdeveniment ja no ha fallat o ja és a la cua. Actualitzeu per veure els enviaments actuals.",
   },
   monitor: {
+    refreshedUsers: "Usuaris amb renovació de sessió o de testimoni per dia",
     logs: "Registres", streams: "Fluxos de registres", actionsLogs: "Registres d’Actions", execution: "Execució d’Action",
     search: "Cerca als registres", searchHint: "Feu servir field:value, valors entre cometes, comodins de prefix, AND, OR, NOT i intervals. Per exemple: type:s AND user_id:\"user-123\". Fins a cinc termes de cerca.",
     streamType: "Tipus de flux", type: "Tipus d’esdeveniment", user: "ID de l’usuari", application: "Aplicació", connection: "Connexió", from: "Des de (UTC)", to: "Fins a (UTC)", failures: "Només errors", failureHint: "Les categories d’errors es comproven entre els primers 1.000 esdeveniments coincidents. Reduïu l’interval de dates o la cerca per examinar errors anteriors.", apply: "Aplica els filtres", clear: "Esborra els filtres", live: "En directe",
@@ -246,6 +247,7 @@ const ca: Translated<MessageSchema> = {
   },
   next: "Següent", previous: "Anterior",
   orgs: {
+    noMatch: "No s’ha trobat cap coincidència.",
     legacySearch: "La cerca no està disponible amb aquest proveïdor d’emmagatzematge. Podeu navegar per les organitzacions per pàgines.",
     connectionEnabled: "Activat per a l’inici de sessió", localConnectionName: "Nom de la connexió de l’organització", delegationHint: "Només desat: aquests nivells de delegació descriuen l’accés previst. No concedeixen permisos ni apliquen administració delegada.", organization_access_level: "Nivell de delegació de l’organització", organization_member_access_level: "Nivell de delegació dels membres", level_none: "Cap", level_readonly: "Només lectura", level_limited: "Limitat", level_full: "Complet", legacyConnections: "Aquest proveïdor d’emmagatzematge només admet connexions activades. Els noms de connexió i la configuració de delegació no estan disponibles.",
     invitations: "Invitacions", applications: "Aplicacions", apiGrants: "Concessions d’API", discoveryDomains: "Dominis de descobriment",

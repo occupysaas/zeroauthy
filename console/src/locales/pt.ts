@@ -218,6 +218,7 @@ const pt: Translated<MessageSchema> = {
     allTypes: "Todos os tipos de eventos", failedOnly: "Estado de falha", apply: "Aplicar filtros", eventID: "ID do evento", noDeliveries: "Nenhuma entrega falhada correspondente.", redeliver: "Reenviar", redeliverAll: "Reenviar todas as correspondências", redeliverHint: "Coloque na fila todos os eventos com falha que correspondam aos filtros aplicados, em todas as páginas. O processamento acontece em segundo plano, inclusive enquanto o stream está desativado.", queueAll: "Enfileirar todas as correspondências", queued: "Na fila", queuedOne: "Reenvio em fila. Atualize mais tarde para ver o resultado armazenado.", queuedAll: "Todos os eventos com falha correspondentes foram enfileirados para nova entrega. Atualize mais tarde para ver os resultados armazenados.", refresh: "Atualizar", conflict: "O evento não falhou mais ou já está na fila. Atualize para ver as entregas atuais.",
   },
   monitor: {
+    refreshedUsers: "Usuários com renovação de sessão ou token por dia",
     logs: "Registros", streams: "Fluxos de log", actionsLogs: "Registros de ações", execution: "Execução de ação",
     search: "Registros de pesquisa", searchHint: "Use field:value, valores entre aspas, curingas de prefixo, AND, OR, NOT e intervalos. Por exemplo: type:s AND user_id:\"user-123\". Até cinco termos de pesquisa.",
     streamType: "Tipo de fluxo", type: "Tipo de evento", user: "ID do usuário", application: "Aplicativo", connection: "Conexão", from: "De (UTC)", to: "Através (UTC)", failures: "Apenas falhas", failureHint: "As categorias de falha são verificadas nos primeiros 1.000 eventos correspondentes. Limite o intervalo de datas ou pesquise para inspecionar falhas mais antigas.", apply: "Aplicar filtros", clear: "Limpar filtros", live: "Ao vivo",
@@ -247,6 +248,7 @@ const pt: Translated<MessageSchema> = {
   },
   next: "Próximo", previous: "Anterior",
   orgs: {
+    noMatch: "Nenhum resultado encontrado.",
     legacySearch: "A pesquisa não está disponível com este provedor de armazenamento. Você pode navegar pelas organizações por página.",
     connectionEnabled: "Habilitado para login", localConnectionName: "Nome da conexão da organização", delegationHint: "Somente armazenado: esses níveis de delegação descrevem o acesso pretendido. Eles não concedem permissões nem impõem administração delegada.", organization_access_level: "Nível de delegação da organização", organization_member_access_level: "Nível de delegação de membros", level_none: "Nenhum", level_readonly: "Somente leitura", level_limited: "Limitado", level_full: "Completo", legacyConnections: "Este provedor de armazenamento oferece suporte apenas a conexões habilitadas. Os nomes das conexões e as configurações de delegação não estão disponíveis.",
     invitations: "Convites", applications: "Aplicativos", apiGrants: "Concessões de API", discoveryDomains: "Domínios de descoberta",

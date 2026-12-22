@@ -217,6 +217,7 @@ const nb: Translated<MessageSchema> = {
     allTypes: "Alle hendelsestyper", failedOnly: "Feilstatus", apply: "Bruk filtre", eventID: "Hendelses-ID", noDeliveries: "Ingen samsvarende mislykkede leveringer.", redeliver: "Lever på nytt", redeliverAll: "Lever alle samsvarende på nytt", redeliverHint: "Sett alle mislykkede hendelser som samsvarer med de brukte filtrene, i kø på tvers av alle sider. Behandlingen skjer i bakgrunnen, også mens strømmen er deaktivert.", queueAll: "Sett alle samsvarende i kø", queued: "I kø", queuedOne: "Ny levering satt i kø. Oppdater senere for å se det lagrede resultatet.", queuedAll: "Alle samsvarende mislykkede hendelser er satt i kø for ny levering. Oppdater senere for å se lagrede resultater.", refresh: "Oppdater", conflict: "Hendelsen er ikke lenger mislykket eller er allerede i kø. Oppdater for å se gjeldende leveringer.",
   },
   monitor: {
+    refreshedUsers: "Brukere med fornyet økt eller token per dag",
     logs: "Logger", streams: "Loggstrømmer", actionsLogs: "Actions-logger", execution: "Action-kjøring",
     search: "Søk i logger", searchHint: "Bruk field:value, verdier i anførselstegn, prefiksjokertegn, AND, OR, NOT og intervaller. For eksempel: type:s AND user_id:\"user-123\". Opptil fem søkeord.",
     streamType: "Strømtype", type: "Hendelsestype", user: "Bruker-ID", application: "Applikasjon", connection: "Tilkobling", from: "Fra (UTC)", to: "Til og med (UTC)", failures: "Bare feil", failureHint: "Feilkategorier kontrolleres i de første 1 000 samsvarende hendelsene. Begrens datointervallet eller søket for å undersøke eldre feil.", apply: "Bruk filtre", clear: "Tøm filtre", live: "Direkte",
@@ -246,6 +247,7 @@ const nb: Translated<MessageSchema> = {
   },
   next: "Neste", previous: "Forrige",
   orgs: {
+    noMatch: "Ingen treff.",
     legacySearch: "Søk er utilgjengelig med denne lagringsleverandøren. Du kan bla gjennom organisasjoner sidevis.",
     connectionEnabled: "Aktivert for innlogging", localConnectionName: "Organisasjonens tilkoblingsnavn", delegationHint: "Bare lagret: disse delegeringsnivåene beskriver tiltenkt tilgang. De gir ikke tillatelser eller håndhever delegert administrasjon.", organization_access_level: "Organisasjonens delegeringsnivå", organization_member_access_level: "Medlemmets delegeringsnivå", level_none: "Ingen", level_readonly: "Skrivebeskyttet", level_limited: "Begrenset", level_full: "Full", legacyConnections: "Denne lagringsleverandøren støtter bare aktiverte tilkoblinger. Tilkoblingsnavn og delegeringsinnstillinger er utilgjengelige.",
     invitations: "Invitasjoner", applications: "Applikasjoner", apiGrants: "API-tildelinger", discoveryDomains: "Oppdagelsesdomener",

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AssignmentPicker from '../roles/AssignmentPicker.vue'
 import Spinner from '../../ui/Spinner.vue'
 import LoadingRegion from '../../ui/LoadingRegion.vue'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
@@ -79,8 +80,8 @@ watch(key, load, { immediate: true }); onBeforeUnmount(stop)
    <Field id="log-q" :label="t('monitor.search')" :hint="t('monitor.searchHint')"><input id="log-q" v-model="q" /></Field>
    <div class="grid gap-3 md:grid-cols-3">
     <Field id="logs-type" :label="t('monitor.type')"><input id="logs-type" v-model="type" /></Field>
-    <Field id="logs-user" :label="t('monitor.user')"><input id="logs-user" v-model="user" /></Field>
-    <Field id="logs-client" :label="t('monitor.application')"><input id="logs-client" v-model="client" /></Field>
+    <Field id="logs-user" :label="t('monitor.user')"><AssignmentPicker :key="tenant.host" id="logs-user" v-model="user" :tenant="tenant" kind="user" allow-custom /></Field>
+    <Field id="logs-client" :label="t('monitor.application')"><AssignmentPicker :key="tenant.host" id="logs-client" v-model="client" :tenant="tenant" kind="application" allow-custom /></Field>
     <Field id="logs-from" :label="t('monitor.from')"><input id="logs-from" v-model="dateFrom" type="date" /></Field>
     <Field id="logs-to" :label="t('monitor.to')"><input id="logs-to" v-model="dateTo" type="date" /></Field>
    </div>

@@ -218,6 +218,7 @@ const pl: Translated<MessageSchema> = {
     allTypes: "Wszystkie typy wydarzeń", failedOnly: "Stan nieudany", apply: "Zastosuj filtry", eventID: "Identyfikator zdarzenia", noDeliveries: "Brak pasujących nieudanych dostaw.", redeliver: "Dostarcz ponownie", redeliverAll: "Dostarcz ponownie wszystkie pasujące elementy", redeliverHint: "Kolejkuj każde nieudane zdarzenie pasujące do zastosowanych filtrów na wszystkich stronach. Przetwarzanie odbywa się w tle, nawet gdy strumień jest wyłączony.", queueAll: "Kolejka pasuje do wszystkich", queued: "W kolejce", queuedOne: "Ponowna dostawa w kolejce. Odśwież później, aby zobaczyć zapisany wynik.", queuedAll: "Wszystkie pasujące zdarzenia zakończone niepowodzeniem zostały umieszczone w kolejce do ponownego dostarczenia. Odśwież później, aby zobaczyć zapisane wyniki.", refresh: "Odśwież", conflict: "Zdarzenie nie zakończyło się niepowodzeniem lub jest już w kolejce. Odśwież, aby zobaczyć aktualne dostawy.",
   },
   monitor: {
+    refreshedUsers: "Użytkownicy z odświeżoną sesją lub tokenem dziennie",
     logs: "Dzienniki", streams: "Rejestruj strumienie", actionsLogs: "Dzienniki akcji", execution: "Wykonanie akcji",
     search: "Przeszukaj logi", searchHint: "Proszę użyć field:value, wartości w cudzysłowie, symboli wieloznacznych przedrostków, AND, OR, NOT i zakresów. Na przykład: type:s AND user_id:\"user-123\". Do pięciu wyszukiwanych haseł.",
     streamType: "Typ strumienia", type: "Typ wydarzenia", user: "Identyfikator użytkownika", application: "Aplikacja", connection: "Połączenie", from: "Od (UTC)", to: "Przez (UTC)", failures: "Tylko awarie", failureHint: "Kategorie awarii są sprawdzane w ciągu pierwszych 1000 pasujących zdarzeń. Zawęź zakres dat lub wyszukaj, aby sprawdzić starsze awarie.", apply: "Zastosuj filtry", clear: "Wyczyść filtry", live: "Na żywo",
@@ -247,6 +248,7 @@ const pl: Translated<MessageSchema> = {
   },
   next: "Następny", previous: "Poprzedni",
   orgs: {
+    noMatch: "Brak wyników.",
     legacySearch: "Wyszukiwanie jest niedostępne u tego dostawcy pamięci masowej. Możesz przeglądać organizacje według stron.",
     connectionEnabled: "Włączono możliwość logowania", localConnectionName: "Nazwa połączenia organizacji", delegationHint: "Tylko przechowywane: te poziomy delegowania opisują zamierzony dostęp. Nie przyznają uprawnień ani nie wymuszają delegowanej administracji.", organization_access_level: "Poziom delegacji organizacji", organization_member_access_level: "Poziom delegacji członkowskiej", level_none: "Żadne", level_readonly: "Tylko do odczytu", level_limited: "Ograniczona", level_full: "Pełny", legacyConnections: "Ten dostawca pamięci masowej obsługuje tylko włączone połączenia. Nazwy połączeń i ustawienia delegowania są niedostępne.",
     invitations: "Zaproszenia", applications: "Aplikacje", apiGrants: "Dotacje API", discoveryDomains: "Domeny odkrywcze",

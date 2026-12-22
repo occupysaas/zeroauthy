@@ -218,6 +218,7 @@ const tr: MessageSchema = {
     allTypes: "Tüm olay türleri", failedOnly: "Başarısız durumu", apply: "Filtreleri uygula", eventID: "Olay ID'si", noDeliveries: "Eşleşen başarısız teslimat yok.", redeliver: "Yeniden teslim et", redeliverAll: "Eşleşenlerin tümünü yeniden teslim et", redeliverHint: "Uygulanan filtrelerle eşleşen tüm başarısız olayları, bütün sayfalar dahil, sıraya alır. İşleme, akış devre dışıyken bile arka planda yapılır.", queueAll: "Eşleşenlerin tümünü sıraya al", queued: "Sıraya alındı", queuedOne: "Yeniden teslimat sıraya alındı. Saklanan sonucu görmek için daha sonra yenileyin.", queuedAll: "Eşleşen tüm başarısız olaylar yeniden teslim için sıraya alındı. Saklanan sonuçları görmek için daha sonra yenileyin.", refresh: "Yenile", conflict: "Olay artık başarısız durumda değil veya zaten sıraya alınmış. Güncel teslimatları görmek için yenileyin.",
   },
   monitor: {
+    refreshedUsers: "Günlük oturum veya token yenileyen kullanıcı sayısı",
     logs: "Günlükler", streams: "Günlük akışları", actionsLogs: "Eylem günlükleri", execution: "Eylem yürütmesi",
     search: "Günlüklerde ara", searchHint: "alan:değer biçimini, tırnak içindeki değerleri, sondaki joker karakterleri, AND, OR, NOT ve aralıkları kullanın. Örneğin: type:s AND user_id:\"user-123\". En fazla beş arama terimi.",
     streamType: "Akış türü", type: "Olay türü", user: "Kullanıcı ID'si", application: "Uygulama", connection: "Bağlantı", from: "Başlangıç (UTC)", to: "Bitiş (UTC)", failures: "Yalnızca hatalar", failureHint: "Hata kategorileri, eşleşen ilk 1.000 olay içinde denetlenir. Daha eski hataları incelemek için tarih aralığını veya aramayı daraltın.", apply: "Filtreleri uygula", clear: "Filtreleri temizle", live: "Canlı",
@@ -247,6 +248,7 @@ const tr: MessageSchema = {
   },
   next: "Sonraki", previous: "Önceki",
   orgs: {
+    noMatch: "Eşleşme bulunamadı.",
     legacySearch: "Bu depolama sağlayıcısında arama kullanılamıyor. Kuruluşlara sayfa sayfa göz atabilirsiniz.",
     connectionEnabled: "Giriş için etkinleştirildi", localConnectionName: "Kuruluş bağlantı adı", delegationHint: "Yalnızca saklanır: bu yetki devri düzeyleri amaçlanan erişimi tanımlar. İzin vermez ve devredilen yönetimi zorunlu kılmaz.", organization_access_level: "Kuruluş yetki devri düzeyi", organization_member_access_level: "Üye yetki devri düzeyi", level_none: "Yok", level_readonly: "Salt okunur", level_limited: "Sınırlı", level_full: "Tam", legacyConnections: "Bu depolama sağlayıcısı yalnızca etkin bağlantıları destekler. Bağlantı adları ve yetki devri ayarları kullanılamaz.",
     invitations: "Davetiyeler", applications: "Uygulamalar", apiGrants: "API yetkilendirmeleri", discoveryDomains: "Keşif alan adları",

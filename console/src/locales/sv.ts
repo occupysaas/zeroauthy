@@ -218,6 +218,7 @@ const sv: Translated<MessageSchema> = {
     allTypes: "Alla evenemangstyper", failedOnly: "Underkänd status", apply: "Använd filter", eventID: "Händelse-ID", noDeliveries: "Inga matchande misslyckade leveranser.", redeliver: "Leverera om", redeliverAll: "Leverera om all matchning", redeliverHint: "Kö varje misslyckad händelse som matchar de tillämpade filtren, på alla sidor. Bearbetning sker i bakgrunden, inklusive när strömmen är inaktiverad.", queueAll: "Kö alla matchande", queued: "I kö", queuedOne: "Återleverans i kö. Uppdatera senare för att se det lagrade resultatet.", queuedAll: "Alla matchande misslyckade händelser har ställts i kö för återleverans. Uppdatera senare för att se lagrade resultat.", refresh: "Uppdatera", conflict: "Händelsen är inte längre misslyckad eller ligger redan i kö. Uppdatera för att se aktuella leveranser.",
   },
   monitor: {
+    refreshedUsers: "Användare med förnyad session eller token per dag",
     logs: "Loggar", streams: "Logga strömmar", actionsLogs: "Åtgärdsloggar", execution: "Åtgärdsutförande",
     search: "Sök i loggar", searchHint: "Använd field:value, citerade värden, prefix jokertecken, AND, OR, NOT och intervall. Till exempel: type:s AND user_id:\"user-123\". Upp till fem söktermer.",
     streamType: "Strömtyp", type: "Händelsetyp", user: "Användar-ID", application: "Applikation", connection: "Anslutning", from: "Från (UTC)", to: "Genom (UTC)", failures: "Endast misslyckanden", failureHint: "Felkategorier kontrolleras inom de första 1 000 matchande händelserna. Begränsa datumintervallet eller sök för att inspektera äldre fel.", apply: "Använd filter", clear: "Rensa filter", live: "Live",
@@ -247,6 +248,7 @@ const sv: Translated<MessageSchema> = {
   },
   next: "Nästa", previous: "Föregående",
   orgs: {
+    noMatch: "Inga träffar.",
     legacySearch: "Sökning är inte tillgänglig med denna lagringsleverantör. Du kan bläddra bland organisationer efter sida.",
     connectionEnabled: "Aktiverad för inloggning", localConnectionName: "Organisationens anslutningsnamn", delegationHint: "Endast lagrad: dessa delegeringsnivåer beskriver avsedd åtkomst. De ger inte tillstånd eller upprätthåller delegerad administration.", organization_access_level: "Organisationsdelegationsnivå", organization_member_access_level: "Medlemsdelegationsnivå", level_none: "Inga", level_readonly: "Endast läs", level_limited: "Begränsad", level_full: "Full", legacyConnections: "Denna lagringsleverantör stöder endast aktiverade anslutningar. Anslutningsnamn och delegeringsinställningar är inte tillgängliga.",
     invitations: "Inbjudningar", applications: "Applikationer", apiGrants: "API-bidrag", discoveryDomains: "Discovery Domains",

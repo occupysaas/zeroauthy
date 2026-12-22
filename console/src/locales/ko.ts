@@ -218,6 +218,7 @@ const ko: MessageSchema = {
     allTypes: "모든 이벤트 유형", failedOnly: "실패 상태", apply: "필터 적용", eventID: "이벤트 ID", noDeliveries: "일치하는 실패한 배송이 없습니다.", redeliver: "재전송", redeliverAll: "일치하는 모든 항목을 다시 전달", redeliverHint: "모든 페이지에 걸쳐 적용된 필터와 일치하는 모든 실패한 이벤트를 대기열에 추가합니다. 스트림이 비활성화된 동안을 포함하여 처리는 백그라운드에서 이루어집니다.", queueAll: "일치하는 모든 항목을 대기열에 추가", queued: "대기 중", queuedOne: "재전송이 대기 중입니다. 저장된 결과를 보려면 나중에 새로고침하세요.", queuedAll: "일치하는 모든 실패한 이벤트가 재전송을 위해 대기열에 추가되었습니다. 저장된 결과를 보려면 나중에 새로고침하세요.", refresh: "새로고침", conflict: "이벤트가 더 이상 실패하지 않거나 이미 대기열에 추가되었습니다. 현재 배송을 보려면 새로고침하세요.",
   },
   monitor: {
+    refreshedUsers: "세션 또는 토큰을 갱신한 일일 사용자 수",
     logs: "로그", streams: "로그 스트림", actionsLogs: "작업 로그", execution: "액션 실행",
     search: "로그 검색", searchHint: "field:value, 인용된 값, 접두사 와일드카드, AND, OR, NOT 및 범위를 사용하세요. 예: type:s AND user_id:\"user-123\". 검색어는 최대 5개입니다.",
     streamType: "스트림 유형", type: "이벤트 유형", user: "사용자 ID", application: "애플리케이션", connection: "연결", from: "시작 (UTC)", to: "종료 (UTC)", failures: "실패만", failureHint: "실패 범주는 처음 1,000개의 일치 이벤트 내에서 확인됩니다. 날짜 범위를 좁히거나 검색하여 이전 오류를 검사하세요.", apply: "필터 적용", clear: "필터 지우기", live: "라이브",
@@ -247,6 +248,7 @@ const ko: MessageSchema = {
   },
   next: "다음", previous: "이전",
   orgs: {
+    noMatch: "일치하는 항목이 없습니다.",
     legacySearch: "이 저장소 제공업체에서는 검색을 사용할 수 없습니다. 페이지별로 조직을 찾아볼 수 있습니다.",
     connectionEnabled: "로그인이 활성화되었습니다.", localConnectionName: "조직 연결 이름", delegationHint: "저장 전용: 이러한 위임 수준은 의도된 액세스를 설명합니다. 권한을 부여하거나 위임된 관리를 시행하지 않습니다.", organization_access_level: "조직 위임 수준", organization_member_access_level: "회원 위임 수준", level_none: "없음", level_readonly: "읽기 전용", level_limited: "제한적", level_full: "전체", legacyConnections: "이 스토리지 제공자는 활성화된 연결만 지원합니다. 연결 이름 및 위임 설정을 사용할 수 없습니다.",
     invitations: "초대장", applications: "애플리케이션", apiGrants: "API 권한 부여", discoveryDomains: "검색 도메인",

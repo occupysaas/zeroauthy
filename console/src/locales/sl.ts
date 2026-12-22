@@ -217,6 +217,7 @@ const sl: Translated<MessageSchema> = {
     allTypes: "Vse vrste dogodkov", failedOnly: "Stanje napake", apply: "Uporabi filtre", eventID: "ID dogodka", noDeliveries: "Ni ujemajočih se neuspelih dostav.", redeliver: "Znova dostavi", redeliverAll: "Znova dostavi vse ujemajoče se", redeliverHint: "Dodaj v čakalno vrsto vse neuspele dogodke, ki ustrezajo uporabljenim filtrom, na vseh straneh. Obdelava poteka v ozadju, tudi če je tok onemogočen.", queueAll: "Dodaj vse ujemajoče se v vrsto", queued: "V čakalni vrsti", queuedOne: "Ponovna dostava je v čakalni vrsti. Pozneje osvežite za prikaz shranjenega rezultata.", queuedAll: "Vsi ujemajoči se neuspešni dogodki so v čakalni vrsti za ponovno dostavo. Pozneje osvežite za prikaz shranjenih rezultatov.", refresh: "Osveži", conflict: "Dogodek ni več neuspešen ali je že v čakalni vrsti. Osvežite za prikaz trenutnih dostav.",
   },
   monitor: {
+    refreshedUsers: "Uporabniki z obnovljeno sejo ali žetonom na dan",
     logs: "Dnevniki", streams: "Tokovi dnevnikov", actionsLogs: "Dnevniki dejanj", execution: "Izvedba dejanja",
     search: "Išči po dnevnikih", searchHint: "Uporabite field:value, vrednosti v narekovajih, nadomestne znake za predpone, AND, OR, NOT in obsege. Na primer: type:s AND user_id:\"user-123\". Največ pet iskalnih izrazov.",
     streamType: "Vrsta toka", type: "Vrsta dogodka", user: "ID uporabnika", application: "Aplikacija", connection: "Povezava", from: "Od (UTC)", to: "Do vključno (UTC)", failures: "Samo napake", failureHint: "Kategorije napak se preverijo med prvimi 1.000 ujemajočimi se dogodki. Za pregled starejših napak zožite časovni obseg ali iskanje.", apply: "Uporabi filtre", clear: "Počisti filtre", live: "V živo",
@@ -246,6 +247,7 @@ const sl: Translated<MessageSchema> = {
   },
   next: "Naprej", previous: "Nazaj",
   orgs: {
+    noMatch: "Ni zadetkov.",
     legacySearch: "Iskanje pri tem ponudniku shrambe ni na voljo. Organizacije lahko pregledujete po straneh.",
     connectionEnabled: "Omogočeno za prijavo", localConnectionName: "Ime povezave organizacije", delegationHint: "Samo shranjeno: te ravni delegiranja opisujejo predvideni dostop. Ne podelijo dovoljenj in ne uveljavljajo delegiranega skrbništva.", organization_access_level: "Raven delegiranja organizacije", organization_member_access_level: "Raven delegiranja člana", level_none: "Brez", level_readonly: "Samo branje", level_limited: "Omejeno", level_full: "Polno", legacyConnections: "Ta ponudnik shrambe podpira samo omogočene povezave. Imena povezav in nastavitve delegiranja niso na voljo.",
     invitations: "Vabila", applications: "Aplikacije", apiGrants: "Odobritve API", discoveryDomains: "Domene za odkrivanje",

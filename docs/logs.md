@@ -96,10 +96,25 @@ Page reads have no settlement delay.
 
 Daily bounds are inclusive `YYYYMMDD`, defaulting independently to a seven-day
 UTC window including today, with a 366-day maximum and zero-filled missing
-days. `date` is midnight UTC. `s`, `ssa` and `sepft` increment logins, `ss`
-increments signups, and the breach codes increment leaked passwords. A flow
-records its matching login success once; code/refresh exchanges do not add
-another login. Active users is a bare integer based on existing users'
+days. `date` is midnight UTC.
+Fresh logins (`s` and `sepft`) increment logins, `ss` increments signups,
+and breach codes increment leaked passwords. Reusing an existing browser
+session emits `ssa`, including when the console silently signs in on reload.
+Successful refresh-token exchanges emit `sertft`. Neither adds a login.
+
+The daily `refreshed_users` count includes each identified user once per
+tenant per UTC day across both kinds of refresh. A user can sign in and
+refresh on the same day. The chart shows daily counts without summing them
+into a misleading monthly unique-user total. Failed attempts and code
+exchanges do not count as refreshes.
+
+Migration 67 uses retained logs to subtract earlier `ssa` events from daily
+login totals and populate the refresh counts. Purged events and earlier
+session reuse recorded as ordinary `s` events cannot be distinguished.
+During a rolling upgrade, older writers still use the previous counting
+rules. Upgrade log storage plugins alongside the server to report refreshes.
+
+Active users is a bare integer based on existing users'
 successful `last_login` within 30 days. Daily counters survive log retention;
 active-user counts are not reconstructed from retained log rows.
 

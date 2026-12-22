@@ -27,12 +27,12 @@ func TestHostedLoginOutcomeEvents(t *testing.T) {
 		engine, signup         bool
 		want                   []string
 	}{
-		{name: "no engine", password: "alice password 1", want: []string{"s", "s", "ssa"}},
-		{name: "no bindings", engine: true, password: "alice password 1", want: []string{"s", "s", "ssa"}},
-		{name: "action success", engine: true, action: `exports.onExecutePostLogin=()=>{};`, password: "alice password 1", want: []string{"s", "s", "ssa"}},
+		{name: "no engine", password: "alice password 1", want: []string{"s", "ssa", "ssa"}},
+		{name: "no bindings", engine: true, password: "alice password 1", want: []string{"s", "ssa", "ssa"}},
+		{name: "action success", engine: true, action: `exports.onExecutePostLogin=()=>{};`, password: "alice password 1", want: []string{"s", "ssa", "ssa"}},
 		{name: "action deny", engine: true, action: `exports.onExecutePostLogin=(e,a)=>a.access.deny('refused');`, password: "alice password 1", want: []string{"f"}},
 		{name: "action throw", engine: true, action: `exports.onExecutePostLogin=()=>{throw Error('private failure')};`, password: "alice password 1", want: []string{"actions_execution_failed", "f"}},
-		{name: "short credential", password: "s", want: []string{"s", "s", "ssa"}},
+		{name: "short credential", password: "s", want: []string{"s", "ssa", "ssa"}},
 		{name: "signup", signup: true, password: "new password 1", want: []string{"s", "ss"}},
 		{name: "signup denied after creation", signup: true, engine: true, action: `exports.onExecutePostLogin=(e,a)=>a.access.deny('refused');`, password: "new password 1", want: []string{"f", "ss"}},
 	} {
@@ -168,19 +168,23 @@ func TestHostedLoginOutcomeEvents(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			var logins, signups int
+			var logins, signups, refreshed int
 			for _, day := range stats {
 				logins += day.Logins
 				signups += day.Signups
+				refreshed += day.RefreshedUsers
 			}
 			wantLogins, wantSignups := 0, 0
 			for _, code := range tc.want {
-				if code == "s" || code == "ssa" {
+				if code == "s" {
 					wantLogins++
 				}
 				if code == "ss" {
 					wantSignups++
 				}
+			}
+			if slices.Contains(tc.want, "ssa") && refreshed != 1 {
+				t.Fatalf("two session reuses should count one refreshed user, got %d", refreshed)
 			}
 			if logins != wantLogins || signups != wantSignups {
 				t.Fatalf("stats logins=%d signups=%d", logins, signups)

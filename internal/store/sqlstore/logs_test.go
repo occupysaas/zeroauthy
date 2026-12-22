@@ -400,3 +400,36 @@ func TestLogsWideUserID(t *testing.T) {
 		})
 	}
 }
+
+func TestLogsRefreshMigrationFrom66(t *testing.T) {
+	for name, mk := range dsnsUnderTest(t) {
+		t.Run(name, func(t *testing.T) {
+			s := openAtVersion(t, mk(t), 66)
+			ctx := t.Context()
+			day := time.Date(2026, 12, 1, 0, 0, 0, 0, time.UTC)
+			seedLegacyTenant(t, s, "legacy")
+			stamp := logTime(day)
+			if _, err := s.exec(ctx, `INSERT INTO log_stats_daily (tenant_id,day,logins,signups,leaked_passwords,created_at,updated_at) VALUES (?,?,?,?,?,?,?)`, "legacy", stamp, 146, 2, 0, stamp, stamp); err != nil {
+				t.Fatal(err)
+			}
+			for i := range 145 {
+				if _, err := s.exec(ctx, `INSERT INTO tenant_logs (tenant_id,date,committed_at,type,user_id,client_id,connection_id,organization_id,ip,body,searchable_body) VALUES (?,?,?,?,?,?,?,?,?,?,?)`, "legacy", logTime(day.Add(time.Duration(i)*time.Minute)), stamp, "ssa", "one", "", "", "", "", []byte("{}"), "{}"); err != nil {
+					t.Fatal(err)
+				}
+			}
+			if err := s.Migrate(ctx); err != nil {
+				t.Fatal(err)
+			}
+			if err := s.Logs().AppendLogs(ctx, []store.LogEvent{{TenantID: "legacy", Type: "sertft", UserID: "one", Date: day}}, nil); err != nil {
+				t.Fatal(err)
+			}
+			if _, err := s.Logs().PurgeLogs(ctx, day.Add(24*time.Hour), 200); err != nil {
+				t.Fatal(err)
+			}
+			rows, err := s.Logs().DailyStats(ctx, "legacy", day, day)
+			if err != nil || len(rows) != 1 || rows[0].Logins != 1 || rows[0].Signups != 2 || rows[0].RefreshedUsers != 1 {
+				t.Fatalf("migrated stats: %+v %v", rows, err)
+			}
+		})
+	}
+}

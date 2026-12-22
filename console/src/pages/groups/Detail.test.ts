@@ -1,3 +1,4 @@
+import { pickOption } from '../../test/pickOption'
 import { flushPromises } from '@vue/test-utils'
 import { afterEach, expect, it } from 'vitest'
 import { mountAt } from '../../test/mount'
@@ -8,6 +9,7 @@ afterEach(() => {
 it('shows members and assigns and removes group roles', async () => {
   let roles: object[] = []
   const { wrapper, calls } = await mountAt(GroupDetail, '/t/acme/groups/grp_aaaaaaaaaaaaaaaaaaaa', (c) => {
+    if (new URL(c.url).pathname === '/api/v2/roles') return { status: 200, body: { roles: [{ id: 'rol_1', name: 'Reader' }], total: 1 } }
     if (c.url.includes('/members')) return { status: 200, body: { members: [{ id: 'okta|corp|u1', member_type: 'user', created_at: '2026-11-23T00:00:00Z' }] } }
     if (c.url.includes('/roles') && c.method === 'POST') {
       roles = [{ id: 'rol_1', name: 'Reader', description: '' }]
@@ -23,7 +25,7 @@ it('shows members and assigns and removes group roles', async () => {
   expect(wrapper.text()).toContain('okta|corp|u1')
   await wrapper.findAll('[role="tab"]').find((b) => b.text() === 'Roles')!.trigger('mousedown')
   await flushPromises()
-  await wrapper.get('#group-role-id').setValue('rol_1')
+  await pickOption(wrapper, 'group-role-id', 'Read', 'Reader')
   await wrapper.get('form').trigger('submit')
   await flushPromises()
   expect(calls.find((c) => c.method === 'POST')!.body).toEqual({ roles: ['rol_1'] })
