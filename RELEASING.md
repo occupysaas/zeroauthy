@@ -1,7 +1,8 @@
 # Releasing zeroauthy
 
-Nothing is released automatically, and CI does not run on pushes: start it
-from the **Actions** tab (**ci** → **Run workflow**) when you want a check. A release
+Nothing is released automatically, and full CI does not run on pushes to
+`main`: start it from the **Actions** tab (**ci** → **Run workflow**) when you
+want a check. (It does run on pushes to `plan-*` branches.) A release
 happens when a maintainer deliberately pushes a tagged commit to the `release`
 branch **and** then approves the `production` environment in GitHub Actions.
 
@@ -16,14 +17,17 @@ with a `v` prefix: `v1.2.3`.
 ## Short method
 
 ```sh
-V=1.0.0-rc.1                      # the version you are releasing
+V=1.0.0                           # the version you are releasing
 
-# 1. On main: move CHANGELOG "Unreleased" entries under "## [$V]", fix the
-#    links at the bottom, then commit and push. Optionally run the ci
+# 1. Changelog, through a pull request: move the "Unreleased" entries under
+#    "## [$V]" and fix the links at the bottom. Optionally run the ci
 #    workflow from the Actions tab first (the release runs it anyway).
-git switch main && git pull
+git switch main && git pull --ff-only && git switch -c "docs-changelog-$V"
 $EDITOR CHANGELOG.md
-git commit -am "docs: changelog for $V" && git push
+git commit -s -am "docs: changelog for $V"
+git push -u origin HEAD && gh pr create --fill
+# Merge it once it is approved and its checks are green, then:
+git switch main && git pull --ff-only
 
 # 2. Tag the commit and push the tag (this alone starts nothing).
 git tag -a "v$V" -m "zeroauthy v$V"
@@ -48,8 +52,8 @@ git push origin "v$V^{commit}:refs/heads/release"
   holds the static binary, `LICENSE`, `NOTICE`, `README.md` and
   `CHANGELOG.md`.
 - A multi-arch (amd64, arm64) image at `ghcr.io/occupysaas/zeroauthy`, tagged
-  `<version>`, plus `<major>.<minor>` and `latest` for non-prerelease
-  versions only.
+  `<version>` and `sha-<commit>`, plus `<major>.<minor>` and `latest` for
+  non-prerelease versions only.
 - Release notes: the version's `CHANGELOG.md` section, followed by the
   "Run it with Docker" section from [`.github/release-docker.md`](.github/release-docker.md)
   (image, essential environment variables, links to the configuration
@@ -64,17 +68,18 @@ Prereleases are marked as prereleases on GitHub and never move `latest`.
    create an environment named `production`. Under **Deployment protection
    rules**, enable **Required reviewers** and add the maintainers allowed to
    approve releases. Optionally restrict **Deployment branches** to
-   `release` and `release/**`. Without this environment the `approve` job
-   fails, so nothing can be published by accident.
+   `release` and `release/**`. **The reviewers are what stops an accidental
+   release**: GitHub creates a missing environment without any protection, and
+   the workflow does not check for one.
 2. **Package visibility.** After the first release, open the `zeroauthy`
    package under the organisation's **Packages** and set it to public so
    people can pull the image without logging in.
 3. **Branch protection (recommended).** Protect `release` and `release/**`:
    allow pushes only by maintainers, and disallow force pushes and deletion.
 
-### Step 1: prepare the changelog on `main`
+### Step 1: prepare the changelog
 
-1. `git switch main && git pull`.
+1. Start a branch from an up-to-date `main`.
 2. In `CHANGELOG.md`, move the entries under `## [Unreleased]` to a new
    `## [X.Y.Z]` section below it (keep `Unreleased` empty), and update the
    links at the bottom:
@@ -88,8 +93,9 @@ Prereleases are marked as prereleases on GitHub and never move `latest`.
    what changed, upgrade notes, known limitations. Migrations marked
    `-- zeroauthy:breaks-older` must be listed under **Breaking upgrade**,
    each naming its migration (the upgrade E2E lane checks this).
-3. Commit (`docs: changelog for X.Y.Z`) and push. CI does not run on its
-   own: to check before tagging, open **Actions → ci → Run workflow** on
+3. Commit with sign-off (`git commit -s`, `docs: changelog for X.Y.Z`), open a
+   pull request, and merge it once it is approved and its checks are green.
+   Full CI does not run on its own: to check before tagging, open **Actions → ci → Run workflow** on
    `main`. The release workflow runs the same CI as its first gate anyway,
    so a red build can never be published; checking first only saves a
    failed release run.
@@ -127,7 +133,8 @@ not on `main`; investigate instead of forcing.
 
 ### Step 4: gates, then approval
 
-The workflow runs, in order:
+The workflow runs these jobs. **test** and **binaries** start together;
+**approve** waits for the first three:
 
 1. **test**: the full CI workflow: gofmt, vet, the Go race suite,
    `govulncheck`, the console checks, the SQL drivers and the E2E lanes.
@@ -164,10 +171,16 @@ Only a non-prerelease version moves `latest`.
 Pushing an untagged commit to `release` (for example
 `git push origin main:release` before tagging) runs every gate and builds
 every artefact without publishing or asking for approval. Use it to rehearse
-a release. The `release` branch then sits on that commit, and the real
-release in step 3 fast-forwards it.
+a release. The real release must then be a **later** commit, such as the merged
+changelog: pushing a commit `release` already points at starts no workflow, and
+neither does pushing a tag.
 
 ### Patch releases for an older line
+
+> **Not possible yet.** The workflow listens on `release/**`, but Git cannot
+> hold a `release/1.0` branch while the `release` branch exists, so the push
+> below is refused. Until the patch branches are renamed in the workflow,
+> release fixes from `main`.
 
 To fix `1.0.x` after `main` has moved on to `1.1` work:
 
@@ -175,7 +188,7 @@ To fix `1.0.x` after `main` has moved on to `1.1` work:
 git switch -c release/1.0 v1.0.0       # once per line, from its last tag
 git cherry-pick <fix-commit>
 $EDITOR CHANGELOG.md                   # add ## [1.0.1]
-git commit -am "docs: changelog for 1.0.1"
+git commit -s -am "docs: changelog for 1.0.1"
 git tag -a v1.0.1 -m "zeroauthy v1.0.1"
 git push origin v1.0.1 release/1.0
 ```

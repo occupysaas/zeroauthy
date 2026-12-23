@@ -1,13 +1,17 @@
 
 ## Run it with Docker
 
+Make the master key once, keep `master.key`, and use the same one whenever you
+recreate the container:
+
 ```sh
+openssl rand -base64 32 > master.key && chmod 0600 master.key
 docker run -d --name zeroauthy -p 8443:8443 -v zeroauthy-data:/data \
   -e ZEROAUTHY_SERVER__LISTEN=:8443 \
   -e ZEROAUTHY_SERVER__SYSTEM_HOST=localhost:8443 \
   -e ZEROAUTHY_SERVER__TLS_SELF_SIGNED=true \
   -e ZEROAUTHY_SERVER__TLS_SELF_SIGNED_CA_FILE=/data/ca.pem \
-  -e ZEROAUTHY_SECURITY__MASTER_KEY="$(openssl rand -base64 32)" \
+  -e ZEROAUTHY_SECURITY__MASTER_KEY="$(cat master.key)" \
   -e ZEROAUTHY_BOOTSTRAP__ADMIN_EMAIL=you@example.com \
   ghcr.io/@REPOSITORY@:@VERSION@
 ```
@@ -19,8 +23,8 @@ in the [configuration reference](https://github.com/@REPOSITORY@/blob/@TAG@/docs
 
 | Variable | Needed | Purpose |
 | --- | --- | --- |
-| `ZEROAUTHY_SERVER__SYSTEM_HOST` | yes | Host (and port) of the admin console and system API |
-| `ZEROAUTHY_SECURITY__MASTER_KEY` or `ZEROAUTHY_SECURITY__MASTER_KEY_FILE` | yes | 32-byte base64 key that seals stored secrets. Back it up: it cannot be rotated, and a database backup is useless without it |
+| `ZEROAUTHY_SERVER__SYSTEM_HOST` | unless `ZEROAUTHY_SERVER__BASE_DOMAIN` is set | Host (and port) of the admin console and system API; `system.<base domain>` by default when there is a base domain |
+| `ZEROAUTHY_SECURITY__MASTER_KEY` or `ZEROAUTHY_SECURITY__MASTER_KEY_FILE` | yes | 32-byte base64 key that seals stored secrets. Back it up: a database backup is useless without it |
 | `ZEROAUTHY_STORAGE__DSN` | no | Defaults to SQLite in `/data`; `memory://` for throwaway test runs; `postgres://…` or `mysql://…` |
 | `ZEROAUTHY_SERVER__TLS_CERT_FILE` / `ZEROAUTHY_SERVER__TLS_KEY_FILE` | for production | Your certificate. SDKs require HTTPS |
 | `ZEROAUTHY_SERVER__TLS_SELF_SIGNED` | for tests | Generates a local CA and certificate at startup; `…_CA_FILE` writes the CA for your test runner to trust |

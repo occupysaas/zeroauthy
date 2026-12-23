@@ -83,8 +83,8 @@ afterwards (no RFC 7592); the tenant's administrators manage them through
 the Management API like any other application.
 
 The endpoint takes at most **5 requests per second per tenant** (`429`
-afterwards, counted per process). Network ACL rules with the
-`dynamic_client_registration` scope arrive with Plan 38c.
+afterwards, counted per process). [Network ACL](network-acls.md) rules with
+the `dynamic_client_registration` scope apply here.
 
 ## Client ID Metadata Documents
 

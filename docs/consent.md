@@ -29,7 +29,7 @@ All third-party clients:
 
 - cannot use the `password` or password-realm grants. The seed refuses them in `grant_types`, and the token endpoint answers `unauthorized_client` if one gets through;
 - cannot be listed in a connection's `enabled_clients` (the seed refuses it, as Auth0's Management API does) and log in only through domain connections (see "Domain connections");
-- are refused `organization` and `invitation` on `/authorize` like every other client, until Organizations exist.
+- can use `organization` and `invitation` on `/authorize` only with an organization that admits third-party applications; see [organizations](organizations.md).
 
 ### Redirection policy
 
@@ -88,9 +88,9 @@ A third-party request without an audience asks for consent too; its grant is sto
 
 The remembered approvals are user grants, keyed by client, user and audience (the API identifier, or `https://{domain}/userinfo` without an audience). Accepting consent adds the accepted scopes to the grant, so a later request for a subset skips consent; declining leaves the grant unchanged and returns `access_denied`. The screen lists every scope the request will receive, not only the new ones.
 
-zeroauthy stores a grant only when the user accepts a consent screen. Auth0 was observed storing one for a first-party client after a login that showed no screen (D-0026); this is a recorded difference until the Management API exposes grants.
+zeroauthy stores a grant only when the user accepts a consent screen. Auth0 was observed storing one for a first-party client after a login that showed no screen (D-0026); this is a recorded difference.
 
-There is no way to list or revoke grants yet; that arrives with the Management API (sub-project 3).
+List grants with `GET /api/v2/grants` (scope `read:grants`). Revoke one with `DELETE /api/v2/grants/{id}`, or all of a user's with `DELETE /api/v2/grants?user_id=…` (scope `delete:grants`).
 
 ### Scope descriptions
 

@@ -85,5 +85,4 @@ Backfill failures stop startup rather than changing a key's identity or
 falling back to rotation. Preserve the database and configured wrapping key,
 inspect the structured error, and repair the storage/wrapper fault before
 retrying startup. Do not delete stored keys or reseed the tenant to bypass a
-certificate problem. Root-key encryption management and algorithm expansion
-remain outside this milestone.
+certificate problem.

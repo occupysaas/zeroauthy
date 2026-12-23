@@ -11,4 +11,4 @@ dependencies from the public npm registry. It requires the pinned dependencies
 to be installed before running; it performs no install/download itself.
 
 The closure currently contains `auth0` 7.4.0 and its alias `auth0` 4.37.1,
-`uuid` 11.1.1, `jose` 5.10.0 and 4.15.9, and `undici-types` 6.29.0.
+`uuid` 11.1.1, `jose` 5.10.0 and 4.15.9, and `undici-types` 6.29.2.

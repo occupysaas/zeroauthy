@@ -30,11 +30,16 @@ Guardian policies are exactly one of these JSON arrays:
 | --- | --- |
 | `[]` | Never require MFA by tenant policy. Actions can still require it. |
 | `["all-applications"]` | Require MFA for user login and SSO authorization, unless the session or an allowed remembered browser already satisfies it. |
-| `["confidence-score"]` | Challenge an already enrolled user on a new device. Never force enrollment from this policy alone. |
+| `["confidence-score"]` | Challenge an already enrolled user on a new device, **when risk assessments are enabled**. Never force enrollment from this policy alone. |
 
 **Adaptive is a local rule, not an Auth0 risk score.** A per-user browser
 device signal counts as known for 30 days after a completed login. A browser
-outside that window has low confidence. Plan 40 will add risk signals.
+outside that window has low confidence. Without risk assessments the
+`confidence-score` policy challenges nobody: turn them on with
+`PATCH /api/v2/risk-assessments/settings` (`{"enabled": true}`), and change
+the 30 days with `PATCH /api/v2/risk-assessments/settings/new-device`
+(`{"remember_for": 1–365}`). Post-login Actions can read the result in
+`event.authentication.riskAssessment`.
 
 A minimal seed configuration is:
 
@@ -169,8 +174,8 @@ is not a stored resource server and is not listed in the API catalog.
 An `mfa_token` grants read access to authenticators but cannot delete them;
 method deletion requires the appropriate MFA API token. MFA never applies
 to `client_credentials` or `refresh_token`, and client credentials cannot
-obtain an MFA API audience token. SMS, voice and push OOB enrollment are
-unavailable in this milestone.
+obtain an MFA API audience token. Email, SMS and voice can
+be enrolled as `oob`; push cannot.
 
 The three MFA grants are implemented but are **not advertised in OIDC
 `grant_types_supported`**. Upstream discovery evidence remains unresolved;
@@ -217,8 +222,8 @@ provider and the `mfa_oob_code` / `enrollment_email` templates through the
 existing email administration flow. Custom email delivery follows the
 existing sealed Action job queue. No provider is hard-coded for MFA.
 SMS/phone providers remain route-keyed configuration with individually
-sealed credentials. Native Twilio, the consolidated SNS extension and Action
-providers are described in [phone providers](phone-providers.md).
+sealed credentials. Native Twilio, the consolidated SNS extension (text
+only), LOX24 (text and voice) and Action providers are described in [phone providers](phone-providers.md).
 
 | Limit | Local runtime value |
 | --- | --- |

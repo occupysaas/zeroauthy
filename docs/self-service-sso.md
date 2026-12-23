@@ -27,8 +27,8 @@ curl -X POST https://$TENANT/api/v2/self-service-profiles \
   `colors.primary` `#rgb` or `#rrggbb`.
 - `allowed_strategies`: `samlp`, `oidc`, `okta`, `waad` and `adfs`. Auth0's
   other values (`google-apps`, `auth0-samlp`, `okta-samlp`,
-  `keycloak-samlp`, `pingfederate`) answer 400 because zeroauthy has no such
-  connection type (Q7). An empty list allows all five.
+  `keycloak-samlp`, `pingfederate`) answer 400: the assistant does not
+  support them (Q7). An empty list allows all five.
 - `user_attributes` are shown to the customer as the attributes to send.
   `user_attribute_profile_id` is stored only (Early Access in Auth0).
 - Custom text: `PUT /api/v2/self-service-profiles/{id}/custom-text/en/get-started`

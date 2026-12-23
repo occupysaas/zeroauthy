@@ -137,9 +137,8 @@ to migration fixtures or seeds. Re-export and compare after import to verify
 public settings and templates; a public export cannot verify secret values.
 
 The local deploy-cli 9.1.0 test lane covers YAML and directory imports with
-generated and preserved client credentials. Its database, generic connection
-and attack-protection handlers remain unsupported for the documented reasons
-in the [compatibility page](compatibility.md). No live upstream tenant was
+generated and preserved client credentials. Database connections are not
+covered; see [Deploy CLI](deploy-cli.md). No live upstream tenant was
 used for this work.
 
 For source references, local choices and evidence limits, see the

@@ -41,7 +41,7 @@ E.164 falls back to the provider's `sender_id`. Text delivery uses LOX24's
 `attempts_count_max: 1` (a single call attempt) and automatically chooses
 `voice_lang` from the login request language or the message locale when it is
 one of LOX24's supported voice languages. Message text is limited to 1530
-GSM-7 characters or 670 Unicode characters (after SSML wrapping for voice);
+GSM-7 characters (`^ € { } [ ] ~ | \` count as two) or 670 Unicode characters (after SSML wrapping for voice);
 blank messages and text over the limit are rejected before sending. Requests
 go to the fixed endpoint `https://api.lox24.eu/sms` with the
 `X-LOX24-AUTH-TOKEN` header; tenants cannot override the endpoint.

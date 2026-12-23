@@ -33,8 +33,9 @@ storage:
 
 security:
   # 32 random bytes, base64 (openssl rand -base64 32). It encrypts signing
-  # keys and secrets in the database. It cannot be rotated in 1.0 and a
-  # database backup is useless without it: back it up separately.
+  # keys and secrets in the database, and a database backup is useless
+  # without it: back it up separately. To rotate it, follow
+  # docs/encryption-keys.md; don't just replace the file.
   master_key_file: /etc/zeroauthy/master.key
 
 email:

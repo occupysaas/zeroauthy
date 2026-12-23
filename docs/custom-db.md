@@ -14,13 +14,13 @@ A custom database connection lets users sign in against a user store you already
 | Completing a reset | `change_password` | Local; sets the password hash, which finishes the migration |
 | Profile fields | Email, username and `email_verified` follow your store on every login; see "Profiles" | Same, on a user's first login (the script is not called afterwards) |
 
-`verify`, `delete` and `change_email` can be stored, but nothing calls them yet: they wait for verification emails and the Management API.
+Without import mode, completing an email verification calls `verify`, changing a user's email through the Management API calls `change_email`, and deleting a user through it calls `delete`. Import mode never calls these three.
 
 In import mode `get_user` is optional. Without one, sign-up goes ahead locally and a reset request for an address with no local user sends no email.
 
 ## Seed syntax
 
-Connections are declared in the seed file, with Auth0's option names:
+Create the connection in the console, through the Management API or in the seed file. The seed uses Auth0's option names:
 
 ```yaml
 tenants:
@@ -85,9 +85,9 @@ A script is one function. Name it as you like; zeroauthy also recognizes the usu
 | `get_user` | `(emailOrUsername, callback)` | A profile, or `callback(null)` for no such user |
 | `create` | `(user, callback)` | `callback(null)`. `user` has `tenant`, `client_id`, `connection`, `email`, `password`, and `username`, `user_metadata` and `app_metadata` when present. Use `new ValidationError("user_exists", "...")` for a duplicate |
 | `change_password` | `(email, newPassword, callback)` | `callback(null, true)` when changed; `false` when it was not |
-| `verify` | `(email, callback)` | Stored, not called yet |
-| `delete` | `(id, callback)` | Stored, not called yet |
-| `change_email` | `(email, newEmail, verified, callback)` | Stored, not called yet |
+| `verify` | `(email, callback)` | `callback(null, true)` when verified; `false` when it was not |
+| `delete` | `(id, callback)` | `callback(null)` when deleted. An error stops the deletion |
+| `change_email` | `(email, newEmail, verified, callback)` | `callback(null, true)` when changed; `false` when it was not |
 
 **Globals.** `configuration` (the connection's settings, read-only values), `global` (an object the scripts of one connection share while the tenant's process lives, for caching; do not rely on it persisting), `require` (see below), `fetch`, `Headers`, `Request`, `Response`, `crypto`, `console`, and the three error classes.
 
@@ -96,7 +96,7 @@ A script is one function. Name it as you like; zeroauthy also recognizes the usu
 - `new WrongUsernameOrPasswordError(identifier)`: the credentials are wrong. The user sees the ordinary wrong-credentials answer.
 - `new ValidationError(code, message)`: the input was rejected. On sign-up the code `user_exists` means the user exists; other codes are shown as a rejected sign-up with your message.
 - `new UnauthorizedError(message)`: refuse with a message the user should see. Its message is shown to the user, on every surface. The one other message that reaches users is a `create` script's `ValidationError` on sign-up, which is shown like a rejected sign-up field.
-- Any other `Error`, a thrown exception, or an invalid profile is a script failure: the user sees a generic error and the details go to the server log (tenant, connection, script, kind and message). zeroauthy itself never logs passwords or configuration, and it replaces any configuration value in a script's console output and error messages with `■■■■■■■■` before logging (and in the try endpoint's response). The script's request values, such as the password, are masked the same way; other secrets a script obtains at run time (tokens it fetches, for example) are logged as they are. To keep that masking sound, a tenant's runner captures script console output and error details only during its first 60 seconds or until it has masked 256 distinct values (each login's password counts as one), whichever comes first; after that, failures are still logged by kind but without script output until the idle process retires (`idle_timeout`, 5 minutes by default). This is a 1.0 limitation.
+- Any other `Error`, a thrown exception, or an invalid profile is a script failure: the user sees a generic error and the details go to the server log (tenant, connection, script, kind and message). zeroauthy itself never logs passwords or configuration, and it replaces any configuration value in a script's console output and error messages with `■■■■■■■■` before logging (and in the try endpoint's response). The script's request values, such as the password, are masked the same way; other secrets a script obtains at run time (tokens it fetches, for example) are logged as they are. To keep that masking sound, a tenant's runner captures script console output and error details only during its first 60 seconds or until it has masked 256 distinct values (each login's password counts as one), whichever comes first; after that, failures are still logged by kind but without script output. The process is then replaced before the next script runs, so output is captured again.
 
 How each surface answers is in D-0023.
 

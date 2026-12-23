@@ -63,7 +63,7 @@ update, delete, `update-attributes`, `detach`, domains) and their
 | `invitation_landing_client_id` | Where invitees accept; required for invitations. |
 | `enforce_permission_ceiling` | Administrators may assign only roles whose `my_org` permissions they hold themselves. Off by default, as at Auth0. |
 | `enforce_self_assignment_restriction` | Administrators may not assign roles to themselves. Off by default. |
-| `allowed_strategies`, `connection_deletion_behavior`, `third_party_client_access`, profile IDs | Returned by `GET /config`; `third_party_client_access.allowed_values` limits what `PATCH /details` may set. The rest is for Phase B. |
+| `allowed_strategies`, `connection_deletion_behavior`, `third_party_client_access`, profile IDs | Returned by `GET /config`; `third_party_client_access.allowed_values` limits what `PATCH /details` may set. The rest applies to [identity providers](#identity-providers-phase-b). |
 
 ## Get a token
 

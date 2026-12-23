@@ -11,7 +11,8 @@ subscriptions, tests and failed deliveries. Management API routes are listed in
 The frozen Auth0 event catalog 0.13.6 in `internal/eventrules` defines 25 event
 types. zeroauthy emits user created/updated/deleted; organization CRUD, membership,
 member-role and enabled-connection changes; and enterprise connection CRUD for
-supported catalog strategies (`oidc` and `waad` today). Database and social
+supported catalog strategies (`oidc`, `okta`, `samlp`, `adfs`, `ad`,
+`google-apps` and `waad`). Database and social
 connection CRUD produces no connection events. Group and organization group-role
 events are not emitted yet; synthetic tests can use all catalog types.
 
@@ -20,7 +21,7 @@ alphanumeric characters), `type`, `source`, `time`, `a0tenant` and `data`.
 `data.object` contains the current public resource, `previous_object` carries the
 full prior resource for real updated events, and `context` carries tenant and
 available request/client/connection details. Request geo is empty. Client metadata
-is empty until client metadata storage exists. Stream deliveries add `a0stream`;
+is always empty. Stream deliveries add `a0stream`;
 synthetic tests add `a0purpose: "test"`. SSE events have no `a0stream`.
 
 Resource and nested identity fields use explicit allowlists. Password hashes,

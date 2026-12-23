@@ -77,7 +77,7 @@ editing the old connection cannot silently reinterpret existing users.
 Credential rotation and application enablement remain editable.
 
 This subset does not implement Graph/group/extended profiles, directory APIs,
-WS-Fed, sovereign clouds, B2C/custom policies, home-realm discovery,
+WS-Fed, sovereign clouds, B2C/custom policies,
 certificate client authentication or email-verification trust overrides.
 Unsupported authentication-critical options are rejected. Stored-only
 metadata never activates those features. Arbitrary upstream `prompt`,

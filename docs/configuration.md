@@ -21,7 +21,8 @@ see [deployment](deployment.md).
   `ZEROAUTHY_SECURITY__RATE_LIMIT__TOKEN__BURST`. Single underscores are part
   of a key name.
 - **Strict keys.** An unknown key in the file, or any unknown variable starting
-  with `ZEROAUTHY_` (other than `ZEROAUTHY_CONFIG`), stops the server at startup.
+  with `ZEROAUTHY_` (other than `ZEROAUTHY_CONFIG` and the
+  [compatibility switches](#compatibility-switches)), stops the server at startup.
 - **Values in environment variables** are text converted to the key's type:
   booleans `true`/`false` (or `1`/`0`), integers and numbers in decimal, and
   durations in Go syntax (`90s`, `5m`, `720h`; there is no `d` unit).
@@ -34,6 +35,20 @@ see [deployment](deployment.md).
   shown here. Prefer the `_file` variant where one exists
   (`security.master_key_file`) and keep passwords out of the YAML file, for
   example in `ZEROAUTHY_STORAGE__DSN` or `ZEROAUTHY_EMAIL__SMTP__PASSWORD`.
+
+## Compatibility switches
+
+Three variables turn on behaviour that departs from the OpenID specifications,
+for clients that depend on it. They exist only as environment variables, not in
+the YAML file. `1` or `true` turns one on; `0`, `false` or empty leaves it off, and
+any other value stops the server at startup. See [logout](logout.md) and
+[conformance](conformance.md).
+
+| Variable | Effect |
+|---|---|
+| `ZEROAUTHY_COMPAT__NONCOMPLIANT_IGNORE_CLAIMS_PARAMETER` | Ignores the `claims` request parameter and does not advertise it in discovery |
+| `ZEROAUTHY_COMPAT__NONCOMPLIANT_OPTIONAL_REDIRECT_URI` | Lets a request omit `redirect_uri` when the application has a single eligible callback |
+| `ZEROAUTHY_COMPAT__NONCOMPLIANT_LOGOUT_TOKEN_TYP_JWT` | Sends back-channel logout tokens with the `typ` header `JWT` |
 
 ## Minimal container start
 
@@ -146,7 +161,7 @@ mount a certificate. The [README](../README.md#set-up) shows a full `podman run`
 | Key | Environment variable | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `storage.dsn` | `ZEROAUTHY_STORAGE__DSN` | string, **secret** | — | `storage.dsn` selects the driver: memory://, sqlite://, postgres:// (or postgresql://), mysql://. plugin:// comes with the gRPC plugin host. |
-| `storage.auto_migrate` | `ZEROAUTHY_STORAGE__AUTO_MIGRATE` | bool | `false` | `storage.auto_migrate` applies pending schema migrations at startup. When false, serve refuses to start against a schema that is behind or ahead; run zeroauthy migrate first. |
+| `storage.auto_migrate` | `ZEROAUTHY_STORAGE__AUTO_MIGRATE` | bool | `false` | `storage.auto_migrate` applies pending schema migrations at startup. When false, serve refuses to start against a schema that is behind (run zeroauthy migrate first) or ahead by a breaking migration. |
 | `storage.require_tls` | `ZEROAUTHY_STORAGE__REQUIRE_TLS` | bool | `false` | `storage.require_tls` refuses to start when a PostgreSQL or MySQL `storage.dsn` can reach a host other than loopback or a unix socket without TLS. PostgreSQL needs sslmode require, verify-ca or verify-full; MySQL needs tls=true, skip-verify or a registered config (preferred falls back to clear text). When false such a `storage.dsn` logs a startup warning. |
 | `storage.replica_dsn` | `ZEROAUTHY_STORAGE__REPLICA_DSN` | string, **secret** | — | `storage.replica_dsn` is an optional read replica of the PostgreSQL or MySQL database in dsn (same driver). Lag-tolerant reads on the login path, user search and log search use it; everything else, and every write, uses dsn. The TLS rules and require_tls apply as for dsn. Migrations never touch it. See docs/deployment.md#read-replicas. |
 | `storage.replica_max_lag` | `ZEROAUTHY_STORAGE__REPLICA_MAX_LAG` | duration | `2s` | `storage.replica_max_lag` skips the replica while its measured lag exceeds this (1s to 1m: the monitor measures lag in 500ms ticks, so a smaller bound would skip a healthy replica); reads then go to dsn until it catches up. |
@@ -367,7 +382,7 @@ mount a certificate. The [README](../README.md#set-up) shows a full `podman run`
 
 | Key | Environment variable | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `bootstrap.admin_email` | `ZEROAUTHY_BOOTSTRAP__ADMIN_EMAIL` | string | — | `bootstrap.admin_email`, when set and the system tenant has no operator, makes the server create that operator at start and log a one-time setup link. It never takes a password. |
+| `bootstrap.admin_email` | `ZEROAUTHY_BOOTSTRAP__ADMIN_EMAIL` | string | — | `bootstrap.admin_email`, when set and the system tenant has no operator, makes the server create that operator at start. It writes the one-time setup link, valid for an hour, to an owner-only file in the temporary directory and logs the file's path as setup_file; delete the file after use. It never takes a password. |
 
 ### `hosting`
 

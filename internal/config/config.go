@@ -338,8 +338,10 @@ func (s Server) OriginDomain() string {
 // Bootstrap configures the first console operator for automated installs.
 type Bootstrap struct {
 	// AdminEmail, when set and the system tenant has no operator, makes
-	// the server create that operator at start and log a one-time setup
-	// link. It never takes a password.
+	// the server create that operator at start. It writes the one-time setup
+	// link, valid for an hour, to an owner-only file in the temporary
+	// directory and logs the file's path as `setup_file`; delete the file
+	// after use. It never takes a password.
 	AdminEmail string `koanf:"admin_email"`
 }
 
@@ -349,8 +351,8 @@ type Storage struct {
 	// postgresql://), mysql://. plugin:// comes with the gRPC plugin host.
 	DSN string `koanf:"dsn"`
 	// AutoMigrate applies pending schema migrations at startup. When false,
-	// serve refuses to start against a schema that is behind or ahead; run
-	// zeroauthy migrate first.
+	// serve refuses to start against a schema that is behind (run zeroauthy
+	// migrate first) or ahead by a breaking migration.
 	AutoMigrate bool `koanf:"auto_migrate"`
 	// RequireTLS refuses to start when a PostgreSQL or MySQL DSN can reach
 	// a host other than loopback or a unix socket without TLS. PostgreSQL

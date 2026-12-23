@@ -1,7 +1,7 @@
 # Features at Auth0 parity
 
 This page lists the Auth0 features zeroauthy implements, as of
-1.0.0-rc.2 plus `main` (2026-12-01). Each item links to its guide. Where a
+1.0.0. Each item links to its guide. Where a
 feature works but part of it is stored only or differs from Auth0, the
 difference is noted in *italics*. Gaps are on the
 [compatibility page](docs/compatibility.md), and deliberate differences are
@@ -111,7 +111,8 @@ Auth0 or Okta.
   host page that exposes `window.universal_login_context`, tested with
   `@auth0/auth0-acul-js`. [ACUL](docs/acul.md)
 - **Languages**: `ui_locales`, `Accept-Language`, `enabled_locales`,
-  per-tenant custom text. [i18n](docs/i18n.md)
+  per-tenant custom text. Hosted pages come in English, French, German,
+  Spanish and Italian. [i18n](docs/i18n.md)
 - **Forms for Actions**: forms with steps, flow and router nodes, shown by
   `api.prompt.render`. [Forms and Flows](docs/forms-and-flows.md)
 
@@ -307,7 +308,9 @@ parameter on the routes zeroauthy serves. [Management API](docs/management-api.m
 - Nine email provider integrations plus `custom-email-provider` Actions.
 - Fourteen email templates: verification and reset (link and code), welcome,
   security notices, MFA, organization invitations and CIBA approval.
-- Phone providers (Twilio and custom Actions) for passwordless and MFA.
+- [Phone providers](docs/phone-providers.md) (Twilio and custom Actions) for
+  passwordless and MFA. *Amazon SNS (text only) and LOX24 (text and voice) are
+  zeroauthy extensions.*
 
 ## Logs and events
 
@@ -328,7 +331,7 @@ parameter on the routes zeroauthy serves. [Management API](docs/management-api.m
 - Automatic certificates (ACME HTTP-01, TLS-ALPN-01 and DNS-01 through
   DigitalOcean, Cloudflare, Route 53 and RFC 2136), a zeroauthy extension.
 
-*The relying party ID setting is stored only.* [Custom domains](docs/custom-domains.md)
+[Custom domains](docs/custom-domains.md)
 
 ## Tested Auth0 SDKs and tools
 
@@ -361,5 +364,4 @@ These run unchanged against zeroauthy in the test suites:
 | Management API | Early Access routes, verifiable-credential templates |
 | Universal Login | Arbitrary page JavaScript; Classic Login (`universal_login_experience: classic` is stored only) |
 | My Organization API | User Attribute Profiles; creating `pingfederate` providers |
-| Custom domains | The relying party ID setting is stored only |
 | Legacy | Rules, Hooks, `/oauth/ro`, `/delegation`, `/tokeninfo`, `/oauth/access_token`, impersonation (all retired by Auth0) |

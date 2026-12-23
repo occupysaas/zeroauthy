@@ -105,7 +105,7 @@ So stale entries in the expected files already fail the run, and the harness has
 
 ## Plans and browser steps
 
-`run.sh` maps `basic`, `config`, `formpost` and `logout` to a plan name plus the variants the plan leaves open. Each plan fixes some variants itself (see the plan class, such as `OIDCCBasicTestPlan.java`, at the pinned tag) and the suite rejects a variant passed twice:
+`run.sh` maps `basic`, `config`, `formpost`, `logout` and `backchannel` to a plan name plus the variants the plan leaves open. Each plan fixes some variants itself (see the plan class, such as `OIDCCBasicTestPlan.java`, at the pinned tag) and the suite rejects a variant passed twice:
 
 | Plan | Fixed by the plan | Passed by `run.sh` |
 |---|---|---|

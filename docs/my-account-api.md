@@ -48,6 +48,7 @@ scopes it may request:
 | `update:me:authentication_methods` | `PATCH /authentication-methods/{id}` |
 | `delete:me:authentication_methods` | `DELETE /authentication-methods/{id}` |
 | `read:me:factors` | `GET /factors` |
+| `create:me:connected_accounts`, `read:me:connected_accounts`, `delete:me:connected_accounts` | Connected accounts; see [Token Vault](token-vault.md) |
 
 In the console, open the application's **APIs** tab → **My Account API** →
 **Allow user access**, then choose the scopes. With the Management API:

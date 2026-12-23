@@ -2,7 +2,8 @@
 
 zeroauthy ships a web console at `/admin/` on the **system host**. It manages
 tenants and their applications through the same public APIs that scripts use
-([management-api.md](management-api.md)); it has no private endpoints.
+([management-api.md](management-api.md)), plus the system API that only the
+system host serves.
 
 ## Where it lives
 
@@ -58,13 +59,14 @@ session.
 - **Header:** the brand (black bar, "authy" in red), the tenant switcher
   (with "Create tenant"), links to the docs and the source, the language
   menu (globe icon) and the account menu (theme, sign out). Below 768px the
-  ☰ button opens a drawer over the page. Escape, the close button, a tap
+  ☰ button opens a modal drawer over the page. Escape, the close button, a tap
   outside or a section link closes it. Docs and Source move to the bottom and
   the tenant and account chips shorten, so the header never scrolls sideways.
 - **Sidebar:** one list of sections in groups: Home; Applications
   (Applications, APIs); Authentication (Database, Passwordless, Social,
-  Enterprise); User management (Users, Roles,
-  Organizations); Security (Attack protection, Multi-factor); Actions;
+  Enterprise, Self-service SSO); User management (Users, Roles, Groups,
+  Organizations); Security (Attack protection, Multi-factor auth, Network
+  ACLs, Encryption keys); Actions (Actions, Forms);
   Branding (Universal Login, Phone templates, Email templates, Custom
   domains); Monitoring (Logs, Log streams, Event streams, Actions logs);
   Settings (Tenant settings, Email provider, Phone provider); System (Operators, system tenant
@@ -187,8 +189,8 @@ session.
     application, at most two. The PEM is never shown again after it is added.
     A storage plugin without client credentials support shows a notice
     instead;
-  - **Connections:** the database connections the application can sign users
-    in with, a switch each;
+  - **Connections:** the tenant's connections, each with a switch for whether
+    the application can sign users in with it;
   - **APIs:** the APIs the application may request tokens for, with the
     permissions it has for each; authorize another, change permissions or
     revoke;
@@ -272,11 +274,13 @@ See [user-import.md](user-import.md) for supported hashes and reset advice.
   tenant, and after moving to another page focus goes to its heading so
   screen readers announce it. `make e2e-a11y` audits every console route,
   the typeahead's options and the hosted sign-in, sign-up and reset pages.
-- Language: English only for now. The strings live in the vue-i18n catalog
-  `console/src/locales/en.ts`; the globe menu lists the available languages
-  and keeps the choice in the browser, so a second language is a new
-  catalog file (`console/src/locales/parity.test.ts` finds every catalog and
-  checks it has exactly the English keys).
+- Language: English and 29 more languages, marked beta until a fluent speaker
+  has reviewed them. Choose one in the globe menu; the browser remembers it.
+  Before you choose, the console uses the browser's language if it has it,
+  otherwise English. See [translating zeroauthy](i18n.md).
+- Fields that need a user, role, application, connection, organization or
+  domain search by name as you type. Where a field also takes an ID that is
+  not in the list, paste it.
 - Font: Glacial Indifference (Regular and Bold) by Alfredo Marco Pradil,
   SIL Open Font License 1.1, converted to WOFF2 and bundled; the license
   text ships as `assets/OFL.txt` next to the fonts and is listed in `NOTICE`.
@@ -355,7 +359,8 @@ domain, publish the TXT proof, then Verify. DNS instructions distinguish proof f
 The detail page shows certificate progress/expiry and safe retry errors; Test
 checks bounded discovery connectivity. Only ready domains can become default;
 Use canonical resets the pointer. A configured but unavailable default stays
-visible. Relying Party ID is labeled stored-only.
+visible. Relying Party ID sets the domain's scope for passkeys and security
+keys ([passkeys](passkeys.md)).
 
 The first successful proxy Verify reveals a one-time key. Save it to the proxy
 secret manager before dismissing it. Navigation clears it; uncertain replies do
