@@ -6,6 +6,60 @@ All notable changes to zeroauthy are recorded here. The format follows
 
 ## [Unreleased]
 
+## [1.0.0]
+
+The first stable release:
+[stability](docs/stability.md) says what will not break between 1.x releases,
+and [compatibility](docs/compatibility.md) lists what is missing. It contains
+everything in the release candidates below, plus these changes since
+1.0.0-rc.3.4.
+
+### Added
+
+- LOX24 as a phone provider for SMS and voice, a zeroauthy extension. See
+  [phone providers](docs/phone-providers.md).
+- Hosted pages in German, Spanish and Italian, and a complete French
+  translation.
+- `GET /api/v2/stats/daily` reports `refreshed_users`: users who reused a
+  session or refreshed a token that day.
+- [How the code is organised](docs/architecture.md), a guide to the source and
+  its Go packages.
+
+### Changed
+
+- Daily statistics count only fresh logins as `logins`. Reusing a session,
+  including the console signing in silently on reload, no longer counts, so
+  totals can go down. Migration 0067 corrects past days from the logs still
+  kept.
+- Console: fields for users, roles, applications, connections, organizations
+  and domains search by name instead of asking for an ID.
+- Console: on small screens the navigation is a modal drawer, and pages use the
+  full width.
+- Dependency updates for Go and the console.
+
+### Fixed
+
+- My Account API: a password change applies only to the user's own database
+  identity, and only where the connection allows password sign-in and is
+  enabled for the application; otherwise it answers `400`
+  `password_change_not_supported`. The last-method check no longer counts a
+  password whose connection has password sign-in off. See the
+  [My Account API](docs/my-account-api.md).
+- Console: corrected Turkish, and wrong terms, provider names and untranslated
+  labels in 11 languages.
+- Documentation: reviewed against the code. Guides no longer describe shipped
+  features as missing. Notable corrections: the server master key **can** be
+  rotated ([encryption keys](docs/encryption-keys.md)), the adaptive MFA policy
+  needs risk assessments turned on ([MFA](docs/mfa.md)), and custom databases
+  do run the `verify`, `delete` and `change_email` scripts
+  ([custom databases](docs/custom-db.md)).
+
+### Upgrading
+
+- From 1.0.0-rc.3.4 a rolling upgrade works: migration 0067 is not a breaking
+  one. From an older version, read [upgrading](docs/upgrading.md) first.
+- Storage plugins that store logs must be rebuilt to report `refreshed_users`.
+
 ## [1.0.0-rc.3.4]
 
 A point release on rc.3.3: the console's navigation is reorganised and its
@@ -491,7 +545,7 @@ runners refuse to start when the sandbox cannot be applied, unless
 
 The first public release: an **early preview** for people to try. It covers
 what most Auth0 tenants use, but not everything; the
-[compatibility matrix](docs/compat/matrix.md) lists the gaps, and the
+[compatibility matrix](docs/compatibility.md) lists the gaps, and the
 [roadmap](docs/superpowers/specs/2026-10-19-zeroauthy-management-roadmap-design.md)
 lists what comes next (Plans 35 onward).
 
@@ -544,7 +598,8 @@ lists what comes next (Plans 35 onward).
 - Auth0 Deploy CLI 9.x cannot export Guardian factor providers because of a
   bug in the tool itself; the server's provider API works (D-0059).
 
-[Unreleased]: https://github.com/occupysaas/zeroauthy/compare/v1.0.0-rc.3.4...HEAD
+[Unreleased]: https://github.com/occupysaas/zeroauthy/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/occupysaas/zeroauthy/releases/tag/v1.0.0
 [1.0.0-rc.3.4]: https://github.com/occupysaas/zeroauthy/releases/tag/v1.0.0-rc.3.4
 [1.0.0-rc.3.3]: https://github.com/occupysaas/zeroauthy/releases/tag/v1.0.0-rc.3.3
 [1.0.0-rc.3.2]: https://github.com/occupysaas/zeroauthy/releases/tag/v1.0.0-rc.3.2

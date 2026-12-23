@@ -62,11 +62,10 @@ nonempty mask safely refuses device authorization.
 Most `flags` remain stored-only. Read-only `disable_impersonation` and the
 phone/passwordless flags described below have their documented behavior; none
 silently enables a legacy endpoint. The linked inventory lists every nested
-field and its owner. Stored-only families include error-page HTML/default
-redirection, sandbox versions, token quotas, access-token claim mapping,
-security headers, anonymous sessions/logout toggles, MFA/organization options,
-mTLS/DPoP, resource indicators,
-AI/vendor UI options and session-log metadata. These settings round-trip but
+field and its owner. Stored-only families include error-page HTML and
+default redirection, sandbox versions, access-token claim mapping, security
+headers, anonymous sessions, mTLS, AI/vendor UI options and session-log
+metadata. These settings round-trip but
 do not activate those features. The Dynamic Client Registration and Client
 ID Metadata Document settings are enforced (Plan 41b); see
 [Dynamic Client Registration](dynamic-client-registration.md). The existing issuer response behavior is

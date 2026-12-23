@@ -94,8 +94,8 @@ same 429 instead of queueing.
 The limiter is **per process**: N replicas allow N times the configured rate.
 Each group tracks at most `max_tracked_keys` buckets and drops the least
 recently used one when full, so a flood of distinct addresses cannot grow
-memory without bound (it can only reset other buckets to full). Shared
-counters across replicas are deferred to Plan 45.
+memory without bound (it can only reset other buckets to full). Counters
+are not shared across replicas.
 
 ## Breached passwords
 
@@ -201,9 +201,8 @@ tenant, an authorized client can PATCH the specific policy. Retry sign-in. Admin
 require a separate authorized user update; automatic unblock will not remove
 them. Never print the token or provider credentials in logs.
 
-General Authentication API rate limiting, device activation counters and
-custom-script Try limits remain separate follow-ups; Plan 19 does not claim
-to make those limits shared.
+Authentication API rate limits, device activation counters and custom-script
+Try limits are counted by each server on its own.
 
 ## Tenant log evidence
 

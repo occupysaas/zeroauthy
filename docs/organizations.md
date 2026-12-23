@@ -47,7 +47,8 @@ or checkpoint (`from`, `take`,
 `next`) paging. Member lists are ordered by user ID. Member-role lists use
 offset paging only. Effective roles and role members use checkpoint only;
 effective roles return `{roles: [{id, name, description, sources}], next?}`.
-Effective roles are direct organization assignments until groups exist.
+Effective roles include direct organization assignments and roles from the
+organization's groups; `sources` says where each one comes from.
 
 Use `/organizations/{id}/members` to add/remove existing users and
 `/organizations/{id}/members/{user_id}/roles` for role assignments. Unknown
@@ -298,8 +299,7 @@ verify an existing account. Wrong-account attempts retain the ticket for a new
 login. Acceptance atomically consumes the ticket, adds membership and roles,
 and merges metadata; existing metadata keys win. Actions then see the accepted
 organization. Action denial does not undo membership. A second authorization
-transaction cannot replay the ticket. The platform currently has no MFA engine;
-no MFA completion or enforcement is claimed. First-time federated invitation
+transaction cannot replay the ticket. First-time federated invitation
 provisioning fails closed; pre-provisioned federated users are supported.
 
 When `is_app_entitlement_active` is true, member access additionally requires
@@ -314,14 +314,16 @@ Client-subject grants use `organization_usage: deny|allow|require` (default
 organization request needs either `allow_any_organization` or an explicit grant
 association. Third-party clients require an explicit association and organization
 `third_party_client_access: allow`; configuring allow-any for them returns 400.
-Member entitlement and member roles do not authorize machine access. Quotas and
-default organization selection remain outside this release.
+Member entitlement and member roles do not authorize machine access. Default
+organization selection is not supported. For token quotas, see
+[client-credentials quotas](refresh-tokens.md#client-credentials-quotas).
 
 Discovery domains start pending. An administrator PATCH to `verified` attests
 that ownership was independently checked; the server does not resolve DNS to
 prove ownership. Only verified, discovery-enabled domains route email discovery.
 The challenge is destination-local and cannot be ported as verified seed data.
-Self-service domain verification is excluded.
+Organization administrators can verify domains by DNS through the
+[My Organization API](my-organization-api.md#domains-phase-b).
 
 Search accepts bounded Lucene or SCIM expressions with ascending `name`,
 `display_name` or `created_at` sorting. Opaque checkpoint cursors bind tenant,
@@ -332,8 +334,7 @@ OrganizationsII plugin capability is negotiated separately from Organizations I.
 An older plugin retains Plan 29 support but active II operations fail closed;
 upgrade every writer before enabling II configuration. Mixed writers are unsupported.
 
-Plan 48 owns token quotas, Plan 38 groups/inherited roles, Plan 37 SAML/WS-Fed
-organization login, and Plan 42 the My Organization API. Classic Login/Lock,
+Classic Login/Lock,
 per-organization custom domains and unsupported organization token flows remain
 outside this release. Exact tested versions and remaining verification limits
 are recorded in the Organizations II implementation record.

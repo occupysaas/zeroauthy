@@ -148,7 +148,7 @@ or an advisory for an action we use.
   build could have changed it. Review `console/dist` diffs since the bad
   version arrived.
 - **Container images:** the Dockerfile's `golang` and `node` base images
-  are referenced by tag.
+  are pinned by digest; update the digests.
 - Downgrade or replace the dependency, release, and publish an advisory
   if released builds were affected.
 

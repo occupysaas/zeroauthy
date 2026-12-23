@@ -160,7 +160,7 @@ tokens and clears historical tokens from an earlier back-channel login.
 ## Home realm discovery and other routes
 
 Identifier-first login compares the email's exact lower-case IDNA domain
-with `domain_aliases` on enabled OIDC, Okta and Entra (`waad`) connections.
+with `domain_aliases` on enabled enterprise connections.
 There are at most 1000 aliases per connection, each at most 256 characters.
 No wildcard or subdomain matching is performed. Client, purpose and
 organization filters apply first; organization discovery retains priority.
@@ -182,7 +182,7 @@ answer 204; all matching users on the connection are removed.
 `tenant_domain` on OIDC/Okta, `useOauthSpecScope`, `non_persistent_attrs`,
 `id_token_session_expiry_supported` and `upstream_params` are stored without
 runtime enforcement. DPoP (`dpop_signing_alg`) is refused when non-null.
-Entra Graph groups and WS-Federation are separate roadmap items. Keys are
+Entra Graph groups are not supported. Keys are
 available for OIDC/Okta and for `samlp` connections, whose SP signing and
 decryption keys they are; see [SAML](saml.md).
 

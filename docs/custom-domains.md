@@ -223,13 +223,14 @@ cover the deployment's own namespaces or another tenant's host. Changing it
 makes passkeys and security keys registered for the old value unusable on
 the domain. Each verified domain also serves the native app association files
 for first-party passkey clients. See [passkeys](passkeys.md).
-Custom public signing JWKS remains stored-only;
+Custom public signing keys are published on a custom domain only when you
+opt in; see [signing keys](signing-keys.md).
 TLS certificates never become token-signing keys. Exact upstream tenant behavior
 was not observed. Local lifecycle, proxy trust, errors and hosted wildcard are
 explicit engineering choices, not a certification claim.
 
 See [Deploy CLI migration](deploy-cli.md) for staged declaration/proof/default
 imports, API-only header values and template-body export. No migration transports
-proxy keys, target-specific proof or certificate material. ACUL stays excluded.
+proxy keys, target-specific proof or certificate material.
 Local acceptance uses pinned Pebble, authoritative DNS and a fake DigitalOcean
 API; real CA orders/provider writes require separate operator action.

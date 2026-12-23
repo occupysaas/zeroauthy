@@ -251,10 +251,9 @@ factors (read email codes with the `dir` driver above).
 zeroauthy follows Auth0's documented behaviour, but it is not Auth0. Keep
 these in mind when a test passes here:
 
-- Features listed under "Not supported in 1.0" on the
-  [compatibility page](compatibility.md) (WebAuthn and passkeys, SAML,
-  enterprise connections, some social providers, implicit flow and others)
-  are missing; test those against Auth0.
+- Features listed under "Not supported" on the
+  [compatibility page](compatibility.md) (implicit and hybrid flows, push
+  MFA, Classic Login and others) are missing; test those against Auth0.
 - The issuer, domain and Management API audience are your test host, not
   `*.auth0.com`. Code that hard-codes Auth0 hostnames will not work.
 - User IDs, signing keys and the CA change on every start.
@@ -285,7 +284,7 @@ docker run -d --name zeroauthy -p 8443:8443 \
   -e ZEROAUTHY_STORAGE__DSN=memory:// \
   -e ZEROAUTHY_SEED=/seed/seed.yaml \
   -e ZEROAUTHY_EMAIL__DRIVER=log -e ZEROAUTHY_EMAIL__LOG_LINKS=true \
-  ghcr.io/occupysaas/zeroauthy:1.0.0-rc.1
+  ghcr.io/occupysaas/zeroauthy:1.0.0
 
 until docker cp zeroauthy:/data/zeroauthy-ca.pem ./zeroauthy-ca.pem 2>/dev/null &&
       curl -fsS --cacert zeroauthy-ca.pem https://localhost:8443/healthz; do sleep 1; done

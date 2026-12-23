@@ -69,7 +69,7 @@ Browser-based device software (for example a TV app built on web technology) can
 
 ## Refresh tokens for TV apps
 
-With `offline_access` and the `refresh_token` grant, the device receives a rotating refresh token and can renew its access token without the user. Store it in the device's secure storage. To force a device to sign in again, revoke its refresh token with `POST /oauth/revoke`; the next refresh fails and the device must start a new device flow. There is no listing of tokens yet; that arrives with the Management API (sub-project 3).
+With `offline_access`, the `refresh_token` grant and an API that allows offline access, the device receives a refresh token and can renew its access token without the user. Whether the token rotates follows the application's [refresh token settings](refresh-tokens.md). Store it in the device's secure storage. To force a device to sign in again, revoke its refresh token with `POST /oauth/revoke`; the next refresh fails and the device must start a new device flow. Administrators can list a user's refresh tokens with `GET /api/v2/users/{id}/refresh-tokens` and delete them there.
 
 ## Activation limits
 
@@ -109,4 +109,4 @@ The repository's end-to-end test (`tests/e2e/dotnet-device`, driven by `tests/e2
 - The activation limits are zeroauthy's own numbers (D-0034).
 - `expired_token` is answered on the first poll after expiry at any time while the record is kept (24 hours). Auth0 stops answering it after a window of seconds to minutes (D-0031).
 - `slow_down` is decided by a fixed 1-second gap; Auth0's exact algorithm is not observable without load testing, which the clean-room rules forbid (D-0031).
-- Not yet supported: Management API access to `device_flow`, the tenant log events for the device flow, Actions and Rules for the `oauth2-device-code` protocol, a rate limiter on `/oauth/device/code`, and throttle state shared between instances. See "Plan 11 follow-ups" in `docs/superpowers/plan-1-followups.md`.
+- The activation limits are counted by each server on its own, not shared between instances.

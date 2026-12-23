@@ -30,7 +30,7 @@ The new tenant already has a database connection named
 
 ## 2. Create an application and enable the connection
 
-Switch to the `acme` tenant, open **Applications → Create**, name it
+Switch to the `acme` tenant, open **Applications → Create application**, name it
 `My Web App` and choose **Regular web app**. On its **Settings** tab:
 
 - **Allowed callback URLs:** `http://localhost:3000/callback`

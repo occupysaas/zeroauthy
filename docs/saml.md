@@ -30,7 +30,7 @@ curl -X PATCH "https://$TENANT/api/v2/clients/$CLIENT_ID" \
 ```
 
 `{"addons":{"samlp":null}}` or `{"addons":null}` removes it. Add-on keys
-other than `samlp` are refused with `400` (LR37a-5). Writing an add-on
+other than `samlp` and `wsfed` are refused with `400` (LR37a-5). Writing an add-on
 needs the `saml.v1` storage capability. SQLite, PostgreSQL, MySQL and memory
 have it; a storage plugin must advertise it.
 

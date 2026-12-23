@@ -191,9 +191,12 @@ chmod 0400 /etc/zeroauthy/master.key
 Point `security.master_key_file` at it (or pass `ZEROAUTHY_SECURITY__MASTER_KEY`
 from a secret manager). Every server sharing a database needs the same key.
 
-- **It cannot be rotated in 1.0.** There is no re-encryption command yet. If
-  the key leaks, the only remedy is a fresh installation with new keys and
-  secrets.
+- **It can be rotated** without losing data; follow
+  [encryption keys](encryption-keys.md#rotating-the-server-master-key). If the
+  key leaks, rotate it straight away, finish with `zeroauthy keys rewrap` and
+  remove the old key. That does not protect a database copy someone already
+  took with the old key: rotate the signing keys, client secrets and provider
+  credentials in it too.
 - **A database backup is useless without it**, and a lost key cannot be
   recovered. Back it up, separately from the database backups, somewhere you
   can reach when the server is gone.
@@ -371,7 +374,9 @@ Management API created.
   the console survive a restart.
 
 `zeroauthy seed --config <file>` applies it without starting the server; it
-needs a migrated database and follows the same `seed_mode`.
+needs a migrated database and follows the same `seed_mode`. `--file` (`-f`)
+applies another seed file instead of the configured one. With `memory://`
+storage it only checks the seed: nothing is kept.
 
 ## Hosting providers
 
@@ -471,10 +476,12 @@ Back up two things, separately:
 1. **The database.** SQLite: copy the file while the server is stopped, or
    use `sqlite3 zeroauthy.db ".backup backup.db"` while it runs. PostgreSQL:
    `pg_dump -Fc`. MySQL: `mysqldump --single-transaction`.
-2. **The master key**, once, plus your configuration and TLS material.
+2. **The master key**, plus your configuration and TLS material. After
+   [rotating the key](encryption-keys.md#rotating-the-server-master-key), keep
+   the old key for as long as you keep backups made with it.
 
 Test a restore: start a separate zeroauthy with the restored database and the
-same master key, and check that you can sign in to the console and get a
+master key that backup was made with, and check that you can sign in to the console and get a
 token. Always back up before an [upgrade](upgrading.md).
 
 ## Health
@@ -485,8 +492,8 @@ Two endpoints answer on any host, over the configured listener:
   serves requests. It never touches storage, so a database outage does not
   get a healthy server restarted.
 - `GET /readyz` (readiness) checks that storage (the database or storage
-  plugin) answers within two seconds: `{"status":"ok","version":"1.0.1",
-  "schema":{"version":66,"latest":66,"floor":0}}`, or `503` with
+  plugin) answers within two seconds: `{"status":"ok","version":"1.0.0",
+  "schema":{"version":67,"latest":67,"floor":0}}`, or `503` with
   `{"status":"unavailable",...}`. Point load-balancer health checks and
   orchestrator readiness probes here, so a server that cannot reach its
   storage stops receiving traffic. `version` is the release and `schema`

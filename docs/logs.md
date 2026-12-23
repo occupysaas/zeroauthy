@@ -10,10 +10,7 @@ operator grant for the selected tenant.
 The contract is [api/management.yaml](../api/management.yaml), with local
 choices in [D-0057](compat/decisions.md#d-0057--tenant-logs-streams-and-statistics-contract-2026-10-30).
 The [inventory](../internal/logrules/inventory.json) owns codes, categories,
-fields and limits. This guide describes the implementation; Plan 31 remains
-in acceptance until the [implementation record](superpowers/2026-10-30-plan-31-implementation-record.md)
-records the full regression and review. The prior CLI selector failure has a
-scoped compatibility fix; client acceptance must still be rerun and recorded.
+fields and limits.
 
 ## Troubleshoot an Action denial
 
@@ -257,13 +254,13 @@ boundary and the implementation record for actual tests and unrun checks.
 
 ## Event inventory
 
-The frozen inventory has **60 emitted implementation targets** and **120 not
-emitted yet**. The [source → emitted-event test audit](superpowers/2026-10-31-plan-31-task-16a2-audit.md)
-maps all 60 to real business outcome boundaries and event assertions. That
+The [inventory](../internal/logrules/inventory.json) has 181 codes: **117
+emitted** and **64 not emitted yet**. For the first 60, the [source → emitted-event test audit](superpowers/2026-10-31-plan-31-task-16a2-audit.md)
+maps each to real business outcome boundaries and event assertions. That
 audit is source/test evidence, not a claim that this guide freshly ran every
 test or completed full branch acceptance. `fapi` is an explicit local legacy
-compatibility code. `sdu` is deletion and `ublkdu` is unblock; phone-change
-`scpn` is deferred. Hook failure codes are not used for Action job failures;
+compatibility code. `sdu` is deletion and `ublkdu` is unblock; phone
+changes are `scpn` and `fcpn`. Hook failure codes are not used for Action job failures;
 those use `actions_execution_failed`. Deferred owners must recheck public
 semantics before enabling a code.
 
@@ -271,13 +268,22 @@ semantics before enabling a code.
 
 | Code | Meaning |
 | --- | --- |
+| `acls_summary` | Matches of one network ACL rule in a 10-minute window on one replica: count, action, description and up to 5 client IPs (Plan 38c). |
 | `actions_execution_failed` | An Action stopped with an execution error. |
 | `api_limit` | An API request exhausted its rate budget. |
+| `ciba_exchange_failed` | A CIBA token request was refused (Plan 41c). |
+| `ciba_exchange_succeeded` | A CIBA token request issued tokens (Plan 41c). |
+| `ciba_start_failed` | A CIBA authentication request could not begin (Plan 41c). |
+| `ciba_start_succeeded` | A CIBA authentication request began (Plan 41c). |
+| `cls` | A passwordless sign-in message containing a link or code was dispatched. |
+| `cs` | A passwordless sign-in code was dispatched. |
 | `custom_domain_verification_failed` | A custom-domain ownership check failed. |
+| `depnote` | A request exercised a deprecated feature. |
 | `f` | Authentication was refused for a reason without a more specific login code. |
 | `fapi` | A Management mutation failed (local legacy compatibility code). |
 | `fce` | An account email update failed. |
 | `fcp` | An account password update failed. |
+| `fcpn` | An account phone update failed. |
 | `fcpr` | A password-reset initiation failed. |
 | `fcu` | An account username update failed. |
 | `fdeac` | A device activation could not complete. |
@@ -288,12 +294,14 @@ semantics before enabling a code.
 | `feccft` | A client-credentials request could not issue tokens. |
 | `fecte` | A custom token grant could not issue tokens. |
 | `fede` | A device-code grant could not issue tokens. |
-| `fepft` | A resource-owner password grant was refused. |
-| `fercft` | A password grant with an MFA recovery credential was refused. |
-| `feotpft` | A password grant with a one-time challenge was refused. |
 | `feoobft` | A password grant with an out-of-band challenge was refused. |
+| `feotpft` | A password grant with a one-time challenge was refused. |
+| `fepft` | A resource-owner password grant was refused. |
+| `fepotpft` | A passwordless one-time grant was refused. |
+| `fercft` | A password grant with an MFA recovery credential was refused. |
 | `ferrt` | A rotating refresh credential was rejected, including reuse detection. |
 | `fertft` | A refresh credential could not issue tokens. |
+| `feta` | Token Vault refused an exchange (Plan 43). |
 | `fi` | An organization invitation could not be accepted. |
 | `flo` | The requested local sign-out could not complete. |
 | `fn` | An email notification could not be dispatched. |
@@ -305,10 +313,19 @@ semantics before enabling a code.
 | `fui` | A background account import failed. |
 | `fv` | A verification email could not be dispatched. |
 | `fvr` | A verification-email initiation failed. |
+| `gd_phone_settings_update` | The MFA phone factor configuration changed. |
+| `gd_send_sms` | An MFA text challenge was dispatched. |
+| `gd_send_sms_failure` | An MFA text challenge could not be dispatched. |
+| `gd_send_voice` | An MFA voice challenge was dispatched. |
+| `gd_send_voice_failure` | An MFA voice challenge could not be dispatched. |
 | `limit_mu` | An IP triggered suspicious authentication or registration throttling. |
+| `limit_phone` | Phone challenge traffic exhausted its send budget. |
+| `limit_signup_otp` | Signup verification traffic exhausted its identifier send budget. |
 | `limit_sul` | An account-and-IP login frequency budget was exhausted. |
 | `limit_wc` | Repeated bad credentials triggered an account block. |
 | `mgmt_api_read` | An authorized Management read returned protected credential data. |
+| `oidc_backchannel_logout_failed` | An OIDC logout notification could not be delivered. |
+| `oidc_backchannel_logout_succeeded` | An OIDC logout notification was delivered. |
 | `organization_access_denied` | Application policy refused the requested organization. |
 | `organization_member_added` | An account gained membership in an organization. |
 | `pwd_leak` | A login presented a password found in a breach corpus. |
@@ -317,6 +334,7 @@ semantics before enabling a code.
 | `sapi` | A Management mutation completed successfully. |
 | `sce` | An account email address changed. |
 | `scp` | An account password changed. |
+| `scpn` | An account phone number changed. |
 | `scpr` | A password-reset request was accepted. |
 | `scu` | An account username changed. |
 | `sdu` | An account was removed. |
@@ -324,15 +342,9 @@ semantics before enabling a code.
 | `seccft` | A client-credentials request issued tokens. |
 | `secte` | A custom token grant issued tokens. |
 | `sede` | A device-code grant issued tokens. |
-| `ciba_start_succeeded` | A CIBA authentication request began (Plan 41c). |
-| `ciba_start_failed` | A CIBA authentication request could not begin (Plan 41c). |
-| `ciba_exchange_succeeded` | A CIBA token request issued tokens (Plan 41c). |
-| `ciba_exchange_failed` | A CIBA token request was refused (Plan 41c). |
-| `seta` | Token Vault exchanged a credential for a provider token (Plan 43); carries the client, connection and user, never tokens. |
-| `feta` | Token Vault refused an exchange (Plan 43). |
-| `acls_summary` | Matches of one network ACL rule in a 10-minute window on one replica: count, action, description and up to 5 client IPs (Plan 38c). |
 | `sepft` | A resource-owner password grant issued tokens. |
 | `sertft` | A refresh credential issued tokens. |
+| `seta` | Token Vault exchanged a credential for a provider token (Plan 43); carries the client, connection and user, never tokens. |
 | `si` | An organization invitation was accepted. |
 | `signup_pwd_leak` | A registration presented a password found in a breach corpus. |
 | `slo` | The local sign-out completed. |
@@ -342,7 +354,10 @@ semantics before enabling a code.
 | `sui` | A background account import completed. |
 | `sv` | An email-verification bearer was consumed. |
 | `svr` | A verification-email request was queued. |
+| `token_quota_consumption_warning` | A client-credentials quota reached a consumption warning threshold. |
 | `ublkdu` | An automatic account block was removed. |
+| `universal_logout_failed` | A universal sign-out operation could not complete. |
+| `universal_logout_succeeded` | A universal sign-out operation completed. |
 
 ### MFA emitters (Plan 33)
 
@@ -426,15 +441,12 @@ remain deferred within Plan 31 because safe source classifications are absent.
 | `admin_update_launch` | A platform update was announced. | Plan 47 |
 | `api_limit_warning` | API request traffic approached its rate budget. | Plan 45 |
 | `appi` | An API peak-traffic performance interval began. | Plan 45 |
-| `cls` | A passwordless sign-in message containing a link or code was dispatched. | Plan 34 |
 | `coff` | An AD/LDAP connector became unavailable. | Plan 36 |
 | `con` | An AD/LDAP connector became available. | Plan 36 |
 | `connected_accounts_connection_failed` | A third-party account could not be connected. | Plan 43 |
 | `connected_accounts_connection_succeeded` | A third-party account was connected. | Plan 43 |
 | `connected_accounts_delete_failed` | A third-party account connection could not be removed. | Plan 43 |
 | `connected_accounts_delete_succeeded` | A third-party account connection was removed. | Plan 43 |
-| `cs` | A passwordless sign-in code was dispatched. | Plan 34 |
-| `depnote` | A request exercised a deprecated feature. | Plan 45 |
 | `directory_sync_completed` | A directory synchronization run completed. | Plan 36 |
 | `directory_sync_failed` | A directory synchronization run stopped with an error. | Plan 36 |
 | `directory_sync_started` | A directory synchronization run began. | Plan 36 |
@@ -443,14 +455,12 @@ remain deferred within Plan 31 because safe source classifications are absent.
 | `fco` | The application origin policy refused a request. | Plan 31 |
 | `fcoa` | The cross-origin authentication flow did not complete. | Plan 44 |
 | `fcph` | An asynchronous password-change hook ended with an error. | Plan 38 |
-| `fcpn` | An account phone update failed. | Plan 34 |
 | `fcpro` | An AD/LDAP connector could not be provisioned. | Plan 36 |
 | `fd` | A delegation credential could not be created. | Plan 38 |
 | `fdeleacft` | A delegated authorization code could not issue tokens. | Plan 38 |
 | `fdelsa` | Delegated authentication without interaction was refused. | Plan 38 |
 | `federated_logout_failed` | The external identity provider could not complete sign-out. | Plan 41 |
 | `fens` | A native social provider exchange was refused. | Plan 44 |
-| `fepotpft` | A passwordless one-time grant was refused. | Plan 34 |
 | `flows_execution_completed` | A configured Flow reached completion. | Plan 38 |
 | `flows_execution_failed` | A configured Flow stopped with an error. | Plan 38 |
 | `forms_submission_failed` | A submitted Form was refused or failed. | Plan 38 |
@@ -458,13 +468,8 @@ remain deferred within Plan 31 because safe source classifications are absent.
 | `fpurh` | An asynchronous registration hook ended with an error. | Plan 38 |
 | `fscim` | A SCIM provisioning operation failed. | Plan 38 |
 | `gd_auth_rejected` | The user declined an MFA push challenge. | Not planned |
-| `gd_phone_settings_update` | The MFA phone factor configuration changed. | Plan 34 |
 | `gd_send_pn` | An MFA push challenge was dispatched. | Not planned |
 | `gd_send_pn_failure` | An MFA push challenge could not be dispatched. | Not planned |
-| `gd_send_sms` | An MFA text challenge was dispatched. | Plan 34 |
-| `gd_send_sms_failure` | An MFA text challenge could not be dispatched. | Plan 34 |
-| `gd_send_voice` | An MFA voice challenge was dispatched. | Plan 34 |
-| `gd_send_voice_failure` | An MFA voice challenge could not be dispatched. | Plan 34 |
 | `idjag_exchange_failed` | An identity assertion authorization grant was refused. | Plan 35 |
 | `idjag_exchange_succeeded` | An identity assertion authorization grant issued tokens. | Plan 35 |
 | `jwt_bearer_exchange_failed` | A JWT assertion grant was refused. | Plan 35 |
@@ -472,17 +477,12 @@ remain deferred within Plan 31 because safe source classifications are absent.
 | `kms_key_management_success` | A managed encryption-key operation completed. | Plan 38 |
 | `kms_key_state_changed` | An encryption key moved to another lifecycle state. | Plan 38 |
 | `limit_delegation` | Delegation request traffic exhausted its rate budget. | Plan 38 |
-| `limit_phone` | Phone challenge traffic exhausted its send budget. | Plan 34 |
-| `limit_signup_otp` | Signup verification traffic exhausted its identifier send budget. | Plan 34 |
 | `my_account_authentication_method_failed` | A My Account authentication-method operation failed. | Plan 42 |
 | `my_account_authentication_method_succeeded` | A My Account authentication-method operation completed. | Plan 42 |
-| `oidc_backchannel_logout_failed` | An OIDC logout notification could not be delivered. | Plan 41 |
-| `oidc_backchannel_logout_succeeded` | An OIDC logout notification was delivered. | Plan 41 |
 | `pla` | Bot-detection signals were sampled before authentication. | Plan 40 |
 | `resource_cleanup` | Limit enforcement removed excess stored resources. | Plan 45 |
 | `rich_consents_access_error` | A rich-consent record could not be read. | Plan 38 |
 | `scoa` | The cross-origin authentication flow completed. | Plan 44 |
-| `scpn` | An account phone number changed. | Plan 34 |
 | `scv` | The submitted credential passed validation. | Plan 40 |
 | `sd` | A delegation credential was created. | Plan 38 |
 | `sdel` | A delegated sign-in completed. | Plan 38 |
@@ -498,8 +498,6 @@ remain deferred within Plan 31 because safe source classifications are absent.
 | `sys_os_update_start` | A platform operating-system update began. | Plan 47 |
 | `sys_update_end` | A platform application update finished. | Plan 47 |
 | `sys_update_start` | A platform application update began. | Plan 47 |
-| `universal_logout_failed` | A universal sign-out operation could not complete. | Plan 41 |
-| `universal_logout_succeeded` | A universal sign-out operation completed. | Plan 41 |
 | `w` | Authentication completed a step with a warning. | Plan 31 |
 | `wn` | A general warning notification was produced. | Plan 38 |
 | `wum` | A user-management operation produced a warning. | Plan 38 |

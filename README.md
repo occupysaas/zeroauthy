@@ -50,7 +50,8 @@ chmod 0600 master.key
 ```
 
 The master key encrypts signing keys and secrets in the database. Keep it
-safe: the data is unreadable without it, and it cannot be changed later.
+safe: the data is unreadable without it. To change it later, follow
+[encryption keys](docs/encryption-keys.md#rotating-the-server-master-key).
 
 ### 2. Start zeroauthy
 
@@ -62,7 +63,7 @@ podman run -d --name zeroauthy -p 8443:8443 \
   -e ZEROAUTHY_SERVER__TLS_SELF_SIGNED=true \
   -e ZEROAUTHY_SERVER__TLS_SELF_SIGNED_CA_FILE=/data/ca.pem \
   -e ZEROAUTHY_SECURITY__MASTER_KEY="$(cat master.key)" \
-  ghcr.io/occupysaas/zeroauthy:1.0.0-rc.2
+  ghcr.io/occupysaas/zeroauthy:1.0.0
 ```
 
 - Use the newest tag from the
@@ -107,7 +108,7 @@ In the console:
 1. Open the tenant switcher in the header, choose **Create tenant**, name
    it `acme` and give it the domain `localhost:8443`. The new tenant
    already has the database connection `Username-Password-Authentication`.
-2. In `acme`, open **Applications → Create**, pick an application type and
+2. In `acme`, open **Applications → Create application**, pick an application type and
    set its callback and logout URLs. On its **Connections** tab, switch on
    `Username-Password-Authentication`.
 3. Open **Users → Create user**.
@@ -135,7 +136,7 @@ Save this as `~/.config/containers/systemd/zeroauthy.container` (or under
 Description=zeroauthy
 
 [Container]
-Image=ghcr.io/occupysaas/zeroauthy:1.0.0-rc.2
+Image=ghcr.io/occupysaas/zeroauthy:1.0.0
 ContainerName=zeroauthy
 PublishPort=8443:8443
 Volume=zeroauthy-data:/data
@@ -175,8 +176,9 @@ container, or change `Image=` in the Quadlet file and run
 
 Release binaries for linux/amd64, linux/arm64 and darwin/arm64 are on the
 [releases page](https://github.com/occupysaas/zeroauthy/releases); check
-them against `SHA256SUMS`. The binary is static. Node.js 22.13 or later is
-needed only for Actions and custom database scripts.
+them against `SHA256SUMS`. The binary is static. Actions and custom
+database scripts need Node.js 22.13 or later, and custom social profile
+scripts need Node.js 25 or later; nothing else does.
 
 ```bash
 tar xzf zeroauthy_*_linux_amd64.tar.gz && cd zeroauthy_*_linux_amd64
@@ -230,36 +232,63 @@ from a [seed file](docs/deployment.md#seed-files).
 
 - **Running zeroauthy:** [deployment](docs/deployment.md),
   [configuration](docs/configuration.md), [upgrading](docs/upgrading.md),
-  [console](docs/console.md), [custom domains](docs/custom-domains.md),
-  [email](docs/email.md), [phone providers](docs/phone-providers.md),
-  [logs](docs/logs.md), [event streams](docs/event-streams.md),
+  [console](docs/console.md), [tenant settings](docs/tenant-settings.md),
+  [custom domains](docs/custom-domains.md), [email](docs/email.md),
+  [phone providers](docs/phone-providers.md), [logs](docs/logs.md),
+  [event streams](docs/event-streams.md),
   [encryption keys](docs/encryption-keys.md),
+  [signing keys](docs/signing-keys.md),
   [stability promise](docs/stability.md)
-- **Coming from Auth0:** [compatibility](docs/compatibility.md),
+- **Coming from Auth0:** [features at parity](FEATURES.md),
+  [compatibility](docs/compatibility.md),
   [migrating from Auth0](docs/migrating-from-auth0.md),
   [Deploy CLI](docs/deploy-cli.md), [user import](docs/user-import.md),
-  [Management API](docs/management-api.md)
+  [conformance](docs/conformance.md)
 - **Sign-in:** [MFA](docs/mfa.md), [passkeys](docs/passkeys.md),
   [passwordless](docs/passwordless.md),
   [social connections](docs/social-connections.md),
-  [enterprise connections](docs/enterprise-connections.md),
-  [SAML](docs/saml.md), [custom databases](docs/custom-db.md),
-  [attack protection](docs/attack-protection.md),
-  [branding](docs/branding.md)
+  [Microsoft and Google accounts](docs/email-account-connections.md),
+  [custom databases](docs/custom-db.md), [consent](docs/consent.md),
+  [logout](docs/logout.md), [attack protection](docs/attack-protection.md),
+  [network ACLs](docs/network-acls.md)
+- **Login pages:** [branding](docs/branding.md),
+  [advanced customizations](docs/acul.md), [translations](docs/i18n.md),
+  [connection icons](docs/connection-icons.md)
+- **Enterprise:** [enterprise connections](docs/enterprise-connections.md),
+  [SAML](docs/saml.md), [WS-Federation](docs/ws-federation.md),
+  [AD/LDAP](docs/ad-ldap.md), [SCIM and groups](docs/scim.md),
+  [directory provisioning](docs/directory-provisioning.md),
+  [self-service SSO](docs/self-service-sso.md)
+- **Tokens and protocols:** [refresh tokens](docs/refresh-tokens.md),
+  [client authentication](docs/client-authentication.md),
+  [DPoP](docs/dpop.md), [PAR](docs/par.md),
+  [device flow](docs/device-flow.md), [CIBA](docs/ciba.md),
+  [token exchange](docs/token-exchange.md),
+  [Token Vault](docs/token-vault.md),
+  [dynamic client registration](docs/dynamic-client-registration.md)
+- **APIs:** [Management API](docs/management-api.md),
+  [user search](docs/user-search.md),
+  [My Account API](docs/my-account-api.md),
+  [My Organization API](docs/my-organization-api.md)
 - **Extending:** [Actions](docs/actions.md),
   [Forms and Flows](docs/forms-and-flows.md),
-  [organizations](docs/organizations.md), [RBAC](docs/rbac.md)
+  [Stripe customers](docs/stripe-customers.md),
+  [organizations](docs/organizations.md),
+  [organization search](docs/organization-search.md), [RBAC](docs/rbac.md)
 - **Testing your app:** [testing guide](docs/testing.md),
   [examples/testing](examples/testing)
+- **How it works:** [how the code is organised](docs/architecture.md)
 
-The full list is in [docs/](docs/). Changes are in the
+Every guide is in [docs/](docs/). Changes are in the
 [changelog](CHANGELOG.md); report vulnerabilities as described in
 [SECURITY.md](SECURITY.md).
 
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for building from source, running the
-tests and how work is planned. Releases are described in
+tests and how work is planned, and
+[how the code is organised](docs/architecture.md) for a tour of the Go
+packages. Releases are described in
 [RELEASING.md](RELEASING.md).
 
 ## License

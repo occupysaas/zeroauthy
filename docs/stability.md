@@ -1,7 +1,7 @@
 # Stability
 
-zeroauthy 1.0 is an **early preview**. This page is the preview's promise:
-what we will try hard not to break between 1.x releases, and what may change.
+This page is the promise for zeroauthy 1.x: what we will try hard not to break
+between releases, and what may change.
 Breaking changes to anything in the first list need a major version, or, if a
 security fix forces one, a clear entry in the [changelog](../CHANGELOG.md).
 

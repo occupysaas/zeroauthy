@@ -1,12 +1,9 @@
 # Management API
 
 Every zeroauthy tenant serves Auth0's Management API v2 at
-`https://<tenant host>/api/v2/`, on each of its hosts. Slices 1 to 3 cover
-**applications** (`/api/v2/clients`), **APIs** (`/api/v2/resource-servers`),
-**client grants** (`/api/v2/client-grants`) and **database connections**
-(`/api/v2/connections`). Slice 4 adds **users**, sessions, refresh tokens,
-grants and tickets. Plan 19 adds tenant settings and attack protection (design
-`docs/superpowers/specs/2026-10-18-zeroauthy-management-design.md`).
+`https://<tenant host>/api/v2/`, on each of its hosts. This guide covers the
+main resources; [FEATURES.md](../FEATURES.md) lists them all with their
+guides.
 
 The contract is [api/management.yaml](../api/management.yaml). Behaviour
 that Auth0 does not document comes from observation of Auth0's API
@@ -56,7 +53,7 @@ curl https://login.acme.example/oauth/token \
 
 **Console operators.** An access token from the `system` tenant for the
 audience `urn:zeroauthy:management`, issued to the console. Operators hold
-every scope on every tenant they manage (all tenants for now). This is the
+every scope on every tenant they manage (all, or a listed set; see [per-tenant operators](organizations.md#per-tenant-operators)). This is the
 only token one tenant accepts from another. See [console.md](console.md).
 
 The `system` tenant has no machine-to-machine Management API: only
@@ -132,11 +129,11 @@ Fields: `client_id`, `tenant`, `name`, `app_type`, `is_first_party`,
 `third_party_security_mode`, `oidc_conformant` (always `true`),
 `callbacks`, `allowed_logout_urls`, `web_origins`, `allowed_origins`,
 `grant_types`, `token_endpoint_auth_method`, `client_secret`,
-`jwt_configuration` (`alg` RS256, `lifetime_in_seconds`), `refresh_token`
+`jwt_configuration` (`alg` RS256, PS256 or HS256, `lifetime_in_seconds`), `refresh_token`
 (`rotation_type`, `expiration_type`, `leeway`, `token_lifetime`,
 `idle_token_lifetime`, `infinite_*`), `redirection_policy`,
 `skip_non_verifiable_callback_uri_confirmation_prompt`,
-`require_pushed_authorization_requests`, `created_at`.
+`require_pushed_authorization_requests`, `client_metadata`, `created_at`.
 
 - **Create defaults:** `app_type` `regular_web`; `token_endpoint_auth_method` `none` for `spa` and `native`, `client_secret_post` otherwise; `grant_types` `authorization_code` and `refresh_token`, plus `client_credentials` for confidential clients; rotating, expiring refresh tokens for `spa`. The console sends defaults per type instead.
 - **Secrets** are generated with 64 characters, or supplied (at least 48). They are encrypted under the master key (D-0038) and returned only with `read:client_keys`. Secrets stored before D-0038 keep working but cannot be shown: rotate them to get one you can see. Public clients (`none`) have no secret.
@@ -144,7 +141,7 @@ Fields: `client_id`, `tenant`, `name`, `app_type`, `is_first_party`,
 - **Keys and signed requests** (Plan 35): `client_authentication_methods` (`private_key_jwt` with credential references), `signed_request_object` and `token_exchange` are accepted on create and update and returned on read; with `private_key_jwt`, `token_endpoint_auth_method` is `null`. The credentials sub-resource holds at most two keys per application. A storage plugin without `client_credentials.v1` answers these with `501 client_credentials_unavailable`. See [client authentication](client-authentication.md) and [custom token exchange](token-exchange.md).
 - **Fixed after creation:** `is_first_party` and `third_party_security_mode`.
 - **Organizations** (D-0055): `organization_usage` (`deny`, `allow`, `require`), `organization_require_behavior` (`no_prompt`, `pre_login_prompt`, `post_login_prompt`) and `organization_discovery_methods` (`email`, `organization_name`; only with `pre_login_prompt`) are stored and reported once set; null unsets them. A `require` application cannot hold the `password`, password-realm or device grants, whichever is set first (`400`). A storage plugin without Organizations refuses a usage other than `deny` (`501 organizations_unavailable`).
-- **Unknown fields** are refused (`invalid_body`), except those Auth0's tools always send, which are accepted and ignored (`description`, `client_metadata`, `logo_uri` and others; D-0039).
+- **Unknown fields** are refused (`invalid_body`), except those Auth0's tools always send, which are accepted and ignored (`description`, `logo_uri` and others; D-0039).
 - **Deleting** an application deletes its client grants, user consents and refresh tokens and removes it from every connection; sign-in sessions stay. Deleting an unknown ID answers `204`, as on Auth0.
 - **The seed** never touches applications created through the API, even if it names the same client ID.
 
@@ -156,12 +153,12 @@ An API is a service whose access tokens zeroauthy issues. Its `identifier`
 becomes the `aud` of those tokens and is the `audience` clients ask for.
 
 Fields: `id`, `name`, `identifier`, `scopes` (`value`, `description`),
-`signing_alg` (`RS256`), `token_lifetime` (seconds, 1 to 2592000, default
+`signing_alg` (`RS256`, `PS256` or `HS256`), `token_lifetime` (seconds, 1 to 2592000, default
 86400), `token_lifetime_for_web` (default 7200, at most `token_lifetime`),
 `allow_offline_access`, `skip_consent_for_verifiable_first_party_clients`,
 `subject_type_authorization` (`client` and `user` policies, defaults
-`require_client_grant` and `allow_all`), `enforce_policies` (`false`),
-`token_dialect` (`access_token`), `is_system`. `GET /api/v2/resource-servers/{id}`
+`require_client_grant` and `allow_all`), `enforce_policies`,
+`token_dialect`, `proof_of_possession`, `is_system`. `GET /api/v2/resource-servers/{id}`
 also accepts the URL-encoded identifier in place of the ID, which is what
 auth0-cli sends. Listing takes `identifiers` (repeated), `page`, `per_page`
 and `include_totals` (key `resource_servers`), in creation order, system APIs
@@ -196,13 +193,14 @@ Differences from Auth0 (D-0041):
   generates a secret, and moving away discards it. HS256 needs a storage
   plugin with the `client_credentials.v1` capability (`501` without it). HS256
   tokens carry no `{issuer}userinfo` audience. System APIs keep RS256.
+- **RBAC and token format.** `enforce_policies` turns on [RBAC](rbac.md).
+  `token_dialect` is `access_token`, `access_token_authz`, `rfc9068_profile` or
+  `rfc9068_profile_authz`; the `_authz` ones add `permissions` when RBAC is on.
+- **`proof_of_possession`** asks for DPoP-bound tokens; see [DPoP](dpop.md).
 - **Inert-only fields.** `token_lifetime_for_web` is stored and reported but
-  used by nothing (no implicit or hybrid flow). `enforce_policies` accepts only
-  `false` and `token_dialect` only `access_token`, since there are no roles or
-  permissions to enforce and no other token formats. `consent_policy`,
-  `proof_of_possession` and `token_encryption` accept only `null`, and
-  `authorization_details` only `null` or an empty list; none of them is
-  reported.
+  used by nothing (no implicit or hybrid flow). `consent_policy` and
+  `token_encryption` accept only `null`, and `authorization_details` only
+  `null` or an empty list; none of them is reported.
 - **IDs** of APIs created through the API are 24 hexadecimal characters.
 
 ## Client grants
@@ -226,11 +224,16 @@ or `user`).
   `urn:zeroauthy:management` and another tenant's identifier are
   `400 invalid_body`. An ordinary API that happens to have an identifier of that
   form is granted like any other.
-- **Organizations and rich authorization** do not exist: `organization_usage`
-  accepts `deny` or null, `allow_any_organization` false or null,
-  `authorization_details_types` an empty list or null and `default_for` null.
-- **Listing** filters on `client_id`, `audience` and `subject_type` (the last
-  needs another filter). Offset paging as for applications (key
+- **Organizations.** `organization_usage` is `deny`, `allow` or `require`, and
+  `allow_any_organization` lets the application use the grant with every
+  organization; see [organizations](organizations.md).
+- **Third-party default.** `default_for: third_party_clients`, instead of
+  `client_id`, serves every third-party application without a grant of its own;
+  see [dynamic client registration](dynamic-client-registration.md#default-permissions-for-third-party-applications).
+- **Rich authorization** does not exist: `authorization_details_types` accepts
+  an empty list or null.
+- **Listing** filters on `client_id`, `audience`, `allow_any_organization`,
+  `default_for` and `subject_type` (the last needs another filter). Offset paging as for applications (key
   `client_grants`), or **checkpoint paging**: `take` (1 to 100, default 50) and
   `from` give `{"client_grants": […], "next": "…"}`, with `next` absent on the
   last page. Pass `next` back as `from`. The cursor names the last grant ID, so
@@ -243,10 +246,12 @@ or `user`).
 
 ## Database connections
 
-A connection is a way for users to sign in. zeroauthy has one kind, the
-database connection (strategy `auth0`): users with passwords stored by
-zeroauthy, or users checked by a custom database script. Other strategies are
-`400 invalid_body` until a later slice. Decision D-0042. The scopes `read:connections_options` and `update:connections_options` are accepted in tokens but no operation requires them; the connection routes use `read:connections` and `update:connections`.
+A connection is a way for users to sign in. This section covers the database
+connection (strategy `auth0`): users with passwords stored by zeroauthy, or
+users checked by a custom database script. The same routes manage
+[passwordless](passwordless.md), [social](social-connections.md) and
+[enterprise](enterprise-connections.md) connections, each with its own
+options. Decision D-0042. The scopes `read:connections_options` and `update:connections_options` are accepted in tokens but no operation requires them; the connection routes use `read:connections` and `update:connections`.
 
 Fields: `id` (`con_` and 16 letters and digits), `name`, `strategy`, `options`,
 `realms`, `is_domain_connection`, `display_name`, `metadata`. `enabled_clients`
@@ -350,10 +355,9 @@ log.
 ### Stored, not enforced
 
 Accepted, returned and marked "saved, not enforced yet" in the console, but
-without effect: `authentication_methods`, `passkey_options`, `attributes`,
-`precedence`, `mfa`, `disable_self_service_change_password`,
-`non_persistent_attrs`, `display_name`, `show_as_button`, `metadata`, `realms`
-beyond the default, `connected_accounts`, `authentication`, unknown option
+without effect on a database connection: `display_name`, `show_as_button`, `mfa`, `disable_self_service_change_password`,
+`non_persistent_attrs`, `metadata`, `realms`
+beyond the default, `authentication`, unknown option
 keys, and `never_on_login`.
 
 ### With auth0-cli
@@ -396,8 +400,9 @@ metadata are absent until set; `blocked: false` is never shown (D-0043).
   email change clears `email_verified` unless the body sets it, and deletes
   the user's open verification and unused password-change tickets. Email
   together with `password` in one request, and username or phone on a
-  connection without them, are `400 operation_not_supported`. Neither a
-  password change nor `blocked: true` ends sessions or refresh tokens (a
+  connection without them, are `400 operation_not_supported`. A
+  password or email change ends the user's sessions, with back-channel
+  logout, but not their refresh tokens. `blocked: true` ends neither (a
   blocked user's refresh and password grants are refused). Supply `null` to
   clear `email`, `phone_number`, `username`, `given_name`, `family_name`,
   `name`, `nickname`, or `picture`. Clearing a required identifier or the
@@ -555,7 +560,8 @@ stdout; operator invitations above continue to return the link in the response.
 
 Signing-key endpoints use `read:signing_keys`, `create:signing_keys`, and
 `update:signing_keys`. Rotation retains eligible previous keys; custom public
-JWKS remain stored-only and are not trusted by zeroauthy's token verifiers.
+JWKS are never trusted by zeroauthy's token verifiers, and are published only
+on custom domains that opt in.
 See [signing-keys.md](signing-keys.md) for the lifecycle and cache limits.
 
 Offline credential-preserving bootstrap and Deploy CLI comparison commands are
@@ -605,8 +611,8 @@ including an empty supplied array.
 
 D-0055 observed corrections govern validation and replacement PATCH behavior.
 The Early Access `connections` alias manages the same links for Deploy CLI;
-organization-client-grants GET is empty until Plan 30 enables grants. Invitation,
-discovery-domain, search and grant-write workflows remain deferred.
+client grants, invitations, discovery domains and search are described in
+[organizations](organizations.md).
 
 Local system-host `/api/system/operators/{id}` PATCH sets tenant grants.
 `/api/console/tenants` discovers their signed/persisted intersection without
@@ -632,15 +638,15 @@ as `[REDACTED]`. Six sink types deliver; eventbridge/eventgrid remain stored
 and suspended. The guide documents HTTPS/public-address defaults and opt-ins.
 `GET /api/v2/stats/daily` and `/stats/active-users` need `read:stats`; daily
 bounds are inclusive YYYYMMDD, default seven UTC days, maximum 366, zero-filled.
+Each day has `logins` (fresh logins), `refreshed_users` (users who reused a
+session or refreshed a token, each counted once a day), `signups` and
+`leaked_passwords`. A user can count in both `logins` and `refreshed_users`.
 Active users returns an integer for the preceding 30 days.
 
 The operator-only execution and stream-health endpoints are local console
 extensions; they do not add fields to the public execution or stream shapes.
 Missing Logs v1 plugin capability returns `501 logs_unavailable` on these
-surfaces while existing plugin functionality remains usable. Pinned CLI
-filtered list/tail acceptance is currently failing on its undocumented
-`search_engine` page selector; this is tracked, with assertions retained,
-in the guide and implementation record.
+surfaces while existing plugin functionality remains usable.
 
 ## Event streams and Events API
 

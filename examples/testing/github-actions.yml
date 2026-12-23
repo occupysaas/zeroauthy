@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       KIT: examples/testing
-      ZEROAUTHY_IMAGE: ghcr.io/occupysaas/zeroauthy:1.0.0-rc.1
+      ZEROAUTHY_IMAGE: ghcr.io/occupysaas/zeroauthy:1.0.0
     steps:
       - uses: actions/checkout@v4
 

@@ -81,7 +81,9 @@ a newer release is out; see [update check](deployment.md#update-check).
 ## Rolling back
 
 Migrations only go forward; there are no down migrations. An older binary
-refuses to start on a newer schema. To roll back:
+keeps working on a newer schema unless one of the newer migrations is a
+[breaking one](#rolling-upgrades), and then it refuses to start. To roll back
+past a breaking migration, or to undo the data changes too:
 
 1. Stop the new version everywhere.
 2. Restore the database backup taken before the upgrade.
@@ -146,14 +148,12 @@ Migration **0037** adds the native-social client JSON column in SQLite,
 PostgreSQL and MySQL. Apply migrations before starting the new server, or use
 `storage.auto_migrate`; gRPC store plugins must also be rebuilt for the
 additive client and identity fields. Existing mobile settings are preserved.
-Old clients default to native social login disabled. Check migration numbers
-against main before merging concurrent plans.
+Old clients default to native social login disabled.
 
 Apple connections require the operator's Services ID, Team ID, Key ID and
 PKCS#8 P-256 `.p8` key. Seed keys use `file://` or `env://` references; Deploy
 CLI exports omit the key and imports require explicit credential reinjection.
 Enable native Apple separately per application and set its iOS bundle ID.
-Facebook and Google switches persist but do not enable their native flows.
 See [social connections](social-connections.md) and D-0170.
 
 ## Plan 45b flow and API changes
@@ -221,8 +221,7 @@ on their configured hosts.
 
 ## Plan 48: refresh tokens, DPoP and quotas
 
-Back up before applying the forward-only refresh-token migration (numbered
-at integration). Old records remain offline and gain no invented proof or
+Back up before applying the forward-only refresh-token migration. Old records remain offline and gain no invented proof or
 parent history. Upgrade every replica and rebuild plugins for
 `refresh_tokens_ii.v1` before enabling the new features.
 
@@ -244,3 +243,11 @@ Stored valid tenant quota defaults remain effective after migration. Limits
 are enforced only on successful client-credentials issuance; partial PATCH
 preserves omitted limits. Read [refresh tokens and quotas](refresh-tokens.md)
 for the Management routes, configuration and console reset-all limitation.
+
+## 1.0.0: daily statistics
+
+Migration 0067 counts fresh logins apart from users who only reused a session
+or refreshed a token, so daily login totals can go down after the upgrade. It
+corrects past days from the logs still kept; days whose logs were purged stay
+as they were. During a rolling upgrade, servers still on the old version keep
+counting the old way. Upgrade log storage plugins together with the server.

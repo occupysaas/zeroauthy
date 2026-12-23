@@ -15,7 +15,7 @@
 
 services:
   zeroauthy:
-    image: ${ZEROAUTHY_IMAGE:-ghcr.io/occupysaas/zeroauthy:1.0.0-rc.1}
+    image: ${ZEROAUTHY_IMAGE:-ghcr.io/occupysaas/zeroauthy:1.0.0}
     # To test your own checkout instead of the published image:
     # build: ../..
     ports:

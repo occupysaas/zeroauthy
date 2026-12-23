@@ -35,8 +35,7 @@ an inactive theme does not activate it. Deleting the default clears the pointer
 and restores branding-level styling; it does not select another saved theme.
 Only the active theme is exported by the pinned Deploy CLI. The console supports
 looking up other themes by ID. Every active component has a labeled editor;
-JSON preserves stored compatibility values such as `widget.social_buttons_layout`,
-which currently has no runtime effect.
+JSON preserves stored compatibility values.
 
 Template GET returns `{ "template": "..." }`. PUT accepts JSON with a `template`
 string or `text/html` and returns an empty 200 response; DELETE returns 204 and
@@ -132,8 +131,8 @@ attempting authentication.
 Values live only in the expiring authentication transaction. They survive the
 identifier/password transition, but reset, successful completion or expiry
 removes them. They are not copied to profiles, metadata, claims, logs, email,
-custom database script arguments or Liquid context. Future Actions validation
-requires a separate contract; no Actions hook exists today.
+custom database script arguments or Liquid context. Pre-user-registration
+Actions can read them in `event.request.body` ([Actions](actions.md)).
 
 ## Identifier-first login
 

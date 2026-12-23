@@ -5,15 +5,15 @@ and are grateful for them.
 
 ## Supported versions
 
-zeroauthy 1.0 is an early preview. Security fixes are released for the
-latest 1.0 preview release (`1.0.0-rc.N` and, once published, `1.0.x`).
-Older prereleases and builds from `main` are not patched separately: upgrade
-to the latest release ([upgrading](docs/upgrading.md)).
+Security fixes are released for the latest 1.x release. Older releases,
+release candidates and builds from `main` are not patched separately: upgrade
+to the latest release ([upgrading](docs/upgrading.md)). See
+[stability](docs/stability.md) for what stays compatible between 1.x releases.
 
 | Version | Supported |
 |---|---|
-| Latest 1.0 preview release | Yes |
-| Earlier prereleases, unreleased `main` | No |
+| Latest 1.x release | Yes |
+| Earlier releases, release candidates, unreleased `main` | No |
 
 ## Reporting a vulnerability
 
@@ -46,7 +46,7 @@ Never include real users' data, live tokens or the master key.
   you prefer otherwise. Please keep the issue confidential until the advisory
   is published.
 
-This is a volunteer-maintained preview, so these are targets, not contractual
+This is a volunteer-maintained project, so these are targets, not contractual
 guarantees.
 
 Maintainers handle reports and other security incidents with the

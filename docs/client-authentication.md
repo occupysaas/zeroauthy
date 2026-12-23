@@ -244,23 +244,6 @@ tenants:
   credentials, the three settings, token exchange profiles or an HS256 API,
   with an error at startup, before anything is applied.
 
-
-## Client ID-token signing algorithms
-
-`jwt_configuration.alg` selects RS256 (default), PS256 or HS256 for ID
-tokens. PS256 and RS256 use the tenant signing key and the same published
-JWKS; its optional alg property remains absent. API access tokens retain
-the API's independent signing algorithm.
-
-HS256 requires a confidential application using client-secret authentication
-and a usable sealed secret. Public and private_key_jwt-only clients cannot
-select it. Its signing key is the client secret's UTF-8 bytes;
-secret_encoded is a legacy ignored option. The token has no kid. Rotation
-replaces that signing key for subsequent issuance. RP-initiated logout can
-validate an HS256 ID-token hint against that client's selected algorithm
-and current secret, including an expired hint as the logout specification
-allows. A hint cannot select HMAC for an asymmetric client.
-
 ## ID token signing algorithms
 
 Application `jwt_configuration.alg` selects RS256 (default), PS256 or HS256

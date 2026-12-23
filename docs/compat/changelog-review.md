@@ -64,6 +64,10 @@ Okta products) need no row; the "Reviewed through" date covers them.
 
 ## Backlog (from the changelog)
 
+The statuses below date from the review; several items have shipped since.
+[FEATURES.md](../../FEATURES.md) and [compatibility](../compatibility.md) are
+current.
+
 | Entry date | Feature, in our words | Target milestone / sub-project | Status |
 |---|---|---|---|
 | 2026-10-27 | Universal Portals (Developer Preview): hosted self-service portals for end users and for organization administrators, inheriting organization branding | Plan 42 (My Organization API / organization self-service) | open |

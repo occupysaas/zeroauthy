@@ -3,6 +3,10 @@
 Thanks for your interest in zeroauthy. This guide covers how to propose
 changes and what every contribution must agree to.
 
+New to the code? [How the code is organised](docs/architecture.md) follows a
+login through it and says what each Go package is for. Update it when you
+add, remove or repurpose a package.
+
 ## Before you start
 
 1. **Read [`CLEAN_ROOM.md`](CLEAN_ROOM.md).** zeroauthy is a clean-room,
@@ -33,10 +37,10 @@ Specs and plans that already exist are under `docs/superpowers/specs/` and
 `docs/superpowers/`. Check them before starting, and pick up the next
 unfinished item rather than starting a new one.
 
-**Every remaining roadmap item already has a spec and a plan** (written
-2026-11-16, not yet implemented). The index is
-[`docs/superpowers/README.md`](docs/superpowers/README.md); it links each
-spec and plan and points to the roadmap table of rulings still needed.
+**Roadmap items have a spec and a plan**, most of them already implemented.
+The index is [`docs/superpowers/README.md`](docs/superpowers/README.md); it
+links each spec and plan. Check an item's implementation record before
+picking it up.
 
 ### 1. Set up Claude Code with the Superpowers plugin
 

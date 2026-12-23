@@ -7,7 +7,7 @@ The local CLI lane covers the nonempty resource families marked `included`
 in that manifest, including organizations and federated connections. Database
 connections remain excluded from this matrix; the pinned handler does not
 establish their migration compatibility. `attackProtection` includes phone-provider protection (`default` and
-`exponential`; `exponential` is stored but not enforced in 1.0, see
+`exponential`, both enforced; see
 [attack protection](attack-protection.md#phone-provider-protection)). Focused tests run unmodified Deploy CLI 9.1.0 handlers and the
 lockfile Auth0 SDK 7.4.0 against local Management handlers, including Guardian
 phone settings, selected-provider and message-types. Full YAML/directory
@@ -177,8 +177,7 @@ are combined without executing Liquid.
 Plan 23 supersedes the former unavailable-template lane. Real custom-domain
 inventory lets pinned Deploy CLI 9.1.0 export a nonempty Universal Login
 `body`; strict comparisons retain template content in YAML and directory modes.
-GET also preserves the `template` alias for existing SDK consumers. ACUL remains
-excluded and is not counted as a successful empty export.
+GET also preserves the `template` alias for existing SDK consumers.
 
 ## Staged custom-domain migration
 

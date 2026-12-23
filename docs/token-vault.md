@@ -118,8 +118,7 @@ tickets, connect codes and verifiers are hidden from logs.
 ## Not included
 
 `cross_app_access` is stored only. A Management route to disconnect
-accounts, the Token Vault log event types (`seta`, `feta`,
-`connected_accounts_*`) and a dedicated console switch for
+accounts, the `connected_accounts_*` log event types and a dedicated console switch for
 `connected_accounts` are not built. Refreshing across several replicas can
 race; the loser adopts the winner's token.
 

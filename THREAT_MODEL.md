@@ -11,11 +11,12 @@ Last reviewed: 2026-11-18 (Plan 36 enterprise federation additions)
 
 ## What we protect
 
-- **Signing keys:** each tenant's RS256 keys. Whoever holds one can mint
+- **Signing keys:** each tenant's RSA keys. Whoever holds one can mint
   tokens that every relying party of that tenant accepts.
 - **The master key:** it decrypts every tenant's sealed secrets (signing
   keys, client secrets, connection and provider credentials, MFA secrets,
-  TLS material). It can't be rotated in 1.0 ([deployment](docs/deployment.md#master-key)).
+  TLS material). It can be rotated
+  ([encryption keys](docs/encryption-keys.md#rotating-the-server-master-key)).
 - **Users' credentials and sessions:** password hashes (argon2id), MFA
   secrets, recovery codes, sessions, authorization codes and refresh tokens
   (stored as hashes), and users' personal data, including what lands in
@@ -55,7 +56,7 @@ limits), **Operator** (depends on deployment configuration), **Gap**
 | **Spoofing:** picking a tenant or client address with forwarded headers | Proxy headers | Headers trusted only from listed proxies | Operator: without `trusted_proxy_cidrs` every peer is trusted (a warning is logged) |
 | **Spoofing:** maintainer account takeover | GitHub | Code owner review for CI and release files, `production` approval for releases | Partial: TODO(maintainer): confirm the organization requires two-factor authentication |
 | **Tampering:** tampered release archive or image | CI, GitHub Releases, GHCR | Actions pinned to commit SHAs, no caches in release runs, read-only tokens by default, approval gate, `SHA256SUMS`, provenance attestations | Mitigated |
-| **Tampering:** malicious dependency | Go modules, npm, Actions, base images | go.sum and lockfiles, install scripts off, cooldown, dependency review, govulncheck | Partial: `console/dist` is committed, so review its diffs; base images are referenced by tag |
+| **Tampering:** malicious dependency | Go modules, npm, Actions, base images | go.sum and lockfiles, install scripts off, cooldown, dependency review, govulncheck | Partial: `console/dist` is committed, so review its diffs; base images are pinned by digest and need regular updates |
 | **Tampering:** script or markup injection in hosted pages | Branding, templates, CSS | Validators reject scripts, dangerous elements and unknown CSS; substitutions escaped; CSP | Partial: email templates need explicit `escape` for user text ([email](docs/email.md)) |
 | **Repudiation:** unattributed Management API changes | Tenant logs | Every write logged with its actor | Partial: log recording is asynchronous and can drop events ([logs](docs/logs.md)) |
 | **Information disclosure:** database copy plus master key | Storage, backups | Envelope encryption under per-tenant master keys; tokens and codes stored as hashes; key kept apart from backups; root rotation with online rewrap and optional customer-provided roots ([encryption keys](docs/encryption-keys.md)) | Partial: rotation must be completed (`zeroauthy keys rewrap`) and old roots removed before a leaked key stops opening a stolen copy |
@@ -70,7 +71,7 @@ limits), **Operator** (depends on deployment configuration), **Gap**
 | **Elevation of privilege:** tenant code escaping to the server or other tenants | Node runner | Node permission model, no child processes, workers or addons, per-tenant processes; on Linux no-new-privs, Landlock (other tenants' directories unreadable), a seccomp allowlist (no exec, raw sockets or ptrace) and rlimits | Operator: still run untrusted tenants under a dedicated uid or container; the kernel sandbox does not filter TCP destinations (K4) |
 | **Elevation of privilege:** a tenant token reaching other tenants or the system API | Management and system APIs | Audience bound to the tenant's own API; system API takes operator tokens only | Mitigated |
 | **Elevation of privilege:** pull requests gaining CI privileges | GitHub Actions | `pull_request` only (no `pull_request_target`), least-privilege tokens, no persisted credentials, zizmor in CI | Mitigated |
-| **Elevation of privilege:** access kept after a block or password change | Sessions, tokens | Refresh and password grants refused for blocked users; sessions and refresh tokens can be revoked through the Management API | Gap: neither a password change nor a block ends sessions or refresh tokens by itself, and issued access tokens stay valid until they expire ([Management API](docs/management-api.md)) |
+| **Elevation of privilege:** access kept after a block or password change | Sessions, tokens | Refresh and password grants refused for blocked users; sessions and refresh tokens can be revoked through the Management API | Gap: a block ends neither sessions nor refresh tokens, and a password change through the Management API ends sessions but not refresh tokens (a hosted reset ends both); issued access tokens stay valid until they expire ([Management API](docs/management-api.md)) |
 
 ## Enterprise federation boundaries
 
@@ -150,8 +151,8 @@ See [DPoP](docs/dpop.md) for settings and validation responsibilities.
 - `Strict-Transport-Security` is sent only on TLS zeroauthy terminates,
   or everywhere with `server.hsts`; behind a proxy set one of them
   ([deployment](docs/deployment.md#tls)).
-- Request rate limits and device-flow counters are per process; shared
-  counters are planned (Plan 45).
+- Request rate limits and device-flow counters are per process, not shared
+  between servers.
 - Passkey registration doesn't verify attestation and has no authenticator
   allow-list ([passkeys](docs/passkeys.md)).
 - Event-stream webhooks are not signed; authenticate them with the

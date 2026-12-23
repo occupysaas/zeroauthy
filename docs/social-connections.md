@@ -67,8 +67,8 @@ no shared development keys.
 - **Custom OAuth 2:** `authorizationURL`, `tokenURL`, `scope` (space-separated
   string) and `scripts.fetchUserProfile`.
 - **OIDC:** `discovery_url` and `scopes` (space-separated, must include
-  `openid`). Front-channel, manual issuer/endpoint metadata, claim mapping and
-  other enterprise features belong to Plan 36.
+  `openid`). [Enterprise connections](enterprise-connections.md) covers
+  front-channel login, explicit endpoints, claim mapping and keys.
 
 Endpoint URLs must be absolute `https` without credentials or fragments and
 must name public hosts. The authorization URL may not preset reserved protocol
@@ -258,11 +258,8 @@ secret reinjection and post-import logins; see
 ## Not included
 
 Microsoft accounts (see [email-account-connections.md](email-account-connections.md)),
-One Tap, automatic linking,
-provider-initiated login, federated logout or revocation, organizations, MFA,
-Actions, development keys, arbitrary upstream parameter
-forwarding, front-channel OIDC and the remaining enterprise OIDC features (Plan
-36).
+One Tap, automatic linking, provider-initiated login, development keys and
+arbitrary upstream parameter forwarding.
 
 ## Sign in with Apple
 
@@ -352,7 +349,8 @@ tenants:
 ```
 
 `native_social_login` accepts `apple`, `facebook` and `google`, each with a
-boolean `enabled`; only Apple native exchange is implemented here. An empty
+boolean `enabled`; see [native Google and Facebook](#native-google-and-facebook)
+for those two. An empty
 object enables no providers. Native Apple login also needs the iOS bundle ID
 and an enabled Apple connection. Android and iOS mobile settings retain their
 existing seed shape.

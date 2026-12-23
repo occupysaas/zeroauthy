@@ -75,17 +75,17 @@ and `org_name` are reserved claims; Actions cannot overwrite them. See
 | `transaction.addTargetScope`, `removeTargetScope`, `setTargetScopes`, `clearTargetScopes` | Edit target scopes before policy filtering |
 | `transaction.setMetadata` | Share scalar metadata within this transaction, including continuation |
 | `user.setAppMetadata`, `user.setUserMetadata` | Batch validated metadata patches |
-| `roles.getUserEffectiveRoles`, `getUserEffectiveRolesByIds`, `getUserEffectiveRolesByNames` | Read the flow's direct-role snapshot; no group roles |
+| `roles.getUserEffectiveRoles`, `getUserEffectiveRolesByIds`, `getUserEffectiveRolesByNames` | Read the user's effective roles as the flow started, including roles from groups |
 | `redirect.canRedirect`, `sendUserTo`, `encodeToken`, `validateToken` | Browser redirect and signed continuation tokens |
 | `cache.get`, `set`, `delete` | Best-effort cache per tenant and trigger, local to this server |
 | `validation.error(code, message)` | Stop the flow with the supplied error |
-| `groups.getUserGroups`, `groups.hasGroupMembership` | Empty groups / false membership |
+| `groups.getUserGroups`, `groups.hasGroupMembership` | List the user's directory groups (`take`, `from`), or test membership of any of the given group names or IDs |
 | `rules.wasExecuted` | Always false |
 | `multifactor.enable` | Require MFA for this login ([MFA](mfa.md#actions)) |
 | `authentication.challengeWith`, `challengeWithAny`, `enrollWith`, `enrollWithAny` | Choose the MFA factor to challenge or enroll, including `webauthn-roaming` and `webauthn-platform` ([MFA](mfa.md#actions)) |
 
 `session.*`, `refreshToken.*` and the linking/method APIs are described below.
-`prompt.*` remains unsupported. SAML response setters apply on SAML logins.
+`prompt.render` shows a form ([Forms](#forms-apipromptrender)). SAML response setters apply on SAML logins.
 Unsupported calls fail the flow closed even if the Action catches the exception.
 Unknown methods and invalid arguments also fail closed.
 
@@ -204,11 +204,10 @@ states are swept every minute by the jobs worker.
 **Console capture limit (1.0).** To keep secrets out of captured output, a
 tenant's runner process captures `console` lines and runner diagnostics only
 during its first 60 seconds or until it has masked 256 distinct values,
-whichever comes first. After that, execution records and the console's
-**Test** button show no console lines until the process retires (after
-`idle_timeout`, 5 minutes idle by default). On a busy tenant, use explicit
-`api.access.deny` reasons or thrown errors, which are always recorded, or
-let the tenant go idle before testing again.
+whichever comes first. The process is then replaced before the next call,
+so capture starts again; an Action already running when that happens can lose
+its later lines. Explicit `api.access.deny` reasons and thrown errors are
+always recorded.
 
 The console's **Logs → event detail → execution** journey and **Actions logs**
 show persisted console lines (256 Unicode characters per Action, including separators and the truncation marker) and a separate **Denial reason**
@@ -218,8 +217,8 @@ before bounding to 512 characters. The local operator execution endpoints
 under `/api/system/tenants/{tenant}/actions/executions` expose these optional
 fields with the tenant grant and `read:actions`. The Auth0-compatible public
 execution response keeps its existing shape. Older records have no denial
-metadata. See [tenant logs](logs.md) for Live, retention, the complete event
-inventory and the current pinned CLI acceptance limitation.
+metadata. See [tenant logs](logs.md) for Live, retention and the complete event
+inventory.
 
 The draft test endpoint returns `{payload: {commands, logs, error?,
 duration_ms, execution_id}}`. It requires a built draft (400 otherwise).
@@ -367,9 +366,8 @@ termination; the final artifact cap is exact. This is not a hard disk quota.
 | Custom claims | 100,000 JSON bytes per token |
 | Continuation / retention | 15 minutes, five redirects / ten-day executions |
 
-Runtime console capture currently keeps up to 100 entries of 2048 characters
-per message (plus level prefix). The inventory's declared 256 characters per
-Action is not enforced; this drift is recorded for follow-up.
+The **Test** button shows up to 100 console entries of 2048 characters each
+(plus level prefix). Saved executions keep 256 characters per Action.
 
 ## Seed and migration
 
@@ -401,7 +399,7 @@ excluded from that demonstrated matrix.
 | `pre-user-registration` | `onExecutePreUserRegistration` | Before database or legacy custom-DB signup creates a user, including hosted and native passkey signups | `access.deny`, `validation.error`, metadata setters, cache |
 | `post-user-registration` | `onExecutePostUserRegistration` | Queued with the new signup user, including passkey signups | Cache |
 | `post-change-password` | `onExecutePostChangePassword` | Queued with a hosted reset or Management password PATCH | Cache |
-| `password-reset-post-challenge` | `onExecutePostChallenge`, `onContinuePostChallenge` | Before the hosted new-password form | Deny, redirect, cache, `transaction.setResultUrl` |
+| `password-reset-post-challenge` | `onExecutePostChallenge`, `onContinuePostChallenge` | Before the hosted new-password form | Deny, redirect, cache, `transaction.setResultUrl`, `authentication.challengeWith` and `challengeWithAny`, `prompt.render` |
 | `custom-email-provider` | `onExecuteCustomEmailProvider` | Queued instead of a provider transport when `custom` is enabled | Cache, `notification.retry`, `notification.drop` |
 
 Pre-registration receives the submitted profile without a user ID or password.
@@ -432,8 +430,8 @@ Reset redirects resume through `/continue` on the original origin. State is
 single-use and bound to tenant, ticket hash, page-cookie hash and origin rather
 than a login session. `transaction.setResultUrl(url, {query})` overrides the
 post-reset destination; only absolute HTTPS or HTTP localhost is accepted.
-`authentication.challengeWith` and `challengeWithAny` remain unsupported and
-fail the reset closed. `api.prompt.render` shows a form, then the Action
+`authentication.challengeWith` and `challengeWithAny` ask for a second factor
+before the reset ([MFA](mfa.md#actions)). `api.prompt.render` shows a form, then the Action
 resumes in `onContinuePostChallenge` with `event.prompt` (Plan 38b, see
 [Forms and Flows](forms-and-flows.md)). A passing challenge does not consume the
 ticket; a later reset attempt retains the existing ticket-consumption rules.
@@ -532,7 +530,7 @@ therefore ignores the module's latest-publication counter while checking exact
 Action version pins, source code and the imported private-secret runtime claim.
 
 Password-hash migration and identifier/credential validation triggers remain
-deferred, and so does the Forms API.
+deferred.
 
 ## Custom token exchange
 

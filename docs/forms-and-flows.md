@@ -6,10 +6,9 @@ form's screens, and an Action shows a form with `api.prompt.render`. Forms,
 flows and Flows Vault connections use Auth0's JSON, so definitions exported
 from Auth0 or by the Deploy CLI import unchanged.
 
-This is Phase 1. Vendor integrations (Slack, HubSpot, Stripe and the other
-vault apps) are deferred to a later plan: their actions and connections are
-accepted, stored and exported, but a flow that reaches one fails (see
-[Limits](#limits-and-differences)).
+Vendor integrations (Slack, HubSpot, Stripe and the other vault apps) are
+accepted, stored and exported, but a flow that reaches one fails; use an HTTP
+step instead (see [vendor steps](#vendor-steps)).
 
 ## Management API
 

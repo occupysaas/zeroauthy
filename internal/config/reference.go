@@ -368,7 +368,8 @@ see [deployment](deployment.md).
   ` + "`ZEROAUTHY_SECURITY__RATE_LIMIT__TOKEN__BURST`" + `. Single underscores are part
   of a key name.
 - **Strict keys.** An unknown key in the file, or any unknown variable starting
-  with ` + "`ZEROAUTHY_`" + ` (other than ` + "`ZEROAUTHY_CONFIG`" + `), stops the server at startup.
+  with ` + "`ZEROAUTHY_`" + ` (other than ` + "`ZEROAUTHY_CONFIG`" + ` and the
+  [compatibility switches](#compatibility-switches)), stops the server at startup.
 - **Values in environment variables** are text converted to the key's type:
   booleans ` + "`true`" + `/` + "`false`" + ` (or ` + "`1`" + `/` + "`0`" + `), integers and numbers in decimal, and
   durations in Go syntax (` + "`90s`" + `, ` + "`5m`" + `, ` + "`720h`" + `; there is no ` + "`d`" + ` unit).
@@ -381,6 +382,20 @@ see [deployment](deployment.md).
   shown here. Prefer the ` + "`_file`" + ` variant where one exists
   (` + "`security.master_key_file`" + `) and keep passwords out of the YAML file, for
   example in ` + "`ZEROAUTHY_STORAGE__DSN`" + ` or ` + "`ZEROAUTHY_EMAIL__SMTP__PASSWORD`" + `.
+
+## Compatibility switches
+
+Three variables turn on behaviour that departs from the OpenID specifications,
+for clients that depend on it. They exist only as environment variables, not in
+the YAML file. ` + "`1`" + ` or ` + "`true`" + ` turns one on; ` + "`0`" + `, ` + "`false`" + ` or empty leaves it off, and
+any other value stops the server at startup. See [logout](logout.md) and
+[conformance](conformance.md).
+
+| Variable | Effect |
+|---|---|
+| ` + "`ZEROAUTHY_COMPAT__NONCOMPLIANT_IGNORE_CLAIMS_PARAMETER`" + ` | Ignores the ` + "`claims`" + ` request parameter and does not advertise it in discovery |
+| ` + "`ZEROAUTHY_COMPAT__NONCOMPLIANT_OPTIONAL_REDIRECT_URI`" + ` | Lets a request omit ` + "`redirect_uri`" + ` when the application has a single eligible callback |
+| ` + "`ZEROAUTHY_COMPAT__NONCOMPLIANT_LOGOUT_TOKEN_TYP_JWT`" + ` | Sends back-channel logout tokens with the ` + "`typ`" + ` header ` + "`JWT`" + ` |
 
 ## Minimal container start
 

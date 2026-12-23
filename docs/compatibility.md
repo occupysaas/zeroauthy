@@ -2,8 +2,8 @@
 
 zeroauthy aims to be a drop-in replacement for Auth0's Authentication API and
 Management API: point an Auth0 SDK or tool at a zeroauthy tenant domain and it
-should work unchanged. Version 1.0 is an **early preview** and does not cover
-everything yet. This page lists the gaps first, then a summary of what works.
+should work unchanged. Version 1.0 does not cover
+everything. This page lists the gaps first, then a summary of what works.
 The full list of features at parity is in [FEATURES.md](../FEATURES.md), and
 deliberate differences are recorded in [decisions](compat/decisions.md).
 
@@ -30,7 +30,6 @@ Auth0 or Okta.
 | My Account API | Consents, consent signing keys, profile | not scheduled |
 | My Organization API | User Attribute Profiles; creating `pingfederate` providers | not scheduled |
 | Management API | Early Access routes, verifiable-credential templates | not planned |
-| Custom domains | Relying Party ID is stored only | not scheduled |
 | Legacy | Rules, Hooks, rules configs (retired by Auth0), deprecated endpoints (`/oauth/ro`, `/delegation`, `/tokeninfo`, `/oauth/access_token`), impersonation | not planned |
 
 Some fields are accepted and stored so that exports and tools round-trip, but
@@ -70,8 +69,13 @@ tool itself ([MFA guide](mfa.md#deploy-cli-and-troubleshooting)).
 Found something that behaves differently from Auth0's documentation? Please
 open an issue with the Auth0 documentation link.
 
-The default resource profile uses `audience`; the tenant compatibility profile
-maps one `resource` to audience and rejects conflicts or multiple targets.
-Claims requests cannot widen granted scopes or expose user/app metadata.
-The environment-only exceptions, receiver requirements and implemented
-initiators are documented in [logout](logout.md).
+## Protocol notes
+
+- APIs are requested with `audience`. The tenant's resource parameter
+  compatibility profile also accepts one `resource`, and refuses conflicting or
+  multiple targets.
+- `claims` requests cannot widen the granted scopes or expose user or app
+  metadata.
+- Three environment variables turn on
+  [non-standard behaviour](configuration.md#compatibility-switches) for clients
+  that need it.
