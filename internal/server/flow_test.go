@@ -406,7 +406,8 @@ func TestEndToEndRefreshAndLogout(t *testing.T) {
 			}
 		}
 	}
-	if strings.Join(outcomes, ",") != "slo,fsa" {
+	// Step 4 reused the browser session (ssa) before the logout.
+	if strings.Join(outcomes, ",") != "ssa,slo,fsa" {
 		t.Fatalf("logout events=%v", outcomes)
 	}
 	// 7. Discovery advertises the new endpoints.
