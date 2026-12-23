@@ -8,7 +8,7 @@ All notable changes to zeroauthy are recorded here. The format follows
 
 ## [1.0.0]
 
-The first 1.0 release. zeroauthy 1.0 is still an **early preview**:
+The first stable release:
 [stability](docs/stability.md) says what will not break between 1.x releases,
 and [compatibility](docs/compatibility.md) lists what is missing. It contains
 everything in the release candidates below, plus these changes since
