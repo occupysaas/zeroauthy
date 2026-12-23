@@ -161,9 +161,11 @@ A failure in any gate stops the run before anything is published.
 
 ### Promoting a release candidate
 
-When `X.Y.Z-rc.N` has been tried and is good, release `X.Y.Z` from the same
-commit or a later one: add a `## [X.Y.Z]` changelog section (it can say
-"Same as rc.N" plus any fixes), then repeat steps 2–5 with the final version.
+When `X.Y.Z-rc.N` has been tried and is good, release `X.Y.Z` from a later
+commit: merge a `## [X.Y.Z]` changelog section (it can say "Same as rc.N" plus
+any fixes), then repeat steps 2–5 with the final version. Tagging the
+candidate's own commit again starts nothing, because `release` already points
+at it.
 Only a non-prerelease version moves `latest`.
 
 ### Dry run

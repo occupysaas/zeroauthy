@@ -256,7 +256,7 @@ and sort would miss non-ASCII matches (`Émilie` vs `émilie`) that the other
 drivers find. zeroauthy logs a warning at startup in that case and still
 runs.
 
-**MySQL migrations.** MySQL commits DDL implicitly, and most early
+**MySQL migrations.** MySQL commits DDL implicitly, and most
 migrations cannot resume after a partial failure: if a MySQL migration
 fails, restore the backup instead of rerunning it
 ([upgrading](upgrading.md#mysql-back-up-before-you-migrate)).
@@ -494,7 +494,7 @@ Two endpoints answer on any host, over the configured listener:
 - `GET /readyz` (readiness) checks that storage (the database or storage
   plugin) answers within two seconds: `{"status":"ok","version":"1.0.0",
   "schema":{"version":67,"latest":67,"floor":0}}`, or `503` with
-  `{"status":"unavailable",...}`. Point load-balancer health checks and
+  `{"status":"unavailable"}`. Point load-balancer health checks and
   orchestrator readiness probes here, so a server that cannot reach its
   storage stops receiving traffic. `version` is the release and `schema`
   the database's migration state (see

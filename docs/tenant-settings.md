@@ -59,8 +59,9 @@ over tenant defaults. Hosted language choices are separate from console language
 An empty device mask uses the runtime default; a schema-valid but unusable
 nonempty mask safely refuses device authorization.
 
-Most `flags` remain stored-only. Read-only `disable_impersonation` and the
-phone/passwordless flags described below have their documented behavior; none
+Most `flags` remain stored-only. Read-only `disable_impersonation`,
+`enable_client_connections` (a new application starts with every connection
+enabled) and the phone/passwordless flags described below have their documented behavior; none
 silently enables a legacy endpoint. The linked inventory lists every nested
 field and its owner. Stored-only families include error-page HTML and
 default redirection, sandbox versions, access-token claim mapping, security

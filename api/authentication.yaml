@@ -1871,8 +1871,8 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/MFAAssociateRequest'
-      description: Plan 33 frozen contract. MFA tokens permit enrollment and reads; deletion requires the MFA
-        API access token and remove:authenticators. SMS/voice channels are unavailable until Plan 34; auth0 push
+      description: MFA tokens permit enrollment and reads; deletion requires the MFA
+        API access token and remove:authenticators. SMS and voice need a configured phone provider; auth0 push
         is not planned.
   /mfa/challenge:
     post:
@@ -1921,8 +1921,8 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/MFAChallengeRequest'
-      description: Plan 33 frozen contract. MFA tokens permit enrollment and reads; deletion requires the MFA
-        API access token and remove:authenticators. SMS/voice channels are unavailable until Plan 34; auth0 push
+      description: MFA tokens permit enrollment and reads; deletion requires the MFA
+        API access token and remove:authenticators. SMS and voice need a configured phone provider; auth0 push
         is not planned.
   /mfa/authenticators:
     get:
@@ -1970,8 +1970,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/MFAError'
-      description: Plan 33 frozen contract. MFA tokens permit enrollment and reads; deletion requires the MFA
-        API access token and remove:authenticators. SMS/voice channels are unavailable until Plan 34; auth0 push
+      description: MFA tokens permit enrollment and reads; deletion requires the MFA
+        API access token and remove:authenticators. SMS and voice need a configured phone provider; auth0 push
         is not planned.
   /mfa/authenticators/{id}:
     delete:
@@ -2024,8 +2024,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/MFAError'
-      description: Plan 33 frozen contract. MFA tokens permit enrollment and reads; deletion requires the MFA
-        API access token and remove:authenticators. SMS/voice channels are unavailable until Plan 34; auth0 push
+      description: MFA tokens permit enrollment and reads; deletion requires the MFA
+        API access token and remove:authenticators. SMS and voice need a configured phone provider; auth0 push
         is not planned.
 
 components:
@@ -2359,7 +2359,7 @@ components:
           description: Required when the connection requires usernames.
         phone_number:
           type: string
-          description: E.164 phone number for connections with the phone_number attribute (Plan 34; enforced by Task 13).
+          description: E.164 phone number for connections with the phone_number attribute.
         given_name: {type: string, maxLength: 300}
         family_name: {type: string, maxLength: 300}
         name: {type: string, maxLength: 300}

@@ -23,7 +23,10 @@ effect (LR33b-1).
 | Identifier First is on | Prompt settings, `identifier_first: true` |
 | The connection does not require a username, or flexible identifiers are configured | Connection `requires_username`, or `options.attributes` |
 | A custom database connection runs in import mode | Connection `import_mode` |
-| Password authentication stays enabled | `options.authentication_methods.password.enabled` (LR33b-2) |
+| The password setting is on | `options.authentication_methods.password.enabled` (LR33b-2) |
+
+Turning the password setting off makes passkeys unavailable, but it **does not
+stop users signing in with a password**.
 
 The Management API stores any combination, as it always has; it does not
 refuse a passkey setting whose prerequisites are unmet. The console shows

@@ -2,7 +2,8 @@
 
 The console and `GET/PATCH /api/v2/attack-protection/{feature}` manage
 `brute-force-protection`, `suspicious-ip-throttling`,
-`breached-password-detection`, `bot-detection` and `captcha`. Reads need
+`breached-password-detection`, `bot-detection`, `captcha` and
+`phone-provider-protection`. Reads need
 `read:attack_protection`; writes need `update:attack_protection`. Each patch
 changes only its feature, preserving omitted nested settings. See the
 [complete contracts](compat/observations/management-attack-protection.md).
@@ -186,20 +187,23 @@ or clear unrelated IP/reset-mail state. A successful password reset clears the
 corresponding brute-force block; a refused reset clears nothing. The console
 shows automatic blocks separately from its administrative Block action.
 
-Prepare a separately authorized Management client on the **system tenant**
-before changing policies that could lock out console operators. To recover,
-obtain its client-credentials token for that tenant's Management API audience
-(the grant needs `read:users`, `update:users`, and, if necessary,
-`read:anomaly_blocks`, `delete:anomaly_blocks`, `update:attack_protection`).
-Use that token against the system host to inspect and DELETE the operator's
-URL-encoded `/api/v2/user-blocks/{user_id}`, then inspect/delete the source IP
-anomaly separately. If required CAPTCHA or an unavailable blocking breach
-checker caused the denial, repair the server-side configuration. The reserved
-system tenant rejects settings/protection PATCH; the recovery client can clear
-automatic blocks but cannot override those protected policies. On an ordinary
-tenant, an authorized client can PATCH the specific policy. Retry sign-in. Administrative blocks
-require a separate authorized user update; automatic unblock will not remove
-them. Never print the token or provider credentials in logs.
+**Console operators.** The system tenant has no machine-to-machine Management
+API, so keep a second operator who can manage the Admin Tenant. They can clear
+a blocked operator's automatic login blocks on the user's page, or with an
+operator token (`DELETE /api/v2/user-blocks/{user_id}` on the system host). If
+no operator can sign in, run `zeroauthy admin create --email <operator's
+address>` on the server, with the server's configuration. It prints a link
+valid for one hour; setting a new password there clears the operator's
+brute-force block. It does not clear a suspicious-IP block: sign in from
+another address, or wait for the limit to refill. If a required CAPTCHA or an
+unavailable breach checker caused the denial, repair the server-side
+configuration. The system tenant refuses changes to settings and protection
+policies.
+
+**Ordinary tenants.** A Management client with `read:users`, `update:users`,
+`read:anomaly_blocks`, `delete:anomaly_blocks` and `update:attack_protection`
+can clear blocks and PATCH the policy that caused them. Administrative blocks
+need a separate user update; automatic unblock does not remove them.
 
 Authentication API rate limits, device activation counters and custom-script
 Try limits are counted by each server on its own.

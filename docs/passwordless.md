@@ -17,7 +17,8 @@ Successful verification creates the passwordless identity when signup is
 allowed and enters normal post-login Actions, consent and MFA processing.
 Email and SMS identities do not automatically link to existing database users.
 
-The hosted login page offers passwordless connections and code/link screens.
+The hosted login page offers passwordless connections and code screens. Magic
+links are sent only through `/passwordless/start`.
 Magic-link browser restrictions and the exact limits follow D-0060 and the
 frozen phone contract. Delivery needs a working tenant email provider or
 [phone route](phone-providers.md); successful configuration storage alone

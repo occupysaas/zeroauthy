@@ -12,19 +12,11 @@ This folder holds how zeroauthy is designed and built:
 - `plan-1-followups.md` — open follow-ups and observation points.
 - `reviews/` — whole-project reviews.
 
-P2 / Plan 48 is implemented, locally verified and reviewed on
-`plan-48-refresh-tokens-ii`, including DPoP and dedicated acceptance.
-Full plan-branch CI remains pending. See
-[its record](2026-11-16-plan-48-implementation-record.md).
-
 ## What to work on next
 
-Every remaining roadmap item except X1 (hosted zeroauthy, maintainer-only)
-has a spec and a plan, written 2026-11-16. Implementation and verification states are recorded per item.
-
-F1 / Plan 36 enterprise OIDC is implemented, locally verified and reviewed on
-`plan-36-enterprise-oidc`; full CI and maintainer approval remain before merge.
-see [the record](2026-11-16-plan-36-implementation-record.md) for verification state.
+Every item in the table below is merged. Still open: X1 (hosted zeroauthy,
+maintainer-only) and Plan 47, which has no design yet. Follow-ups are in
+[plan-1-followups.md](plan-1-followups.md).
 
 S1 / Plan 39a (web and native Apple login) is implemented and merged into
 `main` (2026-11-17, plan-branch CI green at `74752598`); see
@@ -72,7 +64,7 @@ track order in the [parallel paths design](specs/2026-11-13-zeroauthy-parallel-p
 | P2 | 48 Refresh tokens II (merged 2026-11-21, PR #73) | [spec](specs/2026-11-16-zeroauthy-refresh-tokens-ii-design.md) | [plan](plans/2026-11-16-zeroauthy-plan-48-refresh-tokens-ii.md) |
 | O6 | Read replicas and login load testing (2026-12-07; [record](2026-12-07-read-replicas-implementation-record.md)) | [spec](specs/2026-12-07-zeroauthy-read-replicas-design.md) | [plan](plans/2026-12-07-zeroauthy-read-replicas.md) |
 
-P1 (Plan 35) and S1 (Plan 39a) are implemented and merged, and so are the items marked merged above. Still open: P6, A2, H1, M1, O1, O2, O4, O5 and X1 (maintainer-only).
+All items above are merged. Still open: X1 (maintainer-only) and Plan 47.
 
 ## Before implementing an item
 

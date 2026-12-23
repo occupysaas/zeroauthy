@@ -8,7 +8,7 @@ recreate the container:
 openssl rand -base64 32 > master.key && chmod 0600 master.key
 docker run -d --name zeroauthy -p 8443:8443 -v zeroauthy-data:/data \
   -e ZEROAUTHY_SERVER__LISTEN=:8443 \
-  -e ZEROAUTHY_SERVER__SYSTEM_HOST=localhost:8443 \
+  -e ZEROAUTHY_SERVER__SYSTEM_HOST=system.localhost:8443 \
   -e ZEROAUTHY_SERVER__TLS_SELF_SIGNED=true \
   -e ZEROAUTHY_SERVER__TLS_SELF_SIGNED_CA_FILE=/data/ca.pem \
   -e ZEROAUTHY_SECURITY__MASTER_KEY="$(cat master.key)" \

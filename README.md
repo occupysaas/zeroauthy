@@ -109,8 +109,8 @@ In the console:
    it `acme` and give it the domain `localhost:8443`. The new tenant
    already has the database connection `Username-Password-Authentication`.
 2. In `acme`, open **Applications → Create application**, pick an application type and
-   set its callback and logout URLs. On its **Connections** tab, switch on
-   `Username-Password-Authentication`.
+   set its callback and logout URLs. Its **Connections** tab shows
+   `Username-Password-Authentication` already on.
 3. Open **Users → Create user**.
 
 Your app now uses `localhost:8443` as its Auth0 domain, with the client ID

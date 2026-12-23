@@ -58,7 +58,7 @@ platforms do) is supported unless the new release has a breaking migration:
   deploy can check which version answers and whether the database moved:
 
   ```json
-  {"status":"ok","version":"1.0.1","schema":{"version":66,"latest":66,"floor":0}}
+  {"status":"ok","version":"1.0.1","schema":{"version":67,"latest":67,"floor":0}}
   ```
 
   `schema.version` is the database's, `latest` is the newest migration the
@@ -95,10 +95,10 @@ the restore, so decide quickly.
 ## MySQL: back up before you migrate
 
 MySQL commits schema changes (DDL) immediately, so a migration cannot be
-rolled back if it fails part way. Migrations 20, 21 and 29 onwards resume
-safely when rerun, but migrations 1–19 and 22–28 do not: if one of them fails
-or the process stops mid-way, the database is left between two schema
-versions.
+rolled back if it fails part way. Only migrations 20, 21, 29–35 and
+38–41 resume safely when rerun. The others, including every migration from 42
+on, do not: if one of them fails or the process stops mid-way, the database is
+left between two schema versions.
 
 - Take a backup (for example `mysqldump --single-transaction`) before running
   `zeroauthy migrate` against MySQL, or before starting a new version with

@@ -56,8 +56,7 @@ Score vulnerabilities with CVSS in the advisory form.
 4. **Request a CVE** from the advisory (GitHub is a CVE numbering
    authority).
 5. **Merge and release.** Merge from the advisory, then release by
-   [RELEASING.md](RELEASING.md) (on a `release/**` line for an older
-   version). The release workflow runs every gate again before the
+   [RELEASING.md](RELEASING.md). The release workflow runs every gate again before the
    `production` approval.
 6. **Publish the advisory** once the release is out, with the fixed
    version, any workaround and credit for the reporter (unless they

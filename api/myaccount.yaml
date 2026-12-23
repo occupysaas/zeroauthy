@@ -33,7 +33,7 @@ paths:
     get:
       operationId: GetFactors
       summary: List the factors the tenant offers this user
-      description: Guardian factors the tenant enables, `passkey` when the user's database connection allows passkeys, and `password` for database users. `usage` says whether a factor signs in (`primary`) or is a second factor (`secondary`). Early Access at Auth0; served because every enrollment UI needs it (LR42a-1).
+      description: Guardian factors the tenant enables, `passkey` when the user's database connection allows passkeys, and `password` when the user's own database identity is on a connection that stores passwords here, has password sign-in on and is enabled for the application. `usage` says whether a factor signs in (`primary`) or is a second factor (`secondary`). Early Access at Auth0; served because every enrollment UI needs it (LR42a-1).
       x-source:
       - https://auth0.com/docs/oas/myaccount/myaccount-api-oas.json
       - https://auth0.com/docs/manage-users/my-account-api
@@ -68,7 +68,7 @@ paths:
     get:
       operationId: ListAuthenticationMethods
       summary: List the user's authentication methods
-      description: Passwords (one per database identity), passkeys, WebAuthn keys and the confirmed TOTP, email, phone and recovery-code methods. IDs equal the Management API's for the same method (LR42a-5).
+      description: Passwords (one per database identity that has one), passkeys, WebAuthn keys and the confirmed TOTP, email, phone and recovery-code methods. IDs equal the Management API's for the same method (LR42a-5).
       x-source:
       - https://auth0.com/docs/oas/myaccount/myaccount-api-oas.json
       - https://auth0.com/docs/manage-users/my-account-api
@@ -192,7 +192,7 @@ paths:
     patch:
       operationId: UpdateAuthenticationMethod
       summary: Rename a method or change a phone's delivery preference
-      description: '`name` applies to passkeys, WebAuthn keys, TOTP, email and phone methods (at most 100 characters, LR42a-6); `preferred_authentication_method` to phone methods. Other fields are refused.'
+      description: '`name` applies to passkeys, WebAuthn keys, TOTP, email and phone methods (1 to 100 characters, no control characters, LR42a-6); `preferred_authentication_method` to phone methods. Other fields are refused.'
       x-source:
       - https://auth0.com/docs/oas/myaccount/myaccount-api-oas.json
       security:
@@ -237,7 +237,7 @@ paths:
     delete:
       operationId: DeleteAuthenticationMethod
       summary: Remove one of the user's authentication methods
-      description: Deleting the user's last way to sign in (the password of a database user without a passkey, or the only passkey of a user without a password) answers `409`.
+      description: Deleting the user's last way to sign in (the password of a database user without a passkey, or the only passkey of a user without a password) answers `409`. A password on a connection with password sign-in off, and a passkey while passkeys are unavailable to the user, do not count; one of several passkeys can always be deleted. The password of a linked identity cannot be deleted (`400`).
       x-source:
       - https://auth0.com/docs/oas/myaccount/myaccount-api-oas.json
       security:
@@ -267,7 +267,10 @@ paths:
         `auth_session` from the enrollment start, plus `otp_code` (TOTP, email,
         phone), `authn_response` (passkey, WebAuthn) or `new_password`
         (password). A password change runs the connection's whole password
-        policy, history and breached-password checks, like a reset.
+        policy, history and breached-password checks, like a reset. It applies
+        only to the user's own database identity, on a connection that stores
+        passwords here, has password sign-in on and is enabled for the
+        application; otherwise `400` `password_change_not_supported`.
       x-source:
       - https://auth0.com/docs/oas/myaccount/myaccount-api-oas.json
       - https://auth0.com/docs/manage-users/my-account-api
@@ -562,7 +565,7 @@ components:
     CorrelationId:
       name: x-correlation-id
       in: header
-      description: Echoed on the response; replaced by zeroauthy's request ID when absent or longer than 64 characters.
+      description: Echoed on the response; replaced by zeroauthy's request ID when absent, longer than 64 characters or not visible ASCII without spaces.
       schema:
         type: string
     MethodID:

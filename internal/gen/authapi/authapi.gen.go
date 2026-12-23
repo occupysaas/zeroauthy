@@ -1272,7 +1272,7 @@ type SignupRequest struct {
 	Nickname   *string `json:"nickname,omitempty"`
 	Password   string  `json:"password"`
 
-	// PhoneNumber E.164 phone number for connections with the phone_number attribute (Plan 34; enforced by Task 13).
+	// PhoneNumber E.164 phone number for connections with the phone_number attribute.
 	PhoneNumber *string `json:"phone_number,omitempty"`
 
 	// Picture An absolute https URL of at most 2000 characters.

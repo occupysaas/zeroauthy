@@ -28,7 +28,7 @@ you set `base_domain` and tenant `acme` is served at `acme.<base_domain>`
 The new tenant already has a database connection named
 `Username-Password-Authentication`.
 
-## 2. Create an application and enable the connection
+## 2. Create an application
 
 Switch to the `acme` tenant, open **Applications → Create application**, name it
 `My Web App` and choose **Regular web app**. On its **Settings** tab:
@@ -36,9 +36,11 @@ Switch to the `acme` tenant, open **Applications → Create application**, name 
 - **Allowed callback URLs:** `http://localhost:3000/callback`
 - **Allowed logout URLs:** `http://localhost:3000`
 
-Save. Then open the application's **Connections** tab and switch on
-`Username-Password-Authentication`. Until a connection is enabled, nobody can
-sign in to the application.
+Save. The application's **Connections** tab should show
+`Username-Password-Authentication` already on: a new application starts with
+every connection of the tenant enabled, unless the tenant flag
+`enable_client_connections` is off. Without a connection, nobody can sign in to
+the application.
 
 Note the **Domain** (`localhost:8443`), **Client ID** and **Client secret**
 from the Settings tab.

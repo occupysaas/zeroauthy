@@ -12,7 +12,7 @@ so the activation URL is never sent to a QR service.
 ## Configure zeroauthy
 
 Merge this into your seed (see [device flow](../../docs/device-flow.md) and
-[the example seed](../zeroauthy.yaml)). Use a tenant host reachable from
+[the example seed](../testing/seed.yaml)). Use a tenant host reachable from
 both the TV and the phone/browser:
 
 ```yaml
@@ -26,6 +26,7 @@ tenants:
         is_first_party: true
         token_endpoint_auth_method: none
         grant_types: ["urn:ietf:params:oauth:grant-type:device_code", refresh_token]
+        refresh_token: {rotation_type: rotating, expiration_type: expiring}
     connections:
       - name: Username-Password-Authentication
         enabled_clients: [living-room-tv]

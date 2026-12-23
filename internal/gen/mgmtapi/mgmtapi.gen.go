@@ -18758,7 +18758,7 @@ type TenantSettings struct {
 	// AcrValuesSupported Effective discovery values are intersected with the supported multi-factor context. Absent or null uses the supported default; an empty list disables it (D-0080).
 	AcrValuesSupported *[]string `json:"acr_values_supported,omitempty"`
 
-	// AllowOrganizationNameInAuthenticationApi Validated and stored only; not enforced in this milestone. See the tenant settings compatibility inventory for the follow-up owner.
+	// AllowOrganizationNameInAuthenticationApi Lets the Authentication API accept an organization name as well as its ID.
 	AllowOrganizationNameInAuthenticationApi *bool     `json:"allow_organization_name_in_authentication_api,omitempty"`
 	AllowedLogoutUrls                        *[]string `json:"allowed_logout_urls,omitempty"`
 
@@ -18777,13 +18777,13 @@ type TenantSettings struct {
 	// ClientIdMetadataDocumentSupported Accept a Client ID Metadata Document URL as `client_id` at `/authorize`, `/oauth/par` and `/oauth/token` (Plan 41b, D-0090).
 	ClientIdMetadataDocumentSupported *bool `json:"client_id_metadata_document_supported,omitempty"`
 
-	// CountryCodes Validated and stored only; not enforced in this milestone. See the tenant settings compatibility inventory for the follow-up owner.
+	// CountryCodes Allows or denies phone destinations by country, for passwordless SMS, phone MFA, phone verification and test sends.
 	CountryCodes *struct {
 		List *[]string                       `json:"list,omitempty"`
 		Mode *TenantSettingsCountryCodesMode `json:"mode,omitempty"`
 	} `json:"country_codes,omitempty"`
 
-	// CustomizeMfaInPostloginAction Validated and stored only; not enforced in this milestone. See the tenant settings compatibility inventory for the follow-up owner.
+	// CustomizeMfaInPostloginAction Lets post-login Actions customise MFA; without it those operations are refused.
 	CustomizeMfaInPostloginAction *bool   `json:"customize_mfa_in_postlogin_action,omitempty"`
 	DefaultAudience               *string `json:"default_audience,omitempty"`
 	DefaultDirectory              *string `json:"default_directory,omitempty"`
@@ -18820,7 +18820,7 @@ type TenantSettings struct {
 		Url         *string `json:"url,omitempty"`
 	} `json:"error_page,omitempty"`
 
-	// Flags Validated and stored only; not enforced in this milestone. See the tenant settings compatibility inventory for the follow-up owner.
+	// Flags Tenant feature flags. Most are stored only; the tenant settings guide lists those with an effect, such as enable_client_connections.
 	Flags *struct {
 		AllowChangingEnableSso             *bool `json:"allow_changing_enable_sso,omitempty"`
 		AllowLegacyDelegationGrantTypes    *bool `json:"allow_legacy_delegation_grant_types,omitempty"`
@@ -18887,7 +18887,7 @@ type TenantSettings struct {
 		RpLogoutEndSessionEndpointDiscovery *bool `json:"rp_logout_end_session_endpoint_discovery,omitempty"`
 	} `json:"oidc_logout,omitempty"`
 
-	// PhoneConsolidatedExperience Validated and stored only; not enforced in this milestone. See the tenant settings compatibility inventory for the follow-up owner.
+	// PhoneConsolidatedExperience Uses the tenant's phone provider and templates for MFA, passwordless SMS, phone verification and password reset.
 	PhoneConsolidatedExperience          *bool   `json:"phone_consolidated_experience,omitempty"`
 	PictureUrl                           *string `json:"picture_url,omitempty"`
 	PushedAuthorizationRequestsSupported *bool   `json:"pushed_authorization_requests_supported,omitempty"`
@@ -18993,7 +18993,7 @@ type TenantSettingsPatch struct {
 	// AcrValuesSupported Effective discovery values are intersected with the supported multi-factor context. Absent or null uses the supported default; an empty list disables it (D-0080).
 	AcrValuesSupported *[]string `json:"acr_values_supported,omitempty"`
 
-	// AllowOrganizationNameInAuthenticationApi Validated and stored only; not enforced in this milestone. See the tenant settings compatibility inventory for the follow-up owner.
+	// AllowOrganizationNameInAuthenticationApi Lets the Authentication API accept an organization name as well as its ID.
 	AllowOrganizationNameInAuthenticationApi *bool     `json:"allow_organization_name_in_authentication_api,omitempty"`
 	AllowedLogoutUrls                        *[]string `json:"allowed_logout_urls,omitempty"`
 
@@ -19012,13 +19012,13 @@ type TenantSettingsPatch struct {
 	// ClientIdMetadataDocumentSupported Accept a Client ID Metadata Document URL as `client_id` at `/authorize`, `/oauth/par` and `/oauth/token` (Plan 41b, D-0090).
 	ClientIdMetadataDocumentSupported *bool `json:"client_id_metadata_document_supported,omitempty"`
 
-	// CountryCodes Validated and stored only; not enforced in this milestone. See the tenant settings compatibility inventory for the follow-up owner.
+	// CountryCodes Allows or denies phone destinations by country, for passwordless SMS, phone MFA, phone verification and test sends.
 	CountryCodes *struct {
 		List *[]string                            `json:"list,omitempty"`
 		Mode *TenantSettingsPatchCountryCodesMode `json:"mode,omitempty"`
 	} `json:"country_codes,omitempty"`
 
-	// CustomizeMfaInPostloginAction Validated and stored only; not enforced in this milestone. See the tenant settings compatibility inventory for the follow-up owner.
+	// CustomizeMfaInPostloginAction Lets post-login Actions customise MFA; without it those operations are refused.
 	CustomizeMfaInPostloginAction *bool   `json:"customize_mfa_in_postlogin_action,omitempty"`
 	DefaultAudience               *string `json:"default_audience,omitempty"`
 	DefaultDirectory              *string `json:"default_directory,omitempty"`
@@ -19058,7 +19058,7 @@ type TenantSettingsPatch struct {
 		Url         *string `json:"url,omitempty"`
 	} `json:"error_page,omitempty"`
 
-	// Flags Validated and stored only; not enforced in this milestone. See the tenant settings compatibility inventory for the follow-up owner.
+	// Flags Tenant feature flags. Most are stored only; the tenant settings guide lists those with an effect, such as enable_client_connections.
 	Flags *struct {
 		AllowChangingEnableSso             *bool `json:"allow_changing_enable_sso,omitempty"`
 		AllowLegacyDelegationGrantTypes    *bool `json:"allow_legacy_delegation_grant_types,omitempty"`
@@ -19131,7 +19131,7 @@ type TenantSettingsPatch struct {
 		RpLogoutEndSessionEndpointDiscovery *bool `json:"rp_logout_end_session_endpoint_discovery,omitempty"`
 	} `json:"oidc_logout,omitempty"`
 
-	// PhoneConsolidatedExperience Validated and stored only; not enforced in this milestone. See the tenant settings compatibility inventory for the follow-up owner.
+	// PhoneConsolidatedExperience Uses the tenant's phone provider and templates for MFA, passwordless SMS, phone verification and password reset.
 	PhoneConsolidatedExperience          *bool   `json:"phone_consolidated_experience,omitempty"`
 	PictureUrl                           *string `json:"picture_url,omitempty"`
 	PushedAuthorizationRequestsSupported *bool   `json:"pushed_authorization_requests_supported,omitempty"`
