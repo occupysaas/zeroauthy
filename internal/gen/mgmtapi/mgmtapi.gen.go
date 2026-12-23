@@ -10274,16 +10274,16 @@ type AculClientMetadata map[string]any
 // AculConfigs Array of screen configurations to update
 type AculConfigs = []struct {
 	// ContextConfiguration Context values to make available
-	ContextConfiguration *AculContextConfiguration `json:"context_configuration"`
+	ContextConfiguration *AculContextConfiguration `json:"context_configuration,omitempty"`
 
 	// DefaultHeadTagsDisabled Override Universal Login default head tags
-	DefaultHeadTagsDisabled *bool `json:"default_head_tags_disabled"`
+	DefaultHeadTagsDisabled *bool `json:"default_head_tags_disabled,omitempty"`
 
 	// Filters Optional filters to apply rendering rules to specific entities
-	Filters *AculFilters `json:"filters"`
+	Filters *AculFilters `json:"filters,omitempty"`
 
 	// HeadTags An array of head tags
-	HeadTags *[]AculHeadTag `json:"head_tags"`
+	HeadTags *[]AculHeadTag `json:"head_tags,omitempty"`
 
 	// Prompt Name of the prompt
 	Prompt PromptGroupNameEnum `json:"prompt"`
@@ -10295,7 +10295,7 @@ type AculConfigs = []struct {
 	Screen ScreenGroupNameEnum `json:"screen"`
 
 	// UsePageTemplate Use page template with ACUL
-	UsePageTemplate *bool `json:"use_page_template"`
+	UsePageTemplate *bool `json:"use_page_template,omitempty"`
 }
 
 // AculContextConfiguration Context values to make available
@@ -10752,7 +10752,7 @@ type Client struct {
 	// JWT; it requires `token_endpoint_auth_method` null. `null` reverts to
 	// `token_endpoint_auth_method`. `tls_client_auth` and
 	// `self_signed_tls_client_auth` are refused with 400.
-	ClientAuthenticationMethods *ClientAuthenticationMethods `json:"client_authentication_methods"`
+	ClientAuthenticationMethods *ClientAuthenticationMethods `json:"client_authentication_methods,omitempty"`
 	ClientId                    string                       `json:"client_id"`
 	ClientMetadata              *map[string]string           `json:"client_metadata,omitempty"`
 
@@ -10813,10 +10813,10 @@ type Client struct {
 	// google-oauth2 or facebook connection.
 	NativeSocialLogin *NativeSocialLogin   `json:"native_social_login,omitempty"`
 	OidcConformant    ClientOidcConformant `json:"oidc_conformant"`
-	OidcLogout        *ClientOIDCLogout    `json:"oidc_logout"`
+	OidcLogout        *ClientOIDCLogout    `json:"oidc_logout,omitempty"`
 
 	// OidcSupport OIDC and scope restrictions. Null restores OIDC with all scopes. allow_all_scopes and allowed_scopes cannot both be supplied (D-0080).
-	OidcSupport *ClientOIDCSupport `json:"oidc_support"`
+	OidcSupport *ClientOIDCSupport `json:"oidc_support,omitempty"`
 
 	// OrganizationDiscoveryMethods Left out when unset.
 	OrganizationDiscoveryMethods *[]ClientOrganizationDiscoveryMethods `json:"organization_discovery_methods,omitempty"`
@@ -10845,10 +10845,10 @@ type Client struct {
 	TokenEndpointAuthMethod *TokenEndpointAuthMethod `json:"token_endpoint_auth_method"`
 
 	// TokenExchange Only first-party, OIDC-conformant applications may set it (LR35-6, C5).
-	TokenExchange *ClientTokenExchange `json:"token_exchange"`
+	TokenExchange *ClientTokenExchange `json:"token_exchange,omitempty"`
 
 	// TokenQuota Application or organization quota for the client-credentials grant. Null removes the override.
-	TokenQuota *IITokenQuota `json:"token_quota"`
+	TokenQuota *IITokenQuota `json:"token_quota,omitempty"`
 	WebOrigins []string      `json:"web_origins"`
 }
 
@@ -10987,8 +10987,8 @@ type ClientAddonWSFed map[string]any
 // (WS-Fed Web App, Plan 37b) are supported; any other add-on key is
 // refused with `400`. `null` removes an add-on.
 type ClientAddons struct {
-	Samlp *ClientAddonSAML  `json:"samlp"`
-	Wsfed *ClientAddonWSFed `json:"wsfed"`
+	Samlp *ClientAddonSAML  `json:"samlp,omitempty"`
+	Wsfed *ClientAddonWSFed `json:"wsfed,omitempty"`
 }
 
 // ClientAuthenticationMethods `private_key_jwt` makes the application authenticate with a signed
@@ -11060,7 +11060,7 @@ type ClientCreate struct {
 	// JWT; it requires `token_endpoint_auth_method` null. `null` reverts to
 	// `token_endpoint_auth_method`. `tls_client_auth` and
 	// `self_signed_tls_client_auth` are refused with 400.
-	ClientAuthenticationMethods *ClientAuthenticationMethods `json:"client_authentication_methods"`
+	ClientAuthenticationMethods *ClientAuthenticationMethods `json:"client_authentication_methods,omitempty"`
 
 	// ClientMetadata Public application metadata used by ACUL filters.
 	ClientMetadata *map[string]string `json:"client_metadata,omitempty"`
@@ -11117,7 +11117,7 @@ type ClientCreate struct {
 	Mobile *ClientMobile `json:"mobile,omitempty"`
 
 	// MyOrganizationConfiguration The My Organization API settings of this application (Plan 42b, Early Access); `null` removes them.
-	MyOrganizationConfiguration *ClientMyOrganizationConfiguration `json:"my_organization_configuration"`
+	MyOrganizationConfiguration *ClientMyOrganizationConfiguration `json:"my_organization_configuration,omitempty"`
 
 	// Name The application's name.
 	Name string `json:"name"`
@@ -11131,21 +11131,21 @@ type ClientCreate struct {
 
 	// OidcConformant zeroauthy is always OIDC-conformant; `false` is refused.
 	OidcConformant *bool             `json:"oidc_conformant,omitempty"`
-	OidcLogout     *ClientOIDCLogout `json:"oidc_logout"`
+	OidcLogout     *ClientOIDCLogout `json:"oidc_logout,omitempty"`
 
 	// OidcSupport OIDC and scope restrictions. Null restores OIDC with all scopes. allow_all_scopes and allowed_scopes cannot both be supplied (D-0080).
-	OidcSupport *ClientOIDCSupport `json:"oidc_support"`
+	OidcSupport *ClientOIDCSupport `json:"oidc_support,omitempty"`
 
 	// OrganizationDiscoveryMethods How the organization prompt finds the organization (Early Access
 	// upstream). Only with `organization_require_behavior`
 	// `pre_login_prompt`; null unsets it. Stored; the prompt always asks
 	// for the organization name until email discovery exists (D-0055).
-	OrganizationDiscoveryMethods *[]ClientCreateOrganizationDiscoveryMethods `json:"organization_discovery_methods"`
+	OrganizationDiscoveryMethods *[]ClientCreateOrganizationDiscoveryMethods `json:"organization_discovery_methods,omitempty"`
 
 	// OrganizationRequireBehavior What happens when a login names no organization: `no_prompt` (the
 	// default when unset), `pre_login_prompt` or `post_login_prompt`.
 	// null unsets it.
-	OrganizationRequireBehavior *ClientCreateOrganizationRequireBehavior `json:"organization_require_behavior"`
+	OrganizationRequireBehavior *ClientCreateOrganizationRequireBehavior `json:"organization_require_behavior,omitempty"`
 
 	// OrganizationUsage Whether the application logs users in through organizations:
 	// `deny` (the default when unset), `allow` or `require`. null unsets
@@ -11153,7 +11153,7 @@ type ClientCreate struct {
 	// password-realm or device_code (D-0055). A value other than `deny`
 	// is 501 `organizations_unavailable` when the storage plugin lacks
 	// Organizations.
-	OrganizationUsage *ClientCreateOrganizationUsage `json:"organization_usage"`
+	OrganizationUsage *ClientCreateOrganizationUsage `json:"organization_usage,omitempty"`
 	RedirectionPolicy *ClientCreateRedirectionPolicy `json:"redirection_policy,omitempty"`
 
 	// RefreshToken The refresh tokens the application receives.
@@ -11167,7 +11167,7 @@ type ClientCreate struct {
 	SignedRequestObject *SignedRequestObject `json:"signed_request_object,omitempty"`
 
 	// SkipNonVerifiableCallbackUriConfirmationPrompt Overrides the tenant's setting; null inherits it.
-	SkipNonVerifiableCallbackUriConfirmationPrompt *bool `json:"skip_non_verifiable_callback_uri_confirmation_prompt"`
+	SkipNonVerifiableCallbackUriConfirmationPrompt *bool `json:"skip_non_verifiable_callback_uri_confirmation_prompt,omitempty"`
 
 	// Sso Accepted and ignored.
 	Sso any `json:"sso,omitempty"`
@@ -11181,13 +11181,13 @@ type ClientCreate struct {
 	// TokenEndpointAuthMethod How the application authenticates at `/oauth/token`. `null` is
 	// accepted only together with `client_authentication_methods`
 	// `private_key_jwt` (D-0063, C4).
-	TokenEndpointAuthMethod *TokenEndpointAuthMethod `json:"token_endpoint_auth_method"`
+	TokenEndpointAuthMethod *TokenEndpointAuthMethod `json:"token_endpoint_auth_method,omitempty"`
 
 	// TokenExchange Only first-party, OIDC-conformant applications may set it (LR35-6, C5).
-	TokenExchange *ClientTokenExchange `json:"token_exchange"`
+	TokenExchange *ClientTokenExchange `json:"token_exchange,omitempty"`
 
 	// TokenQuota Application or organization quota for the client-credentials grant. Null removes the override.
-	TokenQuota *IITokenQuota `json:"token_quota"`
+	TokenQuota *IITokenQuota `json:"token_quota,omitempty"`
 
 	// WebOrigins Origins allowed for web message and silent authentication.
 	WebOrigins *[]string `json:"web_origins,omitempty"`
@@ -11285,7 +11285,7 @@ type ClientCredentialType string
 
 // ClientCredentialUpdate Only `expires_at` changes; null removes the expiry.
 type ClientCredentialUpdate struct {
-	ExpiresAt *time.Time `json:"expires_at"`
+	ExpiresAt *time.Time `json:"expires_at,omitempty"`
 }
 
 // ClientGrant An application's access to an API, including organization policy (D-0056).
@@ -11556,7 +11556,7 @@ type ClientSettings struct {
 	// JWT; it requires `token_endpoint_auth_method` null. `null` reverts to
 	// `token_endpoint_auth_method`. `tls_client_auth` and
 	// `self_signed_tls_client_auth` are refused with 400.
-	ClientAuthenticationMethods *ClientAuthenticationMethods `json:"client_authentication_methods"`
+	ClientAuthenticationMethods *ClientAuthenticationMethods `json:"client_authentication_methods,omitempty"`
 
 	// ClientMetadata Public application metadata used by ACUL filters.
 	ClientMetadata *map[string]string `json:"client_metadata,omitempty"`
@@ -11610,7 +11610,7 @@ type ClientSettings struct {
 	Mobile *ClientMobile `json:"mobile,omitempty"`
 
 	// MyOrganizationConfiguration The My Organization API settings of this application (Plan 42b, Early Access); `null` removes them.
-	MyOrganizationConfiguration *ClientMyOrganizationConfiguration `json:"my_organization_configuration"`
+	MyOrganizationConfiguration *ClientMyOrganizationConfiguration `json:"my_organization_configuration,omitempty"`
 
 	// Name The application's name.
 	Name *string `json:"name,omitempty"`
@@ -11624,21 +11624,21 @@ type ClientSettings struct {
 
 	// OidcConformant zeroauthy is always OIDC-conformant; `false` is refused.
 	OidcConformant *bool             `json:"oidc_conformant,omitempty"`
-	OidcLogout     *ClientOIDCLogout `json:"oidc_logout"`
+	OidcLogout     *ClientOIDCLogout `json:"oidc_logout,omitempty"`
 
 	// OidcSupport OIDC and scope restrictions. Null restores OIDC with all scopes. allow_all_scopes and allowed_scopes cannot both be supplied (D-0080).
-	OidcSupport *ClientOIDCSupport `json:"oidc_support"`
+	OidcSupport *ClientOIDCSupport `json:"oidc_support,omitempty"`
 
 	// OrganizationDiscoveryMethods How the organization prompt finds the organization (Early Access
 	// upstream). Only with `organization_require_behavior`
 	// `pre_login_prompt`; null unsets it. Stored; the prompt always asks
 	// for the organization name until email discovery exists (D-0055).
-	OrganizationDiscoveryMethods *[]ClientSettingsOrganizationDiscoveryMethods `json:"organization_discovery_methods"`
+	OrganizationDiscoveryMethods *[]ClientSettingsOrganizationDiscoveryMethods `json:"organization_discovery_methods,omitempty"`
 
 	// OrganizationRequireBehavior What happens when a login names no organization: `no_prompt` (the
 	// default when unset), `pre_login_prompt` or `post_login_prompt`.
 	// null unsets it.
-	OrganizationRequireBehavior *ClientSettingsOrganizationRequireBehavior `json:"organization_require_behavior"`
+	OrganizationRequireBehavior *ClientSettingsOrganizationRequireBehavior `json:"organization_require_behavior,omitempty"`
 
 	// OrganizationUsage Whether the application logs users in through organizations:
 	// `deny` (the default when unset), `allow` or `require`. null unsets
@@ -11646,7 +11646,7 @@ type ClientSettings struct {
 	// password-realm or device_code (D-0055). A value other than `deny`
 	// is 501 `organizations_unavailable` when the storage plugin lacks
 	// Organizations.
-	OrganizationUsage *ClientSettingsOrganizationUsage `json:"organization_usage"`
+	OrganizationUsage *ClientSettingsOrganizationUsage `json:"organization_usage,omitempty"`
 	RedirectionPolicy *ClientSettingsRedirectionPolicy `json:"redirection_policy,omitempty"`
 
 	// RefreshToken The refresh tokens the application receives.
@@ -11660,7 +11660,7 @@ type ClientSettings struct {
 	SignedRequestObject *SignedRequestObject `json:"signed_request_object,omitempty"`
 
 	// SkipNonVerifiableCallbackUriConfirmationPrompt Overrides the tenant's setting; null inherits it.
-	SkipNonVerifiableCallbackUriConfirmationPrompt *bool `json:"skip_non_verifiable_callback_uri_confirmation_prompt"`
+	SkipNonVerifiableCallbackUriConfirmationPrompt *bool `json:"skip_non_verifiable_callback_uri_confirmation_prompt,omitempty"`
 
 	// Sso Accepted and ignored.
 	Sso any `json:"sso,omitempty"`
@@ -11671,13 +11671,13 @@ type ClientSettings struct {
 	// TokenEndpointAuthMethod How the application authenticates at `/oauth/token`. `null` is
 	// accepted only together with `client_authentication_methods`
 	// `private_key_jwt` (D-0063, C4).
-	TokenEndpointAuthMethod *TokenEndpointAuthMethod `json:"token_endpoint_auth_method"`
+	TokenEndpointAuthMethod *TokenEndpointAuthMethod `json:"token_endpoint_auth_method,omitempty"`
 
 	// TokenExchange Only first-party, OIDC-conformant applications may set it (LR35-6, C5).
-	TokenExchange *ClientTokenExchange `json:"token_exchange"`
+	TokenExchange *ClientTokenExchange `json:"token_exchange,omitempty"`
 
 	// TokenQuota Application or organization quota for the client-credentials grant. Null removes the override.
-	TokenQuota *IITokenQuota `json:"token_quota"`
+	TokenQuota *IITokenQuota `json:"token_quota,omitempty"`
 
 	// WebOrigins Origins allowed for web message and silent authentication.
 	WebOrigins *[]string `json:"web_origins,omitempty"`
@@ -11755,7 +11755,7 @@ type ClientUpdate struct {
 	// JWT; it requires `token_endpoint_auth_method` null. `null` reverts to
 	// `token_endpoint_auth_method`. `tls_client_auth` and
 	// `self_signed_tls_client_auth` are refused with 400.
-	ClientAuthenticationMethods *ClientAuthenticationMethods `json:"client_authentication_methods"`
+	ClientAuthenticationMethods *ClientAuthenticationMethods `json:"client_authentication_methods,omitempty"`
 
 	// ClientMetadata Public application metadata used by ACUL filters.
 	ClientMetadata *map[string]string `json:"client_metadata,omitempty"`
@@ -11810,7 +11810,7 @@ type ClientUpdate struct {
 	Mobile *ClientMobile `json:"mobile,omitempty"`
 
 	// MyOrganizationConfiguration The My Organization API settings of this application (Plan 42b, Early Access); `null` removes them.
-	MyOrganizationConfiguration *ClientMyOrganizationConfiguration `json:"my_organization_configuration"`
+	MyOrganizationConfiguration *ClientMyOrganizationConfiguration `json:"my_organization_configuration,omitempty"`
 
 	// Name The application's name.
 	Name *string `json:"name,omitempty"`
@@ -11824,21 +11824,21 @@ type ClientUpdate struct {
 
 	// OidcConformant zeroauthy is always OIDC-conformant; `false` is refused.
 	OidcConformant *bool             `json:"oidc_conformant,omitempty"`
-	OidcLogout     *ClientOIDCLogout `json:"oidc_logout"`
+	OidcLogout     *ClientOIDCLogout `json:"oidc_logout,omitempty"`
 
 	// OidcSupport OIDC and scope restrictions. Null restores OIDC with all scopes. allow_all_scopes and allowed_scopes cannot both be supplied (D-0080).
-	OidcSupport *ClientOIDCSupport `json:"oidc_support"`
+	OidcSupport *ClientOIDCSupport `json:"oidc_support,omitempty"`
 
 	// OrganizationDiscoveryMethods How the organization prompt finds the organization (Early Access
 	// upstream). Only with `organization_require_behavior`
 	// `pre_login_prompt`; null unsets it. Stored; the prompt always asks
 	// for the organization name until email discovery exists (D-0055).
-	OrganizationDiscoveryMethods *[]ClientUpdateOrganizationDiscoveryMethods `json:"organization_discovery_methods"`
+	OrganizationDiscoveryMethods *[]ClientUpdateOrganizationDiscoveryMethods `json:"organization_discovery_methods,omitempty"`
 
 	// OrganizationRequireBehavior What happens when a login names no organization: `no_prompt` (the
 	// default when unset), `pre_login_prompt` or `post_login_prompt`.
 	// null unsets it.
-	OrganizationRequireBehavior *ClientUpdateOrganizationRequireBehavior `json:"organization_require_behavior"`
+	OrganizationRequireBehavior *ClientUpdateOrganizationRequireBehavior `json:"organization_require_behavior,omitempty"`
 
 	// OrganizationUsage Whether the application logs users in through organizations:
 	// `deny` (the default when unset), `allow` or `require`. null unsets
@@ -11846,7 +11846,7 @@ type ClientUpdate struct {
 	// password-realm or device_code (D-0055). A value other than `deny`
 	// is 501 `organizations_unavailable` when the storage plugin lacks
 	// Organizations.
-	OrganizationUsage *ClientUpdateOrganizationUsage `json:"organization_usage"`
+	OrganizationUsage *ClientUpdateOrganizationUsage `json:"organization_usage,omitempty"`
 	RedirectionPolicy *ClientUpdateRedirectionPolicy `json:"redirection_policy,omitempty"`
 
 	// RefreshToken The refresh tokens the application receives.
@@ -11860,7 +11860,7 @@ type ClientUpdate struct {
 	SignedRequestObject *SignedRequestObject `json:"signed_request_object,omitempty"`
 
 	// SkipNonVerifiableCallbackUriConfirmationPrompt Overrides the tenant's setting; null inherits it.
-	SkipNonVerifiableCallbackUriConfirmationPrompt *bool `json:"skip_non_verifiable_callback_uri_confirmation_prompt"`
+	SkipNonVerifiableCallbackUriConfirmationPrompt *bool `json:"skip_non_verifiable_callback_uri_confirmation_prompt,omitempty"`
 
 	// Sso Accepted and ignored.
 	Sso any `json:"sso,omitempty"`
@@ -11872,13 +11872,13 @@ type ClientUpdate struct {
 	// TokenEndpointAuthMethod How the application authenticates at `/oauth/token`. `null` is
 	// accepted only together with `client_authentication_methods`
 	// `private_key_jwt` (D-0063, C4).
-	TokenEndpointAuthMethod *TokenEndpointAuthMethod `json:"token_endpoint_auth_method"`
+	TokenEndpointAuthMethod *TokenEndpointAuthMethod `json:"token_endpoint_auth_method,omitempty"`
 
 	// TokenExchange Only first-party, OIDC-conformant applications may set it (LR35-6, C5).
-	TokenExchange *ClientTokenExchange `json:"token_exchange"`
+	TokenExchange *ClientTokenExchange `json:"token_exchange,omitempty"`
 
 	// TokenQuota Application or organization quota for the client-credentials grant. Null removes the override.
-	TokenQuota *IITokenQuota `json:"token_quota"`
+	TokenQuota *IITokenQuota `json:"token_quota,omitempty"`
 
 	// WebOrigins Origins allowed for web message and silent authentication.
 	WebOrigins *[]string `json:"web_origins,omitempty"`
@@ -13017,7 +13017,7 @@ type ConnectionOptionsSMS struct {
 	DisableSignup         *bool                                       `json:"disable_signup,omitempty"`
 	ForwardReqInfo        *bool                                       `json:"forward_req_info,omitempty"`
 	From                  *string                                     `json:"from,omitempty"`
-	GatewayAuthentication *ConnectionOptionsSMS_GatewayAuthentication `json:"gateway_authentication"`
+	GatewayAuthentication *ConnectionOptionsSMS_GatewayAuthentication `json:"gateway_authentication,omitempty"`
 	GatewayUrl            *string                                     `json:"gateway_url,omitempty"`
 	MessagingServiceSid   *string                                     `json:"messaging_service_sid,omitempty"`
 	Name                  *string                                     `json:"name,omitempty"`
@@ -13338,10 +13338,10 @@ type ConnectionProfileProvisioningScimTokenScopes = []ConnectionProfileProvision
 // ConnectionProfileProvisioningScimTokens SCIM token settings for connections created from this profile.
 type ConnectionProfileProvisioningScimTokens struct {
 	// DefaultExpiry The default SCIM token expiry, in seconds. `null` means the token never expires by default.
-	DefaultExpiry *ConnectionProfileProvisioningScimTokenDefaultExpiry `json:"default_expiry"`
+	DefaultExpiry *ConnectionProfileProvisioningScimTokenDefaultExpiry `json:"default_expiry,omitempty"`
 
 	// MaxAllowedExpiry The maximum SCIM token expiry, in seconds. `null` means there is no maximum.
-	MaxAllowedExpiry *ConnectionProfileProvisioningScimTokenMaxAllowedExpiry `json:"max_allowed_expiry"`
+	MaxAllowedExpiry *ConnectionProfileProvisioningScimTokenMaxAllowedExpiry `json:"max_allowed_expiry,omitempty"`
 
 	// Scopes The scopes granted to SCIM tokens.
 	Scopes ConnectionProfileProvisioningScimTokenScopes `json:"scopes"`
@@ -13653,10 +13653,10 @@ type CreateEncryptionKeyResponseContent struct {
 	Kid string `json:"kid"`
 
 	// ParentKid ID of parent wrapping key
-	ParentKid *string `json:"parent_kid"`
+	ParentKid *string `json:"parent_kid,omitempty"`
 
 	// PublicKey Public key in PEM format
-	PublicKey *string `json:"public_key"`
+	PublicKey *string `json:"public_key,omitempty"`
 
 	// State Key state
 	State EncryptionKeyState `json:"state"`
@@ -14162,10 +14162,10 @@ type EncryptionKey struct {
 	Kid string `json:"kid"`
 
 	// ParentKid ID of parent wrapping key
-	ParentKid *string `json:"parent_kid"`
+	ParentKid *string `json:"parent_kid,omitempty"`
 
 	// PublicKey Public key in PEM format
-	PublicKey *string `json:"public_key"`
+	PublicKey *string `json:"public_key,omitempty"`
 
 	// State Key state
 	State EncryptionKeyState `json:"state"`
@@ -14558,16 +14558,16 @@ type EventsUpdateEventStreamResponseContent struct {
 // GetAculResponseContent defines model for GetAculResponseContent.
 type GetAculResponseContent struct {
 	// ContextConfiguration Context values to make available
-	ContextConfiguration *AculContextConfiguration `json:"context_configuration"`
+	ContextConfiguration *AculContextConfiguration `json:"context_configuration,omitempty"`
 
 	// DefaultHeadTagsDisabled Override Universal Login default head tags
-	DefaultHeadTagsDisabled *bool `json:"default_head_tags_disabled"`
+	DefaultHeadTagsDisabled *bool `json:"default_head_tags_disabled,omitempty"`
 
 	// Filters Optional filters to apply rendering rules to specific entities
-	Filters *AculFilters `json:"filters"`
+	Filters *AculFilters `json:"filters,omitempty"`
 
 	// HeadTags An array of head tags
-	HeadTags *[]AculHeadTag `json:"head_tags"`
+	HeadTags *[]AculHeadTag `json:"head_tags,omitempty"`
 
 	// Prompt Name of the prompt
 	Prompt *string `json:"prompt,omitempty"`
@@ -14582,7 +14582,7 @@ type GetAculResponseContent struct {
 	Tenant *string `json:"tenant,omitempty"`
 
 	// UsePageTemplate Use page template with ACUL
-	UsePageTemplate      *bool          `json:"use_page_template"`
+	UsePageTemplate      *bool          `json:"use_page_template,omitempty"`
 	AdditionalProperties map[string]any `json:"-"`
 }
 
@@ -14679,10 +14679,10 @@ type GetEncryptionKeyResponseContent struct {
 	Kid string `json:"kid"`
 
 	// ParentKid ID of parent wrapping key
-	ParentKid *string `json:"parent_kid"`
+	ParentKid *string `json:"parent_kid,omitempty"`
 
 	// PublicKey Public key in PEM format
-	PublicKey *string `json:"public_key"`
+	PublicKey *string `json:"public_key,omitempty"`
 
 	// State Key state
 	State EncryptionKeyState `json:"state"`
@@ -15046,7 +15046,7 @@ type IIOrganization struct {
 	ThirdPartyClientAccess *IIOrganizationThirdPartyClientAccessEnum `json:"third_party_client_access,omitempty"`
 
 	// TokenQuota Application or organization quota for the client-credentials grant. Null removes the override.
-	TokenQuota           *IITokenQuota  `json:"token_quota"`
+	TokenQuota           *IITokenQuota  `json:"token_quota,omitempty"`
 	AdditionalProperties map[string]any `json:"-"`
 }
 
@@ -15157,7 +15157,7 @@ type IISearchOrganization struct {
 	ThirdPartyClientAccess *IIOrganizationThirdPartyClientAccessEnum `json:"third_party_client_access,omitempty"`
 
 	// TokenQuota Application or organization quota for the client-credentials grant. Null removes the override.
-	TokenQuota           *IITokenQuota  `json:"token_quota"`
+	TokenQuota           *IITokenQuota  `json:"token_quota,omitempty"`
 	AdditionalProperties map[string]any `json:"-"`
 }
 
@@ -15267,10 +15267,10 @@ type ImportEncryptionKeyResponseContent struct {
 	Kid string `json:"kid"`
 
 	// ParentKid ID of parent wrapping key
-	ParentKid *string `json:"parent_kid"`
+	ParentKid *string `json:"parent_kid,omitempty"`
 
 	// PublicKey Public key in PEM format
-	PublicKey *string `json:"public_key"`
+	PublicKey *string `json:"public_key,omitempty"`
 
 	// State Key state
 	State EncryptionKeyState `json:"state"`
@@ -15377,16 +15377,16 @@ type ListAculsResponseContent0 = []ListAculsResponseContentItem
 // ListAculsResponseContentItem defines model for ListAculsResponseContentItem.
 type ListAculsResponseContentItem struct {
 	// ContextConfiguration Context values to make available
-	ContextConfiguration *AculContextConfiguration `json:"context_configuration"`
+	ContextConfiguration *AculContextConfiguration `json:"context_configuration,omitempty"`
 
 	// DefaultHeadTagsDisabled Override Universal Login default head tags
-	DefaultHeadTagsDisabled *bool `json:"default_head_tags_disabled"`
+	DefaultHeadTagsDisabled *bool `json:"default_head_tags_disabled,omitempty"`
 
 	// Filters Optional filters to apply rendering rules to specific entities
-	Filters *AculFilters `json:"filters"`
+	Filters *AculFilters `json:"filters,omitempty"`
 
 	// HeadTags An array of head tags
-	HeadTags *[]AculHeadTag `json:"head_tags"`
+	HeadTags *[]AculHeadTag `json:"head_tags,omitempty"`
 
 	// Prompt Name of the prompt
 	Prompt *string `json:"prompt,omitempty"`
@@ -15401,7 +15401,7 @@ type ListAculsResponseContentItem struct {
 	Tenant *string `json:"tenant,omitempty"`
 
 	// UsePageTemplate Use page template with ACUL
-	UsePageTemplate      *bool          `json:"use_page_template"`
+	UsePageTemplate      *bool          `json:"use_page_template,omitempty"`
 	AdditionalProperties map[string]any `json:"-"`
 }
 
@@ -16530,9 +16530,9 @@ type MFAGetGuardianFactorsPhoneMessageTypesResponseMessageTypes string
 
 // MFAGetGuardianFactorsPhoneProvidersTwilioResponse defines model for MFAGetGuardianFactorsPhoneProvidersTwilioResponse.
 type MFAGetGuardianFactorsPhoneProvidersTwilioResponse struct {
-	From                *string `json:"from"`
-	MessagingServiceSid *string `json:"messaging_service_sid"`
-	Sid                 *string `json:"sid"`
+	From                *string `json:"from,omitempty"`
+	MessagingServiceSid *string `json:"messaging_service_sid,omitempty"`
+	Sid                 *string `json:"sid,omitempty"`
 }
 
 // MFAGetGuardianFactorsPhoneSelectedProviderResponse defines model for MFAGetGuardianFactorsPhoneSelectedProviderResponse.
@@ -16557,17 +16557,17 @@ type MFAGetGuardianFactorsPhoneTemplatesResponse struct {
 
 // MFAGetGuardianFactorsPushNotificationProvidersApnsResponse defines model for MFAGetGuardianFactorsPushNotificationProvidersApnsResponse.
 type MFAGetGuardianFactorsPushNotificationProvidersApnsResponse struct {
-	BundleId *string `json:"bundle_id"`
+	BundleId *string `json:"bundle_id,omitempty"`
 	Enabled  *bool   `json:"enabled,omitempty"`
 	Sandbox  *bool   `json:"sandbox,omitempty"`
 }
 
 // MFAGetGuardianFactorsPushNotificationProvidersSnsResponse defines model for MFAGetGuardianFactorsPushNotificationProvidersSnsResponse.
 type MFAGetGuardianFactorsPushNotificationProvidersSnsResponse struct {
-	AwsAccessKeyId                *string `json:"aws_access_key_id"`
-	AwsRegion                     *string `json:"aws_region"`
-	SnsApnsPlatformApplicationArn *string `json:"sns_apns_platform_application_arn"`
-	SnsGcmPlatformApplicationArn  *string `json:"sns_gcm_platform_application_arn"`
+	AwsAccessKeyId                *string `json:"aws_access_key_id,omitempty"`
+	AwsRegion                     *string `json:"aws_region,omitempty"`
+	SnsApnsPlatformApplicationArn *string `json:"sns_apns_platform_application_arn,omitempty"`
+	SnsGcmPlatformApplicationArn  *string `json:"sns_gcm_platform_application_arn,omitempty"`
 }
 
 // MFAGetGuardianFactorsPushNotificationSelectedProviderResponse defines model for MFAGetGuardianFactorsPushNotificationSelectedProviderResponse.
@@ -16598,9 +16598,9 @@ type MFAGetGuardianFactorsResponse_Settings struct {
 
 // MFAGetGuardianFactorsSmsProvidersTwilioResponse defines model for MFAGetGuardianFactorsSmsProvidersTwilioResponse.
 type MFAGetGuardianFactorsSmsProvidersTwilioResponse struct {
-	From                *string `json:"from"`
-	MessagingServiceSid *string `json:"messaging_service_sid"`
-	Sid                 *string `json:"sid"`
+	From                *string `json:"from,omitempty"`
+	MessagingServiceSid *string `json:"messaging_service_sid,omitempty"`
+	Sid                 *string `json:"sid,omitempty"`
 }
 
 // MFAGetGuardianFactorsSmsSelectedProviderResponse defines model for MFAGetGuardianFactorsSmsSelectedProviderResponse.
@@ -16752,17 +16752,17 @@ type MFASetGuardianFactorsPhoneMessageTypesResponseMessageTypes string
 
 // MFASetGuardianFactorsPhoneProvidersTwilioRequest defines model for MFASetGuardianFactorsPhoneProvidersTwilioRequest.
 type MFASetGuardianFactorsPhoneProvidersTwilioRequest struct {
-	AuthToken           *string `json:"auth_token"`
-	From                *string `json:"from"`
-	MessagingServiceSid *string `json:"messaging_service_sid"`
-	Sid                 *string `json:"sid"`
+	AuthToken           *string `json:"auth_token,omitempty"`
+	From                *string `json:"from,omitempty"`
+	MessagingServiceSid *string `json:"messaging_service_sid,omitempty"`
+	Sid                 *string `json:"sid,omitempty"`
 }
 
 // MFASetGuardianFactorsPhoneProvidersTwilioResponse defines model for MFASetGuardianFactorsPhoneProvidersTwilioResponse.
 type MFASetGuardianFactorsPhoneProvidersTwilioResponse struct {
-	From                *string `json:"from"`
-	MessagingServiceSid *string `json:"messaging_service_sid"`
-	Sid                 *string `json:"sid"`
+	From                *string `json:"from,omitempty"`
+	MessagingServiceSid *string `json:"messaging_service_sid,omitempty"`
+	Sid                 *string `json:"sid,omitempty"`
 }
 
 // MFASetGuardianFactorsPhoneSelectedProviderRequest defines model for MFASetGuardianFactorsPhoneSelectedProviderRequest.
@@ -16807,20 +16807,20 @@ type MFASetGuardianFactorsPhoneTemplatesResponse struct {
 
 // MFASetGuardianFactorsPushNotificationProvidersApnsRequest defines model for MFASetGuardianFactorsPushNotificationProvidersApnsRequest.
 type MFASetGuardianFactorsPushNotificationProvidersApnsRequest struct {
-	BundleId *string `json:"bundle_id"`
-	P12      *string `json:"p12"`
+	BundleId *string `json:"bundle_id,omitempty"`
+	P12      *string `json:"p12,omitempty"`
 	Sandbox  *bool   `json:"sandbox,omitempty"`
 }
 
 // MFASetGuardianFactorsPushNotificationProvidersApnsResponse defines model for MFASetGuardianFactorsPushNotificationProvidersApnsResponse.
 type MFASetGuardianFactorsPushNotificationProvidersApnsResponse struct {
-	BundleId *string `json:"bundle_id"`
+	BundleId *string `json:"bundle_id,omitempty"`
 	Sandbox  *bool   `json:"sandbox,omitempty"`
 }
 
 // MFASetGuardianFactorsPushNotificationProvidersFcmRequest defines model for MFASetGuardianFactorsPushNotificationProvidersFcmRequest.
 type MFASetGuardianFactorsPushNotificationProvidersFcmRequest struct {
-	ServerKey *string `json:"server_key"`
+	ServerKey *string `json:"server_key,omitempty"`
 }
 
 // MFASetGuardianFactorsPushNotificationProvidersFcmResponse defines model for MFASetGuardianFactorsPushNotificationProvidersFcmResponse.
@@ -16828,7 +16828,7 @@ type MFASetGuardianFactorsPushNotificationProvidersFcmResponse map[string]any
 
 // MFASetGuardianFactorsPushNotificationProvidersFcmv1Request defines model for MFASetGuardianFactorsPushNotificationProvidersFcmv1Request.
 type MFASetGuardianFactorsPushNotificationProvidersFcmv1Request struct {
-	ServerCredentials *string `json:"server_credentials"`
+	ServerCredentials *string `json:"server_credentials,omitempty"`
 }
 
 // MFASetGuardianFactorsPushNotificationProvidersFcmv1Response defines model for MFASetGuardianFactorsPushNotificationProvidersFcmv1Response.
@@ -16836,19 +16836,19 @@ type MFASetGuardianFactorsPushNotificationProvidersFcmv1Response map[string]any
 
 // MFASetGuardianFactorsPushNotificationProvidersSnsRequest defines model for MFASetGuardianFactorsPushNotificationProvidersSnsRequest.
 type MFASetGuardianFactorsPushNotificationProvidersSnsRequest struct {
-	AwsAccessKeyId                *string `json:"aws_access_key_id"`
-	AwsRegion                     *string `json:"aws_region"`
-	AwsSecretAccessKey            *string `json:"aws_secret_access_key"`
-	SnsApnsPlatformApplicationArn *string `json:"sns_apns_platform_application_arn"`
-	SnsGcmPlatformApplicationArn  *string `json:"sns_gcm_platform_application_arn"`
+	AwsAccessKeyId                *string `json:"aws_access_key_id,omitempty"`
+	AwsRegion                     *string `json:"aws_region,omitempty"`
+	AwsSecretAccessKey            *string `json:"aws_secret_access_key,omitempty"`
+	SnsApnsPlatformApplicationArn *string `json:"sns_apns_platform_application_arn,omitempty"`
+	SnsGcmPlatformApplicationArn  *string `json:"sns_gcm_platform_application_arn,omitempty"`
 }
 
 // MFASetGuardianFactorsPushNotificationProvidersSnsResponse defines model for MFASetGuardianFactorsPushNotificationProvidersSnsResponse.
 type MFASetGuardianFactorsPushNotificationProvidersSnsResponse struct {
-	AwsAccessKeyId                *string `json:"aws_access_key_id"`
-	AwsRegion                     *string `json:"aws_region"`
-	SnsApnsPlatformApplicationArn *string `json:"sns_apns_platform_application_arn"`
-	SnsGcmPlatformApplicationArn  *string `json:"sns_gcm_platform_application_arn"`
+	AwsAccessKeyId                *string `json:"aws_access_key_id,omitempty"`
+	AwsRegion                     *string `json:"aws_region,omitempty"`
+	SnsApnsPlatformApplicationArn *string `json:"sns_apns_platform_application_arn,omitempty"`
+	SnsGcmPlatformApplicationArn  *string `json:"sns_gcm_platform_application_arn,omitempty"`
 }
 
 // MFASetGuardianFactorsPushNotificationSelectedProviderRequest defines model for MFASetGuardianFactorsPushNotificationSelectedProviderRequest.
@@ -16869,17 +16869,17 @@ type MFASetGuardianFactorsPushNotificationSelectedProviderResponseProvider strin
 
 // MFASetGuardianFactorsSmsProvidersTwilioRequest defines model for MFASetGuardianFactorsSmsProvidersTwilioRequest.
 type MFASetGuardianFactorsSmsProvidersTwilioRequest struct {
-	AuthToken           *string `json:"auth_token"`
-	From                *string `json:"from"`
-	MessagingServiceSid *string `json:"messaging_service_sid"`
-	Sid                 *string `json:"sid"`
+	AuthToken           *string `json:"auth_token,omitempty"`
+	From                *string `json:"from,omitempty"`
+	MessagingServiceSid *string `json:"messaging_service_sid,omitempty"`
+	Sid                 *string `json:"sid,omitempty"`
 }
 
 // MFASetGuardianFactorsSmsProvidersTwilioResponse defines model for MFASetGuardianFactorsSmsProvidersTwilioResponse.
 type MFASetGuardianFactorsSmsProvidersTwilioResponse struct {
-	From                *string `json:"from"`
-	MessagingServiceSid *string `json:"messaging_service_sid"`
-	Sid                 *string `json:"sid"`
+	From                *string `json:"from,omitempty"`
+	MessagingServiceSid *string `json:"messaging_service_sid,omitempty"`
+	Sid                 *string `json:"sid,omitempty"`
 }
 
 // MFASetGuardianFactorsSmsSelectedProviderRequest defines model for MFASetGuardianFactorsSmsSelectedProviderRequest.
@@ -16959,20 +16959,20 @@ type MFAUpdateGuardianFactorsDuoSettingsResponse struct {
 
 // MFAUpdateGuardianFactorsPushNotificationProvidersApnsRequest defines model for MFAUpdateGuardianFactorsPushNotificationProvidersApnsRequest.
 type MFAUpdateGuardianFactorsPushNotificationProvidersApnsRequest struct {
-	BundleId *string `json:"bundle_id"`
-	P12      *string `json:"p12"`
+	BundleId *string `json:"bundle_id,omitempty"`
+	P12      *string `json:"p12,omitempty"`
 	Sandbox  *bool   `json:"sandbox,omitempty"`
 }
 
 // MFAUpdateGuardianFactorsPushNotificationProvidersApnsResponse defines model for MFAUpdateGuardianFactorsPushNotificationProvidersApnsResponse.
 type MFAUpdateGuardianFactorsPushNotificationProvidersApnsResponse struct {
-	BundleId *string `json:"bundle_id"`
+	BundleId *string `json:"bundle_id,omitempty"`
 	Sandbox  *bool   `json:"sandbox,omitempty"`
 }
 
 // MFAUpdateGuardianFactorsPushNotificationProvidersFcmRequest defines model for MFAUpdateGuardianFactorsPushNotificationProvidersFcmRequest.
 type MFAUpdateGuardianFactorsPushNotificationProvidersFcmRequest struct {
-	ServerKey *string `json:"server_key"`
+	ServerKey *string `json:"server_key,omitempty"`
 }
 
 // MFAUpdateGuardianFactorsPushNotificationProvidersFcmResponse defines model for MFAUpdateGuardianFactorsPushNotificationProvidersFcmResponse.
@@ -16980,7 +16980,7 @@ type MFAUpdateGuardianFactorsPushNotificationProvidersFcmResponse map[string]any
 
 // MFAUpdateGuardianFactorsPushNotificationProvidersFcmv1Request defines model for MFAUpdateGuardianFactorsPushNotificationProvidersFcmv1Request.
 type MFAUpdateGuardianFactorsPushNotificationProvidersFcmv1Request struct {
-	ServerCredentials *string `json:"server_credentials"`
+	ServerCredentials *string `json:"server_credentials,omitempty"`
 }
 
 // MFAUpdateGuardianFactorsPushNotificationProvidersFcmv1Response defines model for MFAUpdateGuardianFactorsPushNotificationProvidersFcmv1Response.
@@ -16988,19 +16988,19 @@ type MFAUpdateGuardianFactorsPushNotificationProvidersFcmv1Response map[string]a
 
 // MFAUpdateGuardianFactorsPushNotificationProvidersSnsRequest defines model for MFAUpdateGuardianFactorsPushNotificationProvidersSnsRequest.
 type MFAUpdateGuardianFactorsPushNotificationProvidersSnsRequest struct {
-	AwsAccessKeyId                *string `json:"aws_access_key_id"`
-	AwsRegion                     *string `json:"aws_region"`
-	AwsSecretAccessKey            *string `json:"aws_secret_access_key"`
-	SnsApnsPlatformApplicationArn *string `json:"sns_apns_platform_application_arn"`
-	SnsGcmPlatformApplicationArn  *string `json:"sns_gcm_platform_application_arn"`
+	AwsAccessKeyId                *string `json:"aws_access_key_id,omitempty"`
+	AwsRegion                     *string `json:"aws_region,omitempty"`
+	AwsSecretAccessKey            *string `json:"aws_secret_access_key,omitempty"`
+	SnsApnsPlatformApplicationArn *string `json:"sns_apns_platform_application_arn,omitempty"`
+	SnsGcmPlatformApplicationArn  *string `json:"sns_gcm_platform_application_arn,omitempty"`
 }
 
 // MFAUpdateGuardianFactorsPushNotificationProvidersSnsResponse defines model for MFAUpdateGuardianFactorsPushNotificationProvidersSnsResponse.
 type MFAUpdateGuardianFactorsPushNotificationProvidersSnsResponse struct {
-	AwsAccessKeyId                *string `json:"aws_access_key_id"`
-	AwsRegion                     *string `json:"aws_region"`
-	SnsApnsPlatformApplicationArn *string `json:"sns_apns_platform_application_arn"`
-	SnsGcmPlatformApplicationArn  *string `json:"sns_gcm_platform_application_arn"`
+	AwsAccessKeyId                *string `json:"aws_access_key_id,omitempty"`
+	AwsRegion                     *string `json:"aws_region,omitempty"`
+	SnsApnsPlatformApplicationArn *string `json:"sns_apns_platform_application_arn,omitempty"`
+	SnsGcmPlatformApplicationArn  *string `json:"sns_gcm_platform_application_arn,omitempty"`
 }
 
 // ManagedSigningKey defines model for ManagedSigningKey.
@@ -17229,7 +17229,7 @@ type Organization struct {
 	ThirdPartyClientAccess string `json:"third_party_client_access"`
 
 	// TokenQuota Application or organization quota for the client-credentials grant. Null removes the override.
-	TokenQuota *IITokenQuota `json:"token_quota"`
+	TokenQuota *IITokenQuota `json:"token_quota,omitempty"`
 }
 
 // OrganizationBranding defines model for OrganizationBranding.
@@ -17325,7 +17325,7 @@ type OrganizationCreate struct {
 	ThirdPartyClientAccess *string `json:"third_party_client_access,omitempty"`
 
 	// TokenQuota Application or organization quota for the client-credentials grant. Null removes the override.
-	TokenQuota *IITokenQuota `json:"token_quota"`
+	TokenQuota *IITokenQuota `json:"token_quota,omitempty"`
 }
 
 // OrganizationCreated The create response, which alone echoes the enabled connections.
@@ -17346,7 +17346,7 @@ type OrganizationCreated struct {
 	ThirdPartyClientAccess string `json:"third_party_client_access"`
 
 	// TokenQuota Application or organization quota for the client-credentials grant. Null removes the override.
-	TokenQuota *IITokenQuota `json:"token_quota"`
+	TokenQuota *IITokenQuota `json:"token_quota,omitempty"`
 }
 
 // OrganizationDiscoveryDomain defines model for OrganizationDiscoveryDomain.
@@ -17521,7 +17521,7 @@ type OrganizationUpdate struct {
 	ThirdPartyClientAccess *string `json:"third_party_client_access,omitempty"`
 
 	// TokenQuota Application or organization quota for the client-credentials grant. Null removes the override.
-	TokenQuota *IITokenQuota `json:"token_quota"`
+	TokenQuota *IITokenQuota `json:"token_quota,omitempty"`
 }
 
 // OrganizationsCheckpoint A checkpoint page; `next` is present while more remain.
@@ -17805,13 +17805,13 @@ type RefreshToken struct {
 
 	// Device Device details recorded when the refresh token was issued and last exchanged.
 	Device        *RefreshTokenDevice `json:"device,omitempty"`
-	ExpiresAt     *time.Time          `json:"expires_at"`
+	ExpiresAt     *time.Time          `json:"expires_at,omitempty"`
 	Id            *string             `json:"id,omitempty"`
-	IdleExpiresAt *time.Time          `json:"idle_expires_at"`
+	IdleExpiresAt *time.Time          `json:"idle_expires_at,omitempty"`
 
 	// LastExchangedAt The last successful exchange, or null before the first exchange.
-	LastExchangedAt      *time.Time            `json:"last_exchanged_at"`
-	RefreshTokenMetadata *RefreshTokenMetadata `json:"refresh_token_metadata"`
+	LastExchangedAt      *time.Time            `json:"last_exchanged_at,omitempty"`
+	RefreshTokenMetadata *RefreshTokenMetadata `json:"refresh_token_metadata,omitempty"`
 
 	// ResourceServers The API the token is for with its space-separated scopes; the tenant's `/userinfo` audience when it has no API.
 	ResourceServers *[]struct {
@@ -17819,7 +17819,7 @@ type RefreshToken struct {
 		Scopes   string `json:"scopes"`
 	} `json:"resource_servers,omitempty"`
 	Rotating  *bool   `json:"rotating,omitempty"`
-	SessionId *string `json:"session_id"`
+	SessionId *string `json:"session_id,omitempty"`
 	UserId    *string `json:"user_id,omitempty"`
 }
 
@@ -17897,7 +17897,7 @@ type RefreshTokenSettings struct {
 	// Policies API audiences and scopes available to this first-party application
 	// during refresh token exchange. Audience identifiers must be unique.
 	// The Management API is excluded. Null clears the policies.
-	Policies     *[]RefreshTokenPolicy             `json:"policies"`
+	Policies     *[]RefreshTokenPolicy             `json:"policies,omitempty"`
 	RotationType *RefreshTokenSettingsRotationType `json:"rotation_type,omitempty"`
 
 	// TokenLifetime Absolute lifetime in seconds.
@@ -18294,7 +18294,7 @@ type ScimToken struct {
 // ScimTokenCreate SCIM token request. `token_lifetime` in seconds must be greater than 900; null or absent means no expiry.
 type ScimTokenCreate struct {
 	Scopes        *[]ScimTokenCreateScopes `json:"scopes,omitempty"`
-	TokenLifetime *int                     `json:"token_lifetime"`
+	TokenLifetime *int                     `json:"token_lifetime,omitempty"`
 }
 
 // ScimTokenCreateScopes defines model for ScimTokenCreate.Scopes.
@@ -18412,7 +18412,7 @@ type SelfServiceProfileSsoTicketConnectionConfig struct {
 	Name string `json:"name"`
 
 	// Options The connection's options (depend on the connection strategy)
-	Options *SelfServiceProfileSsoTicketConnectionOptions `json:"options"`
+	Options *SelfServiceProfileSsoTicketConnectionOptions `json:"options,omitempty"`
 
 	// ShowAsButton Enables showing a button for the connection in the login page (new experience only). If false, it will be usable only by HRD. (Defaults to <code>false</code>.)
 	ShowAsButton *bool `json:"show_as_button,omitempty"`
@@ -18421,13 +18421,13 @@ type SelfServiceProfileSsoTicketConnectionConfig struct {
 // SelfServiceProfileSsoTicketConnectionOptions The connection's options (depend on the connection strategy)
 type SelfServiceProfileSsoTicketConnectionOptions struct {
 	// DomainAliases List of domain_aliases that can be authenticated in the Identity Provider
-	DomainAliases *[]string `json:"domain_aliases"`
+	DomainAliases *[]string `json:"domain_aliases,omitempty"`
 
 	// IconUrl URL for the icon. Must use HTTPS.
-	IconUrl *string `json:"icon_url"`
+	IconUrl *string `json:"icon_url,omitempty"`
 
 	// Idpinitiated Allows IdP-initiated login
-	Idpinitiated *SelfServiceProfileSsoTicketIdpInitiatedOptions `json:"idpinitiated"`
+	Idpinitiated *SelfServiceProfileSsoTicketIdpInitiatedOptions `json:"idpinitiated,omitempty"`
 }
 
 // SelfServiceProfileSsoTicketDomainAliasesConfig Configuration for the setup of the connection’s domain_aliases in the Self-Service Enterprise Configuration flow.
@@ -18502,7 +18502,7 @@ type SelfServiceProfileSsoTicketProvisioningConfig struct {
 	Scopes *[]SelfServiceProfileSsoTicketProvisioningScopeEnum `json:"scopes,omitempty"`
 
 	// TokenLifetime Lifetime of the tokens in seconds. Must be greater than 900. If not provided, the tokens don't expire.
-	TokenLifetime *int `json:"token_lifetime"`
+	TokenLifetime *int `json:"token_lifetime,omitempty"`
 }
 
 // SelfServiceProfileSsoTicketProvisioningScopeEnum defines model for SelfServiceProfileSsoTicketProvisioningScopeEnum.
@@ -18792,7 +18792,7 @@ type TenantSettings struct {
 	DefaultRedirectionUri *string `json:"default_redirection_uri,omitempty"`
 
 	// DefaultTokenQuota Fallback quotas for clients and organizations that have no override. Null removes the defaults.
-	DefaultTokenQuota *DefaultTokenQuota `json:"default_token_quota"`
+	DefaultTokenQuota *DefaultTokenQuota `json:"default_token_quota,omitempty"`
 
 	// DeviceFlow Shapes device codes. Empty mask uses the runtime default. A nonempty mask must satisfy runtime code entropy requirements before device authorization can issue a code.
 	DeviceFlow *struct {
@@ -19027,7 +19027,7 @@ type TenantSettingsPatch struct {
 	DefaultRedirectionUri *string `json:"default_redirection_uri,omitempty"`
 
 	// DefaultTokenQuota Fallback quotas for clients and organizations that have no override. Null removes the defaults.
-	DefaultTokenQuota *DefaultTokenQuota `json:"default_token_quota"`
+	DefaultTokenQuota *DefaultTokenQuota `json:"default_token_quota,omitempty"`
 
 	// DeviceFlow Shapes device codes. Empty mask uses the runtime default. A nonempty mask must satisfy runtime code entropy requirements before device authorization can issue a code.
 	DeviceFlow *struct {
@@ -19297,43 +19297,43 @@ type TokenExchangeProfileUpdate struct {
 // UpdateAculRequestContent Render settings for the given screen
 type UpdateAculRequestContent struct {
 	// ContextConfiguration Context values to make available
-	ContextConfiguration *AculContextConfiguration `json:"context_configuration"`
+	ContextConfiguration *AculContextConfiguration `json:"context_configuration,omitempty"`
 
 	// DefaultHeadTagsDisabled Override Universal Login default head tags
-	DefaultHeadTagsDisabled *bool `json:"default_head_tags_disabled"`
+	DefaultHeadTagsDisabled *bool `json:"default_head_tags_disabled,omitempty"`
 
 	// Filters Optional filters to apply rendering rules to specific entities
-	Filters *AculFilters `json:"filters"`
+	Filters *AculFilters `json:"filters,omitempty"`
 
 	// HeadTags An array of head tags
-	HeadTags *[]AculHeadTag `json:"head_tags"`
+	HeadTags *[]AculHeadTag `json:"head_tags,omitempty"`
 
 	// RenderingMode Rendering mode
 	RenderingMode *AculRenderingModeEnum `json:"rendering_mode,omitempty"`
 
 	// UsePageTemplate Use page template with ACUL
-	UsePageTemplate *bool `json:"use_page_template"`
+	UsePageTemplate *bool `json:"use_page_template,omitempty"`
 }
 
 // UpdateAculResponseContent defines model for UpdateAculResponseContent.
 type UpdateAculResponseContent struct {
 	// ContextConfiguration Context values to make available
-	ContextConfiguration *AculContextConfiguration `json:"context_configuration"`
+	ContextConfiguration *AculContextConfiguration `json:"context_configuration,omitempty"`
 
 	// DefaultHeadTagsDisabled Override Universal Login default head tags
-	DefaultHeadTagsDisabled *bool `json:"default_head_tags_disabled"`
+	DefaultHeadTagsDisabled *bool `json:"default_head_tags_disabled,omitempty"`
 
 	// Filters Optional filters to apply rendering rules to specific entities
-	Filters *AculFilters `json:"filters"`
+	Filters *AculFilters `json:"filters,omitempty"`
 
 	// HeadTags An array of head tags
-	HeadTags *[]AculHeadTag `json:"head_tags"`
+	HeadTags *[]AculHeadTag `json:"head_tags,omitempty"`
 
 	// RenderingMode Rendering mode
 	RenderingMode *AculRenderingModeEnum `json:"rendering_mode,omitempty"`
 
 	// UsePageTemplate Use page template with ACUL
-	UsePageTemplate      *bool          `json:"use_page_template"`
+	UsePageTemplate      *bool          `json:"use_page_template,omitempty"`
 	AdditionalProperties map[string]any `json:"-"`
 }
 
@@ -19464,19 +19464,19 @@ type UpdateFormResponseContent map[string]any
 type UpdateSelfServiceProfileRequestContent struct {
 	// AllowedStrategies List of IdP strategies that will be shown to users during the Self-Service Enterprise Configuration flow. Possible values: [`oidc`, `samlp`, `waad`, `google-apps`, `adfs`, `okta`, `auth0-samlp`, `okta-samlp`, `keycloak-samlp`, `pingfederate`]
 	AllowedStrategies *[]SelfServiceProfileAllowedStrategyEnum `json:"allowed_strategies,omitempty"`
-	Branding          *SelfServiceProfileBranding              `json:"branding"`
+	Branding          *SelfServiceProfileBranding              `json:"branding,omitempty"`
 
 	// Description The description of the self-service Profile.
-	Description *SelfServiceProfileDescription `json:"description"`
+	Description *SelfServiceProfileDescription `json:"description,omitempty"`
 
 	// Name The name of the self-service Profile.
 	Name *string `json:"name,omitempty"`
 
 	// UserAttributeProfileId ID of the user-attribute-profile to associate with this self-service profile.
-	UserAttributeProfileId *string `json:"user_attribute_profile_id"`
+	UserAttributeProfileId *string `json:"user_attribute_profile_id,omitempty"`
 
 	// UserAttributes List of attributes to be mapped that will be shown to the user during the Self-Service Enterprise Configuration flow.
-	UserAttributes *SelfServiceProfileUserAttributes `json:"user_attributes"`
+	UserAttributes *SelfServiceProfileUserAttributes `json:"user_attributes,omitempty"`
 }
 
 // UpdateSelfServiceProfileResponseContent defines model for UpdateSelfServiceProfileResponseContent.
@@ -19791,7 +19791,7 @@ type UserRefreshToken struct {
 
 	// LastExchangedAt The last successful exchange, or null before the first exchange.
 	LastExchangedAt      *time.Time            `json:"last_exchanged_at"`
-	RefreshTokenMetadata *RefreshTokenMetadata `json:"refresh_token_metadata"`
+	RefreshTokenMetadata *RefreshTokenMetadata `json:"refresh_token_metadata,omitempty"`
 
 	// ResourceServers The API the token is for with its space-separated scopes; the tenant's `/userinfo` audience when it has no API.
 	ResourceServers []struct {
@@ -19845,7 +19845,7 @@ type UserSession struct {
 	Id               string           `json:"id"`
 	IdleExpiresAt    time.Time        `json:"idle_expires_at"`
 	LastInteractedAt time.Time        `json:"last_interacted_at"`
-	SessionMetadata  *SessionMetadata `json:"session_metadata"`
+	SessionMetadata  *SessionMetadata `json:"session_metadata,omitempty"`
 	UpdatedAt        time.Time        `json:"updated_at"`
 	UserId           string           `json:"user_id"`
 }
@@ -19871,18 +19871,18 @@ type UserUpdate struct {
 	// ClientId The application the verification email is for.
 	ClientId      *string         `json:"client_id,omitempty"`
 	Connection    *string         `json:"connection,omitempty"`
-	Email         *string         `json:"email"`
+	Email         *string         `json:"email,omitempty"`
 	EmailVerified *bool           `json:"email_verified,omitempty"`
-	FamilyName    *string         `json:"family_name"`
-	GivenName     *string         `json:"given_name"`
-	Name          *string         `json:"name"`
-	Nickname      *string         `json:"nickname"`
+	FamilyName    *string         `json:"family_name,omitempty"`
+	GivenName     *string         `json:"given_name,omitempty"`
+	Name          *string         `json:"name,omitempty"`
+	Nickname      *string         `json:"nickname,omitempty"`
 	Password      *string         `json:"password,omitempty"`
-	PhoneNumber   *string         `json:"phone_number"`
+	PhoneNumber   *string         `json:"phone_number,omitempty"`
 	PhoneVerified *bool           `json:"phone_verified,omitempty"`
-	Picture       *string         `json:"picture"`
+	Picture       *string         `json:"picture,omitempty"`
 	UserMetadata  *map[string]any `json:"user_metadata,omitempty"`
-	Username      *string         `json:"username"`
+	Username      *string         `json:"username,omitempty"`
 
 	// VerifyEmail Send the verification email.
 	VerifyEmail *bool `json:"verify_email,omitempty"`

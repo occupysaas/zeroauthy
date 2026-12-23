@@ -3,3 +3,9 @@ output: authapi.gen.go
 generate:
   models: true
   chi-server: true
+output-options:
+  # As in ../mgmtapi/cfg.yaml: omit every unset optional field.
+  struct-tags:
+    tags:
+      - name: json
+        template: '{{.FieldName}}{{if or .IsOptional .OmitEmpty}},omitempty{{end}}'

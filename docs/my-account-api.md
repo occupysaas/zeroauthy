@@ -121,8 +121,11 @@ expires after five minutes; a wrong code spends it (start again).
 - A password change runs the connection's complete password policy,
   history and breached-password checks, then ends the user's sessions and
   refresh tokens, drops open reset links and runs post-change-password
-  Actions, as a reset does. Custom-database (non-import) connections
-  answer `400`.
+  Actions, as a reset does. It changes the user's own database identity.
+  A linked identity, a custom-database (non-import) connection, a
+  connection whose password sign-in is off and one that is not enabled for
+  the application answer `400` `password_change_not_supported`, and
+  `GET /factors` does not list `password` for them.
 
 ## Rename and delete
 
@@ -130,7 +133,8 @@ expires after five minutes; a wrong code spends it (start again).
 TOTP, email and phone methods, and `preferred_authentication_method` on
 phone methods. `DELETE` removes a method; the user's last way to sign in
 (their only password without a passkey, or their only passkey without a
-password) answers `409`. Second factors can always be deleted; a user
+password) answers `409`. A password on a connection whose password sign-in
+is off does not count. Second factors can always be deleted; a user
 under an "always" MFA policy enrolls again at the next login.
 
 Method IDs are the Management API's (`/api/v2/users/{id}/authentication-methods`),

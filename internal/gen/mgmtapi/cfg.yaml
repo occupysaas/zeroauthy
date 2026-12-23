@@ -6,3 +6,9 @@ generate:
 output-options:
   # Keep the shared schemas and parameters before operations use them.
   skip-prune: true
+  # Omit every unset optional field, nullable ones included. By default
+  # oapi-codegen 2.9 writes those as null, which changes API responses.
+  struct-tags:
+    tags:
+      - name: json
+        template: '{{.FieldName}}{{if or .IsOptional .OmitEmpty}},omitempty{{end}}'
