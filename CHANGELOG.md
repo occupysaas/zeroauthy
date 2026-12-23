@@ -43,7 +43,8 @@ everything in the release candidates below, plus these changes since
   identity, and only where the connection allows password sign-in and is
   enabled for the application; otherwise it answers `400`
   `password_change_not_supported`. The last-method check no longer counts a
-  password whose connection has password sign-in off. See the
+  password whose connection has password sign-in off, or a passkey while
+  passkeys are unavailable to the user. See the
   [My Account API](docs/my-account-api.md).
 - Console: corrected Turkish, and wrong terms, provider names and untranslated
   labels in 11 languages.

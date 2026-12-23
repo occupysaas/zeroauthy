@@ -355,10 +355,15 @@ log.
 ### Stored, not enforced
 
 Accepted, returned and marked "saved, not enforced yet" in the console, but
-without effect on a database connection: `display_name`, `show_as_button`, `mfa`, `disable_self_service_change_password`,
-`non_persistent_attrs`, `metadata`, `realms`
-beyond the default, `authentication`, unknown option
-keys, and `never_on_login`.
+without effect on a database connection: `display_name`, `show_as_button`,
+`mfa`, `disable_self_service_change_password`, `non_persistent_attrs`,
+`metadata`, `realms` beyond the default, `authentication`, unknown option keys,
+and `never_on_login`.
+
+`authentication_methods.password.enabled: false` is only partly enforced: it
+turns off passkeys (see [passkeys](passkeys.md)) and password changes through
+the [My Account API](my-account-api.md), but **users can still sign in with
+their password**.
 
 ### With auth0-cli
 

@@ -118,13 +118,25 @@ func signsIn(ctx context.Context, st store.Store, tid string, m *authmethods.Met
 }
 
 // deleteMethod removes a method. Passwords and passkeys sign the user in:
-// the last of them cannot go (Y1), and a password whose connection does not
-// allow password sign-in does not count. Second factors always may (Y8).
+// the last of them cannot go (Y1). A password whose connection does not allow
+// password sign-in does not count, nor do passkeys that are unavailable to
+// the user, except that one of several may always go (a lost device). Second factors always may (Y8).
 func (h *Handlers) deleteMethod(w http.ResponseWriter, r *http.Request, c *Caller) {
 	id := chi.URLParam(r, "id")
 	ctx := r.Context()
+	// Read before the transaction, which must not use h.Store.
+	conns, err := h.databaseConnections(ctx, c.User)
+	if err != nil {
+		h.fail(w, r, "load the connections", err)
+		return
+	}
+	passkeysOK, err := h.passkeysAllowed(ctx, c.TenantID, conns)
+	if err != nil {
+		h.fail(w, r, "check passkeys", err)
+		return
+	}
 	var deleted *authmethods.Method
-	err := h.Store.WithTx(ctx, func(tx store.Store) error {
+	err = h.Store.WithTx(ctx, func(tx store.Store) error {
 		u, err := tx.Users().GetForUpdate(ctx, c.TenantID, c.UserID)
 		if err != nil {
 			return err
@@ -134,22 +146,30 @@ func (h *Handlers) deleteMethod(w http.ResponseWriter, r *http.Request, c *Calle
 			return err
 		}
 		var m *authmethods.Method
-		primary := 0
 		for i := range all {
 			if all[i].ID == id {
 				m = &all[i]
-			}
-			if ok, err := signsIn(ctx, tx, c.TenantID, &all[i]); err != nil {
-				return err
-			} else if ok {
-				primary++
 			}
 		}
 		if m == nil {
 			return store.ErrNotFound
 		}
-		if (m.Type == "password" || m.Type == "passkey") && primary <= 1 {
-			return errLastFirstFactor
+		if m.Type == "password" || m.Type == "passkey" {
+			remains := false
+			for i := range all {
+				o := &all[i]
+				if o.ID == m.ID || o.Type == "passkey" && !passkeysOK && m.Type != "passkey" {
+					continue
+				}
+				ok, err := signsIn(ctx, tx, c.TenantID, o)
+				if err != nil {
+					return err
+				}
+				remains = remains || ok
+			}
+			if !remains {
+				return errLastFirstFactor
+			}
 		}
 		deleted = m
 		if m.Type == "password" {

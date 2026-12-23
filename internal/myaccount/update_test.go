@@ -123,6 +123,7 @@ func passkeyAuthenticator(id string, n byte) store.Authenticator {
 // Review Focus 5: the last way to sign in cannot be deleted.
 func TestDeleteLastFirstFactor(t *testing.T) {
 	e := newEnv(t)
+	e.enablePasskeys(t)
 	ctx := context.Background()
 	pw := authmethods.PasswordID("alice1")
 	if code := e.del(t, pw); code != 409 {
@@ -151,5 +152,25 @@ func TestDeleteLastFirstFactor(t *testing.T) {
 	e.addAuthenticator(t, store.Authenticator{ID: "email|dev_e", Type: "email", Confirmed: true, Email: "alice@acme.test"})
 	if code := e.del(t, "email|dev_e"); code != 204 {
 		t.Fatalf("second factor = %d", code)
+	}
+}
+
+// A passkey the user cannot sign in with does not stand in for the password.
+func TestDeletePasswordWithPasskeysOff(t *testing.T) {
+	e := newEnv(t)
+	e.addAuthenticator(t, passkeyAuthenticator("passkey|dev_a", 1))
+	e.addAuthenticator(t, passkeyAuthenticator("passkey|dev_b", 2))
+	pw := authmethods.PasswordID("alice1")
+	if code := e.del(t, pw); code != 409 {
+		t.Fatalf("password with unusable passkeys = %d", code)
+	}
+	u, _ := e.st.Users().Get(context.Background(), e.tn.ID, e.user.UserID)
+	if len(authmethods.Passwords(u)) != 1 {
+		t.Fatal("password deleted")
+	}
+	for _, id := range []string{"passkey|dev_a", "passkey|dev_b"} {
+		if code := e.del(t, id); code != 204 {
+			t.Errorf("unusable %s = %d", id, code)
+		}
 	}
 }

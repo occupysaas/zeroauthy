@@ -135,7 +135,8 @@ TOTP, email and phone methods, and `preferred_authentication_method` on
 phone methods. `DELETE` removes a method; the user's last way to sign in
 (their only password without a passkey, or their only passkey without a
 password) answers `409`. A password on a connection whose password sign-in
-is off does not count. Second factors can always be deleted; a user
+is off does not count, nor does a passkey while passkeys are unavailable to
+the user; one of several passkeys can always be deleted. Second factors can always be deleted; a user
 under an "always" MFA policy enrolls again at the next login.
 
 Method IDs are the Management API's (`/api/v2/users/{id}/authentication-methods`),
