@@ -5,9 +5,11 @@ import (
 	"encoding/json"
 	"errors"
 	"net/http"
+	"slices"
 
 	"github.com/zeroauthy/zeroauthy/internal/actions"
 	"github.com/zeroauthy/zeroauthy/internal/authmethods"
+	"github.com/zeroauthy/zeroauthy/internal/connrules"
 	"github.com/zeroauthy/zeroauthy/internal/httpx"
 	"github.com/zeroauthy/zeroauthy/internal/identity"
 	"github.com/zeroauthy/zeroauthy/internal/logout"
@@ -53,13 +55,21 @@ func passwordPolicy(conn *store.Connection) map[string]any {
 
 var errPasswordUnsupported = badRequest("password_change_not_supported", "Passwords of this connection cannot be changed here.")
 
+// passwordChangeable reports whether c may change the password of id, an
+// identity on conn: the user's own identity (a linked one keeps its
+// password), on a connection that stores passwords here, allows password
+// sign-in and is enabled for the calling application.
+func passwordChangeable(c *Caller, id *store.Identity, conn *store.Connection) bool {
+	return !id.Linked() && !identity.IsLegacy(conn) && connrules.PasswordEnabled(conn) && slices.Contains(conn.EnabledClients, c.ClientID)
+}
+
 func (h *Handlers) startPassword(w http.ResponseWriter, r *http.Request, c *Caller, b createBody) {
 	id, conn, p := h.databaseIdentity(r.Context(), c.User, b.Connection, b.IdentityUserID)
 	if p != nil {
 		writeProblem(w, r, p)
 		return
 	}
-	if identity.IsLegacy(conn) {
+	if !passwordChangeable(c, id, conn) {
 		writeProblem(w, r, errPasswordUnsupported)
 		return
 	}
@@ -96,18 +106,18 @@ func (h *Handlers) verifyPassword(w http.ResponseWriter, r *http.Request, c *Cal
 		writeProblem(w, r, passwordRefused("new_password is required"))
 		return
 	}
-	conn, err := h.Store.Connections().GetByName(ctx, c.TenantID, ps.Connection)
-	if err != nil {
-		h.fail(w, r, "load the connection", err)
-		return
-	}
-	if identity.IsLegacy(conn) {
-		writeProblem(w, r, errPasswordUnsupported)
-		return
-	}
 	u, err := h.Store.Users().Get(ctx, c.TenantID, c.UserID)
 	if err != nil {
 		h.fail(w, r, "load the user", err)
+		return
+	}
+	id, conn, p := h.databaseIdentity(ctx, u, ps.Connection, ps.IdentityUserID)
+	if p != nil {
+		writeProblem(w, r, p)
+		return
+	}
+	if !passwordChangeable(c, id, conn) {
+		writeProblem(w, r, errPasswordUnsupported)
 		return
 	}
 	history, err := identity.LoadHistory(ctx, h.Store, conn, u.UserID)
@@ -148,6 +158,13 @@ func (h *Handlers) verifyPassword(w http.ResponseWriter, r *http.Request, c *Cal
 		}
 		if cur.Blocked {
 			return unauthorized("The user is blocked.")
+		}
+		// SetPasswordHash writes the user's own identity on the connection:
+		// it must still be the one this change was started for.
+		if !slices.ContainsFunc(cur.Identities, func(i store.Identity) bool {
+			return i.Provider == store.StrategyDatabase && i.Connection == conn.Name && i.UserID == ps.IdentityUserID && !i.Linked()
+		}) {
+			return errPasswordUnsupported
 		}
 		cur.LastPasswordReset, cur.UpdatedAt = &now, now
 		if err := tx.Users().Update(ctx, cur); err != nil {

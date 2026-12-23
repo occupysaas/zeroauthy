@@ -1,6 +1,7 @@
 package myaccount
 
 import (
+	"context"
 	"errors"
 	"net/http"
 	"strings"
@@ -10,6 +11,7 @@ import (
 	"github.com/go-chi/chi/v5"
 
 	"github.com/zeroauthy/zeroauthy/internal/authmethods"
+	"github.com/zeroauthy/zeroauthy/internal/connrules"
 	"github.com/zeroauthy/zeroauthy/internal/logs"
 	"github.com/zeroauthy/zeroauthy/internal/store"
 )
@@ -102,8 +104,22 @@ func (h *Handlers) patchMethod(w http.ResponseWriter, r *http.Request, c *Caller
 
 var errLastFirstFactor = conflict("last_authentication_method", "The user's last way to sign in cannot be deleted.")
 
+// signsIn reports whether m is a way to sign in: a passkey, or a password on
+// a connection that allows password sign-in.
+func signsIn(ctx context.Context, st store.Store, tid string, m *authmethods.Method) (bool, error) {
+	if m.Type != "password" {
+		return m.Type == "passkey", nil
+	}
+	conn, err := st.Connections().GetByName(ctx, tid, m.Identity.Connection)
+	if errors.Is(err, store.ErrNotFound) {
+		return false, nil
+	}
+	return err == nil && connrules.PasswordEnabled(conn), err
+}
+
 // deleteMethod removes a method. Passwords and passkeys sign the user in:
-// the last of them cannot go (Y1). Second factors always may (Y8).
+// the last of them cannot go (Y1), and a password whose connection does not
+// allow password sign-in does not count. Second factors always may (Y8).
 func (h *Handlers) deleteMethod(w http.ResponseWriter, r *http.Request, c *Caller) {
 	id := chi.URLParam(r, "id")
 	ctx := r.Context()
@@ -123,7 +139,9 @@ func (h *Handlers) deleteMethod(w http.ResponseWriter, r *http.Request, c *Calle
 			if all[i].ID == id {
 				m = &all[i]
 			}
-			if all[i].Type == "password" || all[i].Type == "passkey" {
+			if ok, err := signsIn(ctx, tx, c.TenantID, &all[i]); err != nil {
+				return err
+			} else if ok {
 				primary++
 			}
 		}

@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"net/http"
+	"slices"
 
 	"github.com/zeroauthy/zeroauthy/internal/connrules"
 	"github.com/zeroauthy/zeroauthy/internal/store"
@@ -21,16 +22,20 @@ type factor struct {
 	Usage []string `json:"usage"`
 }
 
-// factors lists what the user may enroll: password for database users,
-// passkey when one of the user's database connections allows passkeys,
-// then the enabled Guardian factors (Y9).
-func (h *Handlers) factors(ctx context.Context, u *store.User) ([]factor, error) {
-	out := []factor{}
+// factors lists what the user may enroll: password when the caller may
+// change the user's own, passkey when one of the user's database connections
+// allows passkeys, then the enabled Guardian factors (Y9).
+func (h *Handlers) factors(ctx context.Context, c *Caller) ([]factor, error) {
+	out, u := []factor{}, c.User
 	conns, err := h.databaseConnections(ctx, u)
 	if err != nil {
 		return nil, err
 	}
-	if len(conns) > 0 {
+	if slices.ContainsFunc(u.Identities, func(id store.Identity) bool {
+		return id.Provider == store.StrategyDatabase && slices.ContainsFunc(conns, func(conn *store.Connection) bool {
+			return conn.Name == id.Connection && passwordChangeable(c, &id, conn)
+		})
+	}) {
 		out = append(out, factor{"password", []string{"primary"}})
 	}
 	if ok, err := h.passkeysAllowed(ctx, u.TenantID, conns); err != nil {
@@ -93,7 +98,7 @@ func (h *Handlers) passkeysAllowed(ctx context.Context, tid string, conns []*sto
 }
 
 func (h *Handlers) listFactors(w http.ResponseWriter, r *http.Request, c *Caller) {
-	out, err := h.factors(r.Context(), c.User)
+	out, err := h.factors(r.Context(), c)
 	if err != nil {
 		h.fail(w, r, "list factors", err)
 		return

@@ -21,6 +21,14 @@ const (
 	UnmetStrategy           Unmet = "strategy"
 )
 
+// PasswordEnabled reports whether conn's password authentication method is
+// on. It is unless authentication_methods.password.enabled is false.
+func PasswordEnabled(conn *store.Connection) bool {
+	methods, _ := conn.Extra["authentication_methods"].(map[string]any)
+	password, _ := methods["password"].(map[string]any)
+	return password["enabled"] != false
+}
+
 // Passkeys computes prerequisites without changing the stored options. The API
 // permits combinations that hosted login cannot yet offer (LR33b-1).
 func Passkeys(conn *store.Connection, prompts map[string]any) (PasskeyPolicy, []Unmet) {
@@ -42,8 +50,7 @@ func Passkeys(conn *store.Connection, prompts map[string]any) (PasskeyPolicy, []
 		unmet = append(unmet, UnmetCustomDBImport)
 	}
 	methods, _ := conn.Extra["authentication_methods"].(map[string]any)
-	password, _ := methods["password"].(map[string]any)
-	if password["enabled"] == false {
+	if !PasswordEnabled(conn) {
 		unmet = append(unmet, UnmetPasswordEnabled)
 	}
 	if conn.Strategy != store.StrategyDatabase {
