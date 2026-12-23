@@ -259,7 +259,9 @@ The full list is in [docs/](docs/). Changes are in the
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for building from source, running the
-tests and how work is planned. Releases are described in
+tests and how work is planned, and
+[how the code is organised](docs/architecture.md) for a tour of the Go
+packages. Releases are described in
 [RELEASING.md](RELEASING.md).
 
 ## License

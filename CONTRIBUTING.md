@@ -3,6 +3,10 @@
 Thanks for your interest in zeroauthy. This guide covers how to propose
 changes and what every contribution must agree to.
 
+New to the code? [How the code is organised](docs/architecture.md) follows a
+login through it and says what each Go package is for. Update it when you
+add, remove or repurpose a package.
+
 ## Before you start
 
 1. **Read [`CLEAN_ROOM.md`](CLEAN_ROOM.md).** zeroauthy is a clean-room,
