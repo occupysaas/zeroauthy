@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"github.com/go-chi/chi/v5"
+	"github.com/go-chi/chi/v5/middleware"
 
 	"github.com/zeroauthy/zeroauthy/internal/actions"
 	"github.com/zeroauthy/zeroauthy/internal/keys"
@@ -73,11 +74,12 @@ func (h *Handlers) with(scope string, next handler) http.HandlerFunc {
 			writeProblem(w, r, p)
 			return
 		}
-		o := &outcome{ResponseWriter: w}
+		o := &outcome{WrapResponseWriter: middleware.NewWrapResponseWriter(w, r.ProtoMajor)}
+		body := http.MaxBytesReader(w, r.Body, MaxBody)
 		w = o
 		defer func() {
 			// A panic is answered by the server's recovery, not here.
-			if o.status != 0 {
+			if o.Status() != 0 {
 				h.record(r, c, o)
 			}
 		}()
@@ -87,7 +89,7 @@ func (h *Handlers) with(scope string, next handler) http.HandlerFunc {
 				return
 			}
 		}
-		r.Body = http.MaxBytesReader(o.ResponseWriter, r.Body, MaxBody)
+		r.Body = body
 		next(w, r, c)
 	}
 }

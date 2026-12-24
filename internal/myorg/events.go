@@ -5,6 +5,7 @@ import (
 	"strings"
 
 	"github.com/go-chi/chi/v5"
+	"github.com/go-chi/chi/v5/middleware"
 
 	"github.com/zeroauthy/zeroauthy/internal/logs"
 )
@@ -21,27 +22,9 @@ var resources = map[string]string{
 // outcome watches a response for its log event: the status, and the type
 // of the problem a refused request answers.
 type outcome struct {
-	http.ResponseWriter
-	status int
+	middleware.WrapResponseWriter
 	reason string
 }
-
-func (o *outcome) WriteHeader(status int) {
-	if o.status == 0 {
-		o.status = status
-	}
-	o.ResponseWriter.WriteHeader(status)
-}
-
-func (o *outcome) Write(b []byte) (int, error) {
-	if o.status == 0 {
-		o.status = http.StatusOK
-	}
-	return o.ResponseWriter.Write(b)
-}
-
-// Unwrap lets http.ResponseController reach the real writer.
-func (o *outcome) Unwrap() http.ResponseWriter { return o.ResponseWriter }
 
 // target names something the operation changed, for its log event: IDs,
 // never email addresses, options, secrets or tokens (LR42b-24).
@@ -57,11 +40,11 @@ func (c *Caller) target(key string, value any) {
 // Successful reads are not logged; Auth0 has no such code for its
 // read-only resources.
 func (h *Handlers) record(r *http.Request, c *Caller, o *outcome) {
-	reason := o.reason
+	status, reason := o.Status(), o.reason
 	if reason == "" {
 		reason = c.failure
 	}
-	failed := o.status >= http.StatusBadRequest || reason != ""
+	failed := status >= http.StatusBadRequest || reason != ""
 	if !failed && r.Method == http.MethodGet {
 		return
 	}
@@ -70,7 +53,7 @@ func (h *Handlers) record(r *http.Request, c *Caller, o *outcome) {
 	path := strings.TrimPrefix(route.RoutePattern(), Path)
 	first, _, _ := strings.Cut(strings.TrimPrefix(path, "/"), "/")
 	typ := "my_organization_api_" + resources[first] + "_succeeded"
-	details := map[string]any{"operation": r.Method + " " + path, "status": o.status}
+	details := map[string]any{"operation": r.Method + " " + path, "status": status}
 	if failed {
 		typ = "my_organization_api_" + resources[first] + "_failed"
 		details["reason"] = reason
