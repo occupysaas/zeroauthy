@@ -282,9 +282,9 @@ parameter on the routes zeroauthy serves. [Management API](docs/management-api.m
   for `samlp`, `oidc`, `okta`, `waad` and `adfs`. [Self-service SSO](docs/self-service-sso.md)
 - **Google Workspace directory provisioning**: users and groups, on demand and
   every 40 minutes. [Directory provisioning](docs/directory-provisioning.md)
-- **User import and export**: Auth0's password hash formats (bcrypt, PBKDF2,
-  scrypt, Argon2, HMAC, MD4 to SHA-512, LDAP), upgraded to argon2id at
-  sign-in. [User import](docs/user-import.md)
+- **User import and export**: imports Auth0's password hash formats (bcrypt,
+  PBKDF2, scrypt, Argon2, HMAC, MD4 to SHA-512, LDAP), upgraded to argon2id at
+  sign-in. Exports never contain password hashes. [User import](docs/user-import.md)
 - **User search**: Auth0's search query syntax. *Results are immediately
   consistent.* [User search](docs/user-search.md)
 

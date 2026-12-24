@@ -321,7 +321,7 @@ semantics before enabling a code.
 | `limit_mu` | An IP triggered suspicious authentication or registration throttling. |
 | `limit_phone` | Phone challenge traffic exhausted its send budget. |
 | `limit_signup_otp` | Signup verification traffic exhausted its identifier send budget. |
-| `limit_sul` | An account-and-IP login frequency budget was exhausted. |
+| `limit_sul` | In the catalog, but not recorded: brute-force blocks are logged as `limit_wc`. |
 | `limit_wc` | Repeated bad credentials triggered an account block. |
 | `mgmt_api_read` | An authorized Management read returned protected credential data. |
 | `oidc_backchannel_logout_failed` | An OIDC logout notification could not be delivered. |

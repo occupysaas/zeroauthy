@@ -20,10 +20,10 @@ CI, review or the required checks.
 
 ## Where the work is
 
-Specs and implementation plans for every remaining roadmap item are indexed
-in `docs/superpowers/README.md` (written 2026-11-16, not yet implemented).
-Before implementing an item, read its spec and plan and check the roadmap's
-"Designed 2026-11-16" table for open maintainer rulings.
+Specs, plans and implementation records are indexed in
+`docs/superpowers/README.md`. The designed plans are merged; section 0 of the
+roadmap lists what is left. Before implementing an item, read its spec, plan
+and record and check the roadmap for open maintainer rulings.
 
 ## Finish the active plan before starting another
 

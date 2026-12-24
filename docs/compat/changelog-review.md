@@ -201,7 +201,7 @@ Read the official [full changelog text](https://auth0.com/changelog/llms-full.tx
 on 2026-11-04 for the Plan 33b spec; coverage now runs to **2026-10-30**, the
 newest entry. Newer than the previous coverage date (2026-10-27): October 29,
 2026 HTTP message signatures for tenant ACLs (Plan 38) and October 30, 2026
-exponential SMS backoff for phone MFA (Plan 45; stored only in 1.0). The
+exponential SMS backoff for phone MFA (Plan 45c; enforced for phone MFA). The
 passkey and WebAuthn history (MFA 2020–2021, passkeys 2023–2024, ACUL screens
 2025, custom RP IDs 2026, multiple custom domains 2026-04-08) is mapped in
 the Plan 33b spec §2 and D-0062.

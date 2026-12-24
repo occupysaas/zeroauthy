@@ -20,7 +20,7 @@ None found.
 
 **I1. A server-issued cursor from a fresh empty tenant can immediately become “expired.”**
 
-- Files: [events_sse.go:109](/mnt/nvme2/code/zeroauthy-plan32/internal/mgmt/events_sse.go:109), [events_sse.go:128](/mnt/nvme2/code/zeroauthy-plan32/internal/mgmt/events_sse.go:128), [events_sse.go:256](/mnt/nvme2/code/zeroauthy-plan32/internal/mgmt/events_sse.go:256).
+- Files: [events_sse.go:109](../../internal/mgmt/events_sse.go), [events_sse.go:128](../../internal/mgmt/events_sse.go), [events_sse.go:256](../../internal/mgmt/events_sse.go).
 - Reproduction: another tenant consumes sequences 1 and 2; connect to a fresh empty tenant and receive the normal 30-second `offset-only` frame with `id: MA` (sequence 0); disconnect; the fresh tenant commits its first event at sequence 3; resume using that exact `Last-Event-ID`. The handler rejects it as `cursor_expired`. No event was purged, evicted, or aged out. The overlay first consumes the actual emitted frame, then calls the same initial-snapshot path used on resume.
 - Cause: `bootstrap` exists only in one connection's memory. Parsing an issued offset loses it, while `seq < oldest-1` incorrectly interprets globally allocated sequence gaps as missing tenant history.
 - Effect: a normal reconnect before the tenant's first mutation cannot receive that mutation. Reconnecting without the cursor starts at latest and can then skip it. This is separate from the recorded limitation about delayed expiry after an entirely purged ring.
@@ -29,7 +29,7 @@ None found.
 
 **I2. Slow synchronous test deliveries lose their response at the application's write deadline.**
 
-- Files: [event_deliveries.go:234](/mnt/nvme2/code/zeroauthy-plan32/internal/mgmt/event_deliveries.go:234), [worker.go:43](/mnt/nvme2/code/zeroauthy-plan32/internal/eventstream/worker.go:43), [app.go:487](/mnt/nvme2/code/zeroauthy-plan32/internal/app/app.go:487).
+- Files: [event_deliveries.go:234](../../internal/mgmt/event_deliveries.go), [worker.go:43](../../internal/eventstream/worker.go), [app.go:487](../../internal/app/app.go).
 - The test endpoint waits for four attempts, each permitted ten seconds, plus 1/2/4-second delays, before writing the 202 body. The production HTTP server retains its 30-second write timeout on this route. Only SSE adjusts that deadline.
 - Reproduction: the real delivery worker and Management logging middleware ran behind a local `net/http` server with the application's 30-second write timeout. All four transport attempts timed out, the handler tried to return 202 after 47.1 seconds, and the client received EOF with no result.
 - Effect: the console/SDK cannot inspect timeout attempts precisely when the operator is testing a hanging receiver or Action. Test outcomes are intentionally not stored, so the result cannot be recovered from failed deliveries.
@@ -38,7 +38,7 @@ None found.
 
 **I3. Seed provisioning ignores the configured stream quota, including when this prevents startup.**
 
-- Files: [event_streams.go:133](/mnt/nvme2/code/zeroauthy-plan32/internal/seed/event_streams.go:133), [app.go:190](/mnt/nvme2/code/zeroauthy-plan32/internal/app/app.go:190), [app.go:224](/mnt/nvme2/code/zeroauthy-plan32/internal/app/app.go:224).
+- Files: [event_streams.go:133](../../internal/seed/event_streams.go), [app.go:190](../../internal/app/app.go), [app.go:224](../../internal/app/app.go).
 - Seed compares counts with the frozen default `eventrules.Limits.MaxStreams` (10). The app passes `cfg.Events.MaxStreams` into its capture wrapper and Management handlers, but no configured quota reaches the seed check.
 - Reproduction: using the same wrapped-store/`ApplyWithActions` path as startup, `MaxStreams: 2` allows a three-stream seed; `MaxStreams: 20` rejects an eleven-stream seed with `store: conflict`.
 - Effect: operators cannot provision the valid larger quota they configured, and app construction returns the seed error instead of starting. Lower quotas are inconsistently bypassed by provisioning.
@@ -80,7 +80,7 @@ The previously deferred issues remain nonblocking at their actual effect. One ad
 
 ## Validation evidence and new focused checks
 
-The committed [final validation report](/mnt/nvme2/code/zeroauthy-plan32/docs/superpowers/2026-11-01-plan-32-final-validation.md) preserves all twelve required command results and their exact logs. Its tested source is `82b00df`; `e86157e` changes only that documentation afterward. The original full Go run failed with the test-fixture double-close panic; `82b00df` fixes only that fixture and its record. The authorized retry exited 0, with **82 cached packages** and only the changed package newly executed. Do not describe all final Go outcomes as fresh runs.
+The committed [final validation report](2026-11-01-plan-32-final-validation.md) preserves all twelve required command results and their exact logs. Its tested source is `82b00df`; `e86157e` changes only that documentation afterward. The original full Go run failed with the test-fixture double-close panic; `82b00df` fixes only that fixture and its record. The authorized retry exited 0, with **82 cached packages** and only the changed package newly executed. Do not describe all final Go outcomes as fresh runs.
 
 The recorded SQL matrix freshly passed 2,806 leaves across all three drivers with zero skips. Console passed 604 tests. All required E2E commands, including all four final Deploy cells, exited 0; baseline browser lane skips remain recorded as skips. Conformance reports 82 module outcomes: **46 PASS, 12 WARNING, 16 REVIEW, 8 SKIP, 0 FAIL**. A zero runner exit does not convert the latter categories into passes. I did not rerun any reported full suite or inspect active suite logs; all validation was already complete.
 

@@ -179,7 +179,7 @@ Hosted login, the `connection` parameter of `/authorize`, and the check that a s
 | `/oauth/token` | HTTP 403 `access_denied` | Client credentials refused: the client policy is `deny_all` or there is no `client` grant (observed) |
 | `/oauth/token` | HTTP 403 `unauthorized_client` | A third-party client tries the password grant |
 
-Errors raised before the client and redirect URI are validated are error pages in every case, as before this feature. A consent form posted without `accept` or `decline` is a server error today (see the follow-ups).
+Errors raised before the client and redirect URI are validated are error pages in every case, as before this feature. A consent form posted without `accept` or `decline` shows the session-expired error page (HTTP 400).
 
 ## Example seed
 

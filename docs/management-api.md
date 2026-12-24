@@ -16,7 +16,10 @@ and is recorded in decisions D-0038 to D-0043 of
 
 ## Tokens
 
-Two kinds of bearer token are accepted.
+Three kinds of bearer token are accepted: the two below, and a user's access
+token that holds only `create:current_user_device_credentials` or
+`delete:current_user_device_credentials` (besides OIDC scopes), for that user's
+own device credentials.
 
 **Machine-to-machine clients of the tenant** (as on Auth0). A client
 credentials token whose audience is the tenant's **Management API
@@ -374,10 +377,11 @@ Verified with 1.37.0 (m15-mgmt-cli): `auth0 connections create --name staff
 
 ## Users
 
-Users of the tenant's database connections. Decision D-0043; the search
+Users of the tenant, from every kind of connection. The routes create users on
+database, email and SMS connections. Decision D-0043; the search
 language has its own guide, [user-search.md](user-search.md). The
 `GET /api/v2/users/{id}` shape is the one the hosted login and `/userinfo`
-agree on: `user_id` (`auth0|` and 24 hex characters), `email`,
+agree on: `user_id` (for a database user, `auth0|` and 24 hex characters), `email`,
 `email_verified`, `name`, `nickname`, `picture` (a Gravatar URL), `identities`,
 `user_metadata`, `app_metadata`, `created_at`, `updated_at`, and after the
 first login `last_login`, `last_ip` and `logins_count`. `blocked`, names and
@@ -438,8 +442,8 @@ Unlinking an identity that is not linked is `200`.
 
 - `GET /api/v2/users/{id}/sessions` and `…/refresh-tokens` list newest first by
   **checkpoint paging only** (`take` 1 to 100, default 50; `from` the previous
-  page's `next`, which is present on every non-empty page). `page`, `per_page`
-  and `include_totals` are ignored. `GET /api/v2/sessions/{id}` and
+  page's `next`, which is present on every non-empty page). `page` and
+  `per_page` are ignored; `include_totals=true` adds `total`. `GET /api/v2/sessions/{id}` and
   `/api/v2/refresh-tokens/{id}` read one (`404` without an `errorCode` when
   unknown).
 - Every delete answers `202 {}`. Deleting a user's sessions leaves their
@@ -580,7 +584,7 @@ remain unavailable.
 
 [Tenant settings](tenant-settings.md) covers GET/PATCH settings, API hours and
 minutes versus legacy seed seconds, runtime consumers and stored-only fields.
-[Attack protection](attack-protection.md) covers all five GET/PATCH policy
+[Attack protection](attack-protection.md) covers the six GET/PATCH policy
 resources, user-block and IP-anomaly reads/deletes, exact scopes, shared-store
 requirements, encrypted credentials, unavailable-checker behavior and recovery.
 Automatic blocks are separate from the user's administrative `blocked` flag.

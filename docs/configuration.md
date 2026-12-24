@@ -28,8 +28,9 @@ see [deployment](deployment.md).
   durations in Go syntax (`90s`, `5m`, `720h`; there is no `d` unit).
 - **Lists.** In YAML write a normal list. An environment variable sets a list
   with exactly one entry; its value is not split on commas or spaces. The
-  exception is `server.trusted_proxy_cidrs`, which itself accepts
-  comma-separated entries (`ZEROAUTHY_SERVER__TRUSTED_PROXY_CIDRS=10.0.0.0/8,192.168.0.0/16`).
+  exceptions are `server.trusted_proxy_cidrs` and
+  `server.tls_self_signed_hosts`, which accept comma-separated entries
+  (`ZEROAUTHY_SERVER__TRUSTED_PROXY_CIDRS=10.0.0.0/8,192.168.0.0/16`).
   For several entries of any other list, use the file.
 - **Secrets.** Keys marked **secret** hold credentials; their defaults are never
   shown here. Prefer the `_file` variant where one exists
@@ -160,7 +161,7 @@ mount a certificate. The [README](../README.md#set-up) shows a full `podman run`
 
 | Key | Environment variable | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `storage.dsn` | `ZEROAUTHY_STORAGE__DSN` | string, **secret** | — | `storage.dsn` selects the driver: memory://, sqlite://, postgres:// (or postgresql://), mysql://. plugin:// comes with the gRPC plugin host. |
+| `storage.dsn` | `ZEROAUTHY_STORAGE__DSN` | string, **secret** | — | `storage.dsn` selects the driver: memory://, sqlite://, postgres:// (or postgresql://), mysql:// or plugin:///path/to/binary (a gRPC storage plugin). |
 | `storage.auto_migrate` | `ZEROAUTHY_STORAGE__AUTO_MIGRATE` | bool | `false` | `storage.auto_migrate` applies pending schema migrations at startup. When false, serve refuses to start against a schema that is behind (run zeroauthy migrate first) or ahead by a breaking migration. |
 | `storage.require_tls` | `ZEROAUTHY_STORAGE__REQUIRE_TLS` | bool | `false` | `storage.require_tls` refuses to start when a PostgreSQL or MySQL `storage.dsn` can reach a host other than loopback or a unix socket without TLS. PostgreSQL needs sslmode require, verify-ca or verify-full; MySQL needs tls=true, skip-verify or a registered config (preferred falls back to clear text). When false such a `storage.dsn` logs a startup warning. |
 | `storage.replica_dsn` | `ZEROAUTHY_STORAGE__REPLICA_DSN` | string, **secret** | — | `storage.replica_dsn` is an optional read replica of the PostgreSQL or MySQL database in dsn (same driver). Lag-tolerant reads on the login path, user search and log search use it; everything else, and every write, uses dsn. The TLS rules and require_tls apply as for dsn. Migrations never touch it. See docs/deployment.md#read-replicas. |
@@ -356,7 +357,7 @@ mount a certificate. The [README](../README.md#set-up) shows a full `podman run`
 
 ### `events`
 
-`events` configures event streams (webhook and EventBridge delivery and server-sent events).
+`events` configures event streams (webhook and Action delivery, and server-sent events).
 
 | Key | Environment variable | Type | Default | Description |
 | --- | --- | --- | --- | --- |

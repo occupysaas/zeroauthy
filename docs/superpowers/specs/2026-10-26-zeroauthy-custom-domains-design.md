@@ -2,7 +2,7 @@
 
 - **Status:** Proposed design; implementation is not authorized by this document. Local choices below are the author's recommendations, not observations of Auth0 or prior maintainer decisions.
 - **Date / baseline:** 2026-10-26; `1b6ffef` includes completed Plan 22.
-- **Roadmap:** [Plan 23](2026-10-19-zeroauthy-management-roadmap-design.md#plan-23--custom-domains-with-automatic-certificates-full-design).
+- **Roadmap:** [Plan 23](2026-10-19-zeroauthy-management-roadmap-design.md#plan-23--custom-domains-with-automatic-certificates-implemented).
 - **Implementation plan:** [Plan 23 tasks](../plans/2026-10-26-zeroauthy-plan-23-custom-domains.md).
 - **Policy:** [CLEAN_ROOM.md](../../../CLEAN_ROOM.md). Public documentation, standards and licensed SDK/tool sources only; a separate authorized observer must supply any live upstream evidence.
 

@@ -188,8 +188,9 @@ empty, provisioning `attributes` is the SCIM mapping, and both
 ## Errors and logs
 
 Errors carry `type`, `status`, `title`, `detail` and, for invalid fields,
-`validation_errors`, with the `x-correlation-id` header. Operations record
-the `my_organization_api_*` log events (member, invitation, details, role,
-domain and `idp` events). Invitation tickets, client secrets and SCIM
-tokens are never logged; the Management API writes behind identity
-providers log as client `my-organization-api`.
+`validation_errors`, with the `x-correlation-id` header. **Operations do
+not write their own tenant log events yet**: changes to members, roles,
+invitations, organization details and domains leave no entry in the tenant
+logs. The Management API writes behind identity providers are logged as client
+`my-organization-api`. Invitation tickets, client secrets and SCIM tokens are
+never logged.

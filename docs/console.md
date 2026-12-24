@@ -185,6 +185,9 @@ session.
     token exchange (first-party applications only), ID token lifetime,
     refresh token rotation and expiration, PAR, and whether it is a first- or
     third-party application (fixed at creation);
+  - **OIDC and logout**, **SAML2 Web App**, **WS-Fed Web App** and **Refresh
+    tokens:** see [logout](logout.md), [SAML](saml.md),
+    [WS-Federation](ws-federation.md) and [refresh tokens](refresh-tokens.md);
   - **Credentials:** the public keys or certificates registered for the
     application, at most two. The PEM is never shown again after it is added.
     A storage plugin without client credentials support shows a notice
@@ -233,6 +236,8 @@ session.
     device, IP address and applications, revoked one by one or all at once.
     Ending sessions leaves refresh tokens alone, and the reverse;
   - **Authorized applications:** the users' grants (consents), each revocable;
+  - tabs for the user's MFA methods, connected accounts, organizations, roles,
+    groups, permissions and automatic login blocks;
   - **Raw JSON:** the user as the API returns it.
 - **Operators** (system tenant): the operators, **Invite operator** (shows a
   one-hour link once) and remove (never the last one).
@@ -324,7 +329,9 @@ connections, settings and logs. Session units are explicit; hosted language choi
 are independent of console language. Stored-only settings and seed overwrite
 behavior are labeled. See [tenant-settings.md](tenant-settings.md).
 
-**Attack protection** is live with five independently saved feature panels,
+**Attack protection** is live with six independently saved feature panels (brute
+force, suspicious IP, breached passwords, bot detection, risk assessment and
+CAPTCHA),
 checker-availability information and IP anomaly lookup/unblock. CAPTCHA
 credential inputs stay blank after save; editing a provider requires complete
 replacement credentials. Unsupported providers and deferred notifications
@@ -333,7 +340,7 @@ remain labeled. Tenant switches discard dirty state and ignore stale replies.
 User detail's **Automatic blocks** controls inspect and clear login blocks,
 with confirmation, separately from administrative Block. See
 [attack-protection.md](attack-protection.md#inspect-unblock-and-recover) for
-recovery using an independent Management client if console login is blocked.
+recovery when console login is blocked.
 
 **Signing keys** and **Custom signing keys** are separate Settings tabs. The
 managed tab shows public certificate metadata, allows certificate downloads,
@@ -342,7 +349,7 @@ The custom-key tab accepts public JWKS only and labels the data stored-only:
 it does not sign tokens or authorize token verification.
 
 **Universal Login** has live branding settings, theme, page-template, prompts,
-custom-text, partials and synthetic-preview tabs. Active theme components have
+custom-text, partials, rendering ([ACUL](acul.md)) and synthetic-preview tabs. Active theme components have
 keyboard-usable controls; JSON preserves stored-only fields. Drafts survive tab
 changes and errors. Failed reads lock writes, stale tenant/prompt/locale replies
 are ignored, and uncertain writes refresh once without automatic retry. Preview

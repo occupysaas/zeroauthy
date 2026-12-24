@@ -9,7 +9,9 @@ info:
     on every host of the tenant. It is wire-compatible with the Auth0
     Management API for the operations it lists.
 
-    Callers present a bearer access token of one of two kinds:
+    Callers present a bearer access token of one of two kinds (current-user
+    device credentials also accept a user's own token with only the
+    `current_user_device_credentials` scopes):
 
     - `managementToken`: a client credentials token of the tenant whose
       audience is the tenant's canonical Management API identifier,
@@ -21,7 +23,8 @@ info:
       tenants the operator manages.
 
     The system API, at `/api/system/` on the system host only, accepts
-    operator tokens only. It has no Auth0 equivalent.
+    operator tokens only, except the read-only hosting domains route
+    (`hosting.domains_token`). It has no Auth0 equivalent.
 
     Errors have Auth0's shape (`ManagementError`). Lists page with `page`,
     `per_page` and `include_totals`: a bare array without totals, an object
@@ -5538,7 +5541,7 @@ paths:
         Requires `create:connections`. Auth0's create defaults apply to what
         the body leaves out. The passwordless strategies `email` and `sms`
         are documented by Plan 34's contract (ConnectionOptionsEmail,
-        ConnectionOptionsSMS); their runtime lands with Plan 34 Task 8.
+        ConnectionOptionsSMS); see docs/passwordless.md.
         `enabled_clients` is accepted here only, and every ID must be an
         application of the tenant (`400 inexistent_client`). A used name is
         `409 connection_conflict`. Unknown properties are `400 invalid_body`;
@@ -9515,7 +9518,7 @@ paths:
     get:
       operationId: ListOrganizationAllConnections
       summary: GET /organizations/{id}/connections
-      description: 'Plan 30 contract; route implementation is tracked separately. D-0055 omission/migration: enabled=true,
+      description: 'D-0055 omission/migration: enabled=true,
         org access=none, member access=limited; D-0056 explicit null: enabled resets true, name clears to underlying,
         both access levels reset none; PATCH omission preserves'
       tags:
@@ -9599,7 +9602,7 @@ paths:
     post:
       operationId: CreateOrganizationAllConnection
       summary: POST /organizations/{id}/connections
-      description: 'Plan 30 contract; route implementation is tracked separately. D-0055 omission/migration: enabled=true,
+      description: 'D-0055 omission/migration: enabled=true,
         org access=none, member access=limited; D-0056 explicit null: enabled resets true, name clears to underlying,
         both access levels reset none; PATCH omission preserves'
       tags:
@@ -9677,7 +9680,7 @@ paths:
     get:
       operationId: GetOrganizationAllConnection
       summary: GET /organizations/{id}/connections/{connection_id}
-      description: 'Plan 30 contract; route implementation is tracked separately. D-0055 omission/migration: enabled=true,
+      description: 'D-0055 omission/migration: enabled=true,
         org access=none, member access=limited; D-0056 explicit null: enabled resets true, name clears to underlying,
         both access levels reset none; PATCH omission preserves'
       tags:
@@ -9749,7 +9752,7 @@ paths:
     patch:
       operationId: UpdateOrganizationAllConnection
       summary: PATCH /organizations/{id}/connections/{connection_id}
-      description: 'Plan 30 contract; route implementation is tracked separately. D-0055 omission/migration: enabled=true,
+      description: 'D-0055 omission/migration: enabled=true,
         org access=none, member access=limited; D-0056 explicit null: enabled resets true, name clears to underlying,
         both access levels reset none; PATCH omission preserves'
       tags:
@@ -9827,7 +9830,7 @@ paths:
     delete:
       operationId: DeleteOrganizationAllConnection
       summary: DELETE /organizations/{id}/connections/{connection_id}
-      description: 'Plan 30 contract; route implementation is tracked separately. D-0055 omission/migration: enabled=true,
+      description: 'D-0055 omission/migration: enabled=true,
         org access=none, member access=limited; D-0056 explicit null: enabled resets true, name clears to underlying,
         both access levels reset none; PATCH omission preserves'
       tags:
@@ -9896,7 +9899,7 @@ paths:
     get:
       operationId: ListOrganizationClientGrants
       summary: GET /organizations/{id}/client-grants
-      description: 'Plan 30 contract; route implementation is tracked separately. D-0056 local: unknown keys and null
+      description: 'D-0056 local: unknown keys and null
         rejected; absent optional fields use schema defaults; PATCH omission preserves; no-body operations accept
         no body'
       tags:
@@ -9993,7 +9996,7 @@ paths:
     post:
       operationId: AssociateOrganizationClientGrant
       summary: POST /organizations/{id}/client-grants
-      description: 'Plan 30 contract; route implementation is tracked separately. D-0056 local: unknown keys and null
+      description: 'D-0056 local: unknown keys and null
         rejected; absent optional fields use schema defaults; PATCH omission preserves; no-body operations accept
         no body'
       tags:
@@ -10570,7 +10573,7 @@ paths:
     post:
       operationId: CreateOrganizationInvitation
       summary: POST /organizations/{id}/invitations
-      description: 'Plan 30 contract; route implementation is tracked separately. D-0056: optional connection/metadata
+      description: 'D-0056: optional connection/metadata
         absent=unset, roles absent=none (response omits empty roles), email absent=true, ttl absent/0=604800; null
         rejected; expired/consumed reads=404; delete missing invite=204 in existing org (local)'
       tags:
@@ -10647,7 +10650,7 @@ paths:
     get:
       operationId: ListOrganizationInvitations
       summary: GET /organizations/{id}/invitations
-      description: 'Plan 30 contract; route implementation is tracked separately. D-0056: optional connection/metadata
+      description: 'D-0056: optional connection/metadata
         absent=unset, roles absent=none (response omits empty roles), email absent=true, ttl absent/0=604800; null
         rejected; expired/consumed reads=404; delete missing invite=204 in existing org (local)'
       tags:
@@ -10740,7 +10743,7 @@ paths:
     get:
       operationId: GetOrganizationInvitation
       summary: GET /organizations/{id}/invitations/{invitation_id}
-      description: 'Plan 30 contract; route implementation is tracked separately. D-0056: optional connection/metadata
+      description: 'D-0056: optional connection/metadata
         absent=unset, roles absent=none (response omits empty roles), email absent=true, ttl absent/0=604800; null
         rejected; expired/consumed reads=404; delete missing invite=204 in existing org (local)'
       tags:
@@ -10818,7 +10821,7 @@ paths:
     delete:
       operationId: DeleteOrganizationInvitation
       summary: DELETE /organizations/{id}/invitations/{invitation_id}
-      description: 'Plan 30 contract; route implementation is tracked separately. D-0056: optional connection/metadata
+      description: 'D-0056: optional connection/metadata
         absent=unset, roles absent=none (response omits empty roles), email absent=true, ttl absent/0=604800; null
         rejected; expired/consumed reads=404; delete missing invite=204 in existing org (local)'
       tags:
@@ -10885,7 +10888,7 @@ paths:
     get:
       operationId: ListOrganizationClients
       summary: GET /organizations/{id}/clients
-      description: 'Plan 30 contract; route implementation is tracked separately. documented: POST each client requires
+      description: 'documented: POST each client requires
         client_id and use_for_member_access; PATCH omission preserves; null rejected (local)'
       tags:
       - organizations
@@ -10959,7 +10962,7 @@ paths:
     post:
       operationId: AssociateOrganizationClients
       summary: POST /organizations/{id}/clients
-      description: 'Plan 30 contract; route implementation is tracked separately. documented: POST each client requires
+      description: 'documented: POST each client requires
         client_id and use_for_member_access; PATCH omission preserves; null rejected (local)'
       tags:
       - organizations
@@ -11034,7 +11037,7 @@ paths:
     delete:
       operationId: DeleteOrganizationClients
       summary: DELETE /organizations/{id}/clients
-      description: 'Plan 30 contract; route implementation is tracked separately. documented: POST each client requires
+      description: 'documented: POST each client requires
         client_id and use_for_member_access; PATCH omission preserves; null rejected (local)'
       tags:
       - organizations
@@ -11100,7 +11103,7 @@ paths:
     get:
       operationId: GetOrganizationClient
       summary: GET /organizations/{id}/clients/{client_id}
-      description: 'Plan 30 contract; route implementation is tracked separately. documented: POST each client requires
+      description: 'documented: POST each client requires
         client_id and use_for_member_access; PATCH omission preserves; null rejected (local)'
       tags:
       - organizations
@@ -11168,7 +11171,7 @@ paths:
     patch:
       operationId: UpdateOrganizationClient
       summary: PATCH /organizations/{id}/clients/{client_id}
-      description: 'Plan 30 contract; route implementation is tracked separately. documented: POST each client requires
+      description: 'documented: POST each client requires
         client_id and use_for_member_access; PATCH omission preserves; null rejected (local)'
       tags:
       - organizations
@@ -11243,7 +11246,7 @@ paths:
     delete:
       operationId: DeleteOrganizationClientGrant
       summary: DELETE /organizations/{id}/client-grants/{grant_id}
-      description: 'Plan 30 contract; route implementation is tracked separately. D-0056 local: unknown keys and null
+      description: 'D-0056 local: unknown keys and null
         rejected; absent optional fields use schema defaults; PATCH omission preserves; no-body operations accept
         no body'
       tags:
@@ -11310,7 +11313,7 @@ paths:
     get:
       operationId: ListOrganizationDiscoveryDomains
       summary: GET /organizations/{id}/discovery-domains
-      description: 'Plan 30 contract; route implementation is tracked separately. D-0056 local: create status absent=pending;
+      description: 'D-0056 local: create status absent=pending;
         supplied pending accepted, verified rejected (verify with PATCH); use flag absent=true; PATCH omission preserves;
         null rejected'
       tags:
@@ -11384,7 +11387,7 @@ paths:
     post:
       operationId: CreateOrganizationDiscoveryDomain
       summary: POST /organizations/{id}/discovery-domains
-      description: 'Plan 30 contract; route implementation is tracked separately. D-0056 local: create status absent=pending;
+      description: 'D-0056 local: create status absent=pending;
         supplied pending accepted, verified rejected (verify with PATCH); use flag absent=true; PATCH omission preserves;
         null rejected'
       tags:
@@ -11461,7 +11464,7 @@ paths:
     get:
       operationId: GetOrganizationDiscoveryDomainByName
       summary: GET /organizations/{id}/discovery-domains/name/{discovery_domain}
-      description: 'Plan 30 contract; route implementation is tracked separately. D-0056 local: create status absent=pending;
+      description: 'D-0056 local: create status absent=pending;
         supplied pending accepted, verified rejected (verify with PATCH); use flag absent=true; PATCH omission preserves;
         null rejected'
       tags:
@@ -11533,7 +11536,7 @@ paths:
     get:
       operationId: GetOrganizationDiscoveryDomain
       summary: GET /organizations/{id}/discovery-domains/{discovery_domain_id}
-      description: 'Plan 30 contract; route implementation is tracked separately. D-0056 local: create status absent=pending;
+      description: 'D-0056 local: create status absent=pending;
         supplied pending accepted, verified rejected (verify with PATCH); use flag absent=true; PATCH omission preserves;
         null rejected'
       tags:
@@ -11602,7 +11605,7 @@ paths:
     patch:
       operationId: UpdateOrganizationDiscoveryDomain
       summary: PATCH /organizations/{id}/discovery-domains/{discovery_domain_id}
-      description: 'Plan 30 contract; route implementation is tracked separately. D-0056 local: create status absent=pending;
+      description: 'D-0056 local: create status absent=pending;
         supplied pending accepted, verified rejected (verify with PATCH); use flag absent=true; PATCH omission preserves;
         null rejected'
       tags:
@@ -11677,7 +11680,7 @@ paths:
     delete:
       operationId: DeleteOrganizationDiscoveryDomain
       summary: DELETE /organizations/{id}/discovery-domains/{discovery_domain_id}
-      description: 'Plan 30 contract; route implementation is tracked separately. D-0056 local: create status absent=pending;
+      description: 'D-0056 local: create status absent=pending;
         supplied pending accepted, verified rejected (verify with PATCH); use flag absent=true; PATCH omission preserves;
         null rejected'
       tags:
@@ -11743,7 +11746,7 @@ paths:
     get:
       operationId: ListClientGrantOrganizations
       summary: GET /client-grants/{id}/organizations
-      description: 'Plan 30 contract; route implementation is tracked separately. D-0056 local: unknown keys and null
+      description: 'D-0056 local: unknown keys and null
         rejected; absent optional fields use schema defaults; PATCH omission preserves; no-body operations accept
         no body'
       tags:
@@ -12560,7 +12563,7 @@ paths:
       tags:
       - guardian
       summary: CreateGuardianEnrollmentTicket
-      description: Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets
+      description: Stored provider secrets
         are never returned.
       x-source:
       - https://auth0.com/docs/oas/management/v2/management-api-oas.json
@@ -12618,7 +12621,7 @@ paths:
       tags:
       - guardian
       summary: GetGuardianEnrollment
-      description: Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets
+      description: Stored provider secrets
         are never returned.
       x-source:
       - https://auth0.com/docs/oas/management/v2/management-api-oas.json
@@ -12669,7 +12672,7 @@ paths:
       tags:
       - guardian
       summary: DeleteGuardianEnrollment
-      description: Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets
+      description: Stored provider secrets
         are never returned.
       x-source:
       - https://auth0.com/docs/oas/management/v2/management-api-oas.json
@@ -12717,7 +12720,7 @@ paths:
       tags:
       - guardian
       summary: GetGuardianFactors
-      description: Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets
+      description: Stored provider secrets
         are never returned.
       x-source:
       - https://auth0.com/docs/oas/management/v2/management-api-oas.json
@@ -12757,7 +12760,7 @@ paths:
       tags:
       - guardian
       summary: GetGuardianFactorsDuoSettings
-      description: Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets
+      description: Stored provider secrets
         are never returned.
       x-source:
       - https://auth0.com/docs/oas/management/v2/management-api-oas.json
@@ -12796,7 +12799,7 @@ paths:
       tags:
       - guardian
       summary: UpdateGuardianFactorsDuoSettings
-      description: Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets
+      description: Stored provider secrets
         are never returned.
       x-source:
       - https://auth0.com/docs/oas/management/v2/management-api-oas.json
@@ -12841,7 +12844,7 @@ paths:
       tags:
       - guardian
       summary: SetGuardianFactorsDuoSettings
-      description: Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets
+      description: Stored provider secrets
         are never returned.
       x-source:
       - https://auth0.com/docs/oas/management/v2/management-api-oas.json
@@ -12887,7 +12890,7 @@ paths:
       tags:
       - guardian
       summary: GetGuardianFactorsEmailSettings
-      description: Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets
+      description: Stored provider secrets
         are never returned.
       x-source:
       - https://auth0.com/docs/oas/management/v2/management-api-oas.json
@@ -12926,7 +12929,7 @@ paths:
       tags:
       - guardian
       summary: SetGuardianFactorsEmailSettings
-      description: Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets
+      description: Stored provider secrets
         are never returned.
       x-source:
       - https://auth0.com/docs/oas/management/v2/management-api-oas.json
@@ -12978,7 +12981,7 @@ paths:
       tags:
       - guardian
       summary: GetGuardianFactorsPhoneMessageTypes
-      description: Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets
+      description: Stored provider secrets
         are never returned.
       x-source:
       - https://auth0.com/docs/oas/management/v2/management-api-oas.json
@@ -13017,7 +13020,7 @@ paths:
       tags:
       - guardian
       summary: SetGuardianFactorsPhoneMessageTypes
-      description: Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets
+      description: Stored provider secrets
         are never returned.
       x-source:
       - https://auth0.com/docs/oas/management/v2/management-api-oas.json
@@ -13069,7 +13072,7 @@ paths:
       tags:
       - guardian
       summary: GetGuardianFactorsPhoneProvidersTwilio
-      description: Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets
+      description: Stored provider secrets
         are never returned.
       x-source:
       - https://auth0.com/docs/oas/management/v2/management-api-oas.json
@@ -13108,7 +13111,7 @@ paths:
       tags:
       - guardian
       summary: SetGuardianFactorsPhoneProvidersTwilio
-      description: Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets
+      description: Stored provider secrets
         are never returned.
       x-source:
       - https://auth0.com/docs/oas/management/v2/management-api-oas.json
@@ -13154,7 +13157,7 @@ paths:
       tags:
       - guardian
       summary: GetGuardianFactorsPhoneSelectedProvider
-      description: Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets
+      description: Stored provider secrets
         are never returned.
       x-source:
       - https://auth0.com/docs/oas/management/v2/management-api-oas.json
@@ -13193,7 +13196,7 @@ paths:
       tags:
       - guardian
       summary: SetGuardianFactorsPhoneSelectedProvider
-      description: Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets
+      description: Stored provider secrets
         are never returned.
       x-source:
       - https://auth0.com/docs/oas/management/v2/management-api-oas.json
@@ -13239,7 +13242,7 @@ paths:
       tags:
       - guardian
       summary: GetGuardianFactorsPhoneSettings
-      description: Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets
+      description: Stored provider secrets
         are never returned.
       x-source:
       - https://auth0.com/docs/oas/management/v2/management-api-oas.json
@@ -13278,7 +13281,7 @@ paths:
       tags:
       - guardian
       summary: SetGuardianFactorsPhoneSettings
-      description: Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets
+      description: Stored provider secrets
         are never returned.
       x-source:
       - https://auth0.com/docs/oas/management/v2/management-api-oas.json
@@ -13330,7 +13333,7 @@ paths:
       tags:
       - guardian
       summary: GetGuardianFactorsPhoneTemplates
-      description: Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets
+      description: Stored provider secrets
         are never returned.
       x-source:
       - https://auth0.com/docs/oas/management/v2/management-api-oas.json
@@ -13369,7 +13372,7 @@ paths:
       tags:
       - guardian
       summary: SetGuardianFactorsPhoneTemplates
-      description: Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets
+      description: Stored provider secrets
         are never returned.
       x-source:
       - https://auth0.com/docs/oas/management/v2/management-api-oas.json
@@ -13415,7 +13418,7 @@ paths:
       tags:
       - guardian
       summary: GetGuardianFactorsPushNotificationProvidersApns
-      description: Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets
+      description: Stored provider secrets
         are never returned.
       x-source:
       - https://auth0.com/docs/oas/management/v2/management-api-oas.json
@@ -13454,7 +13457,7 @@ paths:
       tags:
       - guardian
       summary: UpdateGuardianFactorsPushNotificationProvidersApns
-      description: Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets
+      description: Stored provider secrets
         are never returned.
       x-source:
       - https://auth0.com/docs/oas/management/v2/management-api-oas.json
@@ -13499,7 +13502,7 @@ paths:
       tags:
       - guardian
       summary: SetGuardianFactorsPushNotificationProvidersApns
-      description: Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets
+      description: Stored provider secrets
         are never returned.
       x-source:
       - https://auth0.com/docs/oas/management/v2/management-api-oas.json
@@ -13545,7 +13548,7 @@ paths:
       tags:
       - guardian
       summary: UpdateGuardianFactorsPushNotificationProvidersFcm
-      description: Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets
+      description: Stored provider secrets
         are never returned.
       x-source:
       - https://auth0.com/docs/oas/management/v2/management-api-oas.json
@@ -13590,7 +13593,7 @@ paths:
       tags:
       - guardian
       summary: SetGuardianFactorsPushNotificationProvidersFcm
-      description: Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets
+      description: Stored provider secrets
         are never returned.
       x-source:
       - https://auth0.com/docs/oas/management/v2/management-api-oas.json
@@ -13636,7 +13639,7 @@ paths:
       tags:
       - guardian
       summary: UpdateGuardianFactorsPushNotificationProvidersFcmv1
-      description: Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets
+      description: Stored provider secrets
         are never returned.
       x-source:
       - https://auth0.com/docs/oas/management/v2/management-api-oas.json
@@ -13681,7 +13684,7 @@ paths:
       tags:
       - guardian
       summary: SetGuardianFactorsPushNotificationProvidersFcmv1
-      description: Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets
+      description: Stored provider secrets
         are never returned.
       x-source:
       - https://auth0.com/docs/oas/management/v2/management-api-oas.json
@@ -13727,7 +13730,7 @@ paths:
       tags:
       - guardian
       summary: GetGuardianFactorsPushNotificationProvidersSns
-      description: Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets
+      description: Stored provider secrets
         are never returned.
       x-source:
       - https://auth0.com/docs/oas/management/v2/management-api-oas.json
@@ -13766,7 +13769,7 @@ paths:
       tags:
       - guardian
       summary: UpdateGuardianFactorsPushNotificationProvidersSns
-      description: Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets
+      description: Stored provider secrets
         are never returned.
       x-source:
       - https://auth0.com/docs/oas/management/v2/management-api-oas.json
@@ -13811,7 +13814,7 @@ paths:
       tags:
       - guardian
       summary: SetGuardianFactorsPushNotificationProvidersSns
-      description: Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets
+      description: Stored provider secrets
         are never returned.
       x-source:
       - https://auth0.com/docs/oas/management/v2/management-api-oas.json
@@ -13857,7 +13860,7 @@ paths:
       tags:
       - guardian
       summary: GetGuardianFactorsPushNotificationSelectedProvider
-      description: Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets
+      description: Stored provider secrets
         are never returned.
       x-source:
       - https://auth0.com/docs/oas/management/v2/management-api-oas.json
@@ -13896,7 +13899,7 @@ paths:
       tags:
       - guardian
       summary: SetGuardianFactorsPushNotificationSelectedProvider
-      description: Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets
+      description: Stored provider secrets
         are never returned.
       x-source:
       - https://auth0.com/docs/oas/management/v2/management-api-oas.json
@@ -13942,7 +13945,7 @@ paths:
       tags:
       - guardian
       summary: GetGuardianFactorsSmsProvidersTwilio
-      description: Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets
+      description: Stored provider secrets
         are never returned.
       x-source:
       - https://auth0.com/docs/oas/management/v2/management-api-oas.json
@@ -13981,7 +13984,7 @@ paths:
       tags:
       - guardian
       summary: SetGuardianFactorsSmsProvidersTwilio
-      description: Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets
+      description: Stored provider secrets
         are never returned.
       x-source:
       - https://auth0.com/docs/oas/management/v2/management-api-oas.json
@@ -14027,7 +14030,7 @@ paths:
       tags:
       - guardian
       summary: GetGuardianFactorsSmsSelectedProvider
-      description: Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets
+      description: Stored provider secrets
         are never returned.
       x-source:
       - https://auth0.com/docs/oas/management/v2/management-api-oas.json
@@ -14066,7 +14069,7 @@ paths:
       tags:
       - guardian
       summary: SetGuardianFactorsSmsSelectedProvider
-      description: Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets
+      description: Stored provider secrets
         are never returned.
       x-source:
       - https://auth0.com/docs/oas/management/v2/management-api-oas.json
@@ -14112,7 +14115,7 @@ paths:
       tags:
       - guardian
       summary: GetGuardianFactorsSmsTemplates
-      description: Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets
+      description: Stored provider secrets
         are never returned.
       x-source:
       - https://auth0.com/docs/oas/management/v2/management-api-oas.json
@@ -14157,7 +14160,7 @@ paths:
       tags:
       - guardian
       summary: SetGuardianFactorsSmsTemplates
-      description: Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets
+      description: Stored provider secrets
         are never returned.
       x-source:
       - https://auth0.com/docs/oas/management/v2/management-api-oas.json
@@ -14203,7 +14206,7 @@ paths:
       tags:
       - guardian
       summary: SetGuardianFactor
-      description: Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets
+      description: Stored provider secrets
         are never returned.
       x-source:
       - https://auth0.com/docs/oas/management/v2/management-api-oas.json
@@ -14265,7 +14268,7 @@ paths:
       tags:
       - guardian
       summary: GetGuardianPolicies
-      description: Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets
+      description: Stored provider secrets
         are never returned.
       x-source:
       - https://auth0.com/docs/oas/management/v2/management-api-oas.json
@@ -14304,7 +14307,7 @@ paths:
       tags:
       - guardian
       summary: SetGuardianPolicies
-      description: Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets
+      description: Stored provider secrets
         are never returned.
       x-source:
       - https://auth0.com/docs/oas/management/v2/management-api-oas.json
@@ -14350,7 +14353,7 @@ paths:
       tags:
       - guardian
       summary: GetGuardianSettings
-      description: Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets
+      description: Stored provider secrets
         are never returned.
       x-source:
       - https://auth0.com/docs/oas/management/v2/management-api-oas.json
@@ -14389,7 +14392,7 @@ paths:
       tags:
       - guardian
       summary: SetGuardianSettings
-      description: Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets
+      description: Stored provider secrets
         are never returned.
       x-source:
       - https://auth0.com/docs/oas/management/v2/management-api-oas.json
@@ -14441,7 +14444,7 @@ paths:
       tags:
       - users
       summary: GetAuthenticationMethods
-      description: Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets
+      description: Stored provider secrets
         are never returned.
       x-source:
       - https://auth0.com/docs/oas/management/v2/management-api-oas.json
@@ -14515,7 +14518,7 @@ paths:
       tags:
       - users
       summary: DeleteAuthenticationMethods
-      description: Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets
+      description: Stored provider secrets
         are never returned.
       x-source:
       - https://auth0.com/docs/oas/management/v2/management-api-oas.json
@@ -14561,7 +14564,7 @@ paths:
       tags:
       - users
       summary: CreateAuthenticationMethods
-      description: Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets
+      description: Stored provider secrets
         are never returned.
       x-source:
       - https://auth0.com/docs/oas/management/v2/management-api-oas.json
@@ -14634,7 +14637,7 @@ paths:
       tags:
       - users
       summary: SetAuthenticationMethods
-      description: Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets
+      description: Stored provider secrets
         are never returned.
       x-source:
       - https://auth0.com/docs/oas/management/v2/management-api-oas.json
@@ -14697,7 +14700,7 @@ paths:
       tags:
       - users
       summary: GetAuthenticationMethod
-      description: Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets
+      description: Stored provider secrets
         are never returned.
       x-source:
       - https://auth0.com/docs/oas/management/v2/management-api-oas.json
@@ -14759,7 +14762,7 @@ paths:
       tags:
       - users
       summary: DeleteAuthenticationMethod
-      description: Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets
+      description: Stored provider secrets
         are never returned.
       x-source:
       - https://auth0.com/docs/oas/management/v2/management-api-oas.json
@@ -14817,7 +14820,7 @@ paths:
       tags:
       - users
       summary: UpdateAuthenticationMethod
-      description: Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets
+      description: Stored provider secrets
         are never returned.
       x-source:
       - https://auth0.com/docs/oas/management/v2/management-api-oas.json
@@ -14886,7 +14889,7 @@ paths:
       tags:
       - users
       summary: DeleteUserAuthenticators
-      description: Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets
+      description: Stored provider secrets
         are never returned.
       x-source:
       - https://auth0.com/docs/oas/management/v2/management-api-oas.json
@@ -14933,7 +14936,7 @@ paths:
       tags:
       - users
       summary: GetUserEnrollments
-      description: Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets
+      description: Stored provider secrets
         are never returned.
       x-source:
       - https://auth0.com/docs/oas/management/v2/management-api-oas.json
@@ -14990,7 +14993,7 @@ paths:
       tags:
       - users
       summary: CreateUserRememberBrowser
-      description: Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets
+      description: Stored provider secrets
         are never returned.
       x-source:
       - https://auth0.com/docs/oas/management/v2/management-api-oas.json
@@ -15031,7 +15034,7 @@ paths:
       tags:
       - users
       summary: DeleteUserMultifactor
-      description: Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets
+      description: Stored provider secrets
         are never returned.
       x-source:
       - https://auth0.com/docs/oas/management/v2/management-api-oas.json
@@ -15092,7 +15095,7 @@ paths:
       tags:
       - users
       summary: CreateUserRecoveryCode
-      description: Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets
+      description: Stored provider secrets
         are never returned.
       x-source:
       - https://auth0.com/docs/oas/management/v2/management-api-oas.json
@@ -28548,10 +28551,10 @@ components:
       type: object
       additionalProperties: false
       properties:
-        id: &id001
+        id: &entityString
           type: string
-        name: *id001
-        description: *id001
+        name: *entityString
+        description: *entityString
         my_organization_visible:
           type: boolean
           description: Local extension (Plan 42b, LR42b-2), on GET and PATCH /roles/{id} only, when the My Organization API's storage is available. Organization administrators may list and assign the role through the My Organization API.
@@ -28594,8 +28597,8 @@ components:
       type: object
       additionalProperties: false
       properties:
-        resource_server_identifier: *id001
-        permission_name: *id001
+        resource_server_identifier: *entityString
+        permission_name: *entityString
       required:
       - resource_server_identifier
       - permission_name
@@ -28608,18 +28611,18 @@ components:
           enum:
           - DIRECT
           - ROLE
-        source_id: *id001
-        source_name: *id001
+        source_id: *entityString
+        source_name: *entityString
       required:
       - source_type
     RBACPermission:
       type: object
       additionalProperties: false
       properties:
-        resource_server_identifier: *id001
-        permission_name: *id001
-        resource_server_name: *id001
-        description: *id001
+        resource_server_identifier: *entityString
+        permission_name: *entityString
+        resource_server_name: *entityString
+        description: *entityString
         sources:
           type: array
           items:
@@ -28633,10 +28636,10 @@ components:
       type: object
       additionalProperties: false
       properties:
-        user_id: *id001
-        name: *id001
-        picture: *id001
-        email: *id001
+        user_id: *entityString
+        name: *entityString
+        picture: *entityString
+        email: *entityString
       required:
       - user_id
     RBACPermissionBatch:
@@ -28742,7 +28745,7 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/RoleUser'
-        next: *id001
+        next: *entityString
       required:
       - users
     EmailProvider:
@@ -29640,8 +29643,7 @@ components:
             custom_domains_provisioning:
               type: boolean
               default: false
-          description: Validated and stored only; not enforced in this milestone. See the tenant settings compatibility
-            inventory for the follow-up owner.
+          description: "Tenant feature flags. Most are stored only; the tenant settings guide lists those with an effect, such as enable_client_connections."
         friendly_name:
           type: string
           default: My Company
@@ -29947,14 +29949,12 @@ components:
         customize_mfa_in_postlogin_action:
           type: boolean
           default: false
-          description: Validated and stored only; not enforced in this milestone. See the tenant settings compatibility
-            inventory for the follow-up owner.
+          description: "Lets post-login Actions customise MFA; without it those operations are refused."
           nullable: true
         allow_organization_name_in_authentication_api:
           type: boolean
           default: false
-          description: Validated and stored only; not enforced in this milestone. See the tenant settings compatibility
-            inventory for the follow-up owner.
+          description: "Lets the Authentication API accept an organization name as well as its ID."
           nullable: true
         acr_values_supported:
           type: array
@@ -30013,8 +30013,7 @@ components:
             inventory for the follow-up owner.
         phone_consolidated_experience:
           type: boolean
-          description: Validated and stored only; not enforced in this milestone. See the tenant settings compatibility
-            inventory for the follow-up owner.
+          description: "Uses the tenant's phone provider and templates for MFA, passwordless SMS, phone verification and password reset."
         include_session_metadata_in_tenant_logs:
           type: boolean
           default: false
@@ -30043,8 +30042,7 @@ components:
               enum:
               - allow
               - deny
-          description: Validated and stored only; not enforced in this milestone. See the tenant settings compatibility
-            inventory for the follow-up owner.
+          description: "Allows or denies phone destinations by country, for passwordless SMS, phone MFA, phone verification and test sends."
           nullable: true
         sandbox_versions_available:
           type: array
@@ -30200,8 +30198,7 @@ components:
             custom_domains_provisioning:
               type: boolean
               default: false
-          description: Validated and stored only; not enforced in this milestone. See the tenant settings compatibility
-            inventory for the follow-up owner.
+          description: "Tenant feature flags. Most are stored only; the tenant settings guide lists those with an effect, such as enable_client_connections."
         friendly_name:
           type: string
           default: My Company
@@ -30531,14 +30528,12 @@ components:
         customize_mfa_in_postlogin_action:
           type: boolean
           default: false
-          description: Validated and stored only; not enforced in this milestone. See the tenant settings compatibility
-            inventory for the follow-up owner.
+          description: "Lets post-login Actions customise MFA; without it those operations are refused."
           nullable: true
         allow_organization_name_in_authentication_api:
           type: boolean
           default: false
-          description: Validated and stored only; not enforced in this milestone. See the tenant settings compatibility
-            inventory for the follow-up owner.
+          description: "Lets the Authentication API accept an organization name as well as its ID."
           nullable: true
         acr_values_supported:
           type: array
@@ -30599,8 +30594,7 @@ components:
             inventory for the follow-up owner.
         phone_consolidated_experience:
           type: boolean
-          description: Validated and stored only; not enforced in this milestone. See the tenant settings compatibility
-            inventory for the follow-up owner.
+          description: "Uses the tenant's phone provider and templates for MFA, passwordless SMS, phone verification and password reset."
         include_session_metadata_in_tenant_logs:
           type: boolean
           default: false
@@ -30629,8 +30623,7 @@ components:
               enum:
               - allow
               - deny
-          description: Validated and stored only; not enforced in this milestone. See the tenant settings compatibility
-            inventory for the follow-up owner.
+          description: "Allows or denies phone destinations by country, for passwordless SMS, phone MFA, phone verification and test sends."
           nullable: true
       minProperties: 1
     AppType:

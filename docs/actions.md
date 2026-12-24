@@ -398,7 +398,7 @@ excluded from that demonstrated matrix.
 |---|---|---|---|
 | `pre-user-registration` | `onExecutePreUserRegistration` | Before database or legacy custom-DB signup creates a user, including hosted and native passkey signups | `access.deny`, `validation.error`, metadata setters, cache |
 | `post-user-registration` | `onExecutePostUserRegistration` | Queued with the new signup user, including passkey signups | Cache |
-| `post-change-password` | `onExecutePostChangePassword` | Queued with a hosted reset or Management password PATCH | Cache |
+| `post-change-password` | `onExecutePostChangePassword` | Queued with a hosted reset, a Management password PATCH or a My Account password change | Cache |
 | `password-reset-post-challenge` | `onExecutePostChallenge`, `onContinuePostChallenge` | Before the hosted new-password form | Deny, redirect, cache, `transaction.setResultUrl`, `authentication.challengeWith` and `challengeWithAny`, `prompt.render` |
 | `custom-email-provider` | `onExecuteCustomEmailProvider` | Queued instead of a provider transport when `custom` is enabled | Cache, `notification.retry`, `notification.drop` |
 
@@ -471,8 +471,10 @@ trigger; a second binding is refused with 400 by the Management API, the seed
 and the console. There is no provider-transport fallback when that
 provider is enabled, and missing bindings are a provider configuration error.
 The Action receives rendered `event.notification` from/to/subject/html/text,
-locale and message type. Produced types are `verify_email`, `reset_email`,
-`welcome_email`, `blocked_account`, `stolen_credentials`; a test send uses
+locale and message type. The type is the template's name, such as
+`verify_email`, `reset_email`, `welcome_email`, `blocked_account`,
+`stolen_credentials`, `mfa_oob_code`, `enrollment_email`, `user_invitation` or
+`async_approval`; a test send uses
 `try_provider_configuration_email`. Ordinary send returns after enqueue, not
 after external delivery. Test send waits for the first attempt and queues no
 job. A disabled provider keeps the configured server mailer fallback.

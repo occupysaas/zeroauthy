@@ -375,8 +375,9 @@ see [deployment](deployment.md).
   durations in Go syntax (` + "`90s`" + `, ` + "`5m`" + `, ` + "`720h`" + `; there is no ` + "`d`" + ` unit).
 - **Lists.** In YAML write a normal list. An environment variable sets a list
   with exactly one entry; its value is not split on commas or spaces. The
-  exception is ` + "`server.trusted_proxy_cidrs`" + `, which itself accepts
-  comma-separated entries (` + "`ZEROAUTHY_SERVER__TRUSTED_PROXY_CIDRS=10.0.0.0/8,192.168.0.0/16`" + `).
+  exceptions are ` + "`server.trusted_proxy_cidrs`" + ` and
+  ` + "`server.tls_self_signed_hosts`" + `, which accept comma-separated entries
+  (` + "`ZEROAUTHY_SERVER__TRUSTED_PROXY_CIDRS=10.0.0.0/8,192.168.0.0/16`" + `).
   For several entries of any other list, use the file.
 - **Secrets.** Keys marked **secret** hold credentials; their defaults are never
   shown here. Prefer the ` + "`_file`" + ` variant where one exists

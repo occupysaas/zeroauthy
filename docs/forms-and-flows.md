@@ -89,7 +89,8 @@ into HTML are escaped, and `HTML`, `RICH_TEXT` and `LEGAL` content keeps only
 formatting elements and `https` or `mailto` links: scripts, event handlers
 and `javascript:` URLs are removed. `style.css` is applied with the page
 nonce and cut before any `<`. Pages use the tenant's Universal Login theme
-and language (English and French messages; `messages.errors` overrides them;
+and language (messages in English, French, German, Spanish and
+Italian; `messages.errors` overrides them;
 `translations["<lang>"]["<component id>"]` overrides component texts).
 
 ## Flows and expressions

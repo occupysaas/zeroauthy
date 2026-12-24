@@ -89,7 +89,7 @@ type UpdateCheck struct {
 	FirstDelay time.Duration `koanf:"-"`
 }
 
-// Events configures event streams (webhook and EventBridge delivery and
+// Events configures event streams (webhook and Action delivery, and
 // server-sent events).
 type Events struct {
 	// Retention is how long events are kept; at least 24h.
@@ -348,7 +348,8 @@ type Bootstrap struct {
 // Storage selects the database.
 type Storage struct {
 	// DSN selects the driver: memory://, sqlite://, postgres:// (or
-	// postgresql://), mysql://. plugin:// comes with the gRPC plugin host.
+	// postgresql://), mysql:// or plugin:///path/to/binary (a gRPC storage
+	// plugin).
 	DSN string `koanf:"dsn"`
 	// AutoMigrate applies pending schema migrations at startup. When false,
 	// serve refuses to start against a schema that is behind (run zeroauthy

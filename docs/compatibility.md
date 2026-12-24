@@ -48,7 +48,7 @@ have no effect yet; the feature guides label them "stored only".
 | Connections | Database, custom database (Auth0 scripts, import mode), passwordless email and SMS, 36 social strategies (Google, Apple, GitHub, Microsoft, Facebook, LinkedIn, X and the rest of Auth0's list, generic OAuth 2 and OAuth 1) | [custom DB](custom-db.md), [social](social-connections.md), [passwordless](passwordless.md) |
 | Enterprise connections | OIDC and Okta, Entra ID (`waad`), Google Workspace with directory provisioning, SAML (`samlp`), ADFS, AD/LDAP through Auth0's connector, home realm discovery | [enterprise](enterprise-connections.md), [SAML](saml.md), [WS-Federation](ws-federation.md), [AD/LDAP](ad-ldap.md) |
 | Identity provider add-ons | SAML2 Web App (`addons.samlp`) and WS-Fed Web App (`addons.wsfed`) | [SAML](saml.md), [WS-Federation](ws-federation.md) |
-| Provisioning | Inbound SCIM 2.0, directory groups with group roles, self-service SSO, user import and export with Auth0 password hashes | [SCIM](scim.md), [self-service SSO](self-service-sso.md), [user import](user-import.md) |
+| Provisioning | Inbound SCIM 2.0, directory groups with group roles, self-service SSO, user import with Auth0 password hashes, user export (without hashes) | [SCIM](scim.md), [self-service SSO](self-service-sso.md), [user import](user-import.md) |
 | MFA and passkeys | One-time passwords, email, SMS and voice, recovery codes, security keys, device biometrics, passkeys, policies, remember browser, Guardian and authentication-method APIs | [MFA](mfa.md), [passkeys](passkeys.md) |
 | Actions | Eleven triggers, Modules, secrets and npm dependencies; post-login with MFA, claims, session/refresh effects, linking, risk signals and `/userinfo` claims; Forms and Flows with the core flow actions | [Actions](actions.md), [Forms and Flows](forms-and-flows.md) |
 | Organizations | Members, roles, connections, invitations, discovery domains, search, machine access, the My Organization API | [organizations](organizations.md), [My Organization API](my-organization-api.md) |
@@ -65,6 +65,8 @@ auth0-auth-js, node-auth0, Auth0.NET, express-oauth2-jwt-bearer,
 `@auth0/auth0-acul-js`, the Auth0 CLI and the Auth0 Deploy CLI.
 The Deploy CLI cannot export Guardian factor providers because of a bug in the
 tool itself ([MFA guide](mfa.md#deploy-cli-and-troubleshooting)).
+Versions, and what each client exercises, are in
+[black-box clients](compat/blackbox-clients.md).
 
 Found something that behaves differently from Auth0's documentation? Please
 open an issue with the Auth0 documentation link.

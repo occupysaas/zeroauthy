@@ -148,7 +148,7 @@ changing it, run `make console`, then rebuild the binary.
 ```bash
 make test           # unit, contract and storage conformance tests (memory and SQLite)
 make test-sql       # SQL driver tests against PostgreSQL and MySQL containers (podman or docker)
-make generate       # regenerate code from api/authentication.yaml and api/management.yaml
+make generate       # regenerate code from api/*.yaml, and docs/configuration.md
 make console        # lint, test and rebuild the admin console
 make e2e            # Auth0 SDKs against a live zeroauthy (Node 22+, openssl); other e2e-* targets run one area each
 make check-sources  # verify every x-source provenance link

@@ -113,6 +113,7 @@ So stale entries in the expected files already fail the run, and the harness has
 | `oidcc-basic-certification-test-plan` | `response_type=code`, `client_auth_type` (`client_secret_basic`; one module `client_secret_post`), `response_mode=default` | `server_metadata=discovery`, `client_registration=static_client` |
 | `oidcc-formpost-basic-certification-test-plan` | as Basic, with `response_mode=form_post` | as Basic |
 | `oidcc-rp-initiated-logout-certification-test-plan` | `server_metadata=discovery`, `client_auth_type=client_secret_basic`, `response_mode=default` | `response_type=code`, `client_registration=static_client` |
+| `oidcc-backchannel-rp-initiated-logout-certification-test-plan` | as RP-initiated logout | as RP-initiated logout |
 
 Basic and Form Post need a third client for `oidcc-server-client-secret-post`, given as `client_secret_post` in the config (`za-conformance-post` in the seed).
 

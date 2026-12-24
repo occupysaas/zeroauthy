@@ -1530,7 +1530,7 @@ export interface paths {
          * @description Requires `create:connections`. Auth0's create defaults apply to what
          *     the body leaves out. The passwordless strategies `email` and `sms`
          *     are documented by Plan 34's contract (ConnectionOptionsEmail,
-         *     ConnectionOptionsSMS); their runtime lands with Plan 34 Task 8.
+         *     ConnectionOptionsSMS); see docs/passwordless.md.
          *     `enabled_clients` is accepted here only, and every ID must be an
          *     application of the tenant (`400 inexistent_client`). A used name is
          *     `409 connection_conflict`. Unknown properties are `400 invalid_body`;
@@ -3656,13 +3656,13 @@ export interface paths {
         };
         /**
          * GET /organizations/{id}/connections
-         * @description Plan 30 contract; route implementation is tracked separately. D-0055 omission/migration: enabled=true, org access=none, member access=limited; D-0056 explicit null: enabled resets true, name clears to underlying, both access levels reset none; PATCH omission preserves
+         * @description D-0055 omission/migration: enabled=true, org access=none, member access=limited; D-0056 explicit null: enabled resets true, name clears to underlying, both access levels reset none; PATCH omission preserves
          */
         get: operations["ListOrganizationAllConnections"];
         put?: never;
         /**
          * POST /organizations/{id}/connections
-         * @description Plan 30 contract; route implementation is tracked separately. D-0055 omission/migration: enabled=true, org access=none, member access=limited; D-0056 explicit null: enabled resets true, name clears to underlying, both access levels reset none; PATCH omission preserves
+         * @description D-0055 omission/migration: enabled=true, org access=none, member access=limited; D-0056 explicit null: enabled resets true, name clears to underlying, both access levels reset none; PATCH omission preserves
          */
         post: operations["CreateOrganizationAllConnection"];
         delete?: never;
@@ -3680,21 +3680,21 @@ export interface paths {
         };
         /**
          * GET /organizations/{id}/connections/{connection_id}
-         * @description Plan 30 contract; route implementation is tracked separately. D-0055 omission/migration: enabled=true, org access=none, member access=limited; D-0056 explicit null: enabled resets true, name clears to underlying, both access levels reset none; PATCH omission preserves
+         * @description D-0055 omission/migration: enabled=true, org access=none, member access=limited; D-0056 explicit null: enabled resets true, name clears to underlying, both access levels reset none; PATCH omission preserves
          */
         get: operations["GetOrganizationAllConnection"];
         put?: never;
         post?: never;
         /**
          * DELETE /organizations/{id}/connections/{connection_id}
-         * @description Plan 30 contract; route implementation is tracked separately. D-0055 omission/migration: enabled=true, org access=none, member access=limited; D-0056 explicit null: enabled resets true, name clears to underlying, both access levels reset none; PATCH omission preserves
+         * @description D-0055 omission/migration: enabled=true, org access=none, member access=limited; D-0056 explicit null: enabled resets true, name clears to underlying, both access levels reset none; PATCH omission preserves
          */
         delete: operations["DeleteOrganizationAllConnection"];
         options?: never;
         head?: never;
         /**
          * PATCH /organizations/{id}/connections/{connection_id}
-         * @description Plan 30 contract; route implementation is tracked separately. D-0055 omission/migration: enabled=true, org access=none, member access=limited; D-0056 explicit null: enabled resets true, name clears to underlying, both access levels reset none; PATCH omission preserves
+         * @description D-0055 omission/migration: enabled=true, org access=none, member access=limited; D-0056 explicit null: enabled resets true, name clears to underlying, both access levels reset none; PATCH omission preserves
          */
         patch: operations["UpdateOrganizationAllConnection"];
         trace?: never;
@@ -3708,13 +3708,13 @@ export interface paths {
         };
         /**
          * GET /organizations/{id}/client-grants
-         * @description Plan 30 contract; route implementation is tracked separately. D-0056 local: unknown keys and null rejected; absent optional fields use schema defaults; PATCH omission preserves; no-body operations accept no body
+         * @description D-0056 local: unknown keys and null rejected; absent optional fields use schema defaults; PATCH omission preserves; no-body operations accept no body
          */
         get: operations["ListOrganizationClientGrants"];
         put?: never;
         /**
          * POST /organizations/{id}/client-grants
-         * @description Plan 30 contract; route implementation is tracked separately. D-0056 local: unknown keys and null rejected; absent optional fields use schema defaults; PATCH omission preserves; no-body operations accept no body
+         * @description D-0056 local: unknown keys and null rejected; absent optional fields use schema defaults; PATCH omission preserves; no-body operations accept no body
          */
         post: operations["AssociateOrganizationClientGrant"];
         delete?: never;
@@ -3848,13 +3848,13 @@ export interface paths {
         };
         /**
          * GET /organizations/{id}/invitations
-         * @description Plan 30 contract; route implementation is tracked separately. D-0056: optional connection/metadata absent=unset, roles absent=none (response omits empty roles), email absent=true, ttl absent/0=604800; null rejected; expired/consumed reads=404; delete missing invite=204 in existing org (local)
+         * @description D-0056: optional connection/metadata absent=unset, roles absent=none (response omits empty roles), email absent=true, ttl absent/0=604800; null rejected; expired/consumed reads=404; delete missing invite=204 in existing org (local)
          */
         get: operations["ListOrganizationInvitations"];
         put?: never;
         /**
          * POST /organizations/{id}/invitations
-         * @description Plan 30 contract; route implementation is tracked separately. D-0056: optional connection/metadata absent=unset, roles absent=none (response omits empty roles), email absent=true, ttl absent/0=604800; null rejected; expired/consumed reads=404; delete missing invite=204 in existing org (local)
+         * @description D-0056: optional connection/metadata absent=unset, roles absent=none (response omits empty roles), email absent=true, ttl absent/0=604800; null rejected; expired/consumed reads=404; delete missing invite=204 in existing org (local)
          */
         post: operations["CreateOrganizationInvitation"];
         delete?: never;
@@ -3872,14 +3872,14 @@ export interface paths {
         };
         /**
          * GET /organizations/{id}/invitations/{invitation_id}
-         * @description Plan 30 contract; route implementation is tracked separately. D-0056: optional connection/metadata absent=unset, roles absent=none (response omits empty roles), email absent=true, ttl absent/0=604800; null rejected; expired/consumed reads=404; delete missing invite=204 in existing org (local)
+         * @description D-0056: optional connection/metadata absent=unset, roles absent=none (response omits empty roles), email absent=true, ttl absent/0=604800; null rejected; expired/consumed reads=404; delete missing invite=204 in existing org (local)
          */
         get: operations["GetOrganizationInvitation"];
         put?: never;
         post?: never;
         /**
          * DELETE /organizations/{id}/invitations/{invitation_id}
-         * @description Plan 30 contract; route implementation is tracked separately. D-0056: optional connection/metadata absent=unset, roles absent=none (response omits empty roles), email absent=true, ttl absent/0=604800; null rejected; expired/consumed reads=404; delete missing invite=204 in existing org (local)
+         * @description D-0056: optional connection/metadata absent=unset, roles absent=none (response omits empty roles), email absent=true, ttl absent/0=604800; null rejected; expired/consumed reads=404; delete missing invite=204 in existing org (local)
          */
         delete: operations["DeleteOrganizationInvitation"];
         options?: never;
@@ -3896,18 +3896,18 @@ export interface paths {
         };
         /**
          * GET /organizations/{id}/clients
-         * @description Plan 30 contract; route implementation is tracked separately. documented: POST each client requires client_id and use_for_member_access; PATCH omission preserves; null rejected (local)
+         * @description documented: POST each client requires client_id and use_for_member_access; PATCH omission preserves; null rejected (local)
          */
         get: operations["ListOrganizationClients"];
         put?: never;
         /**
          * POST /organizations/{id}/clients
-         * @description Plan 30 contract; route implementation is tracked separately. documented: POST each client requires client_id and use_for_member_access; PATCH omission preserves; null rejected (local)
+         * @description documented: POST each client requires client_id and use_for_member_access; PATCH omission preserves; null rejected (local)
          */
         post: operations["AssociateOrganizationClients"];
         /**
          * DELETE /organizations/{id}/clients
-         * @description Plan 30 contract; route implementation is tracked separately. documented: POST each client requires client_id and use_for_member_access; PATCH omission preserves; null rejected (local)
+         * @description documented: POST each client requires client_id and use_for_member_access; PATCH omission preserves; null rejected (local)
          */
         delete: operations["DeleteOrganizationClients"];
         options?: never;
@@ -3924,7 +3924,7 @@ export interface paths {
         };
         /**
          * GET /organizations/{id}/clients/{client_id}
-         * @description Plan 30 contract; route implementation is tracked separately. documented: POST each client requires client_id and use_for_member_access; PATCH omission preserves; null rejected (local)
+         * @description documented: POST each client requires client_id and use_for_member_access; PATCH omission preserves; null rejected (local)
          */
         get: operations["GetOrganizationClient"];
         put?: never;
@@ -3934,7 +3934,7 @@ export interface paths {
         head?: never;
         /**
          * PATCH /organizations/{id}/clients/{client_id}
-         * @description Plan 30 contract; route implementation is tracked separately. documented: POST each client requires client_id and use_for_member_access; PATCH omission preserves; null rejected (local)
+         * @description documented: POST each client requires client_id and use_for_member_access; PATCH omission preserves; null rejected (local)
          */
         patch: operations["UpdateOrganizationClient"];
         trace?: never;
@@ -3951,7 +3951,7 @@ export interface paths {
         post?: never;
         /**
          * DELETE /organizations/{id}/client-grants/{grant_id}
-         * @description Plan 30 contract; route implementation is tracked separately. D-0056 local: unknown keys and null rejected; absent optional fields use schema defaults; PATCH omission preserves; no-body operations accept no body
+         * @description D-0056 local: unknown keys and null rejected; absent optional fields use schema defaults; PATCH omission preserves; no-body operations accept no body
          */
         delete: operations["DeleteOrganizationClientGrant"];
         options?: never;
@@ -3968,13 +3968,13 @@ export interface paths {
         };
         /**
          * GET /organizations/{id}/discovery-domains
-         * @description Plan 30 contract; route implementation is tracked separately. D-0056 local: create status absent=pending; supplied pending accepted, verified rejected (verify with PATCH); use flag absent=true; PATCH omission preserves; null rejected
+         * @description D-0056 local: create status absent=pending; supplied pending accepted, verified rejected (verify with PATCH); use flag absent=true; PATCH omission preserves; null rejected
          */
         get: operations["ListOrganizationDiscoveryDomains"];
         put?: never;
         /**
          * POST /organizations/{id}/discovery-domains
-         * @description Plan 30 contract; route implementation is tracked separately. D-0056 local: create status absent=pending; supplied pending accepted, verified rejected (verify with PATCH); use flag absent=true; PATCH omission preserves; null rejected
+         * @description D-0056 local: create status absent=pending; supplied pending accepted, verified rejected (verify with PATCH); use flag absent=true; PATCH omission preserves; null rejected
          */
         post: operations["CreateOrganizationDiscoveryDomain"];
         delete?: never;
@@ -3992,7 +3992,7 @@ export interface paths {
         };
         /**
          * GET /organizations/{id}/discovery-domains/name/{discovery_domain}
-         * @description Plan 30 contract; route implementation is tracked separately. D-0056 local: create status absent=pending; supplied pending accepted, verified rejected (verify with PATCH); use flag absent=true; PATCH omission preserves; null rejected
+         * @description D-0056 local: create status absent=pending; supplied pending accepted, verified rejected (verify with PATCH); use flag absent=true; PATCH omission preserves; null rejected
          */
         get: operations["GetOrganizationDiscoveryDomainByName"];
         put?: never;
@@ -4012,21 +4012,21 @@ export interface paths {
         };
         /**
          * GET /organizations/{id}/discovery-domains/{discovery_domain_id}
-         * @description Plan 30 contract; route implementation is tracked separately. D-0056 local: create status absent=pending; supplied pending accepted, verified rejected (verify with PATCH); use flag absent=true; PATCH omission preserves; null rejected
+         * @description D-0056 local: create status absent=pending; supplied pending accepted, verified rejected (verify with PATCH); use flag absent=true; PATCH omission preserves; null rejected
          */
         get: operations["GetOrganizationDiscoveryDomain"];
         put?: never;
         post?: never;
         /**
          * DELETE /organizations/{id}/discovery-domains/{discovery_domain_id}
-         * @description Plan 30 contract; route implementation is tracked separately. D-0056 local: create status absent=pending; supplied pending accepted, verified rejected (verify with PATCH); use flag absent=true; PATCH omission preserves; null rejected
+         * @description D-0056 local: create status absent=pending; supplied pending accepted, verified rejected (verify with PATCH); use flag absent=true; PATCH omission preserves; null rejected
          */
         delete: operations["DeleteOrganizationDiscoveryDomain"];
         options?: never;
         head?: never;
         /**
          * PATCH /organizations/{id}/discovery-domains/{discovery_domain_id}
-         * @description Plan 30 contract; route implementation is tracked separately. D-0056 local: create status absent=pending; supplied pending accepted, verified rejected (verify with PATCH); use flag absent=true; PATCH omission preserves; null rejected
+         * @description D-0056 local: create status absent=pending; supplied pending accepted, verified rejected (verify with PATCH); use flag absent=true; PATCH omission preserves; null rejected
          */
         patch: operations["UpdateOrganizationDiscoveryDomain"];
         trace?: never;
@@ -4040,7 +4040,7 @@ export interface paths {
         };
         /**
          * GET /client-grants/{id}/organizations
-         * @description Plan 30 contract; route implementation is tracked separately. D-0056 local: unknown keys and null rejected; absent optional fields use schema defaults; PATCH omission preserves; no-body operations accept no body
+         * @description D-0056 local: unknown keys and null rejected; absent optional fields use schema defaults; PATCH omission preserves; no-body operations accept no body
          */
         get: operations["ListClientGrantOrganizations"];
         put?: never;
@@ -4214,7 +4214,7 @@ export interface paths {
         put?: never;
         /**
          * CreateGuardianEnrollmentTicket
-         * @description Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets are never returned.
+         * @description Stored provider secrets are never returned.
          */
         post: operations["CreateGuardianEnrollmentTicket"];
         delete?: never;
@@ -4232,14 +4232,14 @@ export interface paths {
         };
         /**
          * GetGuardianEnrollment
-         * @description Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets are never returned.
+         * @description Stored provider secrets are never returned.
          */
         get: operations["GetGuardianEnrollment"];
         put?: never;
         post?: never;
         /**
          * DeleteGuardianEnrollment
-         * @description Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets are never returned.
+         * @description Stored provider secrets are never returned.
          */
         delete: operations["DeleteGuardianEnrollment"];
         options?: never;
@@ -4256,7 +4256,7 @@ export interface paths {
         };
         /**
          * GetGuardianFactors
-         * @description Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets are never returned.
+         * @description Stored provider secrets are never returned.
          */
         get: operations["GetGuardianFactors"];
         put?: never;
@@ -4276,12 +4276,12 @@ export interface paths {
         };
         /**
          * GetGuardianFactorsDuoSettings
-         * @description Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets are never returned.
+         * @description Stored provider secrets are never returned.
          */
         get: operations["GetGuardianFactorsDuoSettings"];
         /**
          * SetGuardianFactorsDuoSettings
-         * @description Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets are never returned.
+         * @description Stored provider secrets are never returned.
          */
         put: operations["SetGuardianFactorsDuoSettings"];
         post?: never;
@@ -4290,7 +4290,7 @@ export interface paths {
         head?: never;
         /**
          * UpdateGuardianFactorsDuoSettings
-         * @description Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets are never returned.
+         * @description Stored provider secrets are never returned.
          */
         patch: operations["UpdateGuardianFactorsDuoSettings"];
         trace?: never;
@@ -4304,12 +4304,12 @@ export interface paths {
         };
         /**
          * GetGuardianFactorsEmailSettings
-         * @description Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets are never returned.
+         * @description Stored provider secrets are never returned.
          */
         get: operations["GetGuardianFactorsEmailSettings"];
         /**
          * SetGuardianFactorsEmailSettings
-         * @description Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets are never returned.
+         * @description Stored provider secrets are never returned.
          */
         put: operations["SetGuardianFactorsEmailSettings"];
         post?: never;
@@ -4328,12 +4328,12 @@ export interface paths {
         };
         /**
          * GetGuardianFactorsPhoneMessageTypes
-         * @description Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets are never returned.
+         * @description Stored provider secrets are never returned.
          */
         get: operations["GetGuardianFactorsPhoneMessageTypes"];
         /**
          * SetGuardianFactorsPhoneMessageTypes
-         * @description Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets are never returned.
+         * @description Stored provider secrets are never returned.
          */
         put: operations["SetGuardianFactorsPhoneMessageTypes"];
         post?: never;
@@ -4352,12 +4352,12 @@ export interface paths {
         };
         /**
          * GetGuardianFactorsPhoneProvidersTwilio
-         * @description Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets are never returned.
+         * @description Stored provider secrets are never returned.
          */
         get: operations["GetGuardianFactorsPhoneProvidersTwilio"];
         /**
          * SetGuardianFactorsPhoneProvidersTwilio
-         * @description Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets are never returned.
+         * @description Stored provider secrets are never returned.
          */
         put: operations["SetGuardianFactorsPhoneProvidersTwilio"];
         post?: never;
@@ -4376,12 +4376,12 @@ export interface paths {
         };
         /**
          * GetGuardianFactorsPhoneSelectedProvider
-         * @description Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets are never returned.
+         * @description Stored provider secrets are never returned.
          */
         get: operations["GetGuardianFactorsPhoneSelectedProvider"];
         /**
          * SetGuardianFactorsPhoneSelectedProvider
-         * @description Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets are never returned.
+         * @description Stored provider secrets are never returned.
          */
         put: operations["SetGuardianFactorsPhoneSelectedProvider"];
         post?: never;
@@ -4400,12 +4400,12 @@ export interface paths {
         };
         /**
          * GetGuardianFactorsPhoneSettings
-         * @description Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets are never returned.
+         * @description Stored provider secrets are never returned.
          */
         get: operations["GetGuardianFactorsPhoneSettings"];
         /**
          * SetGuardianFactorsPhoneSettings
-         * @description Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets are never returned.
+         * @description Stored provider secrets are never returned.
          */
         put: operations["SetGuardianFactorsPhoneSettings"];
         post?: never;
@@ -4424,12 +4424,12 @@ export interface paths {
         };
         /**
          * GetGuardianFactorsPhoneTemplates
-         * @description Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets are never returned.
+         * @description Stored provider secrets are never returned.
          */
         get: operations["GetGuardianFactorsPhoneTemplates"];
         /**
          * SetGuardianFactorsPhoneTemplates
-         * @description Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets are never returned.
+         * @description Stored provider secrets are never returned.
          */
         put: operations["SetGuardianFactorsPhoneTemplates"];
         post?: never;
@@ -4448,12 +4448,12 @@ export interface paths {
         };
         /**
          * GetGuardianFactorsPushNotificationProvidersApns
-         * @description Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets are never returned.
+         * @description Stored provider secrets are never returned.
          */
         get: operations["GetGuardianFactorsPushNotificationProvidersApns"];
         /**
          * SetGuardianFactorsPushNotificationProvidersApns
-         * @description Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets are never returned.
+         * @description Stored provider secrets are never returned.
          */
         put: operations["SetGuardianFactorsPushNotificationProvidersApns"];
         post?: never;
@@ -4462,7 +4462,7 @@ export interface paths {
         head?: never;
         /**
          * UpdateGuardianFactorsPushNotificationProvidersApns
-         * @description Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets are never returned.
+         * @description Stored provider secrets are never returned.
          */
         patch: operations["UpdateGuardianFactorsPushNotificationProvidersApns"];
         trace?: never;
@@ -4477,7 +4477,7 @@ export interface paths {
         get?: never;
         /**
          * SetGuardianFactorsPushNotificationProvidersFcm
-         * @description Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets are never returned.
+         * @description Stored provider secrets are never returned.
          */
         put: operations["SetGuardianFactorsPushNotificationProvidersFcm"];
         post?: never;
@@ -4486,7 +4486,7 @@ export interface paths {
         head?: never;
         /**
          * UpdateGuardianFactorsPushNotificationProvidersFcm
-         * @description Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets are never returned.
+         * @description Stored provider secrets are never returned.
          */
         patch: operations["UpdateGuardianFactorsPushNotificationProvidersFcm"];
         trace?: never;
@@ -4501,7 +4501,7 @@ export interface paths {
         get?: never;
         /**
          * SetGuardianFactorsPushNotificationProvidersFcmv1
-         * @description Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets are never returned.
+         * @description Stored provider secrets are never returned.
          */
         put: operations["SetGuardianFactorsPushNotificationProvidersFcmv1"];
         post?: never;
@@ -4510,7 +4510,7 @@ export interface paths {
         head?: never;
         /**
          * UpdateGuardianFactorsPushNotificationProvidersFcmv1
-         * @description Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets are never returned.
+         * @description Stored provider secrets are never returned.
          */
         patch: operations["UpdateGuardianFactorsPushNotificationProvidersFcmv1"];
         trace?: never;
@@ -4524,12 +4524,12 @@ export interface paths {
         };
         /**
          * GetGuardianFactorsPushNotificationProvidersSns
-         * @description Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets are never returned.
+         * @description Stored provider secrets are never returned.
          */
         get: operations["GetGuardianFactorsPushNotificationProvidersSns"];
         /**
          * SetGuardianFactorsPushNotificationProvidersSns
-         * @description Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets are never returned.
+         * @description Stored provider secrets are never returned.
          */
         put: operations["SetGuardianFactorsPushNotificationProvidersSns"];
         post?: never;
@@ -4538,7 +4538,7 @@ export interface paths {
         head?: never;
         /**
          * UpdateGuardianFactorsPushNotificationProvidersSns
-         * @description Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets are never returned.
+         * @description Stored provider secrets are never returned.
          */
         patch: operations["UpdateGuardianFactorsPushNotificationProvidersSns"];
         trace?: never;
@@ -4552,12 +4552,12 @@ export interface paths {
         };
         /**
          * GetGuardianFactorsPushNotificationSelectedProvider
-         * @description Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets are never returned.
+         * @description Stored provider secrets are never returned.
          */
         get: operations["GetGuardianFactorsPushNotificationSelectedProvider"];
         /**
          * SetGuardianFactorsPushNotificationSelectedProvider
-         * @description Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets are never returned.
+         * @description Stored provider secrets are never returned.
          */
         put: operations["SetGuardianFactorsPushNotificationSelectedProvider"];
         post?: never;
@@ -4576,12 +4576,12 @@ export interface paths {
         };
         /**
          * GetGuardianFactorsSmsProvidersTwilio
-         * @description Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets are never returned.
+         * @description Stored provider secrets are never returned.
          */
         get: operations["GetGuardianFactorsSmsProvidersTwilio"];
         /**
          * SetGuardianFactorsSmsProvidersTwilio
-         * @description Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets are never returned.
+         * @description Stored provider secrets are never returned.
          */
         put: operations["SetGuardianFactorsSmsProvidersTwilio"];
         post?: never;
@@ -4600,12 +4600,12 @@ export interface paths {
         };
         /**
          * GetGuardianFactorsSmsSelectedProvider
-         * @description Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets are never returned.
+         * @description Stored provider secrets are never returned.
          */
         get: operations["GetGuardianFactorsSmsSelectedProvider"];
         /**
          * SetGuardianFactorsSmsSelectedProvider
-         * @description Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets are never returned.
+         * @description Stored provider secrets are never returned.
          */
         put: operations["SetGuardianFactorsSmsSelectedProvider"];
         post?: never;
@@ -4624,12 +4624,12 @@ export interface paths {
         };
         /**
          * GetGuardianFactorsSmsTemplates
-         * @description Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets are never returned.
+         * @description Stored provider secrets are never returned.
          */
         get: operations["GetGuardianFactorsSmsTemplates"];
         /**
          * SetGuardianFactorsSmsTemplates
-         * @description Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets are never returned.
+         * @description Stored provider secrets are never returned.
          */
         put: operations["SetGuardianFactorsSmsTemplates"];
         post?: never;
@@ -4649,7 +4649,7 @@ export interface paths {
         get?: never;
         /**
          * SetGuardianFactor
-         * @description Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets are never returned.
+         * @description Stored provider secrets are never returned.
          */
         put: operations["SetGuardianFactor"];
         post?: never;
@@ -4668,12 +4668,12 @@ export interface paths {
         };
         /**
          * GetGuardianPolicies
-         * @description Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets are never returned.
+         * @description Stored provider secrets are never returned.
          */
         get: operations["GetGuardianPolicies"];
         /**
          * SetGuardianPolicies
-         * @description Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets are never returned.
+         * @description Stored provider secrets are never returned.
          */
         put: operations["SetGuardianPolicies"];
         post?: never;
@@ -4692,12 +4692,12 @@ export interface paths {
         };
         /**
          * GetGuardianSettings
-         * @description Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets are never returned.
+         * @description Stored provider secrets are never returned.
          */
         get: operations["GetGuardianSettings"];
         /**
          * SetGuardianSettings
-         * @description Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets are never returned.
+         * @description Stored provider secrets are never returned.
          */
         put: operations["SetGuardianSettings"];
         post?: never;
@@ -4716,22 +4716,22 @@ export interface paths {
         };
         /**
          * GetAuthenticationMethods
-         * @description Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets are never returned.
+         * @description Stored provider secrets are never returned.
          */
         get: operations["GetAuthenticationMethods"];
         /**
          * SetAuthenticationMethods
-         * @description Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets are never returned.
+         * @description Stored provider secrets are never returned.
          */
         put: operations["SetAuthenticationMethods"];
         /**
          * CreateAuthenticationMethods
-         * @description Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets are never returned.
+         * @description Stored provider secrets are never returned.
          */
         post: operations["CreateAuthenticationMethods"];
         /**
          * DeleteAuthenticationMethods
-         * @description Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets are never returned.
+         * @description Stored provider secrets are never returned.
          */
         delete: operations["DeleteAuthenticationMethods"];
         options?: never;
@@ -4748,21 +4748,21 @@ export interface paths {
         };
         /**
          * GetAuthenticationMethod
-         * @description Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets are never returned.
+         * @description Stored provider secrets are never returned.
          */
         get: operations["GetAuthenticationMethod"];
         put?: never;
         post?: never;
         /**
          * DeleteAuthenticationMethod
-         * @description Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets are never returned.
+         * @description Stored provider secrets are never returned.
          */
         delete: operations["DeleteAuthenticationMethod"];
         options?: never;
         head?: never;
         /**
          * UpdateAuthenticationMethod
-         * @description Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets are never returned.
+         * @description Stored provider secrets are never returned.
          */
         patch: operations["UpdateAuthenticationMethod"];
         trace?: never;
@@ -4779,7 +4779,7 @@ export interface paths {
         post?: never;
         /**
          * DeleteUserAuthenticators
-         * @description Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets are never returned.
+         * @description Stored provider secrets are never returned.
          */
         delete: operations["DeleteUserAuthenticators"];
         options?: never;
@@ -4796,7 +4796,7 @@ export interface paths {
         };
         /**
          * GetUserEnrollments
-         * @description Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets are never returned.
+         * @description Stored provider secrets are never returned.
          */
         get: operations["GetUserEnrollments"];
         put?: never;
@@ -4818,7 +4818,7 @@ export interface paths {
         put?: never;
         /**
          * CreateUserRememberBrowser
-         * @description Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets are never returned.
+         * @description Stored provider secrets are never returned.
          */
         post: operations["CreateUserRememberBrowser"];
         delete?: never;
@@ -4839,7 +4839,7 @@ export interface paths {
         post?: never;
         /**
          * DeleteUserMultifactor
-         * @description Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets are never returned.
+         * @description Stored provider secrets are never returned.
          */
         delete: operations["DeleteUserMultifactor"];
         options?: never;
@@ -4858,7 +4858,7 @@ export interface paths {
         put?: never;
         /**
          * CreateUserRecoveryCode
-         * @description Plan 33 frozen contract; runtime implementation follows in later tasks. Stored provider secrets are never returned.
+         * @description Stored provider secrets are never returned.
          */
         post: operations["CreateUserRecoveryCode"];
         delete?: never;
@@ -10964,7 +10964,7 @@ export interface components {
                 url?: string;
             } | null;
             default_token_quota?: components["schemas"]["DefaultTokenQuota"];
-            /** @description Validated and stored only; not enforced in this milestone. See the tenant settings compatibility inventory for the follow-up owner. */
+            /** @description Tenant feature flags. Most are stored only; the tenant settings guide lists those with an effect, such as enable_client_connections. */
             flags?: {
                 /** @default false */
                 change_pwd_flow_v1?: boolean;
@@ -11133,12 +11133,12 @@ export interface components {
                 rp_logout_end_session_endpoint_discovery?: boolean;
             };
             /**
-             * @description Validated and stored only; not enforced in this milestone. See the tenant settings compatibility inventory for the follow-up owner.
+             * @description Lets post-login Actions customise MFA; without it those operations are refused.
              * @default false
              */
             customize_mfa_in_postlogin_action?: boolean | null;
             /**
-             * @description Validated and stored only; not enforced in this milestone. See the tenant settings compatibility inventory for the follow-up owner.
+             * @description Lets the Authentication API accept an organization name as well as its ID.
              * @default false
              */
             allow_organization_name_in_authentication_api?: boolean | null;
@@ -11180,7 +11180,7 @@ export interface components {
             client_id_metadata_document_dynamic_registration_supported?: boolean;
             /** @description Validated and stored only; not enforced in this milestone. See the tenant settings compatibility inventory for the follow-up owner. */
             enable_ai_guide?: boolean;
-            /** @description Validated and stored only; not enforced in this milestone. See the tenant settings compatibility inventory for the follow-up owner. */
+            /** @description Uses the tenant's phone provider and templates for MFA, passwordless SMS, phone verification and password reset. */
             phone_consolidated_experience?: boolean;
             /**
              * @description Validated and stored only; not enforced in this milestone. See the tenant settings compatibility inventory for the follow-up owner.
@@ -11192,7 +11192,7 @@ export interface components {
              * @enum {string}
              */
             dynamic_client_registration_security_mode?: "strict" | "permissive";
-            /** @description Validated and stored only; not enforced in this milestone. See the tenant settings compatibility inventory for the follow-up owner. */
+            /** @description Allows or denies phone destinations by country, for passwordless SMS, phone MFA, phone verification and test sends. */
             country_codes?: {
                 list?: string[];
                 /** @enum {string} */
@@ -11243,7 +11243,7 @@ export interface components {
                 url?: string;
             } | null;
             default_token_quota?: components["schemas"]["DefaultTokenQuota"];
-            /** @description Validated and stored only; not enforced in this milestone. See the tenant settings compatibility inventory for the follow-up owner. */
+            /** @description Tenant feature flags. Most are stored only; the tenant settings guide lists those with an effect, such as enable_client_connections. */
             flags?: {
                 /** @default false */
                 change_pwd_flow_v1?: boolean;
@@ -11420,12 +11420,12 @@ export interface components {
                 rp_logout_end_session_endpoint_discovery?: boolean;
             };
             /**
-             * @description Validated and stored only; not enforced in this milestone. See the tenant settings compatibility inventory for the follow-up owner.
+             * @description Lets post-login Actions customise MFA; without it those operations are refused.
              * @default false
              */
             customize_mfa_in_postlogin_action?: boolean | null;
             /**
-             * @description Validated and stored only; not enforced in this milestone. See the tenant settings compatibility inventory for the follow-up owner.
+             * @description Lets the Authentication API accept an organization name as well as its ID.
              * @default false
              */
             allow_organization_name_in_authentication_api?: boolean | null;
@@ -11467,7 +11467,7 @@ export interface components {
             client_id_metadata_document_dynamic_registration_supported?: boolean;
             /** @description Validated and stored only; not enforced in this milestone. See the tenant settings compatibility inventory for the follow-up owner. */
             enable_ai_guide?: boolean;
-            /** @description Validated and stored only; not enforced in this milestone. See the tenant settings compatibility inventory for the follow-up owner. */
+            /** @description Uses the tenant's phone provider and templates for MFA, passwordless SMS, phone verification and password reset. */
             phone_consolidated_experience?: boolean;
             /**
              * @description Validated and stored only; not enforced in this milestone. See the tenant settings compatibility inventory for the follow-up owner.
@@ -11479,7 +11479,7 @@ export interface components {
              * @enum {string}
              */
             dynamic_client_registration_security_mode?: "strict" | "permissive";
-            /** @description Validated and stored only; not enforced in this milestone. See the tenant settings compatibility inventory for the follow-up owner. */
+            /** @description Allows or denies phone destinations by country, for passwordless SMS, phone MFA, phone verification and test sends. */
             country_codes?: {
                 list?: string[];
                 /** @enum {string} */
