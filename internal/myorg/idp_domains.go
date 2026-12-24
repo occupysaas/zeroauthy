@@ -64,54 +64,54 @@ type idpUpdate struct {
 func (h *Handlers) updateIdP(w http.ResponseWriter, r *http.Request, c *Caller) {
 	conn, oc, err := h.idp(r, c, chi.URLParam(r, "idp_id"))
 	if err != nil {
-		h.idpFail(w, r, c, "update identity provider", err)
+		h.fail(w, r, "update identity provider", err)
 		return
 	}
 	var in idpUpdate
 	if p := decode(r, &in); p != nil {
-		h.idpFail(w, r, c, "update identity provider", p)
+		h.fail(w, r, "update identity provider", p)
 		return
 	}
 	full, flags := in.DisplayName != nil || in.Options != nil || in.UseForThirdParty != nil, in.ShowAsButton != nil || in.AssignMembershipOnLogin != nil || in.IsEnabled != nil
 	if full {
 		if p := needAccess(oc, "Updating display_name, options or use_for_third_party_client_access", "full"); p != nil {
-			h.idpFail(w, r, c, "update identity provider", p)
+			h.fail(w, r, "update identity provider", p)
 			return
 		}
 		if err := h.notShared(r.Context(), c, conn.ID); err != nil {
-			h.idpFail(w, r, c, "update identity provider", err)
+			h.fail(w, r, "update identity provider", err)
 			return
 		}
 	}
 	if flags {
 		if p := needAccess(oc, "Updating show_as_button, assign_membership_on_login or is_enabled", "full", "limited"); p != nil {
-			h.idpFail(w, r, c, "update identity provider", p)
+			h.fail(w, r, "update identity provider", p)
 			return
 		}
 	}
 	if p := thirdPartyRefused(in.UseForThirdParty); p != nil {
-		h.idpFail(w, r, c, "update identity provider", p)
+		h.fail(w, r, "update identity provider", p)
 		return
 	}
 	if in.DisplayName != nil {
 		if n := utf8.RuneCountInString(*in.DisplayName); n < 1 || n > 128 {
-			h.idpFail(w, r, c, "update identity provider", badRequest("invalid_body", "display_name must be 1 to 128 characters."))
+			h.fail(w, r, "update identity provider", badRequest("invalid_body", "display_name must be 1 to 128 characters."))
 			return
 		}
 	}
 	ctx := r.Context()
 	prof, err := h.profile(ctx, c)
 	if err != nil {
-		h.idpFail(w, r, c, "update identity provider", err)
+		h.fail(w, r, "update identity provider", err)
 		return
 	}
 	if p := prof.checkFlags(in.ShowAsButton, in.AssignMembershipOnLogin); p != nil {
-		h.idpFail(w, r, c, "update identity provider", p)
+		h.fail(w, r, "update identity provider", p)
 		return
 	}
 	wr, err := h.writes()
 	if err != nil {
-		h.idpFail(w, r, c, "update identity provider", err)
+		h.fail(w, r, "update identity provider", err)
 		return
 	}
 	if in.DisplayName != nil || in.Options != nil {
@@ -122,13 +122,13 @@ func (h *Handlers) updateIdP(w http.ResponseWriter, r *http.Request, c *Caller) 
 		if in.Options != nil {
 			opts, err := orgidp.ForUpdate(conn.Strategy, in.Options)
 			if err != nil {
-				h.idpFail(w, r, c, "update identity provider", badRequest("invalid_body", err.Error()))
+				h.fail(w, r, "update identity provider", badRequest("invalid_body", err.Error()))
 				return
 			}
 			// The options replace the connection's; its domains stay.
 			cur, err := h.connectionView(ctx, c, conn.ID)
 			if err != nil {
-				h.idpFail(w, r, c, "update identity provider", err)
+				h.fail(w, r, "update identity provider", err)
 				return
 			}
 			if o, _ := cur["options"].(map[string]any); o["domain_aliases"] != nil {
@@ -137,7 +137,7 @@ func (h *Handlers) updateIdP(w http.ResponseWriter, r *http.Request, c *Caller) 
 			body["options"] = opts
 		}
 		if err := h.patchConnection(ctx, c, conn.ID, body); err != nil {
-			h.idpFail(w, r, c, "update identity provider", err)
+			h.fail(w, r, "update identity provider", err)
 			return
 		}
 	}
@@ -157,7 +157,7 @@ func (h *Handlers) updateIdP(w http.ResponseWriter, r *http.Request, c *Caller) 
 			err = mgmtProblem(res)
 		}
 		if err != nil {
-			h.idpFail(w, r, c, "update identity provider", err)
+			h.fail(w, r, "update identity provider", err)
 			return
 		}
 	}
@@ -185,10 +185,9 @@ func (h *Handlers) respondIdP(w http.ResponseWriter, r *http.Request, c *Caller,
 		v, err = h.idpView(r.Context(), c, conn, oc)
 	}
 	if err != nil {
-		h.idpFail(w, r, c, "identity provider", err)
+		h.fail(w, r, "identity provider", err)
 		return
 	}
-	h.event(r, c, idpEventOK)
 	writeJSON(w, r, status, v)
 }
 
@@ -201,7 +200,7 @@ func (h *Handlers) refreshIdPAttributes(w http.ResponseWriter, r *http.Request, 
 		}
 	}
 	if err != nil {
-		h.idpFail(w, r, c, "refresh identity provider attributes", err)
+		h.fail(w, r, "refresh identity provider attributes", err)
 		return
 	}
 	// No User Attribute Profiles: nothing to refresh (LR42b-20).
@@ -240,10 +239,9 @@ func (h *Handlers) deleteIdP(w http.ResponseWriter, r *http.Request, c *Caller) 
 		}
 	}
 	if err != nil {
-		h.idpFail(w, r, c, "delete identity provider", err)
+		h.fail(w, r, "delete identity provider", err)
 		return
 	}
-	h.event(r, c, idpEventOK)
 	w.WriteHeader(http.StatusNoContent)
 }
 
@@ -260,10 +258,9 @@ func (h *Handlers) detachIdP(w http.ResponseWriter, r *http.Request, c *Caller) 
 		}
 	}
 	if err != nil {
-		h.idpFail(w, r, c, "detach identity provider", err)
+		h.fail(w, r, "detach identity provider", err)
 		return
 	}
-	h.event(r, c, idpEventOK)
 	w.WriteHeader(http.StatusNoContent)
 }
 
@@ -332,10 +329,10 @@ func (h *Handlers) addIdPDomain(w http.ResponseWriter, r *http.Request, c *Calle
 		err = h.setDomains(ctx, c, conn.ID, append(current, add[0]))
 	}
 	if err != nil {
-		h.idpFail(w, r, c, "add identity provider domain", err)
+		h.fail(w, r, "add identity provider domain", err)
 		return
 	}
-	h.event(r, c, idpEventOK)
+	c.target("domain", add[0])
 	writeJSON(w, r, http.StatusCreated, map[string]any{"domain": add[0]})
 }
 
@@ -368,10 +365,9 @@ func (h *Handlers) removeIdPDomain(w http.ResponseWriter, r *http.Request, c *Ca
 		err = h.setDomains(ctx, c, conn.ID, slices.DeleteFunc(current, func(d string) bool { return d == name }))
 	}
 	if err != nil {
-		h.idpFail(w, r, c, "remove identity provider domain", err)
+		h.fail(w, r, "remove identity provider domain", err)
 		return
 	}
-	h.event(r, c, idpEventOK)
 	w.WriteHeader(http.StatusNoContent)
 }
 
@@ -418,9 +414,8 @@ func (h *Handlers) domainIdPs(w http.ResponseWriter, r *http.Request, c *Caller)
 		}
 	}
 	if err != nil {
-		h.domainFail(w, r, c, "domain identity providers", err)
+		h.fail(w, r, "domain identity providers", err)
 		return
 	}
-	h.event(r, c, domainEventOK)
 	writeJSON(w, r, http.StatusOK, map[string]any{"identity_providers": out})
 }

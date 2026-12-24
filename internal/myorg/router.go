@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"github.com/go-chi/chi/v5"
+	"github.com/go-chi/chi/v5/middleware"
 
 	"github.com/zeroauthy/zeroauthy/internal/actions"
 	"github.com/zeroauthy/zeroauthy/internal/keys"
@@ -73,13 +74,22 @@ func (h *Handlers) with(scope string, next handler) http.HandlerFunc {
 			writeProblem(w, r, p)
 			return
 		}
+		o := &outcome{WrapResponseWriter: middleware.NewWrapResponseWriter(w, r.ProtoMajor)}
+		body := http.MaxBytesReader(w, r.Body, MaxBody)
+		w = o
+		defer func() {
+			// A panic is answered by the server's recovery, not here.
+			if o.Status() != 0 {
+				h.record(r, c, o)
+			}
+		}()
 		for _, need := range strings.Fields(scope) {
 			if !c.Has(need) {
 				writeProblem(w, r, problem(http.StatusForbidden, "insufficient_scope", "Insufficient Scope", "The auth token lacks the required scopes: "+strings.Join(strings.Fields(scope), ", ")+"."))
 				return
 			}
 		}
-		r.Body = http.MaxBytesReader(w, r.Body, MaxBody)
+		r.Body = body
 		next(w, r, c)
 	}
 }

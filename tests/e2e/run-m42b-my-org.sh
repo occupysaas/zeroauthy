@@ -42,7 +42,7 @@ const seed={tenants:[{name:'acct',domains:['acct.e2e.test'],default_directory:db
  clients:[{client_id:'m42b-admin',app_type:'non_interactive',client_secret:s.admin,grant_types:['client_credentials']},
   {client_id:'m42b-spa',name:'Plan42b portal',app_type:'spa',is_first_party:true,token_endpoint_auth_method:'none',organization_usage:'allow',grant_types:['authorization_code','refresh_token'],callbacks:[app+'/'],allowed_logout_urls:[app+'/'],web_origins:[app],allowed_origins:[app],
    my_organization_configuration:{allowed_strategies:['oidc'],connection_deletion_behavior:'allow',invitation_landing_client_id:'m42b-spa',enforce_permission_ceiling:true}}],
- client_grants:[{client_id:'m42b-admin',audience:origin+'/api/v2/',scopes:['read:organizations','create:email_templates','update:email_templates','read:email_templates','update:clients']},
+ client_grants:[{client_id:'m42b-admin',audience:origin+'/api/v2/',scopes:['read:organizations','read:logs','create:email_templates','update:email_templates','read:email_templates','update:clients']},
   {client_id:'m42b-spa',audience:org,subject_type:'user',scopes:mo}],
  connections:[{name:db,is_domain_connection:true,enabled_clients:['m42b-spa']}],
  users:[{connection:db,email:'alice@acme.e2e.local',password:s.password,email_verified:true},{connection:db,email:'bob@acme.e2e.local',password:s.password,email_verified:true},{connection:db,email:'carol@other.e2e.local',password:s.password,email_verified:true}],
@@ -81,6 +81,7 @@ for _ in $(seq 1 300); do if curl -fsS --cacert "$root/cert.pem" https://127.0.0
 node tests/e2e/m42b-my-org.mjs setup
 node tests/e2e/m42b-my-org.mjs raw
 (cd tests/e2e && E2E_M42B=1 ./node_modules/.bin/playwright test m42b-my-org.spec.mjs --config playwright.config.mjs --output "$root/playwright-results")
+node tests/e2e/m42b-my-org.mjs tenantlogs
 stop
 node tests/e2e/m42b-my-org.mjs audit
-printf '%s\n' 'Plan42b acceptance: organization logins, details, members, roles, invitations, domains, identity providers, provisioning, isolation, raw errors and log audit passed'
+printf '%s\n' 'Plan42b acceptance: organization logins, details, members, roles, invitations, domains, identity providers, provisioning, isolation, raw errors, tenant logs and log audit passed'

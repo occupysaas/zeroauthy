@@ -86,5 +86,8 @@ func writeJSON(w http.ResponseWriter, r *http.Request, status int, v any) {
 }
 
 func writeProblem(w http.ResponseWriter, r *http.Request, p *Problem) {
+	if o, ok := w.(*outcome); ok {
+		o.reason = p.Type
+	}
 	writeJSON(w, r, p.Status, p)
 }

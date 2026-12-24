@@ -84,6 +84,34 @@ async function raw() {
   console.log('Plan42b raw requests passed');
 }
 
+// tenantlogs: the administrator's changes and refused requests are in the
+// tenant logs, naming what they changed.
+async function tenantlogs() {
+  const prefix = 'my_organization_api_', want = ['org_details_succeeded', 'member_succeeded', 'member_failed', 'invitation_succeeded', 'domain_succeeded', 'domain_failed', 'idp_succeeded'];
+  let entries = [], missing = want;
+  for (let i = 0; i < 20 && missing.length; i++) {
+    if (i) await new Promise(r => setTimeout(r, 500));
+    entries = [];
+    for (let page = 0; ; page++) {
+      const batch = await mgmt('GET', `logs?per_page=100&page=${page}`);
+      entries.push(...batch);
+      if (batch.length < 100) break;
+    }
+    missing = want.filter(t => !entries.some(e => e.type === prefix + t));
+  }
+  assert.deepEqual(missing, [], 'tenant log event types');
+  const {acme} = await orgs();
+  const change = entries.find(e => e.type === prefix + 'member_succeeded' && e.details.operation === 'POST /members/{user_id}/roles');
+  assert.ok(change && change.organization_id === acme && change.client_id === 'm42b-spa' && change.user_id && change.ip, JSON.stringify(change));
+  assert.ok(change.details.target.user_id && change.details.target.role_ids.length === 1, JSON.stringify(change.details));
+  const text = JSON.stringify(entries);
+  for (const line of (await readFile(`${work}/private-values.jsonl`, 'utf8')).trim().split('\n')) {
+    const {kind, value} = JSON.parse(line);
+    assert.ok(!text.includes(value), `${kind} found in the tenant logs`);
+  }
+  console.log('Plan42b tenant logs passed');
+}
+
 async function audit() {
   const log = await readFile(`${work}/server.log`, 'utf8');
   const values = (await readFile(`${work}/private-values.jsonl`, 'utf8')).trim().split('\n').map(l => JSON.parse(l));
@@ -93,7 +121,7 @@ async function audit() {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const step = {setup, raw, audit}[process.argv[2]];
-  if (!step) throw Error('usage: m42b-my-org.mjs setup|raw|audit');
+  const step = {setup, raw, tenantlogs, audit}[process.argv[2]];
+  if (!step) throw Error('usage: m42b-my-org.mjs setup|raw|tenantlogs|audit');
   await step();
 }

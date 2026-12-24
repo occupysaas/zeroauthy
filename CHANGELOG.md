@@ -46,6 +46,10 @@ everything in the release candidates below, plus these changes since
   password whose connection has password sign-in off, or a passkey while
   passkeys are unavailable to the user. See the
   [My Account API](docs/my-account-api.md).
+- My Organization API: changes to members, roles, invitations, organization
+  details, domains and identity providers, and refused requests, are recorded
+  in the [tenant logs](docs/logs.md#my-organization-api-emitters-plan-42b).
+  They left no entry before.
 - Console: corrected Turkish, and wrong terms, provider names and untranslated
   labels in 11 languages.
 - Documentation: reviewed against the code. Guides no longer describe shipped

@@ -72,7 +72,6 @@ func (h *Handlers) listRoles(w http.ResponseWriter, r *http.Request, c *Caller) 
 	}
 	roles, err := h.visibleRoles(r.Context(), c)
 	if err != nil {
-		h.event(r, c, "my_organization_api_role_failed")
 		h.fail(w, r, "list roles", err)
 		return
 	}
@@ -206,6 +205,7 @@ func (h *Handlers) assignRoles(w http.ResponseWriter, r *http.Request, c *Caller
 		writeProblem(w, r, prob)
 		return
 	}
+	c.target("role_ids", ids)
 	ctx := r.Context()
 	err := h.Store.WithTx(ctx, func(tx store.Store) error {
 		hx := h.withStore(tx)
@@ -227,6 +227,7 @@ func (h *Handlers) unassignRoles(w http.ResponseWriter, r *http.Request, c *Call
 		writeProblem(w, r, prob)
 		return
 	}
+	c.target("role_ids", ids)
 	ctx := r.Context()
 	err := h.Store.WithTx(ctx, func(tx store.Store) error {
 		hx := h.withStore(tx)
@@ -246,11 +247,9 @@ func (h *Handlers) unassignRoles(w http.ResponseWriter, r *http.Request, c *Call
 
 func (h *Handlers) roleOutcome(w http.ResponseWriter, r *http.Request, c *Caller, what string, err error) {
 	if err != nil {
-		h.event(r, c, "my_organization_api_member_failed")
 		h.fail(w, r, what, err)
 		return
 	}
-	h.event(r, c, "my_organization_api_member_succeeded")
 	w.Header().Set("x-correlation-id", correlationID(r))
 	w.WriteHeader(http.StatusNoContent)
 }

@@ -64,12 +64,8 @@ func (h *Handlers) createInvitations(w http.ResponseWriter, r *http.Request, c *
 		return
 	}
 	ctx := r.Context()
-	fail := func(p *Problem) {
-		h.event(r, c, "my_organization_api_invitation_failed")
-		writeProblem(w, r, p)
-	}
 	if len(b.Invitees) < 1 || len(b.Invitees) > 10 {
-		fail(badRequest("invalid_body", "invitees must hold 1 to 10 people.", ValidationError{Detail: "1 to 10", Field: "invitees", Source: "body"}))
+		writeProblem(w, r, badRequest("invalid_body", "invitees must hold 1 to 10 people.", ValidationError{Detail: "1 to 10", Field: "invitees", Source: "body"}))
 		return
 	}
 	connID := b.UserStoreID
@@ -77,7 +73,7 @@ func (h *Handlers) createInvitations(w http.ResponseWriter, r *http.Request, c *
 		connID = b.IdentityProviderID
 	}
 	if connID == "" || (b.UserStoreID != "" && b.IdentityProviderID != "" && b.UserStoreID != b.IdentityProviderID) {
-		fail(badRequest("invalid_body", "Name one user_store_id or identity_provider_id.", ValidationError{Detail: "required", Field: "user_store_id", Source: "body"}))
+		writeProblem(w, r, badRequest("invalid_body", "Name one user_store_id or identity_provider_id.", ValidationError{Detail: "required", Field: "user_store_id", Source: "body"}))
 		return
 	}
 	var ttl int64
@@ -86,12 +82,12 @@ func (h *Handlers) createInvitations(w http.ResponseWriter, r *http.Request, c *
 	}
 	lifetime, err := orgrules.InvitationTTL(ttl)
 	if err != nil || ttl < 0 {
-		fail(badRequest("invalid_body", "ttl_sec must be 0 to 2592000.", ValidationError{Detail: "out of range", Field: "ttl_sec", Source: "body"}))
+		writeProblem(w, r, badRequest("invalid_body", "ttl_sec must be 0 to 2592000.", ValidationError{Detail: "out of range", Field: "ttl_sec", Source: "body"}))
 		return
 	}
 	landing := c.Config.InvitationLandingClientID
 	if landing == "" {
-		fail(badRequest("invalid_configuration", "The application's My Organization configuration has no invitation_landing_client_id."))
+		writeProblem(w, r, badRequest("invalid_configuration", "The application's My Organization configuration has no invitation_landing_client_id."))
 		return
 	}
 	inviter := c.User.Name
@@ -102,10 +98,10 @@ func (h *Handlers) createInvitations(w http.ResponseWriter, r *http.Request, c *
 		inviter = c.User.Email
 	}
 	if len([]rune(inviter)) > 300 {
-		fail(badRequest("invalid_body", "inviter.name is too long."))
+		writeProblem(w, r, badRequest("invalid_body", "inviter.name is too long."))
 		return
 	}
-	created := []any{}
+	created, ids := []any{}, []string{}
 	err = h.Store.WithTx(ctx, func(tx store.Store) error {
 		hx := h.withStore(tx)
 		oc, err := tx.Organizations().GetConnection(ctx, c.TenantID, c.Org.ID, connID)
@@ -150,12 +146,11 @@ func (h *Handlers) createInvitations(w http.ResponseWriter, r *http.Request, c *
 			if err != nil {
 				return err
 			}
-			created = append(created, view)
+			created, ids = append(created, view), append(ids, in.ID)
 		}
 		return nil
 	})
 	if err != nil {
-		h.event(r, c, "my_organization_api_invitation_failed")
 		switch {
 		case errors.Is(err, store.ErrNotFound):
 			err = badRequest("invalid_body", "The landing application or a role does not exist.")
@@ -165,7 +160,7 @@ func (h *Handlers) createInvitations(w http.ResponseWriter, r *http.Request, c *
 		h.fail(w, r, "create invitations", err)
 		return
 	}
-	h.event(r, c, "my_organization_api_invitation_succeeded")
+	c.target("invitation_ids", ids)
 	writeJSON(w, r, http.StatusCreated, created)
 }
 
@@ -324,6 +319,7 @@ func (h *Handlers) deleteInvitations(w http.ResponseWriter, r *http.Request, c *
 		writeProblem(w, r, badRequest("invalid_body", "invitations must hold 1 to 10 distinct IDs.", ValidationError{Detail: "1 to 10 distinct", Field: "invitations", Source: "body"}))
 		return
 	}
+	c.target("invitation_ids", ids)
 	ctx := r.Context()
 	err := h.Store.WithTx(ctx, func(tx store.Store) error {
 		for _, id := range ids {
@@ -337,11 +333,9 @@ func (h *Handlers) deleteInvitations(w http.ResponseWriter, r *http.Request, c *
 		return nil
 	})
 	if err != nil {
-		h.event(r, c, "my_organization_api_invitation_failed")
 		h.fail(w, r, "delete invitations", err)
 		return
 	}
-	h.event(r, c, "my_organization_api_invitation_succeeded")
 	w.Header().Set("x-correlation-id", correlationID(r))
 	w.WriteHeader(http.StatusNoContent)
 }

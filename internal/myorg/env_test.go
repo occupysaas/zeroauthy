@@ -14,6 +14,7 @@ import (
 	"time"
 
 	"github.com/zeroauthy/zeroauthy/internal/keys"
+	"github.com/zeroauthy/zeroauthy/internal/logs"
 	"github.com/zeroauthy/zeroauthy/internal/store"
 	"github.com/zeroauthy/zeroauthy/internal/store/memory"
 	"github.com/zeroauthy/zeroauthy/internal/tenant"
@@ -45,8 +46,15 @@ type env struct {
 	h     *Handlers
 	now   time.Time
 	logs  *bytes.Buffer
-	route http.Handler
+	// events are the tenant log events recorded by requests; recorder, when
+	// set, receives them instead.
+	events   []logs.Event
+	recorder logs.Recorder
+	route    http.Handler
 }
+
+// Record implements logs.Recorder.
+func (e *env) Record(_ context.Context, ev logs.Event) { e.events = append(e.events, ev) }
 
 func newEnv(t *testing.T) *env {
 	t.Helper()
@@ -174,7 +182,11 @@ func (e *env) do(t *testing.T, tok, method, path string, body any) (*httptest.Re
 	if tok != "" {
 		r.Header.Set("Authorization", "Bearer "+tok)
 	}
-	r = r.WithContext(tenant.WithResolved(r.Context(), tenant.Resolved{Tenant: e.tn, Host: host}))
+	var recorder logs.Recorder = e
+	if e.recorder != nil {
+		recorder = e.recorder
+	}
+	r = r.WithContext(logs.WithRecorder(tenant.WithResolved(r.Context(), tenant.Resolved{Tenant: e.tn, Host: host}), recorder))
 	rec := httptest.NewRecorder()
 	http.StripPrefix(Path, e.route).ServeHTTP(rec, r)
 	var out map[string]any
