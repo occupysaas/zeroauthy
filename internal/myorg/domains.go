@@ -23,8 +23,6 @@ const (
 	claimTTL        = 7 * 24 * time.Hour
 	verifyTimeout   = 5 * time.Second
 	verificationPfx = "_zeroauthy-org."
-	domainEventOK   = "my_organization_api_domain_succeeded"
-	domainEventFail = "my_organization_api_domain_failed"
 )
 
 var domainName = regexp.MustCompile(`^(([a-zA-Z0-9]|[a-zA-Z0-9][a-zA-Z0-9-]*[a-zA-Z0-9])\.)*([A-Za-z0-9]|[A-Za-z0-9][A-Za-z0-9-]*[A-Za-z0-9])$`)
@@ -109,30 +107,25 @@ func (h *Handlers) associated(ctx context.Context, c *Caller) (map[string]bool, 
 	return out, err
 }
 
-func (h *Handlers) domainFail(w http.ResponseWriter, r *http.Request, c *Caller, what string, err error) {
-	h.event(r, c, domainEventFail)
-	h.fail(w, r, what, err)
-}
-
 func (h *Handlers) listDomains(w http.ResponseWriter, r *http.Request, c *Caller) {
 	p, prob := page(r)
 	if prob != nil {
-		h.domainFail(w, r, c, "list domains", prob)
+		h.fail(w, r, "list domains", prob)
 		return
 	}
 	p.IncludeTotals = false
 	if err := h.expireClaims(r.Context(), c); err != nil {
-		h.domainFail(w, r, c, "list domains", err)
+		h.fail(w, r, "list domains", err)
 		return
 	}
 	res, err := h.Store.OrganizationsII().ListDiscoveryDomains(r.Context(), c.TenantID, c.Org.ID, p)
 	if err != nil {
-		h.domainFail(w, r, c, "list domains", err)
+		h.fail(w, r, "list domains", err)
 		return
 	}
 	assoc, err := h.associated(r.Context(), c)
 	if err != nil {
-		h.domainFail(w, r, c, "list domains", err)
+		h.fail(w, r, "list domains", err)
 		return
 	}
 	items := make([]map[string]any, 0, len(res.Items))
@@ -143,7 +136,6 @@ func (h *Handlers) listDomains(w http.ResponseWriter, r *http.Request, c *Caller
 	if res.Next != "" {
 		out["next"] = res.Next
 	}
-	h.event(r, c, domainEventOK)
 	writeJSON(w, r, http.StatusOK, out)
 }
 
@@ -152,17 +144,18 @@ func (h *Handlers) createDomain(w http.ResponseWriter, r *http.Request, c *Calle
 		Domain string `json:"domain"`
 	}
 	if p := decode(r, &in); p != nil {
-		h.domainFail(w, r, c, "create domain", p)
+		h.fail(w, r, "create domain", p)
 		return
 	}
 	name, p := normalizeDomain("domain", in.Domain)
 	if p != nil {
-		h.domainFail(w, r, c, "create domain", p)
+		h.fail(w, r, "create domain", p)
 		return
 	}
+	c.target("domain", name)
 	ctx := r.Context()
 	if err := h.expireClaims(ctx, c); err != nil {
-		h.domainFail(w, r, c, "create domain", err)
+		h.fail(w, r, "create domain", err)
 		return
 	}
 	d := &store.OrganizationDiscoveryDomain{TenantID: c.TenantID, OrganizationID: c.Org.ID, ID: "ord_" + secrets.RandomString(22), Domain: name,
@@ -193,25 +186,24 @@ func (h *Handlers) createDomain(w http.ResponseWriter, r *http.Request, c *Calle
 		return repo.PutDomainClaim(ctx, c.TenantID, c.Org.ID, d.ID, h.now())
 	})
 	if err != nil {
-		h.domainFail(w, r, c, "create domain", err)
+		h.fail(w, r, "create domain", err)
 		return
 	}
-	h.event(r, c, domainEventOK)
+	c.target("domain_id", d.ID)
 	writeJSON(w, r, http.StatusCreated, domainView(d, false))
 }
 
 func (h *Handlers) getDomain(w http.ResponseWriter, r *http.Request, c *Caller) {
 	d, err := h.domain(r, c)
 	if err != nil {
-		h.domainFail(w, r, c, "get domain", err)
+		h.fail(w, r, "get domain", err)
 		return
 	}
 	assoc, err := h.associated(r.Context(), c)
 	if err != nil {
-		h.domainFail(w, r, c, "get domain", err)
+		h.fail(w, r, "get domain", err)
 		return
 	}
-	h.event(r, c, domainEventOK)
 	writeJSON(w, r, http.StatusOK, domainView(d, assoc[d.Domain]))
 }
 
@@ -225,10 +217,9 @@ func (h *Handlers) deleteDomain(w http.ResponseWriter, r *http.Request, c *Calle
 		err = h.Store.OrganizationsII().DeleteDiscoveryDomain(r.Context(), c.TenantID, c.Org.ID, d.ID)
 	}
 	if err != nil {
-		h.domainFail(w, r, c, "delete domain", err)
+		h.fail(w, r, "delete domain", err)
 		return
 	}
-	h.event(r, c, domainEventOK)
 	w.WriteHeader(http.StatusNoContent)
 }
 
@@ -238,12 +229,12 @@ func (h *Handlers) deleteDomain(w http.ResponseWriter, r *http.Request, c *Calle
 func (h *Handlers) verifyDomain(w http.ResponseWriter, r *http.Request, c *Caller) {
 	d, err := h.domain(r, c)
 	if err != nil {
-		h.domainFail(w, r, c, "verify domain", err)
+		h.fail(w, r, "verify domain", err)
 		return
 	}
 	unavailable := problem(http.StatusServiceUnavailable, "dns_unavailable", "Service Unavailable", "The domain's DNS records could not be read; try again later.")
 	if h.DNS == nil {
-		h.domainFail(w, r, c, "verify domain", unavailable)
+		h.fail(w, r, "verify domain", unavailable)
 		return
 	}
 	ctx, cancel := context.WithTimeout(r.Context(), verifyTimeout)
@@ -254,7 +245,7 @@ func (h *Handlers) verifyDomain(w http.ResponseWriter, r *http.Request, c *Calle
 		values = nil
 	case err != nil:
 		h.log().WarnContext(r.Context(), "my org: domain verification lookup failed", "domain_id", d.ID, "err", err)
-		h.domainFail(w, r, c, "verify domain", unavailable)
+		h.fail(w, r, "verify domain", unavailable)
 		return
 	}
 	status := "failed"
@@ -279,14 +270,12 @@ func (h *Handlers) verifyDomain(w http.ResponseWriter, r *http.Request, c *Calle
 		return tx.OrganizationsII().PutDiscoveryDomain(r.Context(), d, false)
 	})
 	if err != nil {
-		h.domainFail(w, r, c, "verify domain", err)
+		h.fail(w, r, "verify domain", err)
 		return
 	}
 	assoc, _ := h.associated(r.Context(), c)
-	if status == "verified" {
-		h.event(r, c, domainEventOK)
-	} else {
-		h.event(r, c, domainEventFail)
+	if status != "verified" {
+		c.failure = "verification_failed"
 	}
 	writeJSON(w, r, http.StatusAccepted, domainView(d, assoc[d.Domain]))
 }

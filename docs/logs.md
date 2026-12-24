@@ -254,8 +254,8 @@ boundary and the implementation record for actual tests and unrun checks.
 
 ## Event inventory
 
-The [inventory](../internal/logrules/inventory.json) has 181 codes: **117
-emitted** and **64 not emitted yet**. For the first 60, the [source → emitted-event test audit](superpowers/2026-10-31-plan-31-task-16a2-audit.md)
+The [inventory](../internal/logrules/inventory.json) has 196 codes: **130
+emitted** and **66 not emitted**. For the first 60, the [source → emitted-event test audit](superpowers/2026-10-31-plan-31-task-16a2-audit.md)
 maps each to real business outcome boundaries and event assertions. That
 audit is source/test evidence, not a claim that this guide freshly ran every
 test or completed full branch acceptance. `fapi` is an explicit local legacy
@@ -358,6 +358,40 @@ semantics before enabling a code.
 | `ublkdu` | An automatic account block was removed. |
 | `universal_logout_failed` | A universal sign-out operation could not complete. |
 | `universal_logout_succeeded` | A universal sign-out operation completed. |
+
+### My Organization API emitters (Plan 42b)
+
+The [My Organization API](my-organization-api.md) records one event for each
+change and each refused request, never for a successful read.
+
+| Code | Meaning |
+| --- | --- |
+| `my_organization_api_config_failed` | A My Organization configuration request failed. |
+| `my_organization_api_org_details_succeeded` | An organization administrator changed the organization details. |
+| `my_organization_api_org_details_failed` | A My Organization details request failed. |
+| `my_organization_api_idp_succeeded` | An organization administrator changed an identity provider. |
+| `my_organization_api_idp_failed` | A My Organization identity provider request failed. |
+| `my_organization_api_domain_succeeded` | An organization administrator changed an organization domain. |
+| `my_organization_api_domain_failed` | A My Organization domain request failed. |
+| `my_organization_api_member_succeeded` | An organization administrator changed a member or their roles. |
+| `my_organization_api_member_failed` | A My Organization member request failed. |
+| `my_organization_api_invitation_succeeded` | An organization administrator changed member invitations. |
+| `my_organization_api_invitation_failed` | A My Organization invitation request failed. |
+| `my_organization_api_role_failed` | A My Organization role request failed. |
+| `my_organization_api_user_stores_failed` | A My Organization user stores request failed. |
+
+The event's `user_id`, `client_id` and `organization_id` say who made the
+request and where. `details` holds:
+
+- `operation`: the method and path, such as `POST /members/{user_id}/roles`.
+- `status`: the HTTP status.
+- `target`: what the request named, such as `user_id`, `role_ids`,
+  `invitation_ids`, `domain_id`, `domain`, `idp_id` or `idp_scim_id`. For
+  organization details it is `fields`, the names of the members sent.
+- `reason`: on failures, the error's `type`, or `verification_failed` when a
+  domain's DNS record did not match.
+
+Requests without a valid access token are not recorded here.
 
 ### MFA emitters (Plan 33)
 

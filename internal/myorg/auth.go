@@ -28,6 +28,11 @@ type Caller struct {
 	Config *myorgrules.Config
 	// API is the tenant's My Organization API.
 	API *store.ResourceServer
+
+	// changed and failure describe the operation in its log event (record):
+	// what it names, and why it failed when the response is not an error.
+	changed map[string]any
+	failure string
 }
 
 // Has reports whether the token carries scope.

@@ -131,7 +131,6 @@ func configKey(strategy string) string {
 func (h *Handlers) getIdPConfig(w http.ResponseWriter, r *http.Request, c *Caller) {
 	prof, err := h.profile(r.Context(), c)
 	if err != nil {
-		h.event(r, c, cfgEventFail)
 		h.fail(w, r, "identity provider configuration", err)
 		return
 	}

@@ -200,6 +200,7 @@ func (h *Handlers) deleteMemberships(w http.ResponseWriter, r *http.Request, c *
 		return
 	}
 	uid := b.Members[0]
+	c.target("user_id", uid)
 	ctx := r.Context()
 	err := h.Store.WithTx(ctx, func(tx store.Store) error {
 		if err := h.withStore(tx).requireMember(ctx, c, uid); err != nil {
@@ -211,11 +212,9 @@ func (h *Handlers) deleteMemberships(w http.ResponseWriter, r *http.Request, c *
 		return tx.Organizations().RemoveMembers(ctx, c.TenantID, c.Org.ID, []string{uid})
 	})
 	if err != nil {
-		h.event(r, c, "my_organization_api_member_failed")
 		h.fail(w, r, "delete a membership", err)
 		return
 	}
-	h.event(r, c, "my_organization_api_member_succeeded")
 	w.Header().Set("x-correlation-id", correlationID(r))
 	w.WriteHeader(http.StatusNoContent)
 }

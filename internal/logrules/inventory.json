@@ -3142,6 +3142,266 @@
           "when": "An accepted token crosses 60, 80 or 100 percent of a configured bucket."
         }
       ]
+    },
+    {
+      "type": "my_organization_api_config_failed",
+      "description": "A My Organization configuration request failed.",
+      "category": "user.fail",
+      "emitted": true,
+      "plan": 42,
+      "stats_kind": "",
+      "source": "https://auth0.com/docs/manage-users/my-organization-api",
+      "origin": "public-catalog",
+      "note": "One event per My Organization API operation: refused requests and successful changes, not successful reads (LR42b-24). The category is a local choice.",
+      "triggers": [
+        {
+          "file": "internal/myorg/events.go",
+          "function": "record",
+          "when": "The operation answered with an error, or the domain failed verification."
+        }
+      ]
+    },
+    {
+      "type": "my_organization_api_org_details_succeeded",
+      "description": "An organization administrator changed the organization details.",
+      "category": "user.success",
+      "emitted": true,
+      "plan": 42,
+      "stats_kind": "",
+      "source": "https://auth0.com/docs/manage-users/my-organization-api",
+      "origin": "public-catalog",
+      "note": "One event per My Organization API operation: refused requests and successful changes, not successful reads (LR42b-24). The category is a local choice.",
+      "triggers": [
+        {
+          "file": "internal/myorg/events.go",
+          "function": "record",
+          "when": "The change completed."
+        }
+      ]
+    },
+    {
+      "type": "my_organization_api_org_details_failed",
+      "description": "A My Organization details request failed.",
+      "category": "user.fail",
+      "emitted": true,
+      "plan": 42,
+      "stats_kind": "",
+      "source": "https://auth0.com/docs/manage-users/my-organization-api",
+      "origin": "public-catalog",
+      "note": "One event per My Organization API operation: refused requests and successful changes, not successful reads (LR42b-24). The category is a local choice.",
+      "triggers": [
+        {
+          "file": "internal/myorg/events.go",
+          "function": "record",
+          "when": "The operation answered with an error, or the domain failed verification."
+        }
+      ]
+    },
+    {
+      "type": "my_organization_api_org_succeeded",
+      "description": "An organization administrator deleted the organization.",
+      "category": "user.success",
+      "emitted": false,
+      "plan": 42,
+      "status": "not_planned",
+      "stats_kind": "",
+      "source": "https://auth0.com/docs/manage-users/my-organization-api",
+      "origin": "public-catalog",
+      "note": "The API has no operation that deletes the organization.",
+      "triggers": []
+    },
+    {
+      "type": "my_organization_api_org_failed",
+      "description": "A My Organization request to delete the organization failed.",
+      "category": "user.fail",
+      "emitted": false,
+      "plan": 42,
+      "status": "not_planned",
+      "stats_kind": "",
+      "source": "https://auth0.com/docs/manage-users/my-organization-api",
+      "origin": "public-catalog",
+      "note": "The API has no operation that deletes the organization.",
+      "triggers": []
+    },
+    {
+      "type": "my_organization_api_idp_succeeded",
+      "description": "An organization administrator changed an identity provider.",
+      "category": "user.success",
+      "emitted": true,
+      "plan": 42,
+      "stats_kind": "",
+      "source": "https://auth0.com/docs/manage-users/my-organization-api",
+      "origin": "public-catalog",
+      "note": "One event per My Organization API operation: refused requests and successful changes, not successful reads (LR42b-24). The category is a local choice.",
+      "triggers": [
+        {
+          "file": "internal/myorg/events.go",
+          "function": "record",
+          "when": "The change completed."
+        }
+      ]
+    },
+    {
+      "type": "my_organization_api_idp_failed",
+      "description": "A My Organization identity provider request failed.",
+      "category": "user.fail",
+      "emitted": true,
+      "plan": 42,
+      "stats_kind": "",
+      "source": "https://auth0.com/docs/manage-users/my-organization-api",
+      "origin": "public-catalog",
+      "note": "One event per My Organization API operation: refused requests and successful changes, not successful reads (LR42b-24). The category is a local choice.",
+      "triggers": [
+        {
+          "file": "internal/myorg/events.go",
+          "function": "record",
+          "when": "The operation answered with an error, or the domain failed verification."
+        }
+      ]
+    },
+    {
+      "type": "my_organization_api_domain_succeeded",
+      "description": "An organization administrator changed an organization domain.",
+      "category": "user.success",
+      "emitted": true,
+      "plan": 42,
+      "stats_kind": "",
+      "source": "https://auth0.com/docs/manage-users/my-organization-api",
+      "origin": "public-catalog",
+      "note": "One event per My Organization API operation: refused requests and successful changes, not successful reads (LR42b-24). The category is a local choice.",
+      "triggers": [
+        {
+          "file": "internal/myorg/events.go",
+          "function": "record",
+          "when": "The change completed."
+        }
+      ]
+    },
+    {
+      "type": "my_organization_api_domain_failed",
+      "description": "A My Organization domain request failed.",
+      "category": "user.fail",
+      "emitted": true,
+      "plan": 42,
+      "stats_kind": "",
+      "source": "https://auth0.com/docs/manage-users/my-organization-api",
+      "origin": "public-catalog",
+      "note": "One event per My Organization API operation: refused requests and successful changes, not successful reads (LR42b-24). The category is a local choice.",
+      "triggers": [
+        {
+          "file": "internal/myorg/events.go",
+          "function": "record",
+          "when": "The operation answered with an error, or the domain failed verification."
+        }
+      ]
+    },
+    {
+      "type": "my_organization_api_member_succeeded",
+      "description": "An organization administrator changed a member or their roles.",
+      "category": "user.success",
+      "emitted": true,
+      "plan": 42,
+      "stats_kind": "",
+      "source": "https://auth0.com/docs/manage-users/my-organization-api",
+      "origin": "public-catalog",
+      "note": "One event per My Organization API operation: refused requests and successful changes, not successful reads (LR42b-24). The category is a local choice.",
+      "triggers": [
+        {
+          "file": "internal/myorg/events.go",
+          "function": "record",
+          "when": "The change completed."
+        }
+      ]
+    },
+    {
+      "type": "my_organization_api_member_failed",
+      "description": "A My Organization member request failed.",
+      "category": "user.fail",
+      "emitted": true,
+      "plan": 42,
+      "stats_kind": "",
+      "source": "https://auth0.com/docs/manage-users/my-organization-api",
+      "origin": "public-catalog",
+      "note": "One event per My Organization API operation: refused requests and successful changes, not successful reads (LR42b-24). The category is a local choice.",
+      "triggers": [
+        {
+          "file": "internal/myorg/events.go",
+          "function": "record",
+          "when": "The operation answered with an error, or the domain failed verification."
+        }
+      ]
+    },
+    {
+      "type": "my_organization_api_invitation_succeeded",
+      "description": "An organization administrator changed member invitations.",
+      "category": "user.success",
+      "emitted": true,
+      "plan": 42,
+      "stats_kind": "",
+      "source": "https://auth0.com/docs/manage-users/my-organization-api",
+      "origin": "public-catalog",
+      "note": "One event per My Organization API operation: refused requests and successful changes, not successful reads (LR42b-24). The category is a local choice.",
+      "triggers": [
+        {
+          "file": "internal/myorg/events.go",
+          "function": "record",
+          "when": "The change completed."
+        }
+      ]
+    },
+    {
+      "type": "my_organization_api_invitation_failed",
+      "description": "A My Organization invitation request failed.",
+      "category": "user.fail",
+      "emitted": true,
+      "plan": 42,
+      "stats_kind": "",
+      "source": "https://auth0.com/docs/manage-users/my-organization-api",
+      "origin": "public-catalog",
+      "note": "One event per My Organization API operation: refused requests and successful changes, not successful reads (LR42b-24). The category is a local choice.",
+      "triggers": [
+        {
+          "file": "internal/myorg/events.go",
+          "function": "record",
+          "when": "The operation answered with an error, or the domain failed verification."
+        }
+      ]
+    },
+    {
+      "type": "my_organization_api_role_failed",
+      "description": "A My Organization role request failed.",
+      "category": "user.fail",
+      "emitted": true,
+      "plan": 42,
+      "stats_kind": "",
+      "source": "https://auth0.com/docs/manage-users/my-organization-api",
+      "origin": "public-catalog",
+      "note": "One event per My Organization API operation: refused requests and successful changes, not successful reads (LR42b-24). The category is a local choice.",
+      "triggers": [
+        {
+          "file": "internal/myorg/events.go",
+          "function": "record",
+          "when": "The operation answered with an error, or the domain failed verification."
+        }
+      ]
+    },
+    {
+      "type": "my_organization_api_user_stores_failed",
+      "description": "A My Organization user stores request failed.",
+      "category": "user.fail",
+      "emitted": true,
+      "plan": 42,
+      "stats_kind": "",
+      "source": "https://auth0.com/docs/manage-users/my-organization-api",
+      "origin": "public-catalog",
+      "note": "One event per My Organization API operation: refused requests and successful changes, not successful reads (LR42b-24). The category is a local choice.",
+      "triggers": [
+        {
+          "file": "internal/myorg/events.go",
+          "function": "record",
+          "when": "The operation answered with an error, or the domain failed verification."
+        }
+      ]
     }
   ],
   "fields": [

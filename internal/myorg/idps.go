@@ -19,18 +19,7 @@ import (
 // OpenAPI's strategies enabled on the organization at an access level other
 // than none (LR42b-18). Writes go through the Management API (h.Writes).
 
-const (
-	idpEventOK   = "my_organization_api_idp_succeeded"
-	idpEventFail = "my_organization_api_idp_failed"
-	cfgEventFail = "my_organization_api_config_failed"
-)
-
 var accessLevels = []string{"none", "readonly", "limited", "full"}
-
-func (h *Handlers) idpFail(w http.ResponseWriter, r *http.Request, c *Caller, what string, err error) {
-	h.event(r, c, idpEventFail)
-	h.fail(w, r, what, err)
-}
 
 // accessLevel is oc's organization access level, none when unset.
 func accessLevel(oc *store.OrganizationConnection) string {
@@ -178,7 +167,7 @@ func (h *Handlers) listIdPs(w http.ResponseWriter, r *http.Request, c *Caller) {
 	levels := q["member_access_level"]
 	for _, l := range levels {
 		if !slices.Contains(accessLevels, l) {
-			h.idpFail(w, r, c, "list identity providers", invalidQuery("member_access_level", "member_access_level must be none, readonly, limited or full."))
+			h.fail(w, r, "list identity providers", invalidQuery("member_access_level", "member_access_level must be none, readonly, limited or full."))
 			return
 		}
 	}
@@ -186,7 +175,7 @@ func (h *Handlers) listIdPs(w http.ResponseWriter, r *http.Request, c *Caller) {
 	if v, ok := q["is_enabled"]; ok {
 		b, err := strconv.ParseBool(v[0])
 		if err != nil || len(v) != 1 {
-			h.idpFail(w, r, c, "list identity providers", invalidQuery("is_enabled", "is_enabled must be true or false."))
+			h.fail(w, r, "list identity providers", invalidQuery("is_enabled", "is_enabled must be true or false."))
 			return
 		}
 		enabled = &b
@@ -194,7 +183,7 @@ func (h *Handlers) listIdPs(w http.ResponseWriter, r *http.Request, c *Caller) {
 	ctx := r.Context()
 	ocs, err := h.orgConnections(ctx, c)
 	if err != nil {
-		h.idpFail(w, r, c, "list identity providers", err)
+		h.fail(w, r, "list identity providers", err)
 		return
 	}
 	out := []any{}
@@ -212,12 +201,11 @@ func (h *Handlers) listIdPs(w http.ResponseWriter, r *http.Request, c *Caller) {
 			v, err = h.idpView(ctx, c, conn, oc)
 		}
 		if err != nil {
-			h.idpFail(w, r, c, "list identity providers", err)
+			h.fail(w, r, "list identity providers", err)
 			return
 		}
 		out = append(out, v)
 	}
-	h.event(r, c, idpEventOK)
 	writeJSON(w, r, http.StatusOK, map[string]any{"identity_providers": out})
 }
 
@@ -228,10 +216,9 @@ func (h *Handlers) getIdP(w http.ResponseWriter, r *http.Request, c *Caller) {
 		v, err = h.idpView(r.Context(), c, conn, oc)
 	}
 	if err != nil {
-		h.idpFail(w, r, c, "get identity provider", err)
+		h.fail(w, r, "get identity provider", err)
 		return
 	}
-	h.event(r, c, idpEventOK)
 	writeJSON(w, r, http.StatusOK, v)
 }
 
@@ -250,53 +237,53 @@ type idpCreate struct {
 func (h *Handlers) createIdP(w http.ResponseWriter, r *http.Request, c *Caller) {
 	var in idpCreate
 	if p := decode(r, &in); p != nil {
-		h.idpFail(w, r, c, "create identity provider", p)
+		h.fail(w, r, "create identity provider", p)
 		return
 	}
 	if n := utf8.RuneCountInString(in.Name); n < 1 || n > 128 {
-		h.idpFail(w, r, c, "create identity provider", badRequest("invalid_body", "name must be 1 to 128 characters.", ValidationError{Detail: "name must be 1 to 128 characters.", Field: "name", Pointer: "/name", Source: "body"}))
+		h.fail(w, r, "create identity provider", badRequest("invalid_body", "name must be 1 to 128 characters.", ValidationError{Detail: "name must be 1 to 128 characters.", Field: "name", Pointer: "/name", Source: "body"}))
 		return
 	}
 	if in.DisplayName != nil {
 		if n := utf8.RuneCountInString(*in.DisplayName); n < 1 || n > 128 {
-			h.idpFail(w, r, c, "create identity provider", badRequest("invalid_body", "display_name must be 1 to 128 characters."))
+			h.fail(w, r, "create identity provider", badRequest("invalid_body", "display_name must be 1 to 128 characters."))
 			return
 		}
 	}
 	if p := thirdPartyRefused(in.UseForThirdParty); p != nil {
-		h.idpFail(w, r, c, "create identity provider", p)
+		h.fail(w, r, "create identity provider", p)
 		return
 	}
 	if !slices.Contains(orgidp.Strategies, in.Strategy) || !slices.Contains(c.Config.AllowedStrategies, in.Strategy) {
-		h.idpFail(w, r, c, "create identity provider", badRequest("invalid_body", "The strategy is not allowed for this application."))
+		h.fail(w, r, "create identity provider", badRequest("invalid_body", "The strategy is not allowed for this application."))
 		return
 	}
 	opts, err := orgidp.ToConnection(in.Strategy, in.Options)
 	if err != nil {
-		h.idpFail(w, r, c, "create identity provider", badRequest("invalid_body", err.Error()))
+		h.fail(w, r, "create identity provider", badRequest("invalid_body", err.Error()))
 		return
 	}
 	ctx := r.Context()
 	prof, err := h.profile(ctx, c)
 	if err != nil {
-		h.idpFail(w, r, c, "create identity provider", err)
+		h.fail(w, r, "create identity provider", err)
 		return
 	}
 	if p := prof.checkFlags(in.ShowAsButton, in.AssignMembershipOnLogin); p != nil {
-		h.idpFail(w, r, c, "create identity provider", p)
+		h.fail(w, r, "create identity provider", p)
 		return
 	}
 	if len(in.Domains) > 0 {
 		domains, err := h.linkable(ctx, c, "", in.Domains)
 		if err != nil {
-			h.idpFail(w, r, c, "create identity provider", err)
+			h.fail(w, r, "create identity provider", err)
 			return
 		}
 		opts["domain_aliases"] = domains
 	}
 	wr, err := h.writes()
 	if err != nil {
-		h.idpFail(w, r, c, "create identity provider", err)
+		h.fail(w, r, "create identity provider", err)
 		return
 	}
 	clients := []string{c.ClientID}
@@ -312,14 +299,14 @@ func (h *Handlers) createIdP(w http.ResponseWriter, r *http.Request, c *Caller) 
 		err = mgmtProblem(res)
 	}
 	if err != nil {
-		h.idpFail(w, r, c, "create identity provider", err)
+		h.fail(w, r, "create identity provider", err)
 		return
 	}
 	var created struct {
 		ID string `json:"id"`
 	}
 	if err := json.Unmarshal(res.Body, &created); err != nil || created.ID == "" {
-		h.idpFail(w, r, c, "create identity provider", errors.New("my org: connection create returned no id"))
+		h.fail(w, r, "create identity provider", errors.New("my org: connection create returned no id"))
 		return
 	}
 	link := map[string]any{"connection_id": created.ID, "organization_access_level": "full", "is_enabled": in.IsEnabled == nil || *in.IsEnabled,
@@ -333,7 +320,7 @@ func (h *Handlers) createIdP(w http.ResponseWriter, r *http.Request, c *Caller) 
 		if del, derr := wr.MyOrgDeleteConnection(ctx, c.Tenant, c.Host, created.ID); derr != nil || !del.OK() {
 			h.log().ErrorContext(ctx, "my org: remove connection after a failed organization link", "connection_id", created.ID, "status", del.Status, "err", derr)
 		}
-		h.idpFail(w, r, c, "create identity provider", err)
+		h.fail(w, r, "create identity provider", err)
 		return
 	}
 	conn, oc, err := h.idp(r, c, created.ID)
@@ -342,10 +329,10 @@ func (h *Handlers) createIdP(w http.ResponseWriter, r *http.Request, c *Caller) 
 		v, err = h.idpView(ctx, c, conn, oc)
 	}
 	if err != nil {
-		h.idpFail(w, r, c, "create identity provider", err)
+		h.fail(w, r, "create identity provider", err)
 		return
 	}
-	h.event(r, c, idpEventOK)
+	c.target("idp_id", conn.ID)
 	writeJSON(w, r, http.StatusCreated, v)
 }
 

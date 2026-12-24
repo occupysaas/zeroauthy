@@ -68,10 +68,9 @@ func (h *Handlers) provisioned(r *http.Request, c *Caller, write bool) (*store.C
 func (h *Handlers) getProvisioning(w http.ResponseWriter, r *http.Request, c *Caller) {
 	conn, cfg, err := h.provisioned(r, c, false)
 	if err != nil {
-		h.idpFail(w, r, c, "get provisioning", err)
+		h.fail(w, r, "get provisioning", err)
 		return
 	}
-	h.event(r, c, idpEventOK)
 	writeJSON(w, r, http.StatusOK, provisioningView(conn, cfg))
 }
 
@@ -84,11 +83,10 @@ func (h *Handlers) refreshProvisioningAttributes(w http.ResponseWriter, r *http.
 		}
 	}
 	if err != nil {
-		h.idpFail(w, r, c, "refresh provisioning attributes", err)
+		h.fail(w, r, "refresh provisioning attributes", err)
 		return
 	}
 	// No User Attribute Profiles: nothing to refresh (LR42b-20).
-	h.event(r, c, idpEventOK)
 	writeJSON(w, r, http.StatusOK, provisioningView(conn, cfg))
 }
 
@@ -136,10 +134,9 @@ func (h *Handlers) createProvisioning(w http.ResponseWriter, r *http.Request, c 
 		cfg, err = h.scimConfig(r, c, conn)
 	}
 	if err != nil {
-		h.idpFail(w, r, c, "create provisioning", err)
+		h.fail(w, r, "create provisioning", err)
 		return
 	}
-	h.event(r, c, idpEventOK)
 	writeJSON(w, r, http.StatusCreated, provisioningView(conn, cfg))
 }
 
@@ -172,10 +169,9 @@ func (h *Handlers) deleteProvisioning(w http.ResponseWriter, r *http.Request, c 
 		}
 	}
 	if err != nil {
-		h.idpFail(w, r, c, "delete provisioning", err)
+		h.fail(w, r, "delete provisioning", err)
 		return
 	}
-	h.event(r, c, idpEventOK)
 	w.WriteHeader(http.StatusNoContent)
 }
 
@@ -217,14 +213,13 @@ func (h *Handlers) listSCIMTokens(w http.ResponseWriter, r *http.Request, c *Cal
 		toks, err = h.Store.Directory().ListSCIMTokens(r.Context(), c.TenantID, conn.ID)
 	}
 	if err != nil {
-		h.idpFail(w, r, c, "list SCIM tokens", err)
+		h.fail(w, r, "list SCIM tokens", err)
 		return
 	}
 	out := []any{}
 	for _, t := range toks {
 		out = append(out, storedTokenView(t))
 	}
-	h.event(r, c, idpEventOK)
 	writeJSON(w, r, http.StatusOK, map[string]any{"scim_tokens": out})
 }
 
@@ -250,10 +245,9 @@ func (h *Handlers) token(r *http.Request, c *Caller, write bool) (*store.Connect
 func (h *Handlers) getSCIMToken(w http.ResponseWriter, r *http.Request, c *Caller) {
 	_, t, err := h.token(r, c, false)
 	if err != nil {
-		h.idpFail(w, r, c, "get SCIM token", err)
+		h.fail(w, r, "get SCIM token", err)
 		return
 	}
-	h.event(r, c, idpEventOK)
 	writeJSON(w, r, http.StatusOK, storedTokenView(t))
 }
 
@@ -263,10 +257,9 @@ func (h *Handlers) deleteSCIMToken(w http.ResponseWriter, r *http.Request, c *Ca
 		err = h.deleteToken(r, c, conn.ID, t.ID)
 	}
 	if err != nil {
-		h.idpFail(w, r, c, "delete SCIM token", err)
+		h.fail(w, r, "delete SCIM token", err)
 		return
 	}
-	h.event(r, c, idpEventOK)
 	w.WriteHeader(http.StatusNoContent)
 }
 
@@ -306,14 +299,14 @@ func (h *Handlers) createSCIMToken(w http.ResponseWriter, r *http.Request, c *Ca
 				if err = json.Unmarshal(res.Body, &m); err == nil {
 					out := tokenView(m)
 					out["token"] = m["token"]
-					h.event(r, c, idpEventOK)
+					c.target("idp_scim_id", out["token_id"])
 					writeJSON(w, r, http.StatusCreated, out)
 					return
 				}
 			}
 		}
 	}
-	h.idpFail(w, r, c, "create SCIM token", err)
+	h.fail(w, r, "create SCIM token", err)
 }
 
 // tokenRequest checks a token request against the profile's settings and

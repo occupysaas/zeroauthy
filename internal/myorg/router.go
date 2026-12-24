@@ -73,13 +73,21 @@ func (h *Handlers) with(scope string, next handler) http.HandlerFunc {
 			writeProblem(w, r, p)
 			return
 		}
+		o := &outcome{ResponseWriter: w}
+		w = o
+		defer func() {
+			// A panic is answered by the server's recovery, not here.
+			if o.status != 0 {
+				h.record(r, c, o)
+			}
+		}()
 		for _, need := range strings.Fields(scope) {
 			if !c.Has(need) {
 				writeProblem(w, r, problem(http.StatusForbidden, "insufficient_scope", "Insufficient Scope", "The auth token lacks the required scopes: "+strings.Join(strings.Fields(scope), ", ")+"."))
 				return
 			}
 		}
-		r.Body = http.MaxBytesReader(w, r.Body, MaxBody)
+		r.Body = http.MaxBytesReader(o.ResponseWriter, r.Body, MaxBody)
 		next(w, r, c)
 	}
 }

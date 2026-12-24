@@ -65,6 +65,16 @@ func (h *Handlers) patchDetails(w http.ResponseWriter, r *http.Request, c *Calle
 		writeProblem(w, r, badRequest("invalid_body", "Send at least one of name, display_name, branding or third_party_client_access."))
 		return
 	}
+	fields := []string{}
+	for _, f := range []struct {
+		name string
+		sent bool
+	}{{"name", b.Name != nil}, {"display_name", b.DisplayName != nil}, {"branding", b.Branding != nil}, {"third_party_client_access", b.ThirdPartyClientAccess != nil}} {
+		if f.sent {
+			fields = append(fields, f.name)
+		}
+	}
+	c.target("fields", fields)
 	ctx := r.Context()
 	var out *store.Organization
 	err := h.Store.WithTx(ctx, func(tx store.Store) error {
@@ -114,7 +124,6 @@ func (h *Handlers) patchDetails(w http.ResponseWriter, r *http.Request, c *Calle
 		h.fail(w, r, "update organization details", err)
 		return
 	}
-	h.event(r, c, "my_organization_api_org_details_succeeded")
 	writeJSON(w, r, http.StatusOK, detailsView(out))
 }
 
