@@ -1,5 +1,15 @@
 # zeroauthy
 
+[![Latest release](https://img.shields.io/github/v/release/occupysaas/zeroauthy)](https://github.com/occupysaas/zeroauthy/releases/latest)
+[![Build and tests](https://img.shields.io/github/actions/workflow/status/occupysaas/zeroauthy/release.yml?branch=release&label=build%20%26%20tests)](https://github.com/occupysaas/zeroauthy/actions/workflows/release.yml)
+[![CodeQL](https://github.com/occupysaas/zeroauthy/actions/workflows/github-code-scanning/codeql/badge.svg?branch=main)](https://github.com/occupysaas/zeroauthy/actions/workflows/github-code-scanning/codeql)
+[![Fuzzing](https://img.shields.io/github/actions/workflow/status/occupysaas/zeroauthy/cflite_batch.yml?branch=main&label=fuzzing)](https://github.com/occupysaas/zeroauthy/actions/workflows/cflite_batch.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/occupysaas/zeroauthy/badge)](https://scorecard.dev/viewer/?uri=github.com/occupysaas/zeroauthy)
+[![Go version](https://img.shields.io/github/go-mod/go-version/occupysaas/zeroauthy)](go.mod)
+[![Vue version](https://img.shields.io/github/package-json/dependency-version/occupysaas/zeroauthy/vue?filename=console%2Fpackage.json&label=Vue)](console/package.json)
+[![License](https://img.shields.io/github/license/occupysaas/zeroauthy)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/occupysaas/zeroauthy)](https://github.com/occupysaas/zeroauthy/stargazers)
+
 [![Listed on Remade](docs/pics/listed-on-remade.svg)](https://remade.wiki/)
 [![OpenID Certified](https://img.shields.io/badge/OpenID-Certified-F78C40?logo=openid&logoColor=white)](https://openid.net/certification/certified-openid-providers-profiles/)
 
