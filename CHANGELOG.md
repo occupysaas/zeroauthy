@@ -6,6 +6,13 @@ All notable changes to zeroauthy are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `ZEROAUTHY_COMPAT__NONCOMPLIANT_REDIRECT_URI_CALLBACK_QUERY=1` lets the
+  `authorization_code` exchange accept a `redirect_uri` that still carries the
+  callback's query parameters. Off by default: RFC 6749 requires the same value
+  as in the authorization request (#209).
+
 ## [1.0.0]
 
 The first stable release:

@@ -386,7 +386,7 @@ see [deployment](deployment.md).
 
 ## Compatibility switches
 
-Three variables turn on behaviour that departs from the OpenID specifications,
+Four variables turn on behaviour that departs from the OpenID specifications,
 for clients that depend on it. They exist only as environment variables, not in
 the YAML file. ` + "`1`" + ` or ` + "`true`" + ` turns one on; ` + "`0`" + `, ` + "`false`" + ` or empty leaves it off, and
 any other value stops the server at startup. See [logout](logout.md) and
@@ -397,6 +397,7 @@ any other value stops the server at startup. See [logout](logout.md) and
 | ` + "`ZEROAUTHY_COMPAT__NONCOMPLIANT_IGNORE_CLAIMS_PARAMETER`" + ` | Ignores the ` + "`claims`" + ` request parameter and does not advertise it in discovery |
 | ` + "`ZEROAUTHY_COMPAT__NONCOMPLIANT_OPTIONAL_REDIRECT_URI`" + ` | Lets a request omit ` + "`redirect_uri`" + ` when the application has a single eligible callback |
 | ` + "`ZEROAUTHY_COMPAT__NONCOMPLIANT_LOGOUT_TOKEN_TYP_JWT`" + ` | Sends back-channel logout tokens with the ` + "`typ`" + ` header ` + "`JWT`" + ` |
+| ` + "`ZEROAUTHY_COMPAT__NONCOMPLIANT_REDIRECT_URI_CALLBACK_QUERY`" + ` | Lets the ` + "`authorization_code`" + ` exchange send a ` + "`redirect_uri`" + ` that still carries the callback's query parameters (` + "`code`" + `, ` + "`state`" + `) |
 
 ## Minimal container start
 

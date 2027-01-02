@@ -76,8 +76,9 @@ not enable them.
 | `ZEROAUTHY_COMPAT__NONCOMPLIANT_IGNORE_CLAIMS_PARAMETER` | Ignore the claims request and omit claims_parameter_supported from discovery | D-0080, LR41a-5 |
 | `ZEROAUTHY_COMPAT__NONCOMPLIANT_OPTIONAL_REDIRECT_URI` | Use the sole registered non-wildcard callback when redirect_uri is omitted | D-0080, LR41a-10 |
 | `ZEROAUTHY_COMPAT__NONCOMPLIANT_LOGOUT_TOKEN_TYP_JWT` | Use JWT instead of logout+jwt for the logout-token typ header | D-0080, §7.3 |
+| `ZEROAUTHY_COMPAT__NONCOMPLIANT_REDIRECT_URI_CALLBACK_QUERY` | Accept a token-request redirect_uri with callback query parameters added | Issue #209 |
 
-All three switches are connected to their protocol consumers and emit startup
+All four switches are connected to their protocol consumers and emit startup
 warnings when enabled. See the
 [implementation record](superpowers/2026-11-16-plan-41a-implementation-record.md)
 for verification results.

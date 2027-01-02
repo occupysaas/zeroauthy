@@ -14,6 +14,7 @@ func TestCompatStartupWarnings(t *testing.T) {
 		"ZEROAUTHY_COMPAT__NONCOMPLIANT_IGNORE_CLAIMS_PARAMETER",
 		"ZEROAUTHY_COMPAT__NONCOMPLIANT_OPTIONAL_REDIRECT_URI",
 		"ZEROAUTHY_COMPAT__NONCOMPLIANT_LOGOUT_TOKEN_TYP_JWT",
+		"ZEROAUTHY_COMPAT__NONCOMPLIANT_REDIRECT_URI_CALLBACK_QUERY",
 	}
 	for _, enabled := range []bool{false, true} {
 		t.Run(map[bool]string{false: "defaults", true: "enabled"}[enabled], func(t *testing.T) {

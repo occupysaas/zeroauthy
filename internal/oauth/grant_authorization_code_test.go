@@ -112,6 +112,46 @@ func TestAuthorizationCodeNoOpenID(t *testing.T) {
 	}
 }
 
+// Issue #209: callback query parameters are refused unless the switch is on.
+func TestAuthorizationCodeRedirectURICallbackQuery(t *testing.T) {
+	const cb = "https://app.acme.test/cb"
+	for _, tc := range []struct {
+		name, authorized, sent string
+		strict, compat         bool
+	}{
+		{"identical", cb, cb, true, true},
+		{"callback parameters", cb, cb + "?code=c&state=s", false, true},
+		{"original query kept", cb + "?app=1", cb + "?code=c&app=1&state=s", false, true},
+		{"original query dropped", cb + "?app=1", cb + "?code=c&state=s", false, false},
+		{"original query changed", cb + "?app=1", cb + "?app=2&code=c", false, false},
+		{"original query repeated", cb + "?app=1", cb + "?app=1&app=2", false, false},
+		{"fragment", cb, cb + "?code=c#x", false, false},
+		{"malformed query", cb, cb + "?code=%zz", false, false},
+		{"other path", cb, cb + "/other?code=c", false, false},
+		{"other host", cb, "https://evil.test/cb?code=c", false, false},
+		{"missing", cb, "", false, false},
+	} {
+		for _, on := range []bool{false, true} {
+			t.Run(fmt.Sprintf("%s/switch=%v", tc.name, on), func(t *testing.T) {
+				f := newFixture(t)
+				f.h.Compat.RedirectURICallbackQuery = on
+				code := f.issueCode(t, "code-spa", tc.authorized, "", []string{"openid"}, pkceChallenge)
+				rec, body := f.call(t, true, tokenCall{host: "acme.example.test", form: codeForm(code, "code-spa", tc.sent, pkceVerifier)})
+				want := tc.strict
+				if on {
+					want = tc.compat
+				}
+				if want && rec.Code != 200 {
+					t.Fatalf("status %d: %v", rec.Code, body)
+				}
+				if !want && (rec.Code != 400 || body["error"] != "invalid_grant") {
+					t.Fatalf("status %d: %v, want invalid_grant", rec.Code, body)
+				}
+			})
+		}
+	}
+}
+
 // Review focus 2.
 func TestAuthorizationCodeMisuse(t *testing.T) {
 	f := newFixture(t)

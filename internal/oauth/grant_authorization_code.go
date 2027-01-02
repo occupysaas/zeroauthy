@@ -66,7 +66,7 @@ func (h *Handlers) authorizationCode(ctx context.Context, res tenant.Resolved, c
 	if !now.Before(ac.ExpiresAt) {
 		return nil, invalidGrant("authorization code expired")
 	}
-	if form.Get("redirect_uri") != ac.RedirectURI {
+	if !h.redirectURIMatches(form.Get("redirect_uri"), ac.RedirectURI) {
 		return nil, invalidGrant("redirect_uri does not match the authorization request")
 	}
 	if ac.CodeChallenge != "" {
@@ -228,6 +228,38 @@ func (h *Handlers) authorizationCode(ctx context.Context, res tenant.Resolved, c
 		eventUserID = user.UserID
 	}
 	return resp, nil
+}
+
+// redirectURIMatches compares the token request's redirect_uri with the
+// authorization request's. RFC 6749 §4.1.3 requires identical values; the
+// RedirectURICallbackQuery switch also accepts added query parameters, for
+// clients that send back the whole callback URL.
+func (h *Handlers) redirectURIMatches(sent, authorized string) bool {
+	if sent == authorized {
+		return true
+	}
+	if !h.Compat.RedirectURICallbackQuery || authorized == "" || strings.Contains(sent, "#") {
+		return false
+	}
+	sentBase, sentQuery, _ := strings.Cut(sent, "?")
+	base, query, _ := strings.Cut(authorized, "?")
+	if sentBase != base {
+		return false
+	}
+	got, err := url.ParseQuery(sentQuery)
+	if err != nil {
+		return false
+	}
+	want, err := url.ParseQuery(query)
+	if err != nil {
+		return false
+	}
+	for name, values := range want {
+		if !slices.Equal(got[name], values) {
+			return false
+		}
+	}
+	return true
 }
 
 // claimAuthorizationCode reserves the verified key before any signing work.

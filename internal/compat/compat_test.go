@@ -19,7 +19,7 @@ func TestFromEnv(t *testing.T) {
 		{"whitespace", " true ", false, false}, {"arbitrary", "private-value", false, false},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			for _, name := range []string{IgnoreClaimsParameterEnv, OptionalRedirectURIEnv, LogoutTokenTypJWTEnv} {
+			for _, name := range []string{IgnoreClaimsParameterEnv, OptionalRedirectURIEnv, LogoutTokenTypJWTEnv, RedirectURICallbackQueryEnv} {
 				getenv := func(key string) string {
 					if key == name {
 						return tc.raw
@@ -35,6 +35,8 @@ func TestFromEnv(t *testing.T) {
 					want.OptionalRedirectURI = tc.enabled
 				case LogoutTokenTypJWTEnv:
 					want.LogoutTokenTypJWT = tc.enabled
+				case RedirectURICallbackQueryEnv:
+					want.RedirectURICallbackQuery = tc.enabled
 				}
 				if got != want {
 					t.Errorf("%s: got %+v, want %+v", name, got, want)
@@ -48,7 +50,7 @@ func TestFromEnv(t *testing.T) {
 }
 
 func TestWarn(t *testing.T) {
-	for _, switches := range []Switches{{}, {IgnoreClaimsParameter: true}, {OptionalRedirectURI: true}, {LogoutTokenTypJWT: true}, {true, true, true}} {
+	for _, switches := range []Switches{{}, {IgnoreClaimsParameter: true}, {OptionalRedirectURI: true}, {LogoutTokenTypJWT: true}, {RedirectURICallbackQuery: true}, {true, true, true, true}} {
 		var buf bytes.Buffer
 		switches.Warn(slog.New(slog.NewJSONHandler(&buf, nil)))
 		found := map[string]int{}
@@ -69,7 +71,7 @@ func TestWarn(t *testing.T) {
 			}
 			found[name]++
 		}
-		for name, on := range map[string]bool{IgnoreClaimsParameterEnv: switches.IgnoreClaimsParameter, OptionalRedirectURIEnv: switches.OptionalRedirectURI, LogoutTokenTypJWTEnv: switches.LogoutTokenTypJWT} {
+		for name, on := range map[string]bool{IgnoreClaimsParameterEnv: switches.IgnoreClaimsParameter, OptionalRedirectURIEnv: switches.OptionalRedirectURI, LogoutTokenTypJWTEnv: switches.LogoutTokenTypJWT, RedirectURICallbackQueryEnv: switches.RedirectURICallbackQuery} {
 			want := 0
 			if on {
 				want = 1

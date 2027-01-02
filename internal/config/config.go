@@ -37,7 +37,7 @@ type Config struct {
 	TrustedJA3Header string `koanf:"trusted_ja3_header"`
 	// TrustedJA4Header names a header overwritten by the terminating proxy; empty trusts none.
 	TrustedJA4Header string `koanf:"trusted_ja4_header"`
-	// Compat is read only from the three explicit NONCOMPLIANT environment switches.
+	// Compat is read only from the explicit NONCOMPLIANT environment switches.
 	Compat   compat.Switches `koanf:"-"`
 	Server   Server          `koanf:"server"`
 	Storage  Storage         `koanf:"storage"`
@@ -641,7 +641,7 @@ func Load(path string, environ []string) (*Config, error) {
 			// ZEROAUTHY_CONFIG names the config file (see cmd/zeroauthy); it is
 			// not a setting. An empty key makes koanf drop the entry, so it does
 			// not reach strict decoding as an unknown key "config".
-			if key == envPrefix+"CONFIG" || key == compat.IgnoreClaimsParameterEnv || key == compat.OptionalRedirectURIEnv || key == compat.LogoutTokenTypJWTEnv {
+			if key == envPrefix+"CONFIG" || key == compat.IgnoreClaimsParameterEnv || key == compat.OptionalRedirectURIEnv || key == compat.LogoutTokenTypJWTEnv || key == compat.RedirectURICallbackQueryEnv {
 				return "", nil
 			}
 			key = strings.ToLower(strings.TrimPrefix(key, envPrefix))

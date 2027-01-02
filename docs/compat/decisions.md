@@ -4774,3 +4774,17 @@ them to domain-level connections, and neither are clients registered through
 reserved system tenant is skipped, so its `Operators` connection stays
 enabled for `zeroauthy-console` only. `zeroauthy seed` keeps the
 `enabled_clients` lists the file gives.
+
+## Callback query parameters in the token request's redirect_uri (2027-01-01)
+
+RFC 6749 §4.1.3 requires the `redirect_uri` of an `authorization_code`
+exchange to be identical to the authorization request's. Issue #209 reports
+that Auth0 also accepts the full callback URL, with `code` and `state` still
+attached; this was not observed on an Auth0 tenant here. By maintainer ruling
+zeroauthy stays compliant by default, and
+`ZEROAUTHY_COMPAT__NONCOMPLIANT_REDIRECT_URI_CALLBACK_QUERY=1` opts in.
+
+Local choices with the switch on: everything before the query must be
+identical, every query parameter of the original `redirect_uri` must be
+present with the same values, added parameters are ignored, and a fragment is
+refused. Client authentication, PKCE and single use of the code are unchanged.

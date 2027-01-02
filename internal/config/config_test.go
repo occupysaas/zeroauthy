@@ -664,6 +664,7 @@ func TestNoncompliantCompatEnvironment(t *testing.T) {
 		"ZEROAUTHY_COMPAT__NONCOMPLIANT_IGNORE_CLAIMS_PARAMETER",
 		"ZEROAUTHY_COMPAT__NONCOMPLIANT_OPTIONAL_REDIRECT_URI",
 		"ZEROAUTHY_COMPAT__NONCOMPLIANT_LOGOUT_TOKEN_TYP_JWT",
+		"ZEROAUTHY_COMPAT__NONCOMPLIANT_REDIRECT_URI_CALLBACK_QUERY",
 	} {
 		t.Run(name, func(t *testing.T) {
 			for _, raw := range []string{"", "0", "false", "1", "true"} {
@@ -680,6 +681,8 @@ func TestNoncompliantCompatEnvironment(t *testing.T) {
 					enabled = cfg.Compat.OptionalRedirectURI
 				case "ZEROAUTHY_COMPAT__NONCOMPLIANT_LOGOUT_TOKEN_TYP_JWT":
 					enabled = cfg.Compat.LogoutTokenTypJWT
+				case "ZEROAUTHY_COMPAT__NONCOMPLIANT_REDIRECT_URI_CALLBACK_QUERY":
+					enabled = cfg.Compat.RedirectURICallbackQuery
 				}
 				if enabled != on {
 					t.Fatalf("%s=%q: enabled=%v", name, raw, enabled)
