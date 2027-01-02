@@ -8,7 +8,7 @@
 # ships Node.js because Actions, custom database scripts and social profile
 # scripts run in Node (social scripts need Node 25+; see docs/social-connections.md).
 
-FROM --platform=$BUILDPLATFORM golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f AS build
+FROM --platform=$BUILDPLATFORM golang:1.27.5-bookworm@sha256:d545147393d9f53226bb60624f0f53a6173493c9d3eb456ec800e15b9152036e AS build
 ARG TARGETOS
 ARG TARGETARCH
 ARG VERSION=dev
